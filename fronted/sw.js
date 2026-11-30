@@ -21,9 +21,7 @@ const PRECACHE_URLS = [
   '/index.html',
   '/app.html',
   '/manifest.json',
-  '/favicon.svg',
   '/favicon.png',
-  '/apple-touch-icon.png',
   '/cert.js',
   '/signature-data.js'
 ];
