@@ -89,7 +89,7 @@ flowchart LR
 | **Web UI** | HTML, CSS, and vanilla JavaScript. The app includes a web manifest and service worker. |
 | **Data and identity** | Supabase Auth and PostgreSQL, with versioned SQL migrations. |
 | **Server-side workflows** | Supabase Edge Functions for selected learning and integration workflows. |
-| **Hosting** | Cloudflare Pages serves the frontend from `fronted/`. |
+| **Hosting** | Cloudflare Pages serves the frontend from `frontend/`. |
 
 ## Quick start
 
@@ -100,7 +100,7 @@ With Git and Python 3 installed, run:
 ```bash
 git clone https://github.com/yoldoshevb/worddrop.git
 cd worddrop
-python3 -m http.server 8000 --directory fronted
+python3 -m http.server 8000 --directory frontend
 ```
 
 | Local page | What to open |
@@ -116,7 +116,7 @@ The commands above start a static frontend server. An independent full-stack dep
 
 | Path | What belongs there |
 | --- | --- |
-| [`fronted/`](fronted/) | Landing page, web app, static assets, and Pages configuration. |
+| [`frontend/`](frontend/) | Landing page, web app, static assets, and Pages configuration. |
 | [`backend/supabase/`](backend/supabase/) | Supabase migrations, functions, and data files. |
 | [`backend/connector/`](backend/connector/) | WordDrop integration connector. |
 | [`content/`](content/) | Source learning material. |
