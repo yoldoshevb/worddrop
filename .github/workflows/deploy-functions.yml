@@ -1,0 +1,48 @@
+# Telegram botni (tg-bot) Supabase'ga avtomatik deploy qiladi. Bot ml-exam va _shared
+# fayllarini o'z ichiga oladi, shuning uchun ular o'zgarganda ham qayta deploy qilinadi.
+# ml-exam funksiyasining o'zi bu yerda deploy QILINMAYDI: u ilovaning imtihon funksiyasi va alohida chiqariladi.
+# Ishga tushadi: main'ga shu funksiyalar kodi o'zgarib yuklanganda, yoki Actions sahifasidan qo'lda.
+# Kerak: repo sozlamalarida SUPABASE_ACCESS_TOKEN maxfiy kaliti (Settings → Secrets and variables → Actions).
+name: Deploy Telegram bot
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "backend/supabase/functions/tg-bot/**"
+      - "backend/supabase/functions/_shared/**"
+      - "backend/supabase/functions/ml-exam/**"
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-supabase-functions
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+      PROJECT_REF: jgeycbyaoiybpudakgmk
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check access token
+        run: |
+          if [ -z "$SUPABASE_ACCESS_TOKEN" ]; then
+            echo "::error::SUPABASE_ACCESS_TOKEN secret is missing. Add it under Settings → Secrets and variables → Actions."
+            exit 1
+          fi
+
+      - uses: supabase/setup-cli@v1
+        with:
+          version: latest
+
+      # Bot Telegram webhook va cron'dan JWT'siz chaqiriladi (o'z maxfiy kaliti bilan tekshiradi),
+      # shuning uchun --no-verify-jwt jonli sozlama bilan bir xil.
+      - name: Deploy tg-bot
+        run: supabase functions deploy tg-bot --project-ref "$PROJECT_REF" --no-verify-jwt --use-api --workdir backend
