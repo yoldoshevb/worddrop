@@ -1,4 +1,4 @@
-/* WordDrop onboarding v4 — toza, bitta ustun, bitta savol. */
+/* WordDrop onboarding v5 — toza, bitta ustun, bitta savol. */
 :root {
   color-scheme: light;
   --bg: #f3f5f8;
@@ -68,8 +68,8 @@ h1 {
 .opt-text small { display: block; color: var(--muted); font-size: 13.5px; margin-top: 3px; font-variant-numeric: tabular-nums; }
 .opt .art { flex-shrink: 0; transition: transform 0.3s var(--ease); }
 .opt.on { border-color: var(--accent); background: var(--accent-soft); }
-.opt.on .art { transform: scale(1.06); }
-.opt.on .art rect:first-child { fill: #fff; }
+.opt.on .art { transform: scale(1.1) rotate(-3deg); }
+.opt .art { filter: drop-shadow(0 2px 3px rgba(23, 32, 43, 0.06)); }
 .opt-alt { margin-top: 12px; background: transparent; box-shadow: none; border: 2px dashed #cdd5df; min-height: 76px; }
 .opt-alt:hover { background: var(--card); }
 .badge-line { text-align: center; margin: -14px 0 18px; color: var(--muted); font-size: 15px; }
@@ -132,7 +132,7 @@ h1 {
 @media (max-width: 360px) {
   .app { padding: 0 12px; }
   .opt { min-height: 68px; padding-left: 16px; }
-  .opt .art { width: 44px; height: 44px; }
+  .opt .art { width: 48px; height: 48px; }
 }
 /* Kompyuter: kengroq maydon, uzun ro'yxatlar ikki ustunda — hammasi bir ekranga sig'adi. */
 @media (min-width: 760px) {

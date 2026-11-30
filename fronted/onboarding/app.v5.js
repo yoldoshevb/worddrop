@@ -1,10 +1,10 @@
-/* WordDrop onboarding v4 — bitta savol, bitta ekran.
+/* WordDrop onboarding v5 — bitta savol, bitta ekran.
    Ma'lumot shakli o'zgarmagan (`wd_profile_v3`, `wd_onb_done_v3`, Supabase
    `wd_profiles`), shuning uchun app.html bilan to'liq mos. */
 import { h, render } from "./preact-10.29.8.js";
 import { useEffect, useRef, useState } from "./preact-hooks-10.29.8.js";
 import htm from "./htm-3.1.1.js";
-import { Art } from "./art.v4.js";
+import { Art, ArtDefs } from "./art.v5.js";
 
 const html = htm.bind(h);
 const read = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } };
@@ -20,24 +20,24 @@ const GOALS = [
   { value: "general", title: "Kundalik muloqot", art: "chat" },
 ];
 const EXAMS = [
-  { value: "multilevel", title: "Multilevel", art: "award" },
+  { value: "multilevel", title: "Multilevel", art: "certificate" },
   { value: "ielts", title: "IELTS", art: "globe" },
-  { value: "later", title: "Hali tanlamadim", art: "clock" },
+  { value: "later", title: "Hali tanlamadim", art: "hourglass" },
 ];
 const LEVELS = [
-  { value: "A1", title: "Endi boshlayapman", sub: "A1 · Boshlanish", art: "lv1" },
-  { value: "A2", title: "Oddiy gaplarni tushunaman", sub: "A2 · Kundalik til", art: "lv2" },
-  { value: "B1", title: "Bemalol gaplasha olaman", sub: "B1 · Mustaqil", art: "lv3" },
-  { value: "B2", title: "Erkin muloqot qilaman", sub: "B2 · Erkin", art: "lv4" },
-  { value: "C1", title: "Murakkab mavzularda ham", sub: "C1 · Ilg‘or", art: "lv5" },
-  { value: "C2", title: "Deyarli ona tilidek", sub: "C2 · Mahorat", art: "lv6" },
+  { value: "A1", title: "Endi boshlayapman", sub: "A1 · Boshlanish", art: "pencil" },
+  { value: "A2", title: "Oddiy gaplarni tushunaman", sub: "A2 · Kundalik til", art: "notebook" },
+  { value: "B1", title: "Bemalol gaplasha olaman", sub: "B1 · Mustaqil", art: "book" },
+  { value: "B2", title: "Erkin muloqot qilaman", sub: "B2 · Erkin", art: "books" },
+  { value: "C1", title: "Murakkab mavzularda ham", sub: "C1 · Ilg‘or", art: "medal" },
+  { value: "C2", title: "Deyarli ona tilidek", sub: "C2 · Mahorat", art: "trophy" },
 ];
 const LEVEL_DESC = { A1: "A1 · Boshlanish", A2: "A2 · Kundalik til", B1: "B1 · Mustaqil", B2: "B2 · Erkin muloqot", C1: "C1 · Ilg‘or", C2: "C2 · Mahorat" };
 const SKILLS = [
   { value: "speaking", title: "Gapirish", art: "mic" },
   { value: "listening", title: "Tinglash", art: "headphones" },
-  { value: "reading", title: "O‘qish", art: "book" },
-  { value: "writing", title: "Yozish", art: "pen" },
+  { value: "reading", title: "O‘qish", art: "openbook" },
+  { value: "writing", title: "Yozish", art: "fountainpen" },
 ];
 const MINUTES = [
   { value: 5, title: "5 daqiqa", sub: "Tezkor", art: "min5" },
@@ -216,7 +216,7 @@ function App() {
       <${Options} items=${LEVELS} value=${s.unknown ? "" : profile.level?.value}
         onPick=${(v) => choose("level", (p, st) => { st.unknown = false; if (st.placed?.level !== v) delete st.placed; p.level = { value: v, desc: LEVEL_DESC[v] }; })} />
       <button type="button" class="opt opt-alt" onClick=${() => go("check")}>
-        <span class="opt-text"><b>Bilmayman</b><small>1 daqiqada birga aniqlaymiz</small></span><${Art} name="compass" />
+        <span class="opt-text"><b>Bilmayman</b><small>1 daqiqada birga aniqlaymiz</small></span><${Art} name="magnifier" />
       </button>` },
     check: { q: "Keling, darajangizni aniqlaymiz", body: html`<${QuickCheck}
       onDone=${(r) => { update((p, st) => { st.unknown = false; st.placed = r; p.level = { value: r.level, desc: LEVEL_DESC[r.level] }; }); setHist((h) => [...h.slice(0, -1), "skill"]); }} />` },
@@ -234,7 +234,7 @@ function App() {
     plan: { q: profile.name?.firstName?.trim() ? profile.name.firstName.trim() + ", rejangiz tayyor" : "Rejangiz tayyor", body: (() => {
       const lesson = buildLesson(profile, s);
       return html`<div class="plan">
-        <div class="hero-art"><${Art} name="plan" size=${84} /></div>
+        <div class="hero-art"><${Art} name="clipboard" size=${96} /></div>
         <ul class="tags">
           ${[title(GOALS, profile.goal?.value), s.unknown ? "Daraja: aniqlanadi" : profile.level?.value, title(SKILLS, s.skill), (profile.daily?.value || 10) + " daq × " + (s.days || 3) + " kun"].filter(Boolean).map((t) => html`<li>${t}</li>`)}
         </ul>
@@ -253,7 +253,7 @@ function App() {
   const cur = S[screen];
   const needsButton = screen === "topics" || screen === "plan";
 
-  return html`<div class="app">
+  return html`<div class="app"><${ArtDefs} />
     <header class="top">
       <button type="button" class=${"icon-btn" + (hist.length > 1 ? "" : " hidden")} onClick=${back} aria-label="Ortga" disabled=${busy}>
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>
