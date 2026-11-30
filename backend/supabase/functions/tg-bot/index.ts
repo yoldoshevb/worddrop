@@ -6,6 +6,7 @@ import { scoreImage, type Row } from "./score-image.ts";
 import { scoreSpeaking } from "../ml-exam/ml.ts";
 import { groqJson } from "../ml-exam/examiner.ts";
 import { readCompletion, tutorMessage, translationTerm } from "./rich.ts";
+import { TOPICS, lessonPrompt, wordPrompt, reviewPrompt, checkLesson, checkWord, lessonRich, lessonPlain, wordRich, wordPlain, type Practice } from "./channel.ts";
 // Supabase Edge Function: tg-bot  (WordDrop v99)
 // @WordDropUzBot — foydalanuvchilar bilan suhbat, kanal postlari va eslatmalar.
 //
@@ -125,24 +126,34 @@ async function distractors(w: Word, n = 3): Promise<string[]> {
   }
   return out;
 }
-/* Kun so'zi — kuniga bitta, AI izohi (eslab qolish usuli) bilan keshlanadi */
+/* Kun so'zi — kuniga bitta. Drop AI izohi (ma'no, misollar, birikmalar, xato, mashq)
+   ikki bosqichda yoziladi: qoralama, so'ng muharrir tekshiruvi. Natija kun bo'yi keshlanadi. */
+async function draftReviewed<T>(p: { system: string; user: string }, check: (v: any) => T | null): Promise<T | null> {
+  const draft = await groq(p.system, p.user, 1600, 0.7);
+  if (!draft) return null;
+  const first = check(draft);
+  const rv = reviewPrompt(draft);
+  const fixed = await groq(rv.system, rv.user, 1600, 0.2);
+  return (fixed && check(fixed)) || first;
+}
 async function wordOfDay(): Promise<any> {
   const t = tz(); const key = "wod:" + t.day;
   const cached = await kv(key); if (cached) return cached;
-  const w = await randomWord(daySeed(t.day));
-  if (!w) return null;
-  const ai = await groq(
-    `You write a short "word of the day" note for Uzbek learners of English. ${UZ}
-Return JSON: {"mn_uz":"o'zbekcha eslab qolish usuli: so'zning tovushiga o'xshash o'zbekcha so'z yoki qisqa tasvir orqali bog'lanish, 1 jumla","ex2":"one more natural English example","ex2_uz":"uning tarjimasi","tip_uz":"qisqa ishlatish maslahati, 1 jumla"}`,
-    `Word: ${w.en} (${w.pos ?? ""}) = ${w.uz}. Example: ${w.ex ?? ""}`, 400, 0.7);
-  const v = { ...w, mn_uz: clip(ai?.mn_uz, 240), ex2: clip(ai?.ex2, 200), ex2_uz: clip(ai?.ex2_uz, 200), tip_uz: clip(ai?.tip_uz, 200) };
+  let v: any = null;
+  for (let i = 0; i < 3 && !v; i++) {
+    const w = await randomWord(daySeed(t.day) + i * 7919);
+    if (!w) return null;
+    const note = await draftReviewed(wordPrompt(w), (x) => checkWord(x, w.en));
+    if (note) v = { ...w, note };
+  }
+  if (!v) return null;
   await kvSet(key, v);
   return v;
 }
 function wodText(v: any) {
+  if (v.note) return wordPlain(v, v.note);
   return `☀️ <b>Kun so'zi</b>\n\n<b>${esc(v.en)}</b>${v.ipa ? ` <i>${esc(v.ipa)}</i>` : ""} — ${esc(v.uz)}\n` +
-    (v.ex ? `\n▸ ${esc(v.ex)}` : "") + (v.ex2 ? `\n▸ ${esc(v.ex2)}${v.ex2_uz ? `\n   <i>${esc(v.ex2_uz)}</i>` : ""}` : "") +
-    (v.mn_uz ? `\n\n🧠 <b>Eslab qolish:</b> ${esc(v.mn_uz)}` : "") + (v.tip_uz ? `\n💡 ${esc(v.tip_uz)}` : "");
+    (v.ex ? `\n▸ ${esc(v.ex)}` : "");
 }
 
 /* ───────── Foydalanuvchi holati (wd_state) ───────── */
@@ -388,7 +399,7 @@ async function gradePractice(chat:any, idx:number, transcript:string, seconds:nu
 async function richWord(chatId:number) {
   const w = await wordOfDay();
   if (!w) return send(chatId,"Hozircha so‘z tayyor emas.");
-  const html = `<h2>${esc(w.en)}</h2><table compact><tr><td>Tarjima</td><td>${esc(w.uz)}</td></tr>${w.ipa?`<tr><td>Talaffuz</td><td>${esc(w.ipa)}</td></tr>`:""}</table>${w.ex?`<blockquote>${esc(w.ex)}</blockquote>`:""}${w.mn_uz?`<details><summary>Eslab qolish</summary><p>${esc(w.mn_uz)}</p></details>`:""}${w.ex2?`<p>${esc(w.ex2)} — ${esc(w.ex2_uz)}</p>`:""}${w.tip_uz?`<p>${esc(w.tip_uz)}</p>`:""}<tg-button-row>${cb("q","Viktorina")}<tg-button type="web_app" url="${APP_URL}">WordDrop</tg-button></tg-button-row>`;
+  const html = w.note ? wordRich(w, w.note, true)+`<tg-button-row>${cb("q","Viktorina")}<tg-button type="web_app" url="${APP_URL}">WordDrop</tg-button></tg-button-row>` : `<h2>${esc(w.en)}</h2><table compact><tr><td>Tarjima</td><td>${esc(w.uz)}</td></tr>${w.ipa?`<tr><td>Talaffuz</td><td>${esc(w.ipa)}</td></tr>`:""}</table>${w.ex?`<blockquote>${esc(w.ex)}</blockquote>`:""}${w.mn_uz?`<details><summary>Eslab qolish</summary><p>${esc(w.mn_uz)}</p></details>`:""}${w.ex2?`<p>${esc(w.ex2)} — ${esc(w.ex2_uz)}</p>`:""}${w.tip_uz?`<p>${esc(w.tip_uz)}</p>`:""}<tg-button-row>${cb("q","Viktorina")}<tg-button type="web_app" url="${APP_URL}">WordDrop</tg-button></tg-button-row>`;
   const r=await show(chatId,"",{},undefined,html.replace("</tg-button-row>",cb("m","Bosh menyu")+"</tg-button-row>"));
   if(!r.ok) return show(chatId,wodText(w),{reply_markup:KB_MAIN});
 }
@@ -1451,28 +1462,26 @@ async function setupBot() {
   return r1;
 }
 
-const miniLessons = [
-  ["Grammar", "since va for", "I’ve lived here since May. I’ve lived here for six months.", "Since boshlanish nuqtasini, for esa muddatni bildiradi."],
-  ["Word partners", "make a decision", "We need to make a decision before Friday.", "Qaror qabul qilish uchun make a decision birikmasini ishlating."],
-  ["Everyday English", "Navbatda turganda", "Excuse me, is this the end of the queue?", "Navbat qayerdan boshlanishini muloyim so‘rash usuli."],
-  ["Speaking", "Tanlovni asoslash", "I’d rather take the train because I can read on the way.", "Tanlovingizni ayting va unga bitta aniq sabab keltiring."],
-  ["Common mix-up", "borrow va lend", "Can I borrow your pen? Can you lend me your pen?", "Borrow — vaqtincha olmoq, lend — vaqtincha bermoq."],
-  ["Grammar", "used to", "We used to play outside after school.", "O‘tmishda odat bo‘lgan, hozir o‘zgargan ish haqida gapiring."],
-  ["Writing", "Tafsilot bilan yozish", "The café was quiet enough for us to hear the rain.", "Joyni tasvirlaganda sezgi orqali anglanadigan bitta detal qo‘shing."],
-  ["Phrasal verbs", "turn down", "She turned down the offer because the hours were too long.", "Taklifni rad etish ma’nosida turn down ishlatiladi."],
-  ["Listening", "Sonlarni aniqlashtirish", "Did you say thirteen or thirty?", "Sonni tushunmagan bo‘lsangiz, ikkala variantni aytib aniqlashtiring."],
-  ["Word partners", "heavy rain", "Heavy rain delayed the match.", "Kuchli yomg‘ir uchun heavy rain birikmasi tabiiy eshitiladi."],
-  ["Grammar", "a few va a little", "We have a few apples and a little milk.", "A few sanaladigan ko‘plik bilan, a little sanalmaydigan ot bilan keladi."],
-  ["Everyday English", "Uchrashuv vaqtini ko‘chirish", "Could we move our meeting to Thursday?", "Vaqtni o‘zgartirganda muqobil kunni ham taklif qiling."],
-];
+/* Kanalga post: avval rich message (chatdagi Drop AI formatida), bo'lmasa oddiy HTML.
+   Mashq savoli alohida viktorina (quiz poll) bo'lib keladi. */
+async function postToChannel(channel: string, rich: string, plain: string, practice: Practice | null) {
+  let r = await tg("sendRichMessage", { chat_id: channel, rich_message: { html: rich } });
+  if (!r.ok) { console.warn("[channel] rich failed:", r.description); r = await send(channel, clip(plain, 4096)); }
+  if (r.ok && practice) {
+    await sleep(1500);
+    await tg("sendPoll", { chat_id: channel, question: clip(practice.question, 300), options: practice.options.map((o) => clip(o, 100)),
+      type: "quiz", correct_option_id: practice.correct, explanation: clip(practice.explanation, 200) || undefined, is_anonymous: true });
+  }
+  return r;
+}
 async function channelMini(channel:string, day:string, slot:number){
   const serial=Math.floor(Date.parse(day+"T00:00:00Z")/86400000);
-  const [kind,topic,example,why]=miniLessons[(serial*4+slot)%miniLessons.length];
-  const contexts=["at a station","in a school library","during a team project","in a café","at a concert","on a family trip","at a market"];
+  const [kind,topic,point]=TOPICS[(serial*4+slot)%TOPICS.length];
+  const contexts=["at a train station","in a university library","during a job interview","in a café","at a family dinner","on a trip abroad","at a market","in an online meeting","at the doctor's"];
   const context=contexts[(serial+slot)%contexts.length];
-  const draft=await groq("Write a short, accurate English lesson for Uzbek learners. Keep the supplied teaching point, give a new natural English example for the situation, an idiomatic Uzbek translation and one specific practice question. Return JSON {example,uz,exercise}. No markup.",JSON.stringify({kind,topic,example,why,context}),300,.7);
-  const ok=["example","uz","exercise"].every(k=>typeof draft?.[k]==="string" && draft[k].trim().length>4 && draft[k].length<=300);
-  return send(channel,"<b>"+esc(kind+" · "+topic)+"</b>\n\n"+esc(why)+"\n\n<i>"+esc(ok?draft.example:example)+"</i>"+(ok?"\n"+esc(draft.uz)+"\n\n"+esc(draft.exercise):""));
+  const lesson=await draftReviewed(lessonPrompt(kind,topic,point,context),checkLesson);
+  if(!lesson) return { ok:false, description:"lesson generation failed" };
+  return postToChannel(channel,lessonRich(kind,lesson),lessonPlain(kind,lesson),lesson.practice);
 }
 
 /* ───────── Cron (har 5 daqiqa) ───────── */
@@ -1487,7 +1496,9 @@ async function cron() {
   const ap = await kv("autopilot") ?? {};
   const apDone = await kv("autopilot_done") ?? {};
   if (ap.word && t.hour === Number(ap.word_hour ?? 9) && apDone.word !== t.day) {
-    const v = await wordOfDay(); if (v) await send(await kv("channel"), wodText(v) + `\n\n📱 <a href="${APP_URL}">WordDrop'da o'rganing</a>`);
+    const v = await wordOfDay();
+    if (v?.note) await postToChannel(await kv("channel"), wordRich(v, v.note), wordPlain(v, v.note), v.note.practice);
+    else if (v) await send(await kv("channel"), wodText(v) + `\n\n📱 <a href="${APP_URL}">WordDrop'da o'rganing</a>`);
     apDone.word = t.day; await kvSet("autopilot_done", apDone); log.ap_word = 1;
   }
   if (ap.quiz && t.hour === Number(ap.quiz_hour ?? 18) && apDone.quiz !== t.day) {
