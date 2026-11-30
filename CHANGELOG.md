@@ -7,6 +7,27 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## <span style="color: #6200EE; font-weight: bold;">[1.1.0]</span> — 2026-11-27
+
+### <span style="color: #00C853; font-weight: bold;">Added</span>
+- **Literature shelf:** New 3D bookshelf view and reading warnings. Full English text with Uzbek translations for Kafka's *The Castle*, Tolstoy's *The Death of Ivan Ilyich*, Shelley's *Frankenstein*, Dostoevsky's *Notes from Underground*, Camus's *The Myth of Sisyphus*, Orwell's *Animal Farm*, Nietzsche's *The Joyful Wisdom* and a study edition of Hofstadter's *Gödel, Escher, Bach*.
+- **Speaking practice:** 39 Speaking scenes with four-part practice, Multilevel scoring and PNG reports; score explanations backed by transcript evidence; replayable Whisper word gaps; replay of timed feedback from original Telegram voice notes; paired arguments for Part 3 motions.
+- **Telegram:** Streaming tutor replies, native thinking previews, interactive Speaking and vocabulary cards, a shared navigation panel and expanded channel lessons.
+- **Tutor:** Source-backed private web search (five daily slots per user), tutor tables and direct Uzbek equivalents for dictionary questions.
+- **Access control:** Owner-managed access by verified account ID or email, Telegram access restrictions, and an owner-only paginated user directory with activity history in analytics.
+- **Onboarding:** A responsive onboarding flow with a personalized first lesson.
+
+### <span style="color: #FFAB00; font-weight: bold;">Changed</span>
+- **Access settings:** Opens as a full-window profile page with a neutral account access notice.
+- **Speaking sessions:** Voice sessions are gated, and incomplete reports are recovered with transcript feedback preserved.
+
+### <span style="color: #D50000; font-weight: bold;">Removed</span>
+- **Audio Dialog and Masquerade:** Removed from WordDrop.
+- **Stale assets:** Deleted unreferenced old versions of `access-control`, `stats`, the Book Studio bundle and an outdated Telegram channel image.
+- **Service worker:** Dropped precache entries for files that do not exist (`favicon.svg`, `apple-touch-icon.png`).
+
+---
+
 ## <span style="color: #6200EE; font-weight: bold;">[1.0.0]</span> — 2026-10-31
 
 ### <span style="color: #00C853; font-weight: bold;">Added</span>
