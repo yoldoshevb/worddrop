@@ -1,10 +1,10 @@
-/* WordDrop onboarding v3 — bitta savol, bitta ekran.
+/* WordDrop onboarding v4 — bitta savol, bitta ekran.
    Ma'lumot shakli o'zgarmagan (`wd_profile_v3`, `wd_onb_done_v3`, Supabase
    `wd_profiles`), shuning uchun app.html bilan to'liq mos. */
 import { h, render } from "./preact-10.29.8.js";
 import { useEffect, useRef, useState } from "./preact-hooks-10.29.8.js";
 import htm from "./htm-3.1.1.js";
-import { Art } from "./art.v3.js";
+import { Art } from "./art.v4.js";
 
 const html = htm.bind(h);
 const read = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } };
@@ -13,43 +13,43 @@ const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 /* ---------- Ma'lumotlar ---------- */
 const GOALS = [
-  { value: "ielts", title: "Imtihonga tayyorlanish", art: "exam" },
-  { value: "work", title: "Ish va kasb", art: "work" },
-  { value: "travel", title: "Sayohat", art: "travel" },
-  { value: "movies", title: "Film va musiqa", art: "movies" },
-  { value: "general", title: "Kundalik muloqot", art: "general" },
+  { value: "ielts", title: "Imtihonga tayyorlanish", art: "cap" },
+  { value: "work", title: "Ish va kasb", art: "briefcase" },
+  { value: "travel", title: "Sayohat", art: "plane" },
+  { value: "movies", title: "Film va musiqa", art: "clapper" },
+  { value: "general", title: "Kundalik muloqot", art: "chat" },
 ];
 const EXAMS = [
-  { value: "multilevel", title: "Multilevel", art: "target" },
+  { value: "multilevel", title: "Multilevel", art: "award" },
   { value: "ielts", title: "IELTS", art: "globe" },
-  { value: "later", title: "Hali tanlamadim", art: "hourglass" },
+  { value: "later", title: "Hali tanlamadim", art: "clock" },
 ];
 const LEVELS = [
-  { value: "A1", title: "Endi boshlayapman", art: "drop1" },
-  { value: "A2", title: "Oddiy gaplarni tushunaman", art: "drop2" },
-  { value: "B1", title: "Bemalol gaplasha olaman", art: "glassHalf" },
-  { value: "B2", title: "Erkin muloqot qilaman", art: "glassFull" },
-  { value: "C1", title: "Murakkab mavzularda ham", art: "wave" },
-  { value: "C2", title: "Deyarli ona tilidek", art: "ocean" },
+  { value: "A1", title: "Endi boshlayapman", sub: "A1 · Boshlanish", art: "lv1" },
+  { value: "A2", title: "Oddiy gaplarni tushunaman", sub: "A2 · Kundalik til", art: "lv2" },
+  { value: "B1", title: "Bemalol gaplasha olaman", sub: "B1 · Mustaqil", art: "lv3" },
+  { value: "B2", title: "Erkin muloqot qilaman", sub: "B2 · Erkin", art: "lv4" },
+  { value: "C1", title: "Murakkab mavzularda ham", sub: "C1 · Ilg‘or", art: "lv5" },
+  { value: "C2", title: "Deyarli ona tilidek", sub: "C2 · Mahorat", art: "lv6" },
 ];
 const LEVEL_DESC = { A1: "A1 · Boshlanish", A2: "A2 · Kundalik til", B1: "B1 · Mustaqil", B2: "B2 · Erkin muloqot", C1: "C1 · Ilg‘or", C2: "C2 · Mahorat" };
 const SKILLS = [
   { value: "speaking", title: "Gapirish", art: "mic" },
   { value: "listening", title: "Tinglash", art: "headphones" },
   { value: "reading", title: "O‘qish", art: "book" },
-  { value: "writing", title: "Yozish", art: "pencil" },
+  { value: "writing", title: "Yozish", art: "pen" },
 ];
 const MINUTES = [
-  { value: 5, title: "5 daqiqa", sub: "Tezkor", art: "t5" },
-  { value: 10, title: "10 daqiqa", sub: "Eng mashhur", art: "t10" },
-  { value: 20, title: "20 daqiqa", sub: "Chuqurroq", art: "t20" },
-  { value: 30, title: "30 daqiqa", sub: "To‘liq dars", art: "t30" },
+  { value: 5, title: "5 daqiqa", sub: "Tezkor", art: "min5" },
+  { value: 10, title: "10 daqiqa", sub: "Eng mashhur", art: "min10" },
+  { value: 20, title: "20 daqiqa", sub: "Chuqurroq", art: "min20" },
+  { value: 30, title: "30 daqiqa", sub: "To‘liq dars", art: "min30" },
 ];
 const DAYS = [
-  { value: 2, title: "Haftada 2 kun", sub: "Yengil", art: "d2" },
-  { value: 3, title: "Haftada 3 kun", sub: "Muvozanatli", art: "d3" },
-  { value: 5, title: "Haftada 5 kun", sub: "Jiddiy", art: "d5" },
-  { value: 7, title: "Har kuni", sub: "Odatga aylantiraman", art: "d7" },
+  { value: 2, title: "Haftada 2 kun", sub: "Yengil", art: "day2" },
+  { value: 3, title: "Haftada 3 kun", sub: "Muvozanatli", art: "day3" },
+  { value: 5, title: "Haftada 5 kun", sub: "Jiddiy", art: "day5" },
+  { value: 7, title: "Har kuni", sub: "Odatga aylantiraman", art: "day7" },
 ];
 const TOPICS = [
   ["tech", "Texnologiya"], ["sport", "Sport"], ["music", "Musiqa"], ["films", "Kino"],
@@ -83,7 +83,7 @@ function buildLesson(p, s) {
 /* ---------- Komponentlar ---------- */
 function Options({ items, value, multi, onPick }) {
   const sel = multi ? value || [] : [value];
-  return html`<div class="opts" role=${multi ? "group" : "radiogroup"}>
+  return html`<div class=${"opts" + (items.length > 5 ? " many" : "")} role=${multi ? "group" : "radiogroup"}>
     ${items.map((it, i) => html`<button type="button" key=${it.value}
       class=${"opt" + (sel.includes(it.value) ? " on" : "")}
       role=${multi ? "checkbox" : "radio"} aria-checked=${sel.includes(it.value) ? "true" : "false"}
@@ -216,7 +216,7 @@ function App() {
       <${Options} items=${LEVELS} value=${s.unknown ? "" : profile.level?.value}
         onPick=${(v) => choose("level", (p, st) => { st.unknown = false; if (st.placed?.level !== v) delete st.placed; p.level = { value: v, desc: LEVEL_DESC[v] }; })} />
       <button type="button" class="opt opt-alt" onClick=${() => go("check")}>
-        <span class="opt-text"><b>Bilmayman</b><small>1 daqiqada birga aniqlaymiz</small></span><${Art} name="question" />
+        <span class="opt-text"><b>Bilmayman</b><small>1 daqiqada birga aniqlaymiz</small></span><${Art} name="compass" />
       </button>` },
     check: { q: "Keling, darajangizni aniqlaymiz", body: html`<${QuickCheck}
       onDone=${(r) => { update((p, st) => { st.unknown = false; st.placed = r; p.level = { value: r.level, desc: LEVEL_DESC[r.level] }; }); setHist((h) => [...h.slice(0, -1), "skill"]); }} />` },
@@ -234,7 +234,7 @@ function App() {
     plan: { q: profile.name?.firstName?.trim() ? profile.name.firstName.trim() + ", rejangiz tayyor" : "Rejangiz tayyor", body: (() => {
       const lesson = buildLesson(profile, s);
       return html`<div class="plan">
-        <div class="hero-art"><${Art} name="ocean" size=${96} /></div>
+        <div class="hero-art"><${Art} name="plan" size=${84} /></div>
         <ul class="tags">
           ${[title(GOALS, profile.goal?.value), s.unknown ? "Daraja: aniqlanadi" : profile.level?.value, title(SKILLS, s.skill), (profile.daily?.value || 10) + " daq × " + (s.days || 3) + " kun"].filter(Boolean).map((t) => html`<li>${t}</li>`)}
         </ul>
