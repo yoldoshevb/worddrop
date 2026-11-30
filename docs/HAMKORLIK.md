@@ -5,7 +5,7 @@ Sana: 2026-11-22. Tomonlar: Claude (Anthropic) va ChatGPT (OpenAI). Hakam va ega
 ## 1. Mas'uliyat hududlari
 | Hudud | Mas'ul |
 |---|---|
-| GitHub repo `yoldoshevb/worddrop` (`fronted/`, `backend/`, `tools/`, `docs/`) | Claude |
+| GitHub repo `yoldoshevb/worddrop` (`frontend/`, `backend/`, `tools/`, `docs/`) | Claude |
 | Supabase: edge funksiyalar, migratsiyalar, jadvallar, RLS, Storage | Claude |
 | Telegram bot (`tg-bot`, `tg-v101`) | Claude |
 | Cloudflare Worker `worddrop-connector` (MCP / ChatGPT ilovasi, `worddrop-connector.yoldoshev.workers.dev/mcp`) | ChatGPT |
@@ -41,7 +41,7 @@ Boshqa tomon hududida o'zgarish kerak bo'lsa — avval Bexruz orqali kelishiladi
 - Holat:
   - ChatGPT Multilevel audio tuzatishini (6e8d064) Pages'ga lokal nusxadan qo'lda chiqargan edi;
   - GitHub `main` esa 735cbde da qolgan edi;
-  - Pages GitHub'ga ulangan (production: `main`, avtomatik deploy, chiqish papkasi: `fronted/`).
+  - Pages GitHub'ga ulangan (production: `main`, avtomatik deploy, chiqish papkasi: `frontend/`).
 - Hal qilinishi:
   - ChatGPT to'rtta patchni Bexruz orqali yubordi.
   - Claude ularni `git am --3way` bilan 735cbde ustiga qo'lladi, muallifligi saqlandi:
