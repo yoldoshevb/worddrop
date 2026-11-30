@@ -21,7 +21,7 @@ const PRECACHE_URLS = [
   '/index.html',
   '/app.html',
   '/manifest.json',
-  '/favicon.png',
+  '/favicon.png?v=2',
   '/cert.js',
   '/signature-data.js'
 ];
@@ -159,8 +159,8 @@ self.addEventListener('push', (event) => {
   const title = data.title || 'WordDrop';
   const options = {
     body: data.body || 'Kunlik mashqingizni qiling!',
-    icon: '/icon-192.png',
-    badge: '/icon-192.png',
+    icon: '/icon-192.png?v=2',
+    badge: '/icon-192.png?v=2',
     tag: data.tag || 'wd-push',
     data: { url: data.url || '/app.html' }
   };
@@ -249,8 +249,8 @@ async function checkAndNotify() {
 
   return self.registration.showNotification(title, {
     body,
-    icon: '/icon-192.png',
-    badge: '/icon-192.png',
+    icon: '/icon-192.png?v=2',
+    badge: '/icon-192.png?v=2',
     tag: 'wd-reminder',
     data: { url: '/app.html' }
   });
