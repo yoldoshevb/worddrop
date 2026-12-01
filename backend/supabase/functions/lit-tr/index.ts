@@ -1,6 +1,7 @@
 // lit-tr — «Adabiyot»: xatboshini o'zbekchaga tarjima qiladi (talab bo'yicha) va keshlaydi.
 // POST {work_id, idx, i:[0,1,2]}  (Authorization: foydalanuvchi JWT yoki publishable key)
 // Kirish: bepul bob — hammaga; qolganlari — Pro yoki admin. Tarjima wd_lit_tr'da bir marta saqlanadi.
+import { llmFetch } from "../_shared/llm.ts";
 import { createClient } from "npm:@supabase/supabase-js@2";
 
 const sb = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!);
@@ -17,7 +18,7 @@ async function translate(work: string, author: string, items: { i: number; en: s
   for (const model of ["openai/gpt-oss-120b", "qwen/qwen3.8-27b", "openai/gpt-oss-20b"]) {
     try {
       const extra = model.startsWith("qwen") ? { reasoning_effort: "none", reasoning_format: "hidden" } : { include_reasoning: false, reasoning_effort: "low" };
-      const r = await fetch("https://api.groq.com/openai/v1/chat/completions", {
+      const r = await llmFetch({
         method: "POST", headers: { "Content-Type": "application/json", Authorization: `Bearer ${GROQ}` },
         body: JSON.stringify({ model, temperature: 0.3, max_completion_tokens: 6000, response_format: { type: "json_object" }, ...extra, messages: [{ role: "system", content: sys }, { role: "user", content: user }] }),
       });

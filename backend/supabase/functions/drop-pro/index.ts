@@ -1,4 +1,4 @@
-// Supabase Edge Function: drop-pro (v100: stt)
+// Supabase Edge Function: drop-pro (v101: Multilevel, stt)
 // Drop AI'ning kengaytirilgan imkoniyatlari (WordDrop v94; v98 — Pro kitobchalar).
 // Mavjud check-sentence funksiyasiga tegmaydi — alohida ishlaydi.
 // GROQ_API_KEY — loyiha Secrets'idan (check-sentence bilan bir xil kalit).
@@ -29,6 +29,8 @@ function json(body: unknown, status = 200) {
 }
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 import { createClient } from "npm:@supabase/supabase-js@2";
+import { mlHandle } from "./ml.ts";
+import { llmFetch } from "../_shared/llm.ts";
 const SB = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!, { auth: { persistSession: false } });
 /* So'rov egasi Pro'mi? (foydalanuvchi JWT + wd_is_pro) */
 async function isProReq(req: Request): Promise<boolean> {
@@ -73,7 +75,7 @@ async function groqJson(apiKey: string, models: ModelCfg[], messages: unknown[],
     for (let attempt = 0; attempt < 2; attempt++) {
       let r: Response;
       try {
-        r = await fetch("https://api.groq.com/openai/v1/chat/completions", {
+        r = await llmFetch({
           method: "POST",
           headers: { "Content-Type": "application/json", "Authorization": `Bearer ${apiKey}` },
           body: JSON.stringify({
@@ -279,6 +281,9 @@ Deno.serve(async (req: Request) => {
     const apiKey = Deno.env.get("GROQ_API_KEY");
     if (!apiKey) return json({ error: "Server xatosi" }, 500);
     const level = clip(body.cefr, 4) || "B1";
+
+    /* ═══ MULTILEVEL (v101) ═══ */
+    if (mode.startsWith("ml_")) return await mlHandle(mode, { apiKey, groqJson, SB, json, clip, req, body });
 
     /* ═══ OVOZ → MATN (v100) ═══
        Telegram WebView va SpeechRecognition yo'q brauzerlar uchun: ilova yozgan ovozni Whisper bilan matnga o'giramiz. */

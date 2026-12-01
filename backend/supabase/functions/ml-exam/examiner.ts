@@ -1,3 +1,4 @@
+import { llmFetch } from "../_shared/llm.ts";
 const json = (body: unknown, status:number) => Response.json(body,{status});
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 function extractJson(raw: string): any | null {
@@ -17,7 +18,7 @@ export async function groqJson(apiKey: string, models: any[], messages: unknown[
       if (left() < 12_000) { errs.push("vaqt tugadi"); console.error("[groq]", errs.join(" || ")); return json({ error: "AI band — qayta urinilmoqda", retry: true }, 503); }
       let r: Response;
       try {
-        r = await fetch("https://api.groq.com/openai/v1/chat/completions", { method: "POST", signal: AbortSignal.timeout(Math.min(95_000, left() - 5_000)), headers: { "Content-Type": "application/json", Authorization: `Bearer ${apiKey}` },
+        r = await llmFetch({ method: "POST", signal: AbortSignal.timeout(Math.min(95_000, left() - 5_000)), headers: { "Content-Type": "application/json", Authorization: `Bearer ${apiKey}` },
           body: JSON.stringify({ model: m.id, temperature: Math.max(0.01, Math.min(1.5, temperature)), max_completion_tokens: Math.min(32000, maxTokens), response_format: { type: "json_object" }, ...m.extra, messages }) });
       } catch (e) { errs.push(`${m.id}: ${String(e).slice(0, 100)}`); break; }
       if (r.status === 429 && attempt < 3) { const w = Math.min((Number(r.headers.get("retry-after")) || 3) * 1000 + 500, 20000); if (left() - w < 30_000) { errs.push("429"); break; } await sleep(w); continue; }

@@ -1,9 +1,10 @@
-# Telegram botni (tg-bot) Supabase'ga avtomatik deploy qiladi. Bot ml-exam va _shared
-# fayllarini o'z ichiga oladi, shuning uchun ular o'zgarganda ham qayta deploy qilinadi.
+# Supabase Edge Function'larini avtomatik deploy qiladi: Telegram bot (tg-bot) va AI funksiyalari
+# (drop-pro, check-sentence, lit-tr, wd-lesson). Faqat kodi o'zgargan funksiyalar chiqariladi;
+# _shared o'zgarsa — hammasi. tg-bot ml-exam fayllarini ham o'z ichiga oladi.
 # ml-exam funksiyasining o'zi bu yerda deploy QILINMAYDI: u ilovaning imtihon funksiyasi va alohida chiqariladi.
-# Ishga tushadi: main'ga shu funksiyalar kodi o'zgarib yuklanganda, yoki Actions sahifasidan qo'lda.
+# Ishga tushadi: main'ga shu funksiyalar kodi o'zgarib yuklanganda, yoki Actions sahifasidan qo'lda (hammasi).
 # Kerak: repo sozlamalarida SUPABASE_ACCESS_TOKEN maxfiy kaliti (Settings → Secrets and variables → Actions).
-name: Deploy Telegram bot
+name: Deploy Supabase functions
 
 on:
   push:
@@ -12,6 +13,10 @@ on:
       - "backend/supabase/functions/tg-bot/**"
       - "backend/supabase/functions/_shared/**"
       - "backend/supabase/functions/ml-exam/**"
+      - "backend/supabase/functions/drop-pro/**"
+      - "backend/supabase/functions/check-sentence/**"
+      - "backend/supabase/functions/lit-tr/**"
+      - "backend/supabase/functions/wd-lesson/**"
   workflow_dispatch:
 
 concurrency:
@@ -24,12 +29,14 @@ permissions:
 jobs:
   deploy:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
     env:
       SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
       PROJECT_REF: jgeycbyaoiybpudakgmk
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Check access token
         run: |
@@ -38,11 +45,37 @@ jobs:
             exit 1
           fi
 
+      - name: Pick functions to deploy
+        id: pick
+        env:
+          BEFORE: ${{ github.event.before }}
+          EVENT: ${{ github.event_name }}
+        run: |
+          ALL="tg-bot drop-pro check-sentence lit-tr wd-lesson"
+          F=backend/supabase/functions
+          if [ "$EVENT" != "push" ] || [ -z "$BEFORE" ] || ! git cat-file -e "$BEFORE^{commit}" 2>/dev/null; then
+            echo "list=$ALL" >> "$GITHUB_OUTPUT"; exit 0
+          fi
+          CHANGED=$(git diff --name-only "$BEFORE" "$GITHUB_SHA")
+          if echo "$CHANGED" | grep -q "^$F/_shared/"; then echo "list=$ALL" >> "$GITHUB_OUTPUT"; exit 0; fi
+          LIST=""
+          for fn in $ALL; do
+            if echo "$CHANGED" | grep -q "^$F/$fn/"; then LIST="$LIST $fn"; fi
+          done
+          # tg-bot ml-exam fayllarini import qiladi
+          if echo "$CHANGED" | grep -q "^$F/ml-exam/" && ! echo "$LIST" | grep -q tg-bot; then LIST="$LIST tg-bot"; fi
+          echo "list=$LIST" >> "$GITHUB_OUTPUT"
+
       - uses: supabase/setup-cli@v1
         with:
           version: latest
 
-      # Bot Telegram webhook va cron'dan JWT'siz chaqiriladi (o'z maxfiy kaliti bilan tekshiradi),
-      # shuning uchun --no-verify-jwt jonli sozlama bilan bir xil.
-      - name: Deploy tg-bot
-        run: supabase functions deploy tg-bot --project-ref "$PROJECT_REF" --no-verify-jwt --use-api --workdir backend --yes
+      # Barcha funksiyalar JWT'siz chaqiriladi (o'zlari tekshiradi), shuning uchun --no-verify-jwt jonli sozlama bilan bir xil.
+      - name: Deploy
+        env:
+          LIST: ${{ steps.pick.outputs.list }}
+        run: |
+          echo "Deploying:$LIST"
+          for fn in $LIST; do
+            supabase functions deploy "$fn" --project-ref "$PROJECT_REF" --no-verify-jwt --use-api --workdir backend --yes
+          done

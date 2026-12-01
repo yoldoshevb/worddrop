@@ -2,6 +2,7 @@
 // Daraja testidan keyin darslar foydalanuvchining CEFR darajasidan boshlanadi.
 // Kirish: { cefr: "A1".."C1", lesson, avoid[], interests[], goal } → { theme, words:[{term,pos,tr,ipa,def,ex,forms}] }
 // Tarjimalar tasdiqlangan lug'at (word_translations) bilan tekshiriladi.
+import { llmFetch } from "../_shared/llm.ts";
 import { createClient } from "npm:@supabase/supabase-js@2";
 
 const cors = { "Access-Control-Allow-Origin": "*", "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type", "Access-Control-Allow-Methods": "POST, OPTIONS" };
@@ -34,7 +35,7 @@ For each: "term" (English, lowercase unless proper noun), "pos" (noun/verb/adj/a
 Return ONLY JSON: {"theme":"short Uzbek theme name","words":[{...}]}`;
     let p: any = null;
     for (const m of [{ id: "openai/gpt-oss-120b", extra: { include_reasoning: false, reasoning_effort: "low" } }, { id: "openai/gpt-oss-120b", extra: { include_reasoning: false, reasoning_effort: "low" } }, { id: "qwen/qwen3.8-27b", extra: { reasoning_effort: "none", reasoning_format: "hidden" } }]) {
-      const r = await fetch("https://api.groq.com/openai/v1/chat/completions", { method: "POST", headers: { "Content-Type": "application/json", Authorization: `Bearer ${key}` },
+      const r = await llmFetch({ method: "POST", headers: { "Content-Type": "application/json", Authorization: `Bearer ${key}` },
         body: JSON.stringify({ model: m.id, temperature: 0.7, max_completion_tokens: 8000, response_format: { type: "json_object" }, ...m.extra, messages: [{ role: "system", content: system }, { role: "user", content: `Lesson ${lesson}, level ${cefr}.` }] }) }).catch(() => null);
       if (r && r.status === 429) { const w = Math.min(15, Number(r.headers.get("retry-after")) || 6); await new Promise((z) => setTimeout(z, w * 1000)); }
       if (!r || !r.ok) { console.error("[wd-lesson] groq", m.id, r?.status, (await r?.text().catch(() => ""))?.slice(0, 300)); continue; }

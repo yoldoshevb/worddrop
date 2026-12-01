@@ -6,7 +6,7 @@ import { scoreImage, type Row } from "./score-image.ts";
 import { scoreSpeaking } from "../ml-exam/ml.ts";
 import { groqJson } from "../ml-exam/examiner.ts";
 import { readCompletion, tutorMessage, translationTerm } from "./rich.ts";
-import { routes as llmRoutes, body as llmBody, call as llmCall, check as llmCheck } from "./llm.ts";
+import { routes as llmRoutes, body as llmBody, call as llmCall, check as llmCheck, GROQ_CHAIN, GEMINI_REVIEW } from "../_shared/llm.ts";
 import { TOPICS, lessonPrompt, wordPrompt, reviewPrompt, checkLesson, checkWord, lessonRich, lessonPlain, wordRich, wordPlain, type Practice } from "./channel.ts";
 // Supabase Edge Function: tg-bot  (WordDrop v99)
 // @WordDropUzBot — foydalanuvchilar bilan suhbat, kanal postlari va eslatmalar.
@@ -77,8 +77,12 @@ const nav = navigation(tg,kv,kvSet);
 const show = nav.show;
 
 /* ───────── Groq (JSON) ───────── */
-async function groq(system: string, user: string, maxTokens = 600, temp = 0.6): Promise<any | null> {
-  for (const route of llmRoutes(["openai/gpt-oss-120b", "qwen/qwen3.8-27b", "openai/gpt-oss-20b"])) {
+async function groq(system: string, user: string, maxTokens = 600, temp = 0.6, opts: { review?: boolean } = {}): Promise<any | null> {
+  // review: kanal postlarini tekshirish — avval kuchliroq Gemini, ishlamasa Groq
+  const list = opts.review ? llmRoutes(GROQ_CHAIN, { geminiFirst: true, gemini: GEMINI_REVIEW }) : llmRoutes(GROQ_CHAIN);
+  const t0 = Date.now();
+  for (const route of list) {
+    if (opts.review && Date.now() - t0 > 70000) break;   // tekshiruv kechiksa — qoralama ishlatiladi
     const r = await llmCall(route, llmBody(route, { temp, max: maxTokens, json: true, messages: [{ role: "system", content: system }, { role: "user", content: user }] }), 60000);
     if (!r) continue;
     try {
@@ -129,7 +133,7 @@ async function draftReviewed<T>(p: { system: string; user: string }, check: (v: 
   if (!draft) return null;
   const first = check(draft);
   const rv = reviewPrompt(draft);
-  const fixed = await groq(rv.system, rv.user, 1600, 0.2);
+  const fixed = await groq(rv.system, rv.user, 2400, 0.2, { review: true });
   return (fixed && check(fixed)) || first;
 }
 async function wordOfDay(): Promise<any> {
@@ -1569,20 +1573,34 @@ async function plan(body: any) {
   const kinds = Array.isArray(body.kinds) && body.kinds.length ? body.kinds : ["word", "grammar", "quiz", "promo", "motivation"];
   const words: Word[] = [];
   for (let i = 0; i < count; i++) { const w = await randomWord(Math.floor(Math.random() * 1e9)); if (w) words.push(w); }
-  const a = await groq(
+  const draft = await groq(
     `Sen WordDrop (o'zbeklar uchun bepul ingliz tili ilovasi, worddrop-app.uz) Telegram kanalining kontent muharririsan. ${UZ}
 ${count} ta post tayyorla. Turlar (aralashtir): ${kinds.join(", ")}. Mavzu yoki istak: ${clip(body.theme, 300) || "umumiy"}.
-Har post: kanal uchun jonli, foydali, qisqa. Emoji kam (1-3). Telegram HTML: faqat <b>, <i>. Oxirida ilovaga chaqiruv bo'lishi mumkin.
-"card" — rasm uchun qisqa matnlar (rasm dasturda chiziladi): {"title":"rasm sarlavhasi (≤40 belgi)","big":"katta matn: so'z, qoida yoki raqam (≤28 belgi)","sub":"izoh (≤90 belgi)","lines":["2-4 qisqa qator (≤60 belgi)"],"cta":"chaqiruv (≤36 belgi)","icon":"illyustratsiya nomi"}
+Har post: kanal uchun jonli, foydali, aniq. Bir postda bitta aniq g'oya. Umumiy gaplar va "ingliz tili muhim" kabi sayoz jumlalar yo'q.
+Emoji kam (1-3). Telegram HTML: faqat <b>, <i>. Oxirida ilovaga chaqiruv bo'lishi mumkin.
+"card" — rasm uchun qisqa matnlar (rasm dasturda chiziladi, dizaynni dastur tanlaydi):
+{"title":"kichik sarlavha (≤40 belgi)","big":"asosiy katta matn: so'z, ibora, qoida yoki raqam (≤28 belgi)","ipa":"agar big inglizcha so'z bo'lsa, britancha IPA, aks holda bo'sh","pos":"so'z turkumi o'zbekcha (ot, fe'l, sifat...) yoki bo'sh","sub":"tarjima yoki qisqa izoh (≤90 belgi)","lines":["2-4 qisqa qator: misol jumla, qoida yoki maslahat (≤60 belgi)"],"cta":"chaqiruv (≤36 belgi)","icon":"illyustratsiya nomi","mood":"calm|bold|playful|academic|warm"}
 "icon" uchun FAQAT shu ro'yxatdan mavzuga eng mos nomni tanla: ${[...POST_ICONS].join(" ")}
-"quiz" turida "poll": {"question":"...","options":["3-4 variant"],"correct":0,"explanation":"qisqa izoh"}
+"quiz" turida "poll": {"question":"...","options":["3-4 variant"],"correct":0,"explanation":"qisqa izoh"} — faqat bitta to'g'ri javob.
 Agar "word" bo'lsa, quyidagi bazadagi so'zlardan foydalan: ${words.map((w) => `${w.en}=${w.uz}`).join(", ")}.
 JSON: {"posts":[{"kind":"word|grammar|quiz|promo|motivation|tip","caption":"post matni (≤900 belgi)","card":{...},"poll":null|{...}}]}`,
     "Postlarni tayyorla.", 4000, 0.8);
+  if (!draft) return [];
+  // Muharrir: avval Gemini (kuchliroq), ishlamasa Groq. Natija yaroqsiz bo'lsa — qoralama qoladi.
+  const fixed = await groq(
+    `Sen WordDrop kanali bosh muharririsan. ${UZ}
+Quyidagi JSON dagi postlarni tekshir va tuzat:
+- inglizcha so'z, IPA, misol jumlalar grammatik va tabiiymi; tarjimalar to'g'ri, odatiy lug'aviy muqobilmi (sifatni ot bilan almashtirma);
+- o'zbekcha matn adabiy, tabiiy, imlosi to'g'ri (o', g', tutuq belgisi '), kirill harfi yo'q; tarjima hidi kelmasin;
+- viktorinada faqat bitta to'g'ri javob bor va "correct" uni ko'rsatadi; izoh to'g'ri;
+- card matnlari belgilangan uzunlikdan oshmasin; sayoz yoki umumiy gaplarni aniqroq qil.
+Tuzilma va maydonlarni o'zgartirma, postlar sonini saqla. Faqat tuzatilgan JSON ni qaytar.`,
+    JSON.stringify(draft), 6000, 0.2, { review: true });
+  const a = Array.isArray(fixed?.posts) && fixed.posts.length === (draft.posts?.length ?? 0) ? fixed : draft;
   const posts = (Array.isArray(a?.posts) ? a.posts : []).slice(0, count).map((p: any) => ({
     kind: clip(p?.kind, 20) || "tip",
     caption: clip(p?.caption, 1000).replace(/<(?!\/?(b|i)>)[^>]*>/g, ""),
-    card: { title: clip(p?.card?.title, 60), big: clip(p?.card?.big, 40), sub: clip(p?.card?.sub, 140), lines: (Array.isArray(p?.card?.lines) ? p.card.lines : []).slice(0, 4).map((x: unknown) => clip(x, 80)), cta: clip(p?.card?.cta, 50), icon: POST_ICONS.has(String(p?.card?.icon || "")) ? String(p.card.icon) : "" },
+    card: { title: clip(p?.card?.title, 60), big: clip(p?.card?.big, 40), ipa: clip(p?.card?.ipa, 40), pos: clip(p?.card?.pos, 20), mood: ["calm", "bold", "playful", "academic", "warm"].includes(String(p?.card?.mood)) ? String(p.card.mood) : "", sub: clip(p?.card?.sub, 140), lines: (Array.isArray(p?.card?.lines) ? p.card.lines : []).slice(0, 4).map((x: unknown) => clip(x, 80)), cta: clip(p?.card?.cta, 50), icon: POST_ICONS.has(String(p?.card?.icon || "")) ? String(p.card.icon) : "" },
     poll: p?.poll && p.poll.question && Array.isArray(p.poll.options) ? { question: clip(p.poll.question, 280), options: p.poll.options.slice(0, 4).map((x: unknown) => clip(x, 90)), correct: Number(p.poll.correct) || 0, explanation: clip(p.poll.explanation, 190) } : null,
   }));
   return posts;
