@@ -78,7 +78,7 @@ const show = nav.show;
 
 /* ───────── Groq (JSON) ───────── */
 async function groq(system: string, user: string, maxTokens = 600, temp = 0.6): Promise<any | null> {
-  for (const route of llmRoutes(["openai/gpt-oss-120b", "qwen/qwen3.8-27b", "openai/gpt-oss-20b", "meta-llama/llama-4-scout-17b-16e-instruct"])) {
+  for (const route of llmRoutes(["openai/gpt-oss-120b", "qwen/qwen3.8-27b", "openai/gpt-oss-20b"])) {
     const r = await llmCall(route, llmBody(route, { temp, max: maxTokens, json: true, messages: [{ role: "system", content: system }, { role: "user", content: user }] }), 60000);
     if (!r) continue;
     try {
@@ -422,7 +422,7 @@ async function streamTutor(m:any, system:string, question:string) {
     }
   }
   const format = "Tarjima so‘ralganda birinchi jumlada odatiy o‘zbekcha lug‘aviy muqobilni ayt. Ta’rifni va ko‘chma ma’noni faqat keyin, kerak bo‘lsa ber. Sifatni ot bilan almashtirma, sinonimlarni alohida ma’no deb ko‘paytirma. Stubborn odam yoki hayvon haqida o‘jar, qaysar; stubborn stain esa ketishi qiyin dog‘. Avval savolning bevosita javobini ber. Bir necha ma’no yoki variant bo‘lsa, 2–3 ustunli Markdown jadval tuz. Lug‘at jadvalida har bir alohida ma’noga bitta tabiiy inglizcha misol va uning o‘zbekcha tarjimasini ber. Bir ma’noni sinonimlar bilan alohida qatorlarda takrorlama. Masalan, turn down iborasida taklifni rad etish va ovoz yoki issiqlikni pasaytirish ikki asosiy qo‘llanish. Qoidaga kerak bo‘lsa qisqa izoh qo‘sh. Murakkab mavzularni sarlavhali bo‘limlarga ajrat. Oddiy javob uchun sun’iy jadval yoki majburiy mashq qo‘shma. Jadvalning har bir qatori | bilan boshlansin va tugasin. HTML yozma.";
-  for(const route of llmRoutes(["openai/gpt-oss-120b","qwen/qwen3.8-27b","openai/gpt-oss-20b","meta-llama/llama-4-scout-17b-16e-instruct"])){
+  for(const route of llmRoutes(["openai/gpt-oss-120b","qwen/qwen3.8-27b","openai/gpt-oss-20b"])){
     let answer:string;
     try{
       const res=await llmCall(route,llmBody(route,{stream:true,max:700,
@@ -1617,7 +1617,7 @@ Deno.serve(async (req) => {
     }
     if (action === "llm_check") {
       if (req.headers.get("x-cron-secret") !== (await kv("cron_secret"))) return json({ error: "forbidden" }, 403);
-      return json({ ok: true, models: await llmCheck(["openai/gpt-oss-120b", "qwen/qwen3.8-27b", "openai/gpt-oss-20b", "meta-llama/llama-4-scout-17b-16e-instruct"]) });
+      return json({ ok: true, models: await llmCheck(["openai/gpt-oss-120b", "qwen/qwen3.8-27b", "openai/gpt-oss-20b"]) });
     }
     if (action === "tg_login" || action === "tg_access") return await tgLogin(body);
     const user = await authUser(req);

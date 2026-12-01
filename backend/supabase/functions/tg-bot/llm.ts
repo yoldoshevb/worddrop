@@ -7,7 +7,7 @@
 
 const GROQ = Deno.env.get("GROQ_API_KEY") ?? "";
 const GEMINI = Deno.env.get("GEMINI_API_KEY") ?? "";
-const GEMINI_MODELS = (Deno.env.get("GEMINI_MODELS") ?? "gemini-2.5-flash-lite,gemini-2.5-flash")
+const GEMINI_MODELS = (Deno.env.get("GEMINI_MODELS") ?? "gemini-3.1-flash-lite,gemini-3.5-flash-lite")
   .split(",").map((s) => s.trim()).filter(Boolean);
 
 const GROQ_URL = "https://api.groq.com/openai/v1/chat/completions";
@@ -42,8 +42,9 @@ export function body(route: Route, base: { messages: unknown[]; max: number; tem
   if (base.json) b.response_format = { type: "json_object" };
   if (base.stream) b.stream = true;
   if (route.gemini) {
-    b.max_tokens = base.max;
-    b.reasoning_effort = "none";
+    // Gemini 3 modellari o'ylash tokenlarini ham max_tokens ichida sanaydi — zaxira qo'shamiz.
+    b.max_tokens = base.max + 1024;
+    b.reasoning_effort = "low";
   } else {
     b.max_completion_tokens = base.max;
     Object.assign(b, route.model.startsWith("qwen")
