@@ -45,4 +45,4 @@ jobs:
       # Bot Telegram webhook va cron'dan JWT'siz chaqiriladi (o'z maxfiy kaliti bilan tekshiradi),
       # shuning uchun --no-verify-jwt jonli sozlama bilan bir xil.
       - name: Deploy tg-bot
-        run: supabase functions deploy tg-bot --project-ref "$PROJECT_REF" --no-verify-jwt --use-api --workdir backend
+        run: supabase functions deploy tg-bot --project-ref "$PROJECT_REF" --no-verify-jwt --use-api --workdir backend --yes
