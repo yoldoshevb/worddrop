@@ -11,7 +11,7 @@ const GEMINI_MODELS = (Deno.env.get("GEMINI_MODELS") ?? "gemini-3.1-flash-lite,g
   .split(",").map((s) => s.trim()).filter(Boolean);
 
 /** Kanal postlarini tekshiruvchi kuchliroq Gemini modellari (bepul tarifda yo'q bo'lsa, keyingisi). */
-export const GEMINI_REVIEW = (Deno.env.get("GEMINI_REVIEW_MODELS") ?? "gemini-3.6-flash,gemini-3.5-flash,gemini-3.1-flash-lite")
+export const GEMINI_REVIEW = (Deno.env.get("GEMINI_REVIEW_MODELS") ?? "gemini-3.6-flash,gemini-3.5-flash-lite")
   .split(",").map((s) => s.trim()).filter(Boolean);
 
 const GROQ_URL = "https://api.groq.com/openai/v1/chat/completions";

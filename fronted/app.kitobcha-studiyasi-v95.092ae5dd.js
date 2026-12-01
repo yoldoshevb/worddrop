@@ -1118,6 +1118,31 @@ async function renderPost(kind, card, theme){
   return cv;
 }
 window.__wdRenderPost=renderPost;
+/* v95: post-art.v1.js — 9 kompozitsiya, 13 palitra, 9 shrift. Yuklanmasa eski renderPost ishlaydi. */
+let artP=null;
+function loadArt(){
+  if(window.WDPostArt) return Promise.resolve(window.WDPostArt);
+  if(!artP) artP=new Promise(res=>{ const sc=document.createElement('script'); sc.src='post-art.v1.js'; sc.onload=()=>res(window.WDPostArt||null); sc.onerror=()=>{ artP=null; res(null); }; document.head.appendChild(sc); });
+  return artP;
+}
+async function drawPost(d){
+  const A=await loadArt();
+  if(!A) return renderPost(d.kind,d.card,d.theme);
+  if(!d.style) d.style=A.auto(d.kind,d.card,Math.floor(Math.random()*1e9));
+  return A.render(d.kind,d.card,d.style,{poll:d.poll});
+}
+(function(){ if(document.getElementById('csArtCss')) return; const st=document.createElement('style'); st.id='csArtCss'; st.textContent=`
+.cs-shuf{border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:7px 14px;font:600 13.5px/1.2 Inter,system-ui,sans-serif;color:var(--i7);cursor:pointer}
+.cs-shuf:active{transform:scale(.97)}
+.cs-des summary span{font-weight:500;color:var(--i5)}
+.cs-sl{font-size:11.5px;font-weight:700;color:var(--i5);margin:12px 0 6px;text-transform:uppercase;letter-spacing:.05em}
+.cs-chips{display:flex;flex-wrap:wrap;gap:6px}
+.cs-chips button{border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:6px 12px;font-size:14px;color:var(--i7);cursor:pointer}
+.cs-chips button.on{background:var(--wd-ink);color:#fff;border-color:var(--wd-ink)}
+.cs-sw{display:flex;flex-wrap:wrap;gap:9px}
+.cs-sw button{border:none;background:none;padding:0;cursor:pointer}
+.cs-sw i{display:block;width:30px;height:30px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.14)}
+.cs-sw button.on i{box-shadow:0 0 0 2px var(--sur),0 0 0 4px var(--wd-ink)}`; document.head.appendChild(st); })();
 
 /* ==================== Kanal studiyasi (admin) ==================== */
 let CS={tab:'new',drafts:[],status:null,posts:[]};
@@ -1161,14 +1186,24 @@ function renderNew(){
 async function drawDrafts(){
   const box=document.getElementById('csDrafts'); if(!box) return;
   if(!CS.drafts.length){ box.innerHTML=''; return; }
+  const A=await loadArt(); if(A){ A.loadFonts(); CS.drafts.forEach(d=>{ if(!d.style) d.style=A.auto(d.kind,d.card,Math.floor(Math.random()*1e9)); }); }
+  const nm=(list,k)=>((list.find(x=>x[0]===k)||[])[1]||k);
   box.innerHTML=`<div class="cs-allrow"><b>${CS.drafts.length} ta qoralama</b><button class="rv-link" id="csAll">Hammasini rejalashtirish</button></div>`+CS.drafts.map((d,i)=>`
     <article class="cs-card" data-i="${i}">
       <div class="cs-img"><img alt="Post rasmi" data-img="${i}"></div>
-      <div class="cs-th">${Object.entries(PTHEMES).map(([k,t])=>`<button data-th="${k}" class="${d.theme===k?'on':''}" title="${t.n}"><i style="background:${t.bg}"></i></button>`).join('')}
+      ${A?`<div class="cs-th"><button class="cs-shuf" data-shuf>🎲 Boshqa dizayn</button>
         <label class="cs-noimg"><input type="checkbox" data-noimg ${d.noimg?'checked':''}> Rasmsiz</label></div>
+      <details class="cs-det cs-des" ${d._open?'open':''}><summary>Dizayn: <span>${esc([nm(A.LAYOUTS,d.style.layout),nm(A.PALETTES,d.style.palette),nm(A.FONTS,d.style.font)].join(' · '))}</span></summary>
+        <div class="cs-sl">Kompozitsiya</div><div class="cs-chips">${A.LAYOUTS.map(([k,n])=>`<button data-lay="${k}" class="${d.style.layout===k?'on':''}">${n}</button>`).join('')}</div>
+        <div class="cs-sl">Rang</div><div class="cs-sw">${A.PALETTES.map(([k,n,b,a])=>`<button data-pal="${k}" title="${n}" class="${d.style.palette===k?'on':''}"><i style="background:linear-gradient(135deg,${b} 58%,${a} 58%)"></i></button>`).join('')}</div>
+        <div class="cs-sl">Shrift</div><div class="cs-chips">${A.FONTS.map(([k,n,fam,w,fs])=>`<button data-font="${k}" class="${d.style.font===k?'on':''}" style="font-family:${fam.replace(/"/g,"'")},sans-serif;font-weight:${w};font-style:${fs||'normal'}">${n}</button>`).join('')}</div>
+      </details>`:`<div class="cs-th">${Object.entries(PTHEMES).map(([k,t])=>`<button data-th="${k}" class="${d.theme===k?'on':''}" title="${t.n}"><i style="background:${t.bg}"></i></button>`).join('')}
+        <label class="cs-noimg"><input type="checkbox" data-noimg ${d.noimg?'checked':''}> Rasmsiz</label></div>`}
       <details class="cs-det"><summary>Rasmdagi matn</summary>
         <input data-f="title" placeholder="Sarlavha" value="${esc(d.card.title)}">
         <input data-f="big" placeholder="Katta matn" value="${esc(d.card.big)}">
+        <input data-f="ipa" placeholder="Talaffuz (IPA), masalan /rɪˈzɪliənt/" value="${esc(d.card.ipa||'')}">
+        <input data-f="pos" placeholder="So'z turkumi (ot, fe'l, sifat…)" value="${esc(d.card.pos||'')}">
         <input data-f="sub" placeholder="Izoh" value="${esc(d.card.sub)}">
         <textarea data-f="lines" rows="3" placeholder="Qatorlar (har biri yangi qatorda)">${esc((d.card.lines||[]).join('\n'))}</textarea>
         <input data-f="cta" placeholder="Chaqiruv" value="${esc(d.card.cta)}">
@@ -1182,10 +1217,15 @@ async function drawDrafts(){
   // rasmlar
   for(let i=0;i<CS.drafts.length;i++){ const d=CS.drafts[i]; const img=box.querySelector(`[data-img="${i}"]`); if(!img) continue;
     if(d.noimg){ img.parentElement.classList.add('off'); continue; }
-    const cv=await renderPost(d.kind,d.card,d.theme); d._png=cv.toDataURL('image/png'); img.src=d._png; }
+    const cv=await drawPost(d); d._png=cv.toDataURL('image/png'); img.src=d._png; }
   box.querySelectorAll('.cs-card').forEach(card=>{
     const i=+card.dataset.i, d=CS.drafts[i];
     card.querySelectorAll('[data-th]').forEach(b=>b.onclick=()=>{ d.theme=b.dataset.th; drawDrafts(); });
+    const sh=card.querySelector('[data-shuf]'); if(sh) sh.onclick=async()=>{ const A=await loadArt(); if(A){ d.style=A.auto(d.kind,d.card,Math.floor(Math.random()*1e9)); drawDrafts(); } };
+    const des=card.querySelector('.cs-des'); if(des) des.ontoggle=()=>{ d._open=des.open; };
+    card.querySelectorAll('[data-lay]').forEach(b=>b.onclick=()=>{ d.style.layout=b.dataset.lay; d._open=true; drawDrafts(); });
+    card.querySelectorAll('[data-pal]').forEach(b=>b.onclick=()=>{ d.style.palette=b.dataset.pal; d._open=true; drawDrafts(); });
+    card.querySelectorAll('[data-font]').forEach(b=>b.onclick=()=>{ d.style.font=b.dataset.font; d._open=true; drawDrafts(); });
     card.querySelector('[data-noimg]').onchange=e=>{ d.noimg=e.target.checked; drawDrafts(); };
     card.querySelectorAll('[data-f]').forEach(inp=>inp.onchange=()=>{ const f=inp.dataset.f; d.card[f]= f==='lines'?inp.value.split('\n').map(s=>s.trim()).filter(Boolean):inp.value; drawDrafts(); });
     card.querySelector('[data-cap]').oninput=e=>{ d.caption=e.target.value; };
