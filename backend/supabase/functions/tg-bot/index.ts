@@ -6,6 +6,7 @@ import { scoreImage, type Row } from "./score-image.ts";
 import { scoreSpeaking } from "../ml-exam/ml.ts";
 import { groqJson } from "../ml-exam/examiner.ts";
 import { readCompletion, tutorMessage, translationTerm } from "./rich.ts";
+import { routes as llmRoutes, body as llmBody, call as llmCall } from "./llm.ts";
 import { TOPICS, lessonPrompt, wordPrompt, reviewPrompt, checkLesson, checkWord, lessonRich, lessonPlain, wordRich, wordPlain, type Practice } from "./channel.ts";
 // Supabase Edge Function: tg-bot  (WordDrop v99)
 // @WordDropUzBot — foydalanuvchilar bilan suhbat, kanal postlari va eslatmalar.
@@ -77,15 +78,10 @@ const show = nav.show;
 
 /* ───────── Groq (JSON) ───────── */
 async function groq(system: string, user: string, maxTokens = 600, temp = 0.6): Promise<any | null> {
-  if (!GROQ) return null;
-  for (const model of ["openai/gpt-oss-120b", "qwen/qwen3.8-27b", "openai/gpt-oss-20b"]) {
+  for (const route of llmRoutes(["openai/gpt-oss-120b", "qwen/qwen3.8-27b", "openai/gpt-oss-20b", "meta-llama/llama-4-scout-17b-16e-instruct"])) {
+    const r = await llmCall(route, llmBody(route, { temp, max: maxTokens, json: true, messages: [{ role: "system", content: system }, { role: "user", content: user }] }), 60000);
+    if (!r) continue;
     try {
-      const extra = model.startsWith("qwen") ? { reasoning_effort: "none", reasoning_format: "hidden" } : { include_reasoning: false, reasoning_effort: "low" };
-      const r = await fetch("https://api.groq.com/openai/v1/chat/completions", {
-        method: "POST", headers: { "Content-Type": "application/json", Authorization: `Bearer ${GROQ}` },
-        body: JSON.stringify({ model, temperature: temp, max_completion_tokens: maxTokens, response_format: { type: "json_object" }, ...extra, messages: [{ role: "system", content: system }, { role: "user", content: user }] }),
-      });
-      if (!r.ok) continue;
       const d = await r.json(); const raw = String(d?.choices?.[0]?.message?.content ?? "").replace(/```json|```/g, "");
       try { return JSON.parse(raw); } catch { const a = raw.indexOf("{"), b = raw.lastIndexOf("}"); if (a >= 0 && b > a) try { return JSON.parse(raw.slice(a, b + 1)); } catch { /* */ } }
     } catch { /* keyingi model */ }
@@ -426,19 +422,18 @@ async function streamTutor(m:any, system:string, question:string) {
     }
   }
   const format = "Tarjima so‘ralganda birinchi jumlada odatiy o‘zbekcha lug‘aviy muqobilni ayt. Ta’rifni va ko‘chma ma’noni faqat keyin, kerak bo‘lsa ber. Sifatni ot bilan almashtirma, sinonimlarni alohida ma’no deb ko‘paytirma. Stubborn odam yoki hayvon haqida o‘jar, qaysar; stubborn stain esa ketishi qiyin dog‘. Avval savolning bevosita javobini ber. Bir necha ma’no yoki variant bo‘lsa, 2–3 ustunli Markdown jadval tuz. Lug‘at jadvalida har bir alohida ma’noga bitta tabiiy inglizcha misol va uning o‘zbekcha tarjimasini ber. Bir ma’noni sinonimlar bilan alohida qatorlarda takrorlama. Masalan, turn down iborasida taklifni rad etish va ovoz yoki issiqlikni pasaytirish ikki asosiy qo‘llanish. Qoidaga kerak bo‘lsa qisqa izoh qo‘sh. Murakkab mavzularni sarlavhali bo‘limlarga ajrat. Oddiy javob uchun sun’iy jadval yoki majburiy mashq qo‘shma. Jadvalning har bir qatori | bilan boshlansin va tugasin. HTML yozma.";
-  for(const model of ["openai/gpt-oss-120b","openai/gpt-oss-20b"]){
+  for(const route of llmRoutes(["openai/gpt-oss-120b","qwen/qwen3.8-27b","openai/gpt-oss-20b","meta-llama/llama-4-scout-17b-16e-instruct"])){
     let answer:string;
     try{
-      const res=await fetch("https://api.groq.com/openai/v1/chat/completions",{method:"POST",signal:AbortSignal.timeout(35000),
-        headers:{"Content-Type":"application/json",Authorization:"Bearer "+GROQ},
-        body:JSON.stringify({model,stream:true,include_reasoning:false,reasoning_effort:"low",max_completion_tokens:700,
-          messages:[{role:"system",content:system+" "+format},{role:"user",content:question}]})});
-      if(!res.ok||!res.body){await res.body?.cancel();continue;}
+      const res=await llmCall(route,llmBody(route,{stream:true,max:700,
+          messages:[{role:"system",content:system+" "+format},{role:"user",content:question}]}),35000);
+      if(!res?.body)continue;
       answer=await readCompletion(res.body,async partial=>{
         const html=tutorMessage(partial,true).html;
         if(previewEnabled && html) previewEnabled=await draft(html);
       });
     }catch{continue;}
+    if(!answer?.trim())continue;
     const rendered=tutorMessage(answer);
     const r=await tg("sendRichMessage",{chat_id,...thread,rich_message:{html:rendered.html}});
     return r.ok || (await tg("sendMessage",{chat_id,...thread,text:rendered.text.slice(0,4096)})).ok;
