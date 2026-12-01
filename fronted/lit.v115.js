@@ -1,5 +1,5 @@
 /* =====================================================================
-   WordDrop v108 — «Adabiyot» rejimi
+   WordDrop v115 — «Adabiyot» rejimi (v115: shriftlar, ko'z himoyasi, ovozli o'qish, fokus, ekran o'chmasin)
    ---------------------------------------------------------------------
    Alohida fayl: ilova uni faqat Adabiyot ochilganda yuklaydi.
    Ma'lumot: Supabase wd_lit_works (katalog + mundarija) va
@@ -25,6 +25,9 @@ const isPro=()=>!!(window.__wdIsPro||S.canAll);
 
 /* ---------- ikonlar ---------- */
 const I={
+  play:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.4-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg>',
+  stop:'<svg viewBox="0 0 24 24" fill="currentColor"><rect x="6.5" y="6.5" width="11" height="11" rx="2"/></svg>',
+  eye:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>',
   warn:'<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg>',
   back:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>',
   x:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>',
@@ -60,7 +63,7 @@ function cover(w,size){
 }
 
 /* ---------- holat ---------- */
-const S={canAll:false,loading:true,el:null,stack:[],works:[],work:null,ch:null,chIdx:0,prog:ls(LS_P,{}),set:Object.assign({fs:19,theme:'auto',uz:false,font:'serif'},ls(LS_SET,{})),filter:'all',q:'',saveT:0,scrollT:0};
+const S={canAll:false,loading:true,el:null,stack:[],works:[],work:null,ch:null,chIdx:0,prog:ls(LS_P,{}),set:Object.assign({fs:19,theme:'auto',uz:false,font:'serif',lh:'m',wd:'m',al:'l',warm:0,dim:0,focus:false,rest:false,wake:false,rate:1},ls(LS_SET,{})),filter:'all',q:'',saveT:0,scrollT:0};
 function prog(id){ return S.prog[id]||(S.prog[id]={cur:0,pos:0,done:[],quiz:{},t:0}); }
 function saveProg(id,remote){
   const p=prog(id); p.t=Date.now(); lsSet(LS_P,S.prog);
@@ -84,7 +87,7 @@ function onPop(){ if(S.sheet){ closeSheet(); try{ history.pushState({wdlit:S.sta
   S.stack.pop(); if(!S.stack.length){ close(true); return; } render(); }
 function back(){ try{ history.back(); }catch(e){ onPop(); } }
 function render(){ const top=S.stack[S.stack.length-1]; if(!top) return; const [v,a]=top;
-  stopScrollTrack(); S.el.dataset.view=v;
+  stopScrollTrack(); stopExtras(); S.el.dataset.view=v;
   if(v==='lib') renderLib(); else if(v==='work') renderWork(a); else if(v==='read') renderRead(a.id,a.idx); }
 
 async function open(target){
@@ -103,7 +106,7 @@ async function open(target){
 }
 function close(fromPop){
   window.removeEventListener('popstate',onPop); document.removeEventListener('keydown',onKey);
-  stopScrollTrack(); closeSheet();
+  stopScrollTrack(); stopExtras(); closeSheet();
   if(S.el){ S.el.remove(); S.el=null; }
   if(!fromPop){ const n=S.stack.length; S.stack=[]; try{ if(n) history.go(-n); }catch(e){} }
   S.stack=[]; document.body.classList.remove('lit-open');
@@ -307,8 +310,8 @@ async function renderRead(id,idx){
   const sameChap=p.cur===idx; p.cur=idx; saveProg(id,true);
   S.el.innerHTML=`
   <div class="lt-top lr-top"><button class="lt-ib" data-back aria-label="Orqaga">${I.back}</button>
-    <b><small>${esc(w.title)}</small>${esc(c.title)}</b>
-    <span class="lr-acts"><button class="lt-ib${S.set.uz?' on':''}" data-uz aria-label="O'zbekcha tarjima" title="O'zbekcha tarjima">${I.tr}</button><button class="lt-ib" data-toc aria-label="Mundarija" title="Mundarija">${I.list}</button><button class="lt-ib" data-set aria-label="Ko'rinish" title="Ko'rinish">${I.aa}</button></span>
+    <b><small>${esc(w.title)}<em id="lrLeft"></em></small>${esc(c.title)}</b>
+    <span class="lr-acts">${TTS?`<button class="lt-ib" data-tts aria-label="Ovozli o'qish" title="Ovozli o'qish">${I.play}</button>`:''}<button class="lt-ib${S.set.uz?' on':''}" data-uz aria-label="O'zbekcha tarjima" title="O'zbekcha tarjima">${I.tr}</button><button class="lt-ib" data-toc aria-label="Mundarija" title="Mundarija">${I.list}</button><button class="lt-ib" data-set aria-label="Ko'rinish" title="Ko'rinish">${I.aa}</button></span>
     <i class="lr-prog"><i id="lrBar"></i></i></div>
   <div class="lt-sc lr-sc" id="ltSc"><div class="lr-wait"><span class="lt-spin"></span></div></div>`;
   const el=S.el;
@@ -316,6 +319,7 @@ async function renderRead(id,idx){
   $(el,'[data-uz]').onclick=()=>{ S.set.uz=!S.set.uz; lsSet(LS_SET,S.set); $(el,'[data-uz]').classList.toggle('on',S.set.uz); el.classList.toggle('uz-on',S.set.uz); if(S.set.uz) retrigger(); toast(S.set.uz?"Tarjima har xatboshi ostida ko'rinadi":"Tarjima yashirildi — kerakli xatboshini bosing"); };
   $(el,'[data-toc]').onclick=()=>tocSheet(w);
   $(el,'[data-set]').onclick=setSheet;
+  const tb=$(el,'[data-tts]'); if(tb) tb.onclick=()=>{ if(tts.on) ttsStop(); else ttsStart(); };
   el.classList.toggle('uz-on',S.set.uz);
   let body;
   try{ body=await fetchChap(id,idx); }catch(e){ body=undefined; }
@@ -327,10 +331,10 @@ async function renderRead(id,idx){
   const keys=glossKeys(body.gloss||[]);
   const qz=(p.quiz||{})[idx];
   const prev=w.toc[idx-1], next=w.toc[idx+1];
-  sc.innerHTML=`<article class="lr-art f-${S.set.font}" style="--fs:${S.set.fs}px">
+  sc.innerHTML=`<article class="${artCls()}" style="--fs:${S.set.fs}px">
     <header class="lr-hd"><span>${c.part?c.part+'-qism · ':''}${idx+1}-bob</span><h1>${esc(c.title)}</h1><p>${esc(c.title_uz)} · ${mins(c.words)} daqiqa</p></header>
     ${w.edition==='study'&&idx===0?`<p class="lr-ed">O'quv nashri: asar mazmuni WordDrop qayta hikoyasida, asl matn emas.</p>`:''}
-    <div class="lr-body">${(body.paras||[]).map((pp,i)=>`<div class="lr-p${pp.uz?'':' need'}" data-i="${i}"><p class="lr-en">${markup(pp.en||'',keys)}</p><p class="lr-uz">${pp.uz?esc(pp.uz):''}</p><button class="lr-pt" data-pt="${i}" aria-label="Tarjima">${I.tr}</button></div>`).join('')}</div>
+    <div class="lr-body">${(body.paras||[]).map((pp,i)=>`<div class="lr-p${pp.uz?'':' need'}" data-i="${i}"><p class="lr-en" lang="en">${markup(pp.en||'',keys)}</p><p class="lr-uz">${pp.uz?esc(pp.uz):''}</p><button class="lr-pt" data-pt="${i}" aria-label="Tarjima">${I.tr}</button></div>`).join('')}</div>
     <p class="lr-hint">So'zni bosing — tarjimasi chiqadi. Belgilangan so'zlar bob lug'atida.</p>
     ${body.recap_uz?`<section class="lr-box"><h2>Qisqacha</h2><p>${esc(body.recap_uz)}</p></section>`:''}
     ${(body.gloss||[]).length?`<section class="lr-box"><div class="lr-bh"><h2>Bob lug'ati</h2><button class="lt-ghost sm" data-addall>${I.plus} Hammasini Takrorimga</button></div>
@@ -368,7 +372,7 @@ async function renderRead(id,idx){
   watchTr(sc,id,idx);
   // joyni tiklash va kuzatish
   const pos=sameChap?p.pos:0;
-  requestAnimationFrame(()=>{ if(pos>0.02) sc.scrollTop=pos*(sc.scrollHeight-sc.clientHeight); trackScroll(sc,id); });
+  requestAnimationFrame(()=>{ if(pos>0.02) sc.scrollTop=pos*(sc.scrollHeight-sc.clientHeight); trackScroll(sc,id); startExtras(sc,c.words||0); });
 }
 function sentenceOf(span){ const t=span.closest('.lr-en'); if(!t) return ''; const all=t.textContent, w=span.textContent;
   const parts=all.split(/(?<=[.!?])\s+/); return parts.find(s=>s.includes(w))||''; }
@@ -377,6 +381,7 @@ let scrollEl=null, scrollFn=null;
 function trackScroll(sc,id){ stopScrollTrack(); scrollEl=sc;
   scrollFn=()=>{ const max=sc.scrollHeight-sc.clientHeight; const r=max>0?sc.scrollTop/max:1;
     const bar=S.el&&$(S.el,'#lrBar'); if(bar) bar.style.width=(r*100).toFixed(1)+'%';
+    const lf=S.el&&$(S.el,'#lrLeft'); if(lf&&S.chWords){ const m=Math.ceil(S.chWords*(1-r)/200); lf.textContent=r>0.97?' · tugadi':` · ~${m} daq`; }
     clearTimeout(S.scrollT); S.scrollT=setTimeout(()=>{ const p=prog(id); p.pos=r; if(r>0.97) markDone(id,S.chIdx); else saveProg(id,false); },400); };
   sc.addEventListener('scroll',scrollFn,{passive:true}); scrollFn(); }
 function stopScrollTrack(){ if(scrollEl&&scrollFn) scrollEl.removeEventListener('scroll',scrollFn); scrollEl=null; scrollFn=null; }
@@ -457,20 +462,95 @@ function tocSheet(w){
     return `<button class="lw-ch${done.has(c.idx)?' done':''}${lk?' lk':''}${c.idx===S.chIdx?' cur':''}" data-ch="${c.idx}"><i class="lw-n">${done.has(c.idx)?I.check:c.idx+1}</i><span><b>${esc(c.title)}</b><small>${esc(c.title_uz)}</small></span>${lk?`<em class="lw-lk">${I.lock}</em>`:''}</button>`; }).join('')}</div>`,
     sh=>$$(sh,'[data-ch]').forEach(b=>b.onclick=()=>{ closeSheet(); goChap(+b.dataset.ch); }));
 }
+const FONTS=[['serif','Kitob','Literata'],['garamond','Klassik','EB Garamond'],['merri','Gazeta','Merriweather'],['source','Zamonaviy','Source Serif 4'],['sans','Oddiy','Inter'],['atkinson',"Oson o'qish",'Atkinson Hyperlegible']];
+const FONT_URL={garamond:'EB+Garamond:ital,wght@0,400;0,500;1,400',merri:'Merriweather:ital,wght@0,300;0,400;1,300',source:'Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;1,8..60,400',atkinson:'Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400'};
+function loadFont(k){ if(!FONT_URL[k]||document.getElementById('ltF-'+k)) return; const l=document.createElement('link'); l.id='ltF-'+k; l.rel='stylesheet'; l.href='https://fonts.googleapis.com/css2?family='+FONT_URL[k]+'&display=swap'; document.head.appendChild(l); }
+function artCls(){ const s=S.set; loadFont(s.font); return `lr-art f-${s.font} lh-${s.lh} wd-${s.wd} al-${s.al}${s.focus?' focus-on':''}`; }
+function applyArt(){ const a=S.el&&$(S.el,'.lr-art'); if(a) a.className=artCls(); }
 function setSheet(){
   const s=S.set;
+  const seg=(key,opts)=>`<div class="ls-seg">${opts.map(([k,l])=>`<button data-k="${key}" data-v="${k}" class="${String(s[key])===String(k)?'on':''}">${l}</button>`).join('')}</div>`;
+  const tg=(key,label,sub,ok=true)=>ok?`<label class="ls-tg"><span><b>${label}</b><small>${sub}</small></span><input type="checkbox" data-t="${key}" ${s[key]?'checked':''}><i></i></label>`:'';
+  FONTS.forEach(f=>loadFont(f[0]));
   sheet(`<h3 class="ls-h">Ko'rinish</h3>
+    <h4 class="ls-sub">Matn</h4>
     <div class="ls-set"><span>Matn o'lchami</span><div class="ls-fs"><button data-fs="-1" aria-label="Kichikroq">A</button><b id="lsFs">${s.fs}</b><button data-fs="1" aria-label="Kattaroq">A</button></div></div>
-    <div class="ls-set"><span>Shrift</span><div class="ls-seg">${[['serif','Kitob'],['sans','Oddiy']].map(([k,l])=>`<button data-font="${k}" class="${s.font===k?'on':''}">${l}</button>`).join('')}</div></div>
-    <div class="ls-set"><span>Fon</span><div class="ls-th">${[['auto','Ilova'],['light','Oq'],['paper',"Qog'oz"],['night','Tun']].map(([k,l])=>`<button data-th="${k}" class="t-${k}${s.theme===k?' on':''}"><i></i>${l}</button>`).join('')}</div></div>
-    <div class="ls-set"><span>Tarjima</span><div class="ls-seg">${[[false,'Bosganda'],[true,'Doim']].map(([k,l])=>`<button data-uzm="${k}" class="${s.uz===k?'on':''}">${l}</button>`).join('')}</div></div>`, sh=>{
-    const art=()=>S.el&&$(S.el,'.lr-art');
-    $$(sh,'[data-fs]').forEach(b=>b.onclick=()=>{ s.fs=Math.max(15,Math.min(26,s.fs+(+b.dataset.fs))); $(sh,'#lsFs').textContent=s.fs; const a=art(); if(a) a.style.setProperty('--fs',s.fs+'px'); lsSet(LS_SET,s); });
-    $$(sh,'[data-font]').forEach(b=>b.onclick=()=>{ s.font=b.dataset.font; $$(sh,'[data-font]').forEach(x=>x.classList.toggle('on',x===b)); const a=art(); if(a){ a.classList.remove('f-serif','f-sans'); a.classList.add('f-'+s.font); } lsSet(LS_SET,s); });
-    $$(sh,'[data-th]').forEach(b=>b.onclick=()=>{ s.theme=b.dataset.th; $$(sh,'[data-th]').forEach(x=>x.classList.toggle('on',x===b)); applyTheme(); lsSet(LS_SET,s); });
-    $$(sh,'[data-uzm]').forEach(b=>b.onclick=()=>{ s.uz=b.dataset.uzm==='true'; $$(sh,'[data-uzm]').forEach(x=>x.classList.toggle('on',x===b)); S.el.classList.toggle('uz-on',s.uz); if(s.uz) retrigger(); const u=$(S.el,'[data-uz]'); if(u) u.classList.toggle('on',s.uz); lsSet(LS_SET,s); });
+    <div class="ls-fonts">${FONTS.map(([k,l,f])=>`<button data-font="${k}" class="${s.font===k?'on':''}"><b style="font-family:'${f}',serif">Aa</b><span>${l}</span></button>`).join('')}</div>
+    <div class="ls-set"><span>Qatorlar oralig'i</span>${seg('lh',[['s','Zich'],['m',"O'rta"],['l','Keng']])}</div>
+    <div class="ls-set"><span>Matn kengligi</span>${seg('wd',[['s','Tor'],['m',"O'rta"],['l','Keng']])}</div>
+    <div class="ls-set"><span>Tekislash</span>${seg('al',[['l','Chapdan'],['j','Tekis']])}</div>
+    <h4 class="ls-sub">Fon va ko'z himoyasi</h4>
+    <div class="ls-th">${[['auto','Ilova'],['light','Oq'],['paper',"Qog'oz"],['eye',"Ko'z"],['night','Tun'],['black','Qora']].map(([k,l])=>`<button data-th="${k}" class="t-${k}${s.theme===k?' on':''}"><i></i>${l}</button>`).join('')}</div>
+    <div class="ls-rg"><span><b>Iliq nur</b><small>Ko'k nurni kamaytiradi — kechqurun o'qish uchun</small></span><input type="range" min="0" max="100" step="5" value="${s.warm}" data-r="warm" aria-label="Iliq nur"></div>
+    <div class="ls-rg"><span><b>Xiralashtirish</b><small>Qorong'ida ekran yorqinligini pasaytiradi</small></span><input type="range" min="0" max="60" step="5" value="${s.dim}" data-r="dim" aria-label="Xiralashtirish"></div>
+    ${tg('rest',"Ko'zga dam eslatmasi","Har 20 daqiqada 20 soniya uzoqqa qarashni eslatadi (20-20-20)")}
+    <h4 class="ls-sub">Qo'shimcha</h4>
+    <div class="ls-set"><span>Tarjima</span><div class="ls-seg">${[[false,'Bosganda'],[true,'Doim']].map(([k,l])=>`<button data-uzm="${k}" class="${s.uz===k?'on':''}">${l}</button>`).join('')}</div></div>
+    ${tg('focus','Fokus rejimi',"O'qilayotgan xatboshidan boshqalari xiralashadi")}
+    ${tg('wake',"Ekran o'chmasin","O'qish davomida ekran qorayib qolmaydi",'wakeLock' in navigator)}
+    ${TTS?`<div class="ls-set"><span>Ovozli o'qish tezligi</span>${seg('rate',[['0.8','0.8×'],['1','1×'],['1.2','1.2×']])}</div>`:''}`, sh=>{
+    const save=()=>lsSet(LS_SET,s);
+    $$(sh,'[data-fs]').forEach(b=>b.onclick=()=>{ s.fs=Math.max(14,Math.min(28,s.fs+(+b.dataset.fs))); $(sh,'#lsFs').textContent=s.fs; const a=S.el&&$(S.el,'.lr-art'); if(a) a.style.setProperty('--fs',s.fs+'px'); save(); });
+    $$(sh,'[data-font]').forEach(b=>b.onclick=()=>{ s.font=b.dataset.font; $$(sh,'[data-font]').forEach(x=>x.classList.toggle('on',x===b)); applyArt(); save(); });
+    $$(sh,'[data-k]').forEach(b=>b.onclick=()=>{ const k=b.dataset.k; s[k]=k==='rate'?+b.dataset.v:b.dataset.v; $$(sh,`[data-k="${k}"]`).forEach(x=>x.classList.toggle('on',x===b)); applyArt(); save(); });
+    $$(sh,'[data-th]').forEach(b=>b.onclick=()=>{ s.theme=b.dataset.th; $$(sh,'[data-th]').forEach(x=>x.classList.toggle('on',x===b)); applyTheme(); save(); });
+    $$(sh,'[data-r]').forEach(r=>r.oninput=()=>{ s[r.dataset.r]=+r.value; applyFilter(); save(); });
+    $$(sh,'[data-t]').forEach(c=>c.onchange=()=>{ s[c.dataset.t]=c.checked; save(); applyArt();
+      if(c.dataset.t==='wake') s.wake?wakeOn():wakeOff();
+      if(c.dataset.t==='rest') s.rest?restStart():restStop();
+      if(c.dataset.t==='focus') focusWatch(); });
+    $$(sh,'[data-uzm]').forEach(b=>b.onclick=()=>{ s.uz=b.dataset.uzm==='true'; $$(sh,'[data-uzm]').forEach(x=>x.classList.toggle('on',x===b)); S.el.classList.toggle('uz-on',s.uz); if(s.uz) retrigger(); const u=$(S.el,'[data-uz]'); if(u) u.classList.toggle('on',s.uz); save(); });
   });
 }
+
+/* ---------- ko'z himoyasi: iliq nur va xiralashtirish ---------- */
+function applyFilter(){ if(!S.el) return; let f=$(S.el,'.lr-filter');
+  if(!f){ f=document.createElement('div'); f.className='lr-filter'; f.setAttribute('aria-hidden','true'); S.el.appendChild(f); }
+  f.style.setProperty('--warm',(S.set.warm/100*0.32).toFixed(3)); f.style.setProperty('--dim',(S.set.dim/100).toFixed(2)); f.hidden=!S.set.warm&&!S.set.dim; }
+
+/* ---------- ovozli o'qish (brauzer nutqi, inglizcha) ---------- */
+const TTS='speechSynthesis' in window && 'SpeechSynthesisUtterance' in window;
+const tts={on:false,i:0,voice:null};
+function ttsVoice(){ if(tts.voice) return tts.voice; const v=speechSynthesis.getVoices().filter(x=>/^en[-_]/i.test(x.lang));
+  tts.voice=v.find(x=>/en[-_]GB/i.test(x.lang)&&/natural|google|daniel|serena/i.test(x.name))||v.find(x=>/en[-_]GB/i.test(x.lang))||v.find(x=>/en[-_]US/i.test(x.lang))||v[0]||null; return tts.voice; }
+function ttsBtn(){ const b=S.el&&$(S.el,'[data-tts]'); if(b){ b.innerHTML=tts.on?I.stop:I.play; b.classList.toggle('on',tts.on); b.title=tts.on?"To'xtatish":"Ovozli o'qish"; } }
+function ttsStart(){ const sc=S.el&&$(S.el,'#ltSc'); if(!sc) return; const ps=$$(sc,'.lr-p');
+  if(!ps.length) return; const top=sc.getBoundingClientRect().top+60;
+  tts.i=Math.max(0,ps.findIndex(p=>p.getBoundingClientRect().bottom>top)); tts.on=true; ttsBtn(); ttsNext(); }
+function ttsNext(){ if(!tts.on||!S.el) return; const ps=$$(S.el,'#ltSc .lr-p'); const p=ps[tts.i];
+  $$(S.el,'.lr-p.speak').forEach(x=>x.classList.remove('speak'));
+  if(!p){ ttsStop(); toast("Bob oxirigacha o'qildi"); return; }
+  p.classList.add('speak'); p.scrollIntoView({block:'center',behavior:'smooth'});
+  const u=new SpeechSynthesisUtterance($(p,'.lr-en').textContent); const v=ttsVoice(); if(v) u.voice=v; u.lang=v?v.lang:'en-GB'; u.rate=+S.set.rate||1;
+  u.onend=()=>{ if(!tts.on) return; tts.i++; ttsNext(); }; u.onerror=()=>{ if(tts.on){ tts.i++; setTimeout(ttsNext,150); } };
+  speechSynthesis.cancel(); speechSynthesis.speak(u); }
+function ttsStop(){ tts.on=false; try{ speechSynthesis.cancel(); }catch(e){} if(S.el) $$(S.el,'.lr-p.speak').forEach(x=>x.classList.remove('speak')); ttsBtn(); }
+if(TTS) try{ speechSynthesis.onvoiceschanged=()=>{ tts.voice=null; }; }catch(e){}
+
+/* ---------- fokus rejimi ---------- */
+let focusObs=null;
+function focusWatch(){ if(focusObs){ focusObs.disconnect(); focusObs=null; } const sc=S.el&&$(S.el,'#ltSc'); if(!sc||!S.set.focus||!('IntersectionObserver' in window)) return;
+  focusObs=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('cur',e.isIntersecting)),{root:sc,rootMargin:'-42% 0px -42% 0px'});
+  $$(sc,'.lr-p').forEach(p=>focusObs.observe(p)); }
+
+/* ---------- ekran o'chmasin ---------- */
+let wakeLock=null;
+async function wakeOn(){ if(!S.set.wake||!('wakeLock' in navigator)||wakeLock) return; try{ wakeLock=await navigator.wakeLock.request('screen'); wakeLock.addEventListener('release',()=>{ wakeLock=null; }); }catch(e){} }
+function wakeOff(){ try{ wakeLock&&wakeLock.release(); }catch(e){} wakeLock=null; }
+document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==='visible'&&S.el&&$(S.el,'#ltSc .lr-art')) wakeOn(); });
+
+/* ---------- ko'zga dam (20-20-20) ---------- */
+let restT=0, restSec=0;
+function restStart(){ restStop(); if(!S.set.rest) return; restT=setInterval(()=>{ if(document.visibilityState!=='visible'||!S.el||S.sheet) return; restSec++; if(restSec>=20*60){ restSec=0; restCard(); } },1000); }
+function restStop(){ clearInterval(restT); restT=0; }
+function restCard(){ if(!S.el) return; const d=document.createElement('div'); d.className='lr-rest'; let n=20;
+  d.innerHTML=`<div><span class="lr-rest-i">${I.eye}</span><b>Ko'zingizga dam bering</b><p>20 soniya davomida kamida 6 metr uzoqdagi narsaga qarang.</p><em>${n}</em><button class="lt-ghost sm">O'tkazib yuborish</button></div>`;
+  S.el.appendChild(d); const em=$(d,'em'); const t=setInterval(()=>{ n--; em.textContent=n; if(n<=0){ clearInterval(t); em.textContent='✓'; setTimeout(()=>d.remove(),900); } },1000);
+  $(d,'button').onclick=()=>{ clearInterval(t); d.remove(); }; }
+
+/* ---------- boshqaruv ---------- */
+function startExtras(sc,words){ S.chWords=words; applyFilter(); focusWatch(); if(S.set.wake) wakeOn(); if(S.set.rest&&!restT) restStart(); if(sc&&sc.dispatchEvent) sc.dispatchEvent(new Event('scroll')); }
+function stopExtras(){ if(TTS&&tts.on) ttsStop(); if(focusObs){ focusObs.disconnect(); focusObs=null; } wakeOff(); restStop(); restSec=0; }
 function finishSheet(w){
   const p=prog(w.id); const qs=Object.values(p.quiz||{}); const ok=qs.reduce((a,b)=>a+b,0);
   sheet(`<div class="ls-lock">${cover(w,'s')}<h3>«${esc(w.title)}» tugadi</h3>
@@ -478,7 +558,7 @@ function finishSheet(w){
     <button class="lt-cta" data-lib>Kitob javoniga qaytish</button></div>`, sh=>{ $(sh,'[data-lib]').onclick=()=>{ closeSheet(); while(S.stack.length>1){ S.stack.pop(); try{ history.back(); }catch(e){} } }; });
 }
 function applyTheme(){ if(!S.el) return; let t=S.set.theme; if(t==='auto') t=document.body.classList.contains('dark')?'night':'light';
-  S.el.classList.remove('th-light','th-paper','th-night'); S.el.classList.add('th-'+t); }
+  S.el.classList.remove('th-light','th-paper','th-night','th-eye','th-black'); S.el.classList.add('th-'+t); applyFilter(); }
 
 /* =====================================================================
    USLUBLAR
@@ -491,6 +571,8 @@ function css(){
   --bg:#F4F4F1;--sur:#FFFFFF;--ink:#191A1C;--mut:#6B6E73;--line:#E3E3DE;--acc:#2F6FED;--accs:rgba(47,111,237,.1);--hl:rgba(242,179,61,.28);--uzc:#4C5A6A;
   background:var(--bg);color:var(--ink)}
 .ltz.th-paper{--bg:#F3EBDD;--sur:#FBF6EC;--ink:#2B241B;--mut:#7A6D5B;--line:#E2D6C2;--hl:rgba(200,64,43,.16);--uzc:#6A5A45}
+.ltz.th-eye{--bg:#CCE3C8;--sur:#D9EBD5;--ink:#1F2B1E;--mut:#56664F;--line:#B5CDB0;--acc:#2F6B3A;--accs:rgba(47,107,58,.12);--hl:rgba(196,140,40,.24);--uzc:#3F5240}
+.ltz.th-black{--bg:#000;--sur:#0B0B0C;--ink:#D9D6CF;--mut:#8A8F98;--line:#1E2024;--acc:#7EA6FF;--accs:rgba(126,166,255,.14);--hl:rgba(242,179,61,.2);--uzc:#9AA6B4}
 .ltz.th-night{--bg:#121417;--sur:#1A1D21;--ink:#E7E4DD;--mut:#9095A0;--line:#2A2E34;--acc:#7EA6FF;--accs:rgba(126,166,255,.14);--hl:rgba(242,179,61,.22);--uzc:#A9B4C2}
 .ltz button{font-family:inherit;color:inherit;cursor:pointer}
 .lt-top{flex:0 0 auto;display:flex;align-items:center;gap:8px;padding:calc(8px + env(safe-area-inset-top)) 10px 8px;background:var(--bg);border-bottom:1px solid var(--line);position:relative;z-index:2}
@@ -651,8 +733,27 @@ function css(){
 .lr-hd p{margin:0;color:var(--mut);font-size:14px}
 .lr-ed{font-size:13px;color:var(--mut);border-left:3px solid var(--hl);padding:2px 0 2px 10px;margin:-10px 0 22px}
 .lr-body{font-size:var(--fs)}
-.f-serif .lr-en{font-family:'Literata',Georgia,serif;line-height:1.72}
-.f-sans .lr-en{font-family:'Inter',system-ui,sans-serif;line-height:1.66}
+.lr-en{line-height:calc(var(--flh,1.7) * var(--lhk,1))}
+.f-serif .lr-en{font-family:'Literata',Georgia,serif;--flh:1.72}
+.f-sans .lr-en{font-family:'Inter',system-ui,sans-serif;--flh:1.66}
+.f-garamond .lr-en{font-family:'EB Garamond',Georgia,serif;--flh:1.68;font-size:1.08em}
+.f-merri .lr-en{font-family:'Merriweather',Georgia,serif;--flh:1.78;font-size:.94em}
+.f-source .lr-en{font-family:'Source Serif 4',Georgia,serif;--flh:1.7}
+.f-atkinson .lr-en{font-family:'Atkinson Hyperlegible',system-ui,sans-serif;--flh:1.7;letter-spacing:.01em}
+.lh-s{--lhk:.9}.lh-m{--lhk:1}.lh-l{--lhk:1.16}
+.lr-art.wd-s{max-width:560px}.lr-art.wd-l{max-width:820px}
+.al-j .lr-en{text-align:justify}
+.focus-on .lr-p{opacity:.32;transition:opacity .35s}.focus-on .lr-p.cur,.focus-on .lr-p.speak,.focus-on .lr-p.show{opacity:1}
+.lr-p.speak{background:var(--accs);border-radius:10px;box-shadow:0 0 0 8px var(--accs)}
+.lr-top b small em{font-style:normal;font-weight:600;opacity:.85}
+.lr-filter{position:absolute;inset:0;z-index:4;pointer-events:none;background:rgba(255,140,30,var(--warm,0));mix-blend-mode:multiply}
+.lr-filter::after{content:"";position:absolute;inset:0;background:rgba(0,0,0,var(--dim,0))}
+.lr-rest{position:absolute;inset:0;z-index:6;display:grid;place-items:center;background:rgba(10,12,16,.45);animation:lrIn .25s}
+.lr-rest>div{width:min(340px,88%);background:var(--sur);color:var(--ink);border-radius:22px;padding:22px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:6px}
+.lr-rest b{font-size:18px}.lr-rest p{margin:0;color:var(--mut);font-size:14px;line-height:1.5}
+.lr-rest em{font-style:normal;font-size:44px;font-weight:800;font-variant-numeric:tabular-nums;color:var(--acc);margin:6px 0}
+.lr-rest-i{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;background:var(--accs);color:var(--acc)}.lr-rest-i svg{width:26px;height:26px}
+@keyframes lrIn{from{opacity:0}}
 .lr-p{position:relative;margin:0 0 1.1em}
 .lr-en{margin:0;font-size:1em;hyphens:auto;-webkit-hyphens:auto}
 .lr-w{cursor:pointer;border-radius:3px}
@@ -715,10 +816,25 @@ function css(){
 .ls-seg{display:flex;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:3px}
 .ls-seg button{border:0;background:transparent;border-radius:9px;padding:7px 12px;font-size:13.5px;font-weight:600}
 .ls-seg button.on{background:var(--sur);box-shadow:0 1px 3px rgba(0,0,0,.15)}
-.ls-th{display:flex;gap:6px}
+.ls-th{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;padding:4px 0 10px}
+.ls-sub{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin:18px 0 4px}
+.ls-fonts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:6px 0 12px}
+.ls-fonts button{border:1px solid var(--line);background:var(--bg);border-radius:14px;padding:10px 6px;display:flex;flex-direction:column;align-items:center;gap:2px}
+.ls-fonts b{font-size:26px;font-weight:500;line-height:1.1}.ls-fonts span{font-size:12px;font-weight:600;color:var(--mut)}
+.ls-fonts button.on{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc)}.ls-fonts button.on span{color:var(--acc)}
+.ls-rg{display:flex;flex-direction:column;gap:8px;padding:12px 0;border-top:1px solid var(--line)}
+.ls-rg span,.ls-tg span{display:flex;flex-direction:column;gap:2px}.ls-rg b,.ls-tg b{font-size:14.5px}.ls-rg small,.ls-tg small{font-size:12.5px;color:var(--mut)}
+.ls-rg input{width:100%;accent-color:var(--acc)}
+.ls-tg{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 0;border-top:1px solid var(--line);cursor:pointer}
+.ls-tg input{position:absolute;opacity:0;width:0;height:0}
+.ls-tg i{flex:0 0 auto;width:44px;height:26px;border-radius:99px;background:var(--line);position:relative;transition:background .2s}
+.ls-tg i::after{content:"";position:absolute;left:3px;top:3px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform .2s}
+.ls-tg input:checked+i{background:var(--acc)}.ls-tg input:checked+i::after{transform:translateX(18px)}
+.ls-tg input:focus-visible+i{outline:2px solid var(--acc);outline-offset:2px}
+@media (max-width:420px){.ls-th{grid-template-columns:repeat(3,1fr)}}
 .ls-th button{border:1px solid var(--line);background:transparent;border-radius:12px;padding:6px 8px;font-size:12px;font-weight:600;display:flex;flex-direction:column;align-items:center;gap:4px;min-width:54px}
 .ls-th button i{width:26px;height:26px;border-radius:50%;border:1px solid rgba(0,0,0,.15)}
-.ls-th .t-auto i{background:linear-gradient(135deg,#fff 50%,#1A1D21 50%)}.ls-th .t-light i{background:#fff}.ls-th .t-paper i{background:#F3EBDD}.ls-th .t-night i{background:#1A1D21}
+.ls-th .t-auto i{background:linear-gradient(135deg,#fff 50%,#1A1D21 50%)}.ls-th .t-light i{background:#fff}.ls-th .t-paper i{background:#F3EBDD}.ls-th .t-night i{background:#1A1D21}.ls-th .t-eye i{background:#CCE3C8}.ls-th .t-black i{background:#000}
 .ls-th button.on{border-color:var(--acc);color:var(--acc)}
 @media (max-width:820px){ .lr-pt{position:static;display:inline-grid;width:auto;height:auto;padding:4px 0;opacity:.6;margin-top:2px} .lr-pt::after{content:'Tarjima';font-size:12.5px;font-weight:600;margin-left:5px} .lr-pt{grid-auto-flow:column;align-items:center} }
 @media (max-width:560px){
