@@ -15,11 +15,11 @@
  "free_chapters": 1,
  "published": true,
  "cover": {
-  "bg": "#1D2A44",
-  "ink": "#F3EAD7",
-  "accent": "#E8613C",
+  "bg": "#5B3A22",
+  "ink": "#F1ECD2",
+  "accent": "#B01E2C",
   "motif": "none",
-  "img": "/lit-covers/schopenhauer-art-of-controversy.v1.webp"
+  "img": "/lit-covers/schopenhauer-art-of-controversy.v2.webp"
  },
  "meta": {
   "title_uz": "Bahsda yengish san'ati",
