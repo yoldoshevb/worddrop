@@ -69,3 +69,26 @@ export async function call(route: Route, payload: Record<string, unknown>, timeo
   }
   return null;
 }
+
+/** Har bir modelga bitta qisqa so'rov: kalitlar va limitlarni tekshirish uchun. */
+export async function check(groqModels: string[]) {
+  const out: Record<string, string> = {};
+  for (const route of routes(groqModels)) {
+    const t = Date.now();
+    try {
+      const r = await fetch(route.url, {
+        method: "POST", signal: AbortSignal.timeout(25000),
+        headers: { "Content-Type": "application/json", Authorization: `Bearer ${route.key}` },
+        body: JSON.stringify(body(route, { max: 20, messages: [{ role: "user", content: "Reply with: ok" }] })),
+      });
+      const txt = await r.text();
+      let reply = "";
+      try { reply = String(JSON.parse(txt)?.choices?.[0]?.message?.content ?? "").trim().slice(0, 20); } catch { /* */ }
+      out[route.name] = r.ok ? `ok ${Date.now() - t}ms "${reply}"` : `${r.status} ${txt.slice(0, 160)}`;
+    } catch (e) {
+      out[route.name] = "error " + String(e).slice(0, 120);
+    }
+  }
+  if (!GEMINI) out.gemini = "GEMINI_API_KEY topilmadi";
+  return out;
+}

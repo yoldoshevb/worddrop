@@ -6,7 +6,7 @@ import { scoreImage, type Row } from "./score-image.ts";
 import { scoreSpeaking } from "../ml-exam/ml.ts";
 import { groqJson } from "../ml-exam/examiner.ts";
 import { readCompletion, tutorMessage, translationTerm } from "./rich.ts";
-import { routes as llmRoutes, body as llmBody, call as llmCall } from "./llm.ts";
+import { routes as llmRoutes, body as llmBody, call as llmCall, check as llmCheck } from "./llm.ts";
 import { TOPICS, lessonPrompt, wordPrompt, reviewPrompt, checkLesson, checkWord, lessonRich, lessonPlain, wordRich, wordPlain, type Practice } from "./channel.ts";
 // Supabase Edge Function: tg-bot  (WordDrop v99)
 // @WordDropUzBot — foydalanuvchilar bilan suhbat, kanal postlari va eslatmalar.
@@ -1614,6 +1614,10 @@ Deno.serve(async (req) => {
     if (action === "cron") {
       if (req.headers.get("x-cron-secret") !== (await kv("cron_secret"))) return json({ error: "forbidden" }, 403);
       return json({ ok: true, ...(await cron()) });
+    }
+    if (action === "llm_check") {
+      if (req.headers.get("x-cron-secret") !== (await kv("cron_secret"))) return json({ error: "forbidden" }, 403);
+      return json({ ok: true, models: await llmCheck(["openai/gpt-oss-120b", "qwen/qwen3.8-27b", "openai/gpt-oss-20b", "meta-llama/llama-4-scout-17b-16e-instruct"]) });
     }
     if (action === "tg_login" || action === "tg_access") return await tgLogin(body);
     const user = await authUser(req);
