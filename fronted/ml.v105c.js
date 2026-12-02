@@ -442,10 +442,11 @@ function close(fromPop){ window.removeEventListener('popstate',onPop); stopAudio
 async function refresh(){
   const signed=!!(await token());
   S.access=signed?await mlApi({mode:'ml_access'},20000):{signed:false};
-  if(S.access.__error) S.access={signed,admin:false,pro:false,free_left:0};
+  if(S.access.__error) S.access={signed,admin:false,pro:false,free_left:0,__error:true};
   S.tests=[]; S.attempts=[];
   if(signed){
-    try{ const {data}=await sb().from('wd_ml_tests').select('id,title,status,created_at,uses,audio').order('created_at',{ascending:false}).limit(60); S.tests=data||[]; }catch(e){}
+    S.loadErr=false;
+    try{ const {data,error}=await sb().from('wd_ml_tests').select('id,title,status,created_at,uses,audio').order('created_at',{ascending:false}).limit(60); if(error) throw error; S.tests=data||[]; }catch(e){ S.loadErr=true; console.warn('[ml] tests',e); }
     try{ const {data}=await sb().from('wd_ml_attempts').select('id,test_id,mode,scores,created_at').order('created_at',{ascending:false}).limit(30); S.attempts=data||[]; }catch(e){}
   }
 }
@@ -526,7 +527,7 @@ async function startNew(mode,testId){
     testId=j.test_id; limited=true;
     S.access={...A,free_left:0,claim:{test_id:j.test_id,mode}};
   }
-  const T=testId?await loadTest(testId):await pickTest(); if(!T){ toast("Imtihon varianti topilmadi"); return; }
+  const T=testId?await loadTest(testId):await pickTest(); if(!T){ toast(S.loadErr||S.access.__error?"Server bilan aloqa yo'q — internetni (yoki VPN'ni) tekshirib, sahifani yangilang":"Imtihon varianti topilmadi"); if(S.loadErr) refresh().then(()=>{ if(S.el) renderLobby(); }); return; }
   const secs=mode==='full'?['listening','reading','writing','speaking']:[mode];
   const u=await uid();
   const r={id:'r'+Date.now(),testId:T.id,title:T.title,mode,secs,sec:secs[0],cand:'WD-'+String(u||'000000').replace(/-/g,'').slice(-6).toUpperCase(),ans:{listening:{},reading:{},writing:{t11:'',t12:'',t2:''}},deadline:{},scores:{},detail:{limited}};
