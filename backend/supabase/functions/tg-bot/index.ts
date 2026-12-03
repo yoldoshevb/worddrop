@@ -18,6 +18,7 @@ import { TOPICS, lessonPrompt, wordPrompt, reviewPrompt, checkLesson, checkWord,
 //   4) Admin (JWT + admins ro'yxati) — body {action: status | setup | posts | post_save | post_delete | post_send | plan | autopilot | test
 //        | bot_cfg | bot_cfg_set | groups | group_get | group_set | person_set | group_learn | group_import | group_forget | group_leave}
 //   5) Telegram Mini App — body {action: tg_login, init} (initData imzosi bot kaliti bilan tekshiriladi)
+//   6) Saytda Telegram orqali kirish — body {action: tgw_start | tgw_poll}: bir martalik so'rov, botda raqamni tanlab tasdiqlash
 //
 // v96: guruhlarda "aqlli" Drop (guruh muhiti va a'zolar haqida xotira, hazil darajasi, rejimlar),
 //      botdagi /admin boshqaruv paneli, ovozli xabarlar (Groq Whisper), Telegram ichida ilova.
@@ -499,6 +500,7 @@ async function onUpdate(u: any) {
 
   if (text.startsWith("/start")) {
     const code = text.split(/\s+/)[1];
+    if (code && /^wl_[A-Za-z0-9_-]{20,40}$/.test(code)) return tgwOpen(chat, m.from, code.slice(3));
     if (code && /^[A-Za-z0-9_-]{6,40}$/.test(code)) {
       const { data: c } = await db.from("wd_tg_codes").select("*").eq("code", code).maybeSingle();
       if (c && !c.used_at && Date.now() - Date.parse(c.created_at) < 30 * 60_000) {
@@ -541,6 +543,7 @@ ${s ? `O'quvchi: ${s.name || "—"}, XP ${s.xp}, seriya ${s.streak} kun, zaif so
 async function onCallback(cq: any) {
   const chatId = cq.message?.chat?.id; const data = String(cq.data || "");
   if (data.startsWith("A")) return adminCb(cq);
+  if (data.startsWith("wl:")) { if (cq.id) tg("answerCallbackQuery", { callback_query_id: cq.id }); return tgwChoice(cq); }
   if (cq.id && !data.startsWith("a:")) tg("answerCallbackQuery", { callback_query_id: cq.id });
   if (!chatId) return;
   if (cq.message?.chat?.type !== "private") return groupCb(cq);
@@ -1143,11 +1146,9 @@ async function verifyInit(init: string): Promise<any | null> {
   if (Date.now() / 1000 - Number(p.get("auth_date") || 0) > 86400) return null;
   try { return JSON.parse(p.get("user") || "null"); } catch { return null; }
 }
-async function tgLogin(body: any) {
-  const u = await verifyInit(String(body.init || ""));
-  if (!u?.id) return json({ error: "Telegram ma'lumoti tasdiqlanmadi" }, 401);
-  if(await blockedTelegram(u.id)) return json({code:"WD_BLOCKED",error:"Bu hisob bilan hozir WordDrop’ga kirish imkoni yo‘q."},403);
-  if(body.action==="tg_access") return json({ok:true});
+/* Telegram foydalanuvchisi uchun Supabase kirishi: ulangan hisob bo'lsa o'sha, bo'lmasa yangi hisob.
+   Natija — bir martalik token_hash (brauzer sb.auth.verifyOtp({token_hash, type:"magiclink"}) bilan sessiya oladi). */
+async function sessionForTg(u: { id: number; first_name?: string; last_name?: string; username?: string }) {
   const { data: chat } = await db.from("wd_tg_chats").select("user_id").eq("chat_id", u.id).maybeSingle();
   let uid: string | null = chat?.user_id ?? null; let email = "";
   if (uid) {
@@ -1159,13 +1160,91 @@ async function tgLogin(body: any) {
     await db.auth.admin.createUser({ email, email_confirm: true, user_metadata: { tg_id: u.id, name: [u.first_name, u.last_name].filter(Boolean).join(" "), via: "telegram" } });
   }
   const { data: link, error } = await db.auth.admin.generateLink({ type: "magiclink", email });
-  if (error || !link?.properties?.hashed_token) return json({ error: "Kirish havolasi yaratilmadi" }, 500);
+  if (error || !link?.properties?.hashed_token) return null;
   uid = link.user?.id ?? uid;
   if (uid && !chat?.user_id) {
     await db.from("wd_tg_chats").update({ user_id: null }).eq("user_id", uid);
     await db.from("wd_tg_chats").upsert({ chat_id: u.id, user_id: uid, username: u.username ?? null, first_name: u.first_name ?? null });
   }
-  return json({ token_hash: link.properties.hashed_token, tg_id: u.id, name: u.first_name ?? "", fresh: !chat?.user_id });
+  return { token_hash: link.properties.hashed_token, tg_id: u.id, name: u.first_name ?? "", fresh: !chat?.user_id };
+}
+async function tgLogin(body: any) {
+  const u = await verifyInit(String(body.init || ""));
+  if (!u?.id) return json({ error: "Telegram ma'lumoti tasdiqlanmadi" }, 401);
+  if(await blockedTelegram(u.id)) return json({code:"WD_BLOCKED",error:"Bu hisob bilan hozir WordDrop’ga kirish imkoni yo‘q."},403);
+  if(body.action==="tg_access") return json({ok:true});
+  const r = await sessionForTg(u);
+  return r ? json(r) : json({ error: "Kirish havolasi yaratilmadi" }, 500);
+}
+
+/* ═════════════════ SAYTDA TELEGRAM ORQALI KIRISH ═════════════════
+   1) Sayt tgw_start chaqiradi → bir martalik token va 2 xonali raqam (10 daqiqa amal qiladi).
+   2) Foydalanuvchi t.me/<bot>?start=wl_<token> ni ochadi; bot uchta raqam ko'rsatadi.
+      Saytdagi raqamni tanlasa — tasdiqlanadi; xato tanlasa yoki «Bu men emasman» bossa — so'rov bekor bo'ladi
+      (kimdir begona havolani yuborgan bo'lsa, u raqamni bilmaydi).
+   3) Sayt tgw_poll bilan kutadi; tasdiqlangach bir marta token_hash oladi. */
+const TGW_TTL = 10 * 60_000;
+const tgwFresh = (row: any) => row && Date.now() - Date.parse(row.created_at) < TGW_TTL;
+async function tgwStart(req: Request, body: any) {
+  await db.from("wd_tg_web_login").delete().lt("created_at", new Date(Date.now() - 3600_000).toISOString());
+  const ip = (req.headers.get("cf-connecting-ip") || req.headers.get("x-forwarded-for") || "").split(",")[0].trim().slice(0, 60);
+  if (ip) {
+    const { count } = await db.from("wd_tg_web_login").select("token", { count: "exact", head: true }).eq("ip", ip).gt("created_at", new Date(Date.now() - TGW_TTL).toISOString());
+    if ((count ?? 0) >= 12) return json({ error: "Juda ko'p urinish. Bir necha daqiqadan keyin qayta urinib ko'ring." }, 429);
+  }
+  const raw = crypto.getRandomValues(new Uint8Array(24));
+  const token = btoa(String.fromCharCode(...raw)).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+  const code = String(10 + (crypto.getRandomValues(new Uint32Array(1))[0] % 90));
+  const ua = clip(String(body.ua || req.headers.get("user-agent") || ""), 300);
+  const { error } = await db.from("wd_tg_web_login").insert({ token, code, ua, ip: ip || null, origin: clip(String(req.headers.get("origin") || ""), 120) });
+  if (error) return json({ error: "So'rov yaratilmadi" }, 500);
+  const me = await tg("getMe", {});
+  const bot = me?.result?.username || "WordDropUzBot";
+  return json({ token, code, bot, url: `https://t.me/${bot}?start=wl_${token}`, ttl: TGW_TTL / 1000 });
+}
+async function tgwPoll(body: any) {
+  const token = String(body.token || "");
+  if (!/^[A-Za-z0-9_-]{20,40}$/.test(token)) return json({ status: "expired" });
+  const { data: row } = await db.from("wd_tg_web_login").select("*").eq("token", token).maybeSingle();
+  if (!row || (!tgwFresh(row) && row.status !== "used")) return json({ status: "expired" });
+  if (row.status !== "approved") return json({ status: row.status });
+  const { data: took } = await db.from("wd_tg_web_login").update({ status: "used", used_at: new Date().toISOString() }).eq("token", token).eq("status", "approved").select("tg_id, tg_user").maybeSingle();
+  if (!took) return json({ status: "used" });
+  if (await blockedTelegram(Number(took.tg_id))) return json({ status: "blocked", code: "WD_BLOCKED", error: "Bu hisob bilan hozir WordDrop’ga kirish imkoni yo‘q." }, 403);
+  const r = await sessionForTg({ id: Number(took.tg_id), ...(took.tg_user || {}) });
+  return r ? json({ status: "ok", ...r }) : json({ status: "error", error: "Kirish havolasi yaratilmadi" }, 500);
+}
+function uaShort(ua: string) {
+  if (!ua) return "noma'lum qurilma";
+  const os = /iPhone|iPad/.test(ua) ? "iPhone/iPad" : /Android/.test(ua) ? "Android" : /Windows/.test(ua) ? "Windows" : /Mac OS X|Macintosh/.test(ua) ? "Mac" : /Linux/.test(ua) ? "Linux" : "qurilma";
+  const br = /Edg\//.test(ua) ? "Edge" : /OPR\/|Opera/.test(ua) ? "Opera" : /YaBrowser/.test(ua) ? "Yandex" : /Firefox\//.test(ua) ? "Firefox" : /Chrome\//.test(ua) ? "Chrome" : /Safari\//.test(ua) ? "Safari" : "brauzer";
+  return `${br}, ${os}`;
+}
+async function tgwOpen(chat: any, from: any, token: string) {
+  const { data: row } = await db.from("wd_tg_web_login").select("*").eq("token", token).maybeSingle();
+  if (!row || !tgwFresh(row) || row.status !== "pending") return send(chat.chat_id, "Bu kirish so'rovi eskirgan yoki allaqachon ishlatilgan. Saytda <b>Telegram orqali kirish</b> tugmasini qaytadan bosing.");
+  const real = Number(row.code), opts = new Set<number>([real]);
+  while (opts.size < 3) opts.add(10 + (crypto.getRandomValues(new Uint32Array(1))[0] % 90));
+  const btns = [...opts].sort(() => Math.random() - 0.5).map((n) => ({ text: String(n), callback_data: `wl:${n}:${token}` }));
+  const mins = Math.max(1, Math.ceil((TGW_TTL - (Date.now() - Date.parse(row.created_at))) / 60000));
+  return send(chat.chat_id, `🔐 <b>WordDrop saytiga kirish</b>\n\nSaytda ko'rinib turgan <b>raqamni</b> tanlang — shundan keyin sayt o'zi kiradi.\n\nQurilma: <b>${esc(uaShort(row.ua || ""))}</b>\nAmal qiladi: yana ${mins} daqiqa\n\n<i>Saytda hozir o'zingiz «Telegram orqali kirish» tugmasini bosmagan bo'lsangiz, hech narsani tanlamang va «Bu men emasman»ni bosing — havolani sizga boshqa odam yuborgan bo'lishi mumkin.</i>`,
+    { reply_markup: { inline_keyboard: [btns, [{ text: "Bu men emasman", callback_data: `wl:x:${token}` }]] } });
+}
+async function tgwChoice(cq: any) {
+  const m = /^wl:(x|\d{2}):([A-Za-z0-9_-]{20,40})$/.exec(String(cq.data || ""));
+  const chatId = cq.message?.chat?.id, msgId = cq.message?.message_id;
+  const done = (text: string) => tg("editMessageText", { chat_id: chatId, message_id: msgId, text, parse_mode: "HTML" });
+  if (!m || cq.message?.chat?.type !== "private" || cq.from?.id !== chatId) return;
+  const token = m[2];
+  const { data: row } = await db.from("wd_tg_web_login").select("*").eq("token", token).maybeSingle();
+  if (!row || !tgwFresh(row) || row.status !== "pending") return done("Bu kirish so'rovi eskirgan yoki allaqachon ishlatilgan.");
+  if (m[1] === "x") { await db.from("wd_tg_web_login").update({ status: "denied" }).eq("token", token).eq("status", "pending"); return done("🚫 So'rov rad etildi. Hisobingizga hech kim kirmadi."); }
+  if (m[1] !== row.code) { await db.from("wd_tg_web_login").update({ status: "denied" }).eq("token", token).eq("status", "pending"); return done("Raqam mos kelmadi, xavfsizlik uchun bu so'rov bekor qilindi.\n\nSaytda <b>Telegram orqali kirish</b> tugmasini qaytadan bosing."); }
+  if (await blockedTelegram(cq.from.id)) { await db.from("wd_tg_web_login").update({ status: "blocked" }).eq("token", token); return done("Bu hisob bilan hozir WordDrop’ga kirish imkoni yo‘q."); }
+  const u = cq.from;
+  const { data: ok } = await db.from("wd_tg_web_login").update({ status: "approved", tg_id: u.id, tg_user: { first_name: u.first_name ?? null, last_name: u.last_name ?? null, username: u.username ?? null }, approved_at: new Date().toISOString() }).eq("token", token).eq("status", "pending").select("token").maybeSingle();
+  if (!ok) return done("Bu kirish so'rovi allaqachon ishlatilgan.");
+  return done(`✅ <b>Tasdiqlandi${u.first_name ? ", " + esc(u.first_name) : ""}!</b>\n\nBrauzerga qayting — WordDrop o'zi kiradi.`);
 }
 
 /* ═════════════════ ILOVA: BOT BOSHQARUVI API (admin) ═════════════════ */
@@ -1638,6 +1717,8 @@ Deno.serve(async (req) => {
       return json({ ok: true, models: await llmCheck(["openai/gpt-oss-120b", "qwen/qwen3.8-27b", "openai/gpt-oss-20b"]) });
     }
     if (action === "tg_login" || action === "tg_access") return await tgLogin(body);
+    if (action === "tgw_start") return await tgwStart(req, body);
+    if (action === "tgw_poll") return await tgwPoll(body);
     const user = await authUser(req);
     if (!user) return json({ error: "Avval WordDrop hisobingizga kiring" }, 401);
 

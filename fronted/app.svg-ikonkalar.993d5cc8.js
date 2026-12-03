@@ -1537,6 +1537,7 @@ function showWelcome(){
           <div class="wc-perk" style="--c:#8B5CF6"><div class="ic">${I.sword}</div><b>Liga va duel</b><span>Do'stlar bilan bellashing</span></div>
         </div>
         <div class="wc-stack">
+          ${window.__wdInTelegram?'':`<button class="wc-btn wdtg-b" id="wcTg" type="button">${window.__wdTgLogo||''}<span>Telegram orqali kirish</span></button>`}
           <button class="wc-btn goo" id="wcGoogle" type="button">${(typeof GOOGLE_LOGO_SVG!=='undefined')?GOOGLE_LOGO_SVG:''}<span>Google bilan davom etish</span></button>
           <button class="wc-btn pri" id="wcEmail" type="button">${I.mail}<span>Email bilan ro'yxatdan o'tish</span></button>
         </div>
@@ -1573,7 +1574,8 @@ function showWelcome(){
         <button class="wc-forgot" id="wcForgot" type="button" hidden>Parolni unutdingizmi?</button>
         <button class="wc-btn pri" id="wcGo" type="button"><span>Hisob yaratish</span></button>
         <div class="wc-or">yoki</div>
-        <button class="wc-btn goo" id="wcGoogle2" type="button">${(typeof GOOGLE_LOGO_SVG!=='undefined')?GOOGLE_LOGO_SVG:''}<span>Google bilan</span></button>
+        ${window.__wdInTelegram?'':`<button class="wc-btn wdtg-b" id="wcTg2" type="button">${window.__wdTgLogo||''}<span>Telegram bilan</span></button>`}
+        <button class="wc-btn goo" id="wcGoogle2" type="button" style="margin-top:10px">${(typeof GOOGLE_LOGO_SVG!=='undefined')?GOOGLE_LOGO_SVG:''}<span>Google bilan</span></button>
         <p class="wc-legal">Davom etish orqali <a href="terms.html" target="_blank" rel="noopener">Foydalanish shartlari</a> va <a href="privacy.html" target="_blank" rel="noopener">Maxfiylik siyosati</a>ga rozilik bildirasiz.</p>
       </div></section>
 
@@ -1679,6 +1681,8 @@ function showWelcome(){
       if(noteEl===note) setNote('err',escapeHtml(msg)); else { noteEl.className='wc-note err'; noteEl.innerHTML=I.warn+`<div>${escapeHtml(msg)}</div>`; requestAnimationFrame(fit); }
     }
   };
+  const tgGo=()=>{ if(window.__wdTgLogin) window.__wdTgLogin({onDone:()=>{ try{ close(); }catch(_){} }}); };
+  ['wcTg','wcTg2'].forEach(id=>{ const b=$(id); if(b) b.addEventListener('click',tgGo); });
   $('wcGoogle').addEventListener('click',e=>google(e.currentTarget,$('wcNoteIntro')));
   $('wcGoogle2').addEventListener('click',e=>google(e.currentTarget,note));
 
@@ -1922,6 +1926,7 @@ function openAuthSheet(mode){
 
       ${showOAuth ? `
       <div class="auth-oauth">
+        ${window.__wdInTelegram?'':`<button class="auth-gbtn wdtg-b" id="auTg" type="button">${window.__wdTgLogo||''}<span>Telegram orqali kirish</span></button>`}
         <button class="auth-gbtn" id="auGoogle" type="button">
           ${GOOGLE_LOGO_SVG}
           <span>${T.gCta}</span>
@@ -2121,6 +2126,9 @@ function openAuthSheet(mode){
       }
     }
   };
+
+  // === Telegram orqali kirish ===
+  { const tb=$('#auTg'); if(tb) tb.addEventListener('click',()=>{ clearAllErrs(); if(window.__wdTgLogin) window.__wdTgLogin({onDone:()=>{ try{ closeSheet(); }catch(_){} }}); }); }
 
   // === Google OAuth ===
   if(gbtn) gbtn.addEventListener('click', async ()=>{
