@@ -4097,7 +4097,7 @@ function renderHome(){
         <div class="ib-txt">
           <div class="ib-kicker">Yangi · Reading &amp; Writing + Math</div>
           <div class="ib-title">SAT tayyorgarlik</div>
-          <div class="ib-sub">200 so'z · 12 qoida · 27 matematika darsi · grafik kalkulyator</div>
+          <div class="ib-sub">200 so'z · 12 qoida · 28 matematika darsi · grafik kalkulyator</div>
         </div>
       </button>
       <button class="ielts-banner lit-banner" id="litBanner">

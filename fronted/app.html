@@ -1090,7 +1090,7 @@ window.__wdOpenPro=openPro;
 
 </script>
 
-<script src="app.1-boshi.b50e56b5.js"></script>
+<script src="app.1-boshi.a4e5a830.js"></script>
 
 <script src="app.2-shablonlar.6052af76.js"></script>
 
@@ -2750,7 +2750,7 @@ try{
 (function(){
   let p=null;
   function load(){ if(window.WDSAT) return Promise.resolve(); if(p) return p;
-    p=new Promise((res,rej)=>{ const s=document.createElement('script'); s.src='sat.v4.js'; s.async=true; s.onload=()=>res(); s.onerror=()=>{ p=null; rej(); }; document.head.appendChild(s); }); return p; }
+    p=new Promise((res,rej)=>{ const s=document.createElement('script'); s.src='sat.v5.js'; s.async=true; s.onload=()=>res(); s.onerror=()=>{ p=null; rej(); }; document.head.appendChild(s); }); return p; }
   window.__wdOpenSAT=async function(o){ try{ await load(); window.WDSAT.open(o||{}); }catch(e){ try{ showToast("SAT bo'limi yuklanmadi. Internetni tekshiring.",IC.info); }catch(_){} } };
   window.addEventListener('load',()=>{ if(location.hash==='#sat') setTimeout(()=>window.__wdOpenSAT(),1200); });
 })();
