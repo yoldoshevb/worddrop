@@ -1,4 +1,4 @@
-/* WordDrop — SAT tayyorgarlik (v1): Reading & Writing uchun so'zlar va Writing qoidalari.
+/* WordDrop — SAT tayyorgarlik (v2): Reading & Writing uchun so'zlar va Writing qoidalari.
    window.WDSAT.open({tab:'words'|'rules'}). Kontent: sat/words.v1.json, sat/rules.v1.json.
    Holat localStorage'da (wd_sat_v1): so'zlar Leitner qutilari bilan takrorlanadi, qoidalar bo'yicha eng yaxshi natija. */
 (function () {
@@ -118,7 +118,7 @@ body.dark .sat-good{background:rgba(31,174,107,.16)!important;color:#5BE0A0!impo
 body.dark .sat-opt.ok{background:rgba(31,174,107,.14)}
 body.dark .sat-opt.no{background:rgba(232,55,74,.14)}
 .sat-why{margin-top:12px;padding:14px;border-radius:14px;background:var(--b0,#F4F7FF);font-size:14.5px;line-height:1.5}
-.sat-why b{display:block;margin-bottom:4px}
+.sat-why>b{display:block;margin-bottom:4px}
 .sat-next{position:sticky;bottom:0;padding-top:12px;background:linear-gradient(transparent,var(--bg,#F6F7FB) 30%)}
 .sat-next .sat-btn{width:100%;padding:15px}
 .sat-res{text-align:center;padding:26px 10px}
@@ -137,7 +137,52 @@ body.dark .sat-pt .v{background:rgba(31,174,107,.14);color:#6EE7B0}
 .sat-sc-badge{font:800 13px/1 var(--font,Inter);padding:6px 9px;border-radius:999px;background:var(--b0,#F1F4FA);color:var(--i7,#374151);white-space:nowrap}
 .sat-sc-badge.full{background:#E7F7EF;color:#0F7A47}
 .sat-note{font-size:11.5px;color:var(--i5,#6B7280);line-height:1.5;text-align:center;margin:26px 6px 0}
-.sat-empty{text-align:center;color:var(--i5,#6B7280);padding:20px;font-size:14px}`;
+.sat-empty{text-align:center;color:var(--i5,#6B7280);padding:20px;font-size:14px}
+.sat-chips{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 12px}
+.sat-chips span{font-size:12px;font-weight:600;padding:5px 9px;border-radius:999px;background:rgba(255,255,255,.12)}
+.sat-cont{width:100%;display:flex;align-items:center;gap:12px;text-align:left;border:1.5px solid var(--me,#2F6FED);background:var(--sur,#fff);color:inherit;border-radius:18px;padding:14px 16px;margin-bottom:4px;cursor:pointer;font:inherit}
+.sat-cont>div{flex:1;min-width:0}
+.sat-cont .k{font-size:11px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:var(--me,#2F6FED)}
+.sat-cont .t{font:800 17px/1.25 var(--disp,Inter);margin:3px 0 2px;letter-spacing:-.2px}
+.sat-cont .s{font-size:13px;color:var(--i5,#6B7280)}
+.sat-cont.done{border-color:var(--ok,#1FAE6B);cursor:default}
+.sat-cont.done .k{color:var(--ok,#1FAE6B)}
+.sat-go{font:800 20px/1 var(--font,Inter);color:var(--me,#2F6FED)}
+.sat-sethead{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:2px 2px 14px}
+.sat-sethead .k{font-size:11px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:var(--i5,#6B7280)}
+.sat-sethead .t{font:800 17px/1.2 var(--disp,Inter)}
+.sat-item{margin-bottom:8px}
+.sat-item .sat-row{margin-bottom:0;cursor:pointer}
+.sat-item .p{font-weight:500;color:var(--i5,#6B7280);font-size:12.5px}
+.sat-det{display:none;margin:-6px 0 0;padding:16px 14px 12px;border:1px solid var(--line,#E5E9F2);border-top:none;border-radius:0 0 14px 14px;background:var(--sur,#fff);font-size:14.5px;line-height:1.5}
+.sat-item.open .sat-row{border-radius:14px 14px 0 0}
+.sat-item.open .sat-det{display:block}
+.sat-det .ipa{color:var(--i5,#6B7280);font-size:13px;margin-bottom:4px}
+.sat-det .def{color:var(--i7,#374151);margin-bottom:8px}
+.sat-det .ex{padding:10px 12px;border-left:3px solid var(--me,#2F6FED);background:var(--b0,#F4F7FF);border-radius:0 10px 10px 0}
+.sat-det .ex b{color:var(--me,#2F6FED)}
+.sat-score{font-weight:700;color:var(--ok,#1FAE6B)}
+.sat-mini{border:none;background:var(--b0,#F1F4FA);color:inherit;border-radius:10px;width:34px;height:34px;display:inline-grid;place-items:center;vertical-align:middle;cursor:pointer;margin-left:6px}
+.sat-q .head.uzh{font-size:23px}
+.sat-opt:disabled{cursor:default;opacity:1}
+.sat-why.good{background:#E7F7EF}
+.sat-why.bad{background:#FFF4E5}
+body.dark .sat-why.good{background:rgba(31,174,107,.12)}
+body.dark .sat-why.bad{background:rgba(245,158,11,.12)}
+.sat-why .wd{font-weight:800}
+.sat-why .df{color:var(--i5,#6B7280);font-size:13.5px;margin-top:4px}
+.sat-why .exx{margin-top:8px;font-size:14px}
+.sat-why .exx b{color:var(--me,#2F6FED)}
+.sat-kbd{display:none;text-align:center;font-size:12px;color:var(--i5,#6B7280);margin-top:14px}
+@media(hover:hover) and (pointer:fine){.sat-kbd{display:block}}
+.sat-res .tone{font:800 15px/1 var(--font,Inter);color:var(--me,#2F6FED);margin-bottom:10px}
+.sat-res .n span{font-size:28px;color:var(--i5,#6B7280)}
+.sat-bar.big{height:10px;max-width:320px;margin:14px auto 0}
+.sat-miss{text-align:left;background:var(--sur,#fff);border:1px solid var(--line,#E5E9F2);border-radius:16px;padding:12px 14px;margin:0 0 14px}
+.sat-miss .h{font-size:11.5px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:#E8374A;margin-bottom:6px}
+.sat-miss .r{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-top:1px solid var(--line,#E5E9F2);font-size:14px}
+.sat-miss .r:first-of-type{border-top:none}
+.sat-miss .r span{color:var(--i5,#6B7280);text-align:right}`;
 
   const IC = {
     back: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>',
@@ -165,15 +210,22 @@ body.dark .sat-pt .v{background:rgba(31,174,107,.14);color:#6EE7B0}
     $(S.el, '#satTitle').textContent = title;
     $(S.el, '#satTabs').style.display = tabs ? '' : 'none';
     $$(S.el, '[data-tab]').forEach((b) => b.classList.toggle('on', b.dataset.tab === S.tab));
+    S.keys = null;
     $(S.el, '#satW').innerHTML = html; $(S.el, '#satSc').scrollTop = 0;
     return $(S.el, '#satW');
   }
   function push(fn) { S.atHome = false; S.stack.push(fn); fn(); }
   function back() { try { speechSynthesis.cancel(); } catch (e) {} S.stack.pop(); const f = S.stack[S.stack.length - 1]; if (f) f(); else if (S.atHome) close(); else home(); }
   function onPop() { if (S.el) close(true); }
+  function onKey(e) {
+    if (!S.el || e.ctrlKey || e.metaKey || e.altKey || /input|textarea|select/i.test((e.target && e.target.tagName) || '')) return;
+    if (e.key === 'Escape') { e.preventDefault(); back(); return; }
+    if (S.keys) S.keys(e);
+  }
   function close(fromPop) {
     try { speechSynthesis.cancel(); } catch (e) {}
     window.removeEventListener('popstate', onPop);
+    document.removeEventListener('keydown', onKey);
     if (S.el) { const el = S.el; el.classList.remove('on'); setTimeout(() => el.remove(), 260); S.el = null; }
     if (!fromPop) { try { if (location.hash === '#sat') history.back(); } catch (e) {} }
     try { window.renderAll && window.renderAll(); } catch (e) {}
@@ -182,18 +234,32 @@ body.dark .sat-pt .v{background:rgba(31,174,107,.14);color:#6EE7B0}
 
   /* ───────── bosh sahifalar ───────── */
   function home() { S.stack = []; S.atHome = true; S.tab === 'rules' ? rulesHome() : wordsHome(); }
+  function streak() {
+    let n = 0; const d = new Date();
+    if (!S.st.days[d.toISOString().slice(0, 10)]) d.setDate(d.getDate() - 1);   // bugun hali mashq qilinmagan bo'lsa, kechadan sanaymiz
+    while (S.st.days[d.toISOString().slice(0, 10)]) { n++; d.setDate(d.getDate() - 1); }
+    return n;
+  }
   function wordsHome() {
     const all = allWords(), n = all.length, lw = all.filter((x) => learned(x.w)).length, dueN = all.filter((x) => due(x.w)).length, seen = all.filter((x) => ws(x.w).b > 0).length;
-    const C = 2 * Math.PI * 36, pct = n ? lw / n : 0;
+    const C = 2 * Math.PI * 36, pct = n ? lw / n : 0, st = streak();
+    const nx = S.words.sets.findIndex((s) => s.w.some((x) => !learned(x[0])));
+    const nxL = nx >= 0 ? S.words.sets[nx].w.filter((x) => learned(x[0])).length : 0;
     const w = view('SAT tayyorgarlik', `
       <div class="sat-hero"><div class="sat-ring"><svg width="86" height="86"><circle cx="43" cy="43" r="36" fill="none" stroke="rgba(255,255,255,.16)" stroke-width="9"/><circle cx="43" cy="43" r="36" fill="none" stroke="#7CF0B2" stroke-width="9" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C * (1 - pct)}"/></svg><b>${lw}</b></div>
-        <div><h2>${lw} / ${n} so'z o'rganildi</h2><p>${dueN ? `${dueN} ta so'zni takrorlash vaqti keldi.` : seen ? "Hozircha takrorlash yo'q — yangi to'plamni davom ettiring." : "SAT Reading & Writing'da eng ko'p uchraydigan akademik so'zlar. Birinchi to'plamdan boshlang."}</p>
+        <div><h2>${lw} / ${n} so'z o'rganildi</h2>
+        <div class="sat-chips"><span>🔥 ${st} kun</span><span>👁 ${seen} ko'rilgan</span><span>⏱ ${dueN} takrorlash</span></div>
         <button class="sat-btn w" id="satDue" ${dueN ? '' : 'disabled'}>Takrorlash${dueN ? ` · ${dueN}` : ''}</button></div></div>
+      ${nx >= 0 ? `<button class="sat-cont" id="satCont"><div><div class="k">${seen ? 'Davom ettirish' : 'Boshlash'}</div><div class="t">${esc(S.words.sets[nx].n)} · ${nxL} / ${S.words.sets[nx].w.length}</div><div class="s">${nxL ? "Kartochkalar bilan qolgan so'zlarni o'rganing" : "20 ta yangi so'z — avval kartochkalar, keyin test"}</div></div><span class="sat-go">→</span></button>` : `<div class="sat-cont done"><div><div class="k">Barakalla!</div><div class="t">Barcha 200 so'z o'rganildi</div><div class="s">Takrorlashni davom ettiring — so'zlar yodda mustahkam qoladi.</div></div></div>`}
       <div class="sat-lbl">To'plamlar · har birida 20 so'z</div>
       <div class="sat-grid">${S.words.sets.map((s, i) => { const l = s.w.filter((x) => learned(x[0])).length; return `<button class="sat-card" data-set="${i}"><div class="k">${esc(s.lv)}</div><div class="t">${esc(s.n)}</div><div class="sat-bar"><i style="width:${(l / s.w.length) * 100}%"></i></div><div class="s">${l} / ${s.w.length} o'rganildi</div></button>`; }).join('')}</div>
+      <div class="sat-lbl">Aralash mashq</div>
+      <button class="sat-row sat-card" id="satMixW" style="width:100%"><div class="m"><div class="w">20 savollik aralash test</div><div class="u">Ko'rilgan so'zlardan: ma'no, tarjima va kontekst savollari</div></div><span class="sat-go">→</span></button>
       ${NOTE}`, true);
     $(w, '#satDue').onclick = () => { const list = shuffle(allWords().filter((x) => due(x.w))).slice(0, 20); push(() => quiz(list, 'mix', 'Takrorlash')); };
-    $$(w, '[data-set]').forEach((b) => (b.onclick = () => { S.atHome = false; push(() => setView(+b.dataset.set)); }));
+    const cont = $(w, '#satCont'); if (cont) cont.onclick = () => { const list = allWords().filter((x) => x.set === nx); push(() => setView(nx)); push(() => cards(list.filter((x) => !learned(x.w)), S.words.sets[nx].n)); };
+    $(w, '#satMixW').onclick = () => { const pool = allWords().filter((x) => ws(x.w).b > 0); const list = shuffle(pool.length >= 8 ? pool : allWords().filter((x) => x.set === Math.max(0, nx))).slice(0, 20); push(() => quiz(list, 'mix', 'Aralash test')); };
+    $$(w, '[data-set]').forEach((b) => (b.onclick = () => push(() => setView(+b.dataset.set))));
   }
   function rulesHome() {
     const total = S.rules.rules.length, done = S.rules.rules.filter((r) => (S.st.r[r.id] || 0) >= r.qs.length - 1).length;
@@ -211,20 +277,25 @@ body.dark .sat-pt .v{background:rgba(31,174,107,.14);color:#6EE7B0}
   /* ───────── so'zlar ───────── */
   function setView(si) {
     const set = S.words.sets[si], list = allWords().filter((x) => x.set === si);
+    const l = list.filter((x) => learned(x.w)).length;
     const w = view(set.n, `
+      <div class="sat-sethead"><div><div class="k">${esc(set.lv)}</div><div class="t">${l} / ${list.length} o'rganildi</div></div><div class="sat-bar" style="flex:1;max-width:180px"><i style="width:${(l / list.length) * 100}%"></i></div></div>
       <div class="sat-acts"><button class="sat-btn" data-a="cards">${IC.cards}Kartochkalar</button><button class="sat-btn ghost" data-a="mean">${IC.quiz}Ma'no testi</button><button class="sat-btn ghost" data-a="ctx">${IC.ctx}Kontekst testi</button></div>
-      ${list.map((x) => { const b = ws(x.w).b || 0; return `<div class="sat-row"><button class="sat-ib" data-say="${esc(x.w)}" aria-label="Talaffuz">${IC.spk}</button><div class="m"><div class="w">${esc(x.w)} <span style="font-weight:500;color:var(--i5,#6B7280);font-size:12.5px">${esc(POS[x.pos] || x.pos)}</span></div><div class="u">${esc(x.uz)}</div></div><div class="sat-dots">${[1, 2, 3, 4, 5].map((k) => `<i class="${b >= k ? 'on' : ''}"></i>`).join('')}</div></div>`; }).join('')}`);
-    $$(w, '[data-say]').forEach((b) => (b.onclick = () => say(b.dataset.say)));
+      ${list.map((x, k) => { const b = ws(x.w).b || 0; return `<div class="sat-item" data-item="${k}"><div class="sat-row"><button class="sat-ib" data-say="${esc(x.w)}" aria-label="Talaffuz">${IC.spk}</button><div class="m"><div class="w">${esc(x.w)} <span class="p">${esc(POS[x.pos] || x.pos)}</span></div><div class="u">${esc(x.uz)}</div></div><div class="sat-dots" title="${b} / 5">${[1, 2, 3, 4, 5].map((j) => `<i class="${b >= j ? 'on' : ''}"></i>`).join('')}</div></div>
+        <div class="sat-det"><div class="ipa">${esc(x.ipa)}</div><div class="def">${esc(x.def)}</div><div class="ex">${exHtml(x)}</div></div></div>`; }).join('')}`);
+    $$(w, '[data-say]').forEach((b) => (b.onclick = (e) => { e.stopPropagation(); say(b.dataset.say); }));
+    $$(w, '[data-item]').forEach((it) => ($(it, '.sat-row').onclick = () => it.classList.toggle('open')));
     $(w, '[data-a=cards]').onclick = () => push(() => cards(list, set.n));
     $(w, '[data-a=mean]').onclick = () => push(() => quiz(shuffle(list).slice(0, 10), 'mean', "Ma'no testi"));
     $(w, '[data-a=ctx]').onclick = () => push(() => quiz(shuffle(list).slice(0, 10), 'ctx', 'Kontekst testi'));
   }
   function exHtml(x) { const re = new RegExp(`\\b(${x.w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\w*)`, 'i'); return esc(x.ex).replace(re, '<b>$1</b>'); }
+  const vib = () => { try { navigator.vibrate && navigator.vibrate(30); } catch (e) {} };
   function cards(list, title) {
     const order = shuffle(list).sort((a, b) => (ws(a.w).b || 0) - (ws(b.w).b || 0));
-    let i = 0, known = 0;
+    let i = 0, known = 0; const miss = [];
     const draw = () => {
-      if (i >= order.length) return result(known, order.length, `${title}: ${known} ta so'zni bilasiz.`, () => cards(list, title));
+      if (i >= order.length) return result({ n: known, of: order.length, msg: known === order.length ? "Barcha so'zlarni bilasiz! Endi testda mustahkamlang." : "Bilmagan so'zlaringiz takrorlashga qo'shildi.", miss: miss.map((x) => ({ a: x.w, b: x.uz })), again: () => cards(list, title), redo: miss.length ? () => cards(miss, title) : null });
       const x = order[i];
       const w = view(title, `
         <div class="sat-prog"><span>${i + 1} / ${order.length}</span><div class="sat-bar"><i style="width:${(i / order.length) * 100}%"></i></div></div>
@@ -232,112 +303,138 @@ body.dark .sat-pt .v{background:rgba(31,174,107,.14);color:#6EE7B0}
           <div class="sat-face"><div class="big">${esc(x.w)}</div><div class="meta">${esc(POS[x.pos] || x.pos)} · ${esc(x.ipa)}</div><button class="sat-say" data-say>${IC.spk} Tinglash</button><div class="hint">Ma'nosini eslang, so'ng kartani bosing</div></div>
           <div class="sat-face back"><div class="uz">${esc(x.uz)}</div><div class="def">${esc(x.def)}</div><div class="ex">${exHtml(x)}</div></div>
         </div></div>
-        <div class="sat-two"><button class="sat-btn sat-bad" data-k="0">Bilmayman</button><button class="sat-btn sat-good" data-k="1">Bilaman</button></div>`);
+        <div class="sat-two"><button class="sat-btn sat-bad" data-k="0">Bilmayman</button><button class="sat-btn sat-good" data-k="1">Bilaman</button></div>
+        <div class="sat-kbd">Probel — aylantirish · 1 / ← bilmayman · 2 / → bilaman</div>`);
       const fc = $(w, '#fc');
-      fc.onclick = (e) => { if (e.target.closest('[data-say]')) return; fc.classList.toggle('flip'); };
+      const flip = () => fc.classList.toggle('flip');
+      const mark = (ok) => { grade(x.w, ok); if (ok) known++; else { miss.push(x); vib(); } i++; draw(); };
+      fc.onclick = (e) => { if (e.target.closest('[data-say]')) return; flip(); };
       $(w, '[data-say]').onclick = () => say(x.w);
-      $$(w, '[data-k]').forEach((b) => (b.onclick = () => { const ok = b.dataset.k === '1'; grade(x.w, ok); if (ok) known++; i++; draw(); }));
+      $$(w, '[data-k]').forEach((b) => (b.onclick = () => mark(b.dataset.k === '1')));
+      S.keys = (e) => { if (e.key === ' ') { e.preventDefault(); flip(); } else if (e.key === '1' || e.key === 'ArrowLeft') mark(false); else if (e.key === '2' || e.key === 'ArrowRight') mark(true); };
       say(x.w);
     };
     draw();
   }
-  /* Savol tuzish: ma'no — o'zbekcha variantlar; kontekst — misol gapdagi bo'sh joyga mos so'z */
+  /* Savol turlari: mean — so'z → o'zbekcha ma'no; rev — o'zbekcha → so'z; ctx — gapdagi bo'sh joy.
+     Chalg'ituvchilar qo'lda tanlangan (x.d): ma'nosi farq qiladi va misol gapga mos kelmaydi. */
+  function distr(x) { const all = allWords(); const by = (w) => all.find((y) => y.w === w); const d = (x.d || []).map(by).filter(Boolean); return d.length === 3 ? d : shuffle(all.filter((y) => y.w !== x.w && y.pos === x.pos)).slice(0, 3); }
   function makeQ(x, mode) {
-    const all = allWords();
-    const pool = (pred) => shuffle(all.filter((y) => y.w !== x.w && pred(y)));
-    const type = mode === 'mix' ? (Math.random() < 0.5 ? 'mean' : 'ctx') : mode;
-    if (type === 'mean') {
-      const d = pool((y) => y.pos === x.pos && y.uz !== x.uz).slice(0, 3);
-      return { kind: 'mean', head: x.w, sub: `${POS[x.pos] || x.pos} · ${x.ipa}`, opts: shuffle([x.uz, ...d.map((y) => y.uz)]), ans: x.uz, x };
-    }
+    const type = mode === 'mix' ? pickOne(['mean', 'rev', 'ctx']) : mode === 'mean' ? pickOne(['mean', 'rev']) : mode;
+    const d = distr(x);
+    if (type === 'mean') return { kind: 'mean', head: x.w, sub: `${POS[x.pos] || x.pos} · ${x.ipa}`, opts: shuffle([x.uz, ...d.map((y) => y.uz)]), ans: x.uz, x };
+    if (type === 'rev') return { kind: 'rev', head: x.uz, sub: POS[x.pos] || x.pos, opts: shuffle([x.w, ...d.map((y) => y.w)]), ans: x.w, x };
     const re = new RegExp(`\\b${x.w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\w*`, 'i');
     const m = x.ex.match(re); const used = m ? m[0] : x.w;
-    const form = (y) => { // so'z shaklini moslash (-s, -ed, -ing) — oddiy qoidalar
-      let suf = used.slice(x.w.length).toLowerCase(); if (!suf) return y.w;
+    const form = (base) => { // so'z shaklini moslash (-s, -ed, -ing) — oddiy qoidalar
+      let suf = used.slice(x.w.length).toLowerCase(); if (!suf) return base;
       if (suf === x.w.slice(-1) + 'ed') suf = 'ed';            // omit → omitted
-      const base = y.w;
       if ((suf === 'ed' || suf === 'd') && DOUBLE[base]) return DOUBLE[base];
       if (suf === 's' || suf === 'es') return /(s|x|z|ch|sh)$/.test(base) ? base + 'es' : /[^aeiou]y$/.test(base) ? base.slice(0, -1) + 'ies' : base + 's';
-      if (suf === 'd' || suf === 'ed') return /e$/.test(base) ? base + 'd' : /[^aeiou]y$/.test(base) ? base.slice(0, -1) + 'ied' : base + 'ed';
-      if (suf === 'ied') return /[^aeiou]y$/.test(base) ? base.slice(0, -1) + 'ied' : /e$/.test(base) ? base + 'd' : base + 'ed';
+      if (suf === 'd' || suf === 'ed' || suf === 'ied') return /e$/.test(base) ? base + 'd' : /[^aeiou]y$/.test(base) ? base.slice(0, -1) + 'ied' : base + 'ed';
       if (suf === 'ing') return /e$/.test(base) && !/ee$/.test(base) ? base.slice(0, -1) + 'ing' : base + 'ing';
       return base + suf;
     };
-    // chalg'ituvchilar qo'lda tanlangan: misol gapga mos kelmaydi va artikl (a/an) bilan zid emas
-    const d = x.d.length === 3 ? x.d.map((w) => ({ w })) : pool((y) => y.pos === x.pos).slice(0, 3);
-    const right = m ? used : x.w;
-    const cap = (s) => (/^[A-Z]/.test(right) ? s.charAt(0).toUpperCase() + s.slice(1) : s);
-    return { kind: 'ctx', text: x.ex.replace(re, '______'), opts: shuffle([right, ...d.map((y) => cap(form(y)))]), ans: right, x };
+    const right = used;
+    const cap = (t) => (/^[A-Z]/.test(right) ? t.charAt(0).toUpperCase() + t.slice(1) : t);
+    return { kind: 'ctx', text: x.ex.replace(re, '______'), opts: shuffle([right, ...d.map((y) => cap(form(y.w)))]), ans: right, x };
+  }
+  const pickOne = (a) => a[Math.floor(Math.random() * a.length)];
+  /* Umumiy savol ekrani: variantlar, klaviatura (1–4 / A–D, Enter), izoh va "Keyingisi" */
+  function askScreen(o) {
+    let done = false;
+    const w = view(o.title, `
+      <div class="sat-prog"><span>${o.i + 1} / ${o.n}</span><div class="sat-bar"><i style="width:${(o.i / o.n) * 100}%"></i></div><span class="sat-score">✓ ${o.score}</span></div>
+      <div class="sat-q">${o.qHtml}</div>
+      <div class="sat-opts">${o.opts.map((t, k) => `<button class="sat-opt" data-o="${k}"><i>${'ABCD'[k]}</i><span>${esc(t)}</span></button>`).join('')}</div>
+      <div id="satWhy"></div><div class="sat-kbd">1–4 yoki A–D — javob · Enter — keyingisi</div>`);
+    const answer = (k) => {
+      if (done || k < 0 || k >= o.opts.length) return; done = true;
+      const ok = k === o.right; if (!ok) vib();
+      $$(w, '[data-o]').forEach((b) => { const j = +b.dataset.o; b.disabled = true; if (j === o.right) b.classList.add('ok'); else if (j === k) b.classList.add('no'); });
+      const res = o.onAnswer(ok);
+      $(w, '#satWhy').innerHTML = `<div class="sat-why ${ok ? 'good' : 'bad'}"><b>${ok ? "To'g'ri!" : "To'g'ri javob: " + esc(o.opts[o.right])}</b>${res}</div>
+        <div class="sat-next"><button class="sat-btn" id="satNext">${o.i + 1 < o.n ? 'Keyingisi' : 'Natijani ko\'rish'}</button></div>`;
+      $(w, '#satNext').onclick = o.next;
+      setTimeout(() => { const nb = $(w, '#satNext'); if (nb) nb.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }, 60);
+    };
+    $$(w, '[data-o]').forEach((b) => (b.onclick = () => answer(+b.dataset.o)));
+    S.keys = (e) => {
+      if (!done) { const k = '1234'.indexOf(e.key) >= 0 ? '1234'.indexOf(e.key) : 'abcd'.indexOf(String(e.key).toLowerCase()); if (k >= 0) answer(k); }
+      else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); o.next(); }
+    };
+    return w;
   }
   function quiz(list, mode, title) {
     if (!list.length) { toast("Takrorlash uchun so'z yo'q"); return back(); }
-    const qs = list.map((x) => makeQ(x, mode)); let i = 0, score = 0;
+    const qs = list.map((x) => makeQ(x, mode)); let i = 0, score = 0; const miss = [];
     const draw = () => {
-      if (i >= qs.length) return result(score, qs.length, score === qs.length ? "A'lo! Hammasi to'g'ri." : "Xato qilingan so'zlar takrorlash ro'yxatiga qo'shildi.", () => quiz(shuffle(list), mode, title));
+      if (i >= qs.length) {
+        const ms = miss.map((q) => q.x);
+        return result({ n: score, of: qs.length, msg: score === qs.length ? "A'lo! Hammasi to'g'ri." : "Xato qilingan so'zlar takrorlash ro'yxatiga qo'shildi.", miss: ms.map((x) => ({ a: x.w, b: x.uz })), again: () => quiz(shuffle(list), mode, title), redo: ms.length ? () => quiz(ms, mode, title) : null });
+      }
       const q = qs[i];
-      const w = view(title, `
-        <div class="sat-prog"><span>${i + 1} / ${qs.length}</span><div class="sat-bar"><i style="width:${(i / qs.length) * 100}%"></i></div></div>
-        <div class="sat-q">${q.kind === 'mean'
-          ? `<div class="ask">Bu so'z nimani anglatadi?</div><div class="head">${esc(q.head)}</div><div class="ask" style="margin:6px 0 0">${esc(q.sub)}</div>`
-          : `<div class="ask">Which choice completes the text with the most logical and precise word?</div><div class="txt">${esc(q.text).replace('______', '<u>          </u>')}</div>`}</div>
-        <div class="sat-opts">${q.opts.map((o, k) => `<button class="sat-opt" data-o="${k}"><i>${'ABCD'[k]}</i><span>${esc(o)}</span></button>`).join('')}</div>
-        <div id="satWhy"></div>`);
-      $$(w, '[data-o]').forEach((b) => (b.onclick = () => {
-        if (w.dataset.done) return; w.dataset.done = '1';
-        const pick = q.opts[+b.dataset.o], ok = pick === q.ans;
-        if (ok) score++; grade(q.x.w, ok);
-        $$(w, '[data-o]').forEach((o) => { const v = q.opts[+o.dataset.o]; if (v === q.ans) o.classList.add('ok'); else if (o === b) o.classList.add('no'); });
-        if (q.kind === 'ctx') { const u = $(w, '.txt u'); if (u) u.textContent = q.ans; }
-        $(w, '#satWhy').innerHTML = `<div class="sat-why"><b>${ok ? "To'g'ri!" : "To'g'ri javob: " + esc(q.kind === 'mean' ? q.ans : q.x.w)}</b>${esc(q.x.w)} — ${esc(q.x.uz)}. <span style="color:var(--i5,#6B7280)">${esc(q.x.def)}</span>${q.kind === 'mean' ? `<div style="margin-top:8px">${exHtml(q.x)}</div>` : ''}</div>
-          <div class="sat-next"><button class="sat-btn" id="satNext">${i + 1 < qs.length ? 'Keyingisi' : 'Natija'}</button></div>`;
-        $(w, '#satNext').onclick = () => { i++; draw(); };
-        say(q.x.w);
-      }));
+      const qHtml = q.kind === 'mean' ? `<div class="ask">Bu so'z nimani anglatadi?</div><div class="head">${esc(q.head)} <button class="sat-mini" data-say>${IC.spk}</button></div><div class="ask" style="margin:6px 0 0">${esc(q.sub)}</div>`
+        : q.kind === 'rev' ? `<div class="ask">Qaysi inglizcha so'z shu ma'noni beradi?</div><div class="head uzh">${esc(q.head)}</div><div class="ask" style="margin:6px 0 0">${esc(q.sub)}</div>`
+        : `<div class="ask">Which choice completes the text with the most logical and precise word or phrase?</div><div class="txt">${esc(q.text).replace('______', '<u>          </u>')}</div>`;
+      const w = askScreen({ title, i, n: qs.length, score, qHtml, opts: q.opts, right: q.opts.indexOf(q.ans),
+        onAnswer: (ok) => {
+          if (ok) score++; else miss.push(q); grade(q.x.w, ok);
+          if (q.kind === 'ctx') { const u = $(w, '.txt u'); if (u) u.textContent = q.ans; }
+          say(q.x.w);
+          return `<span class="wd">${esc(q.x.w)}</span> — ${esc(q.x.uz)}<div class="df">${esc(q.x.def)}</div>${q.kind !== 'ctx' ? `<div class="exx">${exHtml(q.x)}</div>` : ''}`;
+        },
+        next: () => { i++; draw(); } });
+      const sb = $(w, '[data-say]'); if (sb) sb.onclick = () => say(q.x.w);
     };
     draw();
   }
-  function result(n, of, msg, again) {
-    const w = view('Natija', `<div class="sat-res"><div class="n">${n}<span style="font-size:28px;color:var(--i5,#6B7280)"> / ${of}</span></div><p>${esc(msg)}</p>
-      <div class="sat-two"><button class="sat-btn ghost" id="satBk">Orqaga</button><button class="sat-btn" id="satAg">Qayta</button></div></div>`);
+  function result(o) {
+    const pct = o.of ? Math.round((o.n / o.of) * 100) : 0;
+    const tone = pct === 100 ? 'Mukammal!' : pct >= 80 ? 'Juda yaxshi!' : pct >= 50 ? 'Yaxshi boshlanish' : "Yana bir urinib ko'ring";
+    const w = view('Natija', `<div class="sat-res"><div class="tone">${tone}</div><div class="n">${o.n}<span> / ${o.of}</span></div>
+      <div class="sat-bar big"><i style="width:${pct}%"></i></div><p>${esc(o.msg)}</p>
+      ${o.miss && o.miss.length ? `<div class="sat-miss"><div class="h">Xatolar · ${o.miss.length}</div>${o.miss.slice(0, 12).map((m) => `<div class="r"><b>${esc(m.a)}</b><span>${esc(m.b)}</span></div>`).join('')}</div>` : ''}
+      ${o.redo ? `<button class="sat-btn" id="satRedo" style="width:100%;margin-bottom:10px">Xatolar ustida ishlash · ${o.miss.length}</button>` : ''}
+      <div class="sat-two"><button class="sat-btn ghost" id="satBk">Orqaga</button><button class="sat-btn ${o.redo ? 'ghost' : ''}" id="satAg">Qayta</button></div></div>`);
     $(w, '#satBk').onclick = () => back();
-    $(w, '#satAg').onclick = () => again();
+    $(w, '#satAg').onclick = () => o.again();
+    const rd = $(w, '#satRedo'); if (rd) rd.onclick = () => o.redo();
+    S.keys = (e) => { if (e.key === 'Enter') (o.redo || o.again)(); };
   }
 
   /* ───────── qoidalar ───────── */
   function ruleView(ri) {
-    const r = S.rules.rules[ri];
+    const r = S.rules.rules[ri], best = S.st.r[r.id];
     const w = view(r.t, `
-      <div class="sat-rule-h">${esc(r.t)}</div><div class="sat-rule-en">${esc(r.en)}</div>
+      <div class="sat-rule-h">${esc(r.t)}</div><div class="sat-rule-en">${esc(r.en)} · Qoida ${ri + 1} / ${S.rules.rules.length}${best != null ? ` · eng yaxshi natija ${best} / ${r.qs.length}` : ''}</div>
       <div class="sat-sum">${esc(r.sum)}</div>
       ${r.pts.map((p) => `<div class="sat-pt"><div class="h">${esc(p.uz)}</div><div class="x"><span>✗</span><span>${esc(p.bad)}</span></div><div class="v"><span>✓</span><span>${esc(p.ok)}</span></div></div>`).join('')}
       <div class="sat-next"><button class="sat-btn" id="satGo">Mashq qilish · ${r.qs.length} savol</button></div>`);
     $(w, '#satGo').onclick = () => push(() => ruleQuiz(shuffle(r.qs.map((q) => ({ ...q, rule: r }))), r.t, r));
+    S.keys = (e) => { if (e.key === 'Enter') $(w, '#satGo').click(); };
   }
   function ruleQuiz(qs, title, rule) {
-    let i = 0, score = 0; const miss = {};
+    let i = 0, score = 0; const miss = [];
     const draw = () => {
       if (i >= qs.length) {
         if (rule) { S.st.r[rule.id] = Math.max(S.st.r[rule.id] || 0, score); save(); }
-        const weak = Object.entries(miss).sort((a, b) => b[1] - a[1]).slice(0, 3).map(([t]) => t);
-        return result(score, qs.length, weak.length ? `Qayta ko'rib chiqing: ${weak.join(', ')}.` : "A'lo! Barcha savollar to'g'ri.", () => ruleQuiz(shuffle(qs), title, rule));
+        const cnt = {}; miss.forEach((q) => (cnt[q.rule.t] = (cnt[q.rule.t] || 0) + 1));
+        const weak = Object.entries(cnt).sort((a, b) => b[1] - a[1]).slice(0, 3).map(([t]) => t);
+        return result({ n: score, of: qs.length, msg: !miss.length ? "A'lo! Barcha savollar to'g'ri." : rule ? "Izohlarni qayta o'qing va xatolar ustida ishlang." : `Qayta ko'rib chiqing: ${weak.join(', ')}.`,
+          miss: miss.map((q) => ({ a: q.o[0], b: q.rule.t })), again: () => ruleQuiz(shuffle(qs), title, rule), redo: miss.length ? () => ruleQuiz(shuffle(miss), title, null) : null });
       }
       const q = qs[i], opts = shuffle(q.o.map((t, k) => ({ t, ok: k === 0 })));
       const parts = esc(q.q).split('______');
-      const w = view(title, `
-        <div class="sat-prog"><span>${i + 1} / ${qs.length}</span><div class="sat-bar"><i style="width:${(i / qs.length) * 100}%"></i></div></div>
-        <div class="sat-q"><div class="ask">${esc(S.rules.ask)}</div><div class="txt">${parts[0]}<u>          </u>${parts[1] || ''}</div></div>
-        <div class="sat-opts">${opts.map((o, k) => `<button class="sat-opt" data-o="${k}"><i>${'ABCD'[k]}</i><span>${esc(o.t)}</span></button>`).join('')}</div>
-        <div id="satWhy"></div>`);
-      $$(w, '[data-o]').forEach((b) => (b.onclick = () => {
-        if (w.dataset.done) return; w.dataset.done = '1';
-        const o = opts[+b.dataset.o]; if (o.ok) score++; else miss[q.rule.t] = (miss[q.rule.t] || 0) + 1;
-        markDay(); save();
-        $$(w, '[data-o]').forEach((x) => { const v = opts[+x.dataset.o]; if (v.ok) x.classList.add('ok'); else if (x === b) x.classList.add('no'); });
-        const right = opts.find((x) => x.ok).t; const u = $(w, '.txt u'); if (u) u.textContent = right;
-        $(w, '#satWhy').innerHTML = `<div class="sat-why"><b>${o.ok ? "To'g'ri!" : "To'g'ri javob: " + esc(right)}</b>${esc(q.why)}${rule ? '' : `<div style="margin-top:6px;color:var(--i5,#6B7280);font-size:13px">Qoida: ${esc(q.rule.t)}</div>`}</div>
-          <div class="sat-next"><button class="sat-btn" id="satNext">${i + 1 < qs.length ? 'Keyingisi' : 'Natija'}</button></div>`;
-        $(w, '#satNext').onclick = () => { i++; draw(); };
-      }));
+      const w = askScreen({ title, i, n: qs.length, score, opts: opts.map((x) => x.t), right: opts.findIndex((x) => x.ok),
+        qHtml: `<div class="ask">${esc(S.rules.ask)}</div><div class="txt">${parts[0]}<u>          </u>${parts[1] || ''}</div>`,
+        onAnswer: (ok) => {
+          if (ok) score++; else miss.push(q);
+          markDay(); save();
+          const u = $(w, '.txt u'); if (u) u.textContent = q.o[0];
+          return `${esc(q.why)}${rule ? '' : `<div class="df">Qoida: ${esc(q.rule.t)}</div>`}`;
+        },
+        next: () => { i++; draw(); } });
     };
     draw();
   }
@@ -357,6 +454,7 @@ body.dark .sat-pt .v{background:rgba(31,174,107,.14);color:#6EE7B0}
     S.el = shell();
     try { if (location.hash !== '#sat') history.pushState({ sat: 1 }, '', '#sat'); } catch (e) {}
     window.addEventListener('popstate', onPop);
+    document.addEventListener('keydown', onKey);
     if (!(await data())) { view('SAT tayyorgarlik', `<div class="sat-empty">Ma'lumot yuklanmadi. Internetni tekshirib, qayta oching.</div>`, false); return; }
     home();
   }
