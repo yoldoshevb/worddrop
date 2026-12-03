@@ -4095,9 +4095,9 @@ function renderHome(){
       <button class="ielts-banner sat-banner" id="satBanner">
         <div class="ib-mark" style="background:#0B2E8A;font-size:12px;letter-spacing:.5px">SAT</div>
         <div class="ib-txt">
-          <div class="ib-kicker">Yangi · Reading &amp; Writing</div>
+          <div class="ib-kicker">Yangi · Reading &amp; Writing + Math</div>
           <div class="ib-title">SAT tayyorgarlik</div>
-          <div class="ib-sub">O'quv yo'li, darajalar va yutuqlar · 200 so'z · 12 qoida</div>
+          <div class="ib-sub">200 so'z · 12 qoida · 27 matematika darsi · grafik kalkulyator</div>
         </div>
       </button>
       <button class="ielts-banner lit-banner" id="litBanner">
