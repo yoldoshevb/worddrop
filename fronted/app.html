@@ -1090,7 +1090,7 @@ window.__wdOpenPro=openPro;
 
 </script>
 
-<script src="app.1-boshi.9de9e446.js"></script>
+<script src="app.1-boshi.05e4ea04.js"></script>
 
 <script src="app.2-shablonlar.6052af76.js"></script>
 
@@ -2745,6 +2745,14 @@ try{
     p=new Promise((res,rej)=>{ const s=document.createElement('script'); s.src=SRC; s.async=true; s.onload=()=>res(); s.onerror=()=>{ p=null; rej(); }; document.head.appendChild(s); }); return p; }
   window.__wdOpenML=async function(){ try{ await load(); window.WDML.open(); }catch(e){ try{ showToast("Imtihon moduli yuklanmadi. Internetni tekshiring.",IC.info); }catch(_){} } };
   window.addEventListener('load',()=>{ if(location.hash==='#ml') setTimeout(()=>window.__wdOpenML(),1200); });
+})();
+/* v116: SAT tayyorgarlik — alohida fayl, faqat ochilganda yuklanadi */
+(function(){
+  let p=null;
+  function load(){ if(window.WDSAT) return Promise.resolve(); if(p) return p;
+    p=new Promise((res,rej)=>{ const s=document.createElement('script'); s.src='sat.v1.js'; s.async=true; s.onload=()=>res(); s.onerror=()=>{ p=null; rej(); }; document.head.appendChild(s); }); return p; }
+  window.__wdOpenSAT=async function(o){ try{ await load(); window.WDSAT.open(o||{}); }catch(e){ try{ showToast("SAT bo'limi yuklanmadi. Internetni tekshiring.",IC.info); }catch(_){} } };
+  window.addEventListener('load',()=>{ if(location.hash==='#sat') setTimeout(()=>window.__wdOpenSAT(),1200); });
 })();
 /* v108: Adabiyot (kitob javoni) — alohida fayl, faqat ochilganda yuklanadi */
 (function(){

@@ -1,0 +1,211 @@
+{
+"v": 1,
+"note": "SAT Writing — Standard English Conventions va Transitions. Har savolda birinchi variant to'g'ri (dastur aralashtiradi). Savollar original.",
+"ask": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+"rules": [
+{"id":"boundaries","t":"Gap chegaralari","en":"Sentence boundaries",
+ "sum":"Ikki mustaqil gap (har birida ega va kesim bor, alohida tura oladi) faqat vergul bilan yoki hech narsasiz qo'shilmaydi. To'g'ri usullar: nuqta, nuqtali vergul (;), vergul + and/but/so kabi bog'lovchi, yoki bir qismni ergash gapga aylantirish.",
+ "pts":[
+  {"uz":"Faqat vergul bilan ulash xato (comma splice).","bad":"The rain stopped, we went outside.","ok":"The rain stopped, so we went outside."},
+  {"uz":"Hech qanday belgisiz ulash ham xato (run-on).","bad":"The rain stopped we went outside.","ok":"The rain stopped; we went outside."},
+  {"uz":"Because, although, when kabi so'zlar gapni mustaqil emas qiladi — unda vergul yetarli.","bad":"Because the rain stopped; we went outside.","ok":"Because the rain stopped, we went outside."}
+ ],
+ "qs":[
+  {"q":"Honeybees communicate through ______ a \"waggle dance\" tells other bees where to find food.","o":["movement;","movement,","movement","movement so,"],"why":"Ikki mustaqil gap: nuqtali vergul ularni to'g'ri ajratadi. Faqat vergul yoki belgisiz ulash xato."},
+  {"q":"Marie Curie won two Nobel ______ she remains the only person honored in two different sciences.","o":["Prizes, and","Prizes,","Prizes","Prizes, and,"],"why":"Ikki mustaqil gapni vergul + and bilan ulash to'g'ri; and dan keyin vergul kerak emas."},
+  {"q":"Because the river flooded every ______ farmers built their houses on the hills.","o":["spring,","spring;","spring.","spring:"],"why":"Because bilan boshlangan qism mustaqil emas, shuning uchun asosiy gapdan vergul bilan ajratiladi."},
+  {"q":"The author spent ten years writing the ______ was published only after her death.","o":["novel; it","novel, it","novel it","novel, it,"],"why":"\"it was published...\" — alohida mustaqil gap, uni nuqtali vergul ajratadi."},
+  {"q":"Desert foxes have large ______ help them release heat.","o":["ears that","ears; that","ears, they","ears they"],"why":"\"that help them...\" — quloqlarni tavsiflovchi qism; vergul yoki nuqtali vergul kerak emas."},
+  {"q":"The experiment failed ______ the third attempt succeeded.","o":["twice, but","twice but,","twice,","twice"],"why":"Ikki mustaqil gap: vergul + but to'g'ri; but dan keyin vergul qo'yilmaydi."},
+  {"q":"Although the mountain looks ______ is more than fifty kilometers away.","o":["close, it","close; it","close. It","close: it"],"why":"Although bilan boshlangan qism ergash gap — undan keyin vergul. Nuqta qo'yilsa, birinchi qism chala gap bo'lib qoladi."},
+  {"q":"Some scientists study ancient ______ trapped air bubbles reveal what the atmosphere was like thousands of years ago.","o":["ice:","ice,","ice","ice, and,"],"why":"Birinchi gap to'liq, ikkinchisi uni tushuntiradi — ikki nuqta to'g'ri. Vergul bilan ulash xato."}
+ ]},
+{"id":"semicolon","t":"Nuqtali vergul (;)","en":"Semicolons",
+ "sum":"Nuqtali vergul ikki to'liq, mustaqil gapni ajratadi — xuddi nuqta kabi. Undan oldin ham, keyin ham to'liq gap bo'lishi shart. However, therefore kabi so'zlar oldidan nuqtali vergul, keyin vergul qo'yiladi.",
+ "pts":[
+  {"uz":"Ikki tomonda ham to'liq gap.","bad":"The shop was closed; because it was Sunday.","ok":"The shop was closed; it was Sunday."},
+  {"uz":"However, therefore, nevertheless bilan: \"; however,\".","bad":"It rained, however, we played.","ok":"It rained; however, we played."},
+  {"uz":"Ichida vergul bor ro'yxat elementlarini ajratishda ham ishlatiladi.","bad":"Tashkent, Uzbekistan, Paris, France","ok":"Tashkent, Uzbekistan; Paris, France"}
+ ],
+ "qs":[
+  {"q":"The library is quiet in the ______ by afternoon, every table is full.","o":["morning;","morning,","morning","morning; and,"],"why":"Ikki mustaqil gap — nuqtali vergul to'g'ri."},
+  {"q":"Many students prefer printed ______ read only on screens.","o":["books; others","books, others","books others","books; others,"],"why":"\"others read only on screens\" — alohida gap; nuqtali vergul ularni ajratadi. Ega va kesim orasiga vergul qo'yilmaydi."},
+  {"q":"When the power went ______ the hospital switched to its backup generator.","o":["out,","out;","out:","out. The"],"why":"When bilan boshlangan qism mustaqil emas, shuning uchun nuqtali vergul yoki nuqta emas, vergul kerak."},
+  {"q":"The road was ______ the delivery arrived on time.","o":["closed; however,","closed, however,","closed however","closed; however"],"why":"However ikki mustaqil gapni bog'laganda: oldidan nuqtali vergul, keyin vergul."},
+  {"q":"The team trained for ______ they finished last.","o":["months; nevertheless,","months, nevertheless,","months nevertheless","months; nevertheless"],"why":"Nevertheless ham however kabi: \"; nevertheless,\"."},
+  {"q":"The tour visits Samarkand, ______ Kyoto, Japan; and Lisbon, Portugal.","o":["Uzbekistan;","Uzbekistan,","Uzbekistan","Uzbekistan:"],"why":"Ro'yxat elementlari ichida vergul bor, shuning uchun elementlar nuqtali vergul bilan ajratiladi."},
+  {"q":"Water boils at 100°C at sea ______ on a high mountain, it boils at a lower temperature.","o":["level;","level,","level","level; and"],"why":"Ikki mustaqil gap: nuqtali vergul. Nuqtali verguldan keyin and qo'yilmaydi."},
+  {"q":"The first draft was too ______ was too short.","o":["long; the second","long, the second","long the second","long; the second,"],"why":"\"the second was too short\" — mustaqil gap; ega va kesim orasida vergul bo'lmaydi."}
+ ]},
+{"id":"colon","t":"Ikki nuqta (:)","en":"Colons",
+ "sum":"Ikki nuqta faqat to'liq gapdan keyin qo'yiladi va ro'yxat, izoh, misol yoki iqtibosni boshlaydi. Fe'l yoki predlogdan keyin (includes:, such as:) ikki nuqta qo'yilmaydi.",
+ "pts":[
+  {"uz":"Oldida to'liq gap bo'lishi shart.","bad":"The recipe needs: flour and salt.","ok":"The recipe needs two things: flour and salt."},
+  {"uz":"Izoh yoki natijani boshlash.","bad":"The answer was clear; nobody had locked the door.","ok":"The answer was clear: nobody had locked the door."},
+  {"uz":"such as, including dan keyin ikki nuqta qo'yilmaydi.","bad":"fruits such as: apples","ok":"fruits such as apples"}
+ ],
+ "qs":[
+  {"q":"The recipe needs only three ______ flour, water, and salt.","o":["ingredients:","ingredients;","ingredients, and","ingredients that"],"why":"\"The recipe needs only three ingredients\" — to'liq gap, keyin ro'yxat: ikki nuqta."},
+  {"q":"The recipe ______ flour, water, and salt.","o":["needs only","needs only:","needs only;","needs only,"],"why":"Fe'ldan keyin to'g'ridan-to'g'ri to'ldiruvchi keladi — hech qanday belgi kerak emas."},
+  {"q":"The coach had one ______ win the national title.","o":["goal: to","goal; to","goal, it was to","goal to,"],"why":"To'liq gapdan keyin uni tushuntiruvchi qism: ikki nuqta. Nuqtali vergul dan keyin to'liq gap bo'lishi kerak edi."},
+  {"q":"The results surprised ______ the smallest plants produced the most fruit.","o":["everyone:","everyone,","everyone","everyone, and,"],"why":"Ikkinchi qism nima ajablantirganini tushuntiradi — ikki nuqta to'g'ri; vergul bilan ulash xato."},
+  {"q":"The museum's collection ______ coins, maps, and textiles from the Silk Road.","o":["includes","includes:","includes;","includes,"],"why":"includes fe'lidan keyin belgi qo'yilmaydi."},
+  {"q":"Ulugh Beg's observatory had one remarkable ______ curved instrument more than thirty meters long.","o":["feature: a","feature; a","feature a","feature, it was a"],"why":"To'liq gapdan keyin o'sha xususiyatni nomlovchi qism: ikki nuqta."},
+  {"q":"Two cities competed to host the ______ and Almaty.","o":["event: Tashkent","event; Tashkent","event, they were Tashkent","event. Tashkent"],"why":"Ikki nuqta to'liq gapdan keyin shaharlar nomini keltiradi. Nuqta qo'yilsa, \"Tashkent and Almaty.\" chala gap bo'ladi."},
+  {"q":"The scientist's advice was ______ \"Check your data twice.\"","o":["simple:","simple;","simple","simple, and"],"why":"To'liq gapdan keyin iqtibos keladi — ikki nuqta."}
+ ]},
+{"id":"nonessential","t":"Qo'shimcha ma'lumot: juft belgilar","en":"Nonessential elements",
+ "sum":"Gapdan olib tashlasa ma'no buzilmaydigan qo'shimcha qism ikki tomondan bir xil belgi bilan ajratiladi: vergul…vergul, tire…tire yoki qavs…qavs. Boshlangan belgi bilan tugatish shart.",
+ "pts":[
+  {"uz":"Ochilgan belgi bilan yopiladi.","bad":"The Registan—a famous square, is in Samarkand.","ok":"The Registan—a famous square—is in Samarkand."},
+  {"uz":"who/which bilan qo'shimcha izoh vergullar orasida.","bad":"My uncle who lives in Bukhara, is a doctor.","ok":"My uncle, who lives in Bukhara, is a doctor."},
+  {"uz":"Ism aniqlovchi bo'lsa (qaysi ekanini bildirsa), vergul qo'yilmaydi.","bad":"The poet, Alisher Navoi, wrote in Chagatai.","ok":"The poet Alisher Navoi wrote in Chagatai."}
+ ],
+ "qs":[
+  {"q":"The Registan—a square surrounded by three ______ is the heart of old Samarkand.","o":["madrasas—","madrasas,","madrasas;","madrasas"],"why":"Qo'shimcha qism tire bilan ochilgan, demak tire bilan yopiladi."},
+  {"q":"My grandmother, who grew up in ______ still bakes bread every morning.","o":["Bukhara,","Bukhara—","Bukhara;","Bukhara"],"why":"Vergul bilan ochilgan qo'shimcha qism vergul bilan yopiladi."},
+  {"q":"The novel (first published in ______ is now read in schools worldwide.","o":["1925)","1925,","1925—","1925"],"why":"Qavs ochilgan — qavs bilan yopiladi."},
+  {"q":"______ the largest planet in our solar system, has at least 95 moons.","o":["Jupiter,","Jupiter—","Jupiter:","Jupiter"],"why":"\"the largest planet...\" vergul bilan tugagan, shuning uchun u vergul bilan boshlanishi kerak."},
+  {"q":"The engineer Rustam ______ the new metro line.","o":["Karimov designed","Karimov, designed","Karimov—designed","Karimov; designed"],"why":"Ism qaysi muhandis ekanini bildiradi (zarur qism) va ega bilan kesim orasida belgi bo'lmaydi."},
+  {"q":"The final chapter—which many readers find ______ reveals the narrator's secret.","o":["confusing—","confusing,","confusing;","confusing"],"why":"Tire bilan ochilgan qism tire bilan yopiladi."},
+  {"q":"Her first book, a collection of short ______ won a national prize.","o":["stories,","stories—","stories;","stories"],"why":"Vergul bilan ochilgan izoh vergul bilan yopiladi."},
+  {"q":"Cotton, the region's main ______ needs large amounts of water.","o":["crop,","crop—","crop","crop;"],"why":"Izoh vergul bilan boshlangan, vergul bilan tugaydi."}
+ ]},
+{"id":"nocomma","t":"Keraksiz vergul","en":"Unnecessary punctuation",
+ "sum":"SAT'da ko'p xato — ortiqcha vergul. Ega va kesim orasiga, fe'l va to'ldiruvchi orasiga, predlog oldidan, \"that\" oldidan va zarur (aniqlovchi) qism atrofiga vergul qo'yilmaydi.",
+ "pts":[
+  {"uz":"Ega va kesim orasida vergul yo'q.","bad":"The students in the back row, laughed.","ok":"The students in the back row laughed."},
+  {"uz":"that bilan boshlanuvchi zarur qismga vergul qo'yilmaydi.","bad":"The book, that I borrowed is overdue.","ok":"The book that I borrowed is overdue."},
+  {"uz":"Bitta egaga ikki fe'l (and bilan) — vergulsiz.","bad":"She opened the box, and smiled.","ok":"She opened the box and smiled."}
+ ],
+ "qs":[
+  {"q":"The students ______ finished early were allowed to leave.","o":["who","who,",", who",", who,"],"why":"\"who finished early\" qaysi o'quvchilar ekanini aniqlaydi — zarur qism, vergulsiz."},
+  {"q":"The book that I ______ overdue.","o":["borrowed is","borrowed, is","borrowed; is","borrowed—is"],"why":"Ega (The book that I borrowed) va kesim (is) orasida belgi bo'lmaydi."},
+  {"q":"The most popular dish at the festival ______ plov, cooked in huge iron pots.","o":["was","was,",", was","—was"],"why":"Kesim va uning to'ldiruvchisi orasida vergul yo'q."},
+  {"q":"She placed the letter ______ the top drawer.","o":["in","in,",", in",": in"],"why":"Predlog oldidan ham, keyin ham vergul kerak emas."},
+  {"q":"It was a ______ evening.","o":["cold, windy","cold windy,","cold, windy,","cold; windy"],"why":"Teng sifatlar vergul bilan ajratiladi, lekin oxirgi sifat va ot orasida vergul bo'lmaydi."},
+  {"q":"The river ______ through the city is cleaner than it was a decade ago.","o":["that flows","that flows,",", that flows",", that flows,"],"why":"\"that flows through the city\" — qaysi daryo ekanini bildiradi, vergulsiz yoziladi."},
+  {"q":"The volunteers cleaned the park ______ planted fifty trees.","o":["and","and,",", and,","; and"],"why":"Bitta ega (volunteers) ikki ishni bajargan — ikki fe'l orasida faqat and."},
+  {"q":"Scientists believe ______ the comet will return in 2061.","o":["that","that,",", that",": that"],"why":"believe fe'li va uning to'ldiruvchisi (that…) orasida belgi yo'q."}
+ ]},
+{"id":"agreement","t":"Ega va kesim mosligi","en":"Subject–verb agreement",
+ "sum":"Kesim egaga sonda mos keladi: birlik ega — birlik kesim (is, has, shows), ko'plik ega — ko'plik kesim (are, have, show). Ega va kesim orasidagi so'zlar (of the coins, along with…) chalg'itmasin.",
+ "pts":[
+  {"uz":"Asl egani toping: \"of …\" qismi ega emas.","bad":"The box of apples are heavy.","ok":"The box of apples is heavy."},
+  {"uz":"Each, every, one of — birlik.","bad":"Each of the students have a book.","ok":"Each of the students has a book."},
+  {"uz":"Neither … nor / either … or: kesim yaqinroq egaga moslashadi.","bad":"Neither the coach nor the players was ready.","ok":"Neither the coach nor the players were ready."}
+ ],
+ "qs":[
+  {"q":"The collection of ancient coins ______ displayed in the main hall.","o":["is","are","were","have been"],"why":"Ega — collection (birlik); \"of ancient coins\" chalg'ituvchi."},
+  {"q":"Neither the teacher nor the students ______ aware of the change.","o":["were","was","is","has been"],"why":"Neither…nor da kesim yaqinroq egaga (students, ko'plik) moslashadi."},
+  {"q":"Each of the paintings ______ a different season.","o":["shows","show","are showing","have shown"],"why":"Each — birlik."},
+  {"q":"The results of the survey ______ that most residents support the plan.","o":["suggest","suggests","has suggested","is suggesting"],"why":"Ega — results (ko'plik)."},
+  {"q":"There ______ several reasons for the delay.","o":["are","is","was","has been"],"why":"There gaplarida ega kesimdan keyin keladi: reasons — ko'plik."},
+  {"q":"The team of engineers ______ working on a new design.","o":["is","are","were","have been"],"why":"Ega — team (bitta jamoa, birlik)."},
+  {"q":"Walking in the mountains ______ a favorite activity of the villagers.","o":["is","are","were","have been"],"why":"Ega — walking (bitta faoliyat, birlik)."},
+  {"q":"The scientist, along with her two assistants, ______ the samples every morning.","o":["checks","check","are checking","have checked"],"why":"Ega — scientist (birlik); \"along with…\" egaga qo'shilmaydi."}
+ ]},
+{"id":"pronoun","t":"Olmoshlar","en":"Pronouns",
+ "sum":"Olmosh u almashtirayotgan otga sonda mos kelishi (company → its, birds → their) va kim haqida gap ketayotgani aniq bo'lishi kerak. Predlog va to'ldiruvchi o'rnida me, him, her, us, them ishlatiladi.",
+ "pts":[
+  {"uz":"Tashkilot, jamoa, kompaniya — its.","bad":"The company raised their prices.","ok":"The company raised its prices."},
+  {"uz":"Predlogdan keyin object shakli.","bad":"between you and I","ok":"between you and me"},
+  {"uz":"Ikki kishi bo'lsa, she/he noaniq bo'lishi mumkin — ismni yozing.","bad":"Aziza told Malika that she won.","ok":"Aziza told Malika that Malika won."}
+ ],
+ "qs":[
+  {"q":"The company announced that ______ profits had doubled.","o":["its","their","it's","they're"],"why":"Company — birlik, egalik: its (it's = it is)."},
+  {"q":"The birds returned to ______ nests at sunset.","o":["their","its","there","they're"],"why":"Birds — ko'plik, egalik: their."},
+  {"q":"When Aziza called Malika, ______ was not at home.","o":["Malika","she","her","they"],"why":"she kim ekani noaniq — ismni aniq yozish kerak."},
+  {"q":"The committee published ______ report on Friday.","o":["its","their","it's","his"],"why":"Committee — bitta guruh, birlik: its."},
+  {"q":"Between you and ______, the plan will not work.","o":["me","I","myself","mine"],"why":"Between predlogidan keyin object shakli: me."},
+  {"q":"The prize was shared by Sardor and ______.","o":["her","she","herself","hers"],"why":"by predlogidan keyin: her."},
+  {"q":"Each of the islands has ______ own language.","o":["its","their","it's","they're"],"why":"Each — birlik, egalik: its."},
+  {"q":"The researchers ______ designed the study were surprised by the results.","o":["who","which","whom","whose"],"why":"Odamlar uchun ega o'rnida who."}
+ ]},
+{"id":"possessive","t":"Egalik va apostrof","en":"Possessives & apostrophes",
+ "sum":"Birlikda egalik: 's (the bird's nest). S bilan tugagan ko'plikda: s' (the birds' nests). S siz ko'plikda: 's (children's). Ko'plik shaklida apostrof yo'q (two cats). its — egalik, it's — it is.",
+ "pts":[
+  {"uz":"Bitta egasi — 's, ko'p egasi — s'.","bad":"the teams' captain (bitta jamoa)","ok":"the team's captain"},
+  {"uz":"Oddiy ko'plikda apostrof yo'q.","bad":"The rose's are blooming.","ok":"The roses are blooming."},
+  {"uz":"its / it's, whose / who's.","bad":"The dog wagged it's tail.","ok":"The dog wagged its tail."}
+ ],
+ "qs":[
+  {"q":"The ______ wings were covered in dust, so it could not fly.","o":["butterfly's","butterflies","butterflies'","butterflys'"],"why":"Bitta kapalak (it) — birlik egalik: butterfly's."},
+  {"q":"All three ______ uniforms were washed after the match.","o":["teams'","team's","teams","teams's"],"why":"Uchta jamoa — ko'plik egalik: teams'."},
+  {"q":"The ______ toys were scattered across the floor.","o":["children's","childrens'","childrens","children"],"why":"children — s siz ko'plik, egalik: children's."},
+  {"q":"The museum is famous for ______ collection of manuscripts.","o":["its","it's","its'","their"],"why":"Egalik: its (it's = it is; its' degan shakl yo'q)."},
+  {"q":"The ______ in the garden are blooming early this year.","o":["roses","rose's","roses'","rose"],"why":"Oddiy ko'plik — apostrof kerak emas; kesim are ko'plik talab qiladi."},
+  {"q":"The ______ report was finished on time, but the editor's notes came late.","o":["writer's","writers","writers'","writer"],"why":"Bitta yozuvchining hisoboti — writer's."},
+  {"q":"______ going to the conference next week?","o":["Who's","Whose","Who","Whom"],"why":"Who's = who is; gap \"Who is going…?\" ma'nosida."},
+  {"q":"The two ______ findings contradicted each other.","o":["scientists'","scientist's","scientists","scientists's"],"why":"Ikki olim — ko'plik egalik: scientists'."}
+ ]},
+{"id":"tense","t":"Zamon va fe'l shakli","en":"Verb tense & form",
+ "sum":"Fe'l zamoni matndagi vaqtga mos bo'lishi kerak: Since/for + hozirgacha → present perfect; o'tmishdagi aniq sana → past simple; o'tmishdagi boshqa voqeadan oldin → past perfect. Passiv va sifatdoshlarda 3-shakl (written, built).",
+ "pts":[
+  {"uz":"Since 2010 → has/have + V3.","bad":"Since 2010, the city opened ten parks.","ok":"Since 2010, the city has opened ten parks."},
+  {"uz":"Oldinroq bo'lgan o'tmish → had + V3.","bad":"By the time we arrived, the film started.","ok":"By the time we arrived, the film had started."},
+  {"uz":"Passivda 3-shakl.","bad":"The letter was wrote in 1898.","ok":"The letter was written in 1898."}
+ ],
+ "qs":[
+  {"q":"Since 2010, the city ______ more than twenty new parks.","o":["has opened","opened","opens","had opened"],"why":"Since 2010 — o'tmishdan hozirgacha: present perfect."},
+  {"q":"In 1405, the army ______ toward the east when the emperor died.","o":["was marching","is marching","has marched","marches"],"why":"O'tmishda davom etayotgan ish boshqa voqea bilan to'xtagan: past continuous."},
+  {"q":"By the time the rescuers arrived, the climbers ______ for two days.","o":["had waited","have waited","wait","will wait"],"why":"Qutqaruvchilar kelishidan oldin: past perfect."},
+  {"q":"Every summer, the river ______ so low that people can walk across it.","o":["becomes","became","had become","will have become"],"why":"Har yili takrorlanadigan holat, gapning qolgani hozirgi zamonda: present simple."},
+  {"q":"The letter was ______ by hand in 1898.","o":["written","wrote","writing","writes"],"why":"Passiv: was + 3-shakl (written)."},
+  {"q":"If the bridge ______ built earlier, the village would have grown faster.","o":["had been","was","has been","would be"],"why":"O'tmish haqidagi shart (would have grown): if + had been."},
+  {"q":"The old manuscript, discovered in a cave and ______ by experts, is now on display.","o":["studied","studying","studies","was studied"],"why":"discovered bilan parallel: studied (3-shakl)."},
+  {"q":"Next year, the observatory ______ its two-hundredth anniversary.","o":["will celebrate","celebrated","has celebrated","had celebrated"],"why":"Next year — kelasi zamon."}
+ ]},
+{"id":"modifier","t":"Aniqlovchi qism kimga tegishli","en":"Modifier placement",
+ "sum":"Gap boshidagi vergulgacha bo'lgan qism (Walking through the city, …) verguldan keyingi birinchi otga tegishli bo'ladi. Shuning uchun vergul ortidan aynan o'sha ishni bajargan shaxs yoki narsa kelishi kerak.",
+ "pts":[
+  {"uz":"Verguldan keyin ishni bajargan shaxs.","bad":"Walking home, the rain started.","ok":"Walking home, I felt the rain start."},
+  {"uz":"Passiv bilan yashirib qo'ymang.","bad":"After reading the book, a review was written by Ali.","ok":"After reading the book, Ali wrote a review."},
+  {"uz":"Egalik shakli ham xato: kitob emas, muallif mashhur.","bad":"Famous for her novels, the author's new book sold fast.","ok":"Famous for her novels, the author sold her new book fast."}
+ ],
+ "qs":[
+  {"q":"Walking through the old city, ______.","o":["Dilnoza admired the blue domes","the blue domes impressed Dilnoza","the blue domes were admired by Dilnoza","admiration for the blue domes filled Dilnoza"],"why":"Shahar bo'ylab Dilnoza yurgan — vergul ortidan Dilnoza kelishi kerak."},
+  {"q":"Known for her careful research, ______.","o":["the historian won the award","the award went to the historian","the historian's book won the award","winning the award was the historian's goal"],"why":"Puxta tadqiqotlari bilan tanilgan — tarixchi, demak vergul ortidan the historian."},
+  {"q":"After studying the data for weeks, ______.","o":["the team found a pattern","a pattern was found by the team","a pattern became clear to the team","the pattern surprised the team"],"why":"Ma'lumotlarni jamoa o'rgangan — vergul ortidan the team."},
+  {"q":"Built in the 15th century, ______.","o":["the madrasa still welcomes students today","students still study at the madrasa today","today the students still use the madrasa","the madrasa's students still study there today"],"why":"XV asrda madrasa qurilgan — vergul ortidan the madrasa."},
+  {"q":"Hoping to save time, ______.","o":["the drivers took a shortcut","a shortcut was taken by the drivers","the shortcut seemed faster to the drivers","the drivers' shortcut went through the field"],"why":"Vaqtni tejashni haydovchilar istagan — vergul ortidan the drivers."},
+  {"q":"Exhausted after the long climb, ______.","o":["the hikers rested by the lake","the lake was where the hikers rested","rest was needed by the hikers","the hikers' tents were set up by the lake"],"why":"Charchagan — sayyohlar; vergul ortidan the hikers."},
+  {"q":"Unlike most mammals, ______.","o":["the platypus lays eggs","the eggs of the platypus are laid in a burrow","laying eggs is common for the platypus","the platypus's eggs are laid in a burrow"],"why":"Sutemizuvchi bilan solishtirilayotgan — o'rdakburun (platypus), tuxumi emas."},
+  {"q":"Using only a small telescope, ______.","o":["the astronomer discovered a new comet","a new comet was discovered by the astronomer","the discovery of a new comet was made","the astronomer's comet was discovered"],"why":"Teleskopdan astronom foydalangan — vergul ortidan the astronomer."}
+ ]},
+{"id":"transitions","t":"Bog'lovchi so'zlar","en":"Transitions",
+ "sum":"Bog'lovchi so'z ikki gap orasidagi mantiqiy aloqani ko'rsatadi: qarama-qarshilik (However, In contrast), natija (Therefore, As a result), misol (For example), o'xshashlik (Similarly), qo'shimcha (Moreover), o'rniga (Instead). Avval ikki gap munosabatini aniqlang, keyin so'zni tanlang.",
+ "pts":[
+  {"uz":"Qarama-qarshilik: However, Nevertheless, In contrast.","bad":"The test was hard. Therefore, everyone passed.","ok":"The test was hard. However, everyone passed."},
+  {"uz":"Sabab-natija: Therefore, As a result, Consequently.","bad":"It snowed all night. For example, schools closed.","ok":"It snowed all night. As a result, schools closed."},
+  {"uz":"Misol: For example, For instance.","bad":"Some birds cannot fly. Similarly, the ostrich…","ok":"Some birds cannot fly. For example, the ostrich…"}
+ ],
+ "qs":[
+  {"q":"The village had no electricity until 1965. ______, most families own computers.","o":["Today","For example","Similarly","As a result"],"why":"O'tmish va hozirgi holat qarama-qarshi qo'yilyapti: Today."},
+  {"q":"Bats are mammals. ______, unlike most mammals, they can fly.","o":["However","Therefore","For instance","Similarly"],"why":"Kutilgan holatga zid ma'lumot: However."},
+  {"q":"The road was icy. ______, several cars slid into the ditch.","o":["As a result","However","In contrast","For example"],"why":"Muzlagan yo'l — sabab, mashinalar sirpanishi — natija."},
+  {"q":"Many desert plants store water. The cactus, ______, keeps water in its thick stem.","o":["for example","however","in contrast","nevertheless"],"why":"Kaktus — suv saqlovchi o'simlikka misol."},
+  {"q":"The first experiment confirmed the theory. ______, the second experiment produced the same result.","o":["Similarly","However","Instead","Nevertheless"],"why":"Ikkinchi tajriba birinchisiga o'xshash natija berdi: Similarly."},
+  {"q":"Critics praised the film's music. ______, they found the story weak.","o":["However","Therefore","Moreover","For instance"],"why":"Maqtov va tanqid — qarama-qarshilik: However."},
+  {"q":"The scientist expected the metal to melt. ______, it remained solid even at 1,000°C.","o":["Instead","Moreover","Therefore","Similarly"],"why":"Kutilgan narsa o'rniga boshqa holat yuz berdi: Instead."},
+  {"q":"The museum offers free tours on Mondays. ______, it lends audio guides to every visitor at no cost.","o":["Moreover","However","Instead","Consequently"],"why":"Yana bir imkoniyat qo'shilyapti: Moreover."}
+ ]},
+{"id":"parallel","t":"Parallel tuzilma","en":"Parallel structure",
+ "sum":"Ro'yxat yoki juftlikdagi qismlar bir xil grammatik shaklda bo'ladi: to read, to write, to speak; reading, writing, speaking. not only … but also, either … or kabi juftliklar to'liq va bir xil shaklda ishlatiladi.",
+ "pts":[
+  {"uz":"Ro'yxatda bir xil shakl.","bad":"She likes hiking, to swim, and cycling.","ok":"She likes hiking, swimming, and cycling."},
+  {"uz":"not only … but also.","bad":"not only fast and also cheap","ok":"not only fast but also cheap"},
+  {"uz":"either … or, neither … nor.","bad":"either today nor tomorrow","ok":"either today or tomorrow"}
+ ],
+ "qs":[
+  {"q":"The program teaches students to read maps, ______, and to build shelters.","o":["to find water","finding water","they find water","water finding"],"why":"to read, to find, to build — bir xil shakl."},
+  {"q":"The new park is large, quiet, and ______.","o":["beautiful","has beautiful views","beauty","it is beautiful"],"why":"large, quiet, beautiful — hammasi sifat."},
+  {"q":"She likes hiking, swimming, and ______.","o":["cycling","to cycle","she cycles","a cycle"],"why":"hiking, swimming, cycling — -ing shakli."},
+  {"q":"The report was not only long ______ difficult to read.","o":["but also","and also","but","or"],"why":"not only … but also juftligi."},
+  {"q":"Either we leave now ______ we miss the train.","o":["or","nor","and","but"],"why":"Either … or juftligi."},
+  {"q":"The festival features music from Uzbekistan, Kazakhstan, ______ Kyrgyzstan.","o":["and","and,","or, and","also"],"why":"Ro'yxatning oxirgi elementi oldidan and; undan keyin vergul yo'q."},
+  {"q":"Reading builds vocabulary, improves focus, and ______ empathy.","o":["develops","developing","to develop","development of"],"why":"builds, improves, develops — bir xil fe'l shakli."},
+  {"q":"The guide explained how the city was founded, why it grew, and ______.","o":["what caused its decline","the reasons for decline","its declining","declined"],"why":"how…, why…, what… — uchalasi ham savol so'zli ergash gap."}
+ ]}
+]
+}
