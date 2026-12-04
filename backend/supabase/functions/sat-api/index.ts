@@ -1,5 +1,9 @@
 // Supabase Edge Function: sat-api — SATScholar backend.
-// Hozircha bitta amal: action "mentor" — SAT savoli bo'yicha o'zbekcha AI maslahatchi.
+// action "mentor" — SAT savoli bo'yicha o'zbekcha AI maslahatchi.
+// action "chizma" — Chizma studiyasi uchun AI:
+//   mode "make" — chizmadan (shakllar, belgilar, o'lchamlar) masala yozadi: test (4 variant) yoki oddiy, bosqichli yechim bilan
+//   mode "draw" — matnli masaladan chizma (shakllar katak birligida) + masala yasaydi
+//   Test javobi ikkinchi, mustaqil yechish bilan tekshiriladi; mos kelmasa bir marta qayta yoziladi.
 //   mode "hint"    — javobni aytmasdan, bosqichma-bosqich ishora (level 1..3)
 //   mode "why"     — tanlangan javob nega xato ekanini tushuntiradi
 //   mode "chat"    — savol bo'yicha erkin suhbat (yechim ko'rsatilgandan keyin)
@@ -62,12 +66,119 @@ function prompt(b: any) {
   return `${ctx}\nO'quvchi shu savol bo'yicha savol beryapti. Unga aniq va qisqa javob ber.`;
 }
 
+/* ───────── Chizma AI ───────── */
+const CZ_SYSTEM = `Sen ${MENTOR_NAME} — SATScholar'da SAT Math (geometriya, algebra) masalalarini tuzuvchi tajribali o'qituvchisan.
+Faqat o'zbek tilida (lotin yozuvi) yoz. O'quvchiga «siz» deb murojaat qil. Formulalar $...$ ichida LaTeX (masalan $\\sqrt{2}$, $\\frac{3}{4}$, $\\pi$).
+Har hisobni ikki marta tekshir. Javobing FAQAT bitta JSON obyekt bo'lsin — undan oldin ham, keyin ham matn yo'q, kod bloki yo'q.`;
+const LEVEL: Record<string, string> = { easy: "oson (1–2 qadam)", medium: "o'rta (SAT darajasi, 2–3 qadam)", hard: "qiyin (SAT'ning eng qiyin savollari darajasi, 3–5 qadam)" };
+const FILLS = ["blue", "green", "yellow", "pink", "purple", "orange", "none"];
+const OUT_Q = (kind: string) => kind === "test"
+  ? `"q": masala matni (1–3 gap), "opts": aynan 4 ta qisqa variant (son yoki ifoda, LaTeX $...$ bilan), "correct": to'g'ri variant indeksi (0–3), "sol": bosqichli yechim (raqamlangan 2–6 qadam, oxirida javob)
+Noto'g'ri variantlar tipik xatolardan chiqsin (formulani adashtirish, yarmini olish, birlikni unutish) va to'g'ri javob o'rni tasodifiy bo'lsin.`
+  : `"q": masala matni (1–3 gap), "answer": qisqa yakuniy javob, "sol": bosqichli yechim (raqamlangan 2–6 qadam, oxirida javob)`;
+function czPrompt(b: any) {
+  const kind = b.kind === "plain" ? "plain" : "test", lv = LEVEL[b.level] || LEVEL.medium, idea = clip(b.idea, 300);
+  if (b.mode === "draw") return `O'quvchi quyidagi masala yoki g'oya bo'yicha chizma va masala so'radi:
+«${clip(b.text, 900)}»
+Qiyinlik: ${lv}. Tur: ${kind === "test" ? "test (4 variant)" : "oddiy (javob va yechim)"}.
+Chizma katak daftarda: 1 birlik = 1 katak, koordinatalar (x, y), x o'ngga, y PASTGA o'sadi, maydon 0..22 x 0..14 katak. Shakllarni maydon o'rtasiga, haqiqiy nisbatlarda (masalan katetlar 6 va 8 bo'lsa — 6 va 8 katak), butun yoki yarim sonli koordinatalarda joylashtir. Masaladagi uzunlik juda katta bo'lsa, nisbatni saqlab kichraytir.
+JSON maydonlari:
+"shapes": ro'yxat (ko'pi bilan 10), har biri quyidagilardan biri:
+  {"t":"poly","p":[[x,y],...],"right":[90° bo'lgan uch indekslari],"fill":"${FILLS.join("|")}"}
+  {"t":"circle","c":[x,y],"r":son,"fill":"..."}
+  {"t":"line","p":[[x,y],[x,y]]}
+  {"t":"angle","p":[[x,y],[x,y],[x,y]]}  (o'rtadagi nuqta — burchak uchi)
+  {"t":"label","x":son,"y":son,"s":"A"}  (uch nomlari uchdan 0.8 katak tashqarida; tomon uzunligi kabi ma'lum qiymatlar tomon o'rtasidan 0.8 katak tashqarida; noma'lum — "x" yoki "?")
+${OUT_Q(kind)}
+Masala chizmaga to'liq mos bo'lsin: chizmadagi har bir belgi masalada ishlatilsin, javob chizmada yozilmasin.`;
+  return `O'quvchi katak daftarda quyidagi chizmani chizdi (1 birlik = 1 katak, y pastga o'sadi):
+${clip(b.figure, 3500)}
+${b.measure ? "O'quvchi chizmada katak o'lchamlarini ko'rsatib qo'ygan — ular berilgan qiymat sifatida ishlatilishi mumkin." : "Katak o'lchamlari chizmada ko'rinmaydi: faqat o'quvchi yozgan belgilar (harflar, sonlar) ko'rinadi. Qo'shimcha qiymat kerak bo'lsa, uni masala matnida ber va u chizmaga mos bo'lsin."}
+${b.q ? `O'quvchining qoralama savoli (yaxshila, mazmunini saqla): «${clip(b.q, 600)}»\n` : ""}${idea ? `O'quvchi istagi: ${idea}\n` : ""}Qiyinlik: ${lv}. Tur: ${kind === "test" ? "test (4 variant)" : "oddiy (javob va yechim)"}.
+Shu chizma bo'yicha SAT uslubidagi bitta masala tuz. Chizmadagi nomlardan (A, B, C, O, x) foydalan; nom bo'lmasa, matnda tushunarli qilib ayt (masalan «to'g'ri burchakli uchburchakning katetlari...»).
+JSON maydonlari: ${OUT_Q(kind)}`;
+}
+function parseJson(t: string): any {
+  const s = t.replace(/<think>[\s\S]*?<\/think>/g, "").replace(/```(json)?/g, ""), a = s.indexOf("{"), z = s.lastIndexOf("}");
+  if (a < 0 || z <= a) return null;
+  try { return JSON.parse(s.slice(a, z + 1)); } catch { try { return JSON.parse(s.slice(a, z + 1).replace(/\\(?!["\\/bfnrtu])/g, "\\\\")); } catch { return null; } }
+}
+const num = (v: unknown, lo: number, hi: number) => { const n = Number(v); return Number.isFinite(n) ? Math.max(lo, Math.min(hi, Math.round(n * 2) / 2)) : null; };
+const pt = (p: any) => (Array.isArray(p) && p.length === 2 ? [num(p[0], 0, 30), num(p[1], 0, 20)] : null);
+function cleanShapes(arr: any): any[] {
+  if (!Array.isArray(arr)) return [];
+  const out: any[] = [];
+  for (const s of arr.slice(0, 12)) {
+    if (!s || typeof s !== "object") continue;
+    const fill = FILLS.includes(s.fill) && s.fill !== "none" ? s.fill : undefined;
+    if (s.t === "poly" || s.t === "line" || s.t === "angle") {
+      const p = (Array.isArray(s.p) ? s.p : []).slice(0, 8).map(pt);
+      if (p.some((q: any) => !q || q[0] == null || q[1] == null)) continue;
+      if ((s.t === "poly" && p.length < 3) || (s.t === "line" && p.length !== 2) || (s.t === "angle" && p.length !== 3)) continue;
+      const right = s.t === "poly" && Array.isArray(s.right) ? s.right.map(Number).filter((i: number) => Number.isInteger(i) && i >= 0 && i < p.length).slice(0, 4) : undefined;
+      out.push({ t: s.t, p, ...(right && right.length ? { right } : {}), ...(fill && s.t === "poly" ? { fill } : {}) });
+    } else if (s.t === "circle") {
+      const c = pt(s.c), r = num(s.r, 0.5, 10); if (!c || c[0] == null || c[1] == null || r == null) continue;
+      out.push({ t: "circle", c, r, ...(fill ? { fill } : {}) });
+    } else if (s.t === "label") {
+      const x = num(s.x, 0, 30), y = num(s.y, 0, 20), t = clip(s.s, 8).trim(); if (x == null || y == null || !t) continue;
+      out.push({ t: "label", x, y, s: t });
+    }
+  }
+  return out;
+}
+function cleanQ(d: any, kind: string) {
+  if (!d || typeof d.q !== "string" || !d.q.trim()) return null;
+  const r: any = { q: clip(d.q, 900).trim(), sol: clip(d.sol, 3000).trim() };
+  if (kind === "test") {
+    if (!Array.isArray(d.opts) || d.opts.length !== 4) return null;
+    r.opts = d.opts.map((o: unknown) => clip(o, 120).trim()); const c = Number(d.correct);
+    if (!Number.isInteger(c) || c < 0 || c > 3 || r.opts.some((o: string) => !o) || new Set(r.opts).size < 4) return null;
+    r.correct = c;
+  } else r.answer = clip(d.answer, 300).trim();
+  return r;
+}
+async function ask(msgs: any[], effort = "medium", max = 3000) {
+  const r = await llmFetch({ body: JSON.stringify({ model: "openai/gpt-oss-120b", messages: msgs, temperature: 0.4, max_tokens: max, reasoning_effort: effort, include_reasoning: false }) }, { timeoutMs: 50000 });
+  if (!r.ok) return null;
+  const d = await r.json().catch(() => null);
+  return String(d?.choices?.[0]?.message?.content ?? "");
+}
+// Mustaqil tekshiruv: masalani to'g'ri javobni bilmagan holda yechadi
+async function verify(figure: string, q: any): Promise<boolean> {
+  const t = await ask([{ role: "system", content: "Sen SAT Math masalalarini aniq yechuvchisan. Javobing faqat JSON: {\"letter\":\"A|B|C|D\"}" },
+    { role: "user", content: `Chizma (1 birlik = 1 katak, y pastga o'sadi):\n${clip(figure, 3500)}\n\nMasala: ${q.q}\n${q.opts.map((o: string, i: number) => `${"ABCD"[i]}) ${o}`).join("\n")}\nYech va to'g'ri variant harfini qaytar.` }], "medium", 2000);
+  const j = t ? parseJson(t) : null; const L = String(j?.letter || "").trim().toUpperCase();
+  return "ABCD".indexOf(L) === q.correct;
+}
+function shapesText(sh: any[]) {   // draw rejimida tekshiruv uchun chizma tavsifi
+  return sh.map((s) => s.t === "label" ? `belgi «${s.s}» (${s.x}, ${s.y})` : s.t === "circle" ? `aylana markaz (${s.c}) r=${s.r}` : `${s.t === "poly" ? "ko'pburchak" : s.t === "line" ? "kesma" : "burchak"} ${s.p.map((q: number[]) => `(${q})`).join(" ")}${s.right ? ` to'g'ri burchak uchlari: ${s.right}` : ""}`).join("\n");
+}
+async function chizma(b: any, left: number | null) {
+  const kind = b.kind === "plain" ? "plain" : "test";
+  if (b.mode === "draw" ? !clip(b.text, 900).trim() : !clip(b.figure, 3500).trim()) return json({ error: "bad_request", msg: b.mode === "draw" ? "Masala yoki g'oyani yozing." : "Avval biror shakl chizing." }, 400);
+  let best: any = null, unsure = true;
+  for (let attempt = 0; attempt < 2; attempt++) {
+    const t = await ask([{ role: "system", content: CZ_SYSTEM }, { role: "user", content: czPrompt(b) + (attempt ? "\nOldingi urinishda javob tekshiruvdan o'tmadi: hisobni yana sinchiklab tekshir." : "") }]);
+    if (t == null) break;
+    const d = parseJson(t), q = cleanQ(d, kind); if (!q) continue;
+    const shapes = b.mode === "draw" ? cleanShapes(d.shapes) : undefined;
+    if (b.mode === "draw" && !shapes!.length) continue;
+    best = { ...q, ...(shapes ? { shapes } : {}) };
+    if (kind !== "test") { unsure = false; break; }
+    if (await verify(b.mode === "draw" ? shapesText(shapes!) : clip(b.figure, 3500), q)) { unsure = false; break; }
+  }
+  if (!best) return json({ error: "ai_unavailable", msg: `${MENTOR_NAME} masala tuza olmadi. Birozdan keyin qayta urinib ko'ring.` }, 503);
+  return json({ ...best, unsure, left, name: MENTOR_NAME });
+}
+
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: cors });
   if (req.method !== "POST") return json({ error: "POST" }, 405);
   let b: any; try { b = await req.json(); } catch { return json({ error: "bad_json" }, 400); }
-  if (b?.action !== "mentor") return json({ error: "unknown_action" }, 400);
-  if (!b.q || !["hint", "why", "chat"].includes(b.mode)) return json({ error: "bad_request" }, 400);
+  if (b?.action !== "mentor" && b?.action !== "chizma") return json({ error: "unknown_action" }, 400);
+  if (b.action === "mentor" && (!b.q || !["hint", "why", "chat"].includes(b.mode))) return json({ error: "bad_request" }, 400);
+  if (b.action === "chizma" && !["make", "draw"].includes(b.mode)) return json({ error: "bad_request" }, 400);
 
   const user = await who(req);
   const free = user ? await unlimited(user.id) : false;
@@ -78,6 +189,7 @@ Deno.serve(async (req) => {
     if (n < 0) return json({ error: "limit", limit: lim, msg: user ? `Bugungi ${lim} ta ${MENTOR_NAME} so'rovi tugadi. Ertaga yana davom etamiz.` : `Mehmon uchun kunlik ${lim} ta so'rov tugadi. Kirsangiz, limit ${LIMIT_USER} taga oshadi.` }, 429);
     left = lim - n;
   }
+  if (b.action === "chizma") return chizma(b, left);
 
   const msgs: any[] = [{ role: "system", content: SYSTEM }, { role: "user", content: prompt(b) }];
   if (b.mode === "chat" && Array.isArray(b.history)) {
