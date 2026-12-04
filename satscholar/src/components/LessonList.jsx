@@ -30,7 +30,7 @@ export default function LessonList() {
         {who === 'guest' && <p class="ll-hint">Progressingiz WordDrop bilan bir xil bo'lishi uchun <a href="/login?next=/learn">kiring</a>.</p>}
       </div>
       {M.units.map((u) => (
-        <section class="ll-unit">
+        <section class={'ll-unit ' + ['t-mint', 't-sky', 't-lilac', 't-sun', 't-peach'][u.id]}>
           <header><h2><span class="ll-u">{u.id + 1}</span>{u.t}</h2><p class="muted">{UNIT_TXT[u.id]}</p></header>
           <div class="ll-grid">
             {Ls.filter((l) => l.u === u.id).map((l) => (

@@ -5,6 +5,7 @@
   --ink:#17213B; --ink-2:#3C4664; --ink-3:#68718E; --line:#E3E8F2; --line-2:#CFD6E6;
   --pen:#2443D0; --pen-2:#1B35AE; --pen-soft:#E9EEFF;
   --red:#DD3F33; --red-soft:#FDECEA; --marker:#FFE066; --ok:#16855A; --ok-soft:#E5F4EC;
+  --mint:#D4F3E4; --mint-i:#0F6B47; --sky:#DCE7FF; --sky-i:#1B3FB0; --lilac:#EAE2FF; --lilac-i:#5B3BC4; --peach:#FFE1D3; --peach-i:#B4461F; --sun:#FFF1B8; --sun-i:#7A5A00;
   --bad:var(--red); --blue:var(--pen); --blue-2:var(--pen-2); --blue-soft:var(--pen-soft);
   --display:'Bricolage Grotesque Variable', 'Instrument Sans Variable', system-ui, sans-serif;
   --sans:'Instrument Sans Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
@@ -46,3 +47,7 @@ p{margin:0}
 .card{background:var(--sheet);border:1px solid var(--line);border-radius:var(--r-lg)}
 .chip{display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 10px;border-radius:99px;font:600 12.5px/1 var(--sans);background:var(--pen-soft);color:var(--pen-2)}
 .hand{font-family:var(--hand);font-weight:600;color:var(--red);line-height:1.1}
+
+/* rangli varaqchalar (stiker) — kategoriyalar uchun, kam miqdorda */
+.t-mint{--t:var(--mint);--ti:var(--mint-i)}.t-sky{--t:var(--sky);--ti:var(--sky-i)}.t-lilac{--t:var(--lilac);--ti:var(--lilac-i)}.t-peach{--t:var(--peach);--ti:var(--peach-i)}.t-sun{--t:var(--sun);--ti:var(--sun-i)}
+.tape{position:absolute;width:74px;height:22px;background:rgba(255,224,102,.75);transform:rotate(-4deg);box-shadow:0 1px 2px rgba(23,33,59,.12);z-index:2}

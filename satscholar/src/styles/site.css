@@ -495,3 +495,71 @@ mark.bb-hl{background:var(--marker);color:inherit;border-radius:2px;padding:0 1p
 .pg-h{display:grid;grid-template-columns:64px 1fr auto;gap:10px;padding:10px 2px;border-bottom:1px solid var(--line);font-size:14px}
 @media(min-width:760px){.pg-top{grid-template-columns:1.3fr 1fr 1fr}.pg-hd{grid-template-columns:1fr auto;align-items:end}.pg-map{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}.pg-rc{grid-template-columns:36px 1fr auto auto;align-items:center}.pg-ra{grid-column:auto}}
 .report .ruler,.td-score .ruler{margin-top:48px}
+
+/* ═════════ Rang va mayda detallar ═════════ */
+.hd-sheet,.report,.td-daily{position:relative}
+.hero-facts{list-style:none;display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:22px 0 0}
+.hero-facts li{display:inline-flex;align-items:baseline;gap:6px;padding:6px 12px;border-radius:99px;background:var(--t);color:var(--ti);font-size:14px;font-weight:600}
+.hero-facts b{font:750 17px/1 var(--display)}
+/* tuzoqlar lentasi */
+.traps{margin-top:40px;padding:14px 0;border-block:1px solid var(--line);background:var(--sheet);overflow:hidden}
+.traps-row{display:flex;width:max-content;animation:roll 46s linear infinite}
+.traps:hover .traps-row{animation-play-state:paused}
+.traps-track{display:flex;gap:10px;padding-right:10px}
+.traps-track span{flex:none;display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:99px;background:var(--t);color:var(--ti);font-weight:600;font-size:14.5px;white-space:nowrap}
+.traps-track span::before{content:"";width:14px;height:14px;border:2px solid currentColor;border-radius:50%;opacity:.8}
+@keyframes roll{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.traps-row{animation:none}.traps{overflow-x:auto}}
+/* qadamlar — rangli varaqchalar */
+.flow li{background:none}
+.flow-v{grid-row:1/3;grid-column:2;width:100%;max-width:120px;height:auto;margin-bottom:10px;border-radius:8px;background:var(--t);padding:8px}
+.flow li{grid-template-columns:44px 1fr}
+.flow li>h3,.flow li>p{grid-column:2}
+.flow li::before{grid-row:1/4}
+.flow li:nth-child(odd) .flow-v{transform:rotate(-1.5deg)}.flow li:nth-child(even) .flow-v{transform:rotate(1.2deg)}
+@media(min-width:900px){.flow li{grid-template-columns:1fr}.flow li>h3,.flow li>p,.flow-v{grid-column:1}.flow-v{grid-row:auto;max-width:none;padding:12px}.flow li::before{grid-row:auto}}
+.flow li:last-child::before{background:var(--pen);border-color:var(--pen)}
+/* modullar */
+.mods{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-top:14px}
+.mod{position:relative;display:flex;justify-content:space-between;align-items:center;padding:10px 12px;border-radius:8px;background:var(--t);color:var(--ti);font-weight:600;font-size:13.5px}
+.mod b{font-weight:700}
+.mod.fork{flex-direction:column;align-items:stretch;gap:4px;padding:6px}
+.mod.fork i{font-style:normal;font-size:12px;padding:3px 8px;border-radius:5px;background:rgba(255,255,255,.65)}
+.mod.fork b{align-self:flex-end;font-size:13px;padding:0 6px}
+.fmt>div{border-top-color:var(--ti,var(--ink))}
+/* bugun */
+.td-week{display:flex;align-items:center;gap:6px;margin-top:14px;flex-wrap:wrap}
+.td-week span{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;font-weight:600;color:var(--ink-3);width:28px}
+.td-week i{width:24px;height:24px;border-radius:50%;border:1.5px dashed var(--grid-2);background:var(--sheet)}
+.td-week span.on i{border:none;background:var(--pen) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='white' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px no-repeat}
+.td-week span.now{color:var(--ink)}.td-week span.now i{box-shadow:0 0 0 2px var(--paper),0 0 0 3.5px var(--red)}
+.td-week b{margin-left:6px;font:600 22px/1 var(--hand);color:var(--red)}
+.td-tag{display:inline-block;justify-self:start;font-style:normal;font-size:11.5px;font-weight:700;padding:3px 8px;border-radius:6px;background:var(--t);color:var(--ti);margin-bottom:3px}
+.td-more a{background:var(--t);border-color:transparent}
+.td-more a b{color:var(--ti)}.td-more a span{color:var(--ink-2)}
+.td-more a:hover{border-color:var(--ti)}
+.td-score{position:relative;overflow:hidden}
+.td-score::after{content:"";position:absolute;right:-30px;top:-30px;width:120px;height:120px;border-radius:50%;background:var(--sun);opacity:.55;z-index:0}
+.td-score>*{position:relative;z-index:1}
+/* darslar */
+.ll-u{background:var(--t);color:var(--ti)}
+.ll-card:hover{background:linear-gradient(90deg,var(--t),transparent 60%)}
+.ll-card:hover .ll-t{color:var(--ti)}
+/* tab bar faol belgisi */
+.tabbar a{position:relative}
+.tabbar a.on::before{content:"";position:absolute;top:-7px;left:30%;right:30%;height:3px;border-radius:0 0 3px 3px;background:var(--pen)}
+.rail-nav a.on svg{color:var(--pen)}
+/* tugma va havolalar */
+.btn-primary{box-shadow:0 2px 0 var(--pen-2),0 6px 16px -6px rgba(36,67,208,.5)}
+.btn-ghost:hover{background:var(--paper)}
+a:not(.btn){text-underline-offset:3px}
+/* javob doirachasi — bo'yalish */
+.hd-bub,.bb-l,.td-b{transition:background .18s,color .18s,border-color .18s}
+.hd-opt:active .hd-bub,.td-opt:active .td-b{transform:scale(.92)}
+/* natijalar va mashq: rangli urg'u */
+.pr-pred{background:linear-gradient(180deg,var(--sky) 0,var(--sheet) 70%);border-color:transparent}
+.pg-score{background:linear-gradient(180deg,var(--sky) 0,var(--sheet) 75%);border-color:transparent}
+.pr-mode.on{background:var(--sky);border-color:var(--sky-i)}
+.seg button.on{background:var(--pen);border-color:var(--pen)}
+.pg-rk{background:var(--sun);border-color:transparent;color:var(--sun-i)}
+.mn{background:var(--lilac);border-color:transparent}.mn-av{background:var(--lilac-i)}

@@ -38,7 +38,7 @@ function Daily({ M, S }) {
   const answer = (v) => { setAns(v); ls.set(DKEY, { day: today, ans: v }); };
   const sk = S.skill(q.gen);
   return (
-    <section class="td-daily grid-paper margin-line">
+    <section class="td-daily grid-paper margin-line"><span class="tape" style="top:-10px;right:22px"></span>
       <div class="td-dh"><h2>Kunning savoli</h2><span class="muted">{sk ? sk.t : ''}</span></div>
       <div class="td-dq" dangerouslySetInnerHTML={{ __html: M.md(q.q) }} />
       <div class="td-vis" ref={visRef} />
@@ -89,12 +89,19 @@ export default function Today() {
     { k: 'rw', t: `Reading and Writing: ${rwRec.t}`, d: `5 ta savol${rwRec.pts ? `, taxminan +${rwRec.pts} ballgacha imkoniyat` : ''}.`, href: `/practice?sec=rw&skill=${rwRec.id}&n=5&auto=1`, done: doneSkill(rwRec.id, 'rw') },
   ].filter(Boolean);
   const left = plan.filter((p) => !p.done).length, st = streak(ats), has = log.length > 0;
+  const actDays = new Set(ats.map((a) => dayKey(a.ts)));
+  const week = Array.from({ length: 7 }, (_, i) => { const t = Date.now() - (6 - i) * 864e5, d = new Date(t); return { on: actDays.has(dayKey(t)), today: i === 6, l: ['Ya', 'Du', 'Se', 'Ch', 'Pa', 'Ju', 'Sh'][d.getDay()], full: dayKey(t) }; });
+  const TAG = { l: ['Dars', 't-mint'], m: ['Math', 't-sky'], rw: ['R&W', 't-lilac'] };
   const hour = new Date().getHours(), hi = hour < 11 ? 'Xayrli tong' : hour < 18 ? 'Xayrli kun' : 'Xayrli kech';
   return (
     <div class="td">
       <header class="td-head">
         <h1>{hi}{name ? `, ${name}` : ''}.</h1>
-        <p class="muted">{left === 0 ? "Bugungi reja bajarildi. Xohlasangiz, qo'shimcha mashq qiling." : `Bugun ${left} ta ish qoldi.`}{st > 0 ? ` Ketma-ket ${st} kun.` : ''}</p>
+        <p class="muted">{left === 0 ? "Bugungi reja bajarildi. Xohlasangiz, qo'shimcha mashq qiling." : `Bugun ${left} ta ish qoldi.`}</p>
+        <div class="td-week" aria-label={`Ketma-ket ${st} kun`}>
+          {week.map((d) => <span class={(d.on ? 'on' : '') + (d.today ? ' now' : '')} title={d.full}><i />{d.l}</span>)}
+          <b>{st > 0 ? `${st} kun ketma-ket` : 'Seriyani bugun boshlang'}</b>
+        </div>
       </header>
 
       <section class="td-score">
@@ -116,7 +123,7 @@ export default function Today() {
         <h2>Bugungi reja</h2>
         <ol>{plan.map((p) => (
           <li class={p.done ? 'done' : ''}>
-            <a href={p.href}><b>{p.t}</b><span>{p.d}</span></a>
+            <a href={p.href}><em class={'td-tag ' + TAG[p.k][1]}>{TAG[p.k][0]}</em><b>{p.t.replace(/^(Dars|Math mashqi|Reading and Writing): /, '')}</b><span>{p.d}</span></a>
             {p.done ? <svg class="pen-tick" viewBox="0 0 40 30" aria-label="Bajarildi"><path d="M3 16c4 3 8 8 10 11C19 16 27 7 37 3" /></svg> : <a class="btn btn-primary td-go" href={p.href}>{p.k === 'l' ? 'Ochish' : 'Boshlash'}</a>}
           </li>))}</ol>
       </section>
@@ -124,9 +131,9 @@ export default function Today() {
       <Daily M={M} S={S} />
 
       <section class="td-more">
-        <a href="/practice?mode=exam&n=22&sec=m&auto=1"><b>Math moduli</b><span>22 ta savol, 35 daqiqa, imtihon rejimi</span></a>
-        <a href="/practice?mode=exam&n=27&sec=rw&auto=1"><b>Reading and Writing moduli</b><span>27 ta savol, 32 daqiqa</span></a>
-        <a href="/calculator"><b>Kalkulyator</b><span>Imtihondagi grafik kalkulyator</span></a>
+        <a class="t-sky" href="/practice?mode=exam&n=22&sec=m&auto=1"><b>Math moduli</b><span>22 ta savol, 35 daqiqa, imtihon rejimi</span></a>
+        <a class="t-lilac" href="/practice?mode=exam&n=27&sec=rw&auto=1"><b>Reading and Writing moduli</b><span>27 ta savol, 32 daqiqa</span></a>
+        <a class="t-mint" href="/calculator"><b>Kalkulyator</b><span>Imtihondagi grafik kalkulyator</span></a>
       </section>
     </div>
   );
