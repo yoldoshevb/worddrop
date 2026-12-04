@@ -1,0 +1,10 @@
+---
+import Base from '../layouts/Base.astro';
+import Progress from '../components/Progress.jsx';
+---
+<Base title="Natijalar — SATScholar" active="progress">
+  <div class="wrap">
+    <div class="page-head"><span class="eyebrow">Natijalar</span><h1>Ball prognozi va ko'nikmalar xaritasi</h1><p>Qayerda turibsiz, qaysi ko'nikma eng ko'p ball beradi va keyin nima ishlash kerak.</p></div>
+    <Progress client:only="preact" />
+  </div>
+</Base>

@@ -283,7 +283,7 @@
     const listV = V.filter((v) => isA(env.params[v])), P = V.filter((v) => !(v in env.params));
     if (!listV.length) throw new Error("O'ng tomonda ro'yxat (masalan x₁) bo'lsin");
     if (!P.length) throw new Error("Topiladigan parametr yo'q (masalan m, b)");
-    if (P.length >= Y.length) throw new Error('Nuqtalar parametrlardan ko\'p bo\'lsin');
+    if (P.length > Y.length) throw new Error('Nuqtalar parametrlardan ko\'p bo\'lsin');
     const resid = (p) => { const e2 = { params: Object.assign({}, env.params), funcs: env.funcs, deg: env.deg }; P.forEach((k, i) => (e2.params[k] = p[i])); const M = compile(a.rhs, e2)(0, 0, 0, 0); if (!isA(M)) return null; return Y.map((y, i) => M[i] - y); };
     let best = null; const starts = [P.map(() => 1), P.map(() => 0.5), P.map(() => -1), P.map(() => 2), P.map(() => 0.1)];
     for (let k = 0; k < 6; k++) starts.push(P.map(() => (Math.random() * 6 - 3) || 1));

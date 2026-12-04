@@ -21,7 +21,7 @@ const { transformSync } = req('esbuild');
 
 const hash = (buf) => createHash('sha256').update(buf).digest('hex').slice(0, 8);
 const files = {};
-for (const name of ['satm', 'satcalc']) {
+for (const name of ['satm', 'satcalc', 'satskill']) {
   const src = readFileSync(join(CORE, 'src', `${name}.js`), 'utf8');
   const { code } = transformSync(src, { minify: true, target: 'es2019', legalComments: 'none', charset: 'utf8' });
   files[name] = { file: `${name}.${hash(code)}.js`, body: code };

@@ -51,7 +51,7 @@ jobs:
           BEFORE: ${{ github.event.before }}
           EVENT: ${{ github.event_name }}
         run: |
-          ALL="tg-bot drop-pro check-sentence lit-tr wd-lesson"
+          ALL="tg-bot drop-pro check-sentence lit-tr wd-lesson sat-api"
           F=backend/supabase/functions
           if [ "$EVENT" != "push" ] || [ -z "$BEFORE" ] || ! git cat-file -e "$BEFORE^{commit}" 2>/dev/null; then
             echo "list=$ALL" >> "$GITHUB_OUTPUT"; exit 0

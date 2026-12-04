@@ -4,6 +4,9 @@ const icons = {
   path: '<path d="M4 19c3-1 4-4 8-4s5 3 8 2"/><circle cx="6" cy="7" r="2.5"/><circle cx="18" cy="9" r="2.5"/><path d="M8.3 7.6L15.7 8.6"/>',
   calc: '<rect x="5" y="2.5" width="14" height="19" rx="2.5"/><path d="M8 6.5h8M8.5 11h.01M12 11h.01M15.5 11h.01M8.5 14.5h.01M12 14.5h.01M15.5 14.5h.01M8.5 18h.01M12 18h7"/>',
   clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  trap: '<path d="M12 3l9 16H3z"/><path d="M12 10v4M12 17h.01"/>',
+  spark: '<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/>',
+  map: '<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M14 17.5h7M17.5 14v7"/>',
 };
 ---
 <Base active="">
@@ -15,7 +18,7 @@ const icons = {
         <p class="lead">Reading &amp; Writing va Math bo'yicha noldan boshlanadigan darslar, darslik uslubidagi yechimlar, o'z grafik kalkulyatori va raqamli SAT formatidagi mock testlar. WordDrop hisobingiz bilan — progress ikkala joyda bir xil.</p>
         <div class="hero-cta">
           <a class="btn btn-primary" href="/learn">O'qishni boshlash</a>
-          <a class="btn btn-ghost" href="/calculator">Kalkulyatorni ochish</a>
+          <a class="btn btn-ghost" href="/practice">Mashq qilish</a>
         </div>
         <div class="hero-meta">
           <div><b>28</b><span>Math darsi</span></div>
@@ -41,11 +44,14 @@ const icons = {
 
   <section class="sec">
     <div class="wrap">
-      <div class="sec-head"><span class="eyebrow">Platforma</span><h2>Bitta joyda — darsdan imtihongacha</h2><p>Har bir mavzu tushuntirish, rasm va jonli grafik bilan boshlanadi, keyin cheksiz mashqqa o'tadi.</p></div>
+      <div class="sec-head"><span class="eyebrow">Platforma</span><h2>Bitta joyda — darsdan imtihongacha</h2><p>Har bir mavzu tushuntirish, rasm va jonli grafik bilan boshlanadi, keyin cheksiz mashqqa o'tadi. Har xato — keyingi ballingiz uchun aniq ko'rsatma.</p></div>
       <div class="feat">
-        <div class="card"><div class="feat-ic"><svg viewBox="0 0 24 24" set:html={icons.path} /></div><h3>O'quv yo'li</h3><p>Math: 5 bo'lim, 28 dars — yozma hisoblashdan trigonometriyagacha. R&amp;W: so'zlar va qoidalar. Formulalar kitobdagidek yoziladi.</p></div>
-        <div class="card"><div class="feat-ic"><svg viewBox="0 0 24 24" set:html={icons.calc} /></div><h3>Grafik kalkulyator</h3><p>Funksiyalar, tengsizliklar, jadval va regressiya, statistika, ildiz va kesishish nuqtalari — imtihondagi kalkulyator kabi.</p></div>
-        <div class="card gold"><div class="feat-ic"><svg viewBox="0 0 24 24" set:html={icons.clock} /></div><h3>Mock test <span class="soon">tez orada</span></h3><p>Raqamli SAT nusxasi: modul taymeri, moslashuvchan ikkinchi modul, savolni belgilash, taxminiy 400–1600 ball.</p></div>
+        <div class="card"><div class="feat-ic"><svg viewBox="0 0 24 24" set:html={icons.path} /></div><h3>O'quv yo'li</h3><p>Math: 5 bo'lim, 28 dars — yozma hisoblashdan trigonometriyagacha. R&amp;W: so'zlar va 12 qoida. Formulalar kitobdagidek yoziladi.</p></div>
+        <div class="card"><div class="feat-ic"><svg viewBox="0 0 24 24" set:html={icons.clock} /></div><h3>Imtihondagidek mashq</h3><p>Raqamli SAT interfeysi: taymer, savolni belgilash, variantni chizib tashlash, matnni ajratish, yonida kalkulyator va formulalar.</p></div>
+        <div class="card"><div class="feat-ic"><svg viewBox="0 0 24 24" set:html={icons.calc} /></div><h3>Kalkulyator usuli</h3><p>Har Math savolida qo'lda yechimdan tashqari kalkulyatorda tez yo'l: nimani yozish va ekranda nimani o'qish. Bir bosishda kalkulyatorda ochiladi.</p></div>
+        <div class="card gold"><div class="feat-ic"><svg viewBox="0 0 24 24" set:html={icons.trap} /></div><h3>Xato tahlili</h3><p>Xato javobda qaysi tuzoqqa tushganingiz aniq aytiladi: ishora, amallar tartibi, comma splice, foiz va kasr chalkashligi…</p></div>
+        <div class="card gold"><div class="feat-ic"><svg viewBox="0 0 24 24" set:html={icons.spark} /></div><h3>Mentor</h3><p>O'zbekcha AI maslahatchi: javobni aytmasdan bosqichma-bosqich ishora beradi, xatodan keyin fikrlashingizdagi aniq joyni ko'rsatadi.</p></div>
+        <div class="card gold"><div class="feat-ic"><svg viewBox="0 0 24 24" set:html={icons.map} /></div><h3>Ball prognozi</h3><p>Rasmiy domenlar bo'yicha ko'nikmalar xaritasi, 400–1600 shkalada taxminiy ball va eng ko'p ball beradigan keyingi qadamlar.</p></div>
       </div>
     </div>
   </section>

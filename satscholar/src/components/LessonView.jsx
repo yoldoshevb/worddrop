@@ -41,7 +41,10 @@ export default function LessonView() {
         {prev ? <a class="btn btn-ghost" href={`/learn/lesson?id=${prev.id}`}>← {prev.t}</a> : <span />}
         {next && <a class="btn btn-primary" href={`/learn/lesson?id=${next.id}`}>{next.t} →</a>}
       </nav>
-      <p class="lv-soon muted">Mashqlar va progress keyingi bosqichda shu sahifaga qo'shiladi. Hozircha mashqni WordDrop'dagi SAT bo'limida ishlashingiz mumkin.</p>
+      <section class="lv-card lv-cta card">
+        <div><p class="eyebrow">Mashq</p><h2>Shu mavzuda 10 ta savol</h2><p>Har javobdan keyin: xato sababi, kalkulyatorda yechish usuli va Mentor ishoralari.</p></div>
+        <a class="btn btn-primary" href={`/practice?skill=${l.gens[0]}&auto=1`}>Mashqni boshlash</a>
+      </section>
     </article>
   );
 }
