@@ -12,7 +12,7 @@ export default function AuthMenu() {
     return () => sub.subscription.unsubscribe();
   }, []);
   if (user === undefined) return <span class="am-ph" aria-hidden="true" />;
-  if (!user || user.is_anonymous) return <a class="btn btn-dark am-btn" href="/login">Kirish</a>;
+  if (!user || user.is_anonymous) return <a class="btn btn-ghost am-btn" href="/login">Kirish</a>;
   const name = displayName(user);
   return (
     <div class="am">
@@ -21,7 +21,7 @@ export default function AuthMenu() {
       </button>
       {open && (
         <div class="am-menu" role="menu">
-          <a href="/learn" role="menuitem">O'quv yo'lim</a>
+          <a href="/app" role="menuitem">Bugungi reja</a><a href="/progress" role="menuitem">Natijalar</a>
           <button role="menuitem" onClick={async () => { await sb().auth.signOut(); location.href = '/'; }}>Chiqish</button>
         </div>
       )}

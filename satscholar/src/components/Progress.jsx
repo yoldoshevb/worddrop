@@ -39,7 +39,7 @@ export default function Progress() {
             <p class="eyebrow">{s.t}</p>
             <div class="pg-sn">{s.n ? <>{s.lo}–{s.hi}</> : '—'}<small>/ 800</small></div>
             <div class="pg-bar"><i style={`left:${(s.lo - 200) / 6}%;width:${Math.max(1, (s.hi - s.lo) / 6)}%`} /><b style={`left:${(s.score - 200) / 6}%`} /></div>
-            <p class="muted">{s.n} ta javob · ishonch {pct(s.conf)}</p>
+            <p class="muted">{s.n} ta javob, ishonch {pct(s.conf)}</p>
           </div>); })}
       </div>
 
@@ -48,7 +48,7 @@ export default function Progress() {
         <div class="pg-rec">{rec.map((r, k) => (
           <div class="card pg-rc">
             <div class="pg-rk">{k + 1}</div>
-            <div class="pg-rb"><b>{r.t}</b><span class="muted">{r.sec === 'm' ? 'Math' : 'R&W'} · {r.dom}</span><p>{r.why}</p></div>
+            <div class="pg-rb"><b>{r.t}</b><span class="muted">{r.sec === 'm' ? 'Math' : 'Reading and Writing'}, {r.dom}</span><p>{r.why}</p></div>
             <div class="pg-rp"><b>+{r.pts}</b><span>ballgacha</span></div>
             <div class="pg-ra"><a class="btn btn-primary" href={`/practice?skill=${r.id}&auto=1`}>Mashq</a>{learn(r.id) && <a class="btn btn-ghost" href={learn(r.id)}>Dars</a>}</div>
           </div>))}</div>
@@ -59,13 +59,13 @@ export default function Progress() {
           <div class="pg-hd"><h2>{s.t}: ko'nikmalar xaritasi</h2><div class="pg-lg">{[['none', 'Boshlanmagan'], ['l1', 'Qiyin'], ['l2', "O'rganilmoqda"], ['l3', 'Yaxshi'], ['l4', "O'zlashtirildi"]].map(([c, t]) => <span><i class={c} />{t}</span>)}</div></div>
           <div class="pg-map">{sec.domains.map((d, di) => { const D = s.domains[di]; return (
             <div class="pg-dom">
-              <div class="pg-dh"><b>{d.t}</b><span class="muted">{d.en || ''} · imtihonda {Math.round(d.w * 100)}%</span>{!D.empty && D.n > 0 && <span class="pg-dm">{pct(D.m)}</span>}</div>
+              <div class="pg-dh"><b>{d.t}</b><span class="muted">imtihonda {Math.round(d.w * 100)}%</span>{!D.empty && D.n > 0 && <span class="pg-dm">{pct(D.m)}</span>}</div>
               {d.skills.length === 0 ? <p class="pg-soon muted">Bu domen savollari (matn tahlili, dalillar, xulosa) tayyorlanmoqda. Hozircha ball prognozida qolgan domenlar bo'yicha baholanadi.</p> :
                 <div class="pg-tiles">{d.skills.map(([sid, t, en]) => { const m = P.mastery[sid], [c, lt] = lvl(m); return (
                   <a class={'pg-tile ' + c} href={`/practice?skill=${sid}&auto=1`} title={`${t} — mashq boshlash`}>
                     <span class="pg-tt">{t}</span><span class="pg-te">{en}</span>
                     <span class="pg-tb"><i style={`width:${m.n ? Math.round(m.m * 100) : 0}%`} /></span>
-                    <span class="pg-tm">{m.n ? `${lt} · ${m.ok}/${m.n}` : lt}</span>
+                    <span class="pg-tm">{m.n ? `${lt}, ${m.ok}/${m.n}` : lt}</span>
                   </a>); })}</div>}
             </div>); })}</div>
         </section>); })}
@@ -75,7 +75,7 @@ export default function Progress() {
         {at.length === 0 ? <p class="muted">Hali mashq yo'q.</p> : <>
           <Spark pts={at.slice(-20).map((a) => a.c / Math.max(1, a.n))} />
           <div class="pg-hist">{at.slice(-12).reverse().map((a) => (
-            <div class="pg-h"><span>{(() => { const d = new Date(a.ts); return `${d.getDate()}-${['yan', 'fev', 'mar', 'apr', 'may', 'iyun', 'iyul', 'avg', 'sen', 'okt', 'noy', 'dek'][d.getMonth()]}`; })()}</span><span>{a.sec === 'm' ? 'Math' : 'R&W'} · {a.mode === 'exam' ? 'Imtihon' : 'Mashq'}</span><b>{a.c}/{a.n}</b></div>))}</div>
+            <div class="pg-h"><span>{(() => { const d = new Date(a.ts); return `${d.getDate()}-${['yan', 'fev', 'mar', 'apr', 'may', 'iyun', 'iyul', 'avg', 'sen', 'okt', 'noy', 'dek'][d.getMonth()]}`; })()}</span><span>{a.sec === 'm' ? 'Math' : 'Reading and Writing'}, {a.mode === 'exam' ? 'imtihon' : 'mashq'}</span><b>{a.c}/{a.n}</b></div>))}</div>
         </>}
       </section>
     </div>

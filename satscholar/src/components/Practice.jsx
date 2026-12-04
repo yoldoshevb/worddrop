@@ -208,7 +208,7 @@ function QView({ M, S, C, it, a, idx, mode, review, hlOn, onSel, onToggle, onChe
         ) : (
           <div class="bb-grid">
             <input class={'bb-in' + (checked ? (isRight(M, it, a.sel) ? ' ok' : ' bad') : '')} inputMode="decimal" disabled={checked} value={a.sel || ''} placeholder="Javob" maxLength={8} onInput={(e) => onSel(e.currentTarget.value.replace(/[^0-9./\-−]/g, ''))} />
-            <div class="bb-prev">{a.sel ? <span dangerouslySetInnerHTML={{ __html: M.tx(M.inputTex(a.sel)) }} /> : <span class="muted">Javob ko'rinishi</span>}</div>
+            {a.sel && /\//.test(a.sel) && <div class="bb-prev"><span dangerouslySetInnerHTML={{ __html: M.tx(M.inputTex(a.sel)) }} /></div>}
             <p class="bb-gh">Butun son, o'nli kasr (0.75) yoki oddiy kasr (3/4). Manfiy son uchun −.</p>
           </div>
         )}
@@ -253,7 +253,7 @@ export default function Practice() {
   const elapsed = (now - t0) / 1000;
   useEffect(() => { if ((stage === 'run' || stage === 'check') && cfg.mode === 'exam' && elapsed >= total) finish(); }, [now]);
 
-  if (!core) return <div class="wrap pr-load muted">Mashq yuklanmoqda…</div>;
+  if (!core) return <div class="pad pr-load muted">Mashq yuklanmoqda…</div>;
   const { WDMath: M, WDCalc: C, SATSkill: S, content } = core;
 
   function start(over) {
@@ -283,14 +283,14 @@ export default function Practice() {
   /* ── sozlash ── */
   if (stage === 'setup') {
     const sec = S.SECTIONS.find((x) => x.id === cfg.sec);
-    const topics = [['mix', 'Aralash — imtihondagi ulushlarda'], ['weak', "Zaif joylarim (Natijalar asosida)"], ...sec.domains.filter((d) => d.skills.length).flatMap((d) => [['dom:' + d.id, d.t + ' — butun domen'], ...d.skills.map((k) => [k[0], '— ' + k[1]])])];
+    const topics = [['mix', 'Aralash, imtihondagi ulushlarda'], ['weak', 'Zaif joylarim (natijalar asosida)'], ...sec.domains.filter((d) => d.skills.length).flatMap((d) => [['dom:' + d.id, d.t + ': butun domen'], ...d.skills.map((k) => [k[0], '\u00a0\u00a0\u00a0' + k[1]])])];
     return (
-      <div class="wrap pr-setup">
-        <div class="page-head"><span class="eyebrow">Mashq</span><h1>Raqamli SAT uslubida mashq</h1><p>Imtihondagi interfeys: taymer, savolni belgilash, variantni chizib tashlash, matnni ajratish, yonida kalkulyator va formulalar. Har javobdan keyin — xato tahlili, kalkulyatorda yechish usuli va {MENTOR}.</p></div>
+      <div class="pad pr-setup">
+        <div class="pg-head"><h1>Mashq</h1><p class="muted">Imtihondagi interfeys: taymer, belgilash, variantni chizib tashlash, matnni ajratish, yonida kalkulyator. Har javobdan keyin xato sababi, kalkulyatordagi yo'l va {MENTOR}.</p></div>
         <div class="card pr-card">
           <div class="pr-f"><label>Bo'lim</label><div class="seg">{S.SECTIONS.map((s) => <button class={cfg.sec === s.id ? 'on' : ''} onClick={() => setCfg(Object.assign({}, cfg, { sec: s.id, topic: 'mix' }))}>{s.t}</button>)}</div></div>
           <div class="pr-f"><label for="pr-topic">Mavzu</label><select id="pr-topic" value={cfg.topic} onChange={(e) => setCfg(Object.assign({}, cfg, { topic: e.currentTarget.value }))}>{topics.map(([v, t]) => <option value={v}>{t}</option>)}</select></div>
-          <div class="pr-f"><label>Savollar soni</label><div class="seg">{[5, 10, 20, cfg.sec === 'm' ? 22 : 27].map((n) => <button class={cfg.n === n ? 'on' : ''} onClick={() => setCfg(Object.assign({}, cfg, { n }))}>{n}{(n === 22 || n === 27) ? ' · modul' : ''}</button>)}</div></div>
+          <div class="pr-f"><label>Savollar soni</label><div class="seg">{[5, 10, 20, cfg.sec === 'm' ? 22 : 27].map((n) => <button class={cfg.n === n ? 'on' : ''} onClick={() => setCfg(Object.assign({}, cfg, { n }))}>{n}{(n === 22 || n === 27) ? ' (modul)' : ''}</button>)}</div></div>
           <div class="pr-f"><label>Rejim</label>
             <div class="pr-modes">
               <button class={'pr-mode ' + (cfg.mode === 'practice' ? 'on' : '')} onClick={() => setCfg(Object.assign({}, cfg, { mode: 'practice' }))}><b>Mashq</b><span>Har savoldan keyin tekshirish, yechim, kalkulyator usuli va {MENTOR} ishoralari. Vaqt cheklanmaydi.</span></button>
@@ -312,8 +312,8 @@ export default function Practice() {
       const it = items[revI], a = ans[revI];
       return (
         <div class={'bb-rev ' + (calc ? 'with-calc' : '')}>
-          <div class="wrap bb-rev-in">
-            <div class="bb-rev-nav"><button class="btn btn-ghost" onClick={() => setRevI(-1)}>← Natijalarga</button><div><button class="btn btn-ghost" disabled={revI === 0} onClick={() => setRevI(revI - 1)}>Oldingi</button> <button class="btn btn-ghost" disabled={revI === items.length - 1} onClick={() => setRevI(revI + 1)}>Keyingi</button></div></div>
+          <div class="bb-rev-in">
+            <div class="bb-rev-nav"><button class="btn btn-ghost" onClick={() => setRevI(-1)}>Natijalarga qaytish</button><div><button class="btn btn-ghost" disabled={revI === 0} onClick={() => setRevI(revI - 1)}>Oldingi</button> <button class="btn btn-ghost" disabled={revI === items.length - 1} onClick={() => setRevI(revI + 1)}>Keyingi</button></div></div>
             <QView M={M} S={S} C={C} it={it} a={a} idx={revI} mode={cfg.mode} review={true} hlOn={false} onSel={() => {}} onCheck={() => {}} onCalc={setCalc} upd={upd} />
           </div>
           {calc && <CalcPanel C={C} preset={calc} onClose={() => setCalc(null)} />}
@@ -322,8 +322,8 @@ export default function Practice() {
     }
     const d = after.total.score - before.total.score;
     return (
-      <div class="wrap pr-res">
-        <div class="page-head"><span class="eyebrow">{cfg.mode === 'exam' ? 'Imtihon' : 'Mashq'} yakunlandi</span><h1>{c} / {rows.length} to'g'ri</h1><p>Vaqt: {fmt(result.rec.dur)} · o'rtacha {fmt(result.rec.dur / rows.length)} savolga (imtihonda ~{fmt(PER_Q[cfg.sec])}).</p></div>
+      <div class="pad pr-res">
+        <div class="pg-head"><span class="eyebrow">{cfg.mode === 'exam' ? 'Imtihon' : 'Mashq'} yakunlandi</span><h1>{c} / {rows.length} to'g'ri</h1><p class="muted">Vaqt {fmt(result.rec.dur)}, har savolga o'rtacha {fmt(result.rec.dur / rows.length)}. Imtihonda taxminan {fmt(PER_Q[cfg.sec])}.</p></div>
         <div class="pr-res-grid">
           <div class="card pr-pred">
             <p class="eyebrow">Taxminiy SAT ball</p>

@@ -1,11 +1,10 @@
 ---
-import Base from '../layouts/Base.astro';
+import App from '../layouts/App.astro';
 ---
-<Base title="Mock test — SATScholar" active="mock">
-  <div class="wrap soon-page">
-    <span class="eyebrow">Tez orada</span>
-    <h1>Raqamli SAT mock testi</h1>
-    <p>Ikki bo'lim, to'rt modul, haqiqiy vaqt, moslashuvchan ikkinchi modul va 400–1600 shkalada taxminiy ball. Hozir tayyorlanmoqda — ungacha darslar va kalkulyatordan foydalaning.</p>
-    <p style="margin-top:28px"><a class="btn btn-primary" href="/learn">O'quv yo'liga o'tish</a></p>
+<App title="Mock test — SATScholar" active="mock">
+  <div class="pad soon-page">
+    <h1>To'liq mock test tayyorlanmoqda</h1>
+    <p>Ikki bo'lim, to'rt modul, moslashuvchan ikkinchi modul va 400–1600 shkalada ball. Ungacha bitta modulni imtihon rejimida ishlab ko'ring.</p>
+    <div class="hero-cta"><a class="btn btn-primary" href="/practice?mode=exam&n=22&sec=m&auto=1">Math moduli</a><a class="btn btn-ghost" href="/practice?mode=exam&n=27&sec=rw&auto=1">Reading and Writing moduli</a></div>
   </div>
-</Base>
+</App>

@@ -1,0 +1,7 @@
+---
+import App from '../../layouts/App.astro';
+import Today from '../../components/Today.jsx';
+---
+<App title="Bugun — SATScholar" active="today">
+  <div class="pad"><Today client:only="preact" /></div>
+</App>

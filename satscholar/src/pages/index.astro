@@ -1,77 +1,73 @@
 ---
-import Base from '../layouts/Base.astro';
-const icons = {
-  path: '<path d="M4 19c3-1 4-4 8-4s5 3 8 2"/><circle cx="6" cy="7" r="2.5"/><circle cx="18" cy="9" r="2.5"/><path d="M8.3 7.6L15.7 8.6"/>',
-  calc: '<rect x="5" y="2.5" width="14" height="19" rx="2.5"/><path d="M8 6.5h8M8.5 11h.01M12 11h.01M15.5 11h.01M8.5 14.5h.01M12 14.5h.01M15.5 14.5h.01M8.5 18h.01M12 18h7"/>',
-  clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
-  trap: '<path d="M12 3l9 16H3z"/><path d="M12 10v4M12 17h.01"/>',
-  spark: '<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/>',
-  map: '<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M14 17.5h7M17.5 14v7"/>',
-};
+import Site from '../layouts/Site.astro';
+import HeroDemo from '../components/HeroDemo.jsx';
+const steps = [
+  ['Dars', "Mavzu o'zbekcha tushuntiriladi: rasm, jonli grafik va darslikdagidek qadamma-qadam yechim."],
+  ['Mashq', "Savollar raqamli SAT interfeysida: taymer, belgilash, variantni chizib tashlash, yonida kalkulyator."],
+  ['Tahlil', "Har xatoda qizil ruchka: qaysi tuzoq, to'g'ri yechim, kalkulyatordagi tez yo'l va Mentor bilan suhbat."],
+  ['Prognoz', "Ball oralig'i yangilanadi va keyingi mashg'ulot eng ko'p ball beradigan ko'nikmadan tuziladi."],
+];
+const skills = [['Chiziqli tenglamalar', 86, 'l4'], ['Foizlar', 58, 'l2'], ["Gap chegaralari", 41, 'l1']];
 ---
-<Base active="">
+<Site>
   <section class="hero">
-    <div class="wrap hero-grid">
+    <div class="wrap hero-in">
+      <div class="hero-copy">
+        <h1>Har bir xatoning sababi bor.</h1>
+        <p class="hero-lead">SATScholar javobingizni tekshiradi va qaysi tuzoqqa tushganingizni ko'rsatadi. Raqamli SAT uchun o'zbek tilida: darslar, imtihondagidek mashq va taxminiy ball.</p>
+        <div class="hero-cta"><a class="btn btn-primary" href="/app">Bepul boshlash</a><a class="btn btn-ghost" href="/learn">Darslarni ko'rish</a></div>
+        <p class="hero-small">Ro'yxatdan o'tmasdan ham ishlaydi. WordDrop hisobingiz bilan kirsangiz, progress saqlanadi.</p>
+      </div>
+      <HeroDemo client:load />
+    </div>
+  </section>
+
+  <section class="lp-sec">
+    <div class="wrap">
+      <h2 class="lp-h">Bir mashg'ulot qanday o'tadi</h2>
+      <ol class="flow">
+        {steps.map(([t, d]) => <li><h3>{t}</h3><p>{d}</p></li>)}
+      </ol>
+    </div>
+  </section>
+
+  <section class="lp-sec">
+    <div class="wrap split">
       <div>
-        <span class="eyebrow">Raqamli SAT · O'zbek tilida</span>
-        <h1>1600 sari <em>tizimli</em> yo'l</h1>
-        <p class="lead">Reading &amp; Writing va Math bo'yicha noldan boshlanadigan darslar, darslik uslubidagi yechimlar, o'z grafik kalkulyatori va raqamli SAT formatidagi mock testlar. WordDrop hisobingiz bilan — progress ikkala joyda bir xil.</p>
-        <div class="hero-cta">
-          <a class="btn btn-primary" href="/learn">O'qishni boshlash</a>
-          <a class="btn btn-ghost" href="/practice">Mashq qilish</a>
-        </div>
-        <div class="hero-meta">
-          <div><b>28</b><span>Math darsi</span></div>
-          <div><b>200</b><span>SAT so'zi</span></div>
-          <div><b>12</b><span>grammatika qoidasi</span></div>
-        </div>
+        <h2 class="lp-h">Ballingiz qayerdan chiqadi</h2>
+        <p class="lp-p">Har javob rasmiy SAT ko'nikmalaridan biriga yoziladi. Yangi javoblar eskilaridan og'irroq hisoblanadi, shuning uchun prognoz siz bilan birga o'sadi.</p>
+        <p class="lp-p">Oraliq qanchalik tor bo'lsa, baho shunchalik ishonchli. Keyingi mashq esa ballni eng tez ko'taradigan ko'nikmadan boshlanadi.</p>
       </div>
-      <div class="card score" aria-label="Natijalar hisobotining namunasi">
-        <div class="score-top">
-          <div><p class="eyebrow" style="margin:0 0 10px">Namuna hisobot</p><div class="score-num">1340<small>/ 1600</small></div></div>
-          <span class="chip gold">Mock test</span>
+      <figure class="report" aria-label="Natijalar sahifasidan namuna">
+        <div class="report-head"><span>Taxminiy ball</span><b>1180–1290</b></div>
+        <div class="ruler" aria-hidden="true">
+          <div class="ruler-band" style="left:65%;width:9.2%"></div>
+          <div class="ruler-goal" style="left:83.3%"><span>maqsad 1400</span></div>
+          <div class="ruler-ticks">{[400, 600, 800, 1000, 1200, 1400, 1600].map((v) => <span>{v}</span>)}</div>
         </div>
-        <div class="score-rows">
-          <div class="score-row"><span>Algebra</span><div class="score-bar"><i style="width:82%"></i></div><b>82%</b></div>
-          <div class="score-row"><span>Advanced Math</span><div class="score-bar"><i style="width:64%"></i></div><b>64%</b></div>
-          <div class="score-row"><span>Craft &amp; Structure</span><div class="score-bar"><i style="width:71%"></i></div><b>71%</b></div>
-          <div class="score-row"><span>Conventions</span><div class="score-bar"><i style="width:58%"></i></div><b>58%</b></div>
-        </div>
-        <p class="score-foot">Har testdan keyin: ko'nikmalar kesimida natija va keyingi o'qish uchun aniq darslar.</p>
-      </div>
+        <ul class="report-sk">
+          {skills.map(([t, v, c]) => <li class={c}><span>{t}</span><i><b style={`width:${v}%`} /></i><em>{v}%</em></li>)}
+        </ul>
+        <p class="report-next"><span class="hand">Keyingisi:</span> gap chegaralari — 10 ta savol, taxminan +40 ball.</p>
+      </figure>
     </div>
   </section>
 
-  <section class="sec">
+  <section class="lp-sec">
     <div class="wrap">
-      <div class="sec-head"><span class="eyebrow">Platforma</span><h2>Bitta joyda — darsdan imtihongacha</h2><p>Har bir mavzu tushuntirish, rasm va jonli grafik bilan boshlanadi, keyin cheksiz mashqqa o'tadi. Har xato — keyingi ballingiz uchun aniq ko'rsatma.</p></div>
-      <div class="feat">
-        <div class="card"><div class="feat-ic"><svg viewBox="0 0 24 24" set:html={icons.path} /></div><h3>O'quv yo'li</h3><p>Math: 5 bo'lim, 28 dars — yozma hisoblashdan trigonometriyagacha. R&amp;W: so'zlar va 12 qoida. Formulalar kitobdagidek yoziladi.</p></div>
-        <div class="card"><div class="feat-ic"><svg viewBox="0 0 24 24" set:html={icons.clock} /></div><h3>Imtihondagidek mashq</h3><p>Raqamli SAT interfeysi: taymer, savolni belgilash, variantni chizib tashlash, matnni ajratish, yonida kalkulyator va formulalar.</p></div>
-        <div class="card"><div class="feat-ic"><svg viewBox="0 0 24 24" set:html={icons.calc} /></div><h3>Kalkulyator usuli</h3><p>Har Math savolida qo'lda yechimdan tashqari kalkulyatorda tez yo'l: nimani yozish va ekranda nimani o'qish. Bir bosishda kalkulyatorda ochiladi.</p></div>
-        <div class="card gold"><div class="feat-ic"><svg viewBox="0 0 24 24" set:html={icons.trap} /></div><h3>Xato tahlili</h3><p>Xato javobda qaysi tuzoqqa tushganingiz aniq aytiladi: ishora, amallar tartibi, comma splice, foiz va kasr chalkashligi…</p></div>
-        <div class="card gold"><div class="feat-ic"><svg viewBox="0 0 24 24" set:html={icons.spark} /></div><h3>Mentor</h3><p>O'zbekcha AI maslahatchi: javobni aytmasdan bosqichma-bosqich ishora beradi, xatodan keyin fikrlashingizdagi aniq joyni ko'rsatadi.</p></div>
-        <div class="card gold"><div class="feat-ic"><svg viewBox="0 0 24 24" set:html={icons.map} /></div><h3>Ball prognozi</h3><p>Rasmiy domenlar bo'yicha ko'nikmalar xaritasi, 400–1600 shkalada taxminiy ball va eng ko'p ball beradigan keyingi qadamlar.</p></div>
+      <h2 class="lp-h">Raqamli SAT tuzilishi</h2>
+      <div class="fmt">
+        <div><h3>Reading and Writing</h3><dl><dt>Vaqt</dt><dd>64 daqiqa, ikki modul</dd><dt>Savollar</dt><dd>54 ta qisqa matn, har birida bitta savol</dd><dt>Ball</dt><dd>200 dan 800 gacha</dd></dl></div>
+        <div><h3>Math</h3><dl><dt>Vaqt</dt><dd>70 daqiqa, ikki modul</dd><dt>Savollar</dt><dd>44 ta, variantli va javobni o'zi yoziladigan</dd><dt>Ball</dt><dd>200 dan 800 gacha</dd></dl></div>
       </div>
+      <p class="fmt-note">Ikkinchi modul birinchisidagi natijangizga qarab osonroq yoki qiyinroq bo'ladi. Kalkulyator butun Math bo'limida ruxsat etilgan.</p>
     </div>
   </section>
 
-  <section class="sec">
-    <div class="wrap">
-      <div class="sec-head"><span class="eyebrow">Imtihon formati</span><h2>Raqamli SAT qanday tuzilgan</h2><p>Ikki bo'lim, har biri ikki moduldan. Ikkinchi modul birinchisidagi natijangizga qarab osonroq yoki qiyinroq bo'ladi.</p></div>
-      <div class="format">
-        <div class="card"><h3>Reading &amp; Writing</h3><p class="muted">Qisqa matnlar, har birida bitta savol.</p><dl><dt>Vaqt</dt><dd>64 daqiqa (2 × 32)</dd><dt>Savollar</dt><dd>54 ta</dd><dt>Ball</dt><dd>200–800</dd></dl></div>
-        <div class="card"><h3>Math</h3><p class="muted">Variantli va javobni o'zi yoziladigan savollar.</p><dl><dt>Vaqt</dt><dd>70 daqiqa (2 × 35)</dd><dt>Savollar</dt><dd>44 ta</dd><dt>Ball</dt><dd>200–800</dd></dl></div>
-      </div>
+  <section class="lp-end">
+    <div class="wrap lp-end-in">
+      <h2>Birinchi 10 ta savolni bugun ishlang.</h2>
+      <div class="hero-cta"><a class="btn btn-primary" href="/practice?n=10&auto=1">Mashqni boshlash</a><a class="btn btn-ghost" href="/login">Kirish</a></div>
     </div>
   </section>
-
-  <section class="sec">
-    <div class="wrap">
-      <div class="cta-band">
-        <div><h2>Bugun boshlang — <em>bepul</em></h2><p>Kirmasdan ham o'qish mumkin. WordDrop yoki Telegram orqali kirsangiz, progressingiz saqlanib boradi.</p></div>
-        <div class="hero-cta"><a class="btn btn-primary" href="/learn">O'qishni boshlash</a><a class="btn btn-ghost" href="/login">Kirish</a></div>
-      </div>
-    </div>
-  </section>
-</Base>
+</Site>

@@ -1,30 +1,48 @@
-/* SATScholar — dizayn tizimi: akademik (serif sarlavhalar, qog'oz fon) va zamonaviy (aniq to'r, yumshoq soyalar). */
+/* SATScholar — «katak daftar» dizayn tizimi.
+   Ko'k katakli daftar, ko'k ruchka (asosiy amal), o'qituvchining qizil ruchkasi (xato va tuzoqlar), marker (kamdan-kam urg'u). */
 :root{
-  --ink:#0E1630; --ink-2:#3A4363; --ink-3:#6B7390; --line:#E6E3DA; --line-2:#D9D4C7;
-  --paper:#FAF8F3; --card:#FFFFFF; --navy:#0B1530; --navy-2:#16224A;
-  --blue:#2F5BEA; --blue-2:#2448C2; --blue-soft:#E8EEFF; --gold:#B8913A; --gold-soft:#F5EDD8;
-  --ok:#11845B; --bad:#D23B4A;
-  --serif:'Fraunces', 'Iowan Old Style', Georgia, serif; --sans:'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --r:16px; --r-lg:24px; --shadow:0 1px 2px rgba(14,22,48,.05), 0 8px 24px rgba(14,22,48,.06);
-  --max:1160px;
+  --paper:#FAFBFE; --sheet:#FFFFFF; --grid:#DCE4F4; --grid-2:#C7D3EC;
+  --ink:#17213B; --ink-2:#3C4664; --ink-3:#68718E; --line:#E3E8F2; --line-2:#CFD6E6;
+  --pen:#2443D0; --pen-2:#1B35AE; --pen-soft:#E9EEFF;
+  --red:#DD3F33; --red-soft:#FDECEA; --marker:#FFE066; --ok:#16855A; --ok-soft:#E5F4EC;
+  --bad:var(--red); --blue:var(--pen); --blue-2:var(--pen-2); --blue-soft:var(--pen-soft);
+  --display:'Bricolage Grotesque Variable', 'Instrument Sans Variable', system-ui, sans-serif;
+  --sans:'Instrument Sans Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --hand:'Caveat', 'Segoe Print', cursive;
+  --serif:var(--display);
+  --r:10px; --r-lg:14px; --max:1120px;
+  --lift:0 1px 0 rgba(23,33,59,.04), 0 6px 18px -8px rgba(23,33,59,.16);
+  --cell:24px;
 }
 *{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 var(--sans);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
 a{color:inherit}
 img,svg{display:block}
-.wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
-h1,h2,h3{font-family:var(--serif);font-weight:600;letter-spacing:-.02em;line-height:1.12;margin:0}
-.eyebrow{font:700 12px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:48px;padding:0 22px;border-radius:12px;border:1px solid transparent;font:600 15px/1 var(--sans);text-decoration:none;cursor:pointer;transition:background .15s,border-color .15s,transform .1s}
-.btn:active{transform:translateY(1px)}
-.btn-primary{background:var(--blue);color:#fff}.btn-primary:hover{background:var(--blue-2)}
-.btn-ghost{background:transparent;border-color:var(--line-2);color:var(--ink)}.btn-ghost:hover{border-color:var(--ink-3)}
-.btn-dark{background:var(--navy);color:#fff}.btn-dark:hover{background:var(--navy-2)}
-.btn-tg{background:#229ED9;color:#fff}.btn-tg:hover{background:#1E8FC5}
-.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:var(--shadow)}
-.chip{display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 10px;border-radius:99px;font:600 12px/1 var(--sans);background:var(--blue-soft);color:var(--blue-2)}
-.chip.gold{background:var(--gold-soft);color:#7A5C17}
+button{font:inherit;color:inherit}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 20px}
+h1,h2,h3{font-family:var(--display);font-weight:700;letter-spacing:-.025em;line-height:1.08;margin:0;font-optical-sizing:auto}
+p{margin:0}
 .muted{color:var(--ink-3)}
+.eyebrow{display:block;font:600 14px/1.3 var(--sans);color:var(--ink-3)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+:focus-visible{outline:2.5px solid var(--pen);outline-offset:2px;border-radius:4px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* katak daftar foni — faqat «qog'oz» bo'lishi kerak bo'lgan joylarda */
+.grid-paper{background-color:var(--sheet);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:var(--cell) var(--cell);background-position:-1px -1px}
+.margin-line{position:relative}
+.margin-line::before{content:"";position:absolute;top:0;bottom:0;left:36px;width:1.5px;background:var(--red);opacity:.55}
+
+/* tugmalar */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 20px;border-radius:var(--r);border:1.5px solid transparent;font:600 15.5px/1 var(--sans);text-decoration:none;cursor:pointer;transition:background .15s,border-color .15s,box-shadow .15s;-webkit-tap-highlight-color:transparent}
+.btn:active{transform:translateY(1px)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.btn-primary{background:var(--pen);color:#fff;box-shadow:0 2px 0 var(--pen-2)}.btn-primary:hover{background:var(--pen-2)}
+.btn-ghost{background:var(--sheet);border-color:var(--line-2);color:var(--ink)}.btn-ghost:hover{border-color:var(--ink-3)}
+.btn-dark{background:var(--ink);color:#fff}.btn-dark:hover{background:#26314F}
+.btn-tg{background:#229ED9;color:#fff}.btn-tg:hover{background:#1E8FC5}
+.card{background:var(--sheet);border:1px solid var(--line);border-radius:var(--r-lg)}
+.chip{display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 10px;border-radius:99px;font:600 12.5px/1 var(--sans);background:var(--pen-soft);color:var(--pen-2)}
+.hand{font-family:var(--hand);font-weight:600;color:var(--red);line-height:1.1}

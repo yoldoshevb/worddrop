@@ -1,7 +1,7 @@
 ---
-import Base from '../layouts/Base.astro';
+import App from '../layouts/App.astro';
 import Practice from '../components/Practice.jsx';
 ---
-<Base title="Mashq — SATScholar" active="practice" wide={true}>
-  <div class="pr-host"><Practice client:only="preact" /></div>
-</Base>
+<App title="Mashq — SATScholar" active="practice">
+  <Practice client:only="preact" />
+</App>

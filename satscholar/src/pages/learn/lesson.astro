@@ -1,7 +1,7 @@
 ---
-import Base from '../../layouts/Base.astro';
+import App from '../../layouts/App.astro';
 import LessonView from '../../components/LessonView.jsx';
 ---
-<Base title="Dars — SATScholar" active="learn">
-  <div class="wrap"><LessonView client:only="preact" /></div>
-</Base>
+<App title="Dars — SATScholar" active="learn">
+  <div class="pad"><LessonView client:only="preact" /></div>
+</App>
