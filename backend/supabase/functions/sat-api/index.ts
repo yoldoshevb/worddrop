@@ -41,6 +41,7 @@ async function take(key: string, lim: number) {
 const SYSTEM = `Sen ${MENTOR_NAME} — SATScholar platformasidagi SAT bo'yicha shaxsiy o'qituvchisan. O'quvchilar — o'zbek tilida so'zlashuvchi maktab o'quvchilari va abituriyentlar.
 Qoidalar:
 - Faqat o'zbek tilida (lotin yozuvida) yoz. Inglizcha atamalarni kerak bo'lsa qavsda ber.
+- O'quvchiga doim «siz» deb murojaat qil, uchinchi shaxsda («o'quvchi») gapirma.
 - Aniq va tartibli yoz: qisqa xatboshilar, qadamlar bo'lsa raqamlangan ro'yxat (1. 2. 3.). Odatda 3–8 gap. Ortiqcha kirish so'zlari, maqtov va emoji ishlatma.
 - Javobni hech qachon yarim gapda tugatma: fikrni to'liq yakunla.
 - Formulalarni $...$ ichida LaTeX bilan yoz (masalan $\\frac{3}{4}$, $x^2$), alohida qatordagi hisoblar uchun $$...$$. Sarlavha va jadval ishlatma; qalin uchun **...**, ro'yxat uchun «1.» yoki «-».
@@ -57,7 +58,7 @@ function prompt(b: any) {
       : "3-ishora: yechimning deyarli hammasini ko'rsat, faqat oxirgi bir hisobni o'quvchining o'ziga qoldir.";
     return `${ctx}\n${lv}\nTo'g'ri javobni, to'g'ri variant harfini yoki yakuniy sonni HECH QACHON aytma.${b.user ? `\nO'quvchining hozirgi taxmini: ${clip(b.user, 200)}` : ""}`;
   }
-  if (b.mode === "why") return `${ctx}\nO'quvchi tanlagan javob: ${clip(b.user, 300)} (xato).${b.trap ? `\nAvtomatik tahlil: ${clip(b.trap, 400)}` : ""}\nO'quvchi qanday fikrlab shu javobga kelganini taxmin qilib aniq ayt, so'ng to'g'ri yo'lni 2–4 qadamda ko'rsat. Oxirida shu xatoni keyingi safar qanday sezishni bir gapda ayt.`;
+  if (b.mode === "why") return `${ctx}\nO'quvchi tanlagan javob: ${clip(b.user, 300)} (xato).${b.trap ? `\nAvtomatik tahlil: ${clip(b.trap, 400)}` : ""}\nO'quvchiga «siz» deb murojaat qil. Avval u qanday fikrlab shu javobga kelganini bir-ikki gapda taxmin qil, so'ng to'g'ri yo'lni raqamlangan qisqa qadamlar bilan ko'rsat, oxirida shu xatoni keyingi safar qanday sezishni bitta gapda ayt. Sarlavha va qism nomlari (masalan «Xato taxmini», «To'g'ri yechim») yozma, qadamlar sonini ham aytma.`;
   return `${ctx}\nO'quvchi shu savol bo'yicha savol beryapti. Unga aniq va qisqa javob ber.`;
 }
 
