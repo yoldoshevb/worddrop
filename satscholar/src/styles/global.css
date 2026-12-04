@@ -2,10 +2,10 @@
    Ko'k katakli daftar, ko'k ruchka (asosiy amal), o'qituvchining qizil ruchkasi (xato va tuzoqlar), marker (kamdan-kam urg'u). */
 :root{
   --paper:#FAFBFE; --sheet:#FFFFFF; --grid:#DCE4F4; --grid-2:#C7D3EC;
-  --ink:#17213B; --ink-2:#3C4664; --ink-3:#68718E; --line:#E3E8F2; --line-2:#CFD6E6;
+  --ink:#17213B; --ink-2:#3C4664; --ink-3:#5B6482; --line:#E3E8F2; --line-2:#CFD6E6;
   --pen:#2443D0; --pen-2:#1B35AE; --pen-soft:#E9EEFF;
-  --red:#DD3F33; --red-soft:#FDECEA; --marker:#FFE066; --ok:#16855A; --ok-soft:#E5F4EC;
-  --mint:#D4F3E4; --mint-i:#0F6B47; --sky:#DCE7FF; --sky-i:#1B3FB0; --lilac:#EAE2FF; --lilac-i:#5B3BC4; --peach:#FFE1D3; --peach-i:#B4461F; --sun:#FFF1B8; --sun-i:#7A5A00;
+  --red:#C8352A; --red-soft:#FDECEA; --marker:#FFE066; --ok:#16855A; --ok-soft:#E5F4EC;
+  --mint:#D4F3E4; --mint-i:#0F6B47; --sky:#DCE7FF; --sky-i:#1B3FB0; --lilac:#EAE2FF; --lilac-i:#5B3BC4; --peach:#FFE1D3; --peach-i:#9A3A17; --sun:#FFF1B8; --sun-i:#7A5A00;
   --bad:var(--red); --blue:var(--pen); --blue-2:var(--pen-2); --blue-soft:var(--pen-soft);
   --display:'Bricolage Grotesque Variable', 'Instrument Sans Variable', system-ui, sans-serif;
   --sans:'Instrument Sans Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
@@ -43,7 +43,7 @@ p{margin:0}
 .btn-primary{background:var(--pen);color:#fff;box-shadow:0 2px 0 var(--pen-2)}.btn-primary:hover{background:var(--pen-2)}
 .btn-ghost{background:var(--sheet);border-color:var(--line-2);color:var(--ink)}.btn-ghost:hover{border-color:var(--ink-3)}
 .btn-dark{background:var(--ink);color:#fff}.btn-dark:hover{background:#26314F}
-.btn-tg{background:#229ED9;color:#fff}.btn-tg:hover{background:#1E8FC5}
+.btn-tg{background:#1A78A8;color:#fff}.btn-tg:hover{background:#166893}
 .card{background:var(--sheet);border:1px solid var(--line);border-radius:var(--r-lg)}
 .chip{display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 10px;border-radius:99px;font:600 12.5px/1 var(--sans);background:var(--pen-soft);color:var(--pen-2)}
 .hand{font-family:var(--hand);font-weight:600;color:var(--red);line-height:1.1}

@@ -17,7 +17,7 @@ const QS = [
     calc: 'Kalkulyatorda bir qator: 100 · 1.2 · 0.8 = 96.',
   },
   {
-    id: 'rw', tab: 'Reading & Writing',
+    id: 'rw', tab: 'Reading and Writing',
     passage: 'The bridge opened in ______ within a decade, it was carrying three times the traffic its engineers had planned for.',
     q: 'Which choice completes the text so that it conforms to the conventions of Standard English?',
     opts: [

@@ -21,14 +21,15 @@ export default function Progress() {
   useEffect(() => { loadCore('satskill').then(setCore); syncAttempts().then((ok) => { setSynced(ok); setTick((t) => t + 1); }).catch(() => {}); }, []);
   if (!core) return <p class="muted pg-load">Natijalar yuklanmoqda…</p>;
   const S = core.SATSkill, log = answerLog(), P = S.predict(log), rec = S.recommend(log, 3), at = attempts();
-  const empty = log.length === 0;
+  const NEED = 0.3, ready = (s) => s.conf >= NEED, pc = (s) => Math.min(100, Math.round(s.conf / NEED * 100)), empty = !ready(P.sections.m) || !ready(P.sections.rw);
+  const wide = typeof window !== 'undefined' && window.innerWidth >= 760;
   const learn = (id) => (S.skill(id).sec === 'm' ? `/learn/lesson?id=${id}` : null);
   return (
     <div class="pg" data-t={tick}>
       <div class="pg-top">
         <div class="card pg-score">
           <p class="eyebrow">Taxminiy SAT ball</p>
-          {empty ? <><div class="pg-big muted">—</div><p>Prognoz uchun bir nechta mashq ishlang. Har javob ko'nikmalar xaritasini aniqlashtiradi.</p><a class="btn btn-primary" href="/practice">Birinchi mashq</a></> : <>
+          {empty ? <><div class="pg-big td-wait">Hali erta</div><p>Ball har bo'limning turli ko'nikmalaridan yetarli javob yig'ilgach chiqadi. To'plangan ma'lumot: Math {pc(P.sections.m)}%, Reading and Writing {pc(P.sections.rw)}%.</p><a class="btn btn-primary" href={`/practice?sec=${ready(P.sections.m) ? 'rw' : 'm'}&n=10&auto=1`}>10 ta savol ishlash</a></> : <>
             <div class="pg-big">{P.total.lo}<span>–</span>{P.total.hi}</div>
             <p class="muted">Markaziy baho {P.total.score}. {P.total.n} ta javob asosida{P.total.conf < 0.5 ? " — oraliq hali keng: har bo'limda yana 30–40 ta savol ishlang." : '.'}</p>
           </>}
@@ -37,8 +38,8 @@ export default function Progress() {
         {['m', 'rw'].map((id) => { const s = P.sections[id]; return (
           <div class="card pg-sec">
             <p class="eyebrow">{s.t}</p>
-            <div class="pg-sn">{s.n ? <>{s.lo}–{s.hi}</> : '—'}<small>/ 800</small></div>
-            <div class="pg-bar"><i style={`left:${(s.lo - 200) / 6}%;width:${Math.max(1, (s.hi - s.lo) / 6)}%`} /><b style={`left:${(s.score - 200) / 6}%`} /></div>
+            <div class="pg-sn">{ready(s) ? <>{s.lo}–{s.hi}<small>/ 800</small></> : <span class="td-wait">ma'lumot {pc(s)}%</span>}</div>
+            {ready(s) && <div class="pg-bar"><i style={`left:${(s.lo - 200) / 6}%;width:${Math.max(1, (s.hi - s.lo) / 6)}%`} /><b style={`left:${(s.score - 200) / 6}%`} /></div>}
             <p class="muted">{s.n} ta javob, ishonch {pct(s.conf)}</p>
           </div>); })}
       </div>
@@ -58,8 +59,8 @@ export default function Progress() {
         <section class="pg-block">
           <div class="pg-hd"><h2>{s.t}: ko'nikmalar xaritasi</h2><div class="pg-lg">{[['none', 'Boshlanmagan'], ['l1', 'Qiyin'], ['l2', "O'rganilmoqda"], ['l3', 'Yaxshi'], ['l4', "O'zlashtirildi"]].map(([c, t]) => <span><i class={c} />{t}</span>)}</div></div>
           <div class="pg-map">{sec.domains.map((d, di) => { const D = s.domains[di]; return (
-            <div class="pg-dom">
-              <div class="pg-dh"><b>{d.t}</b><span class="muted">imtihonda {Math.round(d.w * 100)}%</span>{!D.empty && D.n > 0 && <span class="pg-dm">{pct(D.m)}</span>}</div>
+            <details class="pg-dom" open={wide || D.n > 0}>
+              <summary class="pg-dh"><b>{d.t}</b><span class="muted">imtihonda {Math.round(d.w * 100)}%, {d.skills.length} ko'nikma</span>{!D.empty && D.n > 0 && <span class="pg-dm">{pct(D.m)}</span>}</summary>
               {d.skills.length === 0 ? <p class="pg-soon muted">Bu domen savollari (matn tahlili, dalillar, xulosa) tayyorlanmoqda. Hozircha ball prognozida qolgan domenlar bo'yicha baholanadi.</p> :
                 <div class="pg-tiles">{d.skills.map(([sid, t, en]) => { const m = P.mastery[sid], [c, lt] = lvl(m); return (
                   <a class={'pg-tile ' + c} href={`/practice?skill=${sid}&auto=1`} title={`${t} — mashq boshlash`}>
@@ -67,7 +68,7 @@ export default function Progress() {
                     <span class="pg-tb"><i style={`width:${m.n ? Math.round(m.m * 100) : 0}%`} /></span>
                     <span class="pg-tm">{m.n ? `${lt}, ${m.ok}/${m.n}` : lt}</span>
                   </a>); })}</div>}
-            </div>); })}</div>
+            </details>); })}</div>
         </section>); })}
 
       <section class="pg-block">

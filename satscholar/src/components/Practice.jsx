@@ -125,7 +125,7 @@ function MentorBox({ M, it, a, checked, trap }) {
       </div>
       {checked && (
         <form class="mn-f" onSubmit={(e) => { e.preventDefault(); const t = txt.trim(); if (!t) return; setTxt(''); go('chat', { msg: t }, t); }}>
-          <input value={txt} onInput={(e) => setTxt(e.currentTarget.value)} placeholder={`${MENTOR}ga savol bering…`} maxLength={600} />
+          <input value={txt} onInput={(e) => setTxt(e.currentTarget.value)} placeholder="Savolingizni yozing" maxLength={600} />
           <button class="btn btn-primary" disabled={busy || !txt.trim()}>Yuborish</button>
         </form>
       )}
@@ -143,7 +143,7 @@ function Feedback({ M, S, C, it, a, onCalc }) {
   const row = (r) => (typeof r === 'object' ? `<table class="fb-tb"><tr>${r.table.cols.map((c) => `<th>${M.tx(c.name.replace(/_(\w+)/, '_{$1}'))}</th>`).join('')}</tr>${r.table.cols[0].vals.map((_, j) => `<tr>${r.table.cols.map((c) => `<td>${esc(c.vals[j])}</td>`).join('')}</tr>`).join('')}</table>` : C && C.texRow ? M.tx(C.texRow(r)) : `<code>${esc(r)}</code>`);
   return (
     <div class={'fb ' + (ok ? 'ok' : 'bad')}>
-      <div class="fb-st">{ok ? <b>To'g'ri</b> : <><b>Xato.</b> <span>To'g'ri javob: <span dangerouslySetInnerHTML={{ __html: it.sec === 'm' ? M.md(ansText(M, it)) : esc(it.ans) }} /></span></>}</div>
+      <div class="fb-st">{ok ? <b>To'g'ri</b> : <><b>Xato.</b> <span>To'g'ri javob: {it.type === 'mc' ? <b class="fb-l">{L[it.opts.indexOf(it.sec === 'm' ? it.q.ans : it.ans)]}</b> : <span dangerouslySetInnerHTML={{ __html: M.md(ansText(M, it)) }} />}</span></>}</div>
       {trap && <div class="fb-trap"><span class="fb-tag">{trap.trap}</span><span dangerouslySetInnerHTML={{ __html: M.md(trap.why) }} /></div>}
       <div class="fb-tabs" role="tablist">
         <button class={tab === 'sol' ? 'on' : ''} onClick={() => setTab('sol')}>Yechim</button>
@@ -228,7 +228,7 @@ function QView({ M, S, C, it, a, idx, mode, review, hlOn, onSel, onToggle, onChe
 export default function Practice() {
   const [core, setCore] = useState(null);
   const [stage, setStage] = useState('setup');
-  const [cfg, setCfg] = useState(() => { const p = qs(); const skill = p.get('skill') || ''; return { sec: p.get('sec') || (skill && !/^(words|transitions|boundaries|semicolon|colon|nonessential|nocomma|agreement|pronoun|possessive|tense|modifier|parallel)$/.test(skill) ? 'm' : skill ? 'rw' : 'm'), topic: skill || 'mix', n: +(p.get('n') || 10), mode: p.get('mode') === 'exam' ? 'exam' : 'practice' }; });
+  const [cfg, setCfg] = useState(() => { const p = qs(); const skill = p.get('skill') || ''; return { sec: p.get('sec') || (skill && !/^(words|purpose|central|infer|evidence|transitions|boundaries|semicolon|colon|nonessential|nocomma|agreement|pronoun|possessive|tense|modifier|parallel)$/.test(skill) ? 'm' : skill ? 'rw' : 'm'), topic: skill || 'mix', n: +(p.get('n') || 10), mode: p.get('mode') === 'exam' ? 'exam' : 'practice' }; });
   const [items, setItems] = useState([]);
   const [ans, setAns] = useState([]);
   const [i, setI] = useState(0);
@@ -327,8 +327,13 @@ export default function Practice() {
         <div class="pr-res-grid">
           <div class="card pr-pred">
             <p class="eyebrow">Taxminiy SAT ball</p>
-            <div class="pr-big">{after.total.lo}–{after.total.hi}</div>
-            <p class="muted">{d === 0 ? "Prognoz o'zgarmadi." : d > 0 ? `Bu mashqdan keyin markaziy baho +${d} ball.` : `Bu mashqdan keyin markaziy baho ${d} ball.`} Har bo'limda savol ko'paygan sari oraliq torayadi.</p>
+            {after.sections.m.conf >= 0.3 && after.sections.rw.conf >= 0.3 ? <>
+              <div class="pr-big">{after.total.lo}–{after.total.hi}</div>
+              <p class="muted">{d === 0 ? "Prognoz o'zgarmadi." : d > 0 ? `Bu mashqdan keyin markaziy baho +${d} ball.` : `Bu mashqdan keyin markaziy baho ${d} ball.`} Savol ko'paygan sari oraliq torayadi.</p>
+            </> : <>
+              <div class="pr-big td-wait">Hali erta</div>
+              <p class="muted">Ball har bo'limning turli ko'nikmalaridan yetarli javob yig'ilgach chiqadi. To'plangan ma'lumot: Math {Math.min(100, Math.round(after.sections.m.conf / 0.3 * 100))}%, Reading and Writing {Math.min(100, Math.round(after.sections.rw.conf / 0.3 * 100))}%.</p>
+            </>}
             <a class="btn btn-ghost" href="/progress">Ko'nikmalar xaritasi</a>
           </div>
           <div class="card pr-sk">
@@ -355,7 +360,7 @@ export default function Practice() {
   return (
     <div class={'bb ' + (calc ? 'with-calc' : '')}>
       <header class="bb-top">
-        <div class="bb-sec"><b>{cfg.sec === 'm' ? 'Math' : 'Reading and Writing'}</b><span>{cfg.mode === 'exam' ? 'Imtihon rejimi' : 'Mashq rejimi'}</span></div>
+        <div class="bb-sec"><b>{cfg.sec === 'm' ? 'Math' : <><span class="bb-long">Reading and Writing</span><span class="bb-short">R&amp;W</span></>}</b><span>{cfg.mode === 'exam' ? 'Imtihon rejimi' : 'Mashq rejimi'}</span></div>
         <div class={'bb-timer ' + (cfg.mode === 'exam' && left < 300 ? 'warn' : '')}>{hideTimer ? <span class="muted">—:—</span> : <b>{fmt(left)}</b>}<button onClick={() => setHideTimer(!hideTimer)}>{hideTimer ? "Ko'rsatish" : 'Yashirish'}</button></div>
         <div class="bb-tools">
           {cfg.sec === 'm' && <button class={'bb-tool ' + (calc ? 'on' : '')} onClick={() => setCalc(calc ? null : { e: [''] })}>{IC.calc}<span>Kalkulyator</span></button>}

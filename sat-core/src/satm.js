@@ -110,9 +110,9 @@ html.dark .cw{background-color:#121A2E;color:#E5E7EB;background-image:linear-gra
 .cw i.c-l{box-shadow:inset 2px 0 0 currentColor}
 .cw i.c-l.c-u{box-shadow:inset 2px 0 0 currentColor,inset 0 -2px 0 currentColor}
 .cw i.c-sm{font-size:13px;align-items:flex-end;padding-bottom:2px}
-.cw i.c-rd{color:#E8374A}
-.cw i.c-op{color:#2F6FED;font-weight:700}
-.cw i.c-rs{color:#2F6FED;font-weight:700}
+.cw i.c-rd{color:#C8352A}
+.cw i.c-op{color:#2443D0;font-weight:700}
+.cw i.c-rs{color:#2443D0;font-weight:700}
 .cw i.c-dt::after{content:'.';position:absolute;right:-3px;bottom:3px;font-size:22px;font-weight:700}
 `;
   function injectCss() { if (typeof document === 'undefined' || document.getElementById('satmCss')) return; const st = document.createElement('style'); st.id = 'satmCss'; st.textContent = MATH_CSS; document.head.appendChild(st); }

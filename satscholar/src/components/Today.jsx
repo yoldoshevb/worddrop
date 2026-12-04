@@ -88,7 +88,8 @@ export default function Today() {
     { k: 'm', t: `Math mashqi: ${mRec.t}`, d: `10 ta savol${mRec.pts ? `, taxminan +${mRec.pts} ballgacha imkoniyat` : ''}.`, href: `/practice?sec=m&skill=${mRec.id}&n=10&auto=1`, done: doneSkill(mRec.id, 'm') },
     { k: 'rw', t: `Reading and Writing: ${rwRec.t}`, d: `5 ta savol${rwRec.pts ? `, taxminan +${rwRec.pts} ballgacha imkoniyat` : ''}.`, href: `/practice?sec=rw&skill=${rwRec.id}&n=5&auto=1`, done: doneSkill(rwRec.id, 'rw') },
   ].filter(Boolean);
-  const left = plan.filter((p) => !p.done).length, st = streak(ats), has = log.length > 0;
+  const left = plan.filter((p) => !p.done).length, st = streak(ats);
+  const NEED = 0.3, cm = P.sections.m.conf, cr = P.sections.rw.conf, has = cm >= NEED && cr >= NEED;
   const actDays = new Set(ats.map((a) => dayKey(a.ts)));
   const week = Array.from({ length: 7 }, (_, i) => { const t = Date.now() - (6 - i) * 864e5, d = new Date(t); return { on: actDays.has(dayKey(t)), today: i === 6, l: ['Ya', 'Du', 'Se', 'Ch', 'Pa', 'Ju', 'Sh'][d.getDay()], full: dayKey(t) }; });
   const TAG = { l: ['Dars', 't-mint'], m: ['Math', 't-sky'], rw: ['R&W', 't-lilac'] };
@@ -96,7 +97,7 @@ export default function Today() {
   return (
     <div class="td">
       <header class="td-head">
-        <h1>{hi}{name ? `, ${name}` : ''}.</h1>
+        <h1>{hi}{name ? `, ${name}` : ''}</h1>
         <p class="muted">{left === 0 ? "Bugungi reja bajarildi. Xohlasangiz, qo'shimcha mashq qiling." : `Bugun ${left} ta ish qoldi.`}</p>
         <div class="td-week" aria-label={`Ketma-ket ${st} kun`}>
           {week.map((d) => <span class={(d.on ? 'on' : '') + (d.today ? ' now' : '')} title={d.full}><i />{d.l}</span>)}
@@ -106,7 +107,7 @@ export default function Today() {
 
       <section class="td-score">
         <div class="td-sh">
-          <div><span class="muted">Taxminiy ball</span><b>{has ? `${P.total.lo}–${P.total.hi}` : 'hali yo\'q'}</b></div>
+          <div><span class="muted">Taxminiy ball</span>{has ? <b>{P.total.lo}–{P.total.hi}</b> : <b class="td-wait">Hali erta</b>}</div>
           <label class="td-goal">Maqsad
             <select value={target} onChange={(e) => { const v = +e.currentTarget.value; setTarget(v); ls.set(TKEY, v); }}>{[1000, 1100, 1200, 1250, 1300, 1350, 1400, 1450, 1500, 1550, 1600].map((v) => <option value={v}>{v}</option>)}</select>
           </label>
@@ -116,7 +117,12 @@ export default function Today() {
           <div class="ruler-goal" style={`left:${pos(target)}`}><span>maqsad {target}</span></div>
           <div class="ruler-ticks">{[400, 600, 800, 1000, 1200, 1400, 1600].map((v) => <span>{v}</span>)}</div>
         </div>
-        <p class="td-sn muted">{has ? (P.total.conf < 0.5 ? "Oraliq hali keng. Har bo'limda yana 30–40 ta savol ishlasangiz, aniqlashadi." : `Math ${P.sections.m.score}, Reading and Writing ${P.sections.rw.score} atrofida.`) : "Birinchi mashqdan keyin shu chizg'ichda ballingiz paydo bo'ladi."} <a href="/progress">Batafsil</a></p>
+        {has ? <p class="td-sn muted">{P.total.conf < 0.5 ? "Oraliq hali keng: har bo'limda yana 30–40 ta savol ishlasangiz, torayadi." : `Math taxminan ${P.sections.m.score}, Reading and Writing taxminan ${P.sections.rw.score}.`} <a href="/progress">Batafsil</a></p> : (
+          <div class="td-need">
+            <p class="muted">Ball har bo'limning turli ko'nikmalaridan yetarli javob yig'ilgach chiqadi. Hozircha baho tasodifiy bo'lardi. Bugungi reja shu ma'lumotni eng tez to'playdi.</p>
+            {[['Math', cm, 'm'], ['Reading and Writing', cr, 'rw']].map(([t, c, sec]) => (
+              <a class="td-nb" href={`/practice?sec=${sec}&n=10&auto=1`}><span>{t}</span><i><b style={`width:${Math.min(100, c / NEED * 100)}%`} /></i><em>{Math.min(100, Math.round(c / NEED * 100))}%</em></a>))}
+          </div>)}
       </section>
 
       <section class="td-plan">

@@ -38,10 +38,11 @@
         ['ang', 'Burchaklar va chiziqlar', 'Lines, angles, triangles', 2],
         ['circle', 'Aylana', 'Circles', 2],
         ['trig', 'Trigonometriya', 'Right triangle trigonometry', 2]] }] },
-    { id: 'rw', t: 'Reading & Writing', domains: [
+    { id: 'rw', t: 'Reading and Writing', domains: [
       { id: 'craft', t: "Matn tuzilishi va so'z boyligi", en: 'Craft and Structure', w: 0.28, skills: [
-        ['words', "So'zning kontekstdagi ma'nosi", 'Words in context', 3]] },
-      { id: 'info', t: "Ma'lumot va g'oyalar", en: 'Information and Ideas', w: 0.26, skills: [] },
+        ['words', "So'zning kontekstdagi ma'nosi", 'Words in context', 3], ['purpose', 'Matn tuzilishi va maqsadi', 'Text structure and purpose', 2]] },
+      { id: 'info', t: "Ma'lumot va g'oyalar", en: 'Information and Ideas', w: 0.26, skills: [
+        ['central', "Asosiy g'oya va tafsilotlar", 'Central ideas and details', 3], ['infer', 'Mantiqiy xulosa', 'Inferences', 3], ['evidence', 'Dalil tanlash', 'Command of evidence', 3]] },
       { id: 'expr', t: "G'oyalarni ifodalash", en: 'Expression of Ideas', w: 0.20, skills: [
         ['transitions', "Bog'lovchi so'zlar", 'Transitions', 3]] },
       { id: 'conv', t: 'Standart ingliz tili qoidalari', en: 'Standard English Conventions', w: 0.26, skills: [
@@ -147,11 +148,16 @@
     const q = rule.qs[qi];
     return { sec: 'rw', skill: rule.id, type: 'mc', passage: q.q, stem: rule.id === 'transitions' ? 'Which choice completes the text with the most logical transition?' : R.ask, opts: shuffle(q.o.slice()), ans: q.o[0], expl: q.why, rule: { t: rule.t, core: rule.core, traps: rule.traps || [] }, id: `r:${rule.id}:${qi}` };
   }
+  function readItem(x, i) {
+    const why = {}; x.o.slice(1).forEach((o, k) => (why[o] = x.w[k]));
+    return { sec: 'rw', skill: x.skill, type: 'mc', passage: x.passage, stem: x.stem, opts: shuffle(x.o.slice()), ans: x.o[0], expl: x.why, whyOpt: why, id: `q:${x.skill}:${i}` };
+  }
   // Ko'nikma bo'yicha barcha R&W savollari (aralash: skillId bo'sh).
   function rwPool(content, skillId) {
     const out = [];
     if (!skillId || skillId === 'words') content.words.sets.forEach((s) => s.w.forEach((row) => out.push(() => wordItem(content.words, { w: row[0], pos: row[1], ipa: row[2], uz: row[3], def: row[4], ex: row[5], d: row[6] }))));
     content.rules.rules.forEach((r) => { if (!skillId || skillId === r.id) r.qs.forEach((_, i) => out.push(() => ruleItem(content.rules, r, i))); });
+    if (content.reading) content.reading.items.forEach((x, i) => { if (!skillId || skillId === x.skill) out.push(() => readItem(x, i)); });
     return out;
   }
   function rwItem(content, skillId) { const p = rwPool(content, skillId); return p.length ? p[Math.floor(Math.random() * p.length)]() : null; }
@@ -161,6 +167,10 @@
   const words = (s) => s.toLowerCase().replace(/[^a-z' ]/g, ' ').split(/\s+/).filter(Boolean).join(' ');
   function rwDiagnose(it, choice) {
     if (choice === it.ans) return null;
+    if (it.whyOpt && it.whyOpt[choice]) {
+      const k = { central: "Asosiy g'oya emas", infer: "Matndan kelib chiqmaydi", evidence: "Da'voni tasdiqlamaydi", purpose: "Vazifa noto'g'ri aniqlandi" }[it.skill] || 'Tuzoq';
+      return { trap: k, why: it.whyOpt[choice] };
+    }
     if (it.skill === 'words') {
       const m = it.meaning && it.meaning[choice];
       return { trap: "So'z ma'nosi", why: m ? `**${m.w}** — ${m.uz} (${m.def}). Bu ma'no gapdagi fikrga mos kelmaydi: gapdagi kalit so'zlarga (sabab, natija, zidlik) qarab ma'noni oldindan taxmin qiling, keyin variantlarga o'ting.` : "Bu so'zning ma'nosi gapdagi fikrga mos kelmaydi." };

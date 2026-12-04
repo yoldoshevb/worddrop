@@ -26,7 +26,7 @@ for (const name of ['satm', 'satcalc', 'satskill']) {
   const { code } = transformSync(src, { minify: true, target: 'es2019', legalComments: 'none', charset: 'utf8' });
   files[name] = { file: `${name}.${hash(code)}.js`, body: code };
 }
-for (const name of ['words', 'rules']) {
+for (const name of ['words', 'rules', 'reading']) {
   const raw = readFileSync(join(CORE, 'content', `${name}.json`), 'utf8');
   const body = JSON.stringify(JSON.parse(raw));
   files[name] = { file: `${name}.${hash(body)}.json`, body };

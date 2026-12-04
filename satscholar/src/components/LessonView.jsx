@@ -38,14 +38,15 @@ export default function LessonView() {
         <ol>{l.worked.steps.slice(0, shown).map((s) => <li dangerouslySetInnerHTML={{ __html: M.steps([s]) }} />)}</ol>
         {shown < l.worked.steps.length ? <button class="btn btn-ghost" onClick={() => setShown(shown + 1)}>Keyingi qadam</button> : <p class="lv-done">Yechim tugadi.</p>}
       </section>
-      <nav class="lv-nav">
-        {prev ? <a class="btn btn-ghost" href={`/learn/lesson?id=${prev.id}`}>{prev.t}</a> : <span />}
-        {next && <a class="btn btn-primary" href={`/learn/lesson?id=${next.id}`}>{next.t}</a>}
-      </nav>
       <section class="lv-card lv-cta card">
         <div><h2>Shu mavzuda 10 ta savol</h2><p>Har javobdan keyin: xato sababi, kalkulyatorda yechish usuli va Mentor ishoralari.</p></div>
         <a class="btn btn-primary" href={`/practice?skill=${l.gens[0]}&auto=1`}>Mashqni boshlash</a>
       </section>
+      <nav class="lv-nav" aria-label="Darslar orasida">
+        {prev ? <a class="lv-nb" href={`/learn/lesson?id=${prev.id}`}><span>Oldingi dars</span><b>{prev.t}</b></a> : <span />}
+        {next && <a class="lv-nb nx" href={`/learn/lesson?id=${next.id}`}><span>Keyingi dars</span><b>{next.t}</b></a>}
+      </nav>
+
     </article>
   );
 }

@@ -12,4 +12,4 @@ export async function loadCore(...names) {
 export async function loadJson(name) { const m = await manifest(); return fetch('/core/' + m[name]).then((r) => r.json()); }
 
 let contentP = null;
-export const loadContent = () => (contentP ||= Promise.all([loadJson('words'), loadJson('rules')]).then(([words, rules]) => ({ words, rules })));
+export const loadContent = () => (contentP ||= Promise.all([loadJson('words'), loadJson('rules'), loadJson('reading')]).then(([words, rules, reading]) => ({ words, rules, reading })));
