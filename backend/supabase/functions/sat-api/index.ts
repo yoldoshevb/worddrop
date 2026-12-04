@@ -87,11 +87,12 @@ JSON maydonlari:
   {"t":"poly","p":[[x,y],...],"right":[90° bo'lgan uch indekslari],"fill":"${FILLS.join("|")}"}
   {"t":"circle","c":[x,y],"r":son,"fill":"..."}
   {"t":"line","p":[[x,y],[x,y]]}
-  {"t":"angle","p":[[x,y],[x,y],[x,y]]}  (o'rtadagi nuqta — burchak uchi)
+  {"t":"angle","p":[[x,y],[x,y],[x,y]]}  — burchak belgisi (kichik yoy): o'rtadagi nuqta burchak uchi, qolgan ikkitasi burchak tomonlaridagi nuqtalar. Uch ANIQ chiziqlar kesishgan nuqtada bo'lsin — kesishish nuqtasini hisoblab qo'y.
   {"t":"label","x":son,"y":son,"s":"A"}  (uch nomlari uchdan 0.8 katak tashqarida; tomon uzunligi kabi ma'lum qiymatlar tomon o'rtasidan 0.8 katak tashqarida; noma'lum — "x" yoki "?")
 ${OUT_Q(kind)}
 Chizmada uchlar nomlari (A, B, C...) va masaladagi HAR BIR berilgan qiymat yozuv sifatida bo'lsin: tomon uzunligi tomon yonida («6»), burchak uchi yonida («65°»), radius uchun markazdan aylanagacha "line" kesma va uning yonida «5» yozuvi, markaz nomi «O». Topiladigan qiymat — «x» yoki «?». Javob chizmada yozilmasin.
-Masala matnida koordinata va «katak» so'zini ishlatma (masala koordinata tekisligi haqida bo'lmasa).`;
+Masala matnida koordinata va «katak» so'zini ishlatma (masala koordinata tekisligi haqida bo'lmasa).
+Geometriya haqiqiy bo'lsin: 65° deb yozilgan burchak chizmada ham taxminan 65° bo'lsin, parallel chiziqlar haqiqatan parallel, to'g'ri burchak — 90°. Variantlar orasida qiymati teng ikkita variant bo'lmasin (masalan 10 va $\\sqrt{100}$).`;
   return `O'quvchi katak daftarda quyidagi chizmani chizdi. Koordinatalar faqat shakllarning shakli va o'zaro joylashuvini tushunishing uchun (1 birlik = 1 katak, y pastga o'sadi):
 ${clip(b.figure, 3500)}
 Muhim qoidalar:
@@ -133,6 +134,20 @@ function cleanShapes(arr: any): any[] {
   }
   return out;
 }
+// Variantni songa aylantirish (LaTeX: kasr, ildiz, π, daraja, °). Son bo'lmasa — null.
+export function optValue(src: string): number | null {
+  let t = String(src).replace(/\$/g, "").replace(/\\left|\\right|\\,|\\!|\;|\s+/g, "").replace(/\^\{?\\circ\}?|°|\\%|%/g, "").replace(/\\text\{[^}]*\}/g, "");
+  for (let k = 0; k < 6; k++) t = t.replace(/\\[dt]?frac\{([^{}]+)\}\{([^{}]+)\}/g, "(($1)/($2))").replace(/\\sqrt\[(\d+)\]\{([^{}]+)\}/g, "(($2)**(1/$1))").replace(/\\sqrt\{([^{}]+)\}/g, "S($1)");
+  t = t.replace(/\\sqrt(\d+)/g, "S($1)").replace(/\\pi/g, "P").replace(/\\cdot|\\times/g, "*").replace(/\^\{([^{}]+)\}/g, "**($1)").replace(/\^(\d+)/g, "**$1").replace(/(\d+),(\d{3})(?!\d)/g, "$1$2");
+  t = t.replace(/(\d|\))(?=[(SP])/g, "$1*").replace(/P(?=[\d(S])/g, "P*");
+  if (!t || /[^\d.+\-*/()SP]/.test(t)) return null;
+  try { const v = Function("S", "P", `"use strict";return (${t});`)(Math.sqrt, Math.PI); return typeof v === "number" && Number.isFinite(v) ? v : null; } catch { return null; }
+}
+function sameOpts(opts: string[]) {   // ikki variant bir xil qiymatga teng bo'lsa (masalan 10 va √100)
+  const v = opts.map(optValue);
+  for (let i = 0; i < 4; i++) for (let j = i + 1; j < 4; j++) if (v[i] != null && v[j] != null && Math.abs(v[i]! - v[j]!) < 1e-9 * Math.max(1, Math.abs(v[i]!))) return true;
+  return opts.some((o, i) => opts.findIndex((x) => x.replace(/\s|\$/g, "") === o.replace(/\s|\$/g, "")) !== i);
+}
 function cleanQ(d: any, kind: string) {
   if (!d || typeof d.q !== "string" || !d.q.trim()) return null;
   const solTxt = Array.isArray(d.sol) ? d.sol.map((x: unknown, i: number) => { const t = String(x ?? "").trim(); return /^\d+[.)]/.test(t) ? t : `${i + 1}. ${t}`; }).join("\n") : String(d.sol ?? "");
@@ -141,7 +156,7 @@ function cleanQ(d: any, kind: string) {
   if (kind === "test") {
     if (!Array.isArray(d.opts) || d.opts.length !== 4) return null;
     r.opts = d.opts.map((o: unknown) => clip(o, 120).trim()); const c = Number(d.correct);
-    if (!Number.isInteger(c) || c < 0 || c > 3 || r.opts.some((o: string) => !o) || new Set(r.opts).size < 4) return null;
+    if (!Number.isInteger(c) || c < 0 || c > 3 || r.opts.some((o: string) => !o) || sameOpts(r.opts)) return null;
     r.correct = c;
   } else r.answer = clip(d.answer, 300).trim();
   return r;
