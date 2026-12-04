@@ -77,7 +77,7 @@ const LEVEL: Record<string, string> = { easy: "oson (1–2 qadam)", medium: "o'r
 const FILLS = ["blue", "green", "yellow", "pink", "purple", "orange", "none"];
 const OUT_Q = (kind: string) => kind === "test"
   ? `"q": masala matni (1–3 gap), "opts": aynan 4 ta qisqa variant (son yoki ifoda, LaTeX $...$ bilan), "correct": to'g'ri variant indeksi (0–3), "sol": bosqichli yechim (raqamlangan 2–6 qadam, oxirida javob)
-Noto'g'ri variantlar tipik xatolardan chiqsin (formulani adashtirish, yarmini olish, birlikni unutish) va to'g'ri javob o'rni tasodifiy bo'lsin.`
+Variant — faqat yakuniy qiymat (son yoki ifoda): hisob, «=» belgisi va izoh yozilmasin. Noto'g'ri variantlar tipik xatolardan chiqsin (formulani adashtirish, yarmini olish, birlikni unutish) va to'g'ri javob o'rni tasodifiy bo'lsin.`
   : `"q": masala matni (1–3 gap), "answer": qisqa yakuniy javob, "sol": bosqichli yechim (raqamlangan 2–6 qadam, oxirida javob)`;
 function czPrompt(b: any) {
   const kind = b.kind === "plain" ? "plain" : "test", lv = LEVEL[b.level] || LEVEL.medium, idea = clip(b.idea, 300);
@@ -90,13 +90,14 @@ JSON maydonlari:
   {"fig":"triangle","a":BC,"b":CA,"c":AB,"A":gradus,"B":gradus,"C":gradus,"right":"C"} — yetarlisini ber: 3 tomon; yoki 2 tomon va ular orasidagi burchak; yoki 2 burchak va 1 tomon; to'g'ri burchakli bo'lsa "right" (to'g'ri burchak uchi) va 2 tomon
   {"fig":"rect","w":AB,"h":BC}  {"fig":"square","a":..}
   {"fig":"parallelogram","a":AB,"b":AD,"angle":A burchak}  {"fig":"rhombus","a":..,"angle":..} yoki {"fig":"rhombus","d1":AC,"d2":BD}
-  {"fig":"trapezoid","a":pastki asos AB,"b":yuqori asos DC,"h":balandlik,"type":"iso|right"} — teng yonli (iso) bo'lsa h o'rniga "leg" (yon tomon) ham bo'ladi; "right" — A va D to'g'ri burchak
+  {"fig":"trapezoid","a":pastki asos AB (KATTA asos),"b":yuqori asos DC (kichik asos),"h":balandlik,"type":"iso|right"} — teng yonli (iso) bo'lsa h o'rniga "leg" (yon tomon) ham bo'ladi; "right" — A va D to'g'ri burchak
   {"fig":"regular","n":tomonlar soni,"a":tomon,"center":"O"}
   {"fig":"circle","r":..,"center":"O","points":{"A":200,"B":340,"C":90},"segs":["AB","OA"],"polys":["ABC"],"inscribed":4,"outer":"square","sector":"AOB","arcs":{"AB":"80°"}} — points: aylanadagi nuqta, markazdan yo'nalish gradusda (0 — o'ngga, 90 — tepaga); segs — chiziladigan kesmalar; polys — ko'pburchak; inscribed — aylanaga ichki chizilgan muntazam n-burchak (nomlari "names"); outer:"square" — aylana kvadratga ichki chizilgan; sector — bo'yalgan sektor; arcs — yoy gradus yozuvi
   {"fig":"transversal","angle":1-burchak gradusi,"lines":["l","m","t"],"marks":{"1":"65°","7":"x"}} — ikki parallel to'g'ri chiziq va kesuvchi; burchak raqamlari: yuqori kesishmada 1 o'ng-yuqori, 2 chap-yuqori, 3 chap-pastki, 4 o'ng-pastki; pastkida 5–8 shu tartibda
   Fazoviy: {"fig":"cube","a":..}  {"fig":"box","l":uzunlik,"w":eni,"h":balandlik}  {"fig":"prism","a":uchburchak asosi,"b":uchburchak balandligi,"L":prizma uzunligi,"apex":0} (apex 0 — to'g'ri burchakli uchburchak, 0.5 — teng yonli)  {"fig":"pyramid","a":kvadrat asos tomoni,"h":balandlik}  {"fig":"cylinder","r":..,"h":..}  {"fig":"cone","r":..,"h":..}  {"fig":"sphere","r":..}  {"fig":"hemisphere","r":..}
   Uchlar: to'rtburchaklarda A — chap past, B — o'ng past, C — o'ng yuqori, D — chap yuqori (trapetsiyada asoslar AB va DC); uchburchakda a = BC, b = CA, c = AB. Boshqa nomlar kerak bo'lsa "names":"KLMN" (aynan shu tartibda). Fazoviy shakllarda nom odatda kerak emas.
   Yozuvlar (chizmada ko'rinadigan): "sides":{"AB":"10","AC":"x"} — tomon, diagonal yoki kesma; "angles":{"A":"65°","ACB":"x"}; "labels":{"h":"6"} — balandlik (uchburchak, parallelogramm, trapetsiyada chiziladi); fazoviylarda "labels" kalitlari: kub — "a", "d" (fazoviy diagonal); box — "l","w","h","d"; prism — "a","b","L","c" (uchburchak qiya tomoni); pyramid — "a","h","s" (apofema),"e" (yon qirra); cylinder — "r","h","d"; cone — "r","h","l" (yasovchi); sphere, hemisphere — "r" yoki "d"; aylanada — "r","d". "fill":"${FILLS.join("|")}".
+  Masalan, «radiusi 3, balandligi 8 bo'lgan silindr hajmi» uchun: {"fig":"cylinder","r":3,"h":8,"labels":{"r":"3","h":"8"}}; «konusning radiusi 5, balandligi 12, yasovchisi?» uchun: {"fig":"cone","r":5,"h":12,"labels":{"r":"5","h":"12","l":"x"}}.
   Muhim: o'lchamlar haqiqiy bo'lsin — dastur chizmani aynan shular bilan chizadi va har bir yozuvdagi son o'lchamga mos kelishini tekshiradi (mos kelmasa javob rad etiladi). Masaladagi har bir berilgan qiymat yozuv bo'lsin, topiladigan qiymat — "x" yoki "?". Javob chizmada yozilmasin. Javob sonini yozuv qilib qo'yma.
 Faqat shakl bu turlarning hech biriga to'g'ri kelmasa, "fig" o'rniga "shapes" ber (katak birligida, y pastga o'sadi, maydon 0..22 x 0..14): [{"t":"poly","p":[[x,y],...],"right":[uch indekslari]}, {"t":"circle","c":[x,y],"r":son}, {"t":"line","p":[[x,y],[x,y]]}, {"t":"angle","p":[[x,y],[uch],[x,y]]}, {"t":"label","x":son,"y":son,"s":"A"}].
 ${OUT_Q(kind)}
@@ -160,11 +161,11 @@ function cleanQ(d: any, kind: string) {
   if (!d || typeof d.q !== "string" || !d.q.trim()) return null;
   const solTxt = Array.isArray(d.sol) ? d.sol.map((x: unknown, i: number) => { const t = String(x ?? "").trim(); return /^\d+[.)]/.test(t) ? t : `${i + 1}. ${t}`; }).join("\n") : String(d.sol ?? "");
   // model ba'zan qator oxirini «\\n» matni sifatida qaytaradi (\neq, \nabla kabi buyruqlar saqlanadi)
-  const r: any = { q: clip(d.q, 900).trim(), sol: clip(solTxt.replace(/\\n(?![a-z])/g, "\n").replace(/ ,(\d+\.)/g, "\n$1"), 3000).trim() };
+  const r: any = { q: clip(d.q, 900).trim(), sol: clip(solTxt.replace(/\\n(?![a-z])/g, "\n").replace(/ ,(\d+\.)/g, "\n$1").replace(/([.!?:$])[ \t]+(\d{1,2})\.[ \t]/g, "$1\n$2. "), 3000).trim() };
   if (kind === "test") {
     if (!Array.isArray(d.opts) || d.opts.length !== 4) return null;
     r.opts = d.opts.map((o: unknown) => clip(o, 120).trim()); const c = Number(d.correct);
-    if (!Number.isInteger(c) || c < 0 || c > 3 || r.opts.some((o: string) => !o) || sameOpts(r.opts)) return null;
+    if (!Number.isInteger(c) || c < 0 || c > 3 || r.opts.some((o: string) => !o || /=|\\approx/.test(o)) || sameOpts(r.opts)) return null;
     r.correct = c;
   } else r.answer = clip(d.answer, 300).trim();
   return r;
@@ -185,6 +186,20 @@ async function verify(figure: string, q: any): Promise<boolean> {
 function shapesText(sh: any[]) {   // draw rejimida tekshiruv uchun chizma tavsifi
   return sh.map((s) => s.t === "label" ? `belgi «${s.s}» (${s.x}, ${s.y})` : s.t === "circle" ? `aylana markaz (${s.c}) r=${s.r}` : `${s.t === "poly" ? "ko'pburchak" : s.t === "line" ? "kesma" : "burchak"} ${s.p.map((q: number[]) => `(${q})`).join(" ")}${s.right ? ` to'g'ri burchak uchlari: ${s.right}` : ""}`).join("\n");
 }
+// Berilgan qiymat chizmada yozilmagan bo'lsa: masala matnida aynan shu son bor o'lchamlarga yozuv qo'yiladi
+const AUTO: Record<string, string[]> = { cylinder: ["r", "h"], cone: ["r", "h", "l"], sphere: ["r"], hemisphere: ["r"], cube: ["a"], box: ["l", "w", "h"], prism: ["a", "b", "L"], pyramid: ["a", "h"], circle: ["r"] };
+function autoLabel(fig: any, q: string) {
+  const keys = AUTO[String(fig?.fig || "")]; if (!keys) return fig;
+  const txt = String(q).replace(/\$|\\text\{[^}]*\}/g, " "), labels = { ...(fig.labels || {}) };
+  for (const k of keys) {
+    const v = Number(fig[k] ?? (k === "a" && fig.fig === "pyramid" ? fig.l : undefined));
+    if (labels[k] != null || !Number.isFinite(v) || v <= 0) continue;
+    const sv = String(Math.round(v * 100) / 100), re = new RegExp(`(^|[^\\d.,])${sv.replace(".", "[.,]")}(?![\\d]|[.,]\\d)`);
+    if (re.test(txt)) labels[k] = sv;
+  }
+  return { ...fig, labels };
+}
+const hasLabels = (f: any) => ["labels", "sides", "angles", "marks", "arcs"].some((k) => f?.[k] && Object.keys(f[k]).length);
 function figOf(d: any): any {   // AI bergan shakl → satfig bilan qurish (xato bo'lsa errors)
   if (!d?.fig || typeof d.fig !== "object" || JSON.stringify(d.fig).length > 3000) return null;
   try { return buildFigure(d.fig); } catch { return { parts: [], errors: ["shaklni qurib bo'lmadi"], desc: "" }; }
@@ -203,6 +218,8 @@ async function chizma(b: any, left: number | null) {
     if (q.q.match(/katak|\(\s*\d+\s*[;,]\s*\d+\s*\)/i) && b.mode === "make" && attempt === 0 && !/koordinat/i.test(String(b.idea || ""))) { retry("Masala matnida koordinata yoki «katak» bor — ularsiz yoz."); continue; }
     let extra: any = {}, figure = "(1 birlik = 1 katak, y pastga o'sadi)\n" + clip(b.figure, 3500);
     if (b.mode === "draw") {
+      if (d?.fig && typeof d.fig === "object") d.fig = autoLabel(d.fig, q.q);
+      if (d?.fig && typeof d.fig === "object" && !hasLabels(d.fig)) { retry("Chizmada birorta yozuv yo'q: masaladagi berilgan qiymatlarni \"labels\"/\"sides\"/\"angles\" bilan, topiladiganini «x» bilan yoz."); continue; }
       const f = figOf(d);
       if (f) {
         if (f.errors.length || !f.parts.length) { retry(`Chizmada xato: ${f.errors.join("; ")}.`); continue; }
