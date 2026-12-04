@@ -1,9 +1,11 @@
 import { useEffect, useRef, useState } from 'preact/hooks';
 import { drawFit, getShare, answerShare, shareUrl, tgShare } from '../lib/chizma.js';
 import { loadCore } from '../lib/core.js';
+import { richText } from '../lib/mdtext.js';
 
 /* Do'st ochadigan sahifa: chizma, masala; test bo'lsa — javob berish va boshqalar qanday javob berganini ko'rish. */
 const L = 'ABCD';
+const Sol = ({ M, s }) => <div class="sv-sol card"><h3>Yechim</h3><div class="rt" dangerouslySetInnerHTML={{ __html: M ? richText(M, s) : String(s).replace(/[<>&]/g, '') }} /></div>;
 export default function SharedView() {
   const id = typeof location !== 'undefined' ? new URLSearchParams(location.search).get('c') : null;
   const [d, setD] = useState(null);
@@ -56,10 +58,13 @@ export default function SharedView() {
         </div>)}
       {test && res && <p class={'sv-res ' + (res.ok ? 'ok' : 'bad')}>{res.ok ? "To'g'ri!" : `Xato. To'g'ri javob: ${L[res.correct]}.`} <span>{res.n} kishidan {res.okn} tasi to'g'ri topdi.</span></p>}
       {test && !res && <p class="muted sv-hint">{tot ? `${tot} kishi javob bergan. ` : ''}Javobni tanlang — keyin boshqalar qanday javob berganini ko'rasiz.</p>}
-      {!test && d.data.note && (show ? <div class="sv-note" dangerouslySetInnerHTML={{ __html: md(d.data.note) }} /> : <button class="btn btn-ghost" onClick={() => setShow(true)}>Javob yoki izohni ko'rish</button>)}
+      {!test && (d.data.note || d.sol) && (show
+        ? <>{d.data.note && <div class="sv-note" dangerouslySetInnerHTML={{ __html: 'Javob: ' + md(d.data.note) }} />}{d.sol && <Sol M={M} s={d.sol} />}</>
+        : <button class="btn btn-ghost" onClick={() => setShow(true)}>{d.sol ? "Javob va yechimni ko'rish" : "Javobni ko'rish"}</button>)}
+      {test && res && res.sol && <Sol M={M} s={res.sol} />}
       <div class="sv-cta card">
         <div><h2>O'zingiz ham yarating</h2><p>Chizing — shakllar o'zi tekislanadi. Masala qo'shib, do'stlaringizga yuboring.</p></div>
-        <div class="sv-acts"><a class="btn btn-primary" href="/draw">Chizma yaratish</a><a class="btn btn-tg" href={tgShare(shareUrl(id), test ? 'Shu masalani yecha olasizmi? 🙂' : 'Qarang')} target="_blank" rel="noopener">Telegram'da ulashish</a></div>
+        <div class="sv-acts"><a class="btn btn-primary" href="/draw">Chizma yaratish</a><a class="btn btn-tg" href={tgShare(shareUrl(id), test ? 'Shu masalani yecha olasizmi?' : 'Qarang')} target="_blank" rel="noopener">Telegram'da ulashish</a></div>
       </div>
       <a class="sv-more" href="/app">SAT'ga tayyorgarlik: darslar va mashqlar</a>
     </div>

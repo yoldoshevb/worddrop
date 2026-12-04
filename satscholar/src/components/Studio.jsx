@@ -1,10 +1,15 @@
 import { useEffect, useRef, useState } from 'preact/hooks';
 import { recognize, drawItem, dist, hitFillable, hitStroke, CELL } from '../lib/shapes.js';
-import { downloadPng, cardPng, createShare, shareUrl, tgShare } from '../lib/chizma.js';
+import { downloadPng, cardPng, createShare, shareUrl, tgShare, figureText, fromShapes, aiChizma } from '../lib/chizma.js';
+import { richText } from '../lib/mdtext.js';
+import MentorMark from './MentorMark.jsx';
 import { loadCore } from '../lib/core.js';
 
 /* «Chizma» studiyasi: shakllar o'zi tanilib tekislanadi, ichi bo'yaladi, harf va sonlar yoziladi, o'lchamlar avtomatik.
-   Pastda masala (oddiy yoki test). PNG yuklab olish yoki jonli havola bilan do'stga yuborish. */
+   Pastda masala (oddiy yoki test). PNG yuklab olish yoki jonli havola bilan do'stga yuborish.
+   Mentor (AI): chizmadan masala tuzadi yoki matnli masaladan chizma chizadi; test javobi alohida tekshiriladi. */
+const LEVELS = [['easy', 'Oson'], ['medium', "O'rta"], ['hard', 'Qiyin']];
+const DRAW_IDEAS = ["Radiusi 5 bo'lgan aylanaga ichki chizilgan kvadrat", "Asoslari 4 va 10, balandligi 6 bo'lgan teng yonli trapetsiya", "Ikki parallel to'g'ri chiziq va kesuvchi, bir burchak 65°"];
 const INK = ['#12172B', '#2F6FED', '#C8333A', '#0F8A55', '#E07A12', '#6A4CE0'];
 const FILL = ['#BFD4FF', '#FFD0D0', '#C6F0D8', '#FFE3A6', '#DDD2FF', '#FFD3EC', null];
 const HOLD_MS = 450;
@@ -61,6 +66,16 @@ export default function Studio() {
   const [opts, setOpts] = useState(saved ? saved.opts : ['', '', '', '']);
   const [correct, setCorrect] = useState(saved ? saved.correct : 0);
   const [note, setNote] = useState(saved ? saved.note || '' : '');
+  const [sol, setSol] = useState(saved ? saved.sol || '' : '');
+  const [aiMode, setAiMode] = useState('make');
+  const [level, setLevel] = useState('medium');
+  const [idea, setIdea] = useState('');
+  const [aiText, setAiText] = useState('');
+  const [aiBusy, setAiBusy] = useState(false);
+  const [aiErr, setAiErr] = useState('');
+  const [aiLeft, setAiLeft] = useState(null);
+  const [unsure, setUnsure] = useState(false);
+  const [solEdit, setSolEdit] = useState(false);
   const [M, setM] = useState(null);
   const [busy, setBusy] = useState('');
   const [link, setLink] = useState(null);
@@ -68,7 +83,7 @@ export default function Studio() {
   const st = useRef({ cur: null, dpr: 1, W: 0, H: 0, penSeen: false });
 
   useEffect(() => { loadCore('satm').then((c) => setM(c.WDMath)).catch(() => {}); }, []);
-  useEffect(() => { try { localStorage.setItem(KEY, JSON.stringify({ items, measure, kind, q, opts, correct, note })); } catch (e) {} setLink(null); }, [items, measure, kind, q, opts, correct, note]);
+  useEffect(() => { try { localStorage.setItem(KEY, JSON.stringify({ items, measure, kind, q, opts, correct, note, sol })); } catch (e) {} setLink(null); }, [items, measure, kind, q, opts, correct, note, sol]);
 
   const itemsRef = useRef(items); itemsRef.current = items;
   const measRef = useRef(measure); measRef.current = measure;
@@ -115,10 +130,34 @@ export default function Studio() {
   function addText() { if (txt && txt.v.trim()) commit(items.concat([{ t: 'text', x: txt.x, y: txt.y, s: txt.v.trim().slice(0, 24), size: 20, col: ink, b: 1 }])); setTxt(null); }
   const undo = () => { if (!items.length) return; setRedo(redo.concat([items[items.length - 1]])); setItems(items.slice(0, -1)); };
   const redoF = () => { if (!redo.length) return; setItems(items.concat([redo[redo.length - 1]])); setRedo(redo.slice(0, -1)); };
-  function loadTpl(t) { const d = t.make(); setItems(d.items); setRedo([]); setMeasure(d.measure); setQ(d.q); setKind(d.kind); setOpts(d.opts); setCorrect(d.correct); setNote(''); flash(t.t); }
-  function reset() { if (items.length && !window.confirm("Chizma va masala o'chiriladi. Davom etasizmi?")) return; setItems([]); setRedo([]); setQ(''); setOpts(['', '', '', '']); setCorrect(0); setNote(''); }
+  function loadTpl(t) { const d = t.make(); setItems(d.items); setRedo([]); setMeasure(d.measure); setQ(d.q); setKind(d.kind); setOpts(d.opts); setCorrect(d.correct); setNote(''); setSol(''); setUnsure(false); flash(t.t); }
+  function reset() { if (items.length && !window.confirm("Chizma va masala o'chiriladi. Davom etasizmi?")) return; setItems([]); setRedo([]); setQ(''); setOpts(['', '', '', '']); setCorrect(0); setNote(''); setSol(''); setUnsure(false); }
 
-  const data = () => ({ items, measure, kind, q, opts, correct, note });
+  const data = () => ({ items, measure, kind, q, opts, correct, note, sol });
+  function applyQ(r) {
+    setQ(r.q || ''); setSol(r.sol || ''); setUnsure(!!r.unsure); setSolEdit(false);
+    if (kind === 'test') { setOpts(r.opts); setCorrect(r.correct); } else setNote(r.answer || '');
+    if (r.left != null) setAiLeft(r.left);
+  }
+  async function aiMake() {
+    if (aiBusy) return; setAiErr(''); setAiBusy(true);
+    try { applyQ(await aiChizma({ mode: 'make', kind, level, figure: figureText(items), measure, q: q.trim() || undefined, idea: idea.trim() || undefined })); flash('Masala tayyor'); }
+    catch (e) { setAiErr(e.message); }
+    setAiBusy(false);
+  }
+  async function aiDraw() {
+    if (aiBusy || !aiText.trim()) return;
+    if (items.length && !window.confirm('Hozirgi chizma yangisi bilan almashtiriladi. Davom etasizmi?')) return;
+    setAiErr(''); setAiBusy(true);
+    try {
+      const r = await aiChizma({ mode: 'draw', kind, level, text: aiText.trim() });
+      const s0 = st.current, its = fromShapes(r.shapes || [], s0.W || 600, s0.H || 420);
+      if (!its.length) throw new Error("Mentor chizmani tushunarli chiza olmadi. Masalani boshqacharoq yozib ko'ring.");
+      setItems(its); setRedo([]); setMeasure(false); applyQ(r); flash('Chizma tayyor');
+      if (window.innerWidth < 1100 && boxRef.current) boxRef.current.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    } catch (e) { setAiErr(e.message); }
+    setAiBusy(false);
+  }
   const ready = items.length > 0 && (kind === 'plain' || (q.trim() && opts.every((o) => o.trim())));
   const why = !items.length ? 'Avval biror narsa chizing.' : kind === 'test' && !q.trim() ? 'Savol matnini yozing.' : kind === 'test' && !opts.every((o) => o.trim()) ? "To'rtta variantni ham to'ldiring." : '';
   async function png() { setErr(''); setBusy('png'); try { await downloadPng(Object.assign(data(), { url: link ? shareUrl(link) : null }), `chizma-${Date.now()}.png`); } catch (e) { setErr("Rasmni saqlab bo'lmadi."); } setBusy(''); }
@@ -157,6 +196,7 @@ export default function Studio() {
         <div class={'cz-paper' + (grid ? ' grid' : '')} ref={boxRef}>
           <canvas ref={cvRef} onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={up} onLostPointerCapture={up} onTouchMove={(e) => e.preventDefault()} />
           {toast && <div class="sp-toast">{toast}</div>}
+          {aiBusy && <div class="cz-busy" role="status"><MentorMark /><span>{aiMode === 'draw' ? 'Mentor chizmoqda…' : 'Mentor masala tuzmoqda…'}</span></div>}
           {txt && <form class="cz-txt" style={`left:${txt.x}px;top:${txt.y}px`} onSubmit={(e) => { e.preventDefault(); addText(); }}><input ref={(el) => el && document.activeElement !== el && setTimeout(() => el.focus(), 0)} value={txt.v} maxLength={24} placeholder="A, 5 sm, 60°" onInput={(e) => setTxt(Object.assign({}, txt, { v: e.currentTarget.value }))} onBlur={addText} /></form>}
           {!items.length && !txt && (
             <div class="cz-empty">
@@ -167,6 +207,26 @@ export default function Studio() {
       </section>
 
       <section class="cz-side">
+        <div class="card cz-ai">
+          <div class="cz-ai-h"><MentorMark /><div><h2>Mentor yordam beradi</h2><span>{aiMode === 'make' ? 'Chizmangizga mos masala, variantlar va yechim yozadi' : 'Masalani yozing — chizmasini va savolini tayyorlaydi'}</span></div></div>
+          <div class="seg cz-kind" role="tablist">
+            <button role="tab" aria-selected={aiMode === 'make'} class={aiMode === 'make' ? 'on' : ''} onClick={() => setAiMode('make')}>Chizmadan masala</button>
+            <button role="tab" aria-selected={aiMode === 'draw'} class={aiMode === 'draw' ? 'on' : ''} onClick={() => setAiMode('draw')}>Matndan chizma</button>
+          </div>
+          {aiMode === 'make'
+            ? <label class="cz-l">Istak (ixtiyoriy)<input value={idea} maxLength={200} onInput={(e) => setIdea(e.currentTarget.value)} placeholder="Masalan: yuzani so'rasin, javob butun son bo'lsin" /></label>
+            : <>
+                <label class="cz-l">Masala yoki g'oya<textarea rows={3} value={aiText} maxLength={600} onInput={(e) => setAiText(e.currentTarget.value)} placeholder="Masalan: to'g'ri burchakli uchburchakda gipotenuza 13, bir katet 5" /></label>
+                {!aiText && <div class="cz-ideas">{DRAW_IDEAS.map((t) => <button class="mn-chip" onClick={() => setAiText(t)}>{t}</button>)}</div>}
+              </>}
+          <div class="cz-lv"><span class="cz-l">Qiyinlik</span><div class="seg">{LEVELS.map(([k, t]) => <button class={level === k ? 'on' : ''} aria-pressed={level === k} onClick={() => setLevel(k)}>{t}</button>)}</div></div>
+          <button class="btn btn-primary cz-go" disabled={aiBusy || (aiMode === 'make' ? !items.length : !aiText.trim())} onClick={aiMode === 'make' ? aiMake : aiDraw}>
+            {aiBusy ? (aiMode === 'make' ? 'Masala tuzilmoqda…' : 'Chizilmoqda…') : aiMode === 'make' ? (q.trim() ? 'Masalani qayta tuzish' : 'Masala tuzish') : 'Chizib berish'}
+          </button>
+          {aiMode === 'make' && !items.length && <p class="muted cz-why">Avval biror shakl chizing yoki namunadan oling.</p>}
+          {aiErr && <p class="sp-err">{aiErr}</p>}
+          {aiLeft != null && <p class="muted cz-why">Bugun yana {aiLeft} ta so'rov qoldi.</p>}
+        </div>
         <div class="card cz-q">
           <h2>Masala</h2>
           <div class="seg cz-kind">
@@ -183,10 +243,20 @@ export default function Studio() {
                   <button class="cz-r" onClick={() => setCorrect(i)} aria-pressed={correct === i} aria-label={`${'ABCD'[i]} — to'g'ri javob`}>{'ABCD'[i]}</button>
                   <input value={o} maxLength={60} onInput={(e) => { const n = opts.slice(); n[i] = e.currentTarget.value; setOpts(n); }} placeholder={`${'ABCD'[i]} variant`} />
                 </div>))}
+              {M && opts.some((o) => o.includes('$')) && <div class="cz-prev cz-optpv">{opts.map((o, i) => <span><b>{'ABCD'[i]})</b> <span dangerouslySetInnerHTML={{ __html: prev(o) }} /></span>)}</div>}
             </div>
           ) : (
-            <label class="cz-l">Javob yoki izoh (ixtiyoriy, do'stingiz bosib ko'radi)<input value={note} maxLength={160} onInput={(e) => setNote(e.currentTarget.value)} placeholder="Masalan: 10, chunki 6² + 8² = 100" /></label>
+            <label class="cz-l">Javob (ixtiyoriy, do'stingiz bosib ko'radi)<input value={note} maxLength={160} onInput={(e) => setNote(e.currentTarget.value)} placeholder="Masalan: 10, chunki 6² + 8² = 100" /></label>
           )}
+          {unsure && kind === 'test' && <p class="cz-warn">Mentor javobni ikkinchi marta yechganda boshqa natija chiqdi. To'g'ri variantni o'zingiz bir tekshirib qo'ying.</p>}
+          {(sol || solEdit) && (
+            <div class="cz-sol">
+              <div class="cz-sol-h"><b>Yechim</b><span>{kind === 'test' ? "Do'stingiz javob bergach ko'radi" : "Javob bilan birga ochiladi"}</span><button class="btn btn-ghost btn-sm" onClick={() => setSolEdit(!solEdit)}>{solEdit ? 'Tayyor' : 'Tahrirlash'}</button></div>
+              {solEdit
+                ? <textarea rows={6} value={sol} maxLength={3000} onInput={(e) => setSol(e.currentTarget.value)} aria-label="Yechim matni" />
+                : <div class="cz-sol-b rt" dangerouslySetInnerHTML={{ __html: M ? richText(M, sol) : sol }} />}
+            </div>)}
+          {!sol && !solEdit && <button class="cz-add" onClick={() => setSolEdit(true)}>+ Yechim qo'shish</button>}
         </div>
 
         <div class="card cz-share">
@@ -201,7 +271,7 @@ export default function Studio() {
             <div class="cz-link">
               <div class="cz-url"><span>{shareUrl(link).replace(/^https?:\/\//, '')}</span><button class="bb-ib" onClick={copy} aria-label="Nusxalash">{IC.copy}</button></div>
               <div class="cz-acts">
-                <a class="btn btn-tg" href={tgShare(shareUrl(link), kind === 'test' ? 'Shu masalani yecha olasizmi? 🙂' : 'Mening chizmam')} target="_blank" rel="noopener">{IC.tg}Telegram</a>
+                <a class="btn btn-tg" href={tgShare(shareUrl(link), kind === 'test' ? 'Shu masalani yecha olasizmi?' : 'Mening chizmam')} target="_blank" rel="noopener">{IC.tg}Telegram</a>
                 <button class="btn btn-ghost" onClick={nativeShare}>{IC.share}Boshqa ilova</button>
                 <a class="btn btn-ghost" href={shareUrl(link)} target="_blank" rel="noopener">Ochib ko'rish</a>
               </div>

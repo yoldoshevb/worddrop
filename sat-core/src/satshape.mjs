@@ -109,9 +109,10 @@ function rightMark(c, o, a, b, col) {
   const s = 11, u = [(a[0] - o[0]) / dist(a, o), (a[1] - o[1]) / dist(a, o)], v = [(b[0] - o[0]) / dist(b, o), (b[1] - o[1]) / dist(b, o)];
   c.save(); c.strokeStyle = col; c.lineWidth = 1.6; c.beginPath(); c.moveTo(o[0] + u[0] * s, o[1] + u[1] * s); c.lineTo(o[0] + (u[0] + v[0]) * s, o[1] + (u[1] + v[1]) * s); c.lineTo(o[0] + v[0] * s, o[1] + v[1] * s); c.stroke(); c.restore();
 }
-function arcMark(c, o, a, b, col, txt) {
+function arcMark(c, o, a, b, col, txt, rad = 18) {
   const a1 = Math.atan2(a[1] - o[1], a[0] - o[0]), a2 = Math.atan2(b[1] - o[1], b[0] - o[0]); let d = a2 - a1; while (d > Math.PI) d -= 2 * Math.PI; while (d < -Math.PI) d += 2 * Math.PI;
-  c.save(); c.strokeStyle = col; c.lineWidth = 1.6; c.beginPath(); c.arc(o[0], o[1], 18, a1, a1 + d, d < 0); c.stroke(); c.restore();
+  c.save(); c.strokeStyle = col; c.lineWidth = 1.6; c.beginPath(); c.arc(o[0], o[1], rad, a1, a1 + d, d < 0); c.stroke(); c.restore();
+  if (txt == null) return;
   const m = a1 + d / 2; label(c, o[0] + Math.cos(m) * 36, o[1] + Math.sin(m) * 36, txt, col, 12);
 }
 export function drawItem(c, it, opt = {}) {
@@ -123,6 +124,7 @@ export function drawItem(c, it, opt = {}) {
     else if (it.t === 'free') { const p = it.pts; c.moveTo(p[0][0], p[0][1]); for (let i = 1; i < p.length - 1; i++) { const mx = (p[i][0] + p[i + 1][0]) / 2, my = (p[i][1] + p[i + 1][1]) / 2; c.quadraticCurveTo(p[i][0], p[i][1], mx, my); } c.lineTo(p[p.length - 1][0], p[p.length - 1][1]); }
     else { it.p.forEach((q, i) => (i ? c.lineTo(q[0], q[1]) : c.moveTo(q[0], q[1]))); if (it.t === 'poly') c.closePath(); }
   };
+  if (it.t === 'arc') { const [A, O, B] = it.p; c.restore(); arcMark(c, O, A, B, it.col || '#12172B', null, 20); return; }   // burchak belgisi (yoy)
   if (it.t === 'text') { c.font = `${it.b ? 800 : 600} ${it.size || 20}px Inter, system-ui, sans-serif`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(it.s, it.x, it.y); c.restore(); return; }
   if (it.t === 'free' && it.pts.length === 1) { c.beginPath(); c.arc(it.pts[0][0], it.pts[0][1], (it.w || 2.8) / 2, 0, 7); c.fill(); c.restore(); return; }
   if (it.fill && (it.t === 'poly' || it.t === 'ell' || it.t === 'free')) { path(); c.globalAlpha = 0.85; c.fillStyle = it.fill; c.fill(); c.globalAlpha = 1; }

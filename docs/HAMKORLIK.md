@@ -135,3 +135,9 @@ Boshqa tomon hududida o'zgarish kerak bo'lsa — avval Bexruz orqali kelishiladi
 - SATScholar `/draw` (Chizma): qalam, shakl rejimi, bo'yash, matn, o'chirg'ich, o'lchamlar, namunalar; Test/Oddiy masala; PNG karta (1080px) va jonli havola `/s?c=…` (do'st javob beradi, foizlar ko'rinadi). Backend: `sat_shared` jadvali, `sat_share_create/get/answer` RPC.
 - WordDrop: `sat.v8.js` — qoralamada ushlab turib tekislash va «Shakl» rejimi; panjara 24px; tor ekranda yopish tugmasi joyida. `app.html` v8 ga o'tdi.
 - Auditlar: 4 o'lcham × 11 sahifa — 0 muammo; WordDrop SAT regressiyasi xatosiz.
+
+## 2026-12-04 — Chizma: Mentor (AI) bilan avtomatik masala va chizma
+- «Chizmadan masala»: chizma matnga aylantiriladi (uchlar nomi, tomon/burchak yozuvlari eng yaqin elementga biriktiriladi, yoy ichidagi yozuv — shu burchakka), Mentor test (4 variant) yoki oddiy masala + bosqichli yechim yozadi. Qiyinlik: oson/o'rta/qiyin, ixtiyoriy istak.
+- «Matndan chizma»: masala matnidan shakllar (katak birligida) + savol; varaq o'rtasiga joylanadi, burchaklar yoy bilan belgilanadi.
+- Sifat: test javobi ikkinchi, mustaqil yechish bilan tekshiriladi (mos kelmasa qayta yoziladi, baribir mos kelmasa — ogohlantirish); qiymati teng variantlar (10 va √100) rad etiladi; masala matniga koordinata chiqsa — qayta.
+- Yechim `sat_shared.sol` da: test'da faqat javob berilgandan keyin, oddiy turda javob bilan birga ko'rinadi. Limit — Mentor bilan umumiy (mehmon 15, hisob 60/kun; Pro va admin cheklanmaydi).

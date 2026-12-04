@@ -1,6 +1,6 @@
 // Chizma: rasmni sahifaga moslash, PNG karta yasash va havola orqali ulashish.
-import { drawItem, bounds, texPlain, CELL } from './shapes.js';
-import { sb } from './supabase.js';
+import { drawItem, bounds, texPlain, CELL, dist, angleAt } from './shapes.js';
+import { sb, SB_URL, SB_KEY } from './supabase.js';
 
 export const SITE = 'https://sat.worddrop.uz';
 export const shareUrl = (id) => `${(typeof location !== 'undefined' && /worddrop|workers\.dev|localhost/.test(location.host) ? location.origin : SITE)}/s?c=${id}`;
@@ -71,10 +71,108 @@ export function pack(items) {   // hajmni kamaytirish: koordinatalarni yaxlitlas
 }
 export async function createShare(d) {
   const payload = { v: 1, items: pack(d.items), measure: !!d.measure, q: d.q || '', opts: d.kind === 'test' ? d.opts : undefined, note: d.kind === 'plain' ? d.note || '' : undefined };
-  const { data, error } = await sb().rpc('sat_share_create', { p_kind: d.kind, p_data: payload, p_correct: d.kind === 'test' ? d.correct : null });
+  // yechim alohida saqlanadi: test'da faqat javob berilgandan keyin qaytadi
+  const { data, error } = await sb().rpc('sat_share_create', { p_kind: d.kind, p_data: payload, p_correct: d.kind === 'test' ? d.correct : null, p_sol: (d.sol || '').trim() || null });
   if (error) throw new Error(/busy/.test(error.message) ? "Hozir juda ko'p so'rov bor. Bir daqiqadan keyin urinib ko'ring." : "Havola yaratib bo'lmadi. Internetni tekshirib, qayta urinib ko'ring.");
   return data;
 }
 export async function getShare(id) { const { data, error } = await sb().rpc('sat_share_get', { p_id: id }); if (error) throw error; return data; }
 export async function answerShare(id, choice) { const { data, error } = await sb().rpc('sat_share_answer', { p_id: id, p_choice: choice }); if (error) throw error; return data; }
+
+/* ───────── Mentor (AI) ───────── */
+const NAMES = { poly: (n) => (n === 3 ? 'Uchburchak' : n === 4 ? "To'rtburchak" : n === 5 ? 'Beshburchak' : n === 6 ? 'Oltiburchak' : `${n}-burchak`) };
+const r1 = (v) => Math.round(v * 10) / 10;
+// Chizmani AI tushunadigan matnga aylantiradi: koordinatalar katakda, uchlar nomi (yaqindagi harflar), tomon yozuvlari, burchaklar.
+export function figureText(items) {
+  const its = items.filter((it) => !it.er), b = bounds(its); if (!b) return '';
+  const ox = Math.floor(b.x0 / CELL) - 1, oy = Math.floor(b.y0 / CELL) - 1;
+  const C = (p) => [r1(p[0] / CELL - ox), r1(p[1] / CELL - oy)], fmt = (p) => `(${C(p).join('; ')})`;
+  const segD = (p, a, c) => { const dx = c[0] - a[0], dy = c[1] - a[1], L = dx * dx + dy * dy; let t = L ? ((p[0] - a[0]) * dx + (p[1] - a[1]) * dy) / L : 0; t = Math.max(0.1, Math.min(0.9, t)); return Math.hypot(p[0] - a[0] - t * dx, p[1] - a[1] - t * dy); };
+  // har bir yozuvni eng yaqin elementga (uch, tomon, burchak, aylana markazi/chizig'i) biriktiramiz — barcha shakllar bo'yicha
+  const feats = [];
+  its.forEach((it, k) => {
+    if (it.t === 'arc') {   // yozuv burchak ichida (ikki nur orasida) bo'lsa — aniq shu burchakniki
+      const [A, O, B] = it.p, wedge = (p) => { const t = (q) => Math.atan2(q[1] - O[1], q[0] - O[0]); let d = t(B) - t(A), e = t(p) - t(A); const n = (x) => ((x % (2 * Math.PI)) + 3 * Math.PI) % (2 * Math.PI) - Math.PI; d = n(d); e = n(e); return d >= 0 ? e >= -0.15 && e <= d + 0.15 : e <= 0.15 && e >= d - 0.15; };
+      feats.push({ k, kind: 'a', i: 1, at: (p) => dist(p, O) * (wedge(p) ? 0.25 : 1.6) }); return;
+    }
+    if (it.p) { const n = it.p.length, m = it.p.length === 1 ? 0 : it.t === 'poly' ? n : n - 1;
+      it.p.forEach((v, i) => feats.push({ k, kind: 'v', i, at: (p) => dist(p, v) }));
+      for (let i = 0; i < m; i++) { const a = it.p[i], c = it.p[(i + 1) % n]; feats.push({ k, kind: 's', i, at: (p) => segD(p, a, c) }); } }
+    if (it.t === 'ell') { feats.push({ k, kind: 'c', at: (p) => dist(p, it.c) }); feats.push({ k, kind: 'r', at: (p) => Math.abs(dist(p, it.c) - it.rx) }); }
+  });
+  const tag = new Map();   // "k:kind:i" -> [yozuvlar]
+  const free = [];
+  its.filter((it) => it.t === 'text').forEach((t) => {
+    const s = String(t.s).trim(), p = [t.x, t.y], letter = /^[A-Z]'?$/.test(s), deg = /°/.test(s);   // katta harf — nuqta nomi; kichik (l, m, x) — chiziq nomi yoki noma'lum
+    let best = null, bd = Infinity;
+    feats.forEach((f) => {
+      let d = f.at(p) / CELL;
+      if (letter && (f.kind === 'v' || f.kind === 'c')) d *= 0.6;          // harf — odatda uch yoki markaz nomi
+      if (!letter && !deg && f.kind === 's') d *= 0.8;                     // son — odatda tomon uzunligi
+      if (deg && f.kind === 's') d *= 3;                                   // gradus tomonga emas
+      if (deg && (f.kind === 'v' || f.kind === 'a')) d *= f.kind === 'a' ? 0.5 : 0.7;   // gradus — burchak (yoy belgisi bo'lsa — unga)
+      if (d < bd) { bd = d; best = f; }
+    });
+    if (best && bd < 2.4) { const key = `${best.k}:${best.kind === 'v' && !letter && its[best.k].t !== 'line' ? 'a' : best.kind}:${best.i ?? 0}`; (tag.get(key) || tag.set(key, []).get(key)).push(s); }
+    else free.push(`Alohida yozuv «${s}» ${fmt(p)} nuqtada.`);
+  });
+  const get = (k, kind, i) => tag.get(`${k}:${kind}:${i ?? 0}`) || [];
+  const out = [];
+  its.forEach((it, k) => {
+    if (it.t === 'arc') { const lab = get(k, 'a', 1).concat(get(k, 'v', 1)); out.push(`Burchak belgisi (yoy): uchi ${fmt(it.p[1])}, chizmada ≈${Math.round(angleAt(it.p[0], it.p[1], it.p[2]))}°${lab.length ? `, yozuv «${lab.join(', ')}»` : ''}.`); return; }
+    if (it.p) {
+      const n = it.p.length, names = it.p.map((_, i) => get(k, 'v', i).find((x) => /^[A-Z]'?$/.test(x)) || null);
+      const nm = (i) => names[i] || `${i + 1}-uch`;
+      const head = it.t === 'poly' ? NAMES.poly(n) : it.t === 'line' ? 'Kesma' : it.t === 'arc' ? 'Burchak belgisi (yoy)' : n === 3 ? 'Burchak' : 'Siniq chiziq';
+      const lines = [`${head}${names.every(Boolean) ? ' ' + names.join('') : ''}: uchlari ${it.p.map((v, i) => `${nm(i)}${fmt(v)}`).join(', ')}.`];
+      const sides = [], m = it.t === 'poly' ? n : n - 1;
+      for (let i = 0; i < m; i++) { const lab = get(k, 's', i); sides.push(`${nm(i)}${nm((i + 1) % n)}: ${lab.length ? `yozuv «${lab.join(', ')}»` : 'yozuvsiz'} (chizmada ≈${r1(dist(it.p[i], it.p[(i + 1) % n]) / CELL)} katak)`); }
+      lines.push((it.t === 'line' ? 'Uzunligi — ' : 'Tomonlar: ') + sides.join('; ') + '.');
+      if (it.t !== 'line') {
+        const ang = [];
+        for (let i = 0; i < n; i++) { if (it.t !== 'poly' && (i === 0 || i === n - 1)) continue; const lab = get(k, 'a', i); ang.push(`${nm(i)} ≈ ${Math.round(angleAt(it.p[(i + n - 1) % n], it.p[i], it.p[(i + 1) % n]))}° chizmada${it.right && it.right.includes(i) ? " (to'g'ri burchak belgisi bor)" : ''}${lab.length ? `, yozuv «${lab.join(', ')}»` : ''}`); }
+        if (ang.length) lines.push('Burchaklar: ' + ang.join('; ') + '.');
+      }
+      const extra = it.p.flatMap((_, i) => get(k, 'v', i).filter((x) => x !== names[i]));   // uch yonidagi boshqa yozuvlar (masalan chiziq nomi «l»)
+      if (extra.length) lines.push(`${it.t === 'line' ? 'Chiziq nomi/yozuvi' : 'Uchlar yonidagi yozuvlar'}: «${extra.join('», «')}».`);
+      if (it.fill) lines.push("Ichi bo'yalgan.");
+      out.push(lines.join(' '));
+    } else if (it.t === 'ell') {
+      const cl = get(k, 'c'), rl = get(k, 'r'), cn = cl.find((x) => /^[A-Z]$/.test(x)), other = cl.filter((x) => x !== cn).concat(rl);
+      const round = Math.abs(it.rx - it.ry) < 1;
+      out.push(round ? `Aylana: markazi${cn ? ' ' + cn : ''}${fmt(it.c)}, radiusi chizmada ≈${r1(it.rx / CELL)} katak${other.length ? `, yonida yozuv «${other.join(', ')}»` : ''}${it.fill ? ", ichi bo'yalgan" : ''}.`
+        : `Ellips: markazi${cn ? ' ' + cn : ''}${fmt(it.c)}, yarim o'qlari ≈${r1(it.rx / CELL)} va ${r1(it.ry / CELL)} katak.`);
+    } else if (it.t === 'free') out.push(`Qo'lda chizilgan egri chiziq (tanilmagan), ${fmt(it.pts[0])} dan ${fmt(it.pts[it.pts.length - 1])} gacha.`);
+  });
+  return out.concat(free).join('\n');
+}
+const FILLMAP = { blue: '#BFD4FF', pink: '#FFD3EC', green: '#C6F0D8', yellow: '#FFE3A6', purple: '#DDD2FF', orange: '#FFD0D0' };
+// AI qaytargan shakllarni (katak birligida) varaq o'rtasiga joylab, chizma elementlariga aylantiradi.
+export function fromShapes(shapes, W, H) {
+  const pts = []; shapes.forEach((s) => { if (s.p) pts.push(...s.p); if (s.c) { pts.push([s.c[0] - s.r, s.c[1] - s.r], [s.c[0] + s.r, s.c[1] + s.r]); } if (s.t === 'label') pts.push([s.x, s.y]); });
+  if (!pts.length) return [];
+  const x0 = Math.min(...pts.map((p) => p[0])), x1 = Math.max(...pts.map((p) => p[0])), y0 = Math.min(...pts.map((p) => p[1])), y1 = Math.max(...pts.map((p) => p[1]));
+  const cols = Math.floor(W / CELL), rows = Math.floor(H / CELL);
+  let k = 1; const fitK = Math.min((cols - 2) / Math.max(1, x1 - x0), (rows - 2) / Math.max(1, y1 - y0)); if (fitK < 1) k = Math.max(0.25, Math.floor(fitK * 4) / 4);   // sig'masa kichraytirish
+  const dx = Math.round((cols - (x1 - x0) * k) / 2 - x0 * k), dy = Math.round((rows - (y1 - y0) * k) / 2 - y0 * k);
+  const P = (p) => [(p[0] * k + dx) * CELL, (p[1] * k + dy) * CELL], ink = '#12172B';
+  return shapes.map((s) => {
+    if (s.t === 'poly') return { t: 'poly', p: s.p.map(P), ...(s.right ? { right: s.right } : {}), col: ink, w: 2.8, ...(s.fill ? { fill: FILLMAP[s.fill] } : {}) };
+    if (s.t === 'line') return { t: 'line', p: s.p.map(P), col: ink, w: 2.6 };
+    if (s.t === 'angle') return { t: 'arc', p: s.p.map(P), col: '#6A4CE0', w: 2 };
+    if (s.t === 'circle') { const c = P(s.c); return { t: 'ell', c, rx: s.r * k * CELL, ry: s.r * k * CELL, col: ink, w: 2.8, ...(s.fill ? { fill: FILLMAP[s.fill] } : {}) }; }
+    if (s.t === 'label') { const [x, y] = P([s.x, s.y]), v = String(s.s), letter = /^[A-Z]'?$/.test(v), unk = /^(x|y|\?)$/i.test(v); return { t: 'text', x, y, s: v, size: letter ? 20 : 18, col: unk ? '#C8333A' : letter ? ink : '#1B4FCB', b: 1 }; }
+    return null;
+  }).filter(Boolean);
+}
+export async function aiChizma(payload) {
+  let token = SB_KEY;
+  try { const { data } = await sb().auth.getSession(); if (data?.session?.access_token) token = data.session.access_token; } catch (e) {}
+  let r;
+  try { r = await fetch(`${SB_URL}/functions/v1/sat-api`, { method: 'POST', headers: { 'Content-Type': 'application/json', apikey: SB_KEY, Authorization: `Bearer ${token}` }, body: JSON.stringify(Object.assign({ action: 'chizma' }, payload)) }); }
+  catch (e) { throw new Error("Internetga ulanib bo'lmadi. Qayta urinib ko'ring."); }
+  const d = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(d.msg || "Mentor hozir javob bera olmadi. Birozdan keyin qayta urinib ko'ring.");
+  return d;
+}
 export const tgShare = (url, text) => `https://t.me/share/url?url=${encodeURIComponent(url)}&text=${encodeURIComponent(text)}`;
