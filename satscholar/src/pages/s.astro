@@ -1,0 +1,7 @@
+---
+import Site from '../layouts/Site.astro';
+import SharedView from '../components/SharedView.jsx';
+---
+<Site title="Sizga masala yuborishdi — SATScholar" description="Chizma va masala: javob bering va boshqalar qanday javob berganini ko'ring.">
+  <div class="wrap"><SharedView client:only="preact" /></div>
+</Site>

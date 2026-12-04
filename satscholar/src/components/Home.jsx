@@ -133,6 +133,7 @@ export default function Home() {
             <div class="sc-ready"><i class="bar"><i style={`width:${readyPct}%`} /></i><b>{readyPct}%</b></div>
           </>}
         </section>
+        <a class="hm-draw" href="/draw"><span class="hm-dr-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20L12 5l8 15z" /><circle cx="17.5" cy="7" r="3" /></svg></span><span><b>Chizma</b><span>Shakl chizing, masala qo'shing va do'stingizga yuboring</span></span></a>
         <section class="hm-mods">
           <a href="/practice?mode=exam&n=22&sec=m&auto=1"><b>Math moduli</b><span>22 savol, 35 daqiqa</span></a>
           <a href="/practice?mode=exam&n=27&sec=rw&auto=1"><b>R&amp;W moduli</b><span>27 savol, 32 daqiqa</span></a>

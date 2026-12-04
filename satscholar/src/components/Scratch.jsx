@@ -1,66 +1,12 @@
 import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
+import { recognize, drawItem as drawShape, dist } from '../lib/shapes.js';
 
 /* Qoralama: 1) «Chizish» — katakli varaqda qalam bilan yozish; chizib turib barmoqni ushlab tursangiz (yoki «Shakl»
    rejimida har doim) chiziq, aylana, uchburchak, to'rtburchak avtomatik tanib olinib tekis shaklga aylanadi.
    2) «Ustun» — qo'shish, ayirish, ko'paytirish va bo'lishni daftardagidek ustun shaklida kataklarga yozib ishlash. */
 
 const COLS = ['#12172B', '#2F6FED', '#C8333A'];
-const CELL = 24;
 const HOLD_MS = 450;
-
-/* ───────── shakl tanish ───────── */
-const dist = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]);
-function segDist(p, a, b) { const dx = b[0] - a[0], dy = b[1] - a[1], L = dx * dx + dy * dy; if (!L) return dist(p, a); let t = ((p[0] - a[0]) * dx + (p[1] - a[1]) * dy) / L; t = Math.max(0, Math.min(1, t)); return Math.hypot(p[0] - a[0] - t * dx, p[1] - a[1] - t * dy); }
-function rdp(pts, eps) {
-  if (pts.length < 3) return pts.slice();
-  let dmax = 0, idx = 0; for (let i = 1; i < pts.length - 1; i++) { const d = segDist(pts[i], pts[0], pts[pts.length - 1]); if (d > dmax) { dmax = d; idx = i; } }
-  if (dmax > eps) { const a = rdp(pts.slice(0, idx + 1), eps), b = rdp(pts.slice(idx), eps); return a.slice(0, -1).concat(b); }
-  return [pts[0], pts[pts.length - 1]];
-}
-const pathLen = (p) => p.reduce((s, q, i) => (i ? s + dist(q, p[i - 1]) : 0), 0);
-function snapAngle(a, b) {   // 0/45/90 darajaga yaqin bo'lsa tekislash
-  const ang = Math.atan2(b[1] - a[1], b[0] - a[0]), L = dist(a, b), step = Math.PI / 4, k = Math.round(ang / step);
-  if (Math.abs(ang - k * step) < (8 * Math.PI) / 180) return [a[0] + L * Math.cos(k * step), a[1] + L * Math.sin(k * step)];
-  return b;
-}
-const snapPt = (p) => { const g = CELL / 2, x = Math.round(p[0] / g) * g, y = Math.round(p[1] / g) * g; return Math.hypot(x - p[0], y - p[1]) < 7 ? [x, y] : p; };
-export function recognize(pts) {
-  if (pts.length < 4) return null;
-  const L = pathLen(pts), a = pts[0], z = pts[pts.length - 1], D = dist(a, z);
-  const xs = pts.map((p) => p[0]), ys = pts.map((p) => p[1]);
-  const x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys), bw = x1 - x0, bh = y1 - y0, diag = Math.hypot(bw, bh);
-  if (diag < 14) return null;
-  // to'g'ri chiziq
-  const dev = Math.max(...pts.map((p) => segDist(p, a, z)));
-  if (D > 18 && dev <= Math.max(5, D * 0.07) && L < D * 1.15) { const A = snapPt(a); return { t: 'line', p: [A, snapAngle(A, snapPt(z))], name: 'Chiziq' }; }
-  const closed = D < Math.max(18, L * 0.18);
-  const simp = rdp(closed ? pts.concat([a]) : pts, Math.max(6, diag * 0.08));
-  if (closed) {
-    let v = simp.slice(0, -1); if (v.length > 1 && dist(v[0], v[v.length - 1]) < diag * 0.15) v = v.slice(0, -1);
-    // aylana / ellips: markazdan masofalar bir xil
-    const cx = (x0 + x1) / 2, cy = (y0 + y1) / 2;
-    const rs = pts.map((p) => Math.hypot((p[0] - cx) / (bw / 2 || 1), (p[1] - cy) / (bh / 2 || 1)));
-    const mean = rs.reduce((s, r) => s + r, 0) / rs.length, sd = Math.sqrt(rs.reduce((s, r) => s + (r - mean) ** 2, 0) / rs.length);
-    if (v.length === 3) return { t: 'poly', p: v.map(snapPt), name: 'Uchburchak' };
-    if (v.length === 4) {
-      const axis = v.every((p, i) => { const q = v[(i + 1) % 4], ang = Math.abs(Math.atan2(q[1] - p[1], q[0] - p[0])) % (Math.PI / 2); return ang < 0.2 || ang > Math.PI / 2 - 0.2; });
-      if (axis) { const A = snapPt([x0, y0]), B = snapPt([x1, y1]); return { t: 'poly', p: [A, [B[0], A[1]], B, [A[0], B[1]]], name: "To'rtburchak" }; }
-      return { t: 'poly', p: v.map(snapPt), name: "To'rtburchak" };
-    }
-    if (sd / mean < 0.2 || v.length > 5) {
-      const round = Math.abs(bw - bh) < Math.max(bw, bh) * 0.22, r = (bw + bh) / 4;
-      return round ? { t: 'ell', c: snapPt([cx, cy]), rx: r, ry: r, name: 'Aylana' } : { t: 'ell', c: snapPt([cx, cy]), rx: bw / 2, ry: bh / 2, name: 'Ellips' };
-    }
-    if (v.length === 5) return { t: 'poly', p: v.map(snapPt), name: "Ko'pburchak" };
-    return null;
-  }
-  // ochiq siniq chiziq (burchak, strelka emas): 2–4 ta tekis bo'lak
-  if (simp.length >= 3 && simp.length <= 5) {
-    const ok = simp.every((p, i) => i === 0 || dist(p, simp[i - 1]) > 14);
-    if (ok) { const q = simp.map(snapPt); for (let i = 1; i < q.length; i++) q[i] = snapAngle(q[i - 1], q[i]); return { t: 'open', p: q, name: simp.length === 3 ? 'Burchak' : 'Siniq chiziq' }; }
-  }
-  return null;
-}
 
 /* ───────── Chizish ───────── */
 function Draw({ store }) {
@@ -75,19 +21,7 @@ function Draw({ store }) {
   const [, force] = useState(0);
 
   function ctx() { return cvRef.current && cvRef.current.getContext('2d'); }
-  function drawItem(c, it) {
-    c.save(); c.lineCap = 'round'; c.lineJoin = 'round'; c.strokeStyle = it.col; c.fillStyle = it.col; c.lineWidth = it.w;
-    if (it.er) c.globalCompositeOperation = 'destination-out';
-    if (it.t === 'free') {
-      const p = it.pts; if (p.length === 1) { c.beginPath(); c.arc(p[0][0], p[0][1], it.w / 2, 0, 7); c.fill(); c.restore(); return; }
-      c.beginPath(); c.moveTo(p[0][0], p[0][1]);
-      for (let i = 1; i < p.length - 1; i++) { const mx = (p[i][0] + p[i + 1][0]) / 2, my = (p[i][1] + p[i + 1][1]) / 2; c.quadraticCurveTo(p[i][0], p[i][1], mx, my); }
-      c.lineTo(p[p.length - 1][0], p[p.length - 1][1]); c.stroke();
-    } else if (it.t === 'line' || it.t === 'open') { c.beginPath(); it.p.forEach((q, i) => (i ? c.lineTo(q[0], q[1]) : c.moveTo(q[0], q[1]))); c.stroke(); }
-    else if (it.t === 'poly') { c.beginPath(); it.p.forEach((q, i) => (i ? c.lineTo(q[0], q[1]) : c.moveTo(q[0], q[1]))); c.closePath(); c.stroke(); }
-    else if (it.t === 'ell') { c.beginPath(); c.ellipse(it.c[0], it.c[1], Math.max(1, it.rx), Math.max(1, it.ry), 0, 0, Math.PI * 2); c.stroke(); }
-    c.restore();
-  }
+  const drawItem = (c, it) => drawShape(c, it);
   function redraw() {
     const c = ctx(); if (!c) return; const s = st.current;
     c.setTransform(s.dpr, 0, 0, s.dpr, 0, 0); c.clearRect(0, 0, s.W, s.H);

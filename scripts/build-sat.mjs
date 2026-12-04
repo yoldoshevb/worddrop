@@ -26,6 +26,12 @@ for (const name of ['satm', 'satcalc', 'satskill']) {
   const { code } = transformSync(src, { minify: true, target: 'es2019', legalComments: 'none', charset: 'utf8' });
   files[name] = { file: `${name}.${hash(code)}.js`, body: code };
 }
+// Shakl tanish: ES modul manbasi → brauzer uchun window.WDShape (WordDrop qoralamasi uchun)
+{
+  const src = readFileSync(join(CORE, 'src', 'satshape.mjs'), 'utf8');
+  const { code } = transformSync(src, { minify: true, target: 'es2019', legalComments: 'none', charset: 'utf8', format: 'iife', globalName: 'WDShape' });
+  files.satshape = { file: `satshape.${hash(code)}.js`, body: code };
+}
 for (const name of ['words', 'rules', 'reading']) {
   const raw = readFileSync(join(CORE, 'content', `${name}.json`), 'utf8');
   const body = JSON.stringify(JSON.parse(raw));

@@ -1,0 +1,10 @@
+---
+import App from '../layouts/App.astro';
+import Studio from '../components/Studio.jsx';
+---
+<App title="Chizma — SATScholar" description="Chizing: shakllar o'zi tekislanadi. Bo'yang, masala qo'shing va do'stingizga yuboring." active="draw">
+  <div class="pad">
+    <header class="pg-head"><h1>Chizma</h1><p class="muted">Chizing — chiziq, aylana, uchburchak va to'rtburchaklar o'zi tekislanadi. Ichini bo'yang, masala qo'shing va PNG yoki jonli havola qilib do'stingizga yuboring.</p></header>
+    <Studio client:only="preact" />
+  </div>
+</App>
