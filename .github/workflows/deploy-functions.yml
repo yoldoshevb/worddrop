@@ -1,5 +1,5 @@
 # Supabase Edge Function'larini avtomatik deploy qiladi: Telegram bot (tg-bot) va AI funksiyalari
-# (drop-pro, check-sentence, lit-tr, wd-lesson). Faqat kodi o'zgargan funksiyalar chiqariladi;
+# (drop-pro, check-sentence, lit-tr, wd-lesson, sat-api — SATScholar). Faqat kodi o'zgargan funksiyalar chiqariladi;
 # _shared o'zgarsa — hammasi. tg-bot ml-exam fayllarini ham o'z ichiga oladi.
 # ml-exam funksiyasining o'zi bu yerda deploy QILINMAYDI: u ilovaning imtihon funksiyasi va alohida chiqariladi.
 # Ishga tushadi: main'ga shu funksiyalar kodi o'zgarib yuklanganda, yoki Actions sahifasidan qo'lda (hammasi).
@@ -17,6 +17,7 @@ on:
       - "backend/supabase/functions/check-sentence/**"
       - "backend/supabase/functions/lit-tr/**"
       - "backend/supabase/functions/wd-lesson/**"
+      - "backend/supabase/functions/sat-api/**"
   workflow_dispatch:
 
 concurrency:
