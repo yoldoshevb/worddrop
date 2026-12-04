@@ -38,7 +38,7 @@ export default function HeroDemo() {
   const Q = QS[k], ok = pick === Q.right, picked = pick != null;
   const trap = picked && !ok ? Q.opts[pick] : null;
   return (
-    <div class="hd-sheet grid-paper margin-line"><span class="tape" style="top:-11px;left:46%"></span>
+    <div class="hd-sheet">
       <div class="hd-tabs" role="tablist" aria-label="Savol turi">
         {QS.map((x, i) => <button role="tab" aria-selected={i === k} class={i === k ? 'on' : ''} onClick={() => { setK(i); setPick(null); }}>{x.tab}</button>)}
       </div>

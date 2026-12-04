@@ -3,6 +3,7 @@ import { loadCore, loadContent } from '../lib/core.js';
 import { answerLog, saveAttempt } from '../lib/store.js';
 import { askMentor, MENTOR } from '../lib/mentor.js';
 import GridInput, { useTouch } from './GridInput.jsx';
+import { richText } from '../lib/mdtext.js';
 
 /* Mashq — raqamli SAT (Bluebook) uslubida: taymer, savolni belgilash, variantni chizib tashlash, matnni ajratish,
    yonida kalkulyator va formulalar. «Mashq» rejimida har savoldan keyin tekshirish, xato tahlili, kalkulyator usuli va Mentor;
@@ -24,6 +25,7 @@ const IC = {
   up: <svg viewBox="0 0 24 24"><path d="M6 15l6-6 6 6" /></svg>,
   eye: <svg viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z" /><circle cx="12" cy="12" r="3" /></svg>,
   spark: <svg viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z" /></svg>,
+  send: <svg viewBox="0 0 24 24"><path d="M4 12l16-8-6 16-2.5-6.5z" /></svg>,
 };
 
 /* ───────── savollar to'plami ───────── */
@@ -63,14 +65,19 @@ function explText(it) {
 /* ───────── kalkulyator paneli ───────── */
 function CalcPanel({ C, preset, onClose }) {
   const el = useRef(null);
+  const [full, setFull] = useState(false);
   useEffect(() => {
     if (!C || !el.current) return;
     const inst = C.mount(el.current, { exprs: preset && preset.e && preset.e.length ? preset.e : [''], view: (preset && preset.view) || { x: 0, y: 0, s: 30 } });
     return () => { try { inst && inst.destroy && inst.destroy(); } catch (e) {} };
   }, [C, preset]);
+  useEffect(() => { window.dispatchEvent(new Event('resize')); }, [full]);
   return (
-    <aside class="bb-calc" aria-label="Grafik kalkulyator">
-      <div class="bb-calc-h"><b>Kalkulyator</b><button class="bb-ib" onClick={onClose} aria-label="Kalkulyatorni yopish">{IC.x}</button></div>
+    <aside class={'bb-calc' + (full ? ' full' : '')} aria-label="Grafik kalkulyator">
+      <div class="bb-calc-h"><b>Kalkulyator</b>
+        <button class="bb-ib bb-exp" onClick={() => setFull(!full)} aria-label={full ? 'Kichraytirish' : "To'liq ekran"}>{full ? <svg viewBox="0 0 24 24"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5" /></svg> : <svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" /></svg>}</button>
+        <button class="bb-ib" onClick={onClose} aria-label="Kalkulyatorni yopish">{IC.x}</button>
+      </div>
       <div class="bb-calc-b" ref={el} />
     </aside>
   );
@@ -95,13 +102,23 @@ function RefSheet({ M, onClose }) {
 }
 
 /* ───────── Mentor ───────── */
+export const MentorMark = () => (
+  <svg class="mn-mark" viewBox="0 0 40 40" aria-hidden="true">
+    <defs><linearGradient id="mnG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2F6FED" /><stop offset="1" stop-color="#6A4CE0" /></linearGradient></defs>
+    <rect width="40" height="40" rx="12" fill="url(#mnG)" />
+    <path d="M11 13.5a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4v8a4 4 0 0 1-4 4h-5.5L14 30v-4.6A4 4 0 0 1 11 21.5z" fill="#fff" fill-opacity=".18" stroke="#fff" stroke-width="1.6" stroke-linejoin="round" />
+    <path d="M20 11.8l1.3 3.9 3.9 1.3-3.9 1.3-1.3 3.9-1.3-3.9-3.9-1.3 3.9-1.3z" fill="#fff" />
+  </svg>
+);
 function MentorBox({ M, it, a, checked, trap }) {
   const [msgs, setMsgs] = useState(a.mentor || []);
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState('');
   const [txt, setTxt] = useState('');
+  const [left, setLeft] = useState(null);
+  const endRef = useRef(null);
   const level = msgs.filter((m) => m.kind === 'hint').length;
-  useEffect(() => { a.mentor = msgs; }, [msgs]);
+  useEffect(() => { a.mentor = msgs; if (msgs.length && endRef.current) endRef.current.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }, [msgs, busy]);
   const base = () => ({ sec: it.sec, q: it.stem || '', passage: it.passage || '', opts: it.opts || null, ans: ansText(M, it), expl: explText(it), user: a.sel == null ? '' : String(a.sel) });
   async function go(mode, extra, label) {
     if (busy) return; setBusy(true); setErr('');
@@ -110,24 +127,37 @@ function MentorBox({ M, it, a, checked, trap }) {
     try {
       const history = mine.filter((m) => m.kind !== 'hint').map((m) => ({ role: m.role, content: m.content }));
       const d = await askMentor(Object.assign(base(), { mode, history }, extra));
-      setMsgs([...mine, { role: 'assistant', content: d.text, kind: mode === 'hint' ? 'hint' : 'a' }]);
+      if (d.left != null) setLeft(d.left);
+      setMsgs([...mine, { role: 'assistant', content: d.text, kind: mode === 'hint' ? 'hint' : 'a', cut: !!d.cut }]);
     } catch (e) { setErr(e.message); }
     setBusy(false);
   }
+  const ask = (t) => go('chat', { msg: t }, t);
+  const chips = checked
+    ? [trap && !msgs.some((m) => m.content === 'Nega mening javobim xato?') && ['Nega mening javobim xato?', () => go('why', { trap: trap.why }, 'Nega mening javobim xato?')], ['Boshqacha tushuntiring', () => ask('Yechimni boshqacha, soddaroq tushuntiring.')], ['O\'xshash misol bering', () => ask("Shu mavzuda o'xshash bitta misol bering va qisqa yeching.")], it.sec === 'm' && ['Qaysi formula kerak?', () => ask('Bu savolda qaysi formula yoki qoida ishlatiladi va nega?')]].filter(Boolean)
+    : (level < 3 ? [[level ? `${level + 1}-ishora` : 'Ishora olish', () => go('hint', { level: level + 1 })]] : []);
   return (
     <div class="mn">
-      <div class="mn-h"><span class="mn-av">{IC.spark}</span><div><b>{MENTOR}</b><span class="muted">{checked ? 'savol bo\'yicha shaxsiy tushuntirish' : 'javobni aytmasdan, yo\'l ko\'rsatadi'}</span></div></div>
-      {msgs.map((m) => <div class={'mn-m ' + (m.role === 'user' ? 'me' : '')} dangerouslySetInnerHTML={{ __html: m.role === 'user' ? esc(m.content) : M.md(m.content) }} />)}
-      {busy && <div class="mn-m mn-busy"><i /><i /><i /></div>}
-      {err && <p class="mn-err">{err}</p>}
-      <div class="mn-acts">
-        {!checked && level < 3 && <button class="btn btn-ghost mn-b" disabled={busy} onClick={() => go('hint', { level: level + 1 })}>{level ? `${level + 1}-ishora` : 'Ishora olish'}</button>}
-        {checked && trap && !msgs.some((m) => m.kind === 'a') && <button class="btn btn-ghost mn-b" disabled={busy} onClick={() => go('why', { trap: trap.why }, 'Nega mening javobim xato?')}>Nega mening javobim xato?</button>}
+      <div class="mn-h">
+        <MentorMark />
+        <div><b>{MENTOR}</b><span>{checked ? "Savol bo'yicha shaxsiy tushuntirish" : "Javobni aytmasdan yo'l ko'rsatadi"}</span></div>
+        {left != null && <em class="mn-left">{left} ta qoldi</em>}
       </div>
+      {msgs.length > 0 && (
+        <div class="mn-log">
+          {msgs.map((m) => m.role === 'user'
+            ? <div class="mn-row me"><div class="mn-bub">{m.content}</div></div>
+            : <div class="mn-row"><MentorMark /><div class="mn-bub">{m.kind === 'hint' && <span class="mn-tag">{msgs.filter((x) => x.kind === 'hint').indexOf(m) + 1}-ishora</span>}<div class="rt" dangerouslySetInnerHTML={{ __html: richText(M, m.content) }} />{m.cut && <p class="mn-cut">Javob uzun bo'lgani uchun shu yerda to'xtadi. «Davom eting» deb yozing.</p>}</div></div>)}
+          {busy && <div class="mn-row"><MentorMark /><div class="mn-bub mn-busy"><i /><i /><i /></div></div>}
+          <div ref={endRef} />
+        </div>
+      )}
+      {err && <p class="mn-err">{err}</p>}
+      {chips.length > 0 && <div class="mn-chips">{chips.map(([t, f]) => <button class="mn-chip" disabled={busy} onClick={f}>{t}</button>)}</div>}
       {checked && (
-        <form class="mn-f" onSubmit={(e) => { e.preventDefault(); const t = txt.trim(); if (!t) return; setTxt(''); go('chat', { msg: t }, t); }}>
-          <input value={txt} onInput={(e) => setTxt(e.currentTarget.value)} placeholder="Savolingizni yozing" maxLength={600} />
-          <button class="btn btn-primary" disabled={busy || !txt.trim()}>Yuborish</button>
+        <form class="mn-f" onSubmit={(e) => { e.preventDefault(); const t = txt.trim(); if (!t) return; setTxt(''); ask(t); }}>
+          <input value={txt} onInput={(e) => setTxt(e.currentTarget.value)} placeholder="Savolingizni yozing" maxLength={600} aria-label={`${MENTOR}ga savol`} />
+          <button class="mn-send" disabled={busy || !txt.trim()} aria-label="Yuborish">{IC.send}</button>
         </form>
       )}
     </div>
@@ -196,7 +226,7 @@ function QView({ M, S, C, it, a, idx, mode, review, hlOn, onSel, onToggle, onChe
           <span class="bb-sk">{(S.skill(it.skill) || {}).t}</span>
           {it.type === 'mc' && !checked && <button class={'bb-abc ' + (abc ? 'on' : '')} onClick={() => setAbc(!abc)} aria-pressed={abc} title="Variantlarni chizib tashlash">ABC</button>}
         </div>
-        <div class="bb-stem" dangerouslySetInnerHTML={{ __html: it.sec === 'm' ? M.md(it.stem) : esc(it.stem) }} />
+        <div class="bb-stem" dangerouslySetInnerHTML={{ __html: it.sec === 'm' ? M.md(it.stem.replace(/\\frac/g, '\\dfrac')) : esc(it.stem) }} />
         <div class="bb-vis" ref={visRef} />
         {it.type === 'mc' ? (
           <div class="bb-opts">{it.opts.map((o, k) => {

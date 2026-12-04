@@ -51,7 +51,7 @@ const skills = [['Chiziqli tenglamalar', 86, 'l4'], ['Foizlar', 58, 'l2'], ["Gap
         <p class="lp-p">Har javob rasmiy SAT ko'nikmalaridan biriga yoziladi. Yangi javoblar eskilaridan og'irroq hisoblanadi, shuning uchun prognoz siz bilan birga o'sadi.</p>
         <p class="lp-p">Oraliq qanchalik tor bo'lsa, baho shunchalik ishonchli. Keyingi mashq esa ballni eng tez ko'taradigan ko'nikmadan boshlanadi.</p>
       </div>
-      <figure class="report" aria-label="Natijalar sahifasidan namuna"><span class="tape" style="top:-10px;right:28px"></span>
+      <figure class="report" aria-label="Natijalar sahifasidan namuna">
         <div class="report-head"><span>Taxminiy ball</span><b>1180–1290</b></div>
         <div class="ruler" aria-hidden="true">
           <div class="ruler-band" style="left:65%;width:9.2%"></div>
@@ -61,7 +61,7 @@ const skills = [['Chiziqli tenglamalar', 86, 'l4'], ['Foizlar', 58, 'l2'], ["Gap
         <ul class="report-sk">
           {skills.map(([t, v, c]) => <li class={c}><span>{t}</span><i><b style={`width:${v}%`} /></i><em>{v}%</em></li>)}
         </ul>
-        <p class="report-next"><span class="hand">Keyingisi:</span> gap chegaralari — 10 ta savol, taxminan +40 ball.</p>
+        <p class="report-next"><b>Keyingisi:</b> gap chegaralari — 10 ta savol, taxminan +40 ball.</p>
       </figure>
     </div>
   </section>

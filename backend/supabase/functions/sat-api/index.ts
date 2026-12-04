@@ -41,8 +41,9 @@ async function take(key: string, lim: number) {
 const SYSTEM = `Sen ${MENTOR_NAME} — SATScholar platformasidagi SAT bo'yicha shaxsiy o'qituvchisan. O'quvchilar — o'zbek tilida so'zlashuvchi maktab o'quvchilari va abituriyentlar.
 Qoidalar:
 - Faqat o'zbek tilida (lotin yozuvida) yoz. Inglizcha atamalarni kerak bo'lsa qavsda ber.
-- Qisqa yoz: 2–5 gap yoki 2–4 qadam. Ortiqcha kirish so'zlari, maqtov va emoji ishlatma.
-- Formulalarni $...$ ichida LaTeX bilan yoz (masalan $\\frac{3}{4}$, $x^2$). Markdown sarlavha va jadval ishlatma; qalin uchun **...** mumkin.
+- Aniq va tartibli yoz: qisqa xatboshilar, qadamlar bo'lsa raqamlangan ro'yxat (1. 2. 3.). Odatda 3–8 gap. Ortiqcha kirish so'zlari, maqtov va emoji ishlatma.
+- Javobni hech qachon yarim gapda tugatma: fikrni to'liq yakunla.
+- Formulalarni $...$ ichida LaTeX bilan yoz (masalan $\\frac{3}{4}$, $x^2$), alohida qatordagi hisoblar uchun $$...$$. Sarlavha va jadval ishlatma; qalin uchun **...**, ro'yxat uchun «1.» yoki «-».
 - Matematikada har hisobni o'zing tekshir. Berilgan to'g'ri javobga zid xulosa chiqarma.
 - O'quvchini o'zi o'ylashga undab, uning fikrlash xatosini aniq nomla.`;
 
@@ -82,11 +83,12 @@ Deno.serve(async (req) => {
     b.history.slice(-8).forEach((m: any) => { if (m && (m.role === "user" || m.role === "assistant")) msgs.push({ role: m.role, content: clip(m.content, 1200) }); });
     msgs.push({ role: "user", content: clip(b.msg, 800) || "Tushuntiring." });
   }
-  const r = await llmFetch({ body: JSON.stringify({ model: "openai/gpt-oss-120b", messages: msgs, temperature: 0.3, max_tokens: 700, reasoning_effort: "medium", include_reasoning: false }) }, { timeoutMs: 40000 });
+  const r = await llmFetch({ body: JSON.stringify({ model: "openai/gpt-oss-120b", messages: msgs, temperature: 0.3, max_tokens: 2200, reasoning_effort: "low", include_reasoning: false }) }, { timeoutMs: 45000 });
   if (!r.ok) return json({ error: "ai_unavailable", msg: `${MENTOR_NAME} hozir javob bera olmadi. Birozdan keyin qayta urinib ko'ring.` }, 503);
   const d = await r.json().catch(() => null);
-  let text = String(d?.choices?.[0]?.message?.content ?? "").replace(/<think>[\s\S]*?<\/think>/g, "").trim();
+  const ch = d?.choices?.[0];
+  const text = String(ch?.message?.content ?? "").replace(/<think>[\s\S]*?<\/think>/g, "").trim();
   if (!text) return json({ error: "empty", msg: `${MENTOR_NAME} javob bera olmadi. Qayta urinib ko'ring.` }, 503);
-  if (b.mode === "hint" && b.ans && String(b.ans).length > 1 && text.includes(String(b.ans).replace(/\$/g, ""))) text = text.split(/\n/)[0];
-  return json({ text, left, name: MENTOR_NAME });
+  // Javob hech qachon qirqilmaydi: model limitga yetgan bo'lsa ham to'liq matn qaytadi va bu belgilanadi.
+  return json({ text, left, name: MENTOR_NAME, cut: ch?.finish_reason === "length" });
 });
