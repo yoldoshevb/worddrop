@@ -4,6 +4,7 @@ import { answerLog, saveAttempt } from '../lib/store.js';
 import { askMentor, MENTOR } from '../lib/mentor.js';
 import GridInput, { useTouch } from './GridInput.jsx';
 import { richText } from '../lib/mdtext.js';
+import Scratch from './Scratch.jsx';
 
 /* Mashq — raqamli SAT (Bluebook) uslubida: taymer, savolni belgilash, variantni chizib tashlash, matnni ajratish,
    yonida kalkulyator va formulalar. «Mashq» rejimida har savoldan keyin tekshirish, xato tahlili, kalkulyator usuli va Mentor;
@@ -20,6 +21,7 @@ const IC = {
   flag: <svg viewBox="0 0 24 24"><path d="M6 21V4h10l-1.5 4L16 12H6" /></svg>,
   calc: <svg viewBox="0 0 24 24"><rect x="5" y="2.5" width="14" height="19" rx="2.5" /><path d="M8 6.5h8M8.5 11h.01M12 11h.01M15.5 11h.01M8.5 14.5h.01M12 14.5h.01M15.5 14.5h.01M8.5 18h.01M12 18h7" /></svg>,
   ref: <svg viewBox="0 0 24 24"><path d="M5 4h11l3 3v13H5z" /><path d="M8 10h8M8 14h8M8 18h5" /></svg>,
+  pad: <svg viewBox="0 0 24 24"><path d="M4 20l1.2-4.2L15.5 5.5l3 3L8.2 18.8z" /><path d="M13.5 7.5l3 3M4 20h16" /></svg>,
   hl: <svg viewBox="0 0 24 24"><path d="M14 4l6 6-9 9H5v-6z" /><path d="M4 21h16" /></svg>,
   x: <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" /></svg>,
   up: <svg viewBox="0 0 24 24"><path d="M6 15l6-6 6 6" /></svg>,
@@ -267,7 +269,10 @@ export default function Practice() {
   const [t0, setT0] = useState(0);
   const [now, setNow] = useState(Date.now());
   const [hideTimer, setHideTimer] = useState(false);
-  const [calc, setCalc] = useState(null);       // null | { e, view }
+  const [calc, setCalcRaw] = useState(null);       // null | { e, view }
+  const [pad, setPadRaw] = useState(false);
+  const setCalc = (v) => { setCalcRaw(v); if (v) setPadRaw(false); };
+  const setPad = (v) => { setPadRaw(v); if (v) setCalcRaw(null); };
   const [ref, setRef] = useState(false);
   const [hl, setHl] = useState(false);
   const [navOpen, setNavOpen] = useState(false);
@@ -291,7 +296,7 @@ export default function Practice() {
     const plan = Array.isArray(c.plan) ? c.plan : buildPlan(S, c.sec, c.topic, c.n, answerLog());
     const its = makeItems(M, S, content, c.sec, plan);
     setCfg(c); setItems(its); setAns(its.map(() => ({ sel: null, mark: false, out: {}, checked: false, ms: 0 }))); setI(0);
-    setT0(Date.now()); setNow(Date.now()); qStart.current = Date.now(); setResult(null); setRevI(-1); setCalc(null); setHl(false); setStage('run');
+    setT0(Date.now()); setNow(Date.now()); qStart.current = Date.now(); setResult(null); setRevI(-1); setCalc(null); setPad(false); setHl(false); setStage('run');
     window.scrollTo(0, 0);
   }
   function stamp() { const a = ans[i]; if (a) a.ms += Date.now() - qStart.current; qStart.current = Date.now(); }
@@ -394,6 +399,7 @@ export default function Practice() {
         <div class={'bb-timer ' + (cfg.mode === 'exam' && left < 300 ? 'warn' : '')}>{hideTimer ? <span class="muted">—:—</span> : <b>{fmt(left)}</b>}<button onClick={() => setHideTimer(!hideTimer)}>{hideTimer ? "Ko'rsatish" : 'Yashirish'}</button></div>
         <div class="bb-tools">
           {cfg.sec === 'm' && <button class={'bb-tool ' + (calc ? 'on' : '')} onClick={() => setCalc(calc ? null : { e: [''] })}>{IC.calc}<span>Kalkulyator</span></button>}
+          {cfg.sec === 'm' && <button class={'bb-tool ' + (pad ? 'on' : '')} onClick={() => setPad(!pad)}>{IC.pad}<span>Qoralama</span></button>}
           {cfg.sec === 'm' && <button class="bb-tool" onClick={() => setRef(true)}>{IC.ref}<span>Formulalar</span></button>}
           {cfg.sec === 'rw' && <button class={'bb-tool ' + (hl ? 'on' : '')} onClick={() => setHl(!hl)} title="Matnni belgilab, sariq bilan ajrating. Ajratilgan joyni bosib olib tashlang.">{IC.hl}<span>Ajratish</span></button>}
           <button class="bb-tool" onClick={() => { if (confirmEnd()) finish(); }}>{IC.x}<span>Tugatish</span></button>
@@ -401,6 +407,7 @@ export default function Practice() {
       </header>
       <div class="bb-main">
         {calc && <CalcPanel C={C} preset={calc} onClose={() => setCalc(null)} />}
+        {pad && stage === 'run' && <Scratch key={i} M={M} it={it} onClose={() => setPad(false)} />}
         <div class="bb-scroll">
           {stage === 'check' ? (
             <div class="bb-check">

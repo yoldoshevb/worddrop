@@ -127,7 +127,9 @@ html.dark .cw{background-color:#121A2E;color:#E5E7EB;background-image:linear-gra
 
   /* ───────── yozma hisoblash: ustun va burchak usuli (katak daftar) ───────── */
   // Har bir katak: {c: belgi, cls: 'u t l sm op rs dt'}; dt — o'nli vergul shu katakdagi raqamdan keyin
+  let CAP = null;   // colworkModel uchun: HTML o'rniga jadval modelini ushlab qoladi
   function gridHtml(rows, W, extra) {
+    if (CAP) { CAP.rows = rows.map((r) => Array.from({ length: W }, (_, i) => r[i] || null)); CAP.W = W; return ''; }
     return `<div class="cw ${extra || ''}" style="--w:${W}">${rows.map((r) => Array.from({ length: W }, (_, i) => { const k = r[i] || {}; return `<i class="${(k.cls || '').split(/\s+/).filter(Boolean).map((c) => 'c-' + c).join(' ')}">${k.c == null ? '' : esc(k.c)}</i>`; }).join('')).join('')}</div>`;
   }
   const digitsOf = (x) => { const s = String(x); const i = s.indexOf('.'); return { d: s.replace('.', '').replace('-', ''), point: i < 0 ? -1 : s.replace('-', '').indexOf('.') - 1 }; };   // point — vergul qaysi raqamdan keyin
@@ -195,6 +197,8 @@ html.dark .cw{background-color:#121A2E;color:#E5E7EB;background-image:linear-gra
     rowsLeft.forEach((r, j) => { if (j === 0) { for (let c = 0; c < RW; c++) r[L + 1 + c] = { c: '', cls: c === 0 ? 'l' : '' }; putNum(r, qs, L + qd.d.length, 'rs q'); r[L + 1] = r[L + 1] || {}; r[L + 1].cls = (r[L + 1].cls || '') + ' l'; } rows.push(r); });
     return gridHtml(rows, W, 'div');
   }
+  // Interaktiv ustun ishlash uchun: { rows: [[{c, cls}|null]], W } — har katakda raqam va sinf (rs — natija, sm — o'tkazma, op, u — chiziq, l — bo'lish chizig'i, dt — nuqta).
+  function colworkModel(s) { CAP = {}; try { colwork(s); return CAP.rows ? { rows: CAP.rows, W: CAP.W, t: s.t } : null; } finally { CAP = null; } }
   function colwork(s) { return s.t === 'add' ? colAdd(s.a, '+') : s.t === 'sub' ? colAdd([s.a, s.b], '-') : s.t === 'mul' ? colMul(s.a, s.b) : s.t === 'div' ? longDiv(s.a, s.b, s.dec || 0) : ''; }
 
   /* ───────── rasmlar (SVG) ───────── */
@@ -693,6 +697,6 @@ html.dark .cw{background-color:#121A2E;color:#E5E7EB;background-image:linear-gra
     return null;
   }
   function make(id) { const g = G[id]; if (!g) throw new Error('gen ' + id); const q = g(); q.gen = id; return q; }
-  window.WDMath = { units: UNITS, lessons: L, make, vis, md, steps, tx, check, ansTex, inputTex, parseNum, colwork, ready, calcWay, diagnose, toPlain, _G: G, _longDiv: longDivData };
+  window.WDMath = { units: UNITS, lessons: L, make, vis, md, steps, tx, check, ansTex, inputTex, parseNum, colwork, colworkModel, ready, calcWay, diagnose, toPlain, _G: G, _longDiv: longDivData };
   window.__wdmV3 = true;
 })();
