@@ -1,7 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
 import { loadCore } from '../lib/core.js';
 import { answerLog, attempts, syncAttempts } from '../lib/store.js';
-import { sb, displayName } from '../lib/supabase.js';
+import { sb } from '../lib/supabase.js';
+import GridInput from './GridInput.jsx';
 
 /* «Bugun» — ilovaning asosiy ekrani: maqsad va prognoz, bugungi reja (zaif ko'nikmalardan), kunlik savol, seriya. */
 const TKEY = 'satscholar-target', DKEY = 'satscholar-daily', SEEN = 'satscholar-seen-lessons';
@@ -48,10 +49,7 @@ function Daily({ M, S }) {
           return <button disabled={done} class={'td-opt' + (me ? ' me' : '') + (right ? ' right' : '') + (me && !right ? ' wrong' : '')} onClick={() => answer(o)}><span class="td-b">{'ABCD'[i]}</span><span dangerouslySetInnerHTML={{ __html: M.md(o) }} /></button>;
         })}</div>
       ) : done ? <p class={'td-gi ' + (ok ? 'right' : 'wrong')}>Javobingiz: <b dangerouslySetInnerHTML={{ __html: M.tx(M.inputTex(ans)) }} /></p> : (
-        <form class="td-in" onSubmit={(e) => { e.preventDefault(); if (txt.trim()) answer(txt.trim()); }}>
-          <input inputMode="decimal" value={txt} onInput={(e) => setTxt(e.currentTarget.value.replace(/[^0-9./\-−]/g, ''))} placeholder="Javob" aria-label="Javob" maxLength={8} />
-          <button class="btn btn-primary" disabled={!txt.trim()}>Tekshirish</button>
-        </form>
+        <GridInput value={txt} onChange={setTxt} onSubmit={() => txt.trim() && answer(txt.trim())} preview={/\//.test(txt) ? <span dangerouslySetInnerHTML={{ __html: M.tx(M.inputTex(txt)) }} /> : null} />
       )}
       {done && (
         <div class="td-res">
@@ -72,7 +70,14 @@ export default function Today() {
   useEffect(() => {
     loadCore('satm', 'satskill').then(setCore);
     syncAttempts().then(() => setTick((t) => t + 1)).catch(() => {});
-    sb().auth.getUser().then(({ data }) => { const u = data?.user; if (u && !u.is_anonymous) setName(displayName(u).split(' ')[0]); });
+    sb().auth.getUser().then(async ({ data }) => {
+      const u = data?.user; if (!u || u.is_anonymous) return;
+      let n = '';
+      try { const { data: p } = await sb().from('profiles').select('name').eq('id', u.id).maybeSingle(); n = (p && p.name) || ''; } catch (e) {}
+      const m = u.user_metadata || {};
+      n = (n || m.full_name || m.name || '').trim().split(/\s+/)[0] || '';
+      if (n) setName(n.charAt(0).toUpperCase() + n.slice(1));
+    });
   }, []);
   if (!core) return <p class="muted td-load">Yuklanmoqda…</p>;
   const { WDMath: M, SATSkill: S } = core;
@@ -94,47 +99,52 @@ export default function Today() {
   const week = Array.from({ length: 7 }, (_, i) => { const t = Date.now() - (6 - i) * 864e5, d = new Date(t); return { on: actDays.has(dayKey(t)), today: i === 6, l: ['Ya', 'Du', 'Se', 'Ch', 'Pa', 'Ju', 'Sh'][d.getDay()], full: dayKey(t) }; });
   const TAG = { l: ['Dars', 't-mint'], m: ['Math', 't-sky'], rw: ['R&W', 't-lilac'] };
   const hour = new Date().getHours(), hi = hour < 11 ? 'Xayrli tong' : hour < 18 ? 'Xayrli kun' : 'Xayrli kech';
+  const next = plan.find((p) => !p.done);
+  const mins = plan.filter((p) => !p.done).reduce((t, p) => t + (p.k === 'l' ? 7 : p.k === 'm' ? 15 : 8), 0);
+  const ready = Math.min(1, Math.min(cm, cr) / NEED), weak = cm <= cr ? 'm' : 'rw';
   return (
     <div class="td">
       <header class="td-head">
-        <h1>{hi}{name ? `, ${name}` : ''}</h1>
-        <p class="muted">{left === 0 ? "Bugungi reja bajarildi. Xohlasangiz, qo'shimcha mashq qiling." : `Bugun ${left} ta ish qoldi.`}</p>
+        <p class="td-hi">{hi}{name ? `, ${name}` : ''}</p>
+        <h1>Bugungi reja</h1>
+        <p class="muted">{left === 0 ? "Hammasi bajarildi. Xohlasangiz, kunning savolini yoki qo'shimcha mashq qiling." : `${left} ta ish, taxminan ${mins} daqiqa.`}</p>
+      </header>
+
+      <section class="td-plan">
+        <ol>{plan.map((p) => (
+          <li class={(p.done ? 'done' : '') + (p === next ? ' next' : '')}>
+            <a href={p.href}><em class={'td-tag ' + TAG[p.k][1]}>{TAG[p.k][0]}</em><b>{p.t.replace(/^(Dars|Math mashqi|Reading and Writing): /, '')}</b><span>{p.d}</span></a>
+            {p.done ? <svg class="pen-tick" viewBox="0 0 40 30" aria-label="Bajarildi"><path d="M3 16c4 3 8 8 10 11C19 16 27 7 37 3" /></svg> : <a class={'btn td-go ' + (p === next ? 'btn-primary' : 'btn-ghost')} href={p.href}>{p.k === 'l' ? 'Ochish' : 'Boshlash'}</a>}
+          </li>))}</ol>
         <div class="td-week" aria-label={`Ketma-ket ${st} kun`}>
           {week.map((d) => <span class={(d.on ? 'on' : '') + (d.today ? ' now' : '')} title={d.full}><i />{d.l}</span>)}
           <b>{st > 0 ? `${st} kun ketma-ket` : 'Seriyani bugun boshlang'}</b>
         </div>
-      </header>
-
-      <section class="td-score">
-        <div class="td-sh">
-          <div><span class="muted">Taxminiy ball</span>{has ? <b>{P.total.lo}–{P.total.hi}</b> : <b class="td-wait">Hali erta</b>}</div>
-          <label class="td-goal">Maqsad
-            <select value={target} onChange={(e) => { const v = +e.currentTarget.value; setTarget(v); ls.set(TKEY, v); }}>{[1000, 1100, 1200, 1250, 1300, 1350, 1400, 1450, 1500, 1550, 1600].map((v) => <option value={v}>{v}</option>)}</select>
-          </label>
-        </div>
-        <div class="ruler" aria-hidden="true">
-          {has && <div class="ruler-band" style={`left:${pos(P.total.lo)};width:calc(${pos(P.total.hi)} - ${pos(P.total.lo)})`} />}
-          <div class="ruler-goal" style={`left:${pos(target)}`}><span>maqsad {target}</span></div>
-          <div class="ruler-ticks">{[400, 600, 800, 1000, 1200, 1400, 1600].map((v) => <span>{v}</span>)}</div>
-        </div>
-        {has ? <p class="td-sn muted">{P.total.conf < 0.5 ? "Oraliq hali keng: har bo'limda yana 30–40 ta savol ishlasangiz, torayadi." : `Math taxminan ${P.sections.m.score}, Reading and Writing taxminan ${P.sections.rw.score}.`} <a href="/progress">Batafsil</a></p> : (
-          <div class="td-need">
-            <p class="muted">Ball har bo'limning turli ko'nikmalaridan yetarli javob yig'ilgach chiqadi. Hozircha baho tasodifiy bo'lardi. Bugungi reja shu ma'lumotni eng tez to'playdi.</p>
-            {[['Math', cm, 'm'], ['Reading and Writing', cr, 'rw']].map(([t, c, sec]) => (
-              <a class="td-nb" href={`/practice?sec=${sec}&n=10&auto=1`}><span>{t}</span><i><b style={`width:${Math.min(100, c / NEED * 100)}%`} /></i><em>{Math.min(100, Math.round(c / NEED * 100))}%</em></a>))}
-          </div>)}
-      </section>
-
-      <section class="td-plan">
-        <h2>Bugungi reja</h2>
-        <ol>{plan.map((p) => (
-          <li class={p.done ? 'done' : ''}>
-            <a href={p.href}><em class={'td-tag ' + TAG[p.k][1]}>{TAG[p.k][0]}</em><b>{p.t.replace(/^(Dars|Math mashqi|Reading and Writing): /, '')}</b><span>{p.d}</span></a>
-            {p.done ? <svg class="pen-tick" viewBox="0 0 40 30" aria-label="Bajarildi"><path d="M3 16c4 3 8 8 10 11C19 16 27 7 37 3" /></svg> : <a class="btn btn-primary td-go" href={p.href}>{p.k === 'l' ? 'Ochish' : 'Boshlash'}</a>}
-          </li>))}</ol>
       </section>
 
       <Daily M={M} S={S} />
+
+      <section class="td-score">
+        <h2>Taxminiy SAT ball</h2>
+        {has ? <>
+          <div class="td-sh">
+            <b class="td-big">{P.total.lo}–{P.total.hi}</b>
+            <label class="td-goal">Maqsad
+              <select value={target} onChange={(e) => { const v = +e.currentTarget.value; setTarget(v); ls.set(TKEY, v); }}>{[1000, 1100, 1200, 1250, 1300, 1350, 1400, 1450, 1500, 1550, 1600].map((v) => <option value={v}>{v}</option>)}</select>
+            </label>
+          </div>
+          <div class="ruler" aria-hidden="true">
+            <div class="ruler-band" style={`left:${pos(P.total.lo)};width:calc(${pos(P.total.hi)} - ${pos(P.total.lo)})`} />
+            <div class={'ruler-goal' + (target >= 1400 ? ' end' : '')} style={`left:${pos(target)}`}><span>maqsad {target}</span></div>
+            <div class="ruler-ticks">{[400, 800, 1200, 1600].map((v) => <span>{v}</span>)}</div>
+          </div>
+          <p class="td-sn muted">Math taxminan {P.sections.m.score}, Reading and Writing taxminan {P.sections.rw.score}. <a href="/progress">Ko'nikmalar xaritasi</a></p>
+        </> : <>
+          <p class="td-sn">Ball turli mavzulardagi javoblaringizdan hisoblanadi. Hozircha ma'lumot yetarli emas, shuning uchun raqam ko'rsatmaymiz.</p>
+          <div class="td-ready"><i><b style={`width:${Math.round(ready * 100)}%`} /></i><span>{Math.round(ready * 100)}% tayyor</span></div>
+          <a class="btn btn-ghost td-more-q" href={`/practice?sec=${weak}&n=10&auto=1`}>{weak === 'm' ? 'Math' : 'Reading and Writing'}: 10 ta savol</a>
+        </>}
+      </section>
 
       <section class="td-more">
         <a class="t-sky" href="/practice?mode=exam&n=22&sec=m&auto=1"><b>Math moduli</b><span>22 ta savol, 35 daqiqa, imtihon rejimi</span></a>

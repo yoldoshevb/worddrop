@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
 import { loadCore, loadContent } from '../lib/core.js';
 import { answerLog, saveAttempt } from '../lib/store.js';
 import { askMentor, MENTOR } from '../lib/mentor.js';
+import GridInput, { useTouch } from './GridInput.jsx';
 
 /* Mashq — raqamli SAT (Bluebook) uslubida: taymer, savolni belgilash, variantni chizib tashlash, matnni ajratish,
    yonida kalkulyator va formulalar. «Mashq» rejimida har savoldan keyin tekshirish, xato tahlili, kalkulyator usuli va Mentor;
@@ -168,7 +169,8 @@ function Feedback({ M, S, C, it, a, onCalc }) {
 }
 
 /* ───────── bitta savol ───────── */
-function QView({ M, S, C, it, a, idx, mode, review, hlOn, onSel, onToggle, onCheck, onCalc, upd }) {
+function QView({ M, S, C, it, a, idx, mode, review, hlOn, onSel, onToggle, onCheck, onNext, onCalc, upd }) {
+  const touch = useTouch();
   const visRef = useRef(null), passRef = useRef(null);
   const [abc, setAbc] = useState(false);
   useEffect(() => { if (visRef.current) { visRef.current.innerHTML = ''; if (it.sec === 'm' && it.q.vis) M.vis(visRef.current, it.q.vis); } }, [it]);
@@ -206,13 +208,11 @@ function QView({ M, S, C, it, a, idx, mode, review, hlOn, onSel, onToggle, onChe
               </div>);
           })}</div>
         ) : (
-          <div class="bb-grid">
-            <input class={'bb-in' + (checked ? (isRight(M, it, a.sel) ? ' ok' : ' bad') : '')} inputMode="decimal" disabled={checked} value={a.sel || ''} placeholder="Javob" maxLength={8} onInput={(e) => onSel(e.currentTarget.value.replace(/[^0-9./\-−]/g, ''))} />
-            {a.sel && /\//.test(a.sel) && <div class="bb-prev"><span dangerouslySetInnerHTML={{ __html: M.tx(M.inputTex(a.sel)) }} /></div>}
-            <p class="bb-gh">Butun son, o'nli kasr (0.75) yoki oddiy kasr (3/4). Manfiy son uchun −.</p>
-          </div>
+          <GridInput value={a.sel || ''} disabled={checked} state={checked ? (isRight(M, it, a.sel) ? 'ok' : 'bad') : ''}
+            preview={a.sel && /\//.test(a.sel) ? <span dangerouslySetInnerHTML={{ __html: M.tx(M.inputTex(a.sel)) }} /> : null}
+            onChange={(v) => onSel(v)} onSubmit={mode === 'practice' ? onCheck : onNext} submitLabel={mode === 'practice' ? 'Tekshirish' : 'Keyingi'} />
         )}
-        {mode === 'practice' && !review && !a.checked && (
+        {mode === 'practice' && !review && !a.checked && (it.type === 'mc' || !touch) && (
           <div class="bb-pa">
             <button class="btn btn-primary" disabled={a.sel == null || a.sel === ''} onClick={onCheck}>Tekshirish</button>
           </div>
@@ -381,7 +381,7 @@ export default function Practice() {
               <button class="btn btn-primary" onClick={finish}>Topshirish</button>
             </div>
           ) : (
-            <QView key={i} M={M} S={S} C={C} it={it} a={a} idx={i} mode={cfg.mode} review={false} hlOn={hl} onSel={sel} onCheck={check} onCalc={setCalc} upd={upd} />
+            <QView key={i} M={M} S={S} C={C} it={it} a={a} idx={i} mode={cfg.mode} review={false} hlOn={hl} onSel={sel} onCheck={check} onNext={next} onCalc={setCalc} upd={upd} />
           )}
         </div>
       </div>
