@@ -90,10 +90,16 @@ JSON maydonlari:
   {"t":"angle","p":[[x,y],[x,y],[x,y]]}  (o'rtadagi nuqta — burchak uchi)
   {"t":"label","x":son,"y":son,"s":"A"}  (uch nomlari uchdan 0.8 katak tashqarida; tomon uzunligi kabi ma'lum qiymatlar tomon o'rtasidan 0.8 katak tashqarida; noma'lum — "x" yoki "?")
 ${OUT_Q(kind)}
-Masala chizmaga to'liq mos bo'lsin: chizmadagi har bir belgi masalada ishlatilsin, javob chizmada yozilmasin.`;
-  return `O'quvchi katak daftarda quyidagi chizmani chizdi (1 birlik = 1 katak, y pastga o'sadi):
+Chizmada uchlar nomlari (A, B, C...) va masaladagi HAR BIR berilgan qiymat yozuv sifatida bo'lsin: tomon uzunligi tomon yonida («6»), burchak uchi yonida («65°»), radius uchun markazdan aylanagacha "line" kesma va uning yonida «5» yozuvi, markaz nomi «O». Topiladigan qiymat — «x» yoki «?». Javob chizmada yozilmasin.
+Masala matnida koordinata va «katak» so'zini ishlatma (masala koordinata tekisligi haqida bo'lmasa).`;
+  return `O'quvchi katak daftarda quyidagi chizmani chizdi. Koordinatalar faqat shakllarning shakli va o'zaro joylashuvini tushunishing uchun (1 birlik = 1 katak, y pastga o'sadi):
 ${clip(b.figure, 3500)}
-${b.measure ? "O'quvchi chizmada katak o'lchamlarini ko'rsatib qo'ygan — ular berilgan qiymat sifatida ishlatilishi mumkin." : "Katak o'lchamlari chizmada ko'rinmaydi: faqat o'quvchi yozgan belgilar (harflar, sonlar) ko'rinadi. Qo'shimcha qiymat kerak bo'lsa, uni masala matnida ber va u chizmaga mos bo'lsin."}
+Muhim qoidalar:
+- O'quvchi yozgan yozuvlar (sonlar, «x», «60°») — masaladagi berilgan qiymatlar. Ular chizmadagi katak uzunligidan ustun turadi.
+- ${b.measure ? "O'quvchi chizmada katak o'lchamlarini ko'rsatib qo'ygan — yozuv bo'lmagan tomonlar uchun ularni berilgan qiymat sifatida ishlatsang bo'ladi." : "Katak o'lchamlari chizmada ko'rinmaydi. Yozuvdan tashqari qiymat kerak bo'lsa, uni masala matnida ber va u chizmaga mos bo'lsin."}
+- Masala matnida koordinata, nuqta koordinatalari va «katak» so'zini ISHLATMA (o'quvchi koordinata tekisligini so'ramagan bo'lsa).
+- Chizmada bir-biriga bog'lanmagan shakllar bo'lsa, asosiy shaklga e'tibor qarat; ikkinchisini faqat tabiiy bog'lanish bo'lsa ishlat.
+- Masala chizmaga qarab tushunarli bo'lsin: o'quvchi chizmani ko'rib, matnni o'qib yecha olsin.
 ${b.q ? `O'quvchining qoralama savoli (yaxshila, mazmunini saqla): «${clip(b.q, 600)}»\n` : ""}${idea ? `O'quvchi istagi: ${idea}\n` : ""}Qiyinlik: ${lv}. Tur: ${kind === "test" ? "test (4 variant)" : "oddiy (javob va yechim)"}.
 Shu chizma bo'yicha SAT uslubidagi bitta masala tuz. Chizmadagi nomlardan (A, B, C, O, x) foydalan; nom bo'lmasa, matnda tushunarli qilib ayt (masalan «to'g'ri burchakli uchburchakning katetlari...»).
 JSON maydonlari: ${OUT_Q(kind)}`;
@@ -129,7 +135,9 @@ function cleanShapes(arr: any): any[] {
 }
 function cleanQ(d: any, kind: string) {
   if (!d || typeof d.q !== "string" || !d.q.trim()) return null;
-  const r: any = { q: clip(d.q, 900).trim(), sol: clip(d.sol, 3000).trim() };
+  const solTxt = Array.isArray(d.sol) ? d.sol.map((x: unknown, i: number) => { const t = String(x ?? "").trim(); return /^\d+[.)]/.test(t) ? t : `${i + 1}. ${t}`; }).join("\n") : String(d.sol ?? "");
+  // model ba'zan qator oxirini «\\n» matni sifatida qaytaradi (\neq, \nabla kabi buyruqlar saqlanadi)
+  const r: any = { q: clip(d.q, 900).trim(), sol: clip(solTxt.replace(/\\n(?![a-z])/g, "\n").replace(/ ,(\d+\.)/g, "\n$1"), 3000).trim() };
   if (kind === "test") {
     if (!Array.isArray(d.opts) || d.opts.length !== 4) return null;
     r.opts = d.opts.map((o: unknown) => clip(o, 120).trim()); const c = Number(d.correct);
@@ -162,6 +170,7 @@ async function chizma(b: any, left: number | null) {
     const t = await ask([{ role: "system", content: CZ_SYSTEM }, { role: "user", content: czPrompt(b) + (attempt ? "\nOldingi urinishda javob tekshiruvdan o'tmadi: hisobni yana sinchiklab tekshir." : "") }]);
     if (t == null) break;
     const d = parseJson(t), q = cleanQ(d, kind); if (!q) continue;
+    if (q.q.match(/katak|\(\s*\d+\s*[;,]\s*\d+\s*\)/i) && b.mode === "make" && attempt === 0 && !/koordinat/i.test(String(b.idea || ""))) continue;   // koordinata sizib chiqsa — qayta
     const shapes = b.mode === "draw" ? cleanShapes(d.shapes) : undefined;
     if (b.mode === "draw" && !shapes!.length) continue;
     best = { ...q, ...(shapes ? { shapes } : {}) };
