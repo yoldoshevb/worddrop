@@ -1,0 +1,21 @@
+{
+  "name": "satscholar",
+  "private": true,
+  "type": "module",
+  "version": "0.1.0",
+  "scripts": {
+    "core": "node ../scripts/build-sat.mjs",
+    "dev": "npm run core && astro dev",
+    "build": "npm run core && astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "@astrojs/preact": "^6.1.6",
+    "@supabase/supabase-js": "^2.120.0",
+    "astro": "^7.4.14",
+    "preact": "^11.2.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2"
+  }
+}

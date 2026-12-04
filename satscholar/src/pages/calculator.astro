@@ -1,0 +1,7 @@
+---
+import Base from '../layouts/Base.astro';
+import Calculator from '../components/Calculator.jsx';
+---
+<Base title="Grafik kalkulyator — SATScholar" active="calculator" wide={true}>
+  <Calculator client:only="preact" />
+</Base>

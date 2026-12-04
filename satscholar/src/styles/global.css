@@ -1,0 +1,30 @@
+/* SATScholar — dizayn tizimi: akademik (serif sarlavhalar, qog'oz fon) va zamonaviy (aniq to'r, yumshoq soyalar). */
+:root{
+  --ink:#0E1630; --ink-2:#3A4363; --ink-3:#6B7390; --line:#E6E3DA; --line-2:#D9D4C7;
+  --paper:#FAF8F3; --card:#FFFFFF; --navy:#0B1530; --navy-2:#16224A;
+  --blue:#2F5BEA; --blue-2:#2448C2; --blue-soft:#E8EEFF; --gold:#B8913A; --gold-soft:#F5EDD8;
+  --ok:#11845B; --bad:#D23B4A;
+  --serif:'Fraunces', 'Iowan Old Style', Georgia, serif; --sans:'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --r:16px; --r-lg:24px; --shadow:0 1px 2px rgba(14,22,48,.05), 0 8px 24px rgba(14,22,48,.06);
+  --max:1160px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+img,svg{display:block}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+h1,h2,h3{font-family:var(--serif);font-weight:600;letter-spacing:-.02em;line-height:1.12;margin:0}
+.eyebrow{font:700 12px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:48px;padding:0 22px;border-radius:12px;border:1px solid transparent;font:600 15px/1 var(--sans);text-decoration:none;cursor:pointer;transition:background .15s,border-color .15s,transform .1s}
+.btn:active{transform:translateY(1px)}
+.btn-primary{background:var(--blue);color:#fff}.btn-primary:hover{background:var(--blue-2)}
+.btn-ghost{background:transparent;border-color:var(--line-2);color:var(--ink)}.btn-ghost:hover{border-color:var(--ink-3)}
+.btn-dark{background:var(--navy);color:#fff}.btn-dark:hover{background:var(--navy-2)}
+.btn-tg{background:#229ED9;color:#fff}.btn-tg:hover{background:#1E8FC5}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:var(--shadow)}
+.chip{display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 10px;border-radius:99px;font:600 12px/1 var(--sans);background:var(--blue-soft);color:var(--blue-2)}
+.chip.gold{background:var(--gold-soft);color:#7A5C17}
+.muted{color:var(--ink-3)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px}

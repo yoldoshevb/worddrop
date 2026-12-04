@@ -1,0 +1,7 @@
+---
+import Base from '../../layouts/Base.astro';
+import LessonView from '../../components/LessonView.jsx';
+---
+<Base title="Dars — SATScholar" active="learn">
+  <div class="wrap"><LessonView client:only="preact" /></div>
+</Base>

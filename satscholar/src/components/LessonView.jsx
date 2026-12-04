@@ -1,0 +1,47 @@
+import { useEffect, useRef, useState } from 'preact/hooks';
+import { loadCore } from '../lib/core.js';
+
+// Bitta dars: tushuntirish kartalari, rasmlar va jonli grafiklar, qadamma-qadam namuna (sat-core/satm).
+export default function LessonView() {
+  const [M, setM] = useState(null);
+  const [shown, setShown] = useState(1);
+  const host = useRef(null);
+  const id = typeof location !== 'undefined' ? new URLSearchParams(location.search).get('id') : null;
+  useEffect(() => { loadCore('satm', 'satcalc').then(({ WDMath }) => setM(WDMath)); }, []);
+  const l = M && M.lessons.find((x) => x.id === id);
+  useEffect(() => {
+    if (!l || !host.current) return;
+    host.current.querySelectorAll('[data-v]').forEach((el) => { el.innerHTML = ''; const c = l.cards[+el.dataset.v]; if (c.v) M.vis(el, c.v); });
+    document.title = `${l.t} — SATScholar`;
+  }, [l]);
+  if (!M) return <p class="muted">Dars yuklanmoqda…</p>;
+  if (!l) return <p>Dars topilmadi. <a href="/learn">O'quv yo'liga qaytish</a></p>;
+  const i = M.lessons.indexOf(l), next = M.lessons[i + 1], prev = M.lessons[i - 1], u = M.units[l.u];
+  const html = (s) => ({ dangerouslySetInnerHTML: { __html: M.md(s) } });
+  return (
+    <article class="lv" ref={host}>
+      <a class="lv-back" href="/learn">← O'quv yo'li</a>
+      <p class="eyebrow">{u.t} · Dars {i + 1} / {M.lessons.length}</p>
+      <h1>{l.t}</h1>
+      <p class="lv-en muted">{l.en}</p>
+      {l.cards.map((c, k) => (
+        <section class="lv-card card">
+          <h2><span class="lv-k">{k + 1}</span><span {...html(c.h)} /></h2>
+          {c.p && <p {...html(c.p)} />}
+          <div class="lv-vis" data-v={k} />
+        </section>
+      ))}
+      <section class="lv-card lv-work card">
+        <p class="eyebrow">Namuna · qadamma-qadam</p>
+        <div class="lv-q" {...html(l.worked.q)} />
+        <ol>{l.worked.steps.slice(0, shown).map((s) => <li dangerouslySetInnerHTML={{ __html: M.steps([s]) }} />)}</ol>
+        {shown < l.worked.steps.length ? <button class="btn btn-ghost" onClick={() => setShown(shown + 1)}>Keyingi qadam</button> : <p class="lv-done">Yechim tugadi.</p>}
+      </section>
+      <nav class="lv-nav">
+        {prev ? <a class="btn btn-ghost" href={`/learn/lesson?id=${prev.id}`}>← {prev.t}</a> : <span />}
+        {next && <a class="btn btn-primary" href={`/learn/lesson?id=${next.id}`}>{next.t} →</a>}
+      </nav>
+      <p class="lv-soon muted">Mashqlar va progress keyingi bosqichda shu sahifaga qo'shiladi. Hozircha mashqni WordDrop'dagi SAT bo'limida ishlashingiz mumkin.</p>
+    </article>
+  );
+}

@@ -1,0 +1,14 @@
+---
+import Base from '../layouts/Base.astro';
+import LoginPanel from '../components/LoginPanel.jsx';
+---
+<Base title="Kirish — SATScholar">
+  <div class="wrap login">
+    <div class="card">
+      <span class="eyebrow">WordDrop hisobi bilan</span>
+      <h1>Kirish</h1>
+      <p class="sub">Parol shart emas. Progress, XP va Pro WordDrop bilan umumiy.</p>
+      <LoginPanel client:only="preact" />
+    </div>
+  </div>
+</Base>

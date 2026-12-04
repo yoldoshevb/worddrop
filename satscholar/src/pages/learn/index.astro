@@ -1,0 +1,10 @@
+---
+import Base from '../../layouts/Base.astro';
+import LessonList from '../../components/LessonList.jsx';
+---
+<Base title="O'quv yo'li — SATScholar" active="learn">
+  <div class="wrap">
+    <div class="page-head"><span class="eyebrow">Math</span><h1>O'quv yo'li</h1><p>Noldan boshlab 28 dars. Har darsda tushuntirish, rasmlar, jonli grafiklar va qadamma-qadam namuna.</p></div>
+    <LessonList client:load />
+  </div>
+</Base>
