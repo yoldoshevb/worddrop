@@ -31,10 +31,15 @@ async def main():
             # aylana chizib ushlab turish, keyin bo'yash
             cx,cy,r=ox+box['width']-90, oy+110, 50
             await stroke(pg,[(cx+r*math.cos(t/40*6.3), cy+r*math.sin(t/40*6.3)) for t in range(43)], hold=600)
-            await pg.click('.cz-tools .sp-t >> nth=2'); await pg.click('.cz-sw >> nth=2'); await pg.mouse.click(cx, cy); await pg.wait_for_timeout(200)
+            await pg.click('.cz-tools .cz-t >> nth=2')
+            if await pg.is_visible('.cz-cur'): await pg.click('.cz-cur')
+            await pg.click('.cz-sw >> nth=2'); await pg.mouse.click(cx, cy); await pg.wait_for_timeout(200)
             # matn
-            await pg.click('.cz-tools .sp-t >> nth=3'); await pg.mouse.click(cx, cy); await pg.wait_for_timeout(150); await pg.keyboard.type('O'); await pg.keyboard.press('Enter'); await pg.wait_for_timeout(200)
+            await pg.click('.cz-tools .cz-t >> nth=3'); await pg.mouse.click(cx, cy); await pg.wait_for_timeout(150); await pg.keyboard.type('O'); await pg.keyboard.press('Enter'); await pg.wait_for_timeout(200)
+            # tayyor shakl (silindr) — ulashish kartasi va /s da ham chiqishi kerak
+            await pg.click('.cz-figs-b'); await pg.click('.cz-fig >> text=Silindr'); await pg.wait_for_timeout(300)
             await pg.screenshot(path=f'/tmp/cz_{tag}_drawn.png', full_page=True)
+            await pg.click('.cz-tabs [role=tab] >> nth=2')
             async with pg.expect_download() as dl:
                 await pg.click('.cz-share button:has-text("PNG")')
             d=await dl.value; await d.save_as(f'/tmp/cz_{tag}_card.png')

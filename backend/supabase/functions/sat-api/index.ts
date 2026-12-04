@@ -2,7 +2,8 @@
 // action "mentor" — SAT savoli bo'yicha o'zbekcha AI maslahatchi.
 // action "chizma" — Chizma studiyasi uchun AI:
 //   mode "make" — chizmadan (shakllar, belgilar, o'lchamlar) masala yozadi: test (4 variant) yoki oddiy, bosqichli yechim bilan
-//   mode "draw" — matnli masaladan chizma (shakllar katak birligida) + masala yasaydi
+//   mode "draw" — matnli masaladan chizma + masala: AI shakl turi va o'lchamlarini beradi (fig), chizmani satfig.mjs aniq quradi
+//                 va yozuvlar o'lchamlarga mos kelishini tekshiradi; mos kelmasa xato bilan qayta so'raladi
 //   Test javobi ikkinchi, mustaqil yechish bilan tekshiriladi; mos kelmasa bir marta qayta yoziladi.
 //   mode "hint"    — javobni aytmasdan, bosqichma-bosqich ishora (level 1..3)
 //   mode "why"     — tanlangan javob nega xato ekanini tushuntiradi
@@ -10,6 +11,8 @@
 // Limit: mehmon 15, hisob 60 so'rov/kun; Pro va adminlar cheklanmaydi ("adminga taqiq bo'lmasin").
 import { createClient } from "npm:@supabase/supabase-js@2";
 import { llmFetch } from "../_shared/llm.ts";
+// @ts-ignore: oddiy JS modul (sat-core/src/satfig.mjs nusxasi)
+import { buildFigure } from "./satfig.mjs";
 
 export const MENTOR_NAME = "Mentor";
 const cors = {
@@ -81,18 +84,23 @@ function czPrompt(b: any) {
   if (b.mode === "draw") return `O'quvchi quyidagi masala yoki g'oya bo'yicha chizma va masala so'radi:
 «${clip(b.text, 900)}»
 Qiyinlik: ${lv}. Tur: ${kind === "test" ? "test (4 variant)" : "oddiy (javob va yechim)"}.
-Chizma katak daftarda: 1 birlik = 1 katak, koordinatalar (x, y), x o'ngga, y PASTGA o'sadi, maydon 0..22 x 0..14 katak. Shakllarni maydon o'rtasiga, haqiqiy nisbatlarda (masalan katetlar 6 va 8 bo'lsa — 6 va 8 katak), butun yoki yarim sonli koordinatalarda joylashtir. Masaladagi uzunlik juda katta bo'lsa, nisbatni saqlab kichraytir.
+Chizmani dastur o'zi aniq geometriya bilan chizadi — sen koordinata bermaysan, faqat shakl turi, HAQIQIY o'lchamlar va yozuvlarni berasan.
 JSON maydonlari:
-"shapes": ro'yxat (ko'pi bilan 10), har biri quyidagilardan biri:
-  {"t":"poly","p":[[x,y],...],"right":[90° bo'lgan uch indekslari],"fill":"${FILLS.join("|")}"}
-  {"t":"circle","c":[x,y],"r":son,"fill":"..."}
-  {"t":"line","p":[[x,y],[x,y]]}
-  {"t":"angle","p":[[x,y],[x,y],[x,y]]}  — burchak belgisi (kichik yoy): o'rtadagi nuqta burchak uchi, qolgan ikkitasi burchak tomonlaridagi nuqtalar. Uch ANIQ chiziqlar kesishgan nuqtada bo'lsin — kesishish nuqtasini hisoblab qo'y.
-  {"t":"label","x":son,"y":son,"s":"A"}  (uch nomlari uchdan 0.8 katak tashqarida; tomon uzunligi kabi ma'lum qiymatlar tomon o'rtasidan 0.8 katak tashqarida; noma'lum — "x" yoki "?")
+"fig": shakl. Turlari (o'lchamlar — musbat sonlar):
+  {"fig":"triangle","a":BC,"b":CA,"c":AB,"A":gradus,"B":gradus,"C":gradus,"right":"C"} — yetarlisini ber: 3 tomon; yoki 2 tomon va ular orasidagi burchak; yoki 2 burchak va 1 tomon; to'g'ri burchakli bo'lsa "right" (to'g'ri burchak uchi) va 2 tomon
+  {"fig":"rect","w":AB,"h":BC}  {"fig":"square","a":..}
+  {"fig":"parallelogram","a":AB,"b":AD,"angle":A burchak}  {"fig":"rhombus","a":..,"angle":..} yoki {"fig":"rhombus","d1":AC,"d2":BD}
+  {"fig":"trapezoid","a":pastki asos AB,"b":yuqori asos DC,"h":balandlik,"type":"iso|right"} — teng yonli (iso) bo'lsa h o'rniga "leg" (yon tomon) ham bo'ladi; "right" — A va D to'g'ri burchak
+  {"fig":"regular","n":tomonlar soni,"a":tomon,"center":"O"}
+  {"fig":"circle","r":..,"center":"O","points":{"A":200,"B":340,"C":90},"segs":["AB","OA"],"polys":["ABC"],"inscribed":4,"outer":"square","sector":"AOB","arcs":{"AB":"80°"}} — points: aylanadagi nuqta, markazdan yo'nalish gradusda (0 — o'ngga, 90 — tepaga); segs — chiziladigan kesmalar; polys — ko'pburchak; inscribed — aylanaga ichki chizilgan muntazam n-burchak (nomlari "names"); outer:"square" — aylana kvadratga ichki chizilgan; sector — bo'yalgan sektor; arcs — yoy gradus yozuvi
+  {"fig":"transversal","angle":1-burchak gradusi,"lines":["l","m","t"],"marks":{"1":"65°","7":"x"}} — ikki parallel to'g'ri chiziq va kesuvchi; burchak raqamlari: yuqori kesishmada 1 o'ng-yuqori, 2 chap-yuqori, 3 chap-pastki, 4 o'ng-pastki; pastkida 5–8 shu tartibda
+  Fazoviy: {"fig":"cube","a":..}  {"fig":"box","l":uzunlik,"w":eni,"h":balandlik}  {"fig":"prism","a":uchburchak asosi,"b":uchburchak balandligi,"L":prizma uzunligi,"apex":0} (apex 0 — to'g'ri burchakli uchburchak, 0.5 — teng yonli)  {"fig":"pyramid","a":kvadrat asos tomoni,"h":balandlik}  {"fig":"cylinder","r":..,"h":..}  {"fig":"cone","r":..,"h":..}  {"fig":"sphere","r":..}  {"fig":"hemisphere","r":..}
+  Uchlar: to'rtburchaklarda A — chap past, B — o'ng past, C — o'ng yuqori, D — chap yuqori (trapetsiyada asoslar AB va DC); uchburchakda a = BC, b = CA, c = AB. Boshqa nomlar kerak bo'lsa "names":"KLMN" (aynan shu tartibda). Fazoviy shakllarda nom odatda kerak emas.
+  Yozuvlar (chizmada ko'rinadigan): "sides":{"AB":"10","AC":"x"} — tomon, diagonal yoki kesma; "angles":{"A":"65°","ACB":"x"}; "labels":{"h":"6"} — balandlik (uchburchak, parallelogramm, trapetsiyada chiziladi); fazoviylarda "labels" kalitlari: kub — "a", "d" (fazoviy diagonal); box — "l","w","h","d"; prism — "a","b","L","c" (uchburchak qiya tomoni); pyramid — "a","h","s" (apofema),"e" (yon qirra); cylinder — "r","h","d"; cone — "r","h","l" (yasovchi); sphere, hemisphere — "r" yoki "d"; aylanada — "r","d". "fill":"${FILLS.join("|")}".
+  Muhim: o'lchamlar haqiqiy bo'lsin — dastur chizmani aynan shular bilan chizadi va har bir yozuvdagi son o'lchamga mos kelishini tekshiradi (mos kelmasa javob rad etiladi). Masaladagi har bir berilgan qiymat yozuv bo'lsin, topiladigan qiymat — "x" yoki "?". Javob chizmada yozilmasin. Javob sonini yozuv qilib qo'yma.
+Faqat shakl bu turlarning hech biriga to'g'ri kelmasa, "fig" o'rniga "shapes" ber (katak birligida, y pastga o'sadi, maydon 0..22 x 0..14): [{"t":"poly","p":[[x,y],...],"right":[uch indekslari]}, {"t":"circle","c":[x,y],"r":son}, {"t":"line","p":[[x,y],[x,y]]}, {"t":"angle","p":[[x,y],[uch],[x,y]]}, {"t":"label","x":son,"y":son,"s":"A"}].
 ${OUT_Q(kind)}
-Chizmada uchlar nomlari (A, B, C...) va masaladagi HAR BIR berilgan qiymat yozuv sifatida bo'lsin: tomon uzunligi tomon yonida («6»), burchak uchi yonida («65°»), radius uchun markazdan aylanagacha "line" kesma va uning yonida «5» yozuvi, markaz nomi «O». Topiladigan qiymat — «x» yoki «?». Javob chizmada yozilmasin.
-Masala matnida koordinata va «katak» so'zini ishlatma (masala koordinata tekisligi haqida bo'lmasa).
-Geometriya haqiqiy bo'lsin: 65° deb yozilgan burchak chizmada ham taxminan 65° bo'lsin, parallel chiziqlar haqiqatan parallel, to'g'ri burchak — 90°. Variantlar orasida qiymati teng ikkita variant bo'lmasin (masalan 10 va $\\sqrt{100}$).`;
+Masala matnida koordinata va «katak» so'zini ishlatma. Masala matnidagi nomlar chizmadagi nomlar bilan bir xil bo'lsin. Variantlar orasida qiymati teng ikkita variant bo'lmasin (masalan 10 va $\\sqrt{100}$).`;
   return `O'quvchi katak daftarda quyidagi chizmani chizdi. Koordinatalar faqat shakllarning shakli va o'zaro joylashuvini tushunishing uchun (1 birlik = 1 katak, y pastga o'sadi):
 ${clip(b.figure, 3500)}
 Muhim qoidalar:
@@ -170,27 +178,45 @@ async function ask(msgs: any[], effort = "medium", max = 3000) {
 // Mustaqil tekshiruv: masalani to'g'ri javobni bilmagan holda yechadi
 async function verify(figure: string, q: any): Promise<boolean> {
   const t = await ask([{ role: "system", content: "Sen SAT Math masalalarini aniq yechuvchisan. Javobing faqat JSON: {\"letter\":\"A|B|C|D\"}" },
-    { role: "user", content: `Chizma (1 birlik = 1 katak, y pastga o'sadi):\n${clip(figure, 3500)}\n\nMasala: ${q.q}\n${q.opts.map((o: string, i: number) => `${"ABCD"[i]}) ${o}`).join("\n")}\nYech va to'g'ri variant harfini qaytar.` }], "medium", 2000);
+    { role: "user", content: `Chizma:\n${clip(figure, 3500)}\n\nMasala: ${q.q}\n${q.opts.map((o: string, i: number) => `${"ABCD"[i]}) ${o}`).join("\n")}\nYech va to'g'ri variant harfini qaytar.` }], "medium", 2000);
   const j = t ? parseJson(t) : null; const L = String(j?.letter || "").trim().toUpperCase();
   return "ABCD".indexOf(L) === q.correct;
 }
 function shapesText(sh: any[]) {   // draw rejimida tekshiruv uchun chizma tavsifi
   return sh.map((s) => s.t === "label" ? `belgi «${s.s}» (${s.x}, ${s.y})` : s.t === "circle" ? `aylana markaz (${s.c}) r=${s.r}` : `${s.t === "poly" ? "ko'pburchak" : s.t === "line" ? "kesma" : "burchak"} ${s.p.map((q: number[]) => `(${q})`).join(" ")}${s.right ? ` to'g'ri burchak uchlari: ${s.right}` : ""}`).join("\n");
 }
+function figOf(d: any): any {   // AI bergan shakl → satfig bilan qurish (xato bo'lsa errors)
+  if (!d?.fig || typeof d.fig !== "object" || JSON.stringify(d.fig).length > 3000) return null;
+  try { return buildFigure(d.fig); } catch { return { parts: [], errors: ["shaklni qurib bo'lmadi"], desc: "" }; }
+}
 async function chizma(b: any, left: number | null) {
-  const kind = b.kind === "plain" ? "plain" : "test";
+  const kind = b.kind === "plain" ? "plain" : "test", t0 = Date.now();
   if (b.mode === "draw" ? !clip(b.text, 900).trim() : !clip(b.figure, 3500).trim()) return json({ error: "bad_request", msg: b.mode === "draw" ? "Masala yoki g'oyani yozing." : "Avval biror shakl chizing." }, 400);
   let best: any = null, unsure = true;
-  for (let attempt = 0; attempt < 2; attempt++) {
-    const t = await ask([{ role: "system", content: CZ_SYSTEM }, { role: "user", content: czPrompt(b) + (attempt ? "\nOldingi urinishda javob tekshiruvdan o'tmadi: hisobni yana sinchiklab tekshir." : "") }]);
+  const msgs: any[] = [{ role: "system", content: CZ_SYSTEM }, { role: "user", content: czPrompt(b) }];
+  for (let attempt = 0; attempt < 3 && Date.now() - t0 < 85000; attempt++) {
+    const t = await ask(msgs);
     if (t == null) break;
-    const d = parseJson(t), q = cleanQ(d, kind); if (!q) continue;
-    if (q.q.match(/katak|\(\s*\d+\s*[;,]\s*\d+\s*\)/i) && b.mode === "make" && attempt === 0 && !/koordinat/i.test(String(b.idea || ""))) continue;   // koordinata sizib chiqsa — qayta
-    const shapes = b.mode === "draw" ? cleanShapes(d.shapes) : undefined;
-    if (b.mode === "draw" && !shapes!.length) continue;
-    best = { ...q, ...(shapes ? { shapes } : {}) };
+    const d = parseJson(t), q = cleanQ(d, kind);
+    const retry = (why: string) => { msgs.push({ role: "assistant", content: clip(t, 4000) }, { role: "user", content: `${why} Xatoni tuzatib, to'liq JSON'ni qaytadan ber.` }); };
+    if (!q) { retry("JSON noto'g'ri yoki to'liq emas (q, opts — aynan 4 ta, qiymati har xil, correct, sol kerak)."); continue; }
+    if (q.q.match(/katak|\(\s*\d+\s*[;,]\s*\d+\s*\)/i) && b.mode === "make" && attempt === 0 && !/koordinat/i.test(String(b.idea || ""))) { retry("Masala matnida koordinata yoki «katak» bor — ularsiz yoz."); continue; }
+    let extra: any = {}, figure = "(1 birlik = 1 katak, y pastga o'sadi)\n" + clip(b.figure, 3500);
+    if (b.mode === "draw") {
+      const f = figOf(d);
+      if (f) {
+        if (f.errors.length || !f.parts.length) { retry(`Chizmada xato: ${f.errors.join("; ")}.`); continue; }
+        extra = { fig: f.spec }; figure = f.desc;
+      } else {
+        const shapes = cleanShapes(d.shapes);
+        if (!shapes.length) { retry("Chizma yo'q: \"fig\" (yoki zarur bo'lsa \"shapes\") bering."); continue; }
+        extra = { shapes }; figure = "(1 birlik = 1 katak, y pastga o'sadi)\n" + shapesText(shapes);
+      }
+    }
+    best = { ...q, ...extra };
     if (kind !== "test") { unsure = false; break; }
-    if (await verify(b.mode === "draw" ? shapesText(shapes!) : clip(b.figure, 3500), q)) { unsure = false; break; }
+    if (await verify(figure, q)) { unsure = false; break; }
+    retry("Mustaqil tekshiruvda boshqa variant to'g'ri chiqdi: hisobni chizmadagi o'lchamlar bilan qaytadan tekshir.");
   }
   if (!best) return json({ error: "ai_unavailable", msg: `${MENTOR_NAME} masala tuza olmadi. Birozdan keyin qayta urinib ko'ring.` }, 503);
   return json({ ...best, unsure, left, name: MENTOR_NAME });

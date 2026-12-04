@@ -1,6 +1,7 @@
 // Chizma: rasmni sahifaga moslash, PNG karta yasash va havola orqali ulashish.
 import { drawItem, bounds, texPlain, CELL, dist, angleAt } from './shapes.js';
 import { sb, SB_URL, SB_KEY } from './supabase.js';
+import { figItem } from './fig.js';
 
 export const SITE = 'https://sat.worddrop.uz';
 export const shareUrl = (id) => `${(typeof location !== 'undefined' && /worddrop|workers\.dev|localhost/.test(location.host) ? location.origin : SITE)}/s?c=${id}`;
@@ -67,7 +68,9 @@ export async function downloadPng(d, name) {
 /* ───────── havola ───────── */
 const round = (v) => Math.round(v * 10) / 10;
 export function pack(items) {   // hajmni kamaytirish: koordinatalarni yaxlitlash, keraksizlarni tashlash
-  return items.filter((it) => !it.er).map((it) => { const o = Object.assign({}, it); delete o.id; delete o.name; if (o.pts) o.pts = o.pts.map((p) => [round(p[0]), round(p[1])]); if (o.p) o.p = o.p.map((p) => [round(p[0]), round(p[1])]); if (o.c) o.c = [round(o.c[0]), round(o.c[1])]; return o; });
+  return items.filter((it) => !it.er).map(function one(it) {
+    if (it.t === 'fig') return { t: 'fig', fig: it.fig, parts: it.parts.map(one) };   // o'lchamlar (javob bo'lishi mumkin) havolaga chiqmaydi
+    const o = Object.assign({}, it); delete o.id; delete o.name; if (o.pts) o.pts = o.pts.map((p) => [round(p[0]), round(p[1])]); if (o.p) o.p = o.p.map((p) => [round(p[0]), round(p[1])]); if (o.c) o.c = [round(o.c[0]), round(o.c[1])]; ['x', 'y', 'rx', 'ry', 'rad'].forEach((k) => { if (typeof o[k] === 'number') o[k] = round(o[k]); }); return o; });
 }
 export async function createShare(d) {
   const payload = { v: 1, items: pack(d.items), measure: !!d.measure, q: d.q || '', opts: d.kind === 'test' ? d.opts : undefined, note: d.kind === 'plain' ? d.note || '' : undefined };
@@ -99,6 +102,7 @@ export function figureText(items) {
       it.p.forEach((v, i) => feats.push({ k, kind: 'v', i, at: (p) => dist(p, v) }));
       for (let i = 0; i < m; i++) { const a = it.p[i], c = it.p[(i + 1) % n]; feats.push({ k, kind: 's', i, at: (p) => segD(p, a, c) }); } }
     if (it.t === 'ell') { feats.push({ k, kind: 'c', at: (p) => dist(p, it.c) }); feats.push({ k, kind: 'r', at: (p) => Math.abs(dist(p, it.c) - it.rx) }); }
+    if (it.t === 'fig') (it.feats || []).forEach((f, i) => feats.push({ k, kind: 'f', i, at: (p) => (f.p ? dist(p, f.p) * 0.8 : f.c ? Math.abs(dist(p, f.c) - f.r) : segD(p, f.a, f.b)) }));
   });
   const tag = new Map();   // "k:kind:i" -> [yozuvlar]
   const free = [];
@@ -119,6 +123,11 @@ export function figureText(items) {
   const get = (k, kind, i) => tag.get(`${k}:${kind}:${i ?? 0}`) || [];
   const out = [];
   its.forEach((it, k) => {
+    if (it.t === 'fig') {
+      const lab = (it.feats || []).map((f, i) => [f.n, get(k, 'f', i)]).filter(([, l]) => l.length).map(([n, l]) => `«${l.join(', ')}» — ${n} yonida`);
+      out.push(`${it.ai ? 'Shakl' : "Shakl (tayyor shakllardan qo'yilgan; o'lchamlari faqat chizmadagi nisbat, o'quvchi yozuvlari ustun)"}: ${it.desc || it.name || it.fig}${lab.length ? ` O'quvchi yozuvlari: ${lab.join('; ')}.` : ''}`);
+      return;
+    }
     if (it.t === 'arc') { const lab = get(k, 'a', 1).concat(get(k, 'v', 1)); out.push(`Burchak belgisi (yoy): uchi ${fmt(it.p[1])}, chizmada ≈${Math.round(angleAt(it.p[0], it.p[1], it.p[2]))}°${lab.length ? `, yozuv «${lab.join(', ')}»` : ''}.`); return; }
     if (it.p) {
       const n = it.p.length, names = it.p.map((_, i) => get(k, 'v', i).find((x) => /^[A-Z]'?$/.test(x)) || null);
@@ -164,6 +173,13 @@ export function fromShapes(shapes, W, H) {
     if (s.t === 'label') { const [x, y] = P([s.x, s.y]), v = String(s.s), letter = /^[A-Z]'?$/.test(v), unk = /^(x|y|\?)$/i.test(v); return { t: 'text', x, y, s: v, size: letter ? 20 : 18, col: unk ? '#C8333A' : letter ? ink : '#1B4FCB', b: 1 }; }
     return null;
   }).filter(Boolean);
+}
+// AI yoki menyu bergan shakl tavsifini (fig) varaq o'rtasiga aniq chizma qilib joylaydi
+export function fromFig(spec, W, H, opt = {}) {
+  const fr = opt.frac || 1, w = (W - CELL * 2) * fr, h = (H - CELL * 2) * fr;
+  const { res, item } = figItem(spec, { x: (W - w) / 2, y: (H - h) / 2, w, h }, { maxK: opt.maxK || 34 });
+  if (item && opt.ai) item.ai = 1;
+  return { item, errors: res.errors };
 }
 export async function aiChizma(payload) {
   let token = SB_KEY;

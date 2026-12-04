@@ -44,6 +44,8 @@ if (CHECK) {
   const cur = existsSync(join(out, 'manifest.json')) ? JSON.parse(readFileSync(join(out, 'manifest.json'), 'utf8')) : {};
   const stale = Object.entries(files).filter(([k, v]) => cur[k] !== v.file).map(([k]) => k);
   if (stale.length) { console.error(`sat-core eskirgan (${stale.join(', ')}): node scripts/build-sat.mjs ni ishga tushiring`); process.exit(1); }
+  const figDst = join(ROOT, 'backend/supabase/functions/sat-api/satfig.mjs');
+  if (!existsSync(figDst) || !readFileSync(figDst, 'utf8').endsWith(readFileSync(join(CORE, 'src', 'satfig.mjs'), 'utf8'))) { console.error('sat-api/satfig.mjs eskirgan: node scripts/build-sat.mjs'); process.exit(1); }
   console.log('sat-core yangi'); process.exit(0);
 }
 
@@ -59,4 +61,10 @@ for (const out of OUTS) {
 const vendorSrc = join(ROOT, 'fronted/vendor');
 const vendorDst = join(ROOT, 'satscholar/public/vendor');
 if (existsSync(join(ROOT, 'satscholar'))) cpSync(vendorSrc, vendorDst, { recursive: true });
+// Parametrik shakllar: sat-api (Deno) ham shu kodni ishlatadi — o'zgarmagan nusxa funksiya papkasiga
+{
+  const src = readFileSync(join(CORE, 'src', 'satfig.mjs'), 'utf8'), dst = join(ROOT, 'backend/supabase/functions/sat-api/satfig.mjs');
+  const body = '// AVTOMATIK NUSXA: manba sat-core/src/satfig.mjs (node scripts/build-sat.mjs). Bu yerda tahrirlamang.\n' + src;
+  writeFileSync(dst, body);
+}
 console.log('sat-core yig\'ildi:', manifest);
