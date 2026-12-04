@@ -9,6 +9,7 @@ Natija rasmlari `/tmp/` ga yoziladi.
 | `audit2.py` | Ilova sahifalari (`/app`, `/progress`) — ma'lumot bor holatda | 8790 |
 | `cz.py` | Chizma: namuna, matn vositasi, PNG karta, jonli havola, `/s` da javob va yechim (RPC soxta) | 8790 |
 | `czai.py` | Chizma + Mentor UI (sat-api soxta): «Matndan chizma», «Chizmadan masala», AI'ga ketadigan chizma tavsifi | 8790 |
+| `czfig.py` | Chizma: AI «fig» javobi (konus), «Shakllar» menyusi (kub), tablar, «Chizmadan masala» tavsifi; har holatda audit o'lchovlari | 8790 |
 | `e2e3.py` | WordDrop SAT (Math darsi, qoralama: shakl tanish, kalkulyator) | `fronted/` → 8765, `_t_sat.html` ni `fronted/` ga nusxalang |
 
 Ishga tushirish:

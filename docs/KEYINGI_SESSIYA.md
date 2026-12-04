@@ -56,9 +56,10 @@ Dizayn: Inter Variable + Bricolage Grotesque (faqat landing H1). Tokenlar `globa
 - **Ball bashorati va ko'nikmalar xaritasi**: `satskill.js` (`mastery`, `predict`, `recommend`); R&W bo'limlari, `reading.json` — 16 ta original matn.
 - **Shakl tanish** (`satshape.mjs`): chiziq, aylana, ellips, uchburchak (to'g'ri burchakli, teng tomonli), kvadrat, to'g'ri to'rtburchak, parallelogramm, besh/oltiburchak, burchak, siniq chiziq. Ushlab turish (450 ms) yoki «Shakl» rejimi. WordDrop'da `window.WDShape` (`sat/core/satshape.*.js`).
 - **Chizma** (`/draw`): qalam, shakl, bo'yash, matn, o'chirg'ich, o'lchamlar, namunalar (Pifagor, Doira yuzasi, Burchaklar); Test/Oddiy masala; yechim; PNG karta (1080px); jonli havola `/s?c=…` (javob foizlari, «N kishidan M tasi»). Qoralama `localStorage: satscholar-chizma-draft`.
+- **Parametrik shakllar** (`sat-core/src/satfig.mjs`, nusxasi `sat-api/satfig.mjs` — build-sat yozadi): `buildFigure(spec)` → bo'laklar, tavsif, xatolar; `figItem` → Studio'dagi `{t:'fig', parts}` elementi. Turlar ro'yxati va yozuv kalitlari — `sat-api/index.ts` dagi draw prompt'ida. Studio «Shakllar» menyusi — `FIG_MENU`.
 - **Chizma + Mentor** (`sat-api`, `action: "chizma"`):
   - `mode: "make"` — `figureText(items)` chizmani matnga aylantiradi (yozuvlar eng yaqin uch/tomon/burchak yoyiga biriktiriladi); javob: `q`, `opts`, `correct` yoki `answer`, `sol`.
-  - `mode: "draw"` — matndan `shapes` (katak birligida: `poly`, `circle`, `line`, `angle`→yoy, `label`), `fromShapes` varaq o'rtasiga joylaydi.
+  - `mode: "draw"` — matndan `fig` (shakl turi + haqiqiy o'lchamlar + yozuvlar); server satfig bilan quradi, yozuv–o'lcham mos kelmasa xato bilan qayta so'raydi (3 marta). Zaxira: eski `shapes` (katak koordinatalari) → `fromShapes`.
   - Sifat: test javobi mustaqil qayta yechiladi (`verify`), mos kelmasa 1 marta qayta → baribir mos kelmasa `unsure: true` (UI'da ogohlantirish). `optValue` bilan teng qiymatli variantlar rad etiladi. Masala matniga koordinata chiqsa — qayta.
 
 ## Ma'lumotlar bazasi (Supabase)
@@ -83,11 +84,12 @@ Egasi qilishi kerak:
 2. Supabase → Auth → URL Configuration → Redirect URLs ga `https://satscholar.yoldoshev.workers.dev/**` va `https://sat.worddrop.uz/**`.
 
 Keyingi texnik ishlar:
-1. **Chizma AI'ni saytda jonli sinash**: haqiqiy tugma orqali (hozircha UI soxta javob bilan, backend esa alohida SQL orqali sinalgan). Oxirgi tuzatishlar (koordinata filtri, teng variantlar, yoy burchaklari) jonli rejimda qayta tekshirilmagan.
-2. **Matndan chizmada geometriya aniqligi**: burchak yoyi ba'zan kesishish nuqtasiga aniq tushmasligi mumkin. G'oya: serverda `angle` uchini eng yaqin ikki chiziq kesishmasiga «yopishtirish», parallel chiziqlarni tekislash.
+1. **Chizma AI'ni saytda jonli sinash** — backend SQL orqali sinaldi (2026-12-04, 8 so'rov, hammasi to'g'ri); saytdagi tugma orqali sinash qoldi: haqiqiy tugma orqali (hozircha UI soxta javob bilan, backend esa alohida SQL orqali sinalgan). Oxirgi tuzatishlar (koordinata filtri, teng variantlar, yoy burchaklari) jonli rejimda qayta tekshirilmagan.
+2. ~~Matndan chizmada geometriya aniqligi~~ — satfig bilan hal qilindi. Keyingi g'oyalar: koordinata tekisligi (to'g'ri chiziq, parabola), AI chizgan shakldagi yozuvni bosib tahrirlash, shaklni surish/kattalashtirish.
 3. **worddrop.uz ga ko'chish**: kodda qolgan `worddrop-app.uz` havolalarini almashtirish, eski domendan 301, Supabase Site URL — boshlanmagan.
 4. **Mock test** (`/mock`) — «tez orada» holatida.
-5. Studio telefonda: asboblar paneli 2 qatorga tushadi (ishlaydi, lekin ixchamlashtirish mumkin).
+5. ~~Studio telefonda ixchamlash~~ — bajarildi (2 qator, rang popover, tablar).
+6. Sinov eslatmasi: SQL orqali sinov so'rovlari bazaning IP'si (`ip:52.74.233.181`) mehmon limitiga (15/kun) tushadi.
 
 ## Foydali joylar
 

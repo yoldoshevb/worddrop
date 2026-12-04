@@ -182,8 +182,11 @@ function quad(F, M, kind, desc, o = {}) {
   const s = F.spec, nm = toks(s.names || 'ABCD').concat(['A', 'B', 'C', 'D']).slice(0, 4), ks = ['A', 'B', 'C', 'D'];
   const MM = Object.fromEntries(ks.map((k, i) => [nm[i], M[k]])), sc = scaler(Object.values(MM)), V = Object.fromEntries(nm.map((n) => [n, sc.P(MM[n])]));
   if ((s.labels || {}).h) {
-    const fromD = MM[nm[3]][0] >= Math.min(MM[nm[0]][0], MM[nm[1]][0]) && MM[nm[3]][0] <= Math.max(MM[nm[0]][0], MM[nm[1]][0]);
-    const top = fromD ? nm[3] : nm[2]; altitude(F, V[top], V[nm[0]], V[nm[1]], s.labels.h, Math.abs(MM[top][1]), 'balandlik');
+    const lo = Math.min(MM[nm[0]][0], MM[nm[1]][0]), hi = Math.max(MM[nm[0]][0], MM[nm[1]][0]), inAB = (x) => x >= lo - 1e-9 && x <= hi + 1e-9;
+    const H = Math.abs(MM[nm[3]][1]);
+    if (inAB(MM[nm[3]][0])) altitude(F, V[nm[3]], V[nm[0]], V[nm[1]], s.labels.h, H, 'balandlik');
+    else if (inAB(MM[nm[2]][0])) altitude(F, V[nm[2]], V[nm[0]], V[nm[1]], s.labels.h, H, 'balandlik');
+    else { const x = MM[nm[0]][0], d0 = Math.min(MM[nm[3]][0], MM[nm[2]][0]), d1 = Math.max(MM[nm[3]][0], MM[nm[2]][0]); const up = x >= d0 && x <= d1 ? nm[0] : nm[1]; altitude(F, V[up], V[nm[3]], V[nm[2]], s.labels.h, H, 'balandlik'); }   // pastki asos kichik — pastdan yuqori asosga
   }
   if (o.right) {
     let rr = o.right;
