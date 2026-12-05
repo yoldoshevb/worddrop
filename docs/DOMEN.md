@@ -48,7 +48,7 @@ Asosiy manzil: **https://worddrop.uz** (SAT: **https://sat.worddrop.uz**). Eski 
 Authorized domains ga `worddrop.uz`; Application home page / Privacy / Terms havolalarini `https://worddrop.uz/...` ga.
 
 ### 7. SATScholar domeni
-`satscholar/wrangler.jsonc` da `sat.worddrop.uz` custom domain qo'shildi — keyingi deploy'da Cloudflare o'zi ulaydi (worddrop.uz zonasi shu hisobda bo'lishi kerak). Agar deploy «permission» xatosi bersa: Workers → satscholar → Settings → Domains & Routes → Add → Custom domain → `sat.worddrop.uz`.
+Cloudflare → Workers & Pages → satscholar → Settings → Domains & Routes → Add → **Custom domain** → `sat.worddrop.uz`. (wrangler.jsonc orqali ulash Workers Builds'da xato berdi, shuning uchun qo'lda.) Ulangach `chizma.js` dagi havolalar va canonical shu manzilga allaqachon qaragan.
 
 ### 8. Ixtiyoriy
 - ChatGPT konnektori (`backend/connector/worker.js`) ishlatilsa — qayta deploy (yangi domen ruxsat etilgan).
