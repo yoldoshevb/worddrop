@@ -152,8 +152,8 @@
     o = o || {}; const y = o.y || H - 96, fg = o.fg || T.fg, mute = o.mute || T.mute, acc = o.acc || T.acc;
     if (o.rule !== false) { c.strokeStyle = o.ruleC || T.rule; c.lineWidth = 2; c.beginPath(); c.moveTo(M, y - 64); c.lineTo(W - M, y - 64); c.stroke(); }
     const cta = S(card.cta) || "Bepul o'rganing";
-    font(c, 700, 28, F.b); const uw = c.measureText('worddrop-app.uz \u2192').width;
-    c.fillStyle = acc; c.textAlign = 'right'; c.fillText('worddrop-app.uz \u2192', W - M, y + 10); c.textAlign = 'left';
+    font(c, 700, 28, F.b); const uw = c.measureText('worddrop.uz \u2192').width;
+    c.fillStyle = acc; c.textAlign = 'right'; c.fillText('worddrop.uz \u2192', W - M, y + 10); c.textAlign = 'left';
     const f = fit(c, cta, { max: 36, min: 26, w: 700, fam: F.b, maxW: W - 2 * M - uw - 40, maxH: 44, lines: 1, step: 2 });
     lines(c, f, M, y - 8 - f.s * 0.86, fg);
     font(c, 500, 26, F.b); c.fillStyle = mute; c.fillText('@worddrop_uz', M, y + 34);

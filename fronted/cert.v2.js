@@ -1,5 +1,5 @@
 /* ============================================================
-   WordDrop — Sertifikat moduli (cert.js)
+   WordDrop — Sertifikat moduli (cert.v2.js)
    ------------------------------------------------------------
    Bu modul avval app.html ichida inline <script> sifatida turgan
    edi. Cloudflare/Designer beacon skriptlari template literal
@@ -207,7 +207,7 @@ window.WD_Cert = (function () {
 
   function verifyURL(serial, data) {
     var safeSerial = serial || (data ? makeSerial(data.name || 'X', data.date || Date.now()) : 'WD-UNKNOWN');
-    var base = 'https://www.worddrop-app.uz/verify/' + safeSerial;
+    var base = 'https://worddrop.uz/verify/' + safeSerial;
     if (data) {
       var payload = {
         n: data.name,
@@ -335,7 +335,7 @@ window.WD_Cert = (function () {
         <div class="qr-code">${qrSvg}</div>
         <div class="qr-txt">
           <b>Skanerlab tekshiring</b>
-          <span class="url">worddrop-app.uz</span>
+          <span class="url">worddrop.uz</span>
           <div>/verify/${shortSerial}</div>
         </div>
       </div>

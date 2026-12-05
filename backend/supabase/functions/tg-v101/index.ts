@@ -18,7 +18,7 @@ import { createClient } from "npm:@supabase/supabase-js@2";
 const BOT_TOKEN = Deno.env.get("TELEGRAM_BOT_TOKEN") ?? "";
 const SB_URL = Deno.env.get("SUPABASE_URL")!;
 const db = createClient(SB_URL, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!, { auth: { persistSession: false } });
-const APP_URL = "https://www.worddrop-app.uz/app.html";
+const APP_URL = "https://worddrop.uz/app.html";
 const OLD_URL = `${SB_URL}/functions/v1/tg-bot`;
 const SELF_URL = `${SB_URL}/functions/v1/tg-v101`;
 const BOT_NAME = "WordDropUzBot";
@@ -328,7 +328,7 @@ async function channelPhoto(body: any) {
     return { ok: true, ...info };
   }
   const url = String(body.url ?? "");
-  if (!/^https:\/\/(www\.)?worddrop-app\.uz\/[\w./-]+\.(png|jpg)(\?[\w=.-]*)?$/.test(url)) return { ok: false, error: "url faqat worddrop-app.uz dagi png/jpg bo'lishi kerak" };
+  if (!/^https:\/\/(www\.)?(worddrop\.uz|worddrop-app\.uz)\/[\w./-]+\.(png|jpg)(\?[\w=.-]*)?$/.test(url)) return { ok: false, error: "url faqat worddrop.uz dagi png/jpg bo'lishi kerak" };
   if (!can) return { ok: false, error: "Botda kanal ma'lumotini o'zgartirish huquqi yo'q", ...info };
   const img = await fetch(url);
   const ct = img.headers.get("content-type") ?? "";

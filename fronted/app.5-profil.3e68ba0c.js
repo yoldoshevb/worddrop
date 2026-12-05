@@ -1431,8 +1431,8 @@ async function renderWeeklyReportCard(){
    Sertifikat bilan bir brend tilida: navy #0F1B3D + electric #2F6FED.
    Tashqi kutubxonasiz, faqat Canvas 2D. Header balandligi motivatsiya
    matniga, umumiy balandlik kontentga moslashadi (bo'sh joy qolmaydi). */
-const WD_SITE_URL = 'https://www.worddrop-app.uz';
-const WD_SITE_LABEL = 'worddrop-app.uz';
+const WD_SITE_URL = 'https://worddrop.uz';
+const WD_SITE_LABEL = 'worddrop.uz';
 
 function wdRoundRect(ctx,x,y,w,h,r){
   const rr=Math.min(r,w/2,h/2);
@@ -2073,7 +2073,7 @@ async function openFeedbackSheet(){
 
 function openAboutSheet(){
   // Rasmiy domen. Havolalar shu yerdan boshqariladi.
-  const SITE='https://www.worddrop-app.uz';
+  const SITE='https://worddrop.uz';
   const old=document.getElementById('aboutPg'); if(old) old.remove();
   const sv=p=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
   const I={
@@ -2131,7 +2131,7 @@ function openAboutSheet(){
 
       <div class="ap-sec">Hujjatlar va aloqa</div>
       <div class="ap-list">
-        ${link(SITE,I.globe,'Rasmiy sayt','worddrop-app.uz')}
+        ${link(SITE,I.globe,'Rasmiy sayt','worddrop.uz')}
         ${link(SITE+'/faq.html',I.help,"Yordam markazi","Ko'p beriladigan savollar")}
         ${link(SITE+'/privacy.html',I.lock,'Maxfiylik siyosati','')}
         ${link(SITE+'/terms.html',I.doc,'Foydalanish shartlari','')}

@@ -151,7 +151,7 @@ export function checkWord(v: any, word: string): WordNote | null {
 
 /* ───────── Render ───────── */
 const esc = (t: string) => t.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-const APP = "worddrop-app.uz";
+const APP = "worddrop.uz";
 
 // Rich message (Bot API rich_message.html) — bot chatda ishlatadigan teglargina.
 export function lessonRich(kind: string, l: Lesson) {

@@ -1,4 +1,4 @@
-const base = "https://worddrop-app.uz/speaking-cards/practice/";
+const base = "https://worddrop.uz/speaking-cards/practice/";
 export const reportTemplate = base+"result.v1.png";
 export type Card = {part:string;title:string;questions:string[];help:string;timing:string;limit:number;photo?:string;scene?:string;debate?:Debate};
 type Debate = {for:string[];against:string[]};

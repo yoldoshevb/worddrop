@@ -1689,7 +1689,7 @@ function detSerial(name,at){
 function detVerifyUrl(name,C,at){
   const p={t:'det',n:name,o:C.grandScore,g:C.grandScore,ri:C.idx,rk:C.rank.en,ru:C.rank.uz,c:C.solved,a:C.avg,re:C.reading,li:C.listening,ev:C.evidence,d:at};
   let enc=''; try{ enc=btoa(unescape(encodeURIComponent(JSON.stringify(p)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''); }catch(e){}
-  return 'https://www.worddrop-app.uz/verify/'+detSerial(name,at)+(enc?'?d='+enc:'');
+  return 'https://worddrop.uz/verify/'+detSerial(name,at)+(enc?'?d='+enc:'');
 }
 /* Medal — to'g'ridan-to'g'ri canvas'da (har brauzerda chiqadi) */
 function detMedalCanvas(g,idx,cx,cy,r){
@@ -1751,7 +1751,7 @@ function detCertDraw(cv,name,C,no,at){
   /* QR — verify.html */
   try{ if(typeof qrcode!=='undefined'){ const qr=qrcode(0,'M'); qr.addData(detVerifyUrl(name,C,at)); qr.make(); const n=qr.getModuleCount(), qs=176, cs=qs/n, qx=hx+990, qy=by-150;
       g.fillStyle='#fff'; g.fillRect(qx-10,qy-10,qs+20,qs+20); g.fillStyle=ink; for(let r=0;r<n;r++) for(let c2=0;c2<n;c2++) if(qr.isDark(r,c2)) g.fillRect(qx+c2*cs,qy+r*cs,Math.ceil(cs),Math.ceil(cs));
-      T('SCAN TO VERIFY',qx+qs+28,qy+70,F(800,20),ink,'left',3); T('worddrop-app.uz/verify',qx+qs+28,qy+104,F(500,22),mute); } }catch(e){}
+      T('SCAN TO VERIFY',qx+qs+28,qy+70,F(800,20),ink,'left',3); T('worddrop.uz/verify',qx+qs+28,qy+104,F(500,22),mute); } }catch(e){}
   /* rozetka + medal */
   const rx=W-560, ry=720, R=230;
   const rib=(dx,c)=>{ g.save(); g.translate(rx+dx,ry+R*.55); g.rotate(dx<0?.32:-.32); g.fillStyle=c; g.beginPath(); g.moveTo(-58,0); g.lineTo(58,0); g.lineTo(58,300); g.lineTo(0,250); g.lineTo(-58,300); g.closePath(); g.fill(); g.restore(); };
@@ -3770,7 +3770,7 @@ function refCode(){
   try{ const id=(window.__sbUser&&window.__sbUser.id)||''; if(id) return id.replace(/-/g,'').slice(0,8).toUpperCase(); }catch(e){}
   try{ let g=localStorage.getItem('wd_ref_local'); if(!g){ g=Math.random().toString(36).slice(2,10).toUpperCase(); localStorage.setItem('wd_ref_local',g); } return g; }catch(e){ return 'WORDDROP'; }
 }
-function shareUrl(kind){ return 'https://www.worddrop-app.uz/?ref='+refCode()+(kind==='duel'?'&duel=1':''); }
+function shareUrl(kind){ return 'https://worddrop.uz/?ref='+refCode()+(kind==='duel'?'&duel=1':''); }
 function nm(){ return ((window.__wdName||'').trim()||'Men').slice(0,22); }
 const clamp01=v=>Math.max(0,Math.min(1,Number(v)||0));
 
@@ -3909,7 +3909,7 @@ async function render(kind,data,theme){
   c.fillText(l1,M,qy+56); if(l2) c.fillText(l2,M,qy+56+cs*1.05);
   const ty=qy+56+(l2?cs*1.05:0)+56;
   c.font=`500 34px ${FB}`; c.fillStyle=T.mute; const s2=fit(c,S.ctaSub,tw,34,500,FB,24); c.font=`500 ${s2}px ${FB}`; c.fillText(S.ctaSub,M,ty);
-  c.font=`700 38px ${FB}`; c.fillStyle=T.acc; c.fillText('worddrop-app.uz',M,Math.max(ty+62,qy+qs-8));
+  c.font=`700 38px ${FB}`; c.fillStyle=T.acc; c.fillText('worddrop.uz',M,Math.max(ty+62,qy+qs-8));
   c.font=`500 28px ${FB}`; c.fillStyle=T.mute; c.textAlign='left'; c.fillText(`Taklif kodi ${refCode()}`,M,SH-64);
   c.textAlign='right'; c.fillText('@worddrop_uz',SW-M,SH-64); c.textAlign='left';
   return cv;

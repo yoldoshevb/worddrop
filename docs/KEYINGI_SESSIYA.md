@@ -86,7 +86,7 @@ Egasi qilishi kerak:
 Keyingi texnik ishlar:
 1. **Chizma AI'ni saytda jonli sinash** — backend SQL orqali sinaldi (2026-12-04, 8 so'rov, hammasi to'g'ri); saytdagi tugma orqali sinash qoldi: haqiqiy tugma orqali (hozircha UI soxta javob bilan, backend esa alohida SQL orqali sinalgan). Oxirgi tuzatishlar (koordinata filtri, teng variantlar, yoy burchaklari) jonli rejimda qayta tekshirilmagan.
 2. ~~Matndan chizmada geometriya aniqligi~~ — satfig bilan hal qilindi. Keyingi g'oyalar: koordinata tekisligi (to'g'ri chiziq, parabola), AI chizgan shakldagi yozuvni bosib tahrirlash, shaklni surish/kattalashtirish.
-3. **worddrop.uz ga ko'chish**: kodda qolgan `worddrop-app.uz` havolalarini almashtirish, eski domendan 301, Supabase Site URL — boshlanmagan.
+3. **worddrop.uz ga ko'chish** — kod qismi bajarildi (2026-12-05). Egasi qadamlari va holati: `docs/DOMEN.md`. `domain.v1.js` va eski domen qoidasini 2027 oxirigacha o'chirmang.
 4. **Mock test** (`/mock`) — «tez orada» holatida.
 5. ~~Studio telefonda ixchamlash~~ — bajarildi (2 qator, rang popover, tablar).
 6. Sinov eslatmasi: SQL orqali sinov so'rovlari bazaning IP'si (`ip:52.74.233.181`) mehmon limitiga (15/kun) tushadi.

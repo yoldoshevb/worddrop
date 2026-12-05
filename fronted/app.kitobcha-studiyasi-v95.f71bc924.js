@@ -1113,16 +1113,16 @@ async function renderPost(kind, card, theme){
   // pastki qator
   const by=PH-120; c.strokeStyle=T.rule; c.beginPath(); c.moveTo(PM,by-50); c.lineTo(PW-PM,by-50); c.stroke();
   c.font=`700 40px ${FH}`; c.fillStyle=T.fg; c.fillText(card.cta||"Bepul o'rganing",PM,by+10);
-  c.font=`600 32px ${FB}`; c.fillStyle=T.acc; c.textAlign='right'; c.fillText('worddrop-app.uz',PW-PM,by+10); c.textAlign='left';
+  c.font=`600 32px ${FB}`; c.fillStyle=T.acc; c.textAlign='right'; c.fillText('worddrop.uz',PW-PM,by+10); c.textAlign='left';
   c.font=`500 26px ${FB}`; c.fillStyle=T.mute; c.fillText('@worddrop_uz',PM,by+58);
   return cv;
 }
 window.__wdRenderPost=renderPost;
-/* v95: post-art.v1.js — 9 kompozitsiya, 13 palitra, 9 shrift. Yuklanmasa eski renderPost ishlaydi. */
+/* v95: post-art.v2.js — 9 kompozitsiya, 13 palitra, 9 shrift. Yuklanmasa eski renderPost ishlaydi. */
 let artP=null;
 function loadArt(){
   if(window.WDPostArt) return Promise.resolve(window.WDPostArt);
-  if(!artP) artP=new Promise(res=>{ const sc=document.createElement('script'); sc.src='post-art.v1.js'; sc.onload=()=>res(window.WDPostArt||null); sc.onerror=()=>{ artP=null; res(null); }; document.head.appendChild(sc); });
+  if(!artP) artP=new Promise(res=>{ const sc=document.createElement('script'); sc.src='post-art.v2.js'; sc.onload=()=>res(window.WDPostArt||null); sc.onerror=()=>{ artP=null; res(null); }; document.head.appendChild(sc); });
   return artP;
 }
 async function drawPost(d){

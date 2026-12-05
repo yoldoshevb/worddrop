@@ -8,7 +8,7 @@ Ishlatish:
 
 clips.json: {"l1_0": [["bf_emma","matn"], ...], "l2": [...], ...}  — kalitlar ml.v101*.js dagi clipList bilan bir xil.
 Natija: <chiqish>/<kalit>.mp3 (mono, 64 kbit/s). Fayllar fronted/ml-audio/<test_id>/ ga qo'yiladi va
-wd_ml_tests.audio ga https://www.worddrop-app.uz/ml-audio/<test_id>/<kalit>.mp3 manzillari yoziladi.
+wd_ml_tests.audio ga https://worddrop.uz/ml-audio/<test_id>/<kalit>.mp3 manzillari yoziladi.
 Bir xil spiker segmentlari orasida 0.35 s, spiker almashganda 0.7 s jimlik.
 """
 import json, os, subprocess, sys, time

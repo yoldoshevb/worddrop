@@ -2,7 +2,7 @@ import { createMcpHandler, McpServer } from '@modelcontextprotocol/server';
 import { z } from 'zod';
 import { registerPractice } from './practice.js';
 
-const appUrl = 'https://www.worddrop-app.uz/app.html';
+const appUrl = 'https://worddrop.uz/app.html';
 const version = '0.3.0';
 const catalog = WORDDROP_LISTENING_CATALOG;
 const readOnly = { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false };
@@ -87,7 +87,7 @@ function createServer(env) {
     name: 'worddrop',
     version,
     title: 'WordDrop',
-    websiteUrl: 'https://www.worddrop-app.uz/',
+    websiteUrl: 'https://worddrop.uz/',
   });
 
   server.registerTool('choose_next_activity', {
@@ -166,7 +166,7 @@ export default {
     if (pathname !== '/mcp') return new Response('Not found', { status: 404 });
 
     const origin = request.headers.get('Origin');
-    if (origin && !['https://chatgpt.com', 'https://www.worddrop-app.uz'].includes(origin)) {
+    if (origin && !['https://chatgpt.com', 'https://worddrop.uz', 'https://www.worddrop-app.uz', 'https://worddrop-app.uz'].includes(origin)) {
       return new Response('Forbidden', { status: 403 });
     }
 

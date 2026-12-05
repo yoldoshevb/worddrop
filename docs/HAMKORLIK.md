@@ -150,3 +150,10 @@ Boshqa tomon hududida o'zgarish kerak bo'lsa — avval Bexruz orqali kelishiladi
 - Studio: «Shakllar» menyusi (14 tayyor shakl, bo'sh joyga qo'yiladi); qo'lda chizilgan trapetsiya tanish; yon panel tablarga (Mentor / Masala / Ulashish); telefonda asboblar 2 qatorga (rang tugmasi popover); variantlarda formula ko'rinishi; havolada shakl o'lchamlari (javob) saqlanmaydi, faqat chizma.
 - Jonli sinov (SQL → net.http_post): trapetsiya, silindr, konus, kesuvchi, piramida, aylana — hammasi to'g'ri; tuzatishdan keyin silindr/konus yozuvlari va variantlari toza.
 - QA: `scripts/qa/czfig.py` (fig javobi, menyu, tablar, holatlar bo'yicha audit — 0), `audit.py` JAMI 0, `cz.py`, `e2e3.py` xatosiz.
+
+## 2026-12-05 — worddrop.uz ga ko'chish
+- Barcha havolalar, og teglar, sitemap/robots, bot tugmalari (tg-bot, tg-v101, kanal), sertifikat va verify havolalari → `https://worddrop.uz`. Har indekslanadigan sahifada canonical. Yangi `og-image.png` (avval yo'q edi).
+- `fronted/domain.v1.js` — eski hostlardan (worddrop-app.uz, www.worddrop-app.uz, www.worddrop.uz) localStorage (progress, sessiya) bilan o'tkazish; yangi domenda birinchi app.html'da eski domendan bir marta so'rash; Telegram/iframe/botlarda ishlamaydi. Sinov: lokal HTTPS + 4 host — ma'lumot bilan o'tish, takroriy kirish, apex'dan tortish, ma'lumotsiz holat (aylanish yo'q), haqiqiy holat (completedLevels saqlandi), Telegram, Googlebot, www→apex.
+- `sw.js` eski hostlarda o'zini o'chiradi. O'zgargan keshli fayllar yangi nom oldi (cert.v2.js, post-art.v2.js, app.* hash).
+- SATScholar: `sat.worddrop.uz` custom domain (wrangler), canonical/og:url, robots.txt, sitemap.xml; /s va /login noindex.
+- Egasi uchun qadamlar (Cloudflare Redirect Rules, Search Console «Change of address», BotFather, Supabase URL'lar): `docs/DOMEN.md`.

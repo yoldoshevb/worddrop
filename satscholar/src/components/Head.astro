@@ -1,5 +1,9 @@
 ---
 const { title, description } = Astro.props;
+// Kanonik manzil har doim sat.worddrop.uz (workers.dev nusxasi qidiruvda takrorlanmasin)
+const path = Astro.url.pathname.replace(/\/index\.html$/, '/').replace(/\.html$/, '').replace(/(.)\/$/, '$1');
+const canonical = new URL(path, Astro.site).href;
+const noindex = path === '/s' || path === '/404' || path.startsWith('/login');
 ---
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -10,3 +14,6 @@ const { title, description } = Astro.props;
 <meta property="og:title" content={title} />
 <meta property="og:description" content={description} />
 <meta property="og:type" content="website" />
+<meta property="og:url" content={canonical} />
+<link rel="canonical" href={canonical} />
+{noindex && <meta name="robots" content="noindex" />}

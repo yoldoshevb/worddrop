@@ -8,6 +8,15 @@
      4. Yangi versiya chiqqanda eski keshni tozalash
    ============================================================ */
 
+// Domen ko'chishi: eski domenlarda (worddrop-app.uz, www.worddrop.uz) SW o'zini o'chiradi va keshni tozalaydi —
+// sahifalar tarmoqdan olinadi, domain.v1.js foydalanuvchini ma'lumotlari bilan worddrop.uz ga o'tkazadi.
+const WD_OLD_HOST = /(^|\.)worddrop-app\.uz$/.test(self.location.hostname) || self.location.hostname === 'www.worddrop.uz';
+if (WD_OLD_HOST) {
+  self.addEventListener('install', () => self.skipWaiting());
+  self.addEventListener('activate', (event) => {
+    event.waitUntil(caches.keys().then((ks) => Promise.all(ks.map((k) => caches.delete(k)))).then(() => self.registration.unregister()));
+  });
+} else {
 const CACHE_VERSION = 'worddrop-v1';
 const STATIC_CACHE = `${CACHE_VERSION}-static`;
 const DYNAMIC_CACHE = `${CACHE_VERSION}-dynamic`;
@@ -22,7 +31,7 @@ const PRECACHE_URLS = [
   '/app.html',
   '/manifest.json',
   '/favicon.png?v=2',
-  '/cert.js',
+  '/cert.v2.js',
   '/signature-data.js'
 ];
 
@@ -262,3 +271,4 @@ self.addEventListener('error', (event) => {
 });
 
 console.log('[SW] Service Worker yuklandi ✓');
+}

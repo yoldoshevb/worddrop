@@ -8,6 +8,8 @@
     "not_found_handling": "404-page",
     "html_handling": "auto-trailing-slash"
   },
+  // Asosiy manzil: sat.worddrop.uz (worddrop.uz zonasi shu Cloudflare hisobida bo'lishi kerak)
+  "routes": [{ "pattern": "sat.worddrop.uz", "custom_domain": true }],
   "workers_dev": true,
   "preview_urls": true
 }

@@ -8,11 +8,11 @@
 
 Vocabulary, pronunciation, exam practice, and reading in one Uzbek-language web app.
 
-[Live site](https://www.worddrop-app.uz/) · [Screenshots](#screenshots) · [Quick start](#quick-start) · [Telegram](https://t.me/worddrop_uz)
+[Live site](https://worddrop.uz/) · [Screenshots](#screenshots) · [Quick start](#quick-start) · [Telegram](https://t.me/worddrop_uz)
 
 </div>
 
-[![WordDrop landing page with mockups of vocabulary, pronunciation, and the learning roadmap](docs/screenshots/portfolio/home.jpg)](https://www.worddrop-app.uz/)
+[![WordDrop landing page with mockups of vocabulary, pronunciation, and the learning roadmap](docs/screenshots/portfolio/home.jpg)](https://worddrop.uz/)
 
 ## Overview
 
@@ -29,7 +29,7 @@ WordDrop is built around a daily practice loop. Learners review vocabulary, use 
 
 ## Screenshots
 
-The gallery includes **eight captures from the live site**. The image above shows the home page. The five phone screens below are the examples shown on the [public demo page](https://www.worddrop-app.uz/#how). Click an image to open it at its original size.
+The gallery includes **eight captures from the live site**. The image above shows the home page. The five phone screens below are the examples shown on the [public demo page](https://worddrop.uz/#how). Click an image to open it at its original size.
 
 <table>
 <tr>
@@ -70,7 +70,7 @@ The gallery includes **eight captures from the live site**. The image above show
 
 ### IELTS mock exam overview
 
-[![WordDrop’s public overview of the four IELTS mock exam components](docs/screenshots/portfolio/ielts-overview.jpg)](https://www.worddrop-app.uz/#ielts)
+[![WordDrop’s public overview of the four IELTS mock exam components](docs/screenshots/portfolio/ielts-overview.jpg)](https://worddrop.uz/#ielts)
 
 ## Architecture
 

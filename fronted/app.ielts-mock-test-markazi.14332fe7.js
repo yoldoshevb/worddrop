@@ -563,7 +563,7 @@ function mkCertTex(rec){
   x.fillStyle='#0F1B3D'; x.font='700 10px Inter,sans-serif';
   x.fillText('SKANERLAB TEKSHIRING',512,640);
   x.fillStyle='#2F6FED'; x.font='600 12px Inter,monospace';
-  x.fillText('worddrop-app.uz',512,660);
+  x.fillText('worddrop.uz',512,660);
   // Serial (right side)
   x.textAlign='right';
   x.fillStyle='#4A5578'; x.font='500 10px Inter,monospace';
@@ -1167,7 +1167,7 @@ function showResultPanel(rec,fromWall){
         }
       }else{
         showToast(window.__wdCertLoadFailed
-          ? "Sertifikat moduli yuklanmadi (cert.js) — sahifani yangilang"
+          ? "Sertifikat moduli yuklanmadi (cert.v2.js) — sahifani yangilang"
           : "Sertifikat moduli hali yuklanmoqda — bir oz kuting", IC.info);
       }
     });

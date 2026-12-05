@@ -35,7 +35,7 @@ const BOT_TOKEN = Deno.env.get("TELEGRAM_BOT_TOKEN") ?? "";
 const GROQ = Deno.env.get("GROQ_API_KEY") ?? "";
 const SB_URL = Deno.env.get("SUPABASE_URL")!;
 const SB_SERVICE = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
-const APP_URL = "https://www.worddrop-app.uz/app.html";
+const APP_URL = "https://worddrop.uz/app.html";
 const FN_URL = `${SB_URL}/functions/v1/tg-bot`;
 const db = createClient(SB_URL, SB_SERVICE, { auth: { persistSession: false } });
 
@@ -492,7 +492,7 @@ async function onUpdate(u: any) {
   if (text && !text.startsWith("/") && await supportAwait(chat, m)) return;
   if (text === "/pro" || text === "/start pro") return proOffer(chat);
   if (text === "/paysupport") return paySupport(chat);
-  if (text === "/terms") return show(chat.chat_id, TERMS_TEXT, { reply_markup: { inline_keyboard: [[{ text: "To'liq shartlar", url: "https://worddrop-app.uz/terms.html#pro" }]] } });
+  if (text === "/terms") return show(chat.chat_id, TERMS_TEXT, { reply_markup: { inline_keyboard: [[{ text: "To'liq shartlar", url: "https://worddrop.uz/terms.html#pro" }]] } });
   const { data: person } = await db.from("wd_tg_people").select("ignore").eq("user_id", m.from.id).maybeSingle();
   if (person?.ignore) return;   // admin "javob bermasin" degan odam
   if (!text && (m.voice || m.audio || m.video_note)) { bg(privateVoice(chat, m)); return; }
@@ -893,7 +893,7 @@ const PROMO_FEATS = [
 ];
 async function groupPromo(g: any) {
   const B = await me();
-  const kb = { inline_keyboard: [[{ text: "📱 WordDrop'ni ochish", url: `https://t.me/${B.username}?start=g` }, { text: "🌐 Sayt", url: "https://worddrop-app.uz" }]] };
+  const kb = { inline_keyboard: [[{ text: "📱 WordDrop'ni ochish", url: `https://t.me/${B.username}?start=g` }, { text: "🌐 Sayt", url: "https://worddrop.uz" }]] };
   const r = Math.random();
   let res: any;
   if (r < 0.34) { const v = await wordOfDay(); res = await send(g.chat_id, wodText(v ?? {}) + "\n\n💧 Har kuni shunday so'zlar, takror va Drop AI — WordDrop'da bepul.", { reply_markup: kb }); }
@@ -1653,7 +1653,7 @@ async function plan(body: any) {
   const words: Word[] = [];
   for (let i = 0; i < count; i++) { const w = await randomWord(Math.floor(Math.random() * 1e9)); if (w) words.push(w); }
   const draft = await groq(
-    `Sen WordDrop (o'zbeklar uchun bepul ingliz tili ilovasi, worddrop-app.uz) Telegram kanalining kontent muharririsan. ${UZ}
+    `Sen WordDrop (o'zbeklar uchun bepul ingliz tili ilovasi, worddrop.uz) Telegram kanalining kontent muharririsan. ${UZ}
 ${count} ta post tayyorla. Turlar (aralashtir): ${kinds.join(", ")}. Mavzu yoki istak: ${clip(body.theme, 300) || "umumiy"}.
 Har post: kanal uchun jonli, foydali, aniq. Bir postda bitta aniq g'oya. Umumiy gaplar va "ingliz tili muhim" kabi sayoz jumlalar yo'q.
 Emoji kam (1-3). Telegram HTML: faqat <b>, <i>. Oxirida ilovaga chaqiruv bo'lishi mumkin.

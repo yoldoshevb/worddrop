@@ -12,4 +12,4 @@ Disallow: /verify.html
 Disallow: /404.html
 
 # Sitemap manzili (qidiruv botlari uchun)
-Sitemap: https://www.worddrop-app.uz/sitemap.xml
+Sitemap: https://worddrop.uz/sitemap.xml
