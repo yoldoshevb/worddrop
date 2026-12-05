@@ -47,8 +47,11 @@ Asosiy manzil: **https://worddrop.uz** (SAT: **https://sat.worddrop.uz**). Eski 
 ### 6. Google Cloud → OAuth consent screen (Google orqali kirish)
 Authorized domains ga `worddrop.uz`; Application home page / Privacy / Terms havolalarini `https://worddrop.uz/...` ga.
 
-### 7. SATScholar domeni
-Cloudflare → Workers & Pages → satscholar → Settings → Domains & Routes → Add → **Custom domain** → `sat.worddrop.uz`. (wrangler.jsonc orqali ulash Workers Builds'da xato berdi, shuning uchun qo'lda.) Ulangach `chizma.js` dagi havolalar va canonical shu manzilga allaqachon qaragan.
+### 7. SATScholar domeni — bajarildi
+`sat.worddrop.uz` Worker'ga ulandi (wrangler.jsonc `routes`, custom domain). Muhim: domen konfiguratsiyada turishi kerak — olib tashlansa Workers Builds xato beradi (2026-12-05 da sinalgan).
+
+### 7a. Telegram webhook funksiyasi (tg-v101)
+Kodda bot tugmalari yangi domenga o'tkazilgan, lekin `tg-v101` hali qayta joylanmagan (avtomatik oqimga endi qo'shildi). GitHub → Actions → «Deploy Supabase functions» → Run workflow → only: `tg-v101`. Joylanmaguncha tugmalar eski domenni ochadi — bu ishlaydi (eski app.html yo'naltirish qoidasidan chiqarilgan).
 
 ### 8. Ixtiyoriy
 - ChatGPT konnektori (`backend/connector/worker.js`) ishlatilsa — qayta deploy (yangi domen ruxsat etilgan).
