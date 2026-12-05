@@ -8,8 +8,8 @@
     "not_found_handling": "404-page",
     "html_handling": "auto-trailing-slash"
   },
-  // Asosiy manzil sat.worddrop.uz — Cloudflare dashboard'da ulanadi (Workers → satscholar → Domains & Routes).
-  // "routes" bilan ulash Workers Builds'da xato berdi (2026-12-05), shuning uchun bu yerda yo'q.
+  // Asosiy manzil: sat.worddrop.uz (custom domain; 2026-12-05 dan ulangan). Konfiguratsiya Cloudflare'dagi holat bilan bir xil bo'lishi kerak.
+  "routes": [{ "pattern": "sat.worddrop.uz", "custom_domain": true }],
   "workers_dev": true,
   "preview_urls": true
 }
