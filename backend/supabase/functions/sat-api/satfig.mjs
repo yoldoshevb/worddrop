@@ -18,12 +18,12 @@ const num = (v) => { const n = Number(v); return Number.isFinite(n) && n > 0 ? n
 export const fmt = (v) => String(Math.round(v * 100) / 100);
 
 // LaTeX/matnni chizmadagi oddiy yozuvga: $3\sqrt{5}$ → 3√5, 60^\circ → 60°
-export function plain(s) {
+export function plain(s, max = 14) {
   let t = String(s == null ? '' : s).replace(/\$/g, '').trim();
   for (let k = 0; k < 4; k++) t = t.replace(/\\[dt]?frac\{([^{}]+)\}\{([^{}]+)\}/g, (_, a, b) => `${/^\w+$/.test(a) ? a : `(${a})`}/${/^\w+$/.test(b) ? b : `(${b})`}`)
     .replace(/\\sqrt\{([^{}]+)\}/g, (_, a) => (/^[\d.]+$|^\w$/.test(a) ? `√${a}` : `√(${a})`));
   return t.replace(/\^\{?\\circ\}?|\\circ|\\degree/g, '°').replace(/\\pi/g, 'π').replace(/\\cdot|\\times/g, '·').replace(/\^\{?2\}?/g, '²').replace(/\^\{?3\}?/g, '³')
-    .replace(/\\(text|mathrm)\{([^{}]*)\}/g, '$2').replace(/\\[a-zA-Z]+/g, '').replace(/[{}]/g, '').replace(/\s+/g, ' ').trim().slice(0, 14);
+    .replace(/\\(text|mathrm)\{([^{}]*)\}/g, '$2').replace(/\\[a-zA-Z]+/g, '').replace(/[{}]/g, '').replace(/\s+/g, ' ').trim().slice(0, max);
 }
 // Yozuvdagi son: «6», «6,5», «3√5», «√(45)», «4π», «65°», «8 sm». Son bo'lmasa — null.
 export function valOf(src) {
@@ -48,9 +48,9 @@ function mix(hex, t) {   // hex → oq tomon t ulushda
 function ctx(spec) {
   const F = { parts: [], labels: [], feats: [], errors: [], given: [], spec };
   F.add = (p) => { F.parts.push(p); return p; };
-  F.lab = (s, pos, dir, kind) => {
-    const txt = kind === 'name' ? show(String(s)) : plain(s); if (!txt) return;
-    const hw = Math.max(1, txt.length) * 0.22 + 0.1, hh = 0.4;
+  F.lab = (s, pos, dir, kind, max) => {
+    const txt = kind === 'name' ? show(String(s)) : plain(s, max || 14); if (!txt) return;
+    const hw = Math.max(1, txt.length) * (kind && kind[0] === 'g' ? 0.19 : 0.22) + 0.1, hh = 0.4;
     let p = add(pos, mul(dir, 0.28 + Math.abs(dir[0]) * hw + Math.abs(dir[1]) * hh));
     const hit = (q) => F.labels.some((L) => Math.abs(L.x - q[0]) < L.hw + hw && Math.abs(L.y - q[1]) < 0.8);
     for (let k = 0; k < 4 && hit(p); k++) p = add(p, mul(dir.every((v) => !v) ? [0, -1] : dir, 0.55));
@@ -407,10 +407,146 @@ B.hemisphere = (F) => {
   F.desc = `Yarim shar: radiusi ${fmt(r)}; hajmi ${fmt((2 / 3) * Math.PI * r ** 3)} (= ${fmt((2 / 3) * r ** 3)}π).`;
 };
 
+/* ───────── koordinata tekisligi ───────── */
+// {"fig":"coord","x":[-6,6],"y":[-4,8],"graphs":[{"f":"line","m":2,"b":1}, {"f":"quad","a":1,"h":2,"k":-1,"marks":["vertex","roots"]}, ...],
+//  "points":{"A":[2,5]},"coords":true,"segs":["AB"],"polys":["ABC"]}
+export const GCOL = ['#2F6FED', '#C8333A', '#0F8A55', '#6A4CE0', '#C27A00'];
+const neg = (v) => (v < 0 ? '−' : ''), nf = (v) => fmt(Math.abs(v)), sv = (v) => neg(v) + nf(v);
+const term = (c, x, first) => { if (Math.abs(c) < 1e-12) return ''; const a = Math.abs(c), k = a === 1 && x ? '' : fmt(a); return first ? `${neg(c)}${k}${x}` : ` ${c < 0 ? '−' : '+'} ${k}${x}`; };
+function polyEq(cs) {   // cs: [c0, c1, c2, ...] → "y = x² − 4x + 3"
+  const sup = ['', '', '²', '³', '⁴', '⁵']; let out = '';
+  for (let i = cs.length - 1; i >= 0; i--) { const t = term(cs[i], i === 0 ? '' : i === 1 ? 'x' : 'x' + sup[i], !out); if (t) out += t; }
+  return 'y = ' + (out || '0');
+}
+const pt = (x, y) => `(${sv(x)}, ${sv(y)})`;
+function graphOf(g) {
+  const f = String(g.f || g.type || '').toLowerCase(), N = (v) => (v == null || v === '' ? null : Number(v)), ok = (...a) => a.every((v) => Number.isFinite(v));
+  if (f === 'vline' || (f === 'line' && g.x != null && g.m == null && !g.p)) { const x0 = N(g.x); if (!ok(x0)) return null; return { kind: 'vline', x0, eq: `x = ${sv(x0)}`, key: [[x0, 0]], d: `vertikal to'g'ri chiziq x = ${sv(x0)}` }; }
+  if (f === 'line' || f === 'ineq') {
+    let m = N(g.m), b = N(g.b);
+    if (Array.isArray(g.p) && g.p.length === 2) { const [[x1, y1], [x2, y2]] = g.p.map((q) => q.map(Number)); if (!ok(x1, y1, x2, y2) || x1 === x2) return null; m = (y2 - y1) / (x2 - x1); b = y1 - m * x1; }
+    if (!ok(m, b)) return null;
+    const eq = polyEq([b, m]), key = [[0, b]].concat(m ? [[-b / m, 0]] : []);
+    if (f === 'ineq') { const op = ['>', '>=', '<', '<='].includes(g.op) ? g.op : '>='; const sym = { '>': '>', '>=': '≥', '<': '<', '<=': '≤' }[op]; return { kind: 'ineq', m, b, op, f: (x) => m * x + b, eq: eq.replace('=', sym), key, d: `${eq.replace('=', sym)} tengsizligi: chegara to'g'ri chiziq ${op.length === 1 ? 'uzuq (kirmaydi)' : 'yaxlit (kiradi)'}, ${op[0] === '>' ? 'yuqori' : 'pastki'} soha bo'yalgan` }; }
+    return { kind: 'line', m, b, f: (x) => m * x + b, eq, key, d: `${eq} — to'g'ri chiziq, burchak koeffitsienti ${sv(m)}, y o'qini ${pt(0, b)} da${m ? `, x o'qini ${pt(-b / m, 0)} da` : ''} kesadi` };
+  }
+  if (f === 'quad' || f === 'parabola') {
+    let a = N(g.a), b = N(g.b), c = N(g.c);
+    if (g.h != null || g.k != null) { const h = N(g.h) || 0, k = N(g.k) || 0; if (!ok(a)) return null; b = -2 * a * h; c = a * h * h + k; }
+    if (!ok(a, b, c) || a === 0) return null;
+    const h = -b / (2 * a), k = c - (b * b) / (4 * a), D = b * b - 4 * a * c, roots = D < -1e-12 ? [] : D < 1e-12 ? [h] : [(-b - Math.sqrt(D)) / (2 * a), (-b + Math.sqrt(D)) / (2 * a)].sort((p, q) => p - q);
+    return { kind: 'quad', f: (x) => a * x * x + b * x + c, eq: polyEq([c, b, a]), key: [[h, k], [0, c]].concat(roots.map((r) => [r, 0])), vertex: [h, k], roots, yint: c,
+      d: `${polyEq([c, b, a])} — parabola, shoxlari ${a > 0 ? 'yuqoriga' : 'pastga'}, uchi ${pt(h, k)}, simmetriya o'qi x = ${sv(h)}, ${roots.length ? `x o'qini ${roots.map((r) => sv(r)).join(' va ')} da kesadi` : "x o'qini kesmaydi"}, y o'qini ${pt(0, c)} da` };
+  }
+  if (f === 'abs') { const a = N(g.a) ?? 1, h = N(g.h) || 0, k = N(g.k) || 0; if (!ok(a, h, k) || !a) return null; const eq = `y = ${a === 1 ? '' : a === -1 ? '−' : sv(a)}|x${h ? ` ${h > 0 ? '−' : '+'} ${nf(h)}` : ''}|${k ? ` ${k < 0 ? '−' : '+'} ${nf(k)}` : ''}`; return { kind: 'abs', f: (x) => a * Math.abs(x - h) + k, eq, key: [[h, k], [0, a * Math.abs(h) + k]], vertex: [h, k], d: `${eq} — modul grafigi, uchi ${pt(h, k)}` }; }
+  if (f === 'exp') { const a = N(g.a) ?? 1, b = N(g.b), k = N(g.k) || 0; if (!ok(a, b, k) || b <= 0 || b === 1 || !a) return null; const eq = `y = ${a === 1 ? '' : sv(a) + '·'}${fmt(b)}ˣ${k ? ` ${k < 0 ? '−' : '+'} ${nf(k)}` : ''}`; return { kind: 'exp', f: (x) => a * Math.pow(b, x) + k, eq, key: [[0, a + k]], yint: a + k, d: `${eq} — ko'rsatkichli funksiya, y o'qini ${pt(0, a + k)} da kesadi, ${b > 1 ? "o'suvchi" : 'kamayuvchi'}${k ? `, asimptota y = ${sv(k)}` : ''}` }; }
+  if (f === 'poly') { const cs = (Array.isArray(g.c) ? g.c : []).map(Number); if (!cs.length || cs.length > 6 || !cs.every(Number.isFinite)) return null; const fx = (x) => cs.reduce((s2, c, i) => s2 + c * Math.pow(x, i), 0); const roots = []; for (let x = -12; x < 12; x += 0.01) { const y1 = fx(x), y2 = fx(x + 0.01); if (y1 === 0) roots.push(x); else if (y1 * y2 < 0) roots.push(x + (0.01 * y1) / (y1 - y2)); } const rr = roots.map((r) => Math.round(r * 1000) / 1000); return { kind: 'poly', f: fx, eq: polyEq(cs), key: [[0, cs[0]]].concat(rr.map((r) => [r, 0])), roots: rr, yint: cs[0], d: `${polyEq(cs)} — ko'phad grafigi, y o'qini ${pt(0, cs[0])} da${rr.length ? `, x o'qini ${rr.map((r) => sv(r)).join(', ')} da` : ''} kesadi` }; }
+  if (f === 'circle') { const h = N(g.h) || 0, k = N(g.k) || 0, r = N(g.r); if (!ok(h, k, r) || r <= 0) return null; const eq = `(x${h ? ` ${h > 0 ? '−' : '+'} ${nf(h)}` : ''})² + (y${k ? ` ${k > 0 ? '−' : '+'} ${nf(k)}` : ''})² = ${fmt(r * r)}`; return { kind: 'circle', h, k, r, eq: (h ? eq : eq.replace('(x)²', 'x²')).replace('(y)²', 'y²'), key: [[h - r, k], [h + r, k], [h, k - r], [h, k + r], [h, k]], d: `aylana, markazi ${pt(h, k)}, radiusi ${fmt(r)}` }; }
+  return null;
+}
+// grafik yozuvi (masalan «y = 2x + 1») haqiqiy grafikka mosmi — bir nechta nuqtada solishtiriladi
+function exprFn(label) {
+  let t = plain(label, 60).replace(/\s+/g, '').replace(/^(y|f\(x\)|g\(x\)|h\(x\))=/, '');
+  if (!t || /[=<>≤≥]/.test(t)) return null;
+  t = t.replace(/−/g, '-').replace(/·|×/g, '*').replace(/²/g, '^2').replace(/³/g, '^3').replace(/ˣ/g, '^x').replace(/\|([^|]+)\|/g, 'A($1)').replace(/\^/g, '**').replace(/(\d),(\d)/g, '$1.$2');
+  t = t.replace(/(\d|\))(?=[x(A])/g, '$1*').replace(/x(?=[\d(A])/g, 'x*').replace(/\)(?=\d)/g, ')*');
+  if (/[^\dx+\-*/().A]/.test(t)) return null;
+  try { const fn = Function('x', 'A', `"use strict";return (${t});`); fn(1.3, Math.abs); return (x) => fn(x, Math.abs); } catch (e) { return null; }
+}
+B.coord = (F) => {
+  const s = F.spec, gs = [];
+  for (const g of Array.isArray(s.graphs) ? s.graphs.slice(0, 5) : []) { const G = graphOf(g || {}); if (!G) return `grafik noto'g'ri berilgan: ${JSON.stringify(g).slice(0, 80)}`; G.src = g; gs.push(G); }
+  const P0 = {}; Object.entries(s.points || {}).forEach(([k, v]) => { const n = toks(k)[0]; if (n && Array.isArray(v) && v.length === 2 && v.every((q) => Number.isFinite(Number(q)))) P0[n] = [Number(v[0]), Number(v[1])]; });
+  if (!gs.length && !Object.keys(P0).length && !(Array.isArray(s.x) && Array.isArray(s.y))) return "koordinata tekisligida kamida bitta grafik yoki nuqta kerak";
+  // oyna: berilgan bo'lsa shu, aks holda muhim nuqtalar + 2
+  let [x0, x1] = Array.isArray(s.x) ? s.x.map(Number) : [NaN, NaN], [y0, y1] = Array.isArray(s.y) ? s.y.map(Number) : [NaN, NaN];
+  if (!(x1 > x0 && y1 > y0)) {
+    const ks = gs.flatMap((g) => g.key).concat(Object.values(P0)).filter((q) => Math.abs(q[0]) < 60 && Math.abs(q[1]) < 60);
+    const xs = ks.map((q) => q[0]).concat([0]), ys = ks.map((q) => q[1]).concat([0]);
+    x0 = Math.floor(Math.min(...xs)) - 2; x1 = Math.ceil(Math.max(...xs)) + 2; y0 = Math.floor(Math.min(...ys)) - 2; y1 = Math.ceil(Math.max(...ys)) + 2;
+    const grow = (a, b, n) => { const d = n - (b - a); return d > 0 ? [a - Math.floor(d / 2), b + Math.ceil(d / 2)] : [a, b]; };
+    [x0, x1] = grow(x0, x1, 8); [y0, y1] = grow(y0, y1, 8);
+  }
+  if (x1 - x0 > 80 || y1 - y0 > 80) return "oyna juda katta (x va y oralig'i 80 dan oshmasin)";
+  const span = Math.max(x1 - x0, y1 - y0), step = span <= 16 ? 1 : span <= 32 ? 2 : span <= 70 ? 5 : 10, k = 14 / span;
+  const P = (x, y) => [x * k, -y * k], inside = (x, y) => x >= x0 - 1e-9 && x <= x1 + 1e-9 && y >= y0 - 1e-9 && y <= y1 + 1e-9;
+  // 1) tengsizlik sohalari
+  gs.forEach((g, i) => { if (g.kind !== 'ineq') return; const up = g.op[0] === '>'; const yb = up ? y1 : y0, arr = []; for (let j = 0; j <= 60; j++) { const x = x0 + ((x1 - x0) * j) / 60; arr.push(P(x, Math.max(y0, Math.min(y1, g.f(x))))); } arr.push(P(x1, yb), P(x0, yb)); F.add({ t: 'poly', p: arr, fill: mix(GCOL[i], 0.86), nostroke: 1 }); });
+  // 2) katak va o'qlar
+  const first = (a) => Math.ceil(a / step - 1e-9) * step;
+  for (let x = first(x0); x <= x1 + 1e-9; x += step) if (Math.abs(x) > 1e-9) F.add({ t: 'line', p: [P(x, y0), P(x, y1)], col: 'grid', w: 1 });
+  for (let y = first(y0); y <= y1 + 1e-9; y += step) if (Math.abs(y) > 1e-9) F.add({ t: 'line', p: [P(x0, y), P(x1, y)], col: 'grid', w: 1 });
+  const ax = Math.max(y0, Math.min(y1, 0)), ay = Math.max(x0, Math.min(x1, 0)), A = 0.32;
+  F.add({ t: 'line', p: [P(x0, ax), add(P(x1, ax), [A, 0])], w: 1.8 }); F.add({ t: 'poly', p: [add(P(x1, ax), [A + 0.42, 0]), add(P(x1, ax), [A, -0.2]), add(P(x1, ax), [A, 0.2])], fill: '#12172B', nostroke: 1 });
+  F.add({ t: 'line', p: [P(ay, y0), add(P(ay, y1), [0, -A])], w: 1.8 }); F.add({ t: 'poly', p: [add(P(ay, y1), [0, -A - 0.42]), add(P(ay, y1), [-0.2, -A]), add(P(ay, y1), [0.2, -A])], fill: '#12172B', nostroke: 1 });
+  F.parts.push({ t: 'label', ...{ x: P(x1, ax)[0] + 0.35, y: P(x1, ax)[1] + 0.55, s: 'x', kind: 'axis', hw: 0.25 } }, { t: 'label', x: P(ay, y1)[0] + 0.5, y: P(ay, y1)[1] - 0.25, s: 'y', kind: 'axis', hw: 0.25 });
+  const every = (x1 - x0) / step > 16 || (y1 - y0) / step > 16 ? 2 : 1, tick = (v) => Math.round(v / step) % every === 0;
+  for (let x = first(x0); x <= x1 - step / 2; x += step) { if (Math.abs(x) < 1e-9 || !tick(x)) continue; const q = P(x, ax); F.add({ t: 'line', p: [add(q, [0, -0.12]), add(q, [0, 0.12])], w: 1.5 }); const L = { t: 'label', x: q[0], y: q[1] + 0.48, s: sv(x), kind: 'tick', hw: sv(x).length * 0.15 }; F.parts.push(L); F.labels.push(L); }
+  for (let y = first(y0); y <= y1 - step / 2; y += step) { if (Math.abs(y) < 1e-9 || !tick(y)) continue; const q = P(ay, y); F.add({ t: 'line', p: [add(q, [-0.12, 0]), add(q, [0.12, 0])], w: 1.5 }); const t = sv(y), L = { t: 'label', x: q[0] - 0.22 - t.length * 0.14, y: q[1], s: t, kind: 'tick', hw: t.length * 0.15 }; F.parts.push(L); F.labels.push(L); }
+  if (ax === 0 && ay === 0) { const L = { t: 'label', x: -0.36, y: 0.42, s: 'O', kind: 'tick', hw: 0.2 }; F.parts.push(L); F.labels.push(L); }
+  F.feats.push({ n: "x o'qi", a: P(x0, ax), b: P(x1, ax) }, { n: "y o'qi", a: P(ay, y0), b: P(ay, y1) });
+  // 3) grafiklar (oyna bilan kesilgan)
+  const edge = (a, b) => { let lo = 0, hi = 1; for (let it = 0; it < 22; it++) { const m = (lo + hi) / 2, q = [a[0] + (b[0] - a[0]) * m, a[1] + (b[1] - a[1]) * m]; if (inside(q[0], q[1])) lo = m; else hi = m; } return [a[0] + (b[0] - a[0]) * lo, a[1] + (b[1] - a[1]) * lo]; };
+  const runs = (pts) => { const out = []; let cur = null; for (let j = 0; j < pts.length; j++) { const q = pts[j], inn = q && Number.isFinite(q[1]) && inside(q[0], q[1]), pv = pts[j - 1]; if (inn) { if (!cur) { cur = []; if (pv && Number.isFinite(pv[1])) cur.push(edge(q, pv)); } cur.push(q); } else if (cur) { if (q && Number.isFinite(q[1])) cur.push(edge(pv, q)); out.push(cur); cur = null; } } if (cur) out.push(cur); return out.filter((r) => r.length > 1); };
+  const vis = [];
+  gs.forEach((g, i) => {
+    let pts;
+    if (g.kind === 'vline') pts = [[g.x0, y0 - 1], [g.x0, y1 + 1]].map((q) => q);
+    else if (g.kind === 'circle') { pts = []; for (let j = 0; j <= 240; j++) { const t = (2 * Math.PI * j) / 240; pts.push([g.h + g.r * Math.cos(t), g.k + g.r * Math.sin(t)]); } }
+    else { pts = []; for (let j = 0; j <= 600; j++) { const x = x0 + ((x1 - x0) * j) / 600; pts.push([x, g.f(x)]); } }
+    const rs = g.kind === 'vline' ? (g.x0 >= x0 && g.x0 <= x1 ? [[[g.x0, y0], [g.x0, y1]]] : []) : runs(pts);
+    rs.forEach((r) => { F.add({ t: 'open', p: r.map((q) => P(q[0], q[1])), col: 'g' + i, w: 3, ...(g.kind === 'ineq' && g.op.length === 1 ? { dash: 1 } : {}) }); for (let j = 0; j + 1 < r.length; j += 30) F.feats.push({ n: `${g.eq} grafigi`, a: P(...r[j]), b: P(...r[Math.min(r.length - 1, j + 30)]) }); });
+    vis.push(rs);
+    if (!rs.length) F.errors.push(`${g.eq} grafigi oynaga tushmadi`);
+  });
+  // 4) belgilangan nuqtalar: uch, ildizlar, y o'qi bilan kesishish, grafiklar kesishmasi
+  const dots = [], addDot = (x, y, why) => { if (!inside(x, y) || dots.some((d) => Math.abs(d[0] - x) < 1e-6 && Math.abs(d[1] - y) < 1e-6)) return; dots.push([x, y, why]); };
+  gs.forEach((g, i) => { const mk = Array.isArray(g.src.marks) ? g.src.marks : []; if (mk.includes('vertex') && g.vertex) addDot(g.vertex[0], g.vertex[1], 'uchi'); if (mk.includes('roots')) (g.roots || (g.kind === 'line' && g.m ? [-g.b / g.m] : [])).forEach((r) => addDot(r, 0, "x o'qi bilan kesishish")); if (mk.includes('yint') && g.f) addDot(0, g.f(0), "y o'qi bilan kesishish"); if (mk.includes('center') && g.kind === 'circle') addDot(g.h, g.k, 'markaz'); });
+  if (s.intersections) for (let i = 0; i < gs.length; i++) for (let j = i + 1; j < gs.length; j++) { const a = gs[i], b = gs[j]; if (!a.f || !b.f) continue; const d = (x) => a.f(x) - b.f(x); for (let t = 0; t < 1200; t++) { const xa = x0 + ((x1 - x0) * t) / 1200, xb = x0 + ((x1 - x0) * (t + 1)) / 1200, da = d(xa), db = d(xb); if (Math.abs(da) < 1e-9) addDot(xa, a.f(xa), 'kesishish'); else if (da * db < 0) { let lo = xa, hi = xb; for (let it = 0; it < 40; it++) { const m = (lo + hi) / 2; if (d(lo) * d(m) <= 0) hi = m; else lo = m; } const xr = Math.round(((lo + hi) / 2) * 1e6) / 1e6; addDot(xr, a.f(xr), 'kesishish'); } } }
+  // yozuvlarni joylash: bir necha joy sinab, chiziqlar va boshqa yozuvlardan eng bo'sh joy tanlanadi
+  const avoid = [], W0 = P(x0, y1), W1 = P(x1, y0);
+  F.parts.forEach((q) => { if ((q.t === 'open' || q.t === 'line' || q.t === 'poly') && q.col !== 'grid' && !q.nostroke) { const ps = q.t === 'poly' ? q.p.concat([q.p[0]]) : q.p; for (let j = 0; j + 1 < ps.length; j++) { const a2 = ps[j], b2 = ps[j + 1], n = Math.max(1, Math.ceil(dist(a2, b2) / 0.2)); for (let t = 0; t <= n; t++) avoid.push([a2[0] + ((b2[0] - a2[0]) * t) / n, a2[1] + ((b2[1] - a2[1]) * t) / n]); } } });
+  const DIRS = [0, 1, 2, 3, 4, 5, 6, 7].map((i) => [Math.cos((i * Math.PI) / 4 - Math.PI / 4), Math.sin((i * Math.PI) / 4 - Math.PI / 4)]);
+  const score = (c, hw, hh) => { let sc = 0; for (const q of avoid) if (Math.abs(q[0] - c[0]) < hw + 0.12 && Math.abs(q[1] - c[1]) < hh + 0.1) sc += 6; for (const L of F.labels) if (Math.abs(L.x - c[0]) < L.hw + hw + 0.05 && Math.abs(L.y - c[1]) < 0.82) sc += 60; if (c[0] - hw < W0[0] - 0.2 || c[0] + hw > W1[0] + 0.6 || c[1] - hh < W0[1] - 0.3 || c[1] + hh > W1[1] + 0.3) sc += 40; return sc; };
+  const place = (txt, anchors, kind, max, hwK) => {   // anchors: [[nuqta, [yo'nalishlar]]]
+    const t = kind === 'name' ? show(txt) : plain(txt, max || 24); if (!t) return; const hw = t.length * (hwK || 0.2) + 0.12, hh = 0.42;
+    let best = null;
+    anchors.forEach(([q, dirs, bias]) => dirs.forEach((d) => [0, 0.45].forEach((extra) => { const off = 0.22 + Math.abs(d[0]) * hw + Math.abs(d[1]) * hh + extra, c = add(q, mul(d, off)), sc = score(c, hw, hh) + extra * 4 + (bias || 0); if (!best || sc < best.sc) best = { sc, c }; })));
+    const L = { t: 'label', x: best.c[0], y: best.c[1], s: t, kind, hw }; F.labels.push(L); F.parts.push(L);
+  };
+  dots.forEach(([x, y]) => { F.add({ t: 'dot', c: P(x, y), r: 4.2 }); if (s.coords) place(pt(x, y), [[P(x, y), DIRS]], 'val'); });
+  // 5) nomli nuqtalar, kesmalar, ko'pburchaklar
+  const V = {}, M = {}; Object.entries(P0).forEach(([n, q]) => { V[n] = P(q[0], q[1]); M[n] = q; });
+  const segs = (Array.isArray(s.segs) ? s.segs : []).map(toks).filter((t) => t.length === 2 && V[t[0]] && V[t[1]]);
+  (Array.isArray(s.polys) ? s.polys : []).forEach((pn) => { const t = toks(pn).filter((x) => V[x]); if (t.length >= 3) F.add({ t: 'poly', p: t.map((x) => V[x]), ...(PASTEL[s.fill] ? { fill: PASTEL[s.fill] } : {}), w: 2.6 }); });
+  segs.forEach(([a, b]) => F.add({ t: 'line', p: [V[a], V[b]], w: 2.6 }));
+  const cen = Object.keys(V).length ? centroid(Object.values(V)) : [0, 0];
+  Object.entries(V).forEach(([n, q]) => {
+    F.add({ t: 'dot', c: q, r: 4.2 }); F.feats.push({ n: `${n} nuqta`, p: q });
+    const lbl = (s.labels || {})[n], txt = lbl != null && lbl !== '' ? `${n}${plain(lbl, 20)}` : s.coords ? `${n}${pt(M[n][0], M[n][1])}` : n;
+    const d0 = sub(q, cen), dir = len(d0) < 1e-6 ? [0.7, -0.7] : nrm([d0[0] || 0.5, Math.min(d0[1], -0.2)]);
+    place(txt, [[q, [dir].concat(DIRS), 0]], txt === n ? 'name' : 'val', 24, txt === n ? 0.22 : 0.2);
+    if (lbl) { const m = plain(lbl, 30).match(/\(\s*(−?-?[\d.,√π/]+)\s*[,;]\s*(−?-?[\d.,√π/]+)\s*\)/); if (m) { const vx = valOf(m[1].replace('−', '-')), vy = valOf(m[2].replace('−', '-')); if ((vx != null && Math.abs(vx - M[n][0]) > 0.02) || (vy != null && Math.abs(vy - M[n][1]) > 0.02)) F.errors.push(`${n} nuqta yozuvi «${plain(lbl, 30)}», lekin nuqta ${pt(M[n][0], M[n][1])}`); } }
+  });
+  segs.forEach(([a, b]) => { const txt = (s.sides || {})[a + b] ?? (s.sides || {})[b + a]; if (txt) { F.edge(V[a], V[b], txt, cen, `${a}${b}`, dist(M[a], M[b])); } });
+  // 6) grafik yozuvlari: faqat masalada tenglama berilgan bo'lsa ("label": "auto" yoki matn)
+  gs.forEach((g, i) => {
+    const lab = g.src.label; if (lab == null || lab === '') return;
+    const txt = lab === 'auto' ? g.eq : String(lab);
+    if (lab !== 'auto' && g.f) { const fn = exprFn(txt); if (fn) { const xsT = [x0 + 0.3, (x0 + x1) / 2 + 0.17, x1 - 0.3, 0.5]; const bad = xsT.some((x) => { const v1 = fn(x), v2 = g.f(x); return Number.isFinite(v1) && Number.isFinite(v2) && Math.abs(v1 - v2) > Math.max(0.02, Math.abs(v2) * 0.01); }); if (bad) F.errors.push(`grafik yozuvi «${plain(txt, 40)}», lekin chizilgan grafik ${g.eq}`); } }
+    const rs = vis[i]; if (!rs.length) return;
+    const r = rs.reduce((a, b) => (b.length > a.length ? b : a)), anchors = [];
+    [0.86, 0.72, 0.58, 0.3, 0.16, 0.44].forEach((fr, ix) => { const j = Math.min(r.length - 2, Math.max(1, Math.round(r.length * fr))), a = P(...r[j - 1]), b = P(...r[j + 1]); const nv = nrm([-(b[1] - a[1]), b[0] - a[0]]); anchors.push([P(...r[j]), [nv, mul(nv, -1)], ix * 0.8]); });
+    place(txt, anchors, 'g' + i, 30, 0.19);
+  });
+  F.name = 'Koordinata tekisligi';
+  F.desc = `Koordinata tekisligi: x ${sv(x0)} dan ${sv(x1)} gacha, y ${sv(y0)} dan ${sv(y1)} gacha, katak ${step}.${gs.length ? ' Grafiklar: ' + gs.map((g, i) => `${i + 1}) ${g.d}${g.src.label ? ` (chizmada yozilgan: «${g.src.label === 'auto' ? g.eq : plain(g.src.label, 40)}»)` : ' (tenglamasi chizmada yozilmagan)'}`).join('; ') + '.' : ''}${Object.keys(M).length ? ' Nuqtalar: ' + Object.entries(M).map(([n, q]) => `${n}${pt(q[0], q[1])}`).join(', ') + '.' : ''}${dots.length ? ' Belgilangan nuqtalar: ' + dots.map((d) => `${pt(d[0], d[1])} — ${d[2]}`).join(', ') + '.' : ''}`;
+};
+
 export const FIG_TYPES = Object.keys(B);
 export function buildFigure(spec0) {
   const spec = spec0 && typeof spec0 === 'object' ? JSON.parse(JSON.stringify(spec0)) : {};
-  const t = String(spec.fig || spec.type || '').toLowerCase(), alias = { rectangle: 'rect', trapezium: 'trapezoid', cuboid: 'box', prism_rect: 'box', rectangular_prism: 'box', parallel: 'transversal', lines: 'transversal', tri: 'triangle', polygon: 'regular' }, k = alias[t] || t;
+  const t = String(spec.fig || spec.type || '').toLowerCase(), alias = { rectangle: 'rect', trapezium: 'trapezoid', cuboid: 'box', prism_rect: 'box', rectangular_prism: 'box', parallel: 'transversal', lines: 'transversal', tri: 'triangle', polygon: 'regular', graph: 'coord', coordinate: 'coord', plane: 'coord' }, k = alias[t] || t;
   if (!B[k]) return { parts: [], errors: [`noma'lum shakl turi «${t}»`], desc: '', feats: [] };
   const F = ctx(spec); spec.fig = k;
   let err; try { err = B[k](F); } catch (e) { err = 'shaklni qurib bo\'lmadi: ' + (e && e.message); }
@@ -429,6 +565,9 @@ export const FIG_MENU = [
   ['Romb', { fig: 'rhombus', a: 6, angle: 60 }],
   ['Oltiburchak', { fig: 'regular', n: 6, a: 4, center: 'O' }],
   ['Kesuvchi', { fig: 'transversal', angle: 60, lines: ['l', 'm'] }],
+  ['Koordinata', { fig: 'coord', x: [-6, 6], y: [-6, 6] }],
+  ["To'g'ri chiziq", { fig: 'coord', x: [-6, 6], y: [-6, 6], graphs: [{ f: 'line', m: 0.5, b: 1 }] }],
+  ['Parabola', { fig: 'coord', x: [-6, 6], y: [-6, 6], graphs: [{ f: 'quad', a: 0.5, h: 0, k: -3, marks: ['vertex'] }] }],
   ['Kub', { fig: 'cube', a: 6, fill: 'blue' }],
   ['Parallelepiped', { fig: 'box', l: 8, w: 5, h: 5, fill: 'blue' }],
   ['Prizma', { fig: 'prism', a: 6, b: 5, L: 7, fill: 'green' }],
@@ -447,16 +586,21 @@ export function figBounds(parts) {
   return { x0, y0, x1, y1 };
 }
 export function figToPx(res, k, ox, oy) {
-  const P = (p) => [p[0] * k + ox, p[1] * k + oy], C = FIG_COL;
+  const P = (p) => [p[0] * k + ox, p[1] * k + oy], C = FIG_COL, kept = [];
+  // o'q raqamlari: piksel oralig'i tor bo'lsa bir-biriga yopishmasin — ustma-ust tushadiganlari tashlanadi
+  const tickOk = (x, y, t) => { const w = t.length * 7.6 + 8, h = 16; if (kept.some((b) => Math.abs(b.x - x) < (b.w + w) / 2 && Math.abs(b.y - y) < h)) return false; kept.push({ x, y, w }); return true; };
   return res.parts.map((q) => {
     if (q.t === 'poly') return { t: 'poly', p: q.p.map(P), col: C.ink, w: q.w || 2.6, ...(q.fill ? { fill: q.fill } : {}), ...(q.nostroke ? { nostroke: 1 } : {}) };
-    if (q.t === 'line') return { t: 'line', p: q.p.map(P), col: q.col === 'aux' ? C.aux : C.ink, w: q.w || 2.6, ...(q.dash ? { dash: 1 } : {}) };
+    const col = (c) => (c === 'aux' ? C.aux : c === 'grid' ? '#D5DEEE' : c && c[0] === 'g' && GCOL[+c.slice(1)] ? GCOL[+c.slice(1)] : C.ink);
+    if (q.t === 'line') return { t: 'line', p: q.p.map(P), col: col(q.col), w: q.w || 2.6, ...(q.dash ? { dash: 1 } : {}) };
+    if (q.t === 'open') return { t: 'open', p: q.p.map(P), col: col(q.col), w: q.w || 2.6, ...(q.dash ? { dash: 1 } : {}) };
     if (q.t === 'ell') return { t: 'ell', c: P(q.c), rx: q.rx * k, ry: q.ry * k, col: C.ink, w: q.w || 2.6, ...(q.a0 != null ? { a0: q.a0, a1: q.a1 } : {}), ...(q.dash ? { dash: 1 } : {}), ...(q.fill ? { fill: q.fill } : {}) };
     if (q.t === 'arc') return { t: 'arc', p: q.p.map(P), col: C.arc, rad: Math.max(14, Math.min(34, (q.r || 0.85) * k)) };
     if (q.t === 'rmark') return { t: 'rmark', p: q.p.map(P), col: C.ink };
-    if (q.t === 'dot') return { t: 'dot', c: P(q.c), col: C.ink };
+    if (q.t === 'dot') return { t: 'dot', c: P(q.c), col: C.ink, ...(q.r ? { r: q.r } : {}) };
     if (q.t === 'par') return { t: 'par', p: q.p.map(P), n: q.n || 1, col: C.ink };
-    if (q.t === 'label') { const [x, y] = P([q.x, q.y]); return { t: 'text', x, y, s: q.s, size: q.kind === 'name' ? 20 : 18, col: q.kind === 'name' ? C.ink : q.kind === 'unk' ? C.unk : C.val, b: 1, ...(q.kind !== 'name' && /^[a-z]$/.test(q.s) ? { it: 1, size: 22 } : {}) }; }
+    if (q.t === 'label' && (q.kind === 'tick' || q.kind === 'axis' || q.kind[0] === 'g')) { const [x, y] = P([q.x, q.y]); return q.kind === 'tick' ? (tickOk(x, y, q.s) ? { t: 'text', x, y, s: q.s, size: 13, fw: 500, col: '#5B6478', halo: 3 } : null) : q.kind === 'axis' ? { t: 'text', x, y, s: q.s, size: 20, it: 1, col: C.ink } : { t: 'text', x, y, s: q.s, size: 16, fw: 700, col: GCOL[+q.kind.slice(1)] || C.ink, halo: 4 }; }
+    if (q.t === 'label') { const [x, y] = P([q.x, q.y]); return { t: 'text', x, y, s: q.s, size: q.kind === 'name' ? 20 : 18, col: q.kind === 'name' ? C.ink : q.kind === 'unk' ? C.unk : C.val, b: 1, halo: 4, ...(q.kind !== 'name' && /^[a-z]$/.test(q.s) ? { it: 1, size: 22 } : {}) }; }
     return null;
   }).filter(Boolean);
 }
@@ -469,5 +613,5 @@ export function figItem(spec, box, opt = {}) {
   if (opt.snap) { ox = Math.round(ox / opt.snap) * opt.snap; oy = Math.round(oy / opt.snap) * opt.snap; }
   const pk = (p) => [p[0] * k + ox, p[1] * k + oy];
   const feats = res.feats.map((f) => (f.p ? { n: f.n, p: pk(f.p) } : f.c ? { n: f.n, c: pk(f.c), r: f.r * k } : { n: f.n, a: pk(f.a), b: pk(f.b) }));
-  return { res, item: { t: 'fig', fig: res.fig, name: res.name, desc: res.desc, spec: res.spec, feats, parts: figToPx(res, k, ox, oy) } };
+  return { res, item: { t: 'fig', fig: res.fig, name: res.name, desc: res.desc, spec: res.spec, k, feats, parts: figToPx(res, k, ox, oy) } };
 }

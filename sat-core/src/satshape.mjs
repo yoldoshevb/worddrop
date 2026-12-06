@@ -137,7 +137,7 @@ function parMark(c, a, b, n, col) {   // parallellik belgisi: tomon o'rtasida «
 export function drawItem(c, it, opt = {}) {
   if (it.t === 'fig') { (it.parts || []).forEach((p) => drawItem(c, p, { markCol: opt.markCol })); return; }   // parametrik shakl (bo'laklardan)
   if (it.t === 'rmark') { const [A, O, B] = it.p; rightMark(c, O, A, B, it.col || '#C8333A'); return; }
-  if (it.t === 'dot') { c.save(); c.fillStyle = it.col || '#12172B'; c.beginPath(); c.arc(it.c[0], it.c[1], 3.2, 0, 7); c.fill(); c.restore(); return; }
+  if (it.t === 'dot') { c.save(); c.fillStyle = it.col || '#12172B'; c.beginPath(); c.arc(it.c[0], it.c[1], it.r || 3.2, 0, 7); c.fill(); if (it.r) { c.lineWidth = 2; c.strokeStyle = '#FDFEFF'; c.stroke(); } c.restore(); return; }
   if (it.t === 'par') { parMark(c, it.p[0], it.p[1], it.n, it.col || '#12172B'); return; }
   c.save(); c.lineCap = 'round'; c.lineJoin = 'round'; c.strokeStyle = it.col; c.fillStyle = it.col; c.lineWidth = it.w || 2.8;
   if (it.er) c.globalCompositeOperation = 'destination-out';
@@ -148,7 +148,11 @@ export function drawItem(c, it, opt = {}) {
     else { it.p.forEach((q, i) => (i ? c.lineTo(q[0], q[1]) : c.moveTo(q[0], q[1]))); if (it.t === 'poly') c.closePath(); }
   };
   if (it.t === 'arc') { const [A, O, B] = it.p; c.restore(); arcMark(c, O, A, B, it.col || ARCC, null, it.rad || 20); return; }   // burchak belgisi (yoy)
-  if (it.t === 'text') { c.font = it.it ? `italic 600 ${it.size || 20}px KaTeX_Main, 'Times New Roman', serif` : `${it.b ? 800 : 600} ${it.size || 20}px Inter, system-ui, sans-serif`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(it.s, it.x, it.y); c.restore(); return; }
+  if (it.t === 'text') {
+    c.font = it.it ? `italic 600 ${it.size || 20}px KaTeX_Main, 'Times New Roman', serif` : `${it.fw || (it.b ? 800 : 600)} ${it.size || 20}px Inter, system-ui, sans-serif`; c.textAlign = 'center'; c.textBaseline = 'middle';
+    if (it.halo) { c.lineWidth = it.halo; c.strokeStyle = '#FDFEFF'; c.lineJoin = 'round'; c.strokeText(it.s, it.x, it.y); }   // katak/soya ustida ham o'qilsin
+    c.fillText(it.s, it.x, it.y); c.restore(); return;
+  }
   if (it.t === 'free' && it.pts.length === 1) { c.beginPath(); c.arc(it.pts[0][0], it.pts[0][1], (it.w || 2.8) / 2, 0, 7); c.fill(); c.restore(); return; }
   if (it.fill && (it.t === 'poly' || it.t === 'ell' || it.t === 'free')) { path(); c.globalAlpha = 0.85; c.fillStyle = it.fill; c.fill(); c.globalAlpha = 1; }
   if (!it.nostroke) { if (it.dash) c.setLineDash([7, 6]); path(); c.stroke(); }
@@ -170,6 +174,19 @@ export function drawItem(c, it, opt = {}) {
   }
 }
 
+/* ───────── surish / kattalashtirish ─────────
+   f: nuqta → nuqta, k: o'lcham koeffitsienti (radiuslar uchun). Matn o'lchami o'zgarmaydi (shakl yozuvlari bir xil bo'lib qoladi). */
+export function mapItem(it, f, k = 1) {
+  const o = Object.assign({}, it);
+  if (o.p) o.p = o.p.map(f);
+  if (o.pts) o.pts = o.pts.map(f);
+  if (o.c) o.c = f(o.c);
+  if (o.t === 'text') { const q = f([o.x, o.y]); o.x = q[0]; o.y = q[1]; }
+  if (o.rx != null) o.rx *= k; if (o.ry != null) o.ry *= k;
+  if (o.parts) o.parts = o.parts.map((q) => mapItem(q, f, k));
+  if (o.feats) o.feats = o.feats.map((e) => { const n = Object.assign({}, e); ['p', 'a', 'b', 'c'].forEach((key) => { if (n[key]) n[key] = f(n[key]); }); if (n.r != null) n.r *= k; return n; });
+  return o;
+}
 /* ───────── nuqtadagi shakl ───────── */
 function inPoly(p, v) { let ins = false; for (let i = 0, j = v.length - 1; i < v.length; j = i++) { const a = v[i], b = v[j]; if ((a[1] > p[1]) !== (b[1] > p[1]) && p[0] < ((b[0] - a[0]) * (p[1] - a[1])) / (b[1] - a[1] || 1e-9) + a[0]) ins = !ins; } return ins; }
 export function isClosedFree(it) { return it.t === 'free' && it.pts.length > 8 && dist(it.pts[0], it.pts[it.pts.length - 1]) < Math.max(20, pathLen(it.pts) * 0.15); }

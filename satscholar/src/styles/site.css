@@ -679,6 +679,7 @@ details[open]>summary.pg-dh{margin-bottom:10px}
 @media(max-width:699px){
   .cz-a1{display:none}.cz-a2{display:flex}.cz-a2 .cz-sep{display:none}
   .cz-t.on span{display:none}.cz-t.on{padding-left:0}
+  .cz-figs-b span{display:none}.cz-figs-b{padding-left:0;background:var(--b1)}
   .cz-cur{display:flex}
   .cz-sws{display:none;position:absolute;left:6px;top:46px;z-index:6;background:var(--sur);border:1px solid var(--line);border-radius:16px;box-shadow:var(--sh2);padding:4px}
   .cz-sws.open{display:flex}
@@ -701,6 +702,15 @@ details[open]>summary.pg-dh{margin-bottom:10px}
 .cz-paper.grid{background-image:linear-gradient(rgba(47,111,237,.14) 1px,transparent 1px),linear-gradient(90deg,rgba(47,111,237,.14) 1px,transparent 1px);background-size:24px 24px;background-position:-1px -1px}
 .cz-paper canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair}
 .cz-txt{position:absolute;transform:translate(-50%,-50%);z-index:2}
+.cz-h{position:absolute;z-index:3;width:44px;height:44px;margin:-22px 0 0 -22px;border:none;background:none;padding:0;touch-action:none;cursor:nwse-resize}
+.cz-h.h1,.cz-h.h3{cursor:nesw-resize}
+.cz-h::after{content:"";position:absolute;left:14px;top:14px;width:16px;height:16px;border-radius:50%;background:#fff;border:2.5px solid var(--b6);box-shadow:0 1px 4px rgba(18,23,43,.25)}
+.cz-paper .sp-toast{top:auto;bottom:14px;max-width:calc(100% - 28px);text-align:center;z-index:4}
+.cz-paper.tb .sp-toast{top:14px;bottom:auto}
+.cz-selbar{position:absolute;z-index:3;display:flex;gap:2px;padding:4px;background:var(--i9);border-radius:14px;box-shadow:0 10px 24px rgba(18,23,43,.22)}
+.cz-selbar button{width:46px;height:44px;border:none;background:none;border-radius:10px;color:#fff;display:grid;place-items:center;cursor:pointer}
+.cz-selbar button:hover{background:rgba(255,255,255,.12)}
+.cz-selbar svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 .cz-txt input{width:150px;height:40px;border:2px solid var(--b6);border-radius:10px;padding:0 10px;font:700 17px var(--font);box-shadow:var(--sh2)}
 .cz-empty{position:absolute;left:14px;right:14px;top:14px;display:grid;gap:8px;pointer-events:none}
 .cz-empty p{font-size:13.5px;color:var(--i5);background:rgba(253,254,255,.92);padding:4px 6px;border-radius:8px;width:max-content;max-width:100%}
