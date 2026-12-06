@@ -1,86 +1,133 @@
 ---
 import Site from '../layouts/Site.astro';
 import HeroDemo from '../components/HeroDemo.jsx';
-const vign = {
-  Dars: '<rect x="2" y="2" width="76" height="52" rx="4" fill="#fff"/><path d="M8 46H74M14 6v44" stroke="#9AA8C7" stroke-width="1.2"/><path d="M16 12c8 34 18 36 26 36s16-6 26-36" fill="none" stroke="#2443D0" stroke-width="2.6" stroke-linecap="round"/><circle cx="42" cy="44" r="3.2" fill="#C8352A"/><text x="47" y="40" font-family="Caveat" font-weight="600" font-size="11" fill="#C8352A">min</text>',
-  Mashq: '<rect x="2" y="2" width="76" height="52" rx="4" fill="#fff"/><g stroke="#17213B" stroke-width="1.6" fill="none"><circle cx="18" cy="28" r="8"/><circle cx="62" cy="28" r="8"/><circle cx="47" cy="28" r="8"/></g><circle cx="33" cy="28" r="8" fill="#2443D0"/><text x="27" y="14" font-family="Caveat" font-weight="600" font-size="11" fill="#2443D0">B?</text><path d="M10 46h60" stroke="#C7D3EC" stroke-width="1.5" stroke-dasharray="3 3"/>',
-  Tahlil: '<rect x="2" y="2" width="76" height="52" rx="4" fill="#fff"/><path d="M12 20h40M12 30h52M12 40h30" stroke="#C7D3EC" stroke-width="3" stroke-linecap="round"/><path d="M50 30c-14-2-16-14-2-16 15-2 20 12 6 16-8 2-14 0-16-3" fill="none" stroke="#C8352A" stroke-width="2.2" stroke-linecap="round"/><text x="54" y="50" font-family="Caveat" font-weight="600" font-size="12" fill="#C8352A">tuzoq</text>',
-  Prognoz: '<rect x="2" y="2" width="76" height="52" rx="4" fill="#fff"/><path d="M8 40h64" stroke="#17213B" stroke-width="1.8"/><path d="M8 40v-5M24 40v-3M40 40v-5M56 40v-3M72 40v-5" stroke="#17213B" stroke-width="1.4"/><rect x="36" y="24" width="18" height="16" fill="#2443D0" opacity=".25" stroke="#2443D0" stroke-width="1.6"/><path d="M62 14v26" stroke="#C8352A" stroke-width="1.6" stroke-dasharray="3 2"/><text x="36" y="19" font-family="Caveat" font-weight="600" font-size="11" fill="#2443D0">+40</text>',
+import FigShowcase from '../components/FigShowcase.jsx';
+// Landing «Tekshirilgan varaq»: katak qog'oz, SAT varag'i va o'qituvchining qizil ruchkasi.
+const traps = {
+  Math: [
+    ['Ketma-ket foizlar', "20% oshib, keyin 20% kamaysa — narx joyida qolmaydi, 4% kamayadi."],
+    ['Ishora xatosi', "Qavs ochilganda minus ichkaridagi hadlarning hammasiga o'tmay qoladi."],
+    ['2πr va πr²', "Aylana uzunligi bilan doira yuzi o'rnini almashtiradi."],
+    ["Mediana va o'rtacha", "So'ralgani mediana, hisoblangani o'rtacha qiymat."],
+  ],
+  'Reading and Writing': [
+    ['Comma splice', "Ikki to'liq gap faqat vergul bilan ulanadi."],
+    ['Ega va kesim mosligi', "Oradagi uzun ibora haqiqiy egani yashiradi."],
+    ['Zamon mos emas', "Matndagi vaqt bilan fe'l zamoni to'qnashadi."],
+    ['Apostrof', "its va it's, their va they're adashtiriladi."],
+  ],
 };
-const tint = { Dars: 't-mint', Mashq: 't-sky', Tahlil: 't-peach', Prognoz: 't-lilac' };
-const traps = ['Comma splice', 'Ishora xatosi', 'Foiz va kasr chalkashligi', 'Run-on', 'Amallar tartibi', "Ag'darilgan kasr", 'Ega va kesim mosligi', "Qavs e'tiborsiz qoldi", 'Keraksiz vergul', 'Diskriminant ishorasi', 'Zamon mos emas', 'Yaxlitlash', 'Mediana va o\'rtacha', 'Apostrof', '2πr va πr²'];
 const steps = [
-  ['Dars', "Mavzu o'zbekcha tushuntiriladi: rasm, jonli grafik va darslikdagidek qadamma-qadam yechim."],
-  ['Mashq', "Savollar raqamli SAT interfeysida: taymer, belgilash, variantni chizib tashlash, yonida kalkulyator."],
-  ['Tahlil', "Har xatoda qizil ruchka: qaysi tuzoq, to'g'ri yechim, kalkulyatordagi tez yo'l va Mentor bilan suhbat."],
-  ['Prognoz', "Ball oralig'i yangilanadi va keyingi mashg'ulot eng ko'p ball beradigan ko'nikmadan tuziladi."],
+  ['Dars', "Mavzu o'zbekcha: rasm, jonli grafik va qadamma-qadam yechim."],
+  ['Mashq', "Raqamli SAT interfeysi: taymer, belgilash, variantni chizib tashlash, kalkulyator."],
+  ['Tahlil', "Xato javobga qizil ruchka: qaysi tuzoq, to'g'ri yo'l va Mentor bilan suhbat."],
+  ['Prognoz', "Ball oralig'i yangilanadi, keyingi mashq eng ko'p ball beradigan ko'nikmadan."],
 ];
-const skills = [['Chiziqli tenglamalar', 86, 'l4'], ['Foizlar', 58, 'l2'], ["Gap chegaralari", 41, 'l1']];
+const skills = [['Chiziqli tenglamalar', 86, 'hi'], ['Foizlar', 58, 'mid'], ['Gap chegaralari', 41, 'lo']];
+const pct = (v) => ((v - 400) / 1200) * 100;
 ---
 <Site>
-  <section class="hero">
-    <div class="wrap hero-in">
-      <div class="hero-copy">
+  <section class="ld-hero">
+    <div class="wrap ld-hero-in">
+      <div class="ld-copy">
         <h1>Har bir xatoning sababi bor.</h1>
-        <p class="hero-lead">SATScholar javobingizni tekshiradi va qaysi tuzoqqa tushganingizni ko'rsatadi. Raqamli SAT uchun o'zbek tilida: darslar, imtihondagidek mashq va taxminiy ball.</p>
-        <div class="hero-cta"><a class="btn btn-primary" href="/app">Bepul boshlash</a><a class="btn btn-ghost" href="/learn">Darslarni ko'rish</a></div>
-        <ul class="hero-facts"><li class="t-sky"><b>28</b> Math darsi</li><li class="t-lilac"><b>360</b> Reading and Writing savoli</li><li class="t-mint">Math savollari har safar yangi</li></ul>
-        <p class="hero-small">Ro'yxatdan o'tmasdan ham ishlaydi. WordDrop hisobingiz bilan kirsangiz, progress saqlanadi.</p>
+        <p class="ld-lead">SATScholar javobingizni tekshiradi va qaysi tuzoqqa tushganingizni ko'rsatadi. Raqamli SAT uchun o'zbek tilida: darslar, imtihondagidek mashq va taxminiy ball.</p>
+        <div class="ld-cta"><a class="btn btn-primary ld-go" href="/app">Bepul boshlash</a><a class="ld-link" href="/learn">Darslarni ko'rish</a></div>
+        <dl class="ld-facts">
+          <div><dt>28</dt><dd>Math darsi</dd></div>
+          <div><dt>360</dt><dd>Reading and Writing savoli</dd></div>
+          <div><dt>Cheksiz</dt><dd>Math savollari har safar yangi</dd></div>
+        </dl>
+        <p class="ld-small">Ro'yxatdan o'tmasdan ham ishlaydi. WordDrop hisobingiz bilan kirsangiz, progress saqlanadi.</p>
       </div>
       <HeroDemo client:load />
     </div>
   </section>
 
-  <section class="traps" aria-label="SATScholar aniqlaydigan tuzoqlardan namunalar">
-    <div class="traps-row">{[0, 1].map((k) => <div class="traps-track" aria-hidden={k === 1 ? 'true' : undefined}>{traps.map((t, i) => <span class={['t-peach', 't-sky', 't-sun', 't-lilac', 't-mint'][i % 5]}>{t}</span>)}</div>)}</div>
-  </section>
-
-  <section class="lp-sec">
-    <div class="wrap">
-      <h2 class="lp-h">Bir mashg'ulot qanday o'tadi</h2>
-      <ol class="flow">
-        {steps.map(([t, d], i) => <li class={tint[t]}><svg class="flow-v" viewBox="0 0 80 56" aria-hidden="true" set:html={vign[t]} /><h3>{t}</h3><p>{d}</p></li>)}
-      </ol>
+  <section class="ld-sec">
+    <div class="wrap ld-two">
+      <div class="ld-intro">
+        <h2>Qizil ruchka nimani belgilaydi</h2>
+        <p>Har noto'g'ri variant ortida aniq xato turadi. SATScholar uni nomi bilan aytadi, to'g'ri yo'lni ko'rsatadi va keyingi mashqqa shu turdagi savollarni qo'shadi.</p>
+      </div>
+      <div class="ld-ledger">
+        {Object.entries(traps).map(([sec, list]) => (
+          <div class="ld-col">
+            <h3>{sec}</h3>
+            <dl>{list.map(([t, d]) => <div><dt><span class="ld-mark">{t}</span></dt><dd>{d}</dd></div>)}</dl>
+          </div>
+        ))}
+      </div>
     </div>
   </section>
 
-  <section class="lp-sec">
-    <div class="wrap split">
-      <div>
-        <h2 class="lp-h">Ballingiz qayerdan chiqadi</h2>
-        <p class="lp-p">Har javob rasmiy SAT ko'nikmalaridan biriga yoziladi. Yangi javoblar eskilaridan og'irroq hisoblanadi, shuning uchun prognoz siz bilan birga o'sadi.</p>
-        <p class="lp-p">Oraliq qanchalik tor bo'lsa, baho shunchalik ishonchli. Keyingi mashq esa ballni eng tez ko'taradigan ko'nikmadan boshlanadi.</p>
-      </div>
-      <figure class="report" aria-label="Natijalar sahifasidan namuna">
-        <div class="report-head"><span>Taxminiy ball</span><b>1180–1290</b></div>
-        <div class="ruler" aria-hidden="true">
-          <div class="ruler-band" style="left:65%;width:9.2%"></div>
-          <div class="ruler-goal" style="left:83.3%"><span>maqsad 1400</span></div>
-          <div class="ruler-ticks">{[400, 600, 800, 1000, 1200, 1400, 1600].map((v) => <span>{v}</span>)}</div>
+  <section class="ld-sec">
+    <div class="wrap">
+      <h2 class="ld-h">Bir mashg'ulot qanday o'tadi</h2>
+      <ol class="ld-steps">{steps.map(([t, d]) => <li><h3>{t}</h3><p>{d}</p></li>)}</ol>
+    </div>
+  </section>
+
+  <section class="ld-sec ld-draw">
+    <div class="wrap">
+      <div class="ld-two ld-draw-head">
+        <h2>Masalani yozing — chizma aniq chiziladi</h2>
+        <div>
+          <p>Mentor shakl turi va o'lchamlarini aniqlaydi, chizmani dastur o'zi quradi: burchak, balandlik va yozuvlar o'z joyida, sonlar shaklga mos. Trapetsiyadan konusgacha, parabola va tengsizlik grafigigacha.</p>
+          <a class="ld-link" href="/draw">Chizmani ochish</a>
         </div>
-        <ul class="report-sk">
-          {skills.map(([t, v, c]) => <li class={c}><span>{t}</span><i><b style={`width:${v}%`} /></i><em>{v}%</em></li>)}
-        </ul>
-        <p class="report-next"><b>Keyingisi:</b> gap chegaralari — 10 ta savol, taxminan +40 ball.</p>
-      </figure>
-    </div>
-  </section>
-
-  <section class="lp-sec">
-    <div class="wrap">
-      <h2 class="lp-h">Raqamli SAT tuzilishi</h2>
-      <div class="fmt">
-        <div class="t-lilac"><h3>Reading and Writing</h3><div class="mods" aria-hidden="true"><span class="mod">1-modul<b>32 daq</b></span><span class="mod fork"><i>osonroq</i><i>qiyinroq</i><b>32 daq</b></span></div><dl><dt>Vaqt</dt><dd>64 daqiqa, ikki modul</dd><dt>Savollar</dt><dd>54 ta qisqa matn, har birida bitta savol</dd><dt>Ball</dt><dd>200 dan 800 gacha</dd></dl></div>
-        <div class="t-sky"><h3>Math</h3><div class="mods" aria-hidden="true"><span class="mod">1-modul<b>35 daq</b></span><span class="mod fork"><i>osonroq</i><i>qiyinroq</i><b>35 daq</b></span></div><dl><dt>Vaqt</dt><dd>70 daqiqa, ikki modul</dd><dt>Savollar</dt><dd>44 ta, variantli va javobni o'zi yoziladigan</dd><dt>Ball</dt><dd>200 dan 800 gacha</dd></dl></div>
       </div>
-      <p class="fmt-note">Ikkinchi modul birinchisidagi natijangizga qarab osonroq yoki qiyinroq bo'ladi. Kalkulyator butun Math bo'limida ruxsat etilgan.</p>
+      <FigShowcase client:idle />
     </div>
   </section>
 
-  <section class="lp-end">
-    <div class="wrap lp-end-in">
+  <section class="ld-sec">
+    <div class="wrap">
+      <div class="ld-two">
+        <div class="ld-intro">
+          <h2>Ballingiz qayerdan chiqadi</h2>
+          <p>Har javob rasmiy SAT ko'nikmalaridan biriga yoziladi. Yangi javoblar eskilaridan og'irroq hisoblanadi, shuning uchun prognoz siz bilan birga o'sadi. Oraliq qanchalik tor bo'lsa, baho shunchalik ishonchli.</p>
+        </div>
+        <figure class="ld-score" aria-label="Natijalar sahifasidan namuna">
+          <figcaption>Taxminiy ball</figcaption>
+          <p class="ld-big">1180–1290</p>
+          <div class="ld-ruler" aria-hidden="true">
+            <div class="ld-band" style={`left:${pct(1180)}%;width:${pct(1290) - pct(1180)}%`}></div>
+            <div class="ld-goal" style={`left:${pct(1400)}%`}><span>maqsad 1400</span></div>
+            <div class="ld-ticks">{[400, 600, 800, 1000, 1200, 1400, 1600].map((v) => <span style={`left:${pct(v)}%`}>{v}</span>)}</div>
+          </div>
+          <table class="ld-skills">
+            <tbody>{skills.map(([t, v, c]) => <tr class={c}><th scope="row">{t}</th><td><i><b style={`width:${v}%`} /></i></td><td>{v}%</td></tr>)}</tbody>
+          </table>
+          <p class="ld-next">Keyingisi: gap chegaralari — 10 ta savol, taxminan +40 ball.</p>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="ld-sec">
+    <div class="wrap">
+      <h2 class="ld-h">Raqamli SAT tuzilishi</h2>
+      <div class="ld-format">
+        {[['Reading and Writing', 32, '54 ta qisqa matn, har birida bitta savol'], ['Math', 35, "44 ta savol: variantli va javobni o'zi yoziladigan"]].map(([t, m, q]) => (
+          <div class="ld-fmt">
+            <h3>{t}</h3>
+            <div class="ld-tl" aria-label={`Ikki modul, har biri ${m} daqiqa`}>
+              <span class="m1">1-modul<b>{m} daq</b></span>
+              <span class="m2"><i>osonroq</i><i>qiyinroq</i><b>2-modul, {m} daq</b></span>
+            </div>
+            <p>{q}. Jami {m * 2} daqiqa, ball 200 dan 800 gacha.</p>
+          </div>
+        ))}
+      </div>
+      <p class="ld-note">Ikkinchi modul birinchisidagi natijangizga qarab osonroq yoki qiyinroq bo'ladi. Kalkulyator butun Math bo'limida ruxsat etilgan. Ikki bo'lim birgalikda 400–1600 ball.</p>
+    </div>
+  </section>
+
+  <section class="ld-end">
+    <div class="wrap ld-end-in">
       <h2>Birinchi 10 ta savolni bugun ishlang.</h2>
-      <div class="hero-cta"><a class="btn btn-primary" href="/practice?n=10&auto=1">Mashqni boshlash</a><a class="btn btn-ghost" href="/login">Kirish</a></div>
+      <div class="ld-cta"><a class="btn btn-primary ld-go" href="/practice?n=10&auto=1">Mashqni boshlash</a><a class="ld-link" href="/login">Hisobga kirish</a></div>
     </div>
   </section>
 </Site>

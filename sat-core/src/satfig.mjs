@@ -553,7 +553,10 @@ export function buildFigure(spec0) {
   const bad = F.parts.some((p) => JSON.stringify(p).match(/NaN|Infinity|null/));
   if (bad) return { parts: [], errors: ["o'lchamlar noto'g'ri (son bo'lmagan qiymat)"], desc: '', feats: [], fig: k };
   const given = F.given.length ? ` Chizmada yozilgan: ${F.given.join('; ')}.` : '';
-  return { fig: k, name: F.name, parts: F.parts, feats: F.feats, desc: F.desc + given, errors: F.errors, spec: F.spec };
+  // chizish tartibi: bo'yalgan sohalar → chiziqlar → yozuvlar (yozuv hech qachon fon ostida qolmaydi)
+  const rank = (q) => (q.t === 'label' ? 2 : q.t === 'poly' && q.fill ? 0 : 1);
+  const parts = F.parts.map((q, i) => [rank(q), i, q]).sort((a, b) => a[0] - b[0] || a[1] - b[1]).map((x) => x[2]);
+  return { fig: k, name: F.name, parts, feats: F.feats, desc: F.desc + given, errors: F.errors, spec: F.spec };
 }
 
 // Studio «Shakllar» menyusi: tayyor shakllar (katakda haqiqiy o'lcham, yozuvsiz)

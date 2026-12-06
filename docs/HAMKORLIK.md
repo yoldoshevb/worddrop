@@ -157,3 +157,9 @@ Boshqa tomon hududida o'zgarish kerak bo'lsa — avval Bexruz orqali kelishiladi
 - `sw.js` eski hostlarda o'zini o'chiradi. O'zgargan keshli fayllar yangi nom oldi (cert.v2.js, post-art.v2.js, app.* hash).
 - SATScholar: `sat.worddrop.uz` custom domain (wrangler), canonical/og:url, robots.txt, sitemap.xml; /s va /login noindex.
 - Egasi uchun qadamlar (Cloudflare Redirect Rules, Search Console «Change of address», BotFather, Supabase URL'lar): `docs/DOMEN.md`.
+
+## 2026-12-06 — Chizma: koordinata tekisligi, tahrirlash; SAT landing qayta loyiha
+- satfig `coord`: o'qlar, katak, siyraklashadigan raqamlar; to'g'ri chiziq, vertikal, parabola, modul, ko'rsatkichli, ko'phad, aylana, tengsizlik sohasi; uch/ildiz/kesishma; nuqta, kesma, ko'pburchak. Yozuvlar ballash bilan joylanadi. Grafik yozuvi va nuqta koordinatasi haqiqiy grafikka solishtiriladi. Barcha shakllarda chizish tartibi: fon → chiziq → yozuv.
+- Studio «Tanlash»: surish, DOM tutqichlar bilan kattalashtirish (shakl spec'dan yangi masshtabda qayta quriladi), Nusxa/O'chirish paneli, yozuvni qayta bosib tahrirlash (uslub moslanadi, Esc bekor), klaviatura yorliqlari, to'liq orqaga/qaytarish tarixi. Tutqichlar varaq ichida qoladi.
+- Landing «Tekshirilgan varaq»: katak qog'oz hero va daftar hoshiyasi, Bluebook uslubidagi jonli savol (qizil ruchka), tuzoqlar daftari, mashg'ulot ketma-ketligi, jonli chizmalar (FigShowcase — satfig bilan sahifaning o'zida), ball chizg'ichi, imtihon tuzilishi vaqt chizig'i. Eski kartochka/pill uslubi va CSS'i olib tashlandi.
+- QA: `czedit.py` (yangi), `cz.py` asboblarni nomi bilan bosadi; audit JAMI 0.
