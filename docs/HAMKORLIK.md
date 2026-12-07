@@ -172,3 +172,11 @@ Boshqa tomon hududida o'zgarish kerak bo'lsa — avval Bexruz orqali kelishiladi
 - Footer butun saytda: brend, Bo'limlar, WordDrop (sayt, bot, kanal), Huquqiy, College Board eslatmasi.
 - HeroDemo.jsx, FigShowcase.jsx va eski `ld-/hd-/fs-` CSS o'chirildi.
 - `audit.py`: gradient fonli elementlarda kontrast gradientning birinchi rangi bilan o'lchanadi; `role=img`/`aria-hidden` illyustratsiyalar matn sifatida tekshirilmaydi. JAMI 0 (360/390/768/1440).
+
+## 2026-12-08 (2) — SAT landing: o'z palitrasi va detallari
+- Egasi fikri: oldingi versiya WordDrop'ning nusxasi, rang yo'q, matnlar maqtovli. Talab: #5B3DF5 + sariq, qizil, pushti, qora; WordDrop detallari o'rniga o'zinikilar; matnlar xolis, faktlar.
+- Olib tashlandi: Fraunces kursiv qator, nuqtali to'r, badge, gradient tugma, ko'k eyebrow'lar, h2'dagi kursiv urg'u.
+- O'z detallari: hero ostida 400–1600 ball chizg'ichi (sariq, taxminiy oraliq pushti), qora chegarali va qattiq soyali tugmalar, rangli kartalar (binafsha/sariq/pushti/qora), telefonlarga rangli qattiq soya, qora raqamlar tasmasi, sariq yakuniy blok, qora footer. Logo va favicon #5B3DF5.
+- Matnlar: shior va undovlarsiz ("Raqamli SAT'ga tayyorgarlik, o'zbek tilida", "Ilovada nima bor", "Ekranlar", "Imtihon formati").
+- Eski WebView (Telegram ichki brauzeri) container query'ni bilmagani uchun mockup 1100px bo'lib ketgan edi: vw bo'yicha zaxira qo'shildi.
+- audit JAMI 0.

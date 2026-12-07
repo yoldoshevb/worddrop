@@ -15,7 +15,7 @@
 .sh-nav a{padding:10px 14px;border-radius:12px;text-decoration:none;font-weight:600;color:var(--i7)}
 .sh-nav a:hover{background:var(--b0);color:var(--b7)}
 @media(min-width:760px){.sh-nav{display:flex;margin-right:auto}.sh .logo{margin-right:0}}
-.sf{margin-top:80px;background:#08183A;color:rgba(255,255,255,.78);padding:56px 0 calc(32px + env(safe-area-inset-bottom))}
+.sf{margin-top:80px;background:#000;color:rgba(255,255,255,.78);padding:56px 0 calc(32px + env(safe-area-inset-bottom))}
 .sf-in{display:grid;gap:32px 24px;grid-template-columns:1fr 1fr}
 .sf-brand{grid-column:1/-1;display:grid;gap:8px;align-content:start;max-width:340px}
 .sf-brand .logo{margin-top:-12px}
@@ -26,7 +26,7 @@
 .sf-col h2{font:700 14px/1 var(--font);color:#fff;margin:0 0 6px}
 .sf-col a{display:flex;align-items:center;min-height:40px;font-size:14.5px;color:rgba(255,255,255,.78);text-decoration:none}
 .sf-col a:hover{color:#fff;text-decoration:underline}
-.sf a:focus-visible{outline:3px solid #5B8CFF;outline-offset:2px}
+.sf a:focus-visible{outline:3px solid #A99BFF;outline-offset:2px}
 .sf-legal{display:grid;gap:6px;margin-top:40px;font-size:12.5px;line-height:1.55;color:rgba(255,255,255,.66)}
 @media(min-width:820px){.sf-in{grid-template-columns:1.6fr 1fr 1fr 1fr}.sf-brand{grid-column:auto}}
 .am{position:relative}

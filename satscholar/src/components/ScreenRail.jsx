@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'preact/hooks';
 import { figItem } from '../lib/fig.js';
 import { drawItem } from '../lib/shapes.js';
 
-/* Landing: «Ichkarida shunday ko'rinadi» — 5 ta telefon ekrani, gorizontal aylantiriladi (strelkalar va nuqtalar).
+/* Landing: «Ekranlar» — 5 ta telefon ekrani, gorizontal aylantiriladi (strelkalar va nuqtalar).
    Chizma ekranidagi konus Studio'dagi aynan shu dastur bilan chiziladi (rasm emas). */
 function Cone() {
   const ref = useRef(null);
@@ -22,17 +22,17 @@ function Cone() {
 
 const Status = () => <div class="ph-st"><b>9:41</b><i></i></div>;
 const SCREENS = [
-  ['Dars', "Mavzu o'zbekcha", "Rasm, jonli misol va qadamma-qadam yechim. 28 ta Math darsi.",
+  ['Dars', "Mavzu bo'yicha dars", "Qoida, misol va yechim qadamlari. Math bo'yicha 28 ta dars.",
     <div class="scr-in">
       <Status />
       <p class="scr-k">Math, 9-dars</p>
       <p class="scr-t">Ketma-ket foizlar</p>
-      <p class="scr-p">Foizlar qo'shilmaydi — har biri yangi narxga ko'paytiriladi.</p>
+      <p class="scr-p">Foizlar qo'shilmaydi, har biri yangi narxga ko'paytiriladi.</p>
       <div class="scr-steps"><span>100</span><i>× 1,2</i><span>120</span><i>× 0,8</i><span class="g">96</span></div>
       <div class="scr-rule">Yakuniy o'zgarish: <b>−4%</b></div>
       <div class="scr-btn">Mashq qilish</div>
     </div>],
-  ['Mashq', 'Imtihondagidek', "Modul taymeri, belgilash, variantni chizib tashlash va kalkulyator.",
+  ['Mashq', 'Imtihon formatida', "Modul taymeri, belgilash, variantni chizib tashlash va kalkulyator.",
     <div class="scr-in">
       <Status />
       <div class="scr-bar"><span>Math, 1-modul</span><b>31:42</b></div>
@@ -44,7 +44,7 @@ const SCREENS = [
       <div class="scr-o"><span>D</span>3</div>
       <div class="scr-foot"><span>Belgilash</span><span class="scr-btn sm">Keyingi</span></div>
     </div>],
-  ['Tahlil', 'Xatoning sababi', "Qizil ruchka tuzoqni nomlaydi, Mentor o'zbekcha tushuntiradi.",
+  ['Izoh', 'Xato izohi', "Noto'g'ri javobdan keyin xato turi va izoh. Mentorga savol berish mumkin.",
     <div class="scr-in">
       <Status />
       <p class="scr-k">7-savol, noto'g'ri</p>
@@ -53,7 +53,7 @@ const SCREENS = [
       <div class="scr-chat me">Nega 0% emas?</div>
       <div class="scr-chat">100 deb oling: 100 → 120 → 96. Ikkinchi foiz kattaroq songa qo'llanadi.</div>
     </div>],
-  ['Chizma', 'Matndan chizma', "Masalani yozing — chizma aniq quriladi: burchak, balandlik va yozuvlar o'z joyida.",
+  ['Chizma', 'Matndan chizma', "Masala matnidan o'lchamlar va yozuvlar bilan chizma quriladi.",
     <div class="scr-in">
       <Status />
       <p class="scr-k">Mentor chizmasi</p>
@@ -61,7 +61,7 @@ const SCREENS = [
       <div class="scr-paper"><Cone /></div>
       <p class="scr-ans">Javob: <b>13</b></p>
     </div>],
-  ['Natijalar', "Ball va ko'nikmalar", "Taxminiy ball oralig'i va eng ko'p ball beradigan keyingi mavzu.",
+  ['Natijalar', "Ball va ko'nikmalar", "Taxminiy ball oralig'i va har bir ko'nikma bo'yicha natija.",
     <div class="scr-in">
       <Status />
       <p class="scr-k">Taxminiy ball</p>
@@ -90,7 +90,7 @@ export default function ScreenRail() {
         {SCREENS.map(([t, k, d, scr], i) => (
           <figure class="scr-item" aria-label={`${i + 1}-ekran: ${t}`}>
             <div class="scr-phone" aria-hidden="true"><div class="scr-scr">{scr}</div></div>
-            <figcaption><span class="scr-pill">{String(i + 1).padStart(2, '0')} {t}</span><b>{k}</b><span>{d}</span></figcaption>
+            <figcaption><span class="scr-pill">{t}</span><b>{k}</b><span>{d}</span></figcaption>
           </figure>
         ))}
       </div>
