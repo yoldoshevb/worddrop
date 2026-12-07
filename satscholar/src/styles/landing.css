@@ -45,7 +45,9 @@
 
 /* ── noutbuk + telefon (em birlikda; .lx-scale konteyner kengligiga qarab masshtab beradi) ── */
 .lx-stage{container-type:inline-size;width:100%;max-width:660px;justify-self:center}
-.lx-scale{position:relative;font-size:calc(100cqw / 70);width:70em;height:44em}
+/* eski WebView (Telegram ichki brauzeri) container query bilmaydi: vw bo'yicha zaxira */
+.lx-scale{position:relative;font-size:calc(min(100vw - 40px, 560px) / 70);width:70em;height:44em}
+@supports (width:1cqw){.lx-scale{font-size:calc(100cqw / 70)}}
 .lx-laptop{position:absolute;left:0;top:1em;width:55em}
 .lx-lid{background:#0F1B3D;border-radius:1.8em 1.8em .6em .6em;padding:1.1em 1.1em 1.6em;box-shadow:0 2.4em 4em -1.6em rgba(8,24,58,.45)}
 .lx-screen{position:relative;height:33.5em;background:#fff;border-radius:.6em;overflow:hidden;display:flex;flex-direction:column;font-family:var(--font);color:#1C1C1C}
