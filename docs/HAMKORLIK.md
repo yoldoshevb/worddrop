@@ -163,3 +163,12 @@ Boshqa tomon hududida o'zgarish kerak bo'lsa — avval Bexruz orqali kelishiladi
 - Studio «Tanlash»: surish, DOM tutqichlar bilan kattalashtirish (shakl spec'dan yangi masshtabda qayta quriladi), Nusxa/O'chirish paneli, yozuvni qayta bosib tahrirlash (uslub moslanadi, Esc bekor), klaviatura yorliqlari, to'liq orqaga/qaytarish tarixi. Tutqichlar varaq ichida qoladi.
 - Landing «Tekshirilgan varaq»: katak qog'oz hero va daftar hoshiyasi, Bluebook uslubidagi jonli savol (qizil ruchka), tuzoqlar daftari, mashg'ulot ketma-ketligi, jonli chizmalar (FigShowcase — satfig bilan sahifaning o'zida), ball chizg'ichi, imtihon tuzilishi vaqt chizig'i. Eski kartochka/pill uslubi va CSS'i olib tashlandi.
 - QA: `czedit.py` (yangi), `cz.py` asboblarni nomi bilan bosadi; audit JAMI 0.
+
+## 2026-12-08 — SAT landing: WordDrop oilasida, mahsulotni ko'rsatadigan
+- Sabab: oldingi ikki variant «generic» deb rad etildi. Tahlil: mahsulotning o'zi ko'rinmasdi. Tadqiqot (SaaS va SAT tayyorgarlik landinglari): heroda bitta va'da, bitta asosiy tugma, mahsulot ekrani; kam bo'lim; o'ylab topilmagan dalil.
+- Dizayn tili WordDrop'dan: och ko'k fon va nuqtali to'r, 3 qatorli H1 (qalin / Fraunces kursiv / ko'k), badge, asimmetrik gradient tugma, to'q tasma, to'q footer. SAT'ga xos: noutbukdagi Bluebook uslubidagi imtihon ekrani (qizil ruchka — tuzoq, yashil — to'g'ri, bitta animatsiya, reduced-motion hurmat qilinadi) va telefonda taxminiy ball; mockup'lar `em` + container query bilan masshtablanadi.
+- Bo'limlar: Nega (4 karta, har biri tegishli sahifaga), 5 ekran karuseli (`ScreenRail.jsx`; Chizma ekranida satfig konusi jonli chiziladi), raqamlar tasmasi, imtihon formati (modullar), FAQ, yakuniy CTA.
+- Prefiks to'qnashuvlari: global `.sr` (screen-reader) → karusel `scr-`; imtihon sahifasidagi `bb-` → landing `lxe-`.
+- Footer butun saytda: brend, Bo'limlar, WordDrop (sayt, bot, kanal), Huquqiy, College Board eslatmasi.
+- HeroDemo.jsx, FigShowcase.jsx va eski `ld-/hd-/fs-` CSS o'chirildi.
+- `audit.py`: gradient fonli elementlarda kontrast gradientning birinchi rangi bilan o'lchanadi; `role=img`/`aria-hidden` illyustratsiyalar matn sifatida tekshirilmaydi. JAMI 0 (360/390/768/1440).

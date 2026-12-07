@@ -23,9 +23,17 @@ const { title = "SATScholar — SAT'ga o'zbek tilida tayyorgarlik", description 
     <main><slot /></main>
     <footer class="sf">
       <div class="wrap sf-in">
-        <Logo />
-        <p>WordDrop jamoasi loyihasi. Hisob WordDrop bilan umumiy: <a href="https://worddrop.uz">worddrop.uz</a></p>
-        <p class="sf-legal">SAT® College Board'ning ro'yxatdan o'tgan savdo belgisi. SATScholar College Board bilan bog'liq emas va u tomonidan tasdiqlanmagan.</p>
+        <div class="sf-brand">
+          <Logo />
+          <p>Raqamli SAT'ga o'zbek tilida tayyorlanish: darslar, imtihondagidek mashq, xato tahlili va taxminiy ball.</p>
+        </div>
+        <nav class="sf-col" aria-label="Bo'limlar"><h2>Bo'limlar</h2><a href="/learn">Darslar</a><a href="/practice">Mashq</a><a href="/practice?mode=exam">Imtihon rejimi</a><a href="/progress">Natijalar</a></nav>
+        <nav class="sf-col" aria-label="WordDrop"><h2>WordDrop</h2><a href="https://worddrop.uz">worddrop.uz</a><a href="https://t.me/WordDropUzBot">Telegram bot</a><a href="https://t.me/worddrop_uz">Telegram kanal</a></nav>
+        <nav class="sf-col" aria-label="Huquqiy"><h2>Huquqiy</h2><a href="https://worddrop.uz/privacy.html">Maxfiylik siyosati</a><a href="https://worddrop.uz/terms.html">Foydalanish shartlari</a></nav>
+      </div>
+      <div class="wrap sf-legal">
+        <p>WordDrop jamoasi loyihasi. Hisob WordDrop bilan umumiy.</p>
+        <p>SAT® College Board'ning ro'yxatdan o'tgan savdo belgisi. SATScholar College Board bilan bog'liq emas va u tomonidan tasdiqlanmagan.</p>
       </div>
     </footer>
   </body>

@@ -1,133 +1,163 @@
 ---
 import Site from '../layouts/Site.astro';
-import HeroDemo from '../components/HeroDemo.jsx';
-import FigShowcase from '../components/FigShowcase.jsx';
-// Landing «Tekshirilgan varaq»: katak qog'oz, SAT varag'i va o'qituvchining qizil ruchkasi.
-const traps = {
-  Math: [
-    ['Ketma-ket foizlar', "20% oshib, keyin 20% kamaysa — narx joyida qolmaydi, 4% kamayadi."],
-    ['Ishora xatosi', "Qavs ochilganda minus ichkaridagi hadlarning hammasiga o'tmay qoladi."],
-    ['2πr va πr²', "Aylana uzunligi bilan doira yuzi o'rnini almashtiradi."],
-    ["Mediana va o'rtacha", "So'ralgani mediana, hisoblangani o'rtacha qiymat."],
-  ],
-  'Reading and Writing': [
-    ['Comma splice', "Ikki to'liq gap faqat vergul bilan ulanadi."],
-    ['Ega va kesim mosligi', "Oradagi uzun ibora haqiqiy egani yashiradi."],
-    ['Zamon mos emas', "Matndagi vaqt bilan fe'l zamoni to'qnashadi."],
-    ['Apostrof', "its va it's, their va they're adashtiriladi."],
-  ],
-};
-const steps = [
-  ['Dars', "Mavzu o'zbekcha: rasm, jonli grafik va qadamma-qadam yechim."],
-  ['Mashq', "Raqamli SAT interfeysi: taymer, belgilash, variantni chizib tashlash, kalkulyator."],
-  ['Tahlil', "Xato javobga qizil ruchka: qaysi tuzoq, to'g'ri yo'l va Mentor bilan suhbat."],
-  ['Prognoz', "Ball oralig'i yangilanadi, keyingi mashq eng ko'p ball beradigan ko'nikmadan."],
+import ScreenRail from '../components/ScreenRail.jsx';
+import '@fontsource/fraunces/500-italic.css';
+import '../styles/landing.css';
+// Landing: WordDrop landingi bilan bir oila (fon, sarlavha ritmi, tugmalar, tasma), lekin SAT'ga xos:
+// noutbukdagi imtihon ekrani + telefondagi ball, qizil ruchka (tuzoq) va yashil (to'g'ri) belgilari.
+const why = [
+  ["Xatoning sababi ko'rinadi", "Har noto'g'ri variant ortida aniq tuzoq bor: foizlarni qo'shib yuborish, ishora xatosi, comma splice. SATScholar uni nomi bilan aytadi va to'g'ri yo'lni qadamma-qadam ko'rsatadi.", 'Mashq qilish', '/practice'],
+  ['Imtihondagidek mashq', "Raqamli SAT interfeysi: modul taymeri, savolni belgilash, variantni chizib tashlash va o'rnatilgan kalkulyator. Imtihon kuni hech narsa notanish bo'lmaydi.", 'Imtihon rejimi', '/practice?mode=exam'],
+  ["Ballingiz har kuni aniqlashadi", "Har javob rasmiy SAT ko'nikmalaridan biriga yoziladi. Taxminiy ball oralig'i va eng ko'p ball beradigan keyingi mavzu o'zi chiqadi.", 'Natijalar', '/progress'],
+  ["Mentor o'zbek tilida", "Tushunmadingizmi? Mentor javobni aytib qo'ymasdan yo'l-yo'riq beradi, xatoni tushuntiradi va geometriya masalasining chizmasini aniq chizib beradi.", 'Chizmani ochish', '/draw'],
 ];
-const skills = [['Chiziqli tenglamalar', 86, 'hi'], ['Foizlar', 58, 'mid'], ['Gap chegaralari', 41, 'lo']];
-const pct = (v) => ((v - 400) / 1200) * 100;
+const faq = [
+  ['SATScholar bepulmi?', "Ha. Darslar, mashq va natijalar bepul. Mentorga kuniga cheklangan miqdorda savol berish mumkin; WordDrop Pro bilan cheklov yo'q."],
+  ["Rasmiy SAT bilan bog'liqmi?", "Yo'q. SATScholar mustaqil loyiha. Savollar va interfeys raqamli SAT formatiga mos qilib tuzilgan, lekin College Board tomonidan tasdiqlanmagan."],
+  ['Taxminiy ball qanchalik aniq?', "Ball oraliq sifatida ko'rsatiladi. Savollar ko'payib, natijalar barqarorlashgani sari oraliq torayadi. Bu rasmiy natija emas, tayyorgarlik ko'rsatkichi."],
+  ['Telefonda ishlaydimi?', "Ha, telefon va kompyuterda. Imtihonga yaqin sharoitda mashq qilish uchun kompyuter yoki planshet qulayroq: haqiqiy SAT ham noutbukda topshiriladi."],
+  ['WordDrop hisobim ishlaydimi?', "Ha, hisob umumiy. WordDrop orqali kirsangiz, progressingiz ikkala ilovada saqlanadi."],
+];
+const tick = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" /></svg>';
 ---
 <Site>
-  <section class="ld-hero">
-    <div class="wrap ld-hero-in">
-      <div class="ld-copy">
-        <h1>Har bir xatoning sababi bor.</h1>
-        <p class="ld-lead">SATScholar javobingizni tekshiradi va qaysi tuzoqqa tushganingizni ko'rsatadi. Raqamli SAT uchun o'zbek tilida: darslar, imtihondagidek mashq va taxminiy ball.</p>
-        <div class="ld-cta"><a class="btn btn-primary ld-go" href="/app">Bepul boshlash</a><a class="ld-link" href="/learn">Darslarni ko'rish</a></div>
-        <dl class="ld-facts">
-          <div><dt>28</dt><dd>Math darsi</dd></div>
-          <div><dt>360</dt><dd>Reading and Writing savoli</dd></div>
-          <div><dt>Cheksiz</dt><dd>Math savollari har safar yangi</dd></div>
-        </dl>
-        <p class="ld-small">Ro'yxatdan o'tmasdan ham ishlaydi. WordDrop hisobingiz bilan kirsangiz, progress saqlanadi.</p>
-      </div>
-      <HeroDemo client:load />
-    </div>
-  </section>
-
-  <section class="ld-sec">
-    <div class="wrap ld-two">
-      <div class="ld-intro">
-        <h2>Qizil ruchka nimani belgilaydi</h2>
-        <p>Har noto'g'ri variant ortida aniq xato turadi. SATScholar uni nomi bilan aytadi, to'g'ri yo'lni ko'rsatadi va keyingi mashqqa shu turdagi savollarni qo'shadi.</p>
-      </div>
-      <div class="ld-ledger">
-        {Object.entries(traps).map(([sec, list]) => (
-          <div class="ld-col">
-            <h3>{sec}</h3>
-            <dl>{list.map(([t, d]) => <div><dt><span class="ld-mark">{t}</span></dt><dd>{d}</dd></div>)}</dl>
+  <div class="lx">
+    <section class="lx-hero">
+      <div class="wrap lx-hero-in">
+        <div class="lx-copy">
+          <p class="lx-badge"><b>Raqamli SAT</b><span>Math va Reading and Writing</span><span>400 <svg viewBox="0 0 10 10" aria-hidden="true"><path d="M3 1.5L7 5 3 8.5" /></svg> 1600</span></p>
+          <h1>
+            <span class="l1">SAT savoli qiyin emas.</span>
+            <span class="l2">Tuzoqlari qiyin.</span>
+            <span class="l3">Ularni birga ochamiz.</span>
+          </h1>
+          <p class="lx-sub">SATScholar raqamli SAT'ga o'zbek tilida tayyorlanish uchun ilova. Imtihondagidek savollar ishlaysiz, har xatoda qaysi tuzoqqa tushganingizni ko'rasiz, taxminiy ballingiz esa kundan-kunga aniqlashadi.</p>
+          <div class="lx-cta">
+            <a class="lx-btn primary" href="/app">Bepul boshlash</a>
+            <a class="lx-btn ghost" href="/learn">Darslarni ko'rish</a>
           </div>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <section class="ld-sec">
-    <div class="wrap">
-      <h2 class="ld-h">Bir mashg'ulot qanday o'tadi</h2>
-      <ol class="ld-steps">{steps.map(([t, d]) => <li><h3>{t}</h3><p>{d}</p></li>)}</ol>
-    </div>
-  </section>
-
-  <section class="ld-sec ld-draw">
-    <div class="wrap">
-      <div class="ld-two ld-draw-head">
-        <h2>Masalani yozing — chizma aniq chiziladi</h2>
-        <div>
-          <p>Mentor shakl turi va o'lchamlarini aniqlaydi, chizmani dastur o'zi quradi: burchak, balandlik va yozuvlar o'z joyida, sonlar shaklga mos. Trapetsiyadan konusgacha, parabola va tengsizlik grafigigacha.</p>
-          <a class="ld-link" href="/draw">Chizmani ochish</a>
+          <p class="lx-free"><Fragment set:html={tick} /><b>Bepul.</b> Ro'yxatdan o'tmasdan ham ishlaydi.</p>
         </div>
-      </div>
-      <FigShowcase client:idle />
-    </div>
-  </section>
 
-  <section class="ld-sec">
-    <div class="wrap">
-      <div class="ld-two">
-        <div class="ld-intro">
-          <h2>Ballingiz qayerdan chiqadi</h2>
-          <p>Har javob rasmiy SAT ko'nikmalaridan biriga yoziladi. Yangi javoblar eskilaridan og'irroq hisoblanadi, shuning uchun prognoz siz bilan birga o'sadi. Oraliq qanchalik tor bo'lsa, baho shunchalik ishonchli.</p>
-        </div>
-        <figure class="ld-score" aria-label="Natijalar sahifasidan namuna">
-          <figcaption>Taxminiy ball</figcaption>
-          <p class="ld-big">1180–1290</p>
-          <div class="ld-ruler" aria-hidden="true">
-            <div class="ld-band" style={`left:${pct(1180)}%;width:${pct(1290) - pct(1180)}%`}></div>
-            <div class="ld-goal" style={`left:${pct(1400)}%`}><span>maqsad 1400</span></div>
-            <div class="ld-ticks">{[400, 600, 800, 1000, 1200, 1400, 1600].map((v) => <span style={`left:${pct(v)}%`}>{v}</span>)}</div>
-          </div>
-          <table class="ld-skills">
-            <tbody>{skills.map(([t, v, c]) => <tr class={c}><th scope="row">{t}</th><td><i><b style={`width:${v}%`} /></i></td><td>{v}%</td></tr>)}</tbody>
-          </table>
-          <p class="ld-next">Keyingisi: gap chegaralari — 10 ta savol, taxminan +40 ball.</p>
-        </figure>
-      </div>
-    </div>
-  </section>
-
-  <section class="ld-sec">
-    <div class="wrap">
-      <h2 class="ld-h">Raqamli SAT tuzilishi</h2>
-      <div class="ld-format">
-        {[['Reading and Writing', 32, '54 ta qisqa matn, har birida bitta savol'], ['Math', 35, "44 ta savol: variantli va javobni o'zi yoziladigan"]].map(([t, m, q]) => (
-          <div class="ld-fmt">
-            <h3>{t}</h3>
-            <div class="ld-tl" aria-label={`Ikki modul, har biri ${m} daqiqa`}>
-              <span class="m1">1-modul<b>{m} daq</b></span>
-              <span class="m2"><i>osonroq</i><i>qiyinroq</i><b>2-modul, {m} daq</b></span>
+        <div class="lx-stage" role="img" aria-label="SATScholar: noutbukda imtihon ekrani, telefonda taxminiy ball">
+          <div class="lx-scale">
+            <div class="lx-laptop">
+              <div class="lx-lid">
+                <div class="lx-screen">
+                  <div class="lxe-top"><span>1-bo'lim, 1-modul: Math</span><b>31:42</b><span class="lxe-tools">Belgilash</span></div>
+                  <div class="lxe-main">
+                    <div class="lxe-qh"><span class="lxe-n">7</span><span class="lxe-flag"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 21V4h11l-2 4 2 4H6" /></svg>Keyinroq qarash</span></div>
+                    <p class="lxe-q">Kurtka narxi 20% oshdi, keyin yangi narxga 20% chegirma qilindi. Yakuniy narx boshlang'ich narxga nisbatan qanday o'zgardi?</p>
+                    <div class="lxe-opts">
+                      <div class="lxe-o bad"><span class="lxe-l">A<svg class="ring" viewBox="0 0 60 60" aria-hidden="true"><path d="M30 6c14 0 25 9 24 23-1 15-13 25-27 24C13 52 5 42 6 29 7 16 18 6 33 7" /></svg></span>O'zgarmadi</div>
+                      <div class="lxe-o ok"><span class="lxe-l">B</span>4% kamaydi<svg class="tick" viewBox="0 0 40 30" aria-hidden="true"><path d="M3 16c4 3 8 8 10 11C19 16 27 7 37 3" /></svg></div>
+                      <div class="lxe-o"><span class="lxe-l">C</span>4% oshdi</div>
+                      <div class="lxe-o"><span class="lxe-l">D</span>40% kamaydi</div>
+                    </div>
+                    <div class="lxe-note"><b>Tuzoq: ketma-ket foizlar</b>Foizlar qo'shilmaydi, ko'paytiriladi: 100 × 1,2 × 0,8 = 96.</div>
+                  </div>
+                  <div class="lxe-bot"><span class="lxe-pill">7-savol / 22</span><span class="lxe-next">Keyingi</span></div>
+                </div>
+              </div>
+              <div class="lx-base"></div>
             </div>
-            <p>{q}. Jami {m * 2} daqiqa, ball 200 dan 800 gacha.</p>
+            <div class="lx-phone">
+              <div class="ph-scr">
+                <div class="ph-st"><b>9:41</b><i></i></div>
+                <p class="ph-h">Natijalar</p>
+                <p class="ph-k">Taxminiy ball</p>
+                <p class="ph-big">1180–1290</p>
+                <div class="ph-ruler"><i></i><s></s></div>
+                <div class="ph-sk"><span>Chiziqli tenglamalar</span><em class="g" style="--w:86%"></em></div>
+                <div class="ph-sk"><span>Foizlar</span><em class="y" style="--w:58%"></em></div>
+                <div class="ph-sk"><span>Gap chegaralari</span><em class="r" style="--w:41%"></em></div>
+                <div class="ph-next">Keyingi mashq<b>Gap chegaralari, +40</b></div>
+              </div>
+            </div>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="lx-sec" id="nega">
+      <div class="wrap">
+        <p class="lx-eyebrow">Nega SATScholar</p>
+        <h2 class="lx-h2">Savol ishlash yetarli emas.<br /><span class="it">Xatoni tushunish</span> kerak.</h2>
+        <p class="lx-lead">Ko'pchilik yuzlab savol ishlaydi, lekin bir xil tuzoqqa qayta-qayta tushadi. SATScholar har xatoning sababini topadi va keyingi mashqni aynan shunga qaratadi.</p>
+        <div class="lx-why">
+          {why.map(([t, d, l, h], i) => (
+            <article class="lx-card">
+              <h3>{t}</h3>
+              <p>{d}</p>
+              <a href={h}>{l}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16L16 8M9 8h7v7" /></svg></a>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="lx-sec" id="ekranlar">
+      <div class="wrap lx-center">
+        <p class="lx-eyebrow">5 ta ekranda</p>
+        <h2 class="lx-h2">Ichkarida <span class="it">shunday</span> ko'rinadi.</h2>
+        <p class="lx-lead">Dars, mashq, xato tahlili, chizma va natijalar. Tayyorgarlikning har kuni shu ekranlardan o'tadi.</p>
+      </div>
+      <ScreenRail client:idle />
+    </section>
+
+    <section class="wrap">
+      <div class="lx-band">
+        <div><b>28</b><span>Math darsi</span></div>
+        <div><b>360</b><span>Reading and Writing savoli</span></div>
+        <div><b>400–1600</b><span>taxminiy ball oralig'i</span></div>
+        <div><b>0 so'm</b><span>boshlash uchun</span></div>
+      </div>
+    </section>
+
+    <section class="lx-sec" id="format">
+      <div class="wrap lx-center">
+        <p class="lx-eyebrow">Imtihon formati</p>
+        <h2 class="lx-h2">Raqamli SAT'ga <span class="it">aniq mos</span>.</h2>
+        <p class="lx-lead">Ikki bo'lim, har birida ikki modul. Ikkinchi modul birinchisidagi natijangizga qarab osonroq yoki qiyinroq bo'ladi. Mashq ham shunday ishlaydi.</p>
+      </div>
+      <div class="wrap lx-fmt">
+        {[['Reading and Writing', 54, 32, "Har bir savol qisqa matnga bitta: grammatika, so'z ma'nosi, matn tuzilishi va dalil."], ['Math', 44, 35, "Variantli va javobi yoziladigan savollar. Kalkulyator butun bo'lim davomida ruxsat etilgan."]].map(([t, n, m, d]) => (
+          <article class="lx-fcard">
+            <h3>{t}</h3>
+            <p class="meta"><span>{n} savol</span><span>{m * 2} daqiqa</span><span>200–800 ball</span></p>
+            <div class="lx-mods" aria-label={`Ikki modul, har biri ${m} daqiqa`}>
+              <span class="m1">1-modul<b>{m} daq</b></span>
+              <span class="m2"><i>osonroq</i><i>qiyinroq</i></span>
+            </div>
+            <p>{d}</p>
+          </article>
         ))}
       </div>
-      <p class="ld-note">Ikkinchi modul birinchisidagi natijangizga qarab osonroq yoki qiyinroq bo'ladi. Kalkulyator butun Math bo'limida ruxsat etilgan. Ikki bo'lim birgalikda 400–1600 ball.</p>
-    </div>
-  </section>
+    </section>
 
-  <section class="ld-end">
-    <div class="wrap ld-end-in">
-      <h2>Birinchi 10 ta savolni bugun ishlang.</h2>
-      <div class="ld-cta"><a class="btn btn-primary ld-go" href="/practice?n=10&auto=1">Mashqni boshlash</a><a class="ld-link" href="/login">Hisobga kirish</a></div>
-    </div>
-  </section>
+    <section class="lx-sec" id="savollar">
+      <div class="wrap lx-faq-wrap">
+        <div>
+          <p class="lx-eyebrow">Savollar</p>
+          <h2 class="lx-h2">Ko'p so'raladigan <span class="it">savollar</span>.</h2>
+        </div>
+        <div class="lx-faq">
+          {faq.map(([q, a]) => <details><summary>{q}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg></summary><p>{a}</p></details>)}
+        </div>
+      </div>
+    </section>
+
+    <section class="lx-final">
+      <div class="wrap lx-center">
+        <h2 class="lx-h2">Birinchi 10 ta savolni <span class="it">bugun</span> ishlang.</h2>
+        <p class="lx-lead">Ro'yxatdan o'tish shart emas. Mashqni oching va qaysi tuzoqlarga tushishingizni bilib oling.</p>
+        <div class="lx-cta center"><a class="lx-btn primary" href="/practice?n=10&auto=1">Mashqni boshlash</a></div>
+        <ul class="lx-checks">
+          <li><Fragment set:html={tick} />Bepul</li>
+          <li><Fragment set:html={tick} />O'zbek tilida</li>
+          <li><Fragment set:html={tick} />WordDrop hisobi bilan</li>
+        </ul>
+      </div>
+    </section>
+  </div>
 </Site>

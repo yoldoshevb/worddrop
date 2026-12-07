@@ -11,12 +11,12 @@ async def rpc(route):
 JS=r"""()=>{
  const W=document.documentElement.clientWidth, out={tap:[],small:[],contrast:[],over:document.documentElement.scrollWidth>W?document.documentElement.scrollWidth:0};
  const lum=c=>{const m=c.match(/[\d.]+/g);if(!m)return null;const [r,g,b,a]=m.map(Number);if(a!==undefined&&a<0.5)return null;const f=v=>{v/=255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)};return .2126*f(r)+.7152*f(g)+.0722*f(b)};
- const bgOf=e=>{while(e){const c=getComputedStyle(e).backgroundColor;const m=c.match(/[\d.]+/g);if(m&&(m.length<4||+m[3]>0.5))return c;e=e.parentElement}return 'rgb(250,251,254)'};
+ const bgOf=e=>{while(e){const gi=getComputedStyle(e).backgroundImage;if(gi&&gi.includes('gradient')){const g=gi.match(/rgba?\([^)]*\)/);if(g)return g[0]}const c=getComputedStyle(e).backgroundColor;const m=c.match(/[\d.]+/g);if(m&&(m.length<4||+m[3]>0.5))return c;e=e.parentElement}return 'rgb(250,251,254)'};
  const vis=e=>{const r=e.getBoundingClientRect();const s=getComputedStyle(e);return r.width>0&&r.height>0&&s.visibility!=='hidden'&&s.display!=='none'&&r.bottom>0};
  const name=e=>(e.tagName.toLowerCase()+'.'+String(e.className&&e.className.baseVal!==undefined?e.className.baseVal:e.className).split(' ')[0]+' "'+(e.innerText||e.getAttribute('aria-label')||'').trim().slice(0,28)+'"');
  document.querySelectorAll('a,button,input,select,[role=tab],[role=radio]').forEach(e=>{if(!vis(e)||e.closest('.katex')||e.closest('.wdc')||(e.tagName==='A'&&e.closest('p')))return;const r=e.getBoundingClientRect();if(r.height<44&&r.width<44||r.height<36){out.tap.push(name(e)+' '+Math.round(r.width)+'x'+Math.round(r.height))}});
  const seen=new Set();
- document.querySelectorAll('body *').forEach(e=>{if(!vis(e)||e.closest('.katex')||e.closest('svg')||e.closest('.wdc'))return;const t=[...e.childNodes].filter(n=>n.nodeType===3&&n.textContent.trim()).length;if(!t)return;const s=getComputedStyle(e);const fs=parseFloat(s.fontSize);if(fs<12)out.small.push(name(e)+' '+fs+'px');
+ document.querySelectorAll('body *').forEach(e=>{if(!vis(e)||e.closest('.katex')||e.closest('svg')||e.closest('.wdc')||e.closest('[role=img],[aria-hidden=true]'))return;const t=[...e.childNodes].filter(n=>n.nodeType===3&&n.textContent.trim()).length;if(!t)return;const s=getComputedStyle(e);const fs=parseFloat(s.fontSize);if(fs<12)out.small.push(name(e)+' '+fs+'px');
    const L1=lum(s.color),L2=lum(bgOf(e));if(L1==null||L2==null)return;const cr=(Math.max(L1,L2)+.05)/(Math.min(L1,L2)+.05);const big=fs>=24||(fs>=18.66&&+s.fontWeight>=700);if(cr<(big?3:4.5)){const k=name(e);if(!seen.has(k)){seen.add(k);out.contrast.push(k+' '+cr.toFixed(2))}}});
  return out}"""
 async def main():
