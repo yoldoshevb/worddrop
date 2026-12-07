@@ -160,6 +160,8 @@ function MentorBox({ M, it, a, checked, trap }) {
   );
 }
 
+// Kalkulyator qatorlaridan yechuvchiga beriladigan birinchi mos ifoda (tenglama, funksiya yoki sonli ifoda)
+const solverSrc = (rows) => { const r = (rows || []).find((x) => typeof x === 'string' && x.length < 80 && /^[0-9xy+\-*/^().=<>|\s]+$/.test(x) && (x.match(/=/g) || []).length <= 1); return r || null; };
 /* ───────── javobdan keyingi blok: tuzoq, yechim, kalkulyator usuli, Mentor ───────── */
 function Feedback({ M, S, C, it, a, onCalc }) {
   const ok = isRight(M, it, a.sel), trap = ok ? null : diagnose(M, S, it, a.sel);
@@ -187,7 +189,10 @@ function Feedback({ M, S, C, it, a, onCalc }) {
           <span class={'fb-kind ' + (way.kind === 'Kalkulyatorsiz tezroq' ? 'none' : '')}>{way.title}</span>
           <ol>{way.how.map((h) => <li dangerouslySetInnerHTML={{ __html: M.md(h) }} />)}</ol>
           {way.e.length > 0 && <div class="fb-rows">{way.e.map((r, i) => <div class="fb-row"><span>{i + 1}</span><div dangerouslySetInnerHTML={{ __html: row(r) }} /></div>)}</div>}
-          {way.e.length > 0 && <button class="btn btn-dark" onClick={() => onCalc({ e: way.e, view: way.view })}>{IC.calc} Kalkulyatorda ochish</button>}
+          <div class="fb-cwa">
+            {way.e.length > 0 && <button class="btn btn-dark" onClick={() => onCalc({ e: way.e, view: way.view })}>{IC.calc} Kalkulyatorda ochish</button>}
+            {solverSrc(way.e) && <a class="btn btn-ghost" href={`/calculator?q=${encodeURIComponent(solverSrc(way.e))}`} target="_blank" rel="noopener">Yechuvchida qadamma-qadam</a>}
+          </div>
         </div>)}
       {tab === 'mentor' && <MentorBox M={M} it={it} a={a} checked={true} trap={ok ? null : (trap || { trap: '', why: '' })} />}
     </div>

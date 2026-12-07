@@ -7,7 +7,7 @@ export async function loadCore(...names) {
   const m = await manifest();
   await Promise.all(names.map((n) => (loaded[n] ||= script('/core/' + m[n]))));
   if (names.includes('satm') && window.WDMath) await window.WDMath.ready();
-  return { WDMath: window.WDMath, WDCalc: window.WDCalc, SATSkill: window.SATSkill, manifest: m };
+  return { WDMath: window.WDMath, WDCalc: window.WDCalc, SATSkill: window.SATSkill, WDSolve: window.WDSolve, manifest: m };
 }
 export async function loadJson(name) { const m = await manifest(); return fetch('/core/' + m[name]).then((r) => r.json()); }
 

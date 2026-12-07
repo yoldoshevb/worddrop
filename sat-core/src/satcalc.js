@@ -931,6 +931,7 @@ body.dark .wdc-lg span{background:rgba(14,20,36,.92);color:#E5E7EB}`;
     const P = Plot(el.querySelector('canvas'), { view: o.view || { x: 0, y: 0, s: 26 }, interactive: o.interactive !== false });
     const rows = exprs.map((e, i) => (typeof e === 'string' ? { src: e, col: COLORS[i % COLORS.length] } : { src: e.src, col: e.col || COLORS[i % COLORS.length] }));
     const { items } = build(rows, { deg: !!o.deg });
+    exprs.forEach((e, i) => { if (typeof e === 'object' && e.labels === false && !e.join) { const it = items.find((x) => x.kind === 'points' && x.row === i); if (it) it.labels = false; } });
     exprs.forEach((e, i) => { if (typeof e === 'object' && e.join) { const it = items.find((x) => x.kind === 'points' && x.row === i); if (it) { it.join = true; it.close = !!e.close; it.labels = e.labels !== false; } } });
     const draw = () => { P.resize(); P.setItems(items); };
     const ro = new ResizeObserver(draw); ro.observe(el); requestAnimationFrame(draw);

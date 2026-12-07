@@ -32,6 +32,13 @@ for (const name of ['satm', 'satcalc', 'satskill']) {
   const { code } = transformSync(src, { minify: true, target: 'es2019', legalComments: 'none', charset: 'utf8', format: 'iife', globalName: 'WDShape' });
   files.satshape = { file: `satshape.${hash(code)}.js`, body: code };
 }
+// Qadamli yechuvchi: sat-core/src/solve/*.mjs → bitta IIFE (window.WDSolve)
+{
+  const { buildSync } = req('esbuild');
+  const out = buildSync({ entryPoints: [join(CORE, 'src', 'solve', 'index.mjs')], bundle: true, write: false, minify: true, format: 'iife', globalName: 'WDSolve', target: 'es2019', legalComments: 'none', charset: 'utf8' });
+  const code = out.outputFiles[0].text;
+  files.satsolve = { file: `satsolve.${hash(code)}.js`, body: code };
+}
 for (const name of ['words', 'rules', 'reading']) {
   const raw = readFileSync(join(CORE, 'content', `${name}.json`), 'utf8');
   const body = JSON.stringify(JSON.parse(raw));

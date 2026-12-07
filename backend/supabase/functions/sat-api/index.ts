@@ -56,6 +56,11 @@ Qoidalar:
 - O'quvchini o'zi o'ylashga undab, uning fikrlash xatosini aniq nomla.`;
 
 function prompt(b: any) {
+  if (b.mode === "step") {
+    // Kalkulyator yechuvchisi: bitta qadam nega shunday ekanini tushuntirish (yechim tayyor va tekshirilgan)
+    const prev = Array.isArray(b.prev) ? b.prev.slice(-6).map((x: unknown, i: number) => `${i + 1}) ${clip(x, 260)}`).join("\n") : "";
+    return `Masala: ${clip(b.q, 600)}\nYechim usuli: ${clip(b.method, 80)}\nYakuniy javob (tekshirilgan): ${clip(b.ans, 300)}\n${prev ? "Oldingi qadamlar:\n" + prev + "\n" : ""}Tushuntiriladigan qadam: ${clip(b.step, 600)}\n\nFaqat shu qadamni tushuntir: bu yerda qaysi qoida yoki xossa ishlatildi, nega aynan shunday qilish mumkin va to'g'ri, oldingi qatordan qanday o'tildi. Agar o'quvchilar shu joyda ko'p xato qilsa, qaysi xato ekanini bir gapda ayt. Boshqa qadamlarni qayta yechma, yangi javob chiqarma. 3–6 gap.`;
+  }
   const q = clip(b.q, 1800), opts = Array.isArray(b.opts) ? b.opts.slice(0, 5).map((o: unknown, i: number) => `${"ABCDE"[i]}) ${clip(o, 300)}`).join("\n") : "";
   const ctx = `SAT savoli (${b.sec === "rw" ? "Reading & Writing" : "Math"}):\n${b.passage ? "Matn: " + clip(b.passage, 1200) + "\n" : ""}${q}\n${opts ? "Variantlar:\n" + opts + "\n" : ""}To'g'ri javob (faqat sen uchun): ${clip(b.ans, 300)}\n${b.expl ? "Rasmiy yechim/izoh: " + clip(b.expl, 1500) + "\n" : ""}`;
   const level = Math.max(1, Math.min(3, Number(b.level) || 1));
@@ -246,7 +251,7 @@ Deno.serve(async (req) => {
   if (req.method !== "POST") return json({ error: "POST" }, 405);
   let b: any; try { b = await req.json(); } catch { return json({ error: "bad_json" }, 400); }
   if (b?.action !== "mentor" && b?.action !== "chizma") return json({ error: "unknown_action" }, 400);
-  if (b.action === "mentor" && (!b.q || !["hint", "why", "chat"].includes(b.mode))) return json({ error: "bad_request" }, 400);
+  if (b.action === "mentor" && (!b.q || !["hint", "why", "chat", "step"].includes(b.mode))) return json({ error: "bad_request" }, 400);
   if (b.action === "chizma" && !["make", "draw"].includes(b.mode)) return json({ error: "bad_request" }, 400);
 
   const user = await who(req);

@@ -1,7 +1,7 @@
 ---
 import App from '../layouts/App.astro';
-import Calculator from '../components/Calculator.jsx';
+import CalcPage from '../components/CalcPage.jsx';
 ---
-<App title="Kalkulyator — SATScholar" active="calculator" full={true}>
-  <Calculator client:only="preact" />
+<App title="Kalkulyator — SATScholar" description="Qadamli yechuvchi: tenglama, tengsizlik, sistema, funksiya, foiz, geometriya, statistika — har biri grafik bilan. Grafik kalkulyator." active="calculator">
+  <CalcPage client:only="preact" />
 </App>
