@@ -180,3 +180,11 @@ Boshqa tomon hududida o'zgarish kerak bo'lsa — avval Bexruz orqali kelishiladi
 - Matnlar: shior va undovlarsiz ("Raqamli SAT'ga tayyorgarlik, o'zbek tilida", "Ilovada nima bor", "Ekranlar", "Imtihon formati").
 - Eski WebView (Telegram ichki brauzeri) container query'ni bilmagani uchun mockup 1100px bo'lib ketgan edi: vw bo'yicha zaxira qo'shildi.
 - audit JAMI 0.
+
+## 2026-12-08 (3) — Butun SATScholar yangi palitrada (faqat ranglar)
+- Talab: butun SAT tizimi landing dizayniga o'tsin, o'lchamlar o'zgarmasin va betartib bo'lmasin.
+- Tokenlar (`global.css`): ko'k shkala → binafsha (#5B3DF5 asosiy), siyoh va fon siren tusda, `--navy` → qora; yangi `--yellow`, `--pink`, `--black`; umumiy kalkulyator uchun `--me`.
+- Tugmalar: asosiy — binafsha, qora chegara (o'sha 1.5px) va 3px qattiq soya; ikkilamchi — oq, qora chegara, sariq hover; o'chirilgan tugmada soya yo'q.
+- To'q ko'k gradient kartalar (Yo'l hero, dars yakuni, Natijalar prognozi, ulashilgan chizma bali) → qora, yorliqlari sariq. Chizma kartasi → pushti. Mentor belgisi → qora. Yulduzlar → sariq. Katak to'rlari binafsha tusda (satm `.cw` ham, faqat SATScholar'da).
+- Bluebook uslubidagi imtihon ekrani neytral qoldi; chizma ruchkalari ranglari (kontent) o'zgarmadi; sat-core'ga (WordDrop bilan umumiy) tegilmadi.
+- O'lcham kafolati: `/tmp/geo/geo.py` — 13 sahifa x 2 kenglikda barcha elementlarning joyi va o'lchami oldin/keyin solishtirildi: farq 0. audit JAMI 0; cz, czedit, czfig xatosiz.

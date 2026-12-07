@@ -165,7 +165,7 @@ export default function Studio() {
     itemsRef.current.concat(s.cur ? [s.cur] : []).forEach((it) => drawItem(c, it, { measure: measRef.current }));
     const si = selRef.current, it = itemsRef.current[si];
     if (si >= 0 && it) {   // tanlov ramkasi va burchak tutqichlari
-      const b = selBox(it); c.save(); c.strokeStyle = '#2F6FED'; c.lineWidth = 1.5; c.setLineDash([6, 4]); c.strokeRect(b.x0, b.y0, b.x1 - b.x0, b.y1 - b.y0); c.setLineDash([]);
+      const b = selBox(it); c.save(); c.strokeStyle = '#5B3DF5'; c.lineWidth = 1.5; c.setLineDash([6, 4]); c.strokeRect(b.x0, b.y0, b.x1 - b.x0, b.y1 - b.y0); c.setLineDash([]);
       c.restore();
     }
   }
