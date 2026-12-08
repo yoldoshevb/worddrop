@@ -12,6 +12,15 @@ const why = [
   ['Mentor', "O'zbek tilida savol berish mumkin. Javobni darhol aytmaydi, yechimga yo'naltiradi. Geometriya masalalari uchun chizma chizadi.", 'Chizma', '/draw', 'k'],
 ];
 const ticks = Array.from({ length: 121 }, (_, i) => i);
+// noutbuk klaviaturasi: har qator kalitlari (klass — kenglik turi)
+const kbRows = [
+  Array(14).fill('kf'),
+  ['', ...Array(12).fill(''), 'k2'],
+  ['k2', ...Array(11).fill(''), 'k2'],
+  ['k3', ...Array(10).fill(''), 'k3'],
+  ['k3', ...Array(10).fill(''), 'k3'],
+  ['', '', '', 'k2', 'ksp', 'k2', '', 'kar'],
+];
 const faq = [
   ['SATScholar bepulmi?', "Darslar, mashq va natijalar bepul. Mentorga kunlik savollar soni cheklangan, WordDrop Pro'da cheklov yo'q."],
   ["Rasmiy SAT bilan bog'liqmi?", "Yo'q. SATScholar mustaqil loyiha. Savollar va interfeys raqamli SAT formatiga mos qilib tuzilgan, lekin College Board tomonidan tasdiqlanmagan."],
@@ -19,6 +28,13 @@ const faq = [
   ['Telefonda ishlaydimi?', "Ha, telefon va kompyuterda. Haqiqiy SAT noutbuk yoki planshetda topshiriladi, imtihon rejimi kompyuterda imtihon ekraniga yaqinroq ko'rinadi."],
   ['WordDrop hisobim ishlaydimi?', "Ha, hisob umumiy. WordDrop hisobi bilan kirilganda natijalar ikkala ilovada saqlanadi."],
 ];
+// bandagi raqamlar qurish vaqtida hisoblanadi (eskirmasin)
+import { LESSONS } from '../../../sat-core/src/learn/index.mjs';
+import WORDS from '../../../sat-core/content/words.json';
+import RULES from '../../../sat-core/content/rules.json';
+import READING from '../../../sat-core/content/reading.json';
+const nLessons = LESSONS.length;
+const nRW = WORDS.sets.reduce((n, x) => n + x.w.length, 0) + RULES.rules.reduce((n, r) => n + r.qs.length, 0) + READING.items.length;
 ---
 <Site>
   <div class="lx">
@@ -36,37 +52,78 @@ const faq = [
 
         <div class="lx-stage" role="img" aria-label="SATScholar: noutbukda imtihon ekrani, telefonda taxminiy ball">
           <div class="lx-scale">
-            <div class="lx-laptop">
-              <div class="lx-lid">
-                <div class="lx-screen">
-                  <div class="lxe-top"><span>1-bo'lim, 1-modul: Math</span><b>31:42</b><span class="lxe-tools">Belgilash</span></div>
-                  <div class="lxe-main">
-                    <div class="lxe-qh"><span class="lxe-n">7</span><span class="lxe-flag"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 21V4h11l-2 4 2 4H6" /></svg>Keyinroq qarash</span></div>
-                    <p class="lxe-q">Kurtka narxi 20% oshdi, keyin yangi narxga 20% chegirma qilindi. Yakuniy narx boshlang'ich narxga nisbatan qanday o'zgardi?</p>
-                    <div class="lxe-opts">
-                      <div class="lxe-o bad"><span class="lxe-l">A<svg class="ring" viewBox="0 0 60 60" aria-hidden="true"><path d="M30 6c14 0 25 9 24 23-1 15-13 25-27 24C13 52 5 42 6 29 7 16 18 6 33 7" /></svg></span>O'zgarmadi</div>
-                      <div class="lxe-o ok"><span class="lxe-l">B</span>4% kamaydi<svg class="tick" viewBox="0 0 40 30" aria-hidden="true"><path d="M3 16c4 3 8 8 10 11C19 16 27 7 37 3" /></svg></div>
-                      <div class="lxe-o"><span class="lxe-l">C</span>4% oshdi</div>
-                      <div class="lxe-o"><span class="lxe-l">D</span>40% kamaydi</div>
-                    </div>
-                    <div class="lxe-note"><b>Tuzoq: ketma-ket foizlar</b>Foizlar qo'shilmaydi, ko'paytiriladi: 100 × 1,2 × 0,8 = 96.</div>
+            <div class="dv-back" aria-hidden="true"><i class="dv-grid"></i><i class="dv-sun"></i></div>
+            <div class="dv-scene" aria-hidden="true">
+              <i class="dv-floor"></i>
+              <div class="dv-lap">
+                <!-- korpus: klaviatura paneli, old qirra, yon qirralar -->
+                <div class="dv-base">
+                  <div class="dv-deck">
+                    <div class="dv-kb">{kbRows.map((r) => <div class="dv-kr">{r.map((k) => <i class={k}></i>)}</div>)}</div>
+                    <i class="dv-pad"></i>
+                    <i class="dv-spk l"></i><i class="dv-spk r"></i>
                   </div>
-                  <div class="lxe-bot"><span class="lxe-pill">7-savol / 22</span><span class="lxe-next">Keyingi</span></div>
+                  <i class="dv-bf"></i><i class="dv-bl"></i><i class="dv-br"></i>
+                </div>
+                <!-- qopqoq: orqa, qirralar, ekran -->
+                <div class="dv-lid">
+                  <i class="dv-lid-top"></i><i class="dv-lid-l"></i><i class="dv-lid-r"></i>
+                  <i class="dv-lid-face"></i><i class="dv-lid-back"></i>
                 </div>
               </div>
-              <div class="lx-base"></div>
-            </div>
-            <div class="lx-phone">
-              <div class="ph-scr">
-                <div class="ph-st"><b>9:41</b><i></i></div>
-                <p class="ph-h">Natijalar</p>
-                <p class="ph-k">Taxminiy ball</p>
-                <p class="ph-big">1180–1290</p>
-                <div class="ph-ruler"><i></i><s></s></div>
-                <div class="ph-sk"><span>Chiziqli tenglamalar</span><em class="g" style="--w:86%"></em></div>
-                <div class="ph-sk"><span>Foizlar</span><em class="y" style="--w:58%"></em></div>
-                <div class="ph-sk"><span>Gap chegaralari</span><em class="r" style="--w:41%"></em></div>
-                <div class="ph-next">Keyingi mashq<b>Gap chegaralari</b></div>
+              <!-- ekran: 3D proyeksiyasi 2D matritsa bilan (matn va ramkalar bir-biridan siljimasligi uchun) -->
+              <div class="dv-s2d">
+                    <div class="dv-bezel">
+                  <i class="dv-cam"></i>
+                  <div class="dv-scr">
+                    <div class="dv-chrome">
+                      <span class="dv-dots"><i></i><i></i><i></i></span>
+                      <span class="dv-url"><svg viewBox="0 0 16 16"><path d="M5 7V5.5a3 3 0 0 1 6 0V7M4 7h8v6H4z" /></svg>sat.worddrop.uz/practice</span>
+                      <span class="dv-tab"></span>
+                    </div>
+                    <div class="dv-app">
+                      <div class="lxe-top"><span>1-bo'lim, 1-modul: Math</span><b>31:42</b><span class="dv-tools"><span><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2" /><path d="M8 7h8M8 11h2M12 11h2M16 11h0M8 15h2M12 15h2M8 18h2M12 18h4" /></svg>Kalkulyator</span><span><svg viewBox="0 0 24 24"><path d="M6 3h9l3 3v15H6z" /><path d="M9 10h6M9 14h6M9 18h3" /></svg>Formulalar</span></span></div>
+                      <div class="lxe-main">
+                        <div class="lxe-qh"><span class="lxe-n">7</span><span class="lxe-flag"><svg viewBox="0 0 24 24"><path d="M6 21V4h11l-2 4 2 4H6" /></svg>Keyinroq qarash</span><span class="dv-abc">ABC</span></div>
+                        <p class="lxe-q">Kurtka narxi 20% oshdi, keyin yangi narxga <mark>20% chegirma</mark> qilindi. Yakuniy narx boshlang'ich narxga nisbatan qanday o'zgardi?</p>
+                        <div class="lxe-opts">
+                          <div class="lxe-o bad"><span class="lxe-l">A<svg class="ring" viewBox="0 0 60 60"><path d="M30 6c14 0 25 9 24 23-1 15-13 25-27 24C13 52 5 42 6 29 7 16 18 6 33 7" /></svg></span>O'zgarmadi</div>
+                          <div class="lxe-o ok"><span class="lxe-l">B</span>4% kamaydi<svg class="tick" viewBox="0 0 40 30"><path d="M3 16c4 3 8 8 10 11C19 16 27 7 37 3" /></svg></div>
+                          <div class="lxe-o"><span class="lxe-l">C</span>4% oshdi</div>
+                          <div class="lxe-o dv-x"><span class="lxe-l">D</span><s>40% kamaydi</s></div>
+                        </div>
+                        <div class="lxe-note"><b>Tuzoq: ketma-ket foizlar</b>Foizlar qo'shilmaydi, ko'paytiriladi: 100 × 1,2 × 0,8 = 96.</div>
+                      </div>
+                      <div class="lxe-bot"><span class="dv-me">Bekzod Y.</span><span class="lxe-pill">7-savol / 22<svg viewBox="0 0 24 24"><path d="M7 14l5-5 5 5" /></svg></span><span class="dv-nav"><span class="dv-prev">Orqaga</span><span class="lxe-next">Keyingi</span></span></div>
+                      <svg class="dv-cursor" viewBox="0 0 24 24"><path d="M5 3l14 9-6.2 1.4 3.6 6.6-2.6 1.4-3.6-6.6L5 19z" /></svg>
+                    </div>
+                    <i class="dv-glare"></i>
+                  </div>
+                </div>
+              </div>
+              <!-- telefon: old panel, o'ng va chap qirra, tugmalar -->
+              <div class="dv-ph">
+                <i class="dv-ph-r"></i><i class="dv-ph-l"></i>
+                <div class="dv-ph-face">
+                  <div class="dv-ph-scr">
+                    <div class="dv-st"><b>9:41</b><i class="dv-island"></i><span class="dv-ic"><svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx=".8" /><rect x="5" y="5.5" width="3" height="6.5" rx=".8" /><rect x="10" y="3" width="3" height="9" rx=".8" /><rect x="15" y="0" width="3" height="12" rx=".8" /></svg><svg viewBox="0 0 16 12"><path d="M8 11.5l2.4-2.9a3.6 3.6 0 0 0-4.8 0zM3.3 6.6a7 7 0 0 1 9.4 0l-1.5 1.8a4.7 4.7 0 0 0-6.4 0zM.4 3.4a11.4 11.4 0 0 1 15.2 0L14.1 5.2a9 9 0 0 0-12.2 0z" /></svg><span class="dv-bat"><i></i></span></span></div>
+                    <div class="dv-ph-h"><b>Natijalar</b><span class="dv-av">B</span></div>
+                    <div class="dv-score">
+                      <span class="dv-k">Taxminiy ball</span>
+                      <b class="dv-big">1180–1290</b>
+                      <span class="dv-delta">+70 o'tgan haftadan</span>
+                      <div class="dv-ruler"><i></i><s></s></div>
+                      <div class="dv-rn"><span>400</span><span>1000</span><span>1600</span></div>
+                    </div>
+                    <div class="dv-sk"><span>Chiziqli tenglamalar<em>86%</em></span><i class="g" style="--w:86%"></i></div>
+                    <div class="dv-sk"><span>Foizlar<em>58%</em></span><i class="y" style="--w:58%"></i></div>
+                    <div class="dv-sk"><span>Gap chegaralari<em>41%</em></span><i class="r" style="--w:41%"></i></div>
+                    <div class="dv-next"><span>Keyingi mashq</span><b>Gap chegaralari</b><i>8 savol</i></div>
+                    <div class="dv-tabs"><span><svg viewBox="0 0 24 24"><circle cx="6" cy="6" r="2" /><circle cx="18" cy="18" r="2" /><path d="M8 6h5a3 3 0 0 1 0 6h-2a3 3 0 0 0 0 6h5" /></svg></span><span><svg viewBox="0 0 24 24"><rect x="4" y="4" width="6" height="6" rx="2" /><rect x="14" y="4" width="6" height="6" rx="2" /><rect x="4" y="14" width="6" height="6" rx="2" /><rect x="14" y="14" width="6" height="6" rx="2" /></svg></span><span><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2" /><path d="M8 7h8M8 12h2M12 12h2M8 16h2M12 16h4" /></svg></span><span class="on"><svg viewBox="0 0 24 24"><path d="M4 20h16M7 17V11M12 17V6M17 17v-4" /></svg></span></div>
+                    <i class="dv-home"></i>
+                  </div>
+                  <i class="dv-glare"></i>
+                </div>
               </div>
             </div>
           </div>
@@ -106,8 +163,8 @@ const faq = [
 
     <section class="wrap">
       <div class="lx-band">
-        <div><b>28</b><span>Math darsi</span></div>
-        <div><b>360</b><span>Reading and Writing savoli</span></div>
+        <div><b>{nLessons}</b><span>dars: Math va Reading and Writing</span></div>
+        <div><b>{nRW}</b><span>Reading and Writing savoli</span></div>
         <div><b>400–1600</b><span>taxminiy ball oralig'i</span></div>
         <div><b>0 so'm</b><span>boshlash uchun</span></div>
       </div>
@@ -161,4 +218,36 @@ const faq = [
       </div>
     </section>
   </div>
+  <script is:inline>
+  /* Hero qurilmalari: noutbuk qopqog'i ochilishi va sichqoncha bilan biroz og'ish.
+     Ekran 2D qatlamda — unga 3D qopqoqning ortografik proyeksiyasi (affin matritsa) beriladi. */
+  (function(){
+    var sc=document.querySelector('.lx-scale'), lap=sc&&sc.querySelector('.dv-lap'), s2d=sc&&sc.querySelector('.dv-s2d'), hero=document.querySelector('.lx-hero');
+    if(!sc||!lap||!s2d||!window.DOMMatrix) return;
+    var L=2.6, T=3.6, OX=22.5, OY=29, AX=-19, AY=13, LID=7;
+    function apply(ax, ay, lid){
+      sc.style.setProperty('--ax', ax+'deg'); sc.style.setProperty('--ay', ay+'deg'); sc.style.setProperty('--lid', lid+'deg');
+      var m=new DOMMatrix().translate(L+OX, T+OY).rotateAxisAngle(1,0,0,ax).rotateAxisAngle(0,1,0,ay).rotateAxisAngle(1,0,0,lid).translate(-OX,-OY);
+      s2d.style.transform='translate('+m.e.toFixed(4)+'em,'+m.f.toFixed(4)+'em) matrix('+[m.a,m.b,m.c,m.d].map(function(v){return v.toFixed(5)}).join(',')+',0,0)';
+      s2d.style.visibility = m.m33 > 0.05 ? 'visible' : 'hidden';   // ekran orqaga qaragan bo'lsa — qopqoq orqasi ko'rinadi
+    }
+    var still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if(still){ apply(AX, AY, LID); return; }
+    var px=0, py=0, tx=0, ty=0, t0=performance.now()+150, DUR=1300, open=0;
+    function ease(t){ return 1-Math.pow(1-t,3); }
+    function frame(now){
+      open=Math.min(1, Math.max(0,(now-t0)/DUR));
+      px+=(tx-px)*.08; py+=(ty-py)*.08;
+      apply(AX+py*3, AY+px*5, -86+(LID+86)*ease(open));
+      sc.style.setProperty('--px', px.toFixed(3)); sc.style.setProperty('--py', py.toFixed(3));
+      if(open<1 || Math.abs(tx-px)>.002 || Math.abs(ty-py)>.002) requestAnimationFrame(frame); else running=false;
+    }
+    var running=true; requestAnimationFrame(frame);
+    function kick(){ if(!running){ running=true; requestAnimationFrame(frame); } }
+    if(hero && matchMedia('(pointer:fine)').matches){
+      hero.addEventListener('pointermove', function(e){ var r=hero.getBoundingClientRect(); tx=((e.clientX-r.left)/r.width-.5)*2; ty=((e.clientY-r.top)/r.height-.5)*2; kick(); });
+      hero.addEventListener('pointerleave', function(){ tx=0; ty=0; kick(); });
+    }
+  })();
+  </script>
 </Site>

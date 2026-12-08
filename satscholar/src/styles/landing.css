@@ -43,16 +43,11 @@
 .lx-nums span:first-child{transform:none}.lx-nums span:last-child{transform:translateX(-100%)}
 @media(max-width:699px){.lx-nums span:nth-child(even){display:none}}
 
-/* ── noutbuk + telefon (em birlikda; .lx-scale konteyner kengligiga qarab masshtab beradi) ── */
-.lx-stage{container-type:inline-size;width:100%;max-width:660px;justify-self:center}
+/* ── noutbuk + telefon: CSS 3D sahna (em birlikda; .lx-scale konteyner kengligiga qarab masshtab beradi) ── */
+.lx-stage{container-type:inline-size;width:100%;max-width:680px;justify-self:center}
 /* eski WebView (Telegram ichki brauzeri) container query bilmaydi: vw bo'yicha zaxira */
-.lx-scale{position:relative;font-size:calc(min(100vw - 40px, 560px) / 70);width:70em;height:44em}
+.lx-scale{position:relative;font-size:calc(min(100vw - 40px, 580px) / 70);width:70em;height:47em;--px:0;--py:0}
 @supports (width:1cqw){.lx-scale{font-size:calc(100cqw / 70)}}
-.lx-laptop{position:absolute;left:0;top:1em;width:55em}
-.lx-lid{background:var(--black);border-radius:1.6em 1.6em .5em .5em;padding:1.1em 1.1em 1.6em}
-.lx-screen{position:relative;height:33.5em;background:#fff;border-radius:.5em;overflow:hidden;display:flex;flex-direction:column;font-family:var(--font);color:#1C1C1C}
-.lx-base{position:relative;height:1.7em;margin:0 -3.5em;background:#2A2733;border-radius:0 0 1.6em 1.6em;box-shadow:.5em .6em 0 var(--violet)}
-.lx-base::before{content:"";position:absolute;left:50%;top:0;width:9em;height:.6em;transform:translateX(-50%);background:#4A4657;border-radius:0 0 .8em .8em}
 /* imtihon ekrani (Bluebook uslubi) */
 .lxe-top,.lxe-bot{position:relative;display:flex;align-items:center;justify-content:space-between;padding:0 1.8em;height:3.4em;font-size:1em;background:#fff}
 .lxe-top::after,.lxe-bot::before{content:"";position:absolute;left:0;right:0;height:.22em;background:repeating-linear-gradient(90deg,#1E3A8A 0 1.4em,transparent 1.4em 1.8em,#C8333A 1.8em 2.6em,transparent 2.6em 3em,#E0A429 3em 3.8em,transparent 3.8em 4.2em)}
@@ -84,7 +79,6 @@
 @keyframes lxin{from{opacity:0;transform:translateY(.4em)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){.lxe-o .ring path,.lxe-o .tick path{animation:none;stroke-dashoffset:0}.lxe-note{animation:none;opacity:1}}
 /* telefon */
-.lx-phone{position:absolute;right:0;bottom:0;width:17em;height:33em;padding:.7em;background:var(--black);border-radius:2.7em;box-shadow:.6em .6em 0 var(--pink)}
 .ph-scr,.scr-scr{height:100%;background:#fff;border-radius:2.1em;overflow:hidden}
 .ph-scr{padding:1.3em 1.4em 1.2em;display:flex;flex-direction:column;font-family:var(--font);color:var(--ink)}
 .ph-st{display:flex;justify-content:space-between;align-items:center;font-size:1em;margin-bottom:1.2em}
@@ -102,6 +96,133 @@
 .ph-sk em.y::after,.scr-sk em.y::after{background:var(--yellow)}.ph-sk em.r::after,.scr-sk em.r::after{background:var(--red)}
 .ph-next{margin-top:auto;display:grid;gap:.2em;padding:.7em 1em;background:var(--pink-t);border-radius:1em;font-size:.95em;color:var(--ink-3)}
 .ph-next b{color:var(--ink);font-size:1em;white-space:nowrap}
+
+/* ═════ 3D qurilmalar (dv-) ═════ */
+/* orqa fon: binafsha panel (qora chegara, qattiq soya, nuqtali to'r) va sariq doira */
+.dv-back{position:absolute;left:9em;top:0;width:52em;height:36em}
+.dv-back::before{content:"";position:absolute;inset:0;border-radius:2.6em;background:var(--violet);border:.22em solid var(--black);box-shadow:.9em .9em 0 var(--black)}
+.dv-grid{position:absolute;inset:.22em;border-radius:2.4em;background:radial-gradient(circle,rgba(255,255,255,.22) .09em,transparent .11em) 0 0/1.6em 1.6em;-webkit-mask:linear-gradient(160deg,#000 10%,transparent 75%);mask:linear-gradient(160deg,#000 10%,transparent 75%)}
+.dv-sun{position:absolute;right:-2.6em;top:-2.4em;width:10em;height:10em;border-radius:50%;background:var(--yellow);border:.22em solid var(--black)}
+.dv-scene{position:absolute;inset:0}
+.dv-floor{position:absolute;left:3em;right:1em;bottom:.6em;height:7em;border-radius:50%;background:radial-gradient(ellipse at 42% 50%,rgba(20,10,60,.42),rgba(20,10,60,.16) 45%,transparent 70%);filter:blur(.5em)}
+.dv-scene i,.dv-scene div,.dv-scene span{box-sizing:border-box}
+
+/* noutbuk: bitta guruh, ilgak (qopqoq osti) atrofida aylanadi */
+.dv-lap{position:absolute;left:2.6em;top:3.6em;width:45em;height:29em;transform-style:preserve-3d;transform-origin:50% 100%;
+  transform:rotateX(var(--ax,-19deg)) rotateY(var(--ay,13deg))}
+.dv-lid,.dv-base{transform-style:preserve-3d}
+.dv-lid{position:absolute;inset:0;transform-origin:50% 100%;transform:rotateX(var(--lid,7deg))}
+.dv-lid-face{position:absolute;inset:0;border-radius:1.5em 1.5em .5em .5em;background:#0D0C12}
+.dv-lid-back{position:absolute;inset:0;border-radius:1.5em 1.5em .5em .5em;transform:translateZ(-.6em);background:linear-gradient(135deg,#5A5470,#2B2838 55%,#1F1D28)}
+.dv-lid-back::after{content:"";position:absolute;left:50%;top:44%;width:3.2em;height:3.2em;margin:-1.6em 0 0 -1.6em;border-radius:.8em;background:var(--violet);opacity:.6}
+/* ekran 2D qatlamda: 3D qopqoqning ortografik proyeksiyasi (JS burchaklar o'zgarganda qayta hisoblaydi) */
+.dv-s2d{position:absolute;left:0;top:0;width:45em;height:29em;transform-origin:0 0;transform:translate(2.3816em,5.9110em) matrix(0.97437,-0.07324,0.02741,0.97713,0,0)}
+.dv-bezel{position:absolute;inset:0;border-radius:1.5em 1.5em .5em .5em;padding:1.15em 1.15em 1.55em;
+  background:linear-gradient(#141219,#0B0A0F);box-shadow:inset 0 0 0 .14em #3A3746,inset 0 .2em .3em rgba(255,255,255,.08)}
+.dv-cam{position:absolute;left:50%;top:.42em;width:.42em;height:.42em;margin-left:-.21em;border-radius:50%;background:radial-gradient(circle at 35% 35%,#5A6A9A,#0B0B10 60%);box-shadow:0 0 0 .1em #1D1B25}
+.dv-lid-top{position:absolute;left:1.2em;right:1.2em;top:0;height:.6em;transform-origin:50% 0;transform:rotateX(-90deg);background:linear-gradient(90deg,#3B3747,#8E88A6 50%,#3B3747)}
+.dv-lid-l,.dv-lid-r{position:absolute;top:1.2em;bottom:1em;width:.6em;background:linear-gradient(#77708E,#2E2A3A)}
+.dv-lid-l{left:0;transform-origin:0 50%;transform:rotateY(90deg)}
+.dv-lid-r{right:0;transform-origin:100% 50%;transform:rotateY(-90deg)}
+
+/* korpus: qopqoq ostidan tomoshabin tomonga yotadi */
+.dv-base{position:absolute;left:-.4em;right:-.4em;top:100%;height:31em;transform-origin:50% 0;transform:rotateX(90deg)}
+.dv-deck{position:absolute;inset:0;border-radius:.9em .9em 1.6em 1.6em;
+  background:linear-gradient(180deg,#2B2836 0,#3A3648 6%,#4A4559 60%,#3E3A4C);box-shadow:inset 0 0 0 .12em rgba(255,255,255,.07)}
+.dv-deck::before{content:"";position:absolute;left:0;right:0;top:0;height:1.4em;border-radius:.9em .9em 0 0;background:linear-gradient(#0F0E14,#2A2735)}
+.dv-kb{position:absolute;left:4.6em;right:4.6em;top:2.6em;display:grid;gap:.32em;padding:.5em;border-radius:.5em;background:#1C1A24;box-shadow:inset 0 .12em .2em rgba(0,0,0,.6)}
+.dv-kb{grid-template-columns:minmax(0,1fr);overflow:hidden}
+.dv-kr{display:flex;gap:.32em;min-width:0}
+.dv-kr i{min-width:0;flex-basis:0}
+.dv-kr i{flex:1;height:2.25em;border-radius:.32em;background:linear-gradient(#2C2937,#16141D);box-shadow:inset 0 .08em 0 rgba(255,255,255,.12),0 .1em 0 #000}
+.dv-kr i.kf{height:1.3em}
+.dv-kr i.k2{flex:1.6}.dv-kr i.k3{flex:2.1}.dv-kr i.ksp{flex:6.2}.dv-kr i.kar{flex:2.4}
+.dv-pad{position:absolute;left:50%;bottom:2.1em;width:16em;height:9.6em;margin-left:-8em;border-radius:.8em;background:linear-gradient(#45405A,#3A3650);box-shadow:inset 0 0 0 .1em rgba(255,255,255,.09),inset 0 .2em .5em rgba(0,0,0,.25)}
+.dv-spk{position:absolute;top:2.8em;width:2.6em;height:13.6em;background:radial-gradient(circle,#15131B .14em,transparent .17em) 0 0/.55em .55em;opacity:.9}
+.dv-spk.l{left:1.2em}.dv-spk.r{right:1.2em}
+.dv-bf{position:absolute;left:1.4em;right:1.4em;bottom:0;height:1.05em;transform-origin:50% 100%;transform:rotateX(90deg);background:linear-gradient(90deg,#1C1A24,#6B6582 30%,#8F89A8 50%,#6B6582 70%,#1C1A24)}
+.dv-bf::after{content:"";position:absolute;left:50%;top:0;width:7em;height:.36em;margin-left:-3.5em;border-radius:0 0 .5em .5em;background:#15131B}
+.dv-bl,.dv-br{position:absolute;top:1em;bottom:1.4em;width:1.05em;background:linear-gradient(#262330,#5E587A)}
+.dv-bl{left:0;transform-origin:0 50%;transform:rotateY(90deg)}
+.dv-br{right:0;transform-origin:100% 50%;transform:rotateY(-90deg)}
+
+/* noutbuk ekrani */
+.dv-scr{position:relative;height:100%;border-radius:.45em;overflow:hidden;background:#fff;display:flex;flex-direction:column;font-family:var(--font);color:#1C1C1C;font-size:.8em}
+.dv-scr::before{content:"";position:absolute;inset:0;z-index:3;background:#0B0A0F;pointer-events:none;animation:dvon .9s .85s ease-out both}
+.dv-chrome{flex:none;display:flex;align-items:center;gap:1.2em;height:2.6em;padding:0 1.1em;background:#EDEAF5;border-bottom:.08em solid #D9D4E8}
+.dv-dots{display:flex;gap:.45em}.dv-dots i{width:.72em;height:.72em;border-radius:50%;background:#FF5F57}.dv-dots i:nth-child(2){background:#FEBC2E}.dv-dots i:nth-child(3){background:#28C840}
+.dv-url{display:flex;align-items:center;gap:.45em;flex:0 1 22em;height:1.7em;padding:0 .9em;margin:0 auto;border-radius:.6em;background:#fff;font-size:.9em;color:#4E4A63;box-shadow:0 .05em .15em rgba(0,0,0,.08)}
+.dv-url svg{width:.95em;height:.95em;fill:none;stroke:#12915A;stroke-width:1.6}
+.dv-tab{width:3.4em}
+.dv-app{position:relative;flex:1;display:flex;flex-direction:column;min-height:0}
+.dv-tools{display:flex;gap:1.4em;font-weight:600;color:#3B4252}
+.dv-tools span{display:inline-flex;flex-direction:column;align-items:center;gap:.15em;font-size:.78em}
+.dv-tools svg{width:1.45em;height:1.45em;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.dv-abc{margin-left:auto;font-size:.82em;font-weight:800;padding:.15em .45em;border:.12em solid #1C1C1C;border-radius:.35em;text-decoration:line-through}
+.dv-app .lxe-q mark{background:#FFE58A;color:inherit;padding:0 .1em;border-radius:.15em}
+.dv-x{color:#9A9AA6;border-color:#C9C9D2}.dv-x .lxe-l{border-color:#C9C9D2}.dv-x s{text-decoration-thickness:.12em}
+.lxe-bot .dv-me{font-weight:700;font-size:.95em}
+.lxe-bot .lxe-pill{display:inline-flex;align-items:center;gap:.35em}.lxe-pill svg{width:1em;height:1em;fill:none;stroke:#fff;stroke-width:2.6;stroke-linecap:round}
+.dv-nav{display:flex;gap:.6em}
+.dv-prev{background:#fff;color:#324DC7;font-weight:700;padding:.45em 1.2em;border-radius:2em;font-size:.95em;box-shadow:inset 0 0 0 .12em #324DC7}
+.dv-cursor{position:absolute;left:36%;top:47%;width:2em;height:2em;filter:drop-shadow(0 .15em .2em rgba(0,0,0,.35));animation:dvcur 1.1s 1.15s var(--ease) both}
+.dv-cursor path{fill:#111;stroke:#fff;stroke-width:1.4;stroke-linejoin:round}
+.dv-glare{position:absolute;inset:0;pointer-events:none;border-radius:inherit;background:linear-gradient(118deg,rgba(255,255,255,.34) 0,rgba(255,255,255,.08) 22%,transparent 38%,transparent 72%,rgba(255,255,255,.07) 100%)}
+
+/* telefon */
+.dv-ph{position:absolute;right:1em;bottom:2.4em;width:16.6em;height:33.6em;transform-style:preserve-3d;
+  transform:rotateX(calc(-7deg + var(--py) * 3deg)) rotateY(calc(-21deg + var(--px) * 5deg)) rotateZ(1.5deg);transition:transform .5s var(--ease);animation:dvrise 1s .45s var(--ease) both}
+.dv-ph-face{position:absolute;inset:0;border-radius:2.9em;padding:.62em;background:linear-gradient(145deg,#3A3648,#0E0D12 40%,#1B1922);box-shadow:inset 0 0 0 .16em #7D7699,inset 0 0 0 .3em #111}
+.dv-ph-r,.dv-ph-l{position:absolute;top:2.6em;bottom:2.6em;width:1.15em;background:linear-gradient(90deg,#2B2838,#8E87AA 45%,#4A4560)}
+.dv-ph-r{right:0;transform-origin:100% 50%;transform:rotateY(-90deg)}
+.dv-ph-l{left:0;transform-origin:0 50%;transform:rotateY(90deg)}
+.dv-ph-r::before,.dv-ph-r::after{content:"";position:absolute;left:.25em;right:.25em;border-radius:.3em;background:linear-gradient(90deg,#B9B2D6,#6D6688);box-shadow:0 0 0 .06em rgba(0,0,0,.35)}
+.dv-ph-r::before{top:6em;height:2.6em}.dv-ph-r::after{top:9.6em;height:4.6em}
+.dv-ph-scr{position:relative;height:100%;border-radius:2.35em;overflow:hidden;background:#F7F5FF;padding:.9em 1.2em 0;display:flex;flex-direction:column;font-family:var(--font);color:var(--ink)}
+.dv-st{position:relative;display:flex;align-items:center;justify-content:space-between;height:2em;padding:0 .5em;font-size:.95em}
+.dv-st b{font-weight:700}
+.dv-island{position:absolute;left:50%;top:.15em;width:6.2em;height:1.75em;margin-left:-3.1em;border-radius:1em;background:#000}
+.dv-ic{display:flex;align-items:center;gap:.35em}.dv-ic svg{height:.8em;fill:#111}
+.dv-bat{position:relative;width:1.8em;height:.85em;border-radius:.25em;border:.1em solid rgba(0,0,0,.45);padding:.08em}.dv-bat i{display:block;height:100%;width:72%;border-radius:.12em;background:#111}
+.dv-ph-h{display:flex;align-items:center;justify-content:space-between;margin:.7em 0 .7em}
+.dv-ph-h b{font:800 1.75em/1 var(--disp);letter-spacing:-.02em}
+.dv-av{width:2.3em;height:2.3em;border-radius:50%;display:grid;place-items:center;background:var(--yellow);border:.14em solid var(--black);font-weight:800}
+.dv-score{display:grid;padding:.85em 1em .7em;border-radius:1.2em;background:var(--black);color:#fff;box-shadow:.32em .32em 0 var(--pink)}
+.dv-k{font-size:.85em;font-weight:600;color:rgba(255,255,255,.7)}
+.dv-big{font:800 2.05em/1.05 var(--disp);white-space:nowrap;letter-spacing:-.035em;margin-top:.1em}
+.dv-delta{justify-self:start;margin-top:.35em;font-size:.75em;font-weight:700;color:var(--black);background:var(--yellow);padding:.15em .55em;border-radius:1em}
+.dv-ruler{position:relative;height:1.1em;margin-top:.9em;border-bottom:.14em solid #fff;background:repeating-linear-gradient(90deg,rgba(255,255,255,.5) 0 .08em,transparent .08em 8.33%) bottom/100% .45em no-repeat}
+.dv-ruler i{position:absolute;bottom:0;left:65%;width:9.2%;height:1em;background:var(--pink);border:.12em solid #fff;border-bottom:none;border-radius:.2em .2em 0 0}
+.dv-ruler s{position:absolute;bottom:0;left:83.3%;height:1.5em;border-left:.14em dashed var(--yellow)}
+.dv-rn{display:flex;justify-content:space-between;margin-top:.3em;font-size:.7em;color:rgba(255,255,255,.6);font-variant-numeric:tabular-nums}
+.dv-sk{display:grid;gap:.3em;margin-top:.75em;font-size:.88em;font-weight:600}
+.dv-sk span{display:flex;justify-content:space-between}.dv-sk em{font-style:normal;color:var(--ink-3);font-variant-numeric:tabular-nums}
+.dv-sk i{display:block;height:.5em;border-radius:1em;background:#E4E0F2;position:relative;overflow:hidden}
+.dv-sk i::after{content:"";position:absolute;inset:0 auto 0 0;width:var(--w);border-radius:1em;background:var(--violet);animation:dvbar 1s 1.2s var(--ease) both}
+.dv-sk i.y::after{background:var(--yellow)}.dv-sk i.r::after{background:var(--red)}
+.dv-next{display:grid;grid-template-columns:1fr auto;gap:.1em .5em;margin-top:auto;padding:.6em .85em;border-radius:1em;background:var(--pink-t);border:.12em solid var(--pink);font-size:.88em}
+.dv-next span{color:var(--ink-3)}.dv-next b{grid-column:1}.dv-next i{grid-row:1/3;grid-column:2;align-self:center;font-style:normal;font-weight:800;font-size:.85em;background:var(--black);color:#fff;padding:.35em .7em;border-radius:1em}
+.dv-tabs{display:flex;justify-content:space-around;margin:.7em -1.2em 0;padding:.55em 0 1.5em;background:#fff;border-top:.08em solid #E6E2F3}
+.dv-tabs span{display:grid;place-items:center;width:2.4em;height:2em;border-radius:.7em;color:#8A86A0}
+.dv-tabs span.on{background:var(--violet-t);color:var(--violet)}
+.dv-tabs svg{width:1.35em;height:1.35em;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.dv-home{position:absolute;left:50%;bottom:.55em;width:6.5em;height:.32em;margin-left:-3.25em;border-radius:1em;background:#111}
+
+/* bitta ochilish lahzasi: qopqoq ochiladi, ekran yonadi, telefon ko'tariladi */
+@keyframes dvon{from{opacity:.92}to{opacity:0;visibility:hidden}}
+@keyframes dvrise{from{opacity:0;translate:0 3em}to{opacity:1;translate:0 0}}
+@keyframes dvcur{from{opacity:0;left:62%;top:78%}to{opacity:1}}
+@keyframes dvbar{from{width:0}}
+.dv-app .lxe-main{padding:.8em 2.4em .5em;gap:.5em}
+.dv-app .lxe-q{font-size:1.04em;line-height:1.36}
+.dv-app .lxe-main>*{flex-shrink:0}
+.dv-app .lxe-qh{padding-bottom:.4em}
+.dv-app .lxe-note{font-size:.92em}
+.dv-app .lxe-opts{gap:.38em}
+.dv-app .lxe-top,.dv-app .lxe-bot{height:3em}
+.dv-app .lxe-o{height:1.95em}
+.dv-app .lxe-note{padding:.4em .8em}
+@media(prefers-reduced-motion:reduce){.dv-scr::before{animation:none;opacity:0}.dv-ph,.dv-cursor,.dv-sk i::after{animation:none}.dv-ph{transition:none}}
 
 /* ── bo'limlar ── */
 .lx-sec{padding:96px 0 0}

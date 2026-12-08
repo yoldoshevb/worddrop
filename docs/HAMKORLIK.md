@@ -263,3 +263,16 @@ Boshqa tomon hududida o'zgarish kerak bo'lsa — avval Bexruz orqali kelishiladi
 - **Profil:** rasm yuklash (160px, `profiles.avatar`, WordDrop bilan umumiy), hisobni o'chirish so'rovi (`tg-bot` `delete_request` → adminlarga xabar; avtomatik o'chirilmaydi — umumiy hisob va to'lovlar).
 - audit JAMI 0; 61 dars — KaTeX/toshish/konsol xatosi 0; geometriya: faqat kutilgan sahifalar.
 - **Qo'llandi (egasi ruxsati bilan, 2026-12-08 23:25):** `wd_state_guard` va `wd_state_restore_xp`. 4 hisob tiklandi (7615 XP / 91 so'z; 848 / 10; 416; 77), har birining avvalgi holati `wd_state_history` da `restore` sababi bilan. Himoya sinovi (tranzaksiya ichida, bekor qilingan): ilova nomidan XP 0 ga tushirish rad etildi va `rejected` yozildi, XP oshirish qabul qilindi.
+
+## 2026-12-09 — Landing hero: 3D noutbuk va telefon
+- Tekis 2D ramkalar o'rniga CSS 3D (aksonometrik, perspektivasiz) qurilmalar, landing palitrasida: binafsha panel (qora chegara, qattiq soya, nuqtali to'r), sariq doira, yerdagi yumshoq soya.
+  - Noutbuk: qopqoq (old panel, qalinlik qirralari, kamera), korpus (klaviatura 6 qator, trackpad, dinamik panjaralari, old qirra va o'yiq, yon qirralar).
+  - Telefon: titan ramka, o'ng/chap qirra, qirradagi tugmalar, Dynamic Island, holat paneli (vaqt, signal, Wi-Fi, batareya), pastki tablar, home indikator; ekran yaltirashi.
+- Ekran ichi: brauzer paneli (svetofor, qulf, sat.worddrop.uz/practice), imtihon paneli (Kalkulyator/Formulalar ikonkalari, taymer), belgilangan matn, chizib tashlangan D variant, ABC tugmasi, kursor, Orqaga/Keyingi; telefonda ball, +70 belgisi, shkala, ko'nikma chiziqlari (animatsiya bilan), keyingi mashq.
+- Bitta ochilish lahzasi: qopqoq ochiladi (-86° → 7°), ekran qorong'idan yonadi, telefon ko'tariladi; kompyuterda sichqonchaga qarab biroz og'adi. `prefers-reduced-motion` — harakatsiz.
+- Texnik:
+  - perspektiva olib tashlandi — Chrome perspektivali qatlamlarda matnni xira chizardi;
+  - noutbuk ekrani 2D qatlamda (`.dv-s2d`): unga qopqoq 3D transformatsiyasining ortografik proyeksiyasi (affin matritsa) beriladi; CSS'da statik qiymat, JS (`DOMMatrix`) animatsiya va og'ishda qayta hisoblaydi; ekran orqaga qaraganda yashiriladi;
+  - klaviatura kalitlari `k*` prefiksida (`.sp` site.css'dagi fixed oq panel bilan to'qnashib, oq bo'lak chiqargan edi).
+- Qora banddagi raqamlar qurish vaqtida hisoblanadi: 61 dars, 412 R&W savoli.
+- audit JAMI 0; geometriya: faqat `/` (hero); `/app` farqi — «Kunning savoli» sanaga bog'liq.
