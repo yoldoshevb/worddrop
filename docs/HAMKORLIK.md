@@ -199,3 +199,8 @@ Boshqa tomon hududida o'zgarish kerak bo'lsa — avval Bexruz orqali kelishiladi
 - Interfeys: `/calculator` — «Yechuvchi» va «Grafik»; MathLive bilan kiritish, namunalar, tarix, havola (`?q=`), «Grafik kalkulyatorda ochish», har qadamda «Bu qadam nega?» (sat-api `mentor` + yangi `mode: "step"`). Mashqdagi «Kalkulyator usuli»dan «Yechuvchida qadamma-qadam» havolasi.
 - satcalc: `graph()` da nuqta yozuvlarini o'chirish (`labels:false`) — WordDrop'ga ta'siri yo'q.
 - Sinov: `scripts/qa/solve_test.mjs` — tasodifiy masalalar (standart 2921 ta; `N=1500` bilan 10 mingdan ortiq, turli `SEED`) — hammasi to'g'ri. audit JAMI 0 (yechilgan holatlar ham ro'yxatda); boshqa sahifalar o'lchami o'zgarmagan (geometriya solishtiruvi).
+
+## 2026-12-08 (5) — Yechuvchi: o'zimizning SAT klaviaturasi
+- Sabab: telefonda MathLive'ning umumiy klaviaturasi chiqardi (∀, ∃, integral, lim; sayt stillari bilan siqilgan).
+- `Keypad.jsx`: 123 / f(x) / abc qatlamlari — raqamlar, x, y, daraja, kasr, ildiz, modul, ≤ ≥, π, %, «;» (sistema), funksiyalar; Enter — «Yechish». Sayt palitrasida; telefonda pastda to'liq kenglikda, kompyuterda tugma bilan ochiladigan suzuvchi panel.
+- MathLive klaviaturasi o'chirildi (`mathVirtualKeyboardPolicy = 'manual'`, toggle yashirilgan); maydonga bosilganda u klaviatura ustiga suriladi. audit JAMI 0.
