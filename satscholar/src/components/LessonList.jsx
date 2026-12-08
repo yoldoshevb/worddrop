@@ -1,21 +1,20 @@
 import { useEffect, useState } from 'preact/hooks';
-import { loadCore } from '../lib/core.js';
 import { sb } from '../lib/supabase.js';
+import { seenNow, loadSeen } from '../lib/seen.js';
 
 /* Darslar ro'yxati: Math va Reading and Writing yo'llari, bo'limlar bo'yicha.
    «O'qildi» belgisi — shu brauzerda; Math yulduzlari — kirgan bo'lsa WordDrop bilan umumiy. */
 const Star = ({ on }) => <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.8l-5.2 2.7 1-5.8L3.6 9.6l5.8-.8z" fill={on ? '#E5484D' : 'none'} stroke={on ? '#E5484D' : '#C9C4DC'} stroke-width="1.6" /></svg>;
 const Tick = () => <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" /></svg>;
-const readSeen = () => { try { return JSON.parse(localStorage.getItem('satscholar-seen-lessons') || '{}'); } catch (e) { return {}; } };
 
-export default function LessonList() {
-  const [L, setL] = useState(null);
+export default function LessonList({ meta }) {
+  const L = { ...meta, list: (tr) => meta.lessons.filter((l) => l.tr === tr) };
   const [stars, setStars] = useState({});
   const [who, setWho] = useState(null);
   const [tr, setTr] = useState(() => (typeof location !== 'undefined' && new URLSearchParams(location.search).get('t') === 'rw' ? 'rw' : 'm'));
-  const seen = readSeen();
+  const [seen, setSeen] = useState(() => seenNow());
   useEffect(() => {
-    loadCore('satlearn').then(({ WDLearn }) => setL(WDLearn));
+    loadSeen().then(setSeen).catch(() => {});
     (async () => {
       const c = sb(); const { data } = await c.auth.getUser(); const u = data?.user;
       if (!u || u.is_anonymous) return setWho('guest');
@@ -25,7 +24,6 @@ export default function LessonList() {
     })();
   }, []);
   const pick = (t) => { setTr(t); try { history.replaceState(null, '', t === 'rw' ? '/learn?t=rw' : '/learn'); } catch (e) { /* eski brauzer */ } };
-  if (!L) return <div class="ll-load">Darslar yuklanmoqda…</div>;
   const Ls = L.list(tr), done = Ls.filter((l) => seen[l.id] || stars[l.id] > 0).length;
   const mins = Ls.reduce((s, l) => s + (l.mins || 0), 0);
   return (
@@ -48,7 +46,7 @@ export default function LessonList() {
               {us.map((l) => {
                 const s = stars[l.id] || 0, ok = seen[l.id] || s > 0;
                 return (
-                  <a class={'ll-card' + (ok ? ' done' : '')} href={`/learn/lesson?id=${l.id}`}>
+                  <a class={'ll-card' + (ok ? ' done' : '')} href={`/learn/${l.id}/`}>
                     <span class="ll-num">{ok ? <Tick /> : Ls.indexOf(l) + 1}</span>
                     <span class="ll-t">{l.t}</span>
                     <span class="ll-en muted">{l.en}<span class="ll-min">, {l.mins} daq.</span></span>

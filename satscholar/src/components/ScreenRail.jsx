@@ -22,7 +22,7 @@ function Cone() {
 
 const Status = () => <div class="ph-st"><b>9:41</b><i></i></div>;
 const SCREENS = [
-  ['Dars', "Mavzu bo'yicha dars", "Qoida, misol va yechim qadamlari. Math bo'yicha 28 ta dars.",
+  ['Dars', "Mavzu bo'yicha dars", "Qoida, tekshiruv savollari va qadamma-qadam namunalar: Math 40 ta, Reading and Writing 21 ta dars.",
     <div class="scr-in">
       <Status />
       <p class="scr-k">Math, 9-dars</p>

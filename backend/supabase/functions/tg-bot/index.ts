@@ -1703,6 +1703,31 @@ Tuzilma va maydonlarni o'zgartirma, postlar sonini saqla. Faqat tuzatilgan JSON 
 }
 
 /* ───────── Server ───────── */
+/* Parolni tiklash havolasi Telegram orqali (pochta xizmati yo'q).
+   Email hisobga ulangan Telegram chatga bir martalik havola yuboriladi. Javob doim bir xil —
+   email ro'yxatda bor-yo'qligi oshkor qilinmaydi. Bir hisobga 2 daqiqada bir marta. */
+const PWR_ORIGINS = ["https://sat.worddrop.uz", "https://worddrop.uz", "https://www.worddrop.uz"];
+async function pwResetTg(body: any) {
+  const email = String(body.email || "").trim().toLowerCase();
+  const origin = PWR_ORIGINS.includes(String(body.origin || "")) ? String(body.origin) : PWR_ORIGINS[0];
+  const done = json({ status: "sent" });
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || /@tg\.worddrop-app\.uz$/.test(email)) return done;
+  const redirectTo = origin === PWR_ORIGINS[0] ? `${origin}/login?reset=1` : `${origin}/app.html#type=recovery`;
+  const { data, error } = await db.auth.admin.generateLink({ type: "recovery", email, options: { redirectTo } });
+  const uid = data?.user?.id;
+  if (error || !uid || !data?.properties?.action_link) return done;
+  const key = `pwr:${uid}`, last = Number(await kv(key)) || 0;
+  if (Date.now() - last < 120_000) return done;
+  const { data: chats } = await db.from("wd_tg_chats").select("chat_id").eq("user_id", uid).eq("active", true).limit(1);
+  const chat = chats?.[0]?.chat_id;
+  if (!chat) return done;
+  await kvSet(key, Date.now());
+  await send(chat, "<b>Parolni tiklash</b>\n\nKimdir (ehtimol siz) <b>" + email.replace(/[<>&]/g, "") + "</b> hisobi uchun yangi parol so'radi. Havola bir marta ishlaydi va 1 soat amal qiladi.\n\nSiz so'ramagan bo'lsangiz, bu xabarni e'tiborsiz qoldiring — parolingiz o'zgarmaydi.", {
+    reply_markup: { inline_keyboard: [[{ text: "Yangi parol o'rnatish", url: data.properties.action_link }]] },
+  });
+  return done;
+}
+
 async function blockedTelegram(id: number) {
   const {data,error}=await db.from("wd_access_blocks").select("telegram_id").eq("telegram_id",id).maybeSingle();
   if(error) throw error;
@@ -1736,6 +1761,7 @@ Deno.serve(async (req) => {
     if (action === "tg_login" || action === "tg_access") return await tgLogin(body);
     if (action === "tgw_start") return await tgwStart(req, body);
     if (action === "tgw_poll") return await tgwPoll(body);
+    if (action === "pw_reset_tg") return await pwResetTg(body);
     const user = await authUser(req);
     if (!user) return json({ error: "Avval WordDrop hisobingizga kiring" }, 401);
 
@@ -1744,6 +1770,18 @@ Deno.serve(async (req) => {
     if(denied.data?.length) return json({code:"WD_BLOCKED",error:"Bu hisob bilan hozir WordDrop’ga kirish imkoni yo‘q."},403);
     // 3) Foydalanuvchi
     { const r = await proUserApi(action, body, user); if (r) return r; }
+    if (action === "delete_request") {
+      // Hisobni o'chirish so'rovi: avtomatik o'chirilmaydi (WordDrop bilan umumiy hisob, to'lovlar tarixi) —
+      // adminlarga botda xabar boradi, ular tekshirib o'chiradi. Kuniga bir marta.
+      const key = `delreq:${user.id}`, last = Number(await kv(key)) || 0;
+      if (Date.now() - last < 86_400_000) return json({ ok: true, again: true });
+      await kvSet(key, Date.now());
+      const reason = String(body.reason || "").slice(0, 300);
+      for (const a of await adminChatIds()) {
+        await send(a, `<b>Hisobni o'chirish so'rovi</b>\nID: <code>${user.id}</code>\nEmail: ${esc(user.email || "—")}\nManba: ${esc(String(body.src || "sat"))}${reason ? `\nSabab: ${esc(reason)}` : ""}`);
+      }
+      return json({ ok: true });
+    }
     if (action === "link_code") {
       const code = crypto.randomUUID().replace(/-/g, "").slice(0, 16);
       await db.from("wd_tg_codes").insert({ code, user_id: user.id });

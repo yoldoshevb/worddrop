@@ -15,7 +15,7 @@ function Spark({ pts }) {
 }
 
 // R&W ko'nikmasi → tegishli dars
-const RW_LESSON = { words: 'rw-words', purpose: 'rw-purpose', central: 'rw-central', infer: 'rw-infer', evidence: 'rw-evid', transitions: 'rw-trans', synth: 'rw-synth', boundaries: 'rw-sent', semicolon: 'rw-semi', colon: 'rw-colon', nonessential: 'rw-nonen', nocomma: 'rw-nocomma', agreement: 'rw-agree', pronoun: 'rw-pron', possessive: 'rw-poss', tense: 'rw-tense', modifier: 'rw-mod', parallel: 'rw-par' };
+const RW_LESSON = { words: 'rw-words', purpose: 'rw-purpose', cross: 'rw-cross', quant: 'rw-quant', central: 'rw-central', infer: 'rw-infer', evidence: 'rw-evid', transitions: 'rw-trans', synth: 'rw-synth', boundaries: 'rw-sent', semicolon: 'rw-semi', colon: 'rw-colon', nonessential: 'rw-nonen', nocomma: 'rw-nocomma', agreement: 'rw-agree', pronoun: 'rw-pron', possessive: 'rw-poss', tense: 'rw-tense', modifier: 'rw-mod', parallel: 'rw-par' };
 export default function Progress() {
   const [core, setCore] = useState(null);
   const [tick, setTick] = useState(0);
@@ -25,7 +25,7 @@ export default function Progress() {
   const S = core.SATSkill, log = answerLog(), P = S.predict(log), rec = S.recommend(log, 3), at = attempts();
   const NEED = 0.3, ready = (s) => s.conf >= NEED, pc = (s) => Math.min(100, Math.round(s.conf / NEED * 100)), empty = !ready(P.sections.m) || !ready(P.sections.rw);
   const wide = typeof window !== 'undefined' && window.innerWidth >= 760;
-  const learn = (id) => (S.skill(id).sec === 'm' ? `/learn/lesson?id=${id}` : RW_LESSON[id] ? `/learn/lesson?id=${RW_LESSON[id]}` : null);
+  const learn = (id) => (S.skill(id).sec === 'm' ? `/learn/${id}/` : RW_LESSON[id] ? `/learn/${RW_LESSON[id]}/` : null);
   return (
     <div class="pg" data-t={tick}>
       <div class="pg-top">

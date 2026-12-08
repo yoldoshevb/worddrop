@@ -247,3 +247,18 @@ Boshqa tomon hududida o'zgarish kerak bo'lsa — avval Bexruz orqali kelishiladi
 - «Qaydlardan gap tuzish» darsi → `/practice?skill=synth`. Tanishuv darsi → aralash mashq (`sec=rw`, barcha turlar haqiqiy testdagi ulushlarda), tugma matni «Aralash mashq».
 - Bosh sahifadagi «So'z va mantiq» bo'limiga `synth` qo'shildi; «Natijalar» sahifasida R&W ko'nikmalaridan tegishli darsga «Dars» havolasi (avval faqat Math'da bor edi).
 - WordDrop SATSkill'ni ishlatmaydi — ta'sir yo'q. audit JAMI 0.
+
+## 2026-12-08 (11) — Progress yo'qolishi (WordDrop), SMTP'siz email, ma'lumot xavfsizligi, savollar
+- **WordDrop asosiy progressi yo'qolishi (kritik).** Sabab: `__wdCloudRestore` sahifa ochilganda mehmon (anonim) uchun bir marta ishlab `__wdRestored=true` qo'yardi. Keyin Telegram yoki Google bilan kirilganda u qayta ishlamasdi, `__wdCloudSync` esa mehmonning bo'sh holatini kirgan hisobning `wd_state` qatoriga yozib yuborardi. Brauzerda soxtalashtirilgan Supabase bilan takrorlandi: eski kod 7615 XP ustiga 0 yozdi.
+  - Tuzatish (`app.svg-ikonkalar.d92aa58d.js`): tiklash hisob bo'yicha (`__wdRestoredFor`); shu hisob uchun tiklash tugamaguncha bulutga yozilmaydi. Nusxa tanlash vaqt bo'yicha emas, progress bo'yicha (XP + 10×so'zlar + SRS); mahalliy nusxa egasi `worddrop_state_owner` (mehmon — `anon:`). Uch ssenariy sinaldi: yangi qurilma, progressi bor eski qurilma bulutni tiklaydi, boshqa hisobning nusxasi yozilmaydi.
+  - Ta'sirlangan hisoblar (`wd_events` jurnali > holat): 4 ta, jumladan bexruzyoldoshev@yahoo.com (19 → jurnalda 7615 XP, 91 so'z). SRS ro'yxati jurnalda yo'q.
+  - Server himoyasi va tiklash SQL tayyor, lekin **qo'llanmagan** (ruxsat kerak): `backend/supabase/migrations/20261208_wd_state_guard.sql` (kunlik zaxira `wd_state_history`, XP/so'z kamayadigan yozuvni rad etish), `20261208_wd_state_restore_xp.sql` (jurnal bo'yicha XP va so'zlar soni).
+- **SMTP yo'q:** yangi hisob faqat Telegram/Google orqali (email bilan ro'yxatdan o'tish olib tashlandi); «Parolni unutdingizmi?» → `tg-bot` `pw_reset_tg`: `generateLink(recovery)` havolasi hisobga ulangan Telegram chatga tugma bilan yuboriladi (javob doim bir xil, 2 daqiqada bir marta). Profilda: botni ulash (`link_code`), Google foydalanuvchisiga parol o'rnatish.
+- **SATScholar natijalari:** chiqishda yoki hisob almashganda yuborilmagan natijalar o'chmaydi — egasi uchun `satscholar-pending-<uid>` ga olinadi va qayta kirganda yuboriladi (soxta Supabase bilan sinaldi).
+- **«Dars o'qildi»** hisobga bog'landi va qurilmalar orasida sinxron (`user_metadata.sat_seen`, `lib/seen.js`); mehmon belgilari kirganda hisobga qo'shiladi.
+- **Dars tekshiruvlari:** variantlar aralashtiriladi (avval 96 dan 84 tasida to'g'ri javob A edi); harfga tayangan matnlar tuzatildi.
+- **R&W savollari:** central/infer/evidence/purpose 4 → 10 ta; yangi ko'nikmalar `cross` (8) va `quant` (8, jadval bilan); mashq takrorsiz (savol tugasa, mashq qisqaroq). Jadval Mentor'ga ham boradi. Matn ichidagi `==…==` tagiga chiziladi, «Text 1/2» ajratiladi.
+- **Bosh sahifa yo'li** WDLearn darslaridan (40 Math + 21 R&W), R&W tugunlari darsga olib boradi.
+- **Darslar sahifalari** `/learn/<id>/` statik (sarlavha, tavsif, asosiy matn — qidiruv uchun), eski `?id=` manzili yo'naltiriladi; sitemap'ga 61 dars. Ro'yxat sahifasi `satlearn` (200 KB) ni yuklamaydi — nomlar qurilish vaqtida.
+- **Profil:** rasm yuklash (160px, `profiles.avatar`, WordDrop bilan umumiy), hisobni o'chirish so'rovi (`tg-bot` `delete_request` → adminlarga xabar; avtomatik o'chirilmaydi — umumiy hisob va to'lovlar).
+- audit JAMI 0; 61 dars — KaTeX/toshish/konsol xatosi 0; geometriya: faqat kutilgan sahifalar.

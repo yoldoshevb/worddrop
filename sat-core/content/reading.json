@@ -477,6 +477,921 @@
     "Faqat joylashuv."
    ],
    "skill": "synth"
+  },
+  {
+   "skill": "central",
+   "passage": "Many cities plant trees along streets mainly for shade and appearance. A 2022 study in Barcelona, however, found that streets with dense tree cover also had noticeably lower levels of traffic noise reaching nearby apartments, because leaves and branches absorb and scatter sound waves.",
+   "stem": "Which choice best states the main idea of the text?",
+   "o": [
+    "Street trees can reduce the traffic noise that reaches nearby homes, in addition to providing shade.",
+    "Barcelona has more street trees than most other European cities.",
+    "Leaves absorb more sound than branches do.",
+    "Cities should stop planting trees mainly for their appearance."
+   ],
+   "why": "Burilish «however» dan keyin: daraxtlar shovqinni ham kamaytiradi. Birinchi variant aynan shuni, eski fikr bilan birga, aytadi.",
+   "w": [
+    "Shaharlarni solishtirish matnda yo'q.",
+    "Barg va shoxni solishtirish yo'q — ikkalasi birga tilga olingan.",
+    "Matn tavsiya bermaydi; «to'xtatish kerak» haddan tashqari xulosa."
+   ]
+  },
+  {
+   "skill": "central",
+   "passage": "Composer Florence Price wrote more than three hundred works, and in 1933 her Symphony in E Minor became the first symphony by a Black woman to be performed by a major American orchestra. After her death, however, much of her music went unplayed for decades. Only in 2009, when a large collection of her manuscripts was found in an abandoned house in Illinois, did performers begin to rediscover her work.",
+   "stem": "Which choice best states the main idea of the text?",
+   "o": [
+    "Although Florence Price achieved early recognition, much of her music was neglected until a discovery revived interest in it.",
+    "Florence Price wrote more symphonies than any other American composer of her time.",
+    "Price's manuscripts were deliberately hidden in an abandoned house.",
+    "Orchestras in the 1930s regularly performed music by women composers."
+   ],
+   "why": "Matn uch bosqichda: erta e'tirof → uzoq unutilish → 2009 dagi topilma va qayta kashf. Birinchi variant butun yo'lni qamraydi.",
+   "w": [
+    "«Eng ko'p simfoniya» — solishtirish matnda yo'q.",
+    "«Ataylab yashirilgan» — matnda dalil yo'q.",
+    "Bitta ijro umumiy odat haqida xulosa bermaydi."
+   ]
+  },
+  {
+   "skill": "central",
+   "passage": "The following text is adapted from a 1913 novel. Ántonia, a young immigrant, is working on her family's farm.\nÁntonia ate her supper hurriedly, as if she had more work waiting. \"I can work like mans now,\" she said proudly, holding out her arm so that I could feel the muscle. Her face had grown brown and rough from the sun, and when she laughed I noticed how much she had changed in a single summer.",
+   "stem": "Which choice best describes what the text conveys about Ántonia?",
+   "o": [
+    "She takes pride in the physical strength she has gained through hard work.",
+    "She regrets that she must work instead of attending school.",
+    "She is embarrassed by the changes in her appearance.",
+    "She wants the narrator to help her with the farm work."
+   ],
+   "why": "«said proudly», muskulni ko'rsatadi — kuchidan faxrlanadi.",
+   "w": [
+    "Maktab haqida bu parchada gap yo'q.",
+    "Uyalish emas, faxr bor: «proudly», kuladi.",
+    "Yordam so'ramaydi, kuchini ko'rsatadi."
+   ]
+  },
+  {
+   "skill": "central",
+   "passage": "Bar-tailed godwits, a type of shorebird, fly nonstop from Alaska to New Zealand, a journey of more than 11,000 kilometers that takes about nine days. Before departing, the birds nearly double their body weight by storing fat, and their digestive organs shrink, reducing the weight they must carry once the fuel is in place.",
+   "stem": "Which choice best states the main idea of the text?",
+   "o": [
+    "Bar-tailed godwits undergo physical changes that prepare them for an extremely long nonstop flight.",
+    "Bar-tailed godwits are the heaviest of all shorebirds.",
+    "The flight from Alaska to New Zealand is dangerous for most birds.",
+    "Bar-tailed godwits stop briefly on Pacific islands to feed."
+   ],
+   "why": "Matn: uzoq parvoz + unga tayyorgarlik (yog', organlar kichrayishi). Birinchi variant ikkalasini bog'laydi.",
+   "w": [
+    "Boshqa qushlar bilan solishtirish yo'q.",
+    "Xavf haqida aytilmagan.",
+    "Matnga zid: «nonstop»."
+   ]
+  },
+  {
+   "skill": "central",
+   "passage": "For years, economists measured a country's well-being mainly by its gross domestic product (GDP), the total value of goods and services it produces. Some economists now argue that GDP alone is misleading, since a country's output can rise even as pollution increases, leisure time shrinks, and income becomes concentrated among fewer people.",
+   "stem": "Which choice best states the main idea of the text?",
+   "o": [
+    "Some economists believe GDP by itself does not fully capture how well a country is doing.",
+    "GDP is no longer calculated by most countries.",
+    "Pollution causes a country's GDP to decline.",
+    "Economists agree that leisure time is more important than income."
+   ],
+   "why": "Asosiy fikr: GDP yolg'iz yetarli emas (misleading). Birinchi variant mo''tadil tilda aynan shuni aytadi.",
+   "w": [
+    "Matnda yo'q.",
+    "Teskari: matn GDP ifloslanish bilan birga o'sishi mumkinligini aytadi.",
+    "«Agree» va solishtirish — matnda yo'q."
+   ]
+  },
+  {
+   "skill": "central",
+   "passage": "Before the invention of refrigeration, people in hot regions stored ice through the summer in specially built ice houses. In Iran, structures called yakhchāls, with thick walls made of a heat-resistant mortar and a tall dome, kept ice frozen even in desert heat. The design allowed warm air to rise and escape through the top while cooler air settled at the bottom, where the ice was stored.",
+   "stem": "Which choice best states the main purpose of the text?",
+   "o": [
+    "To explain how a traditional structure kept ice frozen in a hot climate",
+    "To compare Iranian ice houses with modern refrigerators",
+    "To argue that yakhchāls should be used again today",
+    "To describe the materials used in modern desert buildings"
+   ],
+   "why": "Matn yakhchāl qanday ishlaganini tushuntiradi: qalin devor, gumbaz, issiq havo chiqishi.",
+   "w": [
+    "Zamonaviy muzlatgich bilan solishtirilmagan.",
+    "Tavsiya yo'q.",
+    "Zamonaviy binolar haqida emas."
+   ]
+  },
+  {
+   "skill": "infer",
+   "passage": "A species of frog lays its eggs only in ponds that dry up each summer, since such ponds cannot support fish, which eat frog eggs. In a recent survey, researchers found the frog's eggs in Pond A but not in Pond B. Based on this information, the researchers can conclude that ______",
+   "stem": "Which choice most logically completes the text?",
+   "o": [
+    "Pond A dries up each summer.",
+    "Pond B contains fish.",
+    "Pond B never dries up.",
+    "Pond A has no other animals that eat frog eggs."
+   ],
+   "why": "Qurbaqa faqat yozda quriydigan hovuzga tuxum qo'yadi; A da tuxum bor → A yozda quriydi. Bu majburiy xulosa.",
+   "w": [
+    "Mumkin, lekin majburiy emas — B da tuxum yo'qligining boshqa sababi bo'lishi mumkin.",
+    "B haqida majburiy xulosa yo'q.",
+    "Faqat baliq tilga olingan; boshqa hayvonlar haqida matn hech narsa demaydi."
+   ]
+  },
+  {
+   "skill": "infer",
+   "passage": "Historians studying a 16th-century map noticed that it showed a river that does not appear on any earlier map of the region. The mapmaker is known never to have traveled to the region himself, but he had access to the reports of explorers who returned from it. This suggests that ______",
+   "stem": "Which choice most logically completes the text?",
+   "o": [
+    "the mapmaker likely learned about the river from explorers' reports.",
+    "the river did not exist before the 16th century.",
+    "earlier mapmakers were careless in their work.",
+    "the explorers made the map themselves."
+   ],
+   "why": "O'zi bormagan, lekin tadqiqotchilar hisobotiga ega edi → daryo haqida hisobotlardan bilgan bo'lsa kerak.",
+   "w": [
+    "Daryo avval ham bo'lgan bo'lishi mumkin — shunchaki xaritaga tushmagan.",
+    "Matnda avvalgi xaritachilarga baho yo'q.",
+    "Xaritani xaritachining o'zi chizgan."
+   ]
+  },
+  {
+   "skill": "infer",
+   "passage": "In an experiment, one group of tomato plants received fertilizer A and a second group received no fertilizer. The fertilized plants produced 30 percent more fruit. A third group, which received fertilizer A and was also watered half as often, produced the same amount of fruit as the unfertilized group. These results suggest that ______",
+   "stem": "Which choice most logically completes the text?",
+   "o": [
+    "fertilizer A increases fruit production only when plants receive enough water.",
+    "fertilizer A reduces fruit production in dry conditions.",
+    "water has no effect on tomato fruit production.",
+    "unfertilized plants need less water than fertilized ones."
+   ],
+   "why": "O'g'it + yetarli suv → ko'proq meva; o'g'it + kam suv → o'g'itsiz bilan bir xil. Demak o'g'it foydasi suvga bog'liq.",
+   "w": [
+    "Kamaytirmaydi — o'g'itsiz guruh bilan teng.",
+    "Natija suvning ta'siri borligini ko'rsatadi.",
+    "Bunday solishtirish o'tkazilmagan."
+   ]
+  },
+  {
+   "skill": "infer",
+   "passage": "Most early printed books copied the appearance of handwritten manuscripts, including decorated first letters drawn by hand after printing. A recently examined copy of a 1470 book has blank spaces where these letters should be. This suggests that ______",
+   "stem": "Which choice most logically completes the text?",
+   "o": [
+    "the decorated letters in this copy were never added after the book was printed.",
+    "printers in 1470 had stopped decorating books.",
+    "the book was printed before 1470.",
+    "the copy was damaged by water."
+   ],
+   "why": "Harflar chop etilgandan keyin qo'lda qo'shilardi; bo'sh joy → bu nusxada ular hech qachon qo'shilmagan.",
+   "w": [
+    "Bitta nusxadan butun davr haqida xulosa chiqmaydi.",
+    "Sana berilgan — 1470.",
+    "Shikast haqida dalil yo'q."
+   ]
+  },
+  {
+   "skill": "infer",
+   "passage": "Astronomers know that a certain type of star brightens and dims in a regular cycle, and that the longer the cycle, the more light the star actually gives off. By comparing how bright such a star appears from Earth with how much light it truly gives off, astronomers can calculate its distance. Therefore, if two of these stars have the same cycle length but one appears much dimmer from Earth, ______",
+   "stem": "Which choice most logically completes the text?",
+   "o": [
+    "the dimmer-looking star is likely farther away.",
+    "the dimmer-looking star gives off less light.",
+    "the two stars are the same distance from Earth.",
+    "the cycle length of the dimmer star must be shorter."
+   ],
+   "why": "Sikl bir xil → haqiqiy yorug'lik bir xil. Ko'rinishi xiraroq → uzoqroq.",
+   "w": [
+    "Sikl bir xil, demak haqiqiy yorug'lik ham bir xil.",
+    "Ko'rinishdagi farq masofa farqini bildiradi.",
+    "Shart bo'yicha sikllar teng."
+   ]
+  },
+  {
+   "skill": "infer",
+   "passage": "In a study of online reviews, researchers found that products with an average rating of 4.5 stars sold more units than products rated 5.0 stars, as long as the 4.5-star products had more reviews. Shoppers appeared to trust a large number of slightly mixed reviews more than a small number of perfect ones. This finding suggests that ______",
+   "stem": "Which choice most logically completes the text?",
+   "o": [
+    "the number of reviews can matter to shoppers as much as the average rating.",
+    "products with perfect ratings are usually of lower quality.",
+    "shoppers ignore ratings when making purchases.",
+    "sellers should remove negative reviews to increase sales."
+   ],
+   "why": "Ko'proq, biroz aralash sharhlar ozgina mukammal sharhlardan ishonchliroq → sharhlar soni ham muhim.",
+   "w": [
+    "Sifat haqida matnda dalil yo'q.",
+    "Teskari: reyting ham hisobga olinadi.",
+    "Tavsiya — matndan chiqmaydi, hatto unga zid."
+   ]
+  },
+  {
+   "skill": "evidence",
+   "passage": "Researchers hypothesize that crows remember the faces of individual humans who have threatened them, rather than simply reacting to any human wearing the same clothing.",
+   "stem": "Which finding, if true, would most directly support the researchers' hypothesis?",
+   "o": [
+    "Crows scolded a person wearing a mask that had been worn earlier by a threatening researcher, even when the person wore different clothing.",
+    "Crows scolded every person who walked near their nests.",
+    "Crows gathered in larger groups in winter than in summer.",
+    "Crows scolded people wearing bright colors more often than people wearing dark colors."
+   ],
+   "why": "Gipoteza: yuzni eslaydi, kiyimni emas. Kiyim boshqa bo'lsa ham o'sha «yuz» (niqob) ga reaksiya — aynan shuni tasdiqlaydi.",
+   "w": [
+    "Hammaga reaksiya — individual yuzni eslash emas.",
+    "Aloqasiz.",
+    "Kiyim rangiga reaksiya — gipotezaga zid: qarg'alar kiyimga qarab munosabat bildirayotgani ko'rinadi."
+   ]
+  },
+  {
+   "skill": "evidence",
+   "passage": "A historian claims that a 19th-century diary was written by a sailor, not by the merchant whose name appears on its cover.",
+   "stem": "Which finding, if true, would most directly support the historian's claim?",
+   "o": [
+    "The diary's handwriting matches letters known to have been written by a sailor on the merchant's ship.",
+    "The merchant traveled frequently between ports.",
+    "The diary describes weather conditions at sea.",
+    "The merchant's name was added to the cover in the same ink as the diary entries."
+   ],
+   "why": "Qo'lyozma dengizchining ma'lum xatlariga mos — muallif dengizchi ekanini bevosita ko'rsatadi.",
+   "w": [
+    "Savdogar ham sayohat qilgan — da'voni kuchaytirmaydi.",
+    "Ob-havo tasviri ikkalasi uchun ham mumkin.",
+    "Bu savdogar muallif ekanini qo'llashi mumkin — zaiflashtiradi."
+   ]
+  },
+  {
+   "skill": "evidence",
+   "passage": "A team of ecologists hypothesizes that wolves reintroduced to a national park reduced the number of deer near rivers, allowing riverside willow trees to grow taller.",
+   "stem": "Which finding, if true, would most directly support the researchers' hypothesis?",
+   "o": [
+    "Willows near rivers grew taller in areas where wolves were active but not in similar areas where wolves were rarely seen.",
+    "Deer populations in the park have varied greatly over the past century.",
+    "Willow trees grow faster in years with more rainfall.",
+    "Wolves in the park hunt elk more often than they hunt deer."
+   ],
+   "why": "Bo'ri bor joyda tolalar o'sgan, yo'q joyda o'smagan — bo'ri va tola o'sishi orasidagi bog'lanishni bevosita ko'rsatadi.",
+   "w": [
+    "Umumiy tebranish — gipotezaga aloqasi kam.",
+    "Boshqa sabab (yomg'ir) — gipotezani zaiflashtirishi mumkin.",
+    "Bo'rilar kiyikni kam ovlasa — gipotezani zaiflashtiradi."
+   ]
+  },
+  {
+   "skill": "evidence",
+   "passage": "A literary critic claims that in the poem, the speaker's feelings about the city change from wonder to disappointment.",
+   "stem": "Which quotation from the poem most effectively illustrates the claim?",
+   "o": [
+    "\"At first the towers seemed to touch the stars, / But now I see the soot upon their walls.\"",
+    "\"The towers rise above the crowded square.\"",
+    "\"I walk the streets each morning, and each night.\"",
+    "\"The city's lights are brighter than the moon.\""
+   ],
+   "why": "Da'vo ikki qismli: avval hayrat, keyin hafsala pir. Faqat birinchi iqtibos ikkalasini ko'rsatadi.",
+   "w": [
+    "Faqat tasvir, his o'zgarishi yo'q.",
+    "His yo'q.",
+    "Faqat hayrat — o'zgarish yo'q."
+   ]
+  },
+  {
+   "skill": "evidence",
+   "passage": "A student claims that a new reading program improved students' reading scores at a school.",
+   "stem": "Which finding, if true, would most directly weaken the student's claim?",
+   "o": [
+    "Reading scores rose by the same amount at a nearby school that did not use the program.",
+    "Students in the program read more books than before.",
+    "Teachers enjoyed using the program.",
+    "The program was used for the entire school year."
+   ],
+   "why": "Dasturi bo'lmagan maktabda ham shuncha o'sish — o'sishga boshqa umumiy sabab bor, dastur ta'siri shubhali.",
+   "w": [
+    "Bu da'voni qo'llashi mumkin.",
+    "Aloqasiz.",
+    "Aloqasiz."
+   ]
+  },
+  {
+   "skill": "evidence",
+   "passage": "Researchers hypothesize that a certain plant releases a chemical from its roots that slows the growth of nearby competing plants.",
+   "stem": "Which finding, if true, would most directly support the researchers' hypothesis?",
+   "o": [
+    "Competing plants grew normally in soil from around the plant after the soil had been treated to remove the chemical, but grew slowly in untreated soil.",
+    "The plant grows taller than most of its neighbors.",
+    "Competing plants grow slowly in shaded areas.",
+    "The plant's roots spread farther than its leaves."
+   ],
+   "why": "Kimyoviy modda olib tashlansa o'sish normal, qolsa sekin — modda sababchi ekanini bevosita ko'rsatadi.",
+   "w": [
+    "Bo'y — sababni ko'rsatmaydi.",
+    "Boshqa sabab (soya).",
+    "Aloqasiz."
+   ]
+  },
+  {
+   "skill": "purpose",
+   "passage": "Engineers designing bridges in earthquake zones once focused on making structures as rigid as possible. ==Today, many instead use bearings that let a bridge shift slightly during shaking.== This flexibility allows the structure to absorb energy that would otherwise crack its supports.",
+   "stem": "Which choice best describes the function of the underlined sentence in the text as a whole?",
+   "o": [
+    "It introduces a newer approach that contrasts with the earlier one described.",
+    "It provides an example of a bridge damaged by an earthquake.",
+    "It explains why rigid bridges are cheaper to build.",
+    "It summarizes the results of a single experiment."
+   ],
+   "why": "Oldingi gap — eski yondashuv (qattiqlik), belgilangan gap — yangi, unga qarama-qarshi yondashuv.",
+   "w": [
+    "Misol keltirilmagan.",
+    "Narx haqida gap yo'q.",
+    "Tajriba tilga olinmagan."
+   ]
+  },
+  {
+   "skill": "purpose",
+   "passage": "Many people picture deserts as lifeless. Yet the Sonoran Desert, which spans parts of Mexico and the United States, is home to more than 2,000 plant species, including the saguaro cactus, which can live for over 150 years.",
+   "stem": "Which choice best states the main purpose of the text?",
+   "o": [
+    "To challenge a common assumption about deserts by describing one desert's diversity",
+    "To explain how saguaro cacti survive without rain",
+    "To compare the Sonoran Desert with other deserts",
+    "To argue that deserts should be protected by law"
+   ],
+   "why": "Keng tarqalgan fikr (jonsiz) → «Yet» → xilma-xillik misoli. Maqsad — fikrga e'tiroz.",
+   "w": [
+    "Yashash mexanizmi tushuntirilmagan.",
+    "Boshqa cho'llar tilga olinmagan.",
+    "Qonun haqida gap yo'q."
+   ]
+  },
+  {
+   "skill": "purpose",
+   "passage": "The following text is from a 1905 short story.\nThe old clock in the hall had stopped years ago, and no one in the family had bothered to wind it. ==Yet every evening at six, Grandmother would glance toward it, as if the hands might still tell her something.==",
+   "stem": "Which choice best describes the function of the underlined sentence in the text as a whole?",
+   "o": [
+    "It reveals a habit that suggests the clock holds meaning for Grandmother.",
+    "It explains why the clock stopped working.",
+    "It shows that the family plans to repair the clock.",
+    "It describes the appearance of the hall."
+   ],
+   "why": "To'xtagan soatga baribir qaraydi — soat u uchun ma'noga ega ekanini bildiruvchi odat.",
+   "w": [
+    "Sabab aytilmagan.",
+    "Ta'mirlash rejasi yo'q.",
+    "Zal tashqi ko'rinishi tasvirlanmagan."
+   ]
+  },
+  {
+   "skill": "purpose",
+   "passage": "Scientists once believed that adult human brains could not form new neurons. In the 1990s, researchers found new neurons forming in the hippocampus, a region involved in memory, in adults. ==Some recent studies, however, have failed to detect this process in older adults, and the question remains debated.==",
+   "stem": "Which choice best describes the function of the underlined sentence in the text as a whole?",
+   "o": [
+    "It indicates that a finding described earlier is still uncertain.",
+    "It confirms the original belief about adult brains.",
+    "It describes the method used in the 1990s research.",
+    "It explains the role of the hippocampus in memory."
+   ],
+   "why": "Oldingi topilma (yangi neyronlar) → «however» → ba'zi tadqiqotlar tasdiqlamagan, munozara davom etadi. Gap topilmaning hali aniq emasligini ko'rsatadi.",
+   "w": [
+    "Eski fikrni tasdiqlamaydi, faqat yangi topilmani shubha ostiga oladi.",
+    "Metod tasvirlanmagan.",
+    "Hipokamp roli avvalgi gapda bor edi."
+   ]
+  },
+  {
+   "skill": "purpose",
+   "passage": "Many people assume that spicy food is popular mainly in hot climates. Food scientist Paul Sherman tested this idea by analyzing thousands of traditional recipes from different countries. He found that recipes from hotter regions did use more spices, which he linked to spices' ability to slow the growth of bacteria in food.",
+   "stem": "Which choice best states the main purpose of the text?",
+   "o": [
+    "To describe research that examined and offered an explanation for a pattern in cooking",
+    "To argue that people in cold climates should eat spicier food",
+    "To explain how bacteria grow in food",
+    "To criticize assumptions made by food scientists"
+   ],
+   "why": "Tadqiqot taxminni tekshirgan, naqshni topgan va uni tushuntirgan.",
+   "w": [
+    "Tavsiya yo'q.",
+    "Bakteriya o'sishi asosiy mavzu emas.",
+    "Olimlar tanqid qilinmagan; oddiy odamlarning taxmini tekshirilgan."
+   ]
+  },
+  {
+   "skill": "purpose",
+   "passage": "Ada Lovelace is often described as the first computer programmer. In 1843 she published notes on Charles Babbage's proposed Analytical Engine, a mechanical calculating machine that was never built. ==Her notes included a step-by-step method for the machine to calculate a sequence of numbers, which many historians regard as the first published computer program.==",
+   "stem": "Which choice best describes the function of the underlined sentence in the text as a whole?",
+   "o": [
+    "It provides the basis for the description of Lovelace given in the first sentence.",
+    "It explains why the Analytical Engine was never built.",
+    "It introduces a disagreement among historians about Babbage.",
+    "It describes the design of the Analytical Engine."
+   ],
+   "why": "Birinchi gapdagi «birinchi dasturchi» degan tavsifga asos beradi: e'lon qilingan birinchi dastur.",
+   "w": [
+    "Qurilmaganining sababi yo'q.",
+    "Babbage haqida munozara yo'q.",
+    "Mashina konstruksiyasi tasvirlanmagan."
+   ]
+  },
+  {
+   "skill": "cross",
+   "passage": "Text 1\nRemote work increases employee productivity. Studies of call-center workers who moved home found that they completed more calls per hour than colleagues who stayed in the office.\nText 2\nGains measured in call centers may not apply to jobs that depend on collaboration. In a study of software teams, workers who went fully remote produced code at the same rate but shared ideas across teams far less often.",
+   "stem": "Based on the texts, how would the author of Text 2 most likely respond to the claim in Text 1?",
+   "o": [
+    "By suggesting that the claim may not hold for all kinds of work",
+    "By agreeing that remote work increases productivity in every field",
+    "By arguing that call-center workers were measured incorrectly",
+    "By claiming that office workers complete more calls per hour"
+   ],
+   "why": "Text 2 call-center natijasini inkor etmaydi, lekin uni hamkorlikka bog'liq ishlarga umumlashtirib bo'lmasligini aytadi.",
+   "w": [
+    "Text 2 aynan umumlashtirishga qarshi.",
+    "O'lchov xatosi haqida gap yo'q.",
+    "Text 1 natijasiga zid, Text 2 buni demaydi."
+   ]
+  },
+  {
+   "skill": "cross",
+   "passage": "Text 1\nThe Maya city of Tikal was abandoned around 900 CE mainly because of a series of severe droughts, which researchers have identified in lake sediments from the period.\nText 2\nDrought certainly strained Tikal, but the city's decline began decades before the worst dry years. Records carved on monuments show increasing warfare with rival cities during that earlier period, which likely weakened Tikal first.",
+   "stem": "Based on the texts, how would the author of Text 2 most likely respond to the claim in Text 1?",
+   "o": [
+    "By acknowledging the role of drought but arguing that another factor contributed earlier",
+    "By rejecting the idea that droughts occurred in the region",
+    "By arguing that Tikal was never abandoned",
+    "By claiming that lake sediments are the most reliable evidence"
+   ],
+   "why": "«Drought certainly strained» — qisman qo'shiladi; lekin pasayish oldinroq boshlangan va urush sabab bo'lgan.",
+   "w": [
+    "Qurg'oqchilikni inkor etmaydi.",
+    "Tark etilganini inkor etmaydi.",
+    "Text 2 o'yilgan yozuvlarga tayanadi."
+   ]
+  },
+  {
+   "skill": "cross",
+   "passage": "Text 1\nBecause children learn languages more easily than adults, schools should begin teaching foreign languages in the earliest grades.\nText 2\nYoung children do develop more native-like pronunciation, but research comparing learners after the same number of classroom hours finds that older students often learn grammar and vocabulary faster. The best starting age may depend on a school's goals.",
+   "stem": "Based on the texts, how would the author of Text 2 most likely respond to the claim in Text 1?",
+   "o": [
+    "By noting that the advantage described in Text 1 is limited to certain aspects of language learning",
+    "By agreeing that schools must begin language lessons in the earliest grades",
+    "By arguing that children cannot learn foreign languages",
+    "By claiming that pronunciation is the most important skill"
+   ],
+   "why": "Text 2: bolalar talaffuzda ustun, lekin grammatika va lug'atda kattalar tezroq. Demak «osonroq» faqat ba'zi jihatlar uchun to'g'ri.",
+   "w": [
+    "Text 2 bu xulosani cheklaydi.",
+    "Haddan tashqari — Text 2 buni demaydi.",
+    "Text 2 eng muhim ko'nikmani tanlamaydi."
+   ]
+  },
+  {
+   "skill": "cross",
+   "passage": "Text 1\nThe printing press spread new ideas across Europe quickly because books became cheap enough for ordinary people to buy.\nText 2\nEarly printed books were still expensive, often costing several weeks' wages. Ideas spread mainly because printed pamphlets and texts were read aloud in public places, reaching people who could not afford or even read books.",
+   "stem": "Based on the texts, how would the author of Text 2 most likely respond to the claim in Text 1?",
+   "o": [
+    "By agreeing that ideas spread but disputing the explanation of how they reached ordinary people",
+    "By denying that the printing press affected the spread of ideas",
+    "By arguing that pamphlets were more expensive than books",
+    "By claiming that most Europeans could read at the time"
+   ],
+   "why": "Ikkalasi ham g'oyalar tarqalganini qabul qiladi; Text 2 sababni boshqacha tushuntiradi (arzon kitob emas, ovoz chiqarib o'qish).",
+   "w": [
+    "Text 2 matbaa ta'sirini inkor etmaydi.",
+    "Teskari: pamfletlar arzonroq ekani nazarda tutilgan.",
+    "Text 2 aksincha, ko'pchilik o'qiy olmaganini aytadi."
+   ]
+  },
+  {
+   "skill": "cross",
+   "passage": "Text 1\nUrban gardens are valuable mainly because they increase a city's food supply.\nText 2\nMost urban gardens produce only a small share of the food their cities consume. Their greater value lies elsewhere: surveys show that neighborhoods with community gardens report stronger connections among residents.",
+   "stem": "Based on the texts, how would the author of Text 2 most likely respond to the claim in Text 1?",
+   "o": [
+    "By arguing that the main benefit of urban gardens is different from the one Text 1 identifies",
+    "By agreeing that urban gardens greatly increase food supply",
+    "By claiming that community gardens weaken connections among residents",
+    "By suggesting that cities should stop building gardens"
+   ],
+   "why": "Text 2: oziq-ovqat ulushi kichik, asosiy foyda — ijtimoiy bog'liqlik. Ya'ni asosiy foyda boshqa.",
+   "w": [
+    "Teskari.",
+    "Teskari.",
+    "Text 2 bog'larni qo'llab-quvvatlaydi."
+   ]
+  },
+  {
+   "skill": "cross",
+   "passage": "Text 1\nThe bright colors of many poisonous frogs warn predators to stay away, and predators learn to avoid them after a bad experience.\nText 2\nWarning colors work, but not only through learning. Experiments show that some young birds that have never encountered poisonous frogs still avoid bright red and yellow prey, suggesting that part of this avoidance is inborn.",
+   "stem": "Based on the texts, how would the author of Text 2 most likely respond to Text 1's explanation of how predators avoid poisonous frogs?",
+   "o": [
+    "By adding that some avoidance may be present even without prior experience",
+    "By arguing that bright colors attract predators",
+    "By denying that predators learn from bad experiences",
+    "By claiming that only young birds avoid poisonous frogs"
+   ],
+   "why": "«not only through learning» — o'rganishni inkor etmaydi, tug'ma qochishni qo'shadi.",
+   "w": [
+    "Teskari.",
+    "Text 2 o'rganishni inkor etmaydi.",
+    "Haddan tashqari — «only» matnda yo'q."
+   ]
+  },
+  {
+   "skill": "cross",
+   "passage": "Text 1\nSocial media has made people more politically informed, since news now reaches far more users than newspapers ever did.\nText 2\nReach and understanding are different. A 2020 survey found that users who got most of their news from social media could correctly answer fewer questions about current events than those who relied on other sources.",
+   "stem": "Based on the texts, how would the author of Text 2 most likely respond to the claim in Text 1?",
+   "o": [
+    "By questioning whether greater exposure to news leads to people being better informed",
+    "By agreeing that social media has made people more informed",
+    "By arguing that newspapers reach more people than social media",
+    "By claiming that the survey in Text 1 was flawed"
+   ],
+   "why": "Text 2: yetib borish ≠ tushunish; ijtimoiy tarmoq foydalanuvchilari kamroq bilgan. Bu Text 1 xulosasini shubha ostiga oladi.",
+   "w": [
+    "Teskari.",
+    "Text 2 qamrov haqida tortishmaydi.",
+    "Text 1 da so'rovnoma yo'q."
+   ]
+  },
+  {
+   "skill": "cross",
+   "passage": "Text 1\nThe decline of honeybee colonies is caused mainly by pesticides known as neonicotinoids.\nText 2\nNeonicotinoids harm bees, but colonies have also collapsed in areas where these pesticides are rarely used. Parasitic mites, poor nutrition, and disease appear to act together, so focusing on a single cause may lead to ineffective policies.",
+   "stem": "Based on the texts, how would the author of Text 2 most likely respond to the claim in Text 1?",
+   "o": [
+    "By arguing that the decline likely results from several interacting causes rather than one",
+    "By denying that neonicotinoids harm bees",
+    "By claiming that mites are the only cause of the decline",
+    "By agreeing that banning neonicotinoids would solve the problem"
+   ],
+   "why": "Text 2 pestitsid zararini tan oladi, lekin bir nechta sabab birga ta'sir qilishini aytadi.",
+   "w": [
+    "Text 2 zararni tan oladi.",
+    "«only» — Text 2 bir nechta sababni aytadi.",
+    "Teskari: bitta sababga e'tibor samarasiz deydi."
+   ]
+  },
+  {
+   "skill": "quant",
+   "passage": "A researcher studying students' screen time notes that the increase between 2018 and 2022 was not the same for every grade. For example, ______",
+   "stem": "Which choice most effectively uses data from the table to complete the statement?",
+   "o": [
+    "sixth graders' average rose by 0.9 hours, while tenth graders' rose by only 0.1 hours.",
+    "twelfth graders had the highest average in 2018.",
+    "eighth graders averaged 4.6 hours in 2022.",
+    "sixth graders had the lowest average in both years."
+   ],
+   "why": "Da'vo: o'sish har sinfda har xil. Ikki sinfning o'sishini solishtirgan variant kerak: 0.9 va 0.1.",
+   "w": [
+    "Rost, lekin o'sish haqida emas.",
+    "Rost, lekin faqat bitta qiymat — solishtirish yo'q.",
+    "Rost, lekin o'sish farqini ko'rsatmaydi."
+   ],
+   "table": {
+    "title": "Average daily screen time of students (hours)",
+    "head": [
+     "Grade",
+     "2018",
+     "2022"
+    ],
+    "rows": [
+     [
+      "6",
+      "3.1",
+      "4.0"
+     ],
+     [
+      "8",
+      "3.9",
+      "4.6"
+     ],
+     [
+      "10",
+      "4.4",
+      "4.5"
+     ],
+     [
+      "12",
+      "4.8",
+      "4.7"
+     ]
+    ]
+   }
+  },
+  {
+   "skill": "quant",
+   "passage": "Using the same data, the researcher observes that in one grade, average screen time actually decreased. This grade was ______",
+   "stem": "Which choice most effectively uses data from the table to complete the statement?",
+   "o": [
+    "grade 12, where the average fell from 4.8 to 4.7 hours.",
+    "grade 10, where the average rose from 4.4 to 4.5 hours.",
+    "grade 6, where the average rose from 3.1 to 4.0 hours.",
+    "grade 8, where the average was 3.9 hours in 2018."
+   ],
+   "why": "Kamaygan yagona sinf — 12: 4.8 → 4.7.",
+   "w": [
+    "O'sgan.",
+    "O'sgan.",
+    "O'sgan; faqat bitta yil."
+   ],
+   "table": {
+    "title": "Average daily screen time of students (hours)",
+    "head": [
+     "Grade",
+     "2018",
+     "2022"
+    ],
+    "rows": [
+     [
+      "6",
+      "3.1",
+      "4.0"
+     ],
+     [
+      "8",
+      "3.9",
+      "4.6"
+     ],
+     [
+      "10",
+      "4.4",
+      "4.5"
+     ],
+     [
+      "12",
+      "4.8",
+      "4.7"
+     ]
+    ]
+   }
+  },
+  {
+   "skill": "quant",
+   "passage": "An energy analyst claims that Country A made the fastest progress toward renewable electricity among the four countries between 2010 and 2020.",
+   "stem": "Which choice most effectively uses data from the table to support the analyst's claim?",
+   "o": [
+    "Country A's renewable share rose by 19 percentage points, more than any other country's.",
+    "Country C had the highest renewable share in 2020.",
+    "Country D had the lowest renewable share in both years.",
+    "Country B's renewable share rose from 25 to 29 percent."
+   ],
+   "why": "Eng tez o'sish — eng katta o'zgarish: A +19, B +4, C +4, D +2.",
+   "w": [
+    "Eng yuqori ulush — eng tez o'sish emas.",
+    "Aloqasiz.",
+    "Boshqa mamlakat haqida."
+   ],
+   "table": {
+    "title": "Share of electricity from renewable sources (%)",
+    "head": [
+     "Country",
+     "2010",
+     "2020"
+    ],
+    "rows": [
+     [
+      "Country A",
+      "12",
+      "31"
+     ],
+     [
+      "Country B",
+      "25",
+      "29"
+     ],
+     [
+      "Country C",
+      "40",
+      "44"
+     ],
+     [
+      "Country D",
+      "8",
+      "10"
+     ]
+    ]
+   }
+  },
+  {
+   "skill": "quant",
+   "passage": "The analyst also notes that a country with a high renewable share in 2010 did not necessarily grow quickly afterward. For instance, ______",
+   "stem": "Which choice most effectively uses data from the table to complete the statement?",
+   "o": [
+    "Country C began at 40 percent but increased by only 4 percentage points.",
+    "Country A began at 12 percent and reached 31 percent.",
+    "Country D began at 8 percent and reached 10 percent.",
+    "Country B reached 29 percent in 2020."
+   ],
+   "why": "Yuqori boshlang'ich (C, 40%) va sekin o'sish (+4) — ikkala shartga mos.",
+   "w": [
+    "Past boshlang'ich — da'vo yuqori boshlanganlar haqida.",
+    "Past boshlang'ich.",
+    "Faqat 2020 qiymati."
+   ],
+   "table": {
+    "title": "Share of electricity from renewable sources (%)",
+    "head": [
+     "Country",
+     "2010",
+     "2020"
+    ],
+    "rows": [
+     [
+      "Country A",
+      "12",
+      "31"
+     ],
+     [
+      "Country B",
+      "25",
+      "29"
+     ],
+     [
+      "Country C",
+      "40",
+      "44"
+     ],
+     [
+      "Country D",
+      "8",
+      "10"
+     ]
+    ]
+   }
+  },
+  {
+   "skill": "quant",
+   "passage": "A student hypothesizes that basil benefits more than mint from additional hours of light.",
+   "stem": "Which choice most effectively uses data from the table to support the student's hypothesis?",
+   "o": [
+    "Basil grew from 14 to 27 cm as light increased from 8 to 16 hours, while mint grew only from 18 to 20 cm.",
+    "Mint was taller than basil at 8 hours of light.",
+    "Basil reached 22 cm at 12 hours of light.",
+    "Mint was 21 cm tall at 12 hours of light."
+   ],
+   "why": "Gipoteza ikki o'simlikni solishtiradi: rayhon +13 sm, yalpiz +2 sm.",
+   "w": [
+    "Rost, lekin gipotezani qo'llamaydi.",
+    "Bitta qiymat, solishtirish yo'q.",
+    "Bitta qiymat."
+   ],
+   "table": {
+    "title": "Plant height after 6 weeks (cm)",
+    "head": [
+     "Light (hours/day)",
+     "Basil",
+     "Mint"
+    ],
+    "rows": [
+     [
+      "8",
+      "14",
+      "18"
+     ],
+     [
+      "12",
+      "22",
+      "21"
+     ],
+     [
+      "16",
+      "27",
+      "20"
+     ]
+    ]
+   }
+  },
+  {
+   "skill": "quant",
+   "passage": "The student also notices that mint did not grow taller with every increase in light: ______",
+   "stem": "Which choice most effectively uses data from the table to complete the statement?",
+   "o": [
+    "mint measured 21 cm at 12 hours but only 20 cm at 16 hours.",
+    "basil measured 27 cm at 16 hours.",
+    "mint measured 18 cm at 8 hours.",
+    "basil was shorter than mint at 8 hours."
+   ],
+   "why": "Yalpiz 12 soatdan 16 soatga o'tishda pasaygan: 21 → 20.",
+   "w": [
+    "Rayhon haqida.",
+    "Bitta qiymat.",
+    "Solishtirish, lekin da'voga aloqasiz."
+   ],
+   "table": {
+    "title": "Plant height after 6 weeks (cm)",
+    "head": [
+     "Light (hours/day)",
+     "Basil",
+     "Mint"
+    ],
+    "rows": [
+     [
+      "8",
+      "14",
+      "18"
+     ],
+     [
+      "12",
+      "22",
+      "21"
+     ],
+     [
+      "16",
+      "27",
+      "20"
+     ]
+    ]
+   }
+  },
+  {
+   "skill": "quant",
+   "passage": "City officials claim that the library's renovation increased visits, though the effect was smallest in the month that was already the busiest before the renovation.",
+   "stem": "Which choice most effectively uses data from the table to support the officials' claim?",
+   "o": [
+    "July, the busiest month before the renovation at 12.4 thousand visits, rose only to 12.9 thousand, while other months rose by more than 3 thousand.",
+    "January visits rose from 8.2 to 11.5 thousand.",
+    "October had 12.3 thousand visits after the renovation.",
+    "April had more visits than January before the renovation."
+   ],
+   "why": "Da'voning ikki qismi: tashriflar oshgan va eng kam oshish eng band oyda (iyul, +0.5). Faqat birinchi variant ikkalasini ko'rsatadi.",
+   "w": [
+    "Faqat birinchi qism.",
+    "Bitta qiymat.",
+    "Aloqasiz solishtirish."
+   ],
+   "table": {
+    "title": "Library visits per month (thousands)",
+    "head": [
+     "Month",
+     "Before renovation",
+     "After renovation"
+    ],
+    "rows": [
+     [
+      "January",
+      "8.2",
+      "11.5"
+     ],
+     [
+      "April",
+      "9.0",
+      "12.1"
+     ],
+     [
+      "July",
+      "12.4",
+      "12.9"
+     ],
+     [
+      "October",
+      "8.8",
+      "12.3"
+     ]
+    ]
+   }
+  },
+  {
+   "skill": "quant",
+   "passage": "A media researcher argues that reliance on social media for daily news decreases with age.",
+   "stem": "Which choice most effectively uses data from the table to support the researcher's argument?",
+   "o": [
+    "The share using social media daily falls from 48 percent among 18-29-year-olds to 15 percent among those 65 and older.",
+    "Respondents aged 50-64 used websites more than any other source.",
+    "Print was the least used source among 18-29-year-olds.",
+    "Respondents aged 65 and older used print more than any younger group did."
+   ],
+   "why": "Da'vo yosh oshgan sari ijtimoiy tarmoq ulushi kamayishi haqida: 48 → 37 → 24 → 15.",
+   "w": [
+    "Ijtimoiy tarmoq haqida emas.",
+    "Bosma nashr haqida.",
+    "Bosma nashr haqida."
+   ],
+   "table": {
+    "title": "Percent of survey respondents who read news daily, by source",
+    "head": [
+     "Age group",
+     "Print",
+     "Websites",
+     "Social media"
+    ],
+    "rows": [
+     [
+      "18-29",
+      "4",
+      "21",
+      "48"
+     ],
+     [
+      "30-49",
+      "9",
+      "34",
+      "37"
+     ],
+     [
+      "50-64",
+      "18",
+      "39",
+      "24"
+     ],
+     [
+      "65+",
+      "31",
+      "35",
+      "15"
+     ]
+    ]
+   }
   }
  ]
 }

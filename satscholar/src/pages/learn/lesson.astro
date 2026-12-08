@@ -3,5 +3,6 @@ import App from '../../layouts/App.astro';
 import LessonView from '../../components/LessonView.jsx';
 ---
 <App title="Dars — SATScholar" active="learn">
+  <script is:inline>(function(){var i=new URLSearchParams(location.search).get('id');if(i&&/^[a-z0-9-]+$/.test(i))location.replace('/learn/'+i+'/'+location.hash);})();</script>
   <div class="pad"><LessonView client:only="preact" /></div>
 </App>

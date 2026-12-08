@@ -40,9 +40,9 @@
         ['trig', 'Trigonometriya', 'Right triangle trigonometry', 2]] }] },
     { id: 'rw', t: 'Reading and Writing', domains: [
       { id: 'craft', t: "Matn tuzilishi va so'z boyligi", en: 'Craft and Structure', w: 0.28, skills: [
-        ['words', "So'zning kontekstdagi ma'nosi", 'Words in context', 3], ['purpose', 'Matn tuzilishi va maqsadi', 'Text structure and purpose', 2]] },
+        ['words', "So'zning kontekstdagi ma'nosi", 'Words in context', 3], ['purpose', 'Matn tuzilishi va maqsadi', 'Text structure and purpose', 2], ['cross', 'Ikki matnni solishtirish', 'Cross-text connections', 1]] },
       { id: 'info', t: "Ma'lumot va g'oyalar", en: 'Information and Ideas', w: 0.26, skills: [
-        ['central', "Asosiy g'oya va tafsilotlar", 'Central ideas and details', 3], ['infer', 'Mantiqiy xulosa', 'Inferences', 3], ['evidence', 'Dalil tanlash', 'Command of evidence', 3]] },
+        ['central', "Asosiy g'oya va tafsilotlar", 'Central ideas and details', 3], ['infer', 'Mantiqiy xulosa', 'Inferences', 3], ['evidence', 'Dalil tanlash: matn', 'Command of evidence: textual', 3], ['quant', 'Dalil tanlash: jadval va grafik', 'Command of evidence: quantitative', 2]] },
       { id: 'expr', t: "G'oyalarni ifodalash", en: 'Expression of Ideas', w: 0.20, skills: [
         ['transitions', "Bog'lovchi so'zlar", 'Transitions', 3], ['synth', "Qaydlardan gap tuzish", 'Rhetorical synthesis', 3]] },
       { id: 'conv', t: 'Standart ingliz tili qoidalari', en: 'Standard English Conventions', w: 0.26, skills: [
@@ -150,7 +150,7 @@
   }
   function readItem(x, i) {
     const why = {}; x.o.slice(1).forEach((o, k) => (why[o] = x.w[k]));
-    return { sec: 'rw', skill: x.skill, type: 'mc', passage: x.passage, stem: x.stem, opts: shuffle(x.o.slice()), ans: x.o[0], expl: x.why, whyOpt: why, id: `q:${x.skill}:${i}` };
+    return { sec: 'rw', skill: x.skill, type: 'mc', passage: x.passage, table: x.table || null, stem: x.stem, opts: shuffle(x.o.slice()), ans: x.o[0], expl: x.why, whyOpt: why, id: `q:${x.skill}:${i}` };
   }
   // Ko'nikma bo'yicha barcha R&W savollari (aralash: skillId bo'sh).
   function rwPool(content, skillId) {

@@ -32,6 +32,13 @@ const IC = {
   send: <svg viewBox="0 0 24 24"><path d="M4 12l16-8-6 16-2.5-6.5z" /></svg>,
 };
 
+// R&W jadvalli savol (Command of Evidence: Quantitative): { title?, head: [], rows: [[]] }
+function tableHtml(t) {
+  if (!t || !t.head) return '';
+  const e = (x) => String(x).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  return `<figure class="bb-tbl">${t.title ? `<figcaption>${e(t.title)}</figcaption>` : ''}<table><thead><tr>${t.head.map((h) => `<th scope="col">${e(h)}</th>`).join('')}</tr></thead><tbody>${t.rows.map((r) => `<tr>${r.map((c, i) => (i ? `<td>${e(c)}</td>` : `<th scope="row">${e(c)}</th>`)).join('')}</tr>`).join('')}</tbody></table></figure>`;
+}
+
 /* ───────── savollar to'plami ───────── */
 function buildPlan(S, sec, topic, n, log) {
   const s = S.SECTIONS.find((x) => x.id === sec);
@@ -52,8 +59,12 @@ function makeItems(M, S, content, sec, plan) {
     for (let t = 0; t < 12; t++) {
       let it;
       if (sec === 'm') { const q = M.make(k); it = { sec: 'm', skill: k, type: q.type, stem: q.q, opts: q.opts, q, id: k + '|' + q.q }; }
-      else it = S.rwItem(content, k);
-      if (it && (!seen.has(it.id) || t === 11)) { seen.add(it.id); out.push(it); break; }
+      else {   // R&W: shu ko'nikmaning hali chiqmagan savollaridan tasodifiy; tugasa — takrorlamaymiz
+        const left = S.rwPool(content, k).map((f) => f()).filter((x) => x && !seen.has(x.id));
+        it = left.length ? left[Math.floor(Math.random() * left.length)] : null;
+        if (!it) break;
+      }
+      if (it && (!seen.has(it.id) || (sec === 'm' && t === 11))) { seen.add(it.id); out.push(it); break; }
     }
   });
   return out;
@@ -115,7 +126,7 @@ function MentorBox({ M, it, a, checked, trap }) {
   const endRef = useRef(null);
   const level = msgs.filter((m) => m.kind === 'hint').length;
   useEffect(() => { a.mentor = msgs; if (msgs.length && endRef.current) endRef.current.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }, [msgs, busy]);
-  const base = () => ({ sec: it.sec, q: it.stem || '', passage: it.passage || '', opts: it.opts || null, ans: ansText(M, it), expl: explText(it), user: a.sel == null ? '' : String(a.sel) });
+  const base = () => ({ sec: it.sec, q: it.stem || '', passage: (it.passage || '') + (it.table ? '\n\n' + (it.table.title ? it.table.title + '\n' : '') + [it.table.head, ...it.table.rows].map((r) => r.join(' | ')).join('\n') : ''), opts: it.opts || null, ans: ansText(M, it), expl: explText(it), user: a.sel == null ? '' : String(a.sel) });
   async function go(mode, extra, label) {
     if (busy) return; setBusy(true); setErr('');
     const mine = label ? [...msgs, { role: 'user', content: label, kind: 'q' }] : msgs;
@@ -206,7 +217,7 @@ function QView({ M, S, C, it, a, idx, mode, review, hlOn, onSel, onToggle, onChe
   const [abc, setAbc] = useState(false);
   useEffect(() => { if (visRef.current) { visRef.current.innerHTML = ''; if (it.sec === 'm' && it.q.vis) M.vis(visRef.current, it.q.vis); } }, [it]);
   const checked = review || (mode === 'practice' && a.checked);
-  const passHtml = useMemo(() => esc(it.passage || '').replace(/_{4,}/, '<span class="bb-blank" aria-label="bo\'sh joy"></span>').replace(/\n/g, '<br>'), [it]);
+  const passHtml = useMemo(() => esc(it.passage || '').replace(/_{4,}/, '<span class="bb-blank" aria-label="bo\'sh joy"></span>').replace(/==(.+?)==/g, '<u class="bb-u">$1</u>').replace(/^(Text [12])$/gm, '<b class="bb-tx">$1</b>').replace(/\n/g, '<br>') + tableHtml(it.table), [it]);
   function onPassUp() {
     if (!hlOn || !passRef.current) return;
     const sel = window.getSelection(); if (!sel || sel.isCollapsed || !sel.rangeCount) return;
@@ -259,7 +270,7 @@ function QView({ M, S, C, it, a, idx, mode, review, hlOn, onSel, onToggle, onChe
 export default function Practice() {
   const [core, setCore] = useState(null);
   const [stage, setStage] = useState('setup');
-  const [cfg, setCfg] = useState(() => { const p = qs(); const skill = p.get('skill') || ''; return { sec: p.get('sec') || (skill && !/^(words|purpose|central|infer|evidence|transitions|synth|boundaries|semicolon|colon|nonessential|nocomma|agreement|pronoun|possessive|tense|modifier|parallel)$/.test(skill) ? 'm' : skill ? 'rw' : 'm'), topic: skill || 'mix', n: +(p.get('n') || 10), mode: p.get('mode') === 'exam' ? 'exam' : 'practice' }; });
+  const [cfg, setCfg] = useState(() => { const p = qs(); const skill = p.get('skill') || ''; return { sec: p.get('sec') || (skill && !/^(words|purpose|cross|central|infer|evidence|quant|transitions|synth|boundaries|semicolon|colon|nonessential|nocomma|agreement|pronoun|possessive|tense|modifier|parallel)$/.test(skill) ? 'm' : skill ? 'rw' : 'm'), topic: skill || 'mix', n: +(p.get('n') || 10), mode: p.get('mode') === 'exam' ? 'exam' : 'practice' }; });
   const [items, setItems] = useState([]);
   const [ans, setAns] = useState([]);
   const [i, setI] = useState(0);

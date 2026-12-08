@@ -522,6 +522,8 @@ async function __wdForceRestoreForUser(){
     const { data, error } = await window.__sb.from('wd_state')
       .select('state').eq('user_id', window.__sbUser.id).maybeSingle();
     if(error) return false;
+    __wdRestoredFor = window.__sbUser.id;
+    try{ localStorage.setItem(LS_OWNER, __wdOwnerTag(window.__sbUser)); }catch(e){}
     if(data && data.state){
       localStorage.setItem(LS_KEY, JSON.stringify(data.state));
       return true;
@@ -552,7 +554,8 @@ window.__wdSignOut=async function(){
     const { data } = await window.__sb.auth.signInAnonymously();
     if(data && data.user) window.__sbUser=data.user;
   }catch(e){}
-  __wdRestored=true;   // yangi anonim uchun bulutdan tiklashga urinmaymiz (u toza)
+  // yangi anonim uchun bulutdan tiklashga urinmaymiz (u toza)
+  if(window.__sbUser){ __wdRestoredFor = window.__sbUser.id; try{ localStorage.setItem(LS_OWNER, __wdOwnerTag(window.__sbUser)); }catch(e){} }
   if(window.__wdRefreshStatus) window.__wdRefreshStatus();
 };
 
@@ -599,18 +602,31 @@ function __wdFlushState(){
 /* ========== BULUT SINXRONI (Supabase wd_state) ==========
    localStorage tez keshdek ishlaydi, Supabase esa asosiy nusxa.
    Qurilma almashsa yoki kesh tozalansa — progress bulutdan qaytariladi. */
-let __wdCloudTimer=null, __wdCloudBusy=false, __wdRestored=false;
+let __wdCloudTimer=null, __wdCloudBusy=false;
+/* Tiklash QAYSI hisob uchun bajarilgani. Telegram/Google bilan kirilganda hisob almashadi —
+   o'sha hisob uchun tiklash tugamaguncha bulutga HECH NARSA yozilmaydi (aks holda mehmonning
+   bo'sh holati hisobning progressi ustidan yozilib ketardi — 2026-12 dagi progress yo'qolishi sababi). */
+let __wdRestoredFor=null, __wdRestoring=null;
+const LS_OWNER='worddrop_state_owner';
+/* Mahalliy nusxa egasi: hisob ID; mehmon (anonim) bo'lsa 'anon:' bilan — mehmon progressi kirgan hisobga o'tishi mumkin */
+function __wdOwnerTag(u){ return u ? ((u.is_anonymous?'anon:':'')+u.id) : ''; }
+function __wdIsForeign(owner, uid){ return !!(owner && owner!==uid && owner.indexOf('anon:')!==0); }
 function __wdCurrentStateObj(){
   try{ const raw=localStorage.getItem(LS_KEY); return raw?JSON.parse(raw):null; }catch(e){ return null; }
 }
+/* Progress o'lchovi: XP faqat oshadi, o'rganilgan so'zlar ham. Qaysi nusxada ko'proq — o'sha haqiqiyroq. */
+function __wdScore(st){ if(!st) return -1; return (Number(st.xp)||0) + 10*(Number(st.totalLearned)||0) + (st.srs&&typeof st.srs==='object'?Object.keys(st.srs).length:0); }
 window.__wdCloudSync=function(immediate){
   if(!window.__sb || !window.__sbUser) return;   // ulanmagan bo'lsa — faqat localStorage
+  if(__wdRestoredFor!==window.__sbUser.id){ if(window.__wdCloudRestore) window.__wdCloudRestore(); return; }
   const doIt=async ()=>{
     if(__wdCloudBusy) return;
+    if(!window.__sbUser || __wdRestoredFor!==window.__sbUser.id) return;
     __wdCloudBusy=true;
     try{
       const st=__wdCurrentStateObj();
-      if(st){
+      const owner=localStorage.getItem(LS_OWNER);
+      if(st && (!owner || owner===window.__sbUser.id || owner===__wdOwnerTag(window.__sbUser))){
         await window.__sb.from('wd_state').upsert({
           user_id: window.__sbUser.id,
           state: st,
@@ -624,25 +640,44 @@ window.__wdCloudSync=function(immediate){
   clearTimeout(__wdCloudTimer);
   if(immediate) doIt(); else __wdCloudTimer=setTimeout(doIt, 2500);
 };
-/* Ilova ochilganda bir marta: bulut nusxasi localStorage'dan yangiroq bo'lsa — tiklaymiz */
+/* Kirgan hisob uchun bir marta: bulut va mahalliy nusxadan PROGRESSI KO'PROG'I tanlanadi
+   (faqat vaqt bo'yicha emas). Mahalliy nusxa boshqa hisobniki bo'lsa — bulut olinadi. */
 window.__wdCloudRestore=async function(){
-  if(__wdRestored || !window.__sb || !window.__sbUser) return;
-  __wdRestored=true;
+  if(!window.__sb || !window.__sbUser) return;
+  const uid=window.__sbUser.id;
+  if(__wdRestoredFor===uid || __wdRestoring===uid) return;
+  __wdRestoring=uid;
   try{
     const { data, error } = await window.__sb.from('wd_state')
-      .select('state,saved_at').eq('user_id', window.__sbUser.id).maybeSingle();
-    if(error || !data || !data.state) return;   // bulutda hali yo'q — birinchi marta
+      .select('state,saved_at').eq('user_id', uid).maybeSingle();
+    if(error){ __wdRestoring=null; setTimeout(()=>{ if(window.__wdCloudRestore) window.__wdCloudRestore(); }, 8000); return; }
+    if(!window.__sbUser || window.__sbUser.id!==uid){ __wdRestoring=null; return; }
     const local=__wdCurrentStateObj();
+    const owner=localStorage.getItem(LS_OWNER);
+    const foreign=__wdIsForeign(owner, uid);   // mahalliy nusxa boshqa (haqiqiy) hisobniki
+    __wdRestoredFor=uid; __wdRestoring=null;
+    if(!data || !data.state){
+      // bulutda hali yo'q — mahalliy (mehmon) progress shu hisobga o'tadi
+      try{ localStorage.setItem(LS_OWNER, __wdOwnerTag(window.__sbUser)); }catch(e){}
+      window.__wdCloudSync(true);
+      return;
+    }
     const localAt=(local && local.savedAt) || 0;
     const cloudAt=data.saved_at || (data.state.savedAt) || 0;
-    // Bulut yangiroq (yoki teng, lekin lokal bo'sh) bo'lsa — tiklaymiz
-    if(cloudAt > localAt){
+    const cs=__wdScore(data.state), ls=foreign?-1:__wdScore(local);
+    const takeCloud = !local || foreign || cs>ls || (cs===ls && cloudAt>localAt);
+    try{ localStorage.setItem(LS_OWNER, __wdOwnerTag(window.__sbUser)); }catch(e){}
+    if(takeCloud){
+      const same = local && !foreign && JSON.stringify(local)===JSON.stringify(data.state);
       localStorage.setItem(LS_KEY, JSON.stringify(data.state));
-      // Sahifani yangilash — barcha holat SAVED_STATE'dan qayta o'qiladi
-      if(window.__wdRefreshStatus) window.__wdRefreshStatus();
-      __wdCloudNotify(cloudAt, localAt);
+      if(!same){
+        if(window.__wdRefreshStatus) window.__wdRefreshStatus();
+        __wdCloudNotify(cloudAt, foreign?0:localAt);
+      }
+    }else{
+      window.__wdCloudSync(true);   // mahalliy nusxada progress ko'proq — bulutni yangilaymiz
     }
-  }catch(e){ /* jim — localStorage bilan davom etamiz */ }
+  }catch(e){ __wdRestoring=null; }
 };
 /* Bulutdan yangiroq progress topilsa — foydalanuvchini ogohlantiramiz.
    Reload eng ishonchli yo'l, chunki holat butun ilova bo'ylab tarqalgan. */

@@ -1,12 +1,10 @@
 import { useEffect, useRef, useState } from 'preact/hooks';
 import { loadCore } from '../lib/core.js';
+import { loadSeen, markSeen } from '../lib/seen.js';
 
 /* Dars sahifasi (WDLearn): maqsadlar, bo'limlar (tushuntirish, rasm/grafik, inglizcha parcha, tekshiruv savoli),
    namunalar (avval o'zingiz, keyin yechim), tuzoqlar, strategiya, qisqacha xulosa, mashq va keyingi dars.
    WDLearn'da yo'q eski dars bo'lsa — WDMath'dagi qisqa ko'rinish. */
-const SEEN = 'satscholar-seen-lessons';
-const readSeen = () => { try { return JSON.parse(localStorage.getItem(SEEN) || '{}'); } catch (e) { return {}; } };
-const markSeen = (id) => { try { const v = readSeen(); v[id] = Date.now(); localStorage.setItem(SEEN, JSON.stringify(v)); } catch (e) { /* yopiq */ } };
 const LET = ['A', 'B', 'C', 'D', 'E'];
 
 // Matn: $TeX$ va **qalin** (WDMath.md) + *kursiv*, ==belgilangan==, ____ bo'sh joy
@@ -25,9 +23,13 @@ function Vis({ M, v }) {
 const solHtml = (M, st) => `<div class="msol">${(st || []).map((x) => (typeof x === 'string' ? `<p>${richHtml(M, x)}</p>` : x.ans ? `<p class="mans">Javob: ${richHtml(M, x.ans)}</p>` : M.steps([x]).replace(/^<div class="msol">|<\/div>$/g, ''))).join('')}</div>`;
 const Passage = ({ M, ps }) => <blockquote class="ls-ps" lang="en"><Rich M={M} s={ps} /></blockquote>;
 
+// Variantlar har ochilishda aralashtiriladi (asl tartibda to'g'ri javob ko'pincha birinchi turardi)
+const shuffled = (n) => { const a = [...Array(n).keys()]; for (let i = n - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 function Check({ M, c, onDone }) {
-  const [pick, setPick] = useState(null);
+  const [order, setOrder] = useState(() => shuffled(c.o.length));
+  const [pick, setPick] = useState(null);            // asl indeks
   const ok = pick === c.a;
+  const pos = (orig) => order.indexOf(orig);          // ko'rsatilgan o'rin (harf)
   const choose = (i) => { if (pick !== null) return; setPick(i); onDone && onDone(i === c.a); };
   return (
     <div class="ls-chk">
@@ -35,21 +37,22 @@ function Check({ M, c, onDone }) {
       {c.ps && <Passage M={M} ps={c.ps} />}
       <Rich M={M} s={c.q} cls="ls-chk-q" />
       <div class="ls-opts" role="group" aria-label="Javob variantlari">
-        {c.o.map((o, i) => {
+        {order.map((i, k) => {
+          const o = c.o[i];
           const st = pick === null ? '' : i === c.a ? ' right' : i === pick ? ' wrong' : ' dim';
           return (
             <button type="button" class={'ls-opt' + st} aria-pressed={pick === i} disabled={pick !== null && i !== pick && i !== c.a} onClick={() => choose(i)}>
-              <span class="ls-let">{LET[i]}</span><span class="ls-ot" dangerouslySetInnerHTML={{ __html: richHtml(M, o) }} />
+              <span class="ls-let">{LET[k]}</span><span class="ls-ot" dangerouslySetInnerHTML={{ __html: richHtml(M, o) }} />
             </button>
           );
         })}
       </div>
       {pick !== null && (
         <div class={'ls-fb ' + (ok ? 'ok' : 'no')} role="status">
-          <p class="ls-fb-v">{ok ? "To'g'ri." : `Noto'g'ri. To'g'ri javob: ${LET[c.a]}.`}</p>
-          {!ok && c.w && c.w[pick] && <Rich M={M} s={`${LET[pick]} variant: ${c.w[pick]}`} />}
+          <p class="ls-fb-v">{ok ? "To'g'ri." : `Noto'g'ri. To'g'ri javob: ${LET[pos(c.a)]}.`}</p>
+          {!ok && c.w && c.w[pick] && <Rich M={M} s={`${LET[pos(pick)]} variant: ${c.w[pick]}`} />}
           <Rich M={M} s={c.why} />
-          <button type="button" class="lp-link" onClick={() => setPick(null)}>Qayta urinish</button>
+          <button type="button" class="lp-link" onClick={() => { setPick(null); setOrder(shuffled(c.o.length)); }}>Qayta urinish</button>
         </div>
       )}
     </div>
@@ -74,7 +77,8 @@ function Example({ M, e, n }) {
 function RichLesson({ M, L, l }) {
   const tr = L.track(l), all = L.list(tr), i = all.indexOf(l), prev = all[i - 1], next = all[i + 1], u = L.unit(l.u);
   const [score, setScore] = useState({ n: 0, ok: 0 });
-  const [done, setDone] = useState(() => !!readSeen()[l.id]);
+  const [done, setDone] = useState(false);
+  useEffect(() => { loadSeen().then((v) => setDone(!!v[l.id])).catch(() => {}); }, [l.id]);
   const nChk = l.s.filter((x) => x.chk).length;
   useEffect(() => { document.title = `${l.t} — SATScholar`; window.scrollTo(0, 0); }, [l.id]);
   const finish = () => { markSeen(l.id); setDone(true); };
@@ -143,8 +147,8 @@ function RichLesson({ M, L, l }) {
             <a class="btn btn-primary" href={prac} onClick={() => markSeen(l.id)}>Mashqni boshlash</a>
           </section>
           <nav class="lv-nav" aria-label="Darslar orasida">
-            {prev ? <a class="lv-nb" href={`/learn/lesson?id=${prev.id}`}><span>Oldingi dars</span><b>{prev.t}</b></a> : <span />}
-            {next && <a class="lv-nb nx" href={`/learn/lesson?id=${next.id}`}><span>Keyingi dars</span><b>{next.t}</b></a>}
+            {prev ? <a class="lv-nb" href={`/learn/${prev.id}/`}><span>Oldingi dars</span><b>{prev.t}</b></a> : <span />}
+            {next && <a class="lv-nb nx" href={`/learn/${next.id}/`}><span>Keyingi dars</span><b>{next.t}</b></a>}
           </nav>
         </div>
       </div>
@@ -152,11 +156,13 @@ function RichLesson({ M, L, l }) {
   );
 }
 
-export default function LessonView() {
+export default function LessonView({ id: idProp }) {
   const [core, setCore] = useState(null);
-  const id = typeof location !== 'undefined' ? new URLSearchParams(location.search).get('id') : null;
+  const id = idProp || (typeof location !== 'undefined' ? new URLSearchParams(location.search).get('id') : null);
   useEffect(() => { loadCore('satm', 'satcalc', 'satlearn').then(setCore); }, []);
-  if (!core) return <p class="muted">Dars yuklanmoqda…</p>;
+  // statik (qidiruv uchun) matn — interaktiv dars tayyor bo'lgach yashiriladi
+  useEffect(() => { if (core) { const st = document.getElementById('ls-static'); if (st) st.remove(); } }, [core]);
+  if (!core) return idProp ? null : <p class="muted">Dars yuklanmoqda…</p>;
   const M = core.WDMath, L = core.WDLearn, l = L && L.get(id);
   if (l) return <RichLesson M={M} L={L} l={l} />;
   return <p>Dars topilmadi. <a href="/learn">Darslar ro'yxatiga qaytish</a></p>;

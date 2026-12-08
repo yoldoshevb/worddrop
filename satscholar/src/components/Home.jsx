@@ -1,20 +1,15 @@
 import { useEffect, useState } from 'preact/hooks';
 import { loadCore } from '../lib/core.js';
 import { answerLog, syncAttempts } from '../lib/store.js';
+import { seenNow, loadSeen } from '../lib/seen.js';
 import { stats, GOAL } from '../lib/xp.js';
 import { sb } from '../lib/supabase.js';
 import Daily, { dailyState } from './Daily.jsx';
 
 /* Asosiy ekran — WordDrop'dagi SAT bo'limi tuzilishida: R&W / Math almashtirgich, daraja–seriya–bugun kartalari,
    to'q ko'k «keyingi qadam» kartasi va katta tugunli o'quv yo'li. Kompyuterda o'ng ustunda kunning savoli va ball. */
-const SKEY = 'satscholar-sec', SEEN = 'satscholar-seen-lessons';
+const SKEY = 'satscholar-sec';
 const ls = { get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} } };
-const RW_UNITS = [
-  { t: "Gap tuzilishi va tinish belgilari", en: 'Boundaries', d: "Vergul, nuqtali vergul, ikki nuqta: qayerda gap tugaydi va qanday ulanadi.", ids: ['boundaries', 'semicolon', 'colon', 'nonessential', 'nocomma'] },
-  { t: 'Grammatika', en: 'Form, structure, and sense', d: "Ega–kesim mosligi, olmoshlar, zamon, egalik va parallel tuzilma.", ids: ['agreement', 'pronoun', 'possessive', 'tense', 'modifier', 'parallel'] },
-  { t: "So'z va mantiq", en: 'Words and transitions', d: "Kontekstdagi so'z ma'nosi, bog'lovchi so'zlar va qaydlardan gap tuzish.", ids: ['words', 'transitions', 'synth'] },
-  { t: 'Matn bilan ishlash', en: 'Information and ideas', d: "Asosiy g'oya, xulosa chiqarish, dalil tanlash va matn tuzilishi.", ids: ['central', 'infer', 'evidence', 'purpose'] },
-];
 const IC = {
   star: <svg viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.8l-5.2 2.7 1-5.8L3.6 9.6l5.8-.8z" /></svg>,
   fire: <svg viewBox="0 0 24 24"><path d="M12 21c-4 0-6.5-2.7-6.5-6.2 0-3.6 3-5.6 3.6-9.3 2.4 1.4 3.6 3.6 3.6 5.6 1-.7 1.6-1.9 1.7-3.2 2 1.7 4.1 4.2 4.1 6.9C18.5 18.3 16 21 12 21z" /></svg>,
@@ -35,9 +30,11 @@ export default function Home() {
   const [sec, setSec] = useState(() => (typeof location !== 'undefined' && new URLSearchParams(location.search).get('sec')) || ls.get(SKEY, 'm'));
   const [name, setName] = useState('');
   const [, setTick] = useState(0);
+  const [seen, setSeen] = useState(() => seenNow());
   useEffect(() => {
-    loadCore('satm', 'satskill').then(setCore);
+    loadCore('satm', 'satskill', 'satlearn').then(setCore);
     syncAttempts().then(() => setTick((t) => t + 1)).catch(() => {});
+    loadSeen().then(setSeen).catch(() => {});
     sb().auth.getUser().then(async ({ data }) => {
       const u = data?.user; if (!u || u.is_anonymous) return;
       let n = ''; try { const { data: p } = await sb().from('profiles').select('name').eq('id', u.id).maybeSingle(); n = (p && p.name) || ''; } catch (e) {}
@@ -47,15 +44,15 @@ export default function Home() {
   }, []);
   const pick = (s) => { setSec(s); ls.set(SKEY, s); };
   if (!core) return <p class="muted hm-load">Yuklanmoqda…</p>;
-  const { WDMath: M, SATSkill: S } = core;
-  const log = answerLog(), P = S.predict(log), mast = P.mastery, seen = ls.get(SEEN, {});
+  const { WDMath: M, SATSkill: S, WDLearn: L } = core;
+  const log = answerLog(), P = S.predict(log), mast = P.mastery;
   const dq = dailyState(), st = stats(dq && dq.ans != null ? 5 : 0);
 
   // yo'l tugunlari
-  const units = sec === 'm'
-    ? M.units.map((u) => ({ t: u.t, en: u.en, d: '', nodes: M.lessons.filter((l) => l.u === u.id).map((l) => ({ id: l.id, skill: l.gens[0], t: l.t, en: l.en, href: `/learn/lesson?id=${l.id}`, prac: `/practice?sec=m&skill=${l.gens[0]}&n=10&auto=1`, seen: !!seen[l.id] })) }))
-    : RW_UNITS.map((u) => ({ t: u.t, en: u.en, d: u.d, nodes: u.ids.map((id) => ({ id, skill: id, t: S.skill(id).t, en: S.skill(id).en, href: `/practice?sec=rw&skill=${id}&n=8&auto=1`, prac: `/practice?sec=rw&skill=${id}&n=8&auto=1` })) }));
-  let num = 0; units.forEach((u) => u.nodes.forEach((n) => { n.num = ++num; n.stars = starsOf(mast[n.skill]); n.done = n.stars > 0; }));
+  const units = L.UNITS.filter((u) => u.tr === sec).map((u) => ({ t: u.t, en: u.en, d: sec === 'rw' ? u.d : '', nodes: L.list(sec).filter((l) => l.u === u.id).map((l) => ({
+    id: l.id, skill: l.skill, t: l.t, en: l.en, href: `/learn/${l.id}/`, seen: !!seen[l.id],
+    prac: l.skill ? `/practice?sec=${sec}&skill=${l.skill}&n=10&auto=1` : `/practice?sec=${sec}&n=10&auto=1` })) })).filter((u) => u.nodes.length);
+  let num = 0; units.forEach((u) => u.nodes.forEach((n) => { n.num = ++num; n.stars = n.skill ? starsOf(mast[n.skill]) : 0; n.done = n.skill ? n.stars > 0 : n.seen; }));
   const all = units.flatMap((u) => u.nodes), cur = all.find((n) => !n.done) || all[all.length - 1];
   const doneN = all.filter((n) => n.done).length;
   const fresh = log.filter((e) => (sec === 'm' ? !S.skill(e.k) || S.skill(e.k).sec === 'm' : S.skill(e.k) && S.skill(e.k).sec === 'rw')).length === 0;
@@ -64,9 +61,9 @@ export default function Home() {
 
   const hero = fresh
     ? (sec === 'm'
-      ? { ic: IC.arrow, t: 'Matematikani noldan boshlaymiz', d: "28 dars yozma hisoblashdan trigonometriyagacha olib boradi. Biroz bilsangiz, 15 savollik test qayerdan boshlashni ko'rsatadi.", a: ['Noldan boshlash', all[0].href], b: ['Darajani aniqlash', '/practice?sec=m&n=15&mode=practice&auto=1'] }
+      ? { ic: IC.arrow, t: 'Matematikani noldan boshlaymiz', d: "40 dars yozma hisoblashdan trigonometriyagacha olib boradi. Biroz bilsangiz, 15 savollik test qayerdan boshlashni ko'rsatadi.", a: ['Noldan boshlash', all[0].href], b: ['Darajani aniqlash', '/practice?sec=m&n=15&mode=practice&auto=1'] }
       : { ic: IC.aim, t: 'Qayerdan boshlashni aniqlaymiz', d: "15 savollik qisqa test zaif mavzularingizni topadi va keyingi qadamni o'zi tanlaydi.", a: ['Darajani aniqlash', '/practice?sec=rw&n=15&mode=practice&auto=1'], b: ['Boshidan boshlash', all[0].href] })
-    : { ic: IC.play, t: `Davom etamiz: ${cur.t}`, d: sec === 'm' ? (cur.seen ? "Darsni o'qigansiz — endi mashq bilan mustahkamlang." : 'Avval qisqa dars, keyin 10 ta savol.') : "8 ta savol: har xatoning sababi va to'g'ri yo'l ko'rsatiladi.", a: [sec === 'm' && !cur.seen ? 'Darsni ochish' : 'Mashqni boshlash', sec === 'm' && !cur.seen ? cur.href : cur.prac], b: ['Aralash mashq', `/practice?sec=${sec}&n=10&auto=1`] };
+    : { ic: IC.play, t: `Davom etamiz: ${cur.t}`, d: cur.seen ? "Darsni o'qigansiz — endi mashq bilan mustahkamlang." : 'Avval dars, keyin 10 ta savol.', a: [!cur.seen ? 'Darsni ochish' : 'Mashqni boshlash', !cur.seen ? cur.href : cur.prac], b: ['Aralash mashq', `/practice?sec=${sec}&n=10&auto=1`] };
 
   return (
     <div class="hm">
@@ -94,7 +91,7 @@ export default function Home() {
           </div>
         </section>
 
-        <div class="hm-prog card"><b>{doneN} / {all.length}</b><span>{sec === 'm' ? 'dars yakunlangan' : "ko'nikma o'zlashtirilgan"}</span><i class="bar"><i style={`width:${Math.round(doneN / all.length * 100)}%`} /></i></div>
+        <div class="hm-prog card"><b>{doneN} / {all.length}</b><span>dars yakunlangan</span><i class="bar"><i style={`width:${Math.round(doneN / all.length * 100)}%`} /></i></div>
 
         <div class="path">
           {units.map((u, ui) => (
@@ -106,10 +103,10 @@ export default function Home() {
                   const state = n.done ? 'done' : n === cur ? 'cur' : 'todo';
                   return (
                     <li class={'nd ' + state}>
-                      <a class="nd-c" href={state === 'done' || sec === 'rw' ? n.prac : n.href} aria-label={`${n.num}. ${n.t}`}>{state === 'done' ? IC.check : n.num}</a>
+                      <a class="nd-c" href={state === 'done' ? n.prac : n.href} aria-label={`${n.num}. ${n.t}`}>{state === 'done' ? IC.check : n.num}</a>
                       <a class="nd-b" href={n.href}><b>{n.t}</b><span>{n.en}</span><Stars n={n.stars} /></a>
-                      {state === 'cur' && <a class="nd-go" href={sec === 'm' && !n.seen ? n.href : n.prac}>Boshlash</a>}
-                      {state === 'done' && sec === 'm' && <a class="nd-sm" href={n.prac} aria-label="Mashq">{IC.pen}</a>}
+                      {state === 'cur' && <a class="nd-go" href={!n.seen ? n.href : n.prac}>Boshlash</a>}
+                      {state === 'done' && <a class="nd-sm" href={n.prac} aria-label="Mashq">{IC.pen}</a>}
                     </li>);
                 })}
               </ol>

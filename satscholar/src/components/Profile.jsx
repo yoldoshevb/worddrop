@@ -17,14 +17,40 @@ const I = {
   cloud: <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18h10.5a4 4 0 0 0 .6-8A6 6 0 0 0 6.6 9.3 4.4 4.4 0 0 0 7 18z" /><path d="M12 11v5M9.8 13.8L12 16l2.2-2.2" /></svg>,
   out: <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3" /><path d="M10 16l-4-4 4-4M6 12h10" /></svg>,
   ok: <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" /></svg>,
+  cam: <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z" /><circle cx="12" cy="13" r="3.5" /></svg>,
 };
 
-function Avatar({ user, name }) {
-  const m = user.user_metadata || {}; const url = m.avatar_url || m.picture;
-  const [bad, setBad] = useState(false);
-  if (url && !bad) return <img class="pf-av" src={url} alt="" referrerPolicy="no-referrer" onError={() => setBad(true)} />;
-  return <span class="pf-av" aria-hidden="true">{(name || 'S').trim().slice(0, 1).toUpperCase()}</span>;
+// Rasmni 160px kvadrat JPEG ga kichraytirish (WordDrop ham profiles.avatar da data URL saqlaydi)
+function shrink(file) {
+  return new Promise((res, rej) => {
+    const r = new FileReader();
+    r.onerror = rej;
+    r.onload = () => { const im = new Image(); im.onerror = rej; im.onload = () => {
+      const S = 160, c = document.createElement('canvas'); c.width = S; c.height = S;
+      const k = Math.min(im.width, im.height), x = (im.width - k) / 2, y = (im.height - k) / 2;
+      c.getContext('2d').drawImage(im, x, y, k, k, 0, 0, S, S); res(c.toDataURL('image/jpeg', 0.85)); }; im.src = r.result; };
+    r.readAsDataURL(file);
+  });
 }
+function Avatar({ user, name, src, onPick, busy }) {
+  const m = user.user_metadata || {}; const url = src || m.avatar_url || m.picture;
+  const [bad, setBad] = useState(false);
+  useEffect(() => setBad(false), [url]);
+  return (
+    <label class={'pf-avw' + (busy ? ' busy' : '')} title="Rasmni almashtirish">
+      {url && !bad ? <img class="pf-av" src={url} alt="" referrerPolicy="no-referrer" onError={() => setBad(true)} /> : <span class="pf-av" aria-hidden="true">{(name || 'S').trim().slice(0, 1).toUpperCase()}</span>}
+      <span class="pf-avb" aria-hidden="true">{I.cam}</span>
+      <input class="sr" type="file" accept="image/*" aria-label="Profil rasmini yuklash" onChange={(e) => { const f = e.currentTarget.files && e.currentTarget.files[0]; e.currentTarget.value = ''; if (f) onPick(f); }} />
+    </label>
+  );
+}
+
+async function tgCall(body) {
+  const { data, error } = await sb().functions.invoke('tg-bot', { body });
+  if (error) { try { return await error.context.json(); } catch (e) { return null; } }
+  return data;
+}
+const botLinked = () => tgCall({ action: 'link_get' }).then((r) => !!(r && r.linked)).catch(() => null);
 
 export default function Profile() {
   const [user, setUser] = useState(undefined);
@@ -35,20 +61,27 @@ export default function Profile() {
   const [pw, setPw] = useState({ open: false, a: '', b: '', msg: '', err: '', busy: false });
   const [linkErr, setLinkErr] = useState('');
   const [out, setOut] = useState(false);
+  const [tgLink, setTgLink] = useState(null);   // null — noma'lum, false/true — bot ulanganmi
+  const [pwSet, setPwSet] = useState(false);
+  const [av, setAv] = useState(''), [avBusy, setAvBusy] = useState(false);
+  const [del, setDel] = useState({ open: false, reason: '', st: '' });
 
   useEffect(() => {
     const c = sb();
     c.auth.getUser().then(async ({ data }) => {
       const u = data?.user ?? null; setUser(u); if (!u || u.is_anonymous) return;
       setName(displayName(u));
-      try { const { data: p } = await c.from('profiles').select('name').eq('id', u.id).maybeSingle(); if (p?.name) setName(p.name); } catch (e) { /* jadval yo'q */ }
+      try { const { data: p } = await c.from('profiles').select('name,avatar').eq('id', u.id).maybeSingle(); if (p?.name) setName(p.name); if (p?.avatar) setAv(p.avatar); } catch (e) { /* jadval yo'q */ }
       try { const { data: ps } = await c.rpc('wd_pro_status'); setPro(ps || null); } catch (e) { /* yo'q */ }
+      botLinked().then(setTgLink);
       setSync({ st: 'busy' }); const ok = await syncAttempts().catch(() => false); setSync({ st: ok ? 'ok' : 'err', at: Date.now() }); setTick((t) => t + 1);
     });
     const q = new URLSearchParams(location.search);
     if (q.get('linked') === 'google') setNameMsg("Google hisobi ulandi.");
     const { data: sub } = c.auth.onAuthStateChange((_e, s) => { if (_e === 'USER_UPDATED' || _e === 'SIGNED_IN') setUser(s?.user ?? null); });
-    return () => sub.subscription.unsubscribe();
+    const onVis = () => { if (!document.hidden) botLinked().then((v) => { if (v !== null) setTgLink(v); }); };
+    document.addEventListener('visibilitychange', onVis);
+    return () => { sub.subscription.unsubscribe(); document.removeEventListener('visibilitychange', onVis); };
   }, []);
 
   if (user === undefined) return <div class="pf"><div class="card pf-load"><span class="lp-spin" />Yuklanmoqda…</div></div>;
@@ -80,6 +113,28 @@ export default function Profile() {
     try { await c.from('profiles').update({ name: n, updated_at: new Date().toISOString() }).eq('id', user.id); } catch (e2) { /* ixtiyoriy */ }
     if (error) setNameMsg(authMsg(error.message)); else { setEdit(false); setNameMsg('Ism saqlandi.'); }
   };
+  const pickAvatar = async (f) => {
+    if (!/^image\//.test(f.type)) return setNameMsg('Rasm fayli tanlang.');
+    setAvBusy(true); setNameMsg('');
+    try {
+      const url = await shrink(f);
+      const { error } = await sb().from('profiles').update({ avatar: url, updated_at: new Date().toISOString() }).eq('id', user.id);
+      if (error) throw error;
+      setAv(url); setNameMsg('Rasm saqlandi.');
+    } catch (e) { setNameMsg("Rasm saqlanmadi. Boshqa rasm bilan urinib ko'ring."); }
+    setAvBusy(false);
+  };
+  const askDelete = async () => {
+    setDel({ ...del, st: 'busy' });
+    const r = await tgCall({ action: 'delete_request', reason: del.reason, src: 'sat' }).catch(() => null);
+    setDel({ open: false, reason: '', st: r && r.ok ? 'sent' : 'err' });
+  };
+  const linkBot = async () => {
+    setLinkErr('');
+    const r = await tgCall({ action: 'link_code' }).catch(() => null);
+    if (!r || !r.url) return setLinkErr("Telegram havolasi yaratilmadi. Qayta urinib ko'ring.");
+    window.open(r.url, '_blank', 'noopener');
+  };
   const linkGoogle = async () => {
     setLinkErr('');
     const { error } = await sb().auth.linkIdentity({ provider: 'google', options: { redirectTo: `${location.origin}/profile?linked=google` } });
@@ -91,7 +146,8 @@ export default function Profile() {
     if (pw.a !== pw.b) return setPw({ ...pw, err: 'Parollar bir xil emas.', msg: '' });
     setPw({ ...pw, busy: true, err: '' });
     const { error } = await sb().auth.updateUser({ password: pw.a });
-    setPw(error ? { ...pw, busy: false, err: authMsg(error.message) } : { open: false, a: '', b: '', busy: false, err: '', msg: 'Parol yangilandi.' });
+    setPw(error ? { ...pw, busy: false, err: authMsg(error.message) } : { open: false, a: '', b: '', busy: false, err: '', msg: hasEmail ? 'Parol yangilandi.' : `Parol o'rnatildi. Endi ${realEmail} va shu parol bilan ham kira olasiz.` });
+    if (!error) setPwSet(true);
   };
   const resync = async () => { setSync({ st: 'busy' }); const ok = await syncAttempts().catch(() => false); setSync({ st: ok ? 'ok' : 'err', at: Date.now() }); setTick((t) => t + 1); };
   const logout = async (scope) => { setOut(true); await signOutClean(scope); location.href = '/'; };
@@ -100,7 +156,7 @@ export default function Profile() {
   return (
     <div class="pf">
       <section class="pf-hero" aria-label="Profil">
-        <Avatar user={user} name={name} />
+        <Avatar user={user} name={name} src={av} onPick={pickAvatar} busy={avBusy} />
         <div class="pf-id">
           {edit ? (
             <form class="pf-name-f" onSubmit={saveName}>
@@ -137,9 +193,9 @@ export default function Profile() {
         <h2 id="pf-login-h">Kirish usullari</h2>
         <p class="pf-hint">Bir nechta usul ulansa, ulardan biriga kirolmay qolsangiz ham hisobingizni yo'qotmaysiz.</p>
         <ul class="pf-ways">
-          <li><span class="pf-wi tg">{I.tg}</span><div><b>Telegram</b><span>{isTg ? 'Ulangan. Istalgan qurilmada bot orqali kirasiz.' : 'Ulanmagan'}</span></div>{isTg && <span class="pf-on">{I.ok}Ulangan</span>}</li>
+          <li><span class="pf-wi tg">{I.tg}</span><div><b>Telegram</b><span>{isTg || tgLink ? (isTg ? 'Istalgan qurilmada bot orqali kirasiz. ' : '') + "Parolni tiklash havolasi va eslatmalar botga keladi." : "Botni ulang: parolni unutsangiz, tiklash havolasi Telegram'ga keladi."}</span></div>{isTg || tgLink ? <span class="pf-on">{I.ok}Ulangan</span> : tgLink === false ? <button class="btn btn-ghost pf-act" onClick={linkBot}>Ulash</button> : null}</li>
           <li><span class="pf-wi g">{I.g}</span><div><b>Google</b><span>{hasGoogle ? 'Google hisobingiz bilan kirasiz.' : 'Google hisobini ulash — yana bir kirish yo\'li.'}</span></div>{hasGoogle ? <span class="pf-on">{I.ok}Ulangan</span> : <button class="btn btn-ghost pf-act" onClick={linkGoogle}>Ulash</button>}</li>
-          <li><span class="pf-wi mail">{I.mail}</span><div><b>Email va parol</b><span>{realEmail || "Email ulanmagan"}</span></div>{hasEmail ? <button class="btn btn-ghost pf-act" aria-expanded={pw.open} onClick={() => setPw({ ...pw, open: !pw.open, msg: '', err: '' })}>Parolni o'zgartirish</button> : realEmail ? <span class="pf-on">{I.ok}Ulangan</span> : null}</li>
+          <li><span class="pf-wi mail">{I.mail}</span><div><b>Email va parol</b><span>{realEmail ? (hasEmail || pwSet ? realEmail : `${realEmail} — parol o'rnatilsa, email bilan ham kirasiz`) : "Telegram hisobida email yo'q — Telegram yoki Google bilan kiring"}</span></div>{hasEmail || pwSet ? <button class="btn btn-ghost pf-act" aria-expanded={pw.open} onClick={() => setPw({ ...pw, open: !pw.open, msg: '', err: '' })}>Parolni o'zgartirish</button> : realEmail ? <button class="btn btn-ghost pf-act" aria-expanded={pw.open} onClick={() => setPw({ ...pw, open: !pw.open, msg: '', err: '' })}>Parol o'rnatish</button> : null}</li>
         </ul>
         {linkErr && <p class="pf-err" role="alert">{linkErr}</p>}
         {pw.open && (
@@ -151,7 +207,7 @@ export default function Profile() {
           </form>
         )}
         {pw.msg && <p class="pf-msg ok" role="status">{pw.msg}</p>}
-        {hasEmail && <p class="pf-hint">Parolni unutsangiz: kirish sahifasida «Parolni unutdingizmi?» — tiklash havolasi emailingizga keladi.</p>}
+        {(hasEmail || pwSet) && <p class="pf-hint">Parolni unutsangiz: kirish sahifasida «Parolni unutdingizmi?» — tiklash havolasi Telegram botga keladi (bot ulangan bo'lishi kerak).</p>}
       </section>
 
       <section class="card pf-sec" aria-labelledby="pf-data-h">
@@ -173,6 +229,17 @@ export default function Profile() {
           <button class="btn btn-ghost pf-danger" onClick={() => logout('global')} disabled={out}>Barcha qurilmalardan chiqish</button>
         </div>
         <p class="pf-hint">Begona qurilmada kirgan bo'lsangiz yoki telefoningiz yo'qolgan bo'lsa, «Barcha qurilmalardan chiqish»ni bosing. Natijalar bulutda saqlanib qoladi.</p>
+        <div class="pf-del">
+          {del.st === 'sent' ? <p class="pf-msg ok" role="status">So'rov yuborildi. Hisob WordDrop bilan umumiy bo'lgani uchun uni administrator tekshirib o'chiradi.</p>
+            : del.open ? (
+              <div class="pf-pw">
+                <p class="pf-hint">Hisob o'chirilsa, SATScholar va WordDrop'dagi barcha natijalar, XP va Pro holati qaytarib bo'lmas darajada yo'qoladi.</p>
+                <label class="lp-f"><span>Sabab (ixtiyoriy)</span><input value={del.reason} maxLength={300} onInput={(e) => setDel({ ...del, reason: e.currentTarget.value })} /></label>
+                <div class="pf-outs"><button class="btn btn-ghost pf-danger" onClick={askDelete} disabled={del.st === 'busy'}>{del.st === 'busy' ? 'Yuborilmoqda…' : "O'chirishni so'rash"}</button><button class="btn btn-ghost" onClick={() => setDel({ open: false, reason: '', st: '' })}>Bekor qilish</button></div>
+              </div>
+            ) : <button class="lp-link pf-dl" onClick={() => setDel({ ...del, open: true, st: '' })}>Hisobni o'chirish</button>}
+          {del.st === 'err' && <p class="pf-err" role="alert">So'rov yuborilmadi. Internetni tekshirib, qayta urinib ko'ring.</p>}
+        </div>
       </section>
     </div>
   );

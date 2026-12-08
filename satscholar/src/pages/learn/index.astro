@@ -1,10 +1,13 @@
 ---
 import App from '../../layouts/App.astro';
 import LessonList from '../../components/LessonList.jsx';
+import { TRACKS, UNITS, LESSONS, track } from '../../../../sat-core/src/learn/index.mjs';
+// ro'yxat uchun faqat nomlar (to'liq darslar fayli bu sahifada yuklanmaydi)
+const meta = { TRACKS, UNITS, lessons: LESSONS.map((l) => ({ id: l.id, u: l.u, t: l.t, en: l.en, mins: l.mins, tr: track(l) })) };
 ---
 <App title="Darslar — SATScholar" active="learn">
   <div class="pad">
     <header class="pg-head"><h1>Darslar</h1><p class="muted">Math va Reading and Writing: har darsda batafsil tushuntirish, tekshiruv savollari, namunalar va tuzoqlar.</p></header>
-    <LessonList client:load />
+    <LessonList client:load meta={meta} />
   </div>
 </App>

@@ -1,0 +1,32 @@
+---
+// Har bir dars uchun statik sahifa: sarlavha, tavsif va asosiy matn qurish vaqtida (qidiruv tizimlari uchun),
+// to'liq interaktiv dars esa brauzerda (LessonView).
+import App from '../../layouts/App.astro';
+import LessonView from '../../components/LessonView.jsx';
+import { LESSONS, unit, track } from '../../../../sat-core/src/learn/index.mjs';
+export function getStaticPaths() { return LESSONS.map((l) => ({ params: { id: l.id } })); }
+const l = LESSONS.find((x) => x.id === Astro.params.id);
+const u = unit(l.u);
+// formulalarni oddiy matnga: $...$ belgilari, \frac va boshqa buyruqlar soddalashtiriladi
+const plain = (s) => String(s || '').replace(/\$([^$]+)\$/g, (_, t) => t.replace(/\\(d?frac)\{([^{}]*)\}\{([^{}]*)\}/g, '($2)/($3)').replace(/\\(sqrt)\{([^{}]*)\}/g, '√($2)').replace(/\\(le|leq)\b/g, '≤').replace(/\\(ge|geq)\b/g, '≥').replace(/\\(cdot|times)\b/g, '·').replace(/\\pi\b/g, 'π').replace(/\\[a-zA-Z]+/g, '').replace(/[{}]/g, '')).replace(/\*\*/g, '').replace(/==/g, '').replace(/_{4,}/g, '____');
+const sec = track(l) === 'rw' ? 'Reading and Writing' : 'Math';
+const desc = `${sec}: ${l.t} (${l.en}). ${l.goal ? plain(l.goal.join('. ')) + '.' : ''} Tushuntirish, tekshiruv savollari, namunalar va tuzoqlar — o'zbek tilida.`.slice(0, 300);
+---
+<App title={`${l.t} — SATScholar`} description={desc} active="learn">
+  <div class="pad">
+    <article id="ls-static" class="ls-static">
+      <p class="ls-eb">{sec}, {u.t}</p>
+      <h1>{l.t}</h1>
+      <p class="ls-en">{l.en}</p>
+      {l.goal && <ul>{l.goal.map((g) => <li>{plain(g)}</li>)}</ul>}
+      {l.s.map((x) => (<section><h2>{plain(x.h)}</h2>{x.p && <p>{plain(x.p)}</p>}</section>))}
+    </article>
+    <LessonView client:only="preact" id={l.id} />
+  </div>
+</App>
+<style>
+  .ls-static{max-width:760px}
+  .ls-static h1{font-size:clamp(28px,6.5vw,42px);line-height:1.12}
+  .ls-static h2{font-size:19px;margin:18px 0 6px}
+  .ls-static p,.ls-static li{line-height:1.7;color:var(--i7)}
+</style>

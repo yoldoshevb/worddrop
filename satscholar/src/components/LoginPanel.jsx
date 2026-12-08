@@ -7,7 +7,8 @@ async function guestId() { try { const { data } = await sb().auth.getSession(); 
 async function linkGuest(g) { if (g) { try { await sb().rpc('wd_link_guest_profile', { guest_uid: g }); } catch (e) { /* ixtiyoriy */ } } }
 
 /* Kirish: Telegram (WordDrop boti, raqamni tanlab tasdiqlash), Google yoki email + parol.
-   Hammasi WordDrop bilan bitta hisob. Email: ro'yxatdan o'tish (xat bilan tasdiqlash), parolni tiklash (xatdagi havola → yangi parol). */
+   Hammasi WordDrop bilan bitta hisob. Pochta xizmati (SMTP) yo'q: yangi hisob Telegram/Google orqali ochiladi,
+   parolni tiklash havolasi hisobga ulangan Telegram'ga yuboriladi (tg-bot pw_reset_tg). */
 const TG = (
   <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#fff" /><path fill="#229ED9" d="M5.43 11.87l10.4-4.01c.48-.17.9.12.74.85l-1.77 8.34c-.13.59-.48.74-.98.46l-2.7-1.99-1.3 1.25c-.14.14-.27.27-.55.27l.19-2.75 5-4.52c.22-.19-.05-.3-.34-.11l-6.18 3.89-2.66-.83c-.58-.18-.59-.58.15-.86z" /></svg>
 );
@@ -29,6 +30,7 @@ export function authMsg(m) {
   if (/rate|too many|for security purposes/i.test(m)) return "Juda ko'p urinish. Bir daqiqadan so'ng qayta urinib ko'ring.";
   if (/network|fetch|timeout/i.test(m)) return "Internet aloqasi yo'q. Aloqani tekshiring.";
   if (/token|expired|invalid.*link|otp/i.test(m)) return "Havola muddati o'tgan yoki ishlatilgan. Yangisini so'rang.";
+  if (/^invalid email$/i.test(m)) return "Email manzil noto'g'ri.";
   return m.slice(0, 140) || "Xatolik yuz berdi. Qayta urinib ko'ring.";
 }
 async function call(body) {
@@ -132,19 +134,12 @@ export default function LoginPanel() {
     if (error) throw error;
     await linkGuest(g); await adoptLocal(data?.user?.id); setMsg('Xush kelibsiz!'); setStage('done'); setTimeout(() => { location.href = back; }, 700);
   }); };
-  const signUp = (e) => { e.preventDefault(); run(async () => {
-    if (pass.length < 6) throw new Error('at least 6');
-    if (pass !== pass2) { setErr('Parollar bir xil emas.'); return; }
-    const { data, error } = await sb().auth.signUp({ email: email.trim(), password: pass, options: { emailRedirectTo: `${origin()}/login?verified=1&next=${encodeURIComponent(back)}` } });
-    if (error) throw error;
-    if (data?.user && Array.isArray(data.user.identities) && !data.user.identities.length) { setErr("Bu email allaqachon ro'yxatdan o'tgan. Kiring yoki parolni tiklang."); return; }
-    if (data?.session) { await adoptLocal(data.user.id); setMsg("Hisob yaratildi. Xush kelibsiz!"); setStage('done'); setTimeout(() => { location.href = back; }, 900); return; }
-    setMsg(`${email.trim()} manziliga tasdiqlash xati yuborildi. Xatdagi havolani bosing — shundan keyin hisob ochiladi.`); setStage('sent');
-  }); };
+  // Pochta xizmati yo'q: tiklash havolasi hisobga ulangan Telegram chatga yuboriladi
   const forgot = (e) => { e.preventDefault(); run(async () => {
-    const { error } = await sb().auth.resetPasswordForEmail(email.trim(), { redirectTo: `${origin()}/login?reset=1` });
-    if (error) throw error;
-    setMsg(`Agar ${email.trim()} ro'yxatdan o'tgan bo'lsa, unga parolni tiklash havolasi yuborildi. Xatni oching va havolani bosing.`); setStage('sent');
+    const em = email.trim(); if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)) throw new Error('invalid email');
+    const r = await call({ action: 'pw_reset_tg', email: em, origin: origin() });
+    if (!r || r.status !== 'sent') throw new Error((r && r.error) || 'network');
+    setMsg(`Agar ${em} Telegram'ga ulangan hisobga tegishli bo'lsa, WordDrop boti sizga «Yangi parol o'rnatish» havolasini yubordi. Telegram'ni oching — havola 1 soat amal qiladi.`); setStage('sent');
   }); };
   const newPass = (e) => { e.preventDefault(); run(async () => {
     if (pass.length < 6) throw new Error('at least 6');
@@ -190,17 +185,24 @@ export default function LoginPanel() {
   if (stage === 'email' || stage === 'signup' || stage === 'forgot') {
     const mode = stage;
     return (
-      <form class="lp" onSubmit={mode === 'email' ? signIn : mode === 'signup' ? signUp : forgot}>
-        <div class="seg2 lp-seg" role="tablist" aria-label="Email bilan">
+      <form class="lp" onSubmit={mode === 'email' ? signIn : mode === 'forgot' ? forgot : (e) => e.preventDefault()}>
+        <div class="seg2 lp-seg" role="tablist" aria-label="Hisob">
           <button type="button" role="tab" aria-selected={mode === 'email'} class={mode === 'email' ? 'on' : ''} onClick={() => { setErr(''); setStage('email'); }}>Kirish</button>
-          <button type="button" role="tab" aria-selected={mode === 'signup'} class={mode === 'signup' ? 'on' : ''} onClick={() => { setErr(''); setStage('signup'); }}>Ro'yxatdan o'tish</button>
+          <button type="button" role="tab" aria-selected={mode === 'signup'} class={mode === 'signup' ? 'on' : ''} onClick={() => { setErr(''); setStage('signup'); }}>Yangi hisob</button>
         </div>
-        {mode === 'forgot' && <p class="lp-note left">Emailingizni kiriting — parolni tiklash havolasini yuboramiz.</p>}
-        <label class="lp-f"><span>Email</span><input type="email" value={email} onInput={(e) => setEmail(e.currentTarget.value)} autoComplete="email" inputMode="email" required /></label>
-        {mode !== 'forgot' && <Pass label="Parol" value={pass} onInput={setPass} auto={mode === 'signup' ? 'new-password' : 'current-password'} id="pw1" />}
-        {mode === 'signup' && <Pass label="Parolni takrorlang" value={pass2} onInput={setPass2} auto="new-password" id="pw2" />}
+        {mode === 'forgot' && <p class="lp-note left">Emailingizni kiriting — tiklash havolasi hisobingizga ulangan Telegram'ga keladi.</p>}
+        {mode === 'signup' && (
+          <div class="lp-info">
+            <p>Yangi hisob Telegram yoki Google orqali bir daqiqada ochiladi — tasdiqlash xati kerak emas.</p>
+            <button type="button" class="btn btn-tg lp-wide" onClick={startTg}>{TG}Telegram orqali ochish</button>
+            <button type="button" class="btn btn-ghost lp-wide" onClick={google}>{G}Google orqali ochish</button>
+            <p class="lp-note left">Google bilan ochgan bo'lsangiz, keyin Profil sahifasida parol o'rnatib, shu email va parol bilan ham kira olasiz.</p>
+          </div>
+        )}
+        {mode !== 'signup' && <label class="lp-f"><span>Email</span><input type="email" value={email} onInput={(e) => setEmail(e.currentTarget.value)} autoComplete="email" inputMode="email" required /></label>}
+        {mode === 'email' && <Pass label="Parol" value={pass} onInput={setPass} auto="current-password" id="pw1" />}
         {err && <p class="lp-err" role="alert">{err}</p>}
-        <button class="btn btn-primary lp-wide" disabled={busy}>{busy ? 'Kuting…' : mode === 'email' ? 'Kirish' : mode === 'signup' ? 'Hisob yaratish' : 'Havolani yuborish'}</button>
+        {mode !== 'signup' && <button class="btn btn-primary lp-wide" disabled={busy}>{busy ? 'Kuting…' : mode === 'email' ? 'Kirish' : "Havolani Telegram'ga yuborish"}</button>}
         <div class="lp-row">
           {mode === 'email' ? <button type="button" class="lp-link" onClick={() => { setErr(''); setStage('forgot'); }}>Parolni unutdingizmi?</button> : mode === 'forgot' ? <button type="button" class="lp-link" onClick={() => { setErr(''); setStage('email'); }}>Kirishga qaytish</button> : <span />}
           <button type="button" class="lp-link" onClick={() => { setErr(''); setStage('choose'); }}>Boshqa usul</button>
