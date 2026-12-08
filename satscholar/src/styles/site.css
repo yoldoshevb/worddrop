@@ -861,4 +861,8 @@ body .cw{background-image:linear-gradient(rgba(91,61,245,.15) 1px,transparent 1p
 .sx-whye{margin-top:8px;font-size:14px;color:#A3262C}
 .fb-cwa{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.fb-cwa .btn{margin:0}
 /* MathLive klaviaturasi — sayt palitrasida */
+/* Tugma kengligi vw bilan: MathLive standarti 10cqw — eski WebView (Telegram) container query bilmaydi va tugmalar siqiladi.
+   10 ustunli qator: (ekran − chetlar − 9 ta oraliq) / 10; kompyuterda 58px dan oshmaydi. */
+body{--keycap-width:min(58px,calc((100vw - 6px) / 10));--keycap-gap:4px;--keycap-height:48px;--keycap-max-width:58px}
+@media(max-width:360px){body{--keycap-height:44px}}
 body{--keyboard-accent-color:#5B3DF5;--keycap-secondary-background:#ECE8FF;--keycap-secondary-text:#4327D8;--keyboard-toolbar-text-active:#5B3DF5}

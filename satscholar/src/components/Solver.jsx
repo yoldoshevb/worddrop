@@ -21,19 +21,32 @@ const plainTex = (t) => String(t || '').replace(/\\frac\{([^{}]*)\}\{([^{}]*)\}/
 // Standart «∞≠∈» qatlami 12+ tugmali bo'lgani uchun telefonda siqilardi — u o'rniga «f(x)».
 const KC = (latex, extra) => ({ latex, ...extra });
 const FN = (n) => ({ label: n, insert: `\\${n}\\left(#0\\right)`, class: 'small' });
+const SVGI = (d) => `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
+const ACT = {
+  bs: { class: 'action', command: ['performWithFeedback', 'deleteBackward'], label: SVGI('<path d="M21 5H9l-6 7 6 7h12z"/><path d="M17 9l-6 6M11 9l6 6"/>'), width: 2, aria: "O'chirish" },
+  left: { class: 'action', command: ['performWithFeedback', 'moveToPreviousChar'], label: SVGI('<path d="M15 5l-7 7 7 7"/>'), width: 2 },
+  right: { class: 'action', command: ['performWithFeedback', 'moveToNextChar'], label: SVGI('<path d="M9 5l7 7-7 7"/>'), width: 2 },
+  ret: { class: 'action', command: ['performWithFeedback', 'commit'], label: SVGI('<path d="M20 5v7a3 3 0 0 1-3 3H5"/><path d="M9 11l-4 4 4 4"/>'), width: 2 },
+};
 const ML_LAYOUTS = [
   { label: '123', tooltip: 'Raqamlar', rows: [
-    [KC('x'), KC('y'), '[7]', '[8]', '[9]', KC('\\frac{#@}{#?}'), KC('#@^{2}'), KC('#@^{#?}'), '[backspace]'],
-    ['[(]', '[)]', '[4]', '[5]', '[6]', '[*]', KC('\\sqrt{#0}'), KC('\\left|#0\\right|'), '[left]'],
-    [KC('<'), KC('>'), '[1]', '[2]', '[3]', '[-]', KC('\\le'), KC('\\ge'), '[right]'],
-    [KC('\\pi'), { label: ',', insert: ',' }, '[0]', '[.]', '[=]', '[+]', { label: ';', insert: ';' }, { label: '%', insert: '\\%' }, '[return]'],
+    [KC('x'), KC('y'), '[7]', '[8]', '[9]', KC('\\frac{#@}{#?}'), KC('#@^{2}'), KC('#@^{#?}'), ACT.bs],
+    ['[(]', '[)]', '[4]', '[5]', '[6]', '[*]', KC('\\sqrt{#0}'), KC('\\left|#0\\right|'), ACT.left],
+    [KC('<'), KC('>'), '[1]', '[2]', '[3]', '[-]', KC('\\le'), KC('\\ge'), ACT.right],
+    [KC('\\pi'), { label: ',', insert: ',' }, '[0]', '[.]', '[=]', '[+]', { label: ';', insert: ';' }, { label: '%', insert: '\\%' }, ACT.ret],
   ] },
   { label: 'f(x)', tooltip: 'Funksiyalar', rows: [
-    [FN('sin'), FN('cos'), FN('tan'), KC('\\theta'), FN('ln'), FN('log'), KC('e^{#?}'), KC('\\sqrt[#?]{#0}'), '[backspace]'],
-    [KC('a'), KC('b'), KC('c'), KC('t'), KC('#@!'), KC('\\ne'), KC('\\left[#0\\right]'), KC('\\div'), '[left]'],
-    [KC('m'), KC('n'), KC('k'), KC('r'), KC('h'), KC('#@^{3}'), KC('\\sqrt[3]{#0}'), KC('\\infty'), '[right]'],
+    [FN('sin'), FN('cos'), FN('tan'), KC('\\theta'), FN('ln'), FN('log'), KC('e^{#?}'), KC('\\sqrt[#?]{#0}'), ACT.bs],
+    [KC('a'), KC('b'), KC('c'), KC('t'), KC('#@!'), KC('\\ne'), KC('\\left[#0\\right]'), KC('\\div'), ACT.left],
+    [KC('m'), KC('n'), KC('k'), KC('r'), KC('h'), KC('#@^{3}'), KC('\\sqrt[3]{#0}'), KC('\\infty'), ACT.right],
   ] },
   'alphabetic',
+  { label: 'αβγ', tooltip: 'Belgilar va yunon harflari', rows: [
+    [KC('\\alpha'), KC('\\beta'), KC('\\gamma'), KC('\\delta'), KC('\\theta'), KC('\\lambda'), KC('\\mu'), KC('\\sigma'), ACT.bs],
+    [KC('\\Delta'), KC('\\phi'), KC('\\pm'), KC('\\approx'), KC('^{\\circ}'), KC('\\angle'), KC('\\parallel'), KC('\\perp'), ACT.left],
+    [KC('\\overline{#0}'), KC('\\overrightarrow{#0}'), KC('\\in'), KC('\\cup'), KC('\\cap'), KC('\\varnothing'), KC('\\Rightarrow'), KC('\\cdot'), ACT.right],
+    [KC('x_{#?}'), KC('\\left\\{#0\\right\\}'), KC('\\left(#0\\right)'), KC('['), KC(']'), KC('\\%'), KC('\\$'), KC(':'), ACT.ret],
+  ] },
 ];
 let mlReady = false;
 function setupKeyboard() {
@@ -54,6 +67,9 @@ function MathField({ value, onInput, onEnter, WDCalc, label }) {
       el.value = cur.current || '';
       el.addEventListener('input', () => { cur.current = el.value; cb.current.onInput(el.value); });
       el.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); cb.current.onEnter(); } });
+      // virtual klaviaturadagi ⏎ (commit) — MathLive buni insertLineBreak kiritishi sifatida yuboradi
+      el.addEventListener('beforeinput', (e) => { if (e.inputType === 'insertLineBreak') { e.preventDefault(); cb.current.onEnter(); } });
+      el.addEventListener('input', (e) => { if (e.inputType === 'insertLineBreak') cb.current.onEnter(); });
       host.current.appendChild(el); mf.current = el;
     }).catch(() => alive && setFallback(true));
     return () => { alive = false; };

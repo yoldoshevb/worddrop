@@ -204,3 +204,9 @@ Boshqa tomon hududida o'zgarish kerak bo'lsa — avval Bexruz orqali kelishiladi
 - Muammo: telefonda MathLive'ning standart «∞≠∈» qatlami (qatorda 12+ tugma, ∀ ∃ ∈ ∪ lim ∫) siqilib qolardi.
 - Avval xato yo'l tutildi: klaviatura o'zimiznikiga almashtirildi (1803ab2). Egasi tuzatishni so'ragan edi — o'sha commit bekor qilindi, MathLive klaviaturasi qaytarildi.
 - Tuzatish: `mathVirtualKeyboard.layouts` — «123» (raqamlar, x, y, kasr, daraja, ildiz, modul, ≤ ≥, π, «;», %), «f(x)» (sin, cos, tan, θ, ln, log, eˣ, ⁿ√, n!, ≠, ∞) va standart «abc»; har qatorda 9 ta tugma, 360px da ham sig'adi. Urg'u rangi sayt palitrasida. audit JAMI 0.
+
+## 2026-12-08 (6) — MathLive klaviaturasi: Telegram'da siqilish sababi va 4 qatlam
+- Haqiqiy sabab: MathLive tugma kengligini `min(..., 10cqw)` bilan hisoblaydi; eski WebView (Telegram) container query bilmaydi — kenglik bekor bo'lib, tugmalar siqiladi. Emulyatorda (yangi Chromium) ko'rinmagan.
+- Tuzatish: `body{--keycap-width:min(58px, calc((100vw - 6px)/10))}` — cqw'siz; `--keycap-height` 48px (360px dan torda 44px).
+- 4 qatlam: 123, f(x), abc, αβγ (yunon harflari, ±, ≈, °, ∠, ∥, ⊥, kesma, vektor, ∈ ∪ ∩ ∅, ⇒, indeks, qavslar, $, :). Har qator 10 birlik (amal tugmalari 2 birlik) — ekran chetigacha teng to'ladi.
+- Virtual ⏎ masalani yechadi (`insertLineBreak`). cqw o'chirilgan holatda sinaldi: 360 va 412px da barcha tugmalar bir xil kenglikda. audit JAMI 0.
