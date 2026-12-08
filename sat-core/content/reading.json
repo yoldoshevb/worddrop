@@ -273,6 +273,210 @@
     "O'lchash usuli matnda yo'q; uchinchi gap natijani aytadi.",
     "Tushuntirish to'rtinchi gapda (dark matter), uchinchisida emas."
    ]
+  },
+  {
+   "passage": "While researching a topic, a student has taken the following notes:\n• The Great Green Wall is a project to plant trees across Africa's Sahel region.\n• It was launched in 2007 by the African Union.\n• Its goal is to slow the spread of the Sahara Desert.\n• By 2021, about 18 million hectares of land had been restored.\n• The original target was 100 million hectares by 2030.",
+   "stem": "The student wants to emphasize how much work remains to reach the project's goal. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+   "o": [
+    "By 2021, the Great Green Wall had restored about 18 million hectares, far short of its target of 100 million hectares by 2030.",
+    "The Great Green Wall, launched by the African Union in 2007, aims to slow the spread of the Sahara Desert.",
+    "By 2021, about 18 million hectares of land in the Sahel had been restored by the Great Green Wall.",
+    "The Great Green Wall is a tree-planting project in Africa's Sahel region."
+   ],
+   "why": "Maqsad — qancha ish qolganini ta'kidlash. Faqat birinchi variant erishilgan natijani (18 mln) maqsad (100 mln) bilan solishtiradi.",
+   "w": [
+    "Loyihani tanishtiradi, lekin qolgan ish haqida hech narsa demaydi.",
+    "Natijani aytadi, lekin maqsad bilan solishtirmaydi — qancha qolgani ko'rinmaydi.",
+    "Faqat umumiy tavsif."
+   ],
+   "skill": "synth"
+  },
+  {
+   "passage": "While researching a topic, a student has taken the following notes:\n• Hummingbirds and swifts are both small, fast-flying birds.\n• Hummingbirds can hover and fly backward.\n• Swifts cannot hover; they feed while flying forward.\n• Hummingbirds feed mainly on flower nectar.\n• Swifts feed mainly on flying insects.",
+   "stem": "The student wants to emphasize a difference in how the two birds feed. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+   "o": [
+    "While hummingbirds feed mainly on flower nectar, swifts feed mainly on flying insects.",
+    "Hummingbirds and swifts are both small birds known for flying quickly.",
+    "Hummingbirds can hover and even fly backward.",
+    "Swifts feed while flying forward, and hummingbirds are small, fast-flying birds."
+   ],
+   "why": "Maqsad — ovqatlanishdagi farq. Birinchi variant «while» bilan ikki xil ozuqani qarama-qarshi qo'yadi.",
+   "w": [
+    "O'xshashlikni ta'kidlaydi, farqni emas.",
+    "Faqat bitta qush va faqat parvoz haqida.",
+    "Ikki faktni qo'shadi, lekin farqni ko'rsatmaydi va ovqatlanish faqat bittasida."
+   ],
+   "skill": "synth"
+  },
+  {
+   "passage": "While researching a topic, a student has taken the following notes:\n• Bessie Coleman (1892–1926) was an American aviator.\n• Flight schools in the United States refused to admit her because she was Black and a woman.\n• She learned French and earned her pilot's license in France in 1921.\n• She was the first African American woman to hold a pilot's license.",
+   "stem": "The student wants to introduce Bessie Coleman to an audience unfamiliar with her. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+   "o": [
+    "Bessie Coleman, an American aviator, was the first African American woman to hold a pilot's license.",
+    "In 1921, a pilot's license was earned in France.",
+    "Coleman learned French after being refused admission to flight schools.",
+    "Flight schools in the United States refused to admit many applicants."
+   ],
+   "why": "Notanish auditoriyaga tanishtirish — kimligini va nima bilan mashhurligini aytish. Birinchi variant aynan shuni qiladi.",
+   "w": [
+    "Kim haqida ekani noma'lum.",
+    "«Coleman» kim ekani tushuntirilmagan — tanish odamga yozilgandek.",
+    "Coleman tilga ham olinmagan."
+   ],
+   "skill": "synth"
+  },
+  {
+   "passage": "While researching a topic, a student has taken the following notes:\n• Researchers studied 40 classrooms in Finland.\n• Half of the classrooms added a 15-minute outdoor break every hour.\n• The other half kept their usual schedule.\n• After one year, students with hourly breaks scored 8 percent higher on attention tests.",
+   "stem": "The student wants to present the study's main finding. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+   "o": [
+    "Students who took a 15-minute outdoor break every hour scored 8 percent higher on attention tests after one year.",
+    "Researchers studied 40 classrooms in Finland, dividing them into two groups.",
+    "Half of the classrooms in the study kept their usual schedule.",
+    "The study took place in Finland and lasted one year."
+   ],
+   "why": "Asosiy natija — tanaffuslar diqqat ko'rsatkichini 8 foizga oshirgani. Faqat birinchi variant natijani aytadi.",
+   "w": [
+    "Metodni tasvirlaydi, natijani emas.",
+    "Nazorat guruhi haqida — natija yo'q.",
+    "Joy va muddat — natija yo'q."
+   ],
+   "skill": "synth"
+  },
+  {
+   "passage": "While researching a topic, a student has taken the following notes:\n• The Voynich manuscript is a handwritten book dating to the early 1400s.\n• It is written in an unknown script.\n• It contains drawings of plants that do not match any known species.\n• Linguists and codebreakers have tried to decipher it for over a century.\n• No proposed solution has been widely accepted.",
+   "stem": "The student wants to emphasize that the manuscript remains a mystery. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+   "o": [
+    "Despite more than a century of effort by linguists and codebreakers, no solution to the Voynich manuscript's unknown script has been widely accepted.",
+    "The Voynich manuscript is a handwritten book from the early 1400s.",
+    "The Voynich manuscript contains drawings of plants.",
+    "Linguists and codebreakers often study old manuscripts."
+   ],
+   "why": "Maqsad — sir hali ochilmaganini ta'kidlash: ko'p urinish, lekin qabul qilingan yechim yo'q.",
+   "w": [
+    "Faqat sana va tur — sir haqida emas.",
+    "Rasm borligi sir ekanini ko'rsatmaydi.",
+    "Umumiy gap, qo'lyozma haqida emas."
+   ],
+   "skill": "synth"
+  },
+  {
+   "passage": "While researching a topic, a student has taken the following notes:\n• Concrete is the most widely used building material in the world.\n• Producing cement, a key ingredient, releases large amounts of carbon dioxide.\n• Engineers have developed concrete that absorbs carbon dioxide as it hardens.\n• Tests show this concrete is as strong as ordinary concrete.",
+   "stem": "The student wants to present the new concrete as a possible solution to a problem. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+   "o": [
+    "Because producing cement releases large amounts of carbon dioxide, engineers have developed a concrete that absorbs the gas as it hardens while remaining as strong as ordinary concrete.",
+    "Concrete is the most widely used building material in the world.",
+    "Tests show that a new type of concrete is as strong as ordinary concrete.",
+    "Cement is a key ingredient in concrete."
+   ],
+   "why": "Muammo (CO₂) va yechim (CO₂ ni yutuvchi beton) birga berilgan faqat birinchi variantda.",
+   "w": [
+    "Muammo ham, yechim ham yo'q.",
+    "Mustahkamlik haqida, lekin qaysi muammo hal qilinishi aytilmagan.",
+    "Faqat tarkib haqida."
+   ],
+   "skill": "synth"
+  },
+  {
+   "passage": "While researching a topic, a student has taken the following notes:\n• Octavia Butler wrote the novel Kindred (1979).\n• Ursula K. Le Guin wrote the novel The Dispossessed (1974).\n• Both novels are considered classics of speculative fiction.\n• Both authors used imagined worlds to examine real social problems.",
+   "stem": "The student wants to emphasize a similarity between the two authors. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+   "o": [
+    "Both Octavia Butler and Ursula K. Le Guin used imagined worlds to examine real social problems.",
+    "Octavia Butler wrote Kindred in 1979, five years after Le Guin wrote The Dispossessed.",
+    "The Dispossessed was written by Ursula K. Le Guin in 1974.",
+    "Kindred is a novel by Octavia Butler."
+   ],
+   "why": "O'xshashlik — «both» bilan ikki muallifni birlashtirgan birinchi variant.",
+   "w": [
+    "Vaqt farqini ta'kidlaydi.",
+    "Faqat bitta muallif.",
+    "Faqat bitta muallif."
+   ],
+   "skill": "synth"
+  },
+  {
+   "passage": "While researching a topic, a student has taken the following notes:\n• Tardigrades are microscopic animals about 0.5 millimeters long.\n• They can survive temperatures from -272°C to 150°C.\n• They have survived exposure to outer space.\n• They do so by entering a dried-out state called a tun.",
+   "stem": "The student wants to explain how tardigrades survive extreme conditions. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+   "o": [
+    "Tardigrades survive extreme conditions, including outer space, by entering a dried-out state called a tun.",
+    "Tardigrades are microscopic animals about 0.5 millimeters long.",
+    "Tardigrades can survive temperatures as low as -272°C and as high as 150°C.",
+    "Tardigrades have been exposed to outer space."
+   ],
+   "why": "«Qanday» — mexanizm (tun holati). Faqat birinchi variant uni aytadi.",
+   "w": [
+    "O'lcham — mexanizm emas.",
+    "Nimaga chidashini aytadi, qanday ekanini emas.",
+    "Fakt, lekin tushuntirish yo'q."
+   ],
+   "skill": "synth"
+  },
+  {
+   "passage": "While researching a topic, a student has taken the following notes:\n• Samarkand was a major city on the Silk Road.\n• The Registan square was built between the 15th and 17th centuries.\n• It is framed by three madrasas.\n• The oldest, the Ulugh Beg Madrasa, was completed in 1420.\n• The square was added to the UNESCO World Heritage List in 2001.",
+   "stem": "The student wants to specify when the oldest building on the Registan was completed. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+   "o": [
+    "The Ulugh Beg Madrasa, the oldest of the three madrasas framing Samarkand's Registan, was completed in 1420.",
+    "The Registan square was built between the 15th and 17th centuries.",
+    "The Registan was added to the UNESCO World Heritage List in 2001.",
+    "Samarkand's Registan is framed by three madrasas."
+   ],
+   "why": "Eng qadimgi bino va uning sanasi — faqat birinchi variantda.",
+   "w": [
+    "Umumiy davr, aniq bino va sana emas.",
+    "Boshqa sana (UNESCO).",
+    "Sana yo'q."
+   ],
+   "skill": "synth"
+  },
+  {
+   "passage": "While researching a topic, a student has taken the following notes:\n• In 2015, City A banned single-use plastic bags.\n• In 2015, City B charged 5 cents per bag.\n• By 2018, plastic bag litter fell 72 percent in City A.\n• By 2018, plastic bag litter fell 66 percent in City B.",
+   "stem": "The student wants to compare the results of the two cities' policies. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+   "o": [
+    "By 2018, plastic bag litter had fallen 72 percent in City A, which banned the bags, and 66 percent in City B, which charged a fee for them.",
+    "In 2015, City A banned single-use plastic bags.",
+    "City B charged customers 5 cents for each plastic bag starting in 2015.",
+    "Both City A and City B changed their plastic bag policies in 2015."
+   ],
+   "why": "Natijalarni solishtirish — ikkala shahar natijasi (72% va 66%) birga keltirilgan birinchi variant.",
+   "w": [
+    "Faqat bitta shaharning siyosati, natija yo'q.",
+    "Faqat bitta shaharning siyosati.",
+    "O'xshashlik — natijalar yo'q."
+   ],
+   "skill": "synth"
+  },
+  {
+   "passage": "While researching a topic, a student has taken the following notes:\n• Mary Anning (1799–1847) was a fossil collector in Lyme Regis, England.\n• At age 12, she and her brother found the first correctly identified ichthyosaur skeleton.\n• Scientists of her time often used her discoveries without crediting her.\n• Today she is recognized as an important figure in early paleontology.",
+   "stem": "The student wants to emphasize how recognition of Anning's work has changed. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+   "o": [
+    "Although scientists of her time often used Mary Anning's discoveries without crediting her, today she is recognized as an important figure in early paleontology.",
+    "Mary Anning found the first correctly identified ichthyosaur skeleton at age 12.",
+    "Mary Anning collected fossils in Lyme Regis, England.",
+    "Scientists in the early 1800s studied fossils found in England."
+   ],
+   "why": "O'zgarish — o'sha davrda tan olinmagan, bugun tan olingan. Birinchi variant ikkalasini «although» bilan bog'laydi.",
+   "w": [
+    "Topilma haqida, tan olish haqida emas.",
+    "Faqat tanishtirish.",
+    "Anning tilga olinmagan."
+   ],
+   "skill": "synth"
+  },
+  {
+   "passage": "While researching a topic, a student has taken the following notes:\n• Lake Baikal in Russia is the deepest lake in the world.\n• Its maximum depth is 1,642 meters.\n• It holds about 20 percent of the world's unfrozen fresh surface water.\n• It is home to the nerpa, one of the only freshwater seal species.",
+   "stem": "The student wants to emphasize the lake's importance as a source of fresh water. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+   "o": [
+    "Lake Baikal holds about 20 percent of the world's unfrozen fresh surface water.",
+    "Lake Baikal, the deepest lake in the world, reaches 1,642 meters.",
+    "Lake Baikal is home to the nerpa, a freshwater seal.",
+    "Lake Baikal is located in Russia."
+   ],
+   "why": "Chuchuk suv manbai sifatidagi ahamiyat — 20 foiz ulush. Faqat birinchi variant.",
+   "w": [
+    "Chuqurlik — suv zaxirasi haqida emas.",
+    "Hayvonot olami haqida.",
+    "Faqat joylashuv."
+   ],
+   "skill": "synth"
   }
  ]
 }

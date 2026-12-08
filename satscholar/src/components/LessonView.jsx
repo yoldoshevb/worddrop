@@ -78,7 +78,7 @@ function RichLesson({ M, L, l }) {
   const nChk = l.s.filter((x) => x.chk).length;
   useEffect(() => { document.title = `${l.t} — SATScholar`; window.scrollTo(0, 0); }, [l.id]);
   const finish = () => { markSeen(l.id); setDone(true); };
-  const prac = l.skill ? `/practice?skill=${l.skill}&auto=1` : `/practice?sec=${tr}`;
+  const prac = l.skill ? `/practice?skill=${l.skill}&auto=1` : `/practice?sec=${tr}&auto=1`;
   return (
     <article class={'ls ' + (tr === 'rw' ? 'rw' : 'm')}>
       <a class="lv-back" href={`/learn?t=${tr}`}>Darslar</a>
@@ -139,7 +139,7 @@ function RichLesson({ M, L, l }) {
             {done ? <p class="ls-done">Dars o'qildi.</p> : <button type="button" class="btn btn-white" onClick={finish}>Darsni tugatdim</button>}
           </section>
           <section class="lv-card lv-cta">
-            <div><h2>Shu mavzuda mashq</h2><p>{tr === 'rw' ? "Haqiqiy SAT formatidagi savollar: har javobdan keyin nega to'g'ri yoki noto'g'ri ekani." : "10 ta savol: har javobdan keyin xato sababi, kalkulyatorda yechish usuli va Mentor ishoralari."}</p></div>
+            <div><h2>{l.skill ? 'Shu mavzuda mashq' : 'Aralash mashq'}</h2><p>{!l.skill ? "10 ta savol barcha savol turlaridan, haqiqiy testdagi ulushlarda: qaysi tur sizga qiyinligini shu yerda ko'rasiz." : tr === 'rw' ? "Haqiqiy SAT formatidagi savollar: har javobdan keyin nega to'g'ri yoki noto'g'ri ekani." : "10 ta savol: har javobdan keyin xato sababi, kalkulyatorda yechish usuli va Mentor ishoralari."}</p></div>
             <a class="btn btn-primary" href={prac} onClick={() => markSeen(l.id)}>Mashqni boshlash</a>
           </section>
           <nav class="lv-nav" aria-label="Darslar orasida">

@@ -12,7 +12,7 @@ const ls = { get(k, d) { try { const v = localStorage.getItem(k); return v == nu
 const RW_UNITS = [
   { t: "Gap tuzilishi va tinish belgilari", en: 'Boundaries', d: "Vergul, nuqtali vergul, ikki nuqta: qayerda gap tugaydi va qanday ulanadi.", ids: ['boundaries', 'semicolon', 'colon', 'nonessential', 'nocomma'] },
   { t: 'Grammatika', en: 'Form, structure, and sense', d: "Ega–kesim mosligi, olmoshlar, zamon, egalik va parallel tuzilma.", ids: ['agreement', 'pronoun', 'possessive', 'tense', 'modifier', 'parallel'] },
-  { t: "So'z va mantiq", en: 'Words and transitions', d: "Kontekstdagi so'z ma'nosi va gaplarni bog'lovchi so'zlar.", ids: ['words', 'transitions'] },
+  { t: "So'z va mantiq", en: 'Words and transitions', d: "Kontekstdagi so'z ma'nosi, bog'lovchi so'zlar va qaydlardan gap tuzish.", ids: ['words', 'transitions', 'synth'] },
   { t: 'Matn bilan ishlash', en: 'Information and ideas', d: "Asosiy g'oya, xulosa chiqarish, dalil tanlash va matn tuzilishi.", ids: ['central', 'infer', 'evidence', 'purpose'] },
 ];
 const IC = {

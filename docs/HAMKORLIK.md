@@ -240,3 +240,10 @@ Boshqa tomon hududida o'zgarish kerak bo'lsa — avval Bexruz orqali kelishiladi
 - `LessonView.jsx`, `LessonList.jsx` qayta yozildi: Math / Reading and Writing yo'llari, «o'qildi» belgisi, kompyuterda mundarija. Uslub prefiksi `ls-` (bosh sahifadagi `lx-` bilan to'qnashmasin).
 - `satcalc`: grafik izohidagi formulalar ramka bilan buzilib ko'rinardi (`.wdc-lg span` KaTeX ichiga ham tushardi) → `.wdc-lg>span`. WordDrop'da ham tuzaladi.
 - Tekshiruv: 61 darsning hammasi brauzerda ochildi, barcha tekshiruvlar va yechimlar bosildi — KaTeX xatosi 0, toshish 0, konsol xatosi 0, xom TeX 0; uzun formulalar telefon uchun ko'p qatorli qilindi. audit JAMI 0 (dars va R&W ro'yxati qo'shildi); geometriya: faqat /learn sahifalari o'zgardi.
+
+## 2026-12-08 (10) — R&W: «Qaydlardan gap tuzish» mashqi va aralash mashq
+- Yangi ko'nikma `synth` (Rhetorical synthesis) — `satskill.js` dagi Expression of Ideas domeniga qo'shildi; `reading.json` ga 12 ta original savol (talaba qaydlari + maqsad, har noto'g'ri variant uchun izoh).
+- Mashq oynasida parchadagi qator ko'chishlari endi ko'rinadi (qaydlar ro'yxati uchun).
+- «Qaydlardan gap tuzish» darsi → `/practice?skill=synth`. Tanishuv darsi → aralash mashq (`sec=rw`, barcha turlar haqiqiy testdagi ulushlarda), tugma matni «Aralash mashq».
+- Bosh sahifadagi «So'z va mantiq» bo'limiga `synth` qo'shildi; «Natijalar» sahifasida R&W ko'nikmalaridan tegishli darsga «Dars» havolasi (avval faqat Math'da bor edi).
+- WordDrop SATSkill'ni ishlatmaydi — ta'sir yo'q. audit JAMI 0.

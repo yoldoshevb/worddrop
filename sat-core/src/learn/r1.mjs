@@ -80,7 +80,7 @@ export const R1 = [
   tip: [R`**Tez usul:** bo'sh joyni «va», «lekin», «shuning uchun», «masalan» bilan almashtirib ko'ring — qaysi biri ma'noli bo'lsa, o'sha guruhni tanlang.`],
   sum: [R`Avval munosabat, keyin so'z.`, R`Qo'shimcha / qarshilik / natija / misol / ketma-ketlik.`, R`Bo'sh joydan oldingi va keyingi gapni o'qing.`],
 },
-{ id: 'rw-synth', u: 'r3', t: 'Qaydlardan gap tuzish', en: 'Rhetorical Synthesis', mins: 11, skill: null,
+{ id: 'rw-synth', u: 'r3', t: 'Qaydlardan gap tuzish', en: 'Rhetorical Synthesis', mins: 11, skill: 'synth',
   goal: ["Talaba qaydlaridan maqsadga mos gapni tanlash", "Maqsadni savoldan aniq ajratib olish", "Rost, lekin maqsadga mos bo'lmagan variantlarni chiqarib tashlash"],
   s: [
     { h: 'Savol shakli', p: R`Talabaning 4–6 ta qaydi (nuqtali ro'yxat), keyin: «The student wants to **emphasize a difference** between the two species. Which choice most effectively uses relevant information from the notes to accomplish this goal?». Har bir variant qaydlarga mos — **faqat bittasi maqsadga** mos.` },

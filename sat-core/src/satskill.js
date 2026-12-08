@@ -44,7 +44,7 @@
       { id: 'info', t: "Ma'lumot va g'oyalar", en: 'Information and Ideas', w: 0.26, skills: [
         ['central', "Asosiy g'oya va tafsilotlar", 'Central ideas and details', 3], ['infer', 'Mantiqiy xulosa', 'Inferences', 3], ['evidence', 'Dalil tanlash', 'Command of evidence', 3]] },
       { id: 'expr', t: "G'oyalarni ifodalash", en: 'Expression of Ideas', w: 0.20, skills: [
-        ['transitions', "Bog'lovchi so'zlar", 'Transitions', 3]] },
+        ['transitions', "Bog'lovchi so'zlar", 'Transitions', 3], ['synth', "Qaydlardan gap tuzish", 'Rhetorical synthesis', 3]] },
       { id: 'conv', t: 'Standart ingliz tili qoidalari', en: 'Standard English Conventions', w: 0.26, skills: [
         ['boundaries', 'Gap chegaralari', 'Boundaries', 3], ['semicolon', 'Nuqtali vergul', 'Boundaries', 2], ['colon', 'Ikki nuqta', 'Boundaries', 2],
         ['nonessential', "Qo'shimcha ma'lumot belgilari", 'Boundaries', 2], ['nocomma', 'Keraksiz vergul', 'Boundaries', 2],

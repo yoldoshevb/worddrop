@@ -206,7 +206,7 @@ function QView({ M, S, C, it, a, idx, mode, review, hlOn, onSel, onToggle, onChe
   const [abc, setAbc] = useState(false);
   useEffect(() => { if (visRef.current) { visRef.current.innerHTML = ''; if (it.sec === 'm' && it.q.vis) M.vis(visRef.current, it.q.vis); } }, [it]);
   const checked = review || (mode === 'practice' && a.checked);
-  const passHtml = useMemo(() => esc(it.passage || '').replace(/_{4,}/, '<span class="bb-blank" aria-label="bo\'sh joy"></span>'), [it]);
+  const passHtml = useMemo(() => esc(it.passage || '').replace(/_{4,}/, '<span class="bb-blank" aria-label="bo\'sh joy"></span>').replace(/\n/g, '<br>'), [it]);
   function onPassUp() {
     if (!hlOn || !passRef.current) return;
     const sel = window.getSelection(); if (!sel || sel.isCollapsed || !sel.rangeCount) return;
@@ -259,7 +259,7 @@ function QView({ M, S, C, it, a, idx, mode, review, hlOn, onSel, onToggle, onChe
 export default function Practice() {
   const [core, setCore] = useState(null);
   const [stage, setStage] = useState('setup');
-  const [cfg, setCfg] = useState(() => { const p = qs(); const skill = p.get('skill') || ''; return { sec: p.get('sec') || (skill && !/^(words|purpose|central|infer|evidence|transitions|boundaries|semicolon|colon|nonessential|nocomma|agreement|pronoun|possessive|tense|modifier|parallel)$/.test(skill) ? 'm' : skill ? 'rw' : 'm'), topic: skill || 'mix', n: +(p.get('n') || 10), mode: p.get('mode') === 'exam' ? 'exam' : 'practice' }; });
+  const [cfg, setCfg] = useState(() => { const p = qs(); const skill = p.get('skill') || ''; return { sec: p.get('sec') || (skill && !/^(words|purpose|central|infer|evidence|transitions|synth|boundaries|semicolon|colon|nonessential|nocomma|agreement|pronoun|possessive|tense|modifier|parallel)$/.test(skill) ? 'm' : skill ? 'rw' : 'm'), topic: skill || 'mix', n: +(p.get('n') || 10), mode: p.get('mode') === 'exam' ? 'exam' : 'practice' }; });
   const [items, setItems] = useState([]);
   const [ans, setAns] = useState([]);
   const [i, setI] = useState(0);

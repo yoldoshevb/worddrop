@@ -2,11 +2,11 @@
   "built": "2026-12-08",
   "satm": "satm.6f57135a.js",
   "satcalc": "satcalc.dccd1acc.js",
-  "satskill": "satskill.cac1a114.js",
+  "satskill": "satskill.0896cf97.js",
   "satshape": "satshape.ecb3b51e.js",
   "satsolve": "satsolve.835dd287.js",
-  "satlearn": "satlearn.a6f7a91d.js",
+  "satlearn": "satlearn.fd6d605a.js",
   "words": "words.23d5cff3.json",
   "rules": "rules.da137502.json",
-  "reading": "reading.eb59c868.json"
+  "reading": "reading.9de603be.json"
 }
