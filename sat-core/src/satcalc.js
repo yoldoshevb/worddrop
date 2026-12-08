@@ -736,8 +736,8 @@ body.dark .wdc-k{background:#2B3650;color:#E5E7EB;box-shadow:none}body.dark .wdc
 .wdc-mini{position:relative;border-radius:16px;overflow:hidden;border:1px solid var(--line,#E5E9F2);background:#fff}
 .wdc-mini canvas{display:block;width:100%;height:100%;touch-action:none}
 .wdc-lg{position:absolute;left:8px;top:8px;display:flex;flex-direction:column;gap:4px;pointer-events:none}
-.wdc-lg span{font-size:13px;background:rgba(255,255,255,.92);padding:3px 8px;border-radius:7px;border-left:3px solid;color:#12172B}
-body.dark .wdc-lg span{background:rgba(14,20,36,.92);color:#E5E7EB}`;
+.wdc-lg>span{font-size:13px;background:rgba(255,255,255,.92);padding:3px 8px;border-radius:7px;border-left:3px solid;color:#12172B}
+body.dark .wdc-lg>span{background:rgba(14,20,36,.92);color:#E5E7EB}`;
   function css() { if (!document.getElementById('wdcCss3')) { const s = document.createElement('style'); s.id = 'wdcCss3'; s.textContent = CSS; document.head.appendChild(s); } }
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const SVG = (d) => `<svg viewBox="0 0 24 24">${d}</svg>`;

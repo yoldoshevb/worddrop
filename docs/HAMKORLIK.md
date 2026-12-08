@@ -229,3 +229,14 @@ Boshqa tomon hududida o'zgarish kerak bo'lsa — avval Bexruz orqali kelishiladi
 - `store.js`: mahalliy natijalarning egasi (`owner`). Boshqa hisob kirsa, avvalgi hisobning nusxasi tozalanadi (ular o'z bulutida). Chiqishda avval saqlanmaganlari yuboriladi, so'ng brauzerdagi nusxa tozalanadi. Bitta qurilmada ikki kishining natijalari aralashmaydi.
 - Eslatma: email havolalari ishlashi uchun Supabase Auth → Redirect URLs ro'yxatida `https://sat.worddrop.uz/**` bo'lishi kerak.
 - audit JAMI 0 (`/profile` qo'shildi); geometriya: faqat `/login` o'zgardi; 390/1440 skrinshotlar ko'rildi.
+
+## 2026-12-08 (9) — Darslar: Math chuqurlashtirildi, Reading and Writing qo'shildi
+- Muammo: faqat Math, 28 dars, har birida 3 ta qisqa karta va bitta namuna; Reading and Writing darsi yo'q edi.
+- Yangi modul `sat-core/src/learn/` (`build-sat.mjs` → `satlearn.*.js`, `window.WDLearn`), faqat SATScholar ishlatadi. WordDrop'dagi `WDMath.lessons` o'zgarmadi, eski dars ID lari saqlangan (yulduzlar ishlayveradi).
+- 61 dars:
+  - Math — 40 ta (28 tasi qayta yozildi, 12 tasi yangi): parabola ko'rinishlari, grafik almashtirishlar, ko'phadlar, ildizlar va kasr ko'rsatkich, ratsional ifodalar, modul, nochiziqli sistemalar, nuqtali diagramma, tanlanma va xatolik chegarasi, o'xshash uchburchaklar, aylana tenglamasi, radian.
+  - Reading and Writing — 21 ta: bo'lim tuzilishi va umumiy usul; Craft and Structure (3); Information and Ideas (4); Expression of Ideas (2); Conventions (11: gap chegaralari, ; : —, qo'shimcha qism, keraksiz vergul, ega-kesim, olmosh, apostrof, zamon, modifier, parallel). Barcha inglizcha parchalar original.
+- Har dars: maqsadlar, 3–6 bo'lim (tushuntirish, rasm/grafik yoki parcha), dars ichida tekshiruv savollari (har noto'g'ri variant uchun alohida izoh), namunalar (avval o'zingiz, keyin yechim), tuzoqlar, kalkulyator/strategiya, qisqacha xulosa, mashqqa o'tish.
+- `LessonView.jsx`, `LessonList.jsx` qayta yozildi: Math / Reading and Writing yo'llari, «o'qildi» belgisi, kompyuterda mundarija. Uslub prefiksi `ls-` (bosh sahifadagi `lx-` bilan to'qnashmasin).
+- `satcalc`: grafik izohidagi formulalar ramka bilan buzilib ko'rinardi (`.wdc-lg span` KaTeX ichiga ham tushardi) → `.wdc-lg>span`. WordDrop'da ham tuzaladi.
+- Tekshiruv: 61 darsning hammasi brauzerda ochildi, barcha tekshiruvlar va yechimlar bosildi — KaTeX xatosi 0, toshish 0, konsol xatosi 0, xom TeX 0; uzun formulalar telefon uchun ko'p qatorli qilindi. audit JAMI 0 (dars va R&W ro'yxati qo'shildi); geometriya: faqat /learn sahifalari o'zgardi.
