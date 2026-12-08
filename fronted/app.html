@@ -137,7 +137,7 @@
 <script src="signature-data.js" defer></script>
 <script src="cert.v2.js" defer onerror="window.__wdCertLoadFailed=true"></script>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
-<link rel="stylesheet" href="app.tokens.1bb368ef.css">
+<link rel="stylesheet" href="app.tokens.1bb368ef.css"><link rel="stylesheet" href="learnlang.v1.css">
 <style id="wd-desktop">
 /* ===== DESKTOP LAYOUT — faqat min-width:1024px. Mobil qatlamga tegmaydi. ===== */
 .side-brand{display:none}
@@ -604,8 +604,9 @@
 <div id="toast" class="toast"></div>
 <canvas id="confetti" style="position:fixed;inset:0;pointer-events:none;z-index:5000;display:none"></canvas>
 
+<script src="learnlang.v1.js"></script>
 <script src="tglogin.v2.js"></script>
-<script src="app.svg-ikonkalar.d92aa58d.js"></script>
+<script src="app.svg-ikonkalar.e3be6f89.js"></script>
 <link rel="stylesheet" href="access-control.v3.css">
 <script src="access-control.v4.js"></script>
 <script src="app.kitobcha-studiyasi-v95.f71bc924.js"></script>
@@ -1092,13 +1093,16 @@ window.__wdOpenPro=openPro;
 
 </script>
 
-<script src="app.1-boshi.69e0c8b0.js"></script>
+<script src="app.1-boshi.522ee347.js"></script>
 
 <script src="app.2-shablonlar.6052af76.js"></script>
+<script src="fr-a1-data.v1.js"></script>
+<script src="fr-a1.v1.js"></script>
+<script src="fr-tools.v1.js"></script>
 
 <script>
 /* ========== 3. SO'ZLAR ========== */
-const WORD_CATS=[
+const WORD_CATS_EN=[
   {id:'work',title:"Ish va Karyera",words:[
     {term:"deadline",pos:"noun",tr:"muddat",ipa:"/ˈdedlaɪn/",def:"Ish tugatilishi kerak bo'lgan aniq belgilangan vaqt.",ex:"We need to finish the report before the deadline."},
     {term:"negotiate",pos:"verb",tr:"muzokara olib bormoq",ipa:"/nɪˈɡəʊʃieɪt/",def:"Kelisha olmagan masalada o'zaro murosaga kelish uchun gaplashish.",ex:"They negotiated a better salary before signing the contract."},
@@ -1129,6 +1133,8 @@ const WORD_CATS=[
     {term:"concise",pos:"adj",tr:"qisqa va lo'nda",ipa:"/kənˈsaɪs/",def:"Ortiqcha so'zlarsiz, aniq va qisqa ifodalangan.",ex:"Please keep your answers concise and clear."},
   ]},
 ];
+/* Fransuz tilida — fransuzcha tayyor to'plamlar (learnlang.v1.js) */
+const WORD_CATS=(window.__wdIsFr && Array.isArray(window.__WD_FR_CATS) && window.__WD_FR_CATS.length) ? window.__WD_FR_CATS : WORD_CATS_EN;
 
 /* ===== MENING SO'ZLARIM — qutidan chiqqan + devorga qo'yilgan so'zlar bir joyda ===== */
 function myWordsAll(){
@@ -1526,7 +1532,7 @@ renderWords();
     try{ r=new SR(); }
     catch(e){ recBusy=false; setRecUI(false); micLbl("Mikrofon ochilmadi — brauzerni yangilang"); return; }
     rec=r;
-    r.lang='en-US'; r.interimResults=true; r.maxAlternatives=4; r.continuous=false;
+    r.lang=(window.__wdLearnLang==='fr')?'fr-FR':'en-US'; r.interimResults=true; r.maxAlternatives=4; r.continuous=false;
 
     let finals=[], interim='', gotAny=false;
     recTxt='';
@@ -1808,6 +1814,7 @@ function __sIdbPut(key,blob,mime){
   });
 }
 async function __wdServerSpeak(text,opts={}){
+  if(window.__wdLearnLang==='fr') return false; // server ovozi faqat inglizcha — fransuzda qurilma ovozi
   text=String(text||'').trim();
   if(!text) return false;
   try{
@@ -1998,11 +2005,11 @@ function downloadVaultWord(){
 }
 </script>
 
-<script src="app.5-profil.3e68ba0c.js"></script>
+<script src="app.5-profil.e5d71381.js"></script>
 
-<script src="app.listening-tinglash.d2627127.js"></script>
+<script src="app.listening-tinglash.957a44a2.js"></script>
 
-<script type="module" src="app.3d-fizika-oyini.f1f192b5.js"></script>
+<script type="module" src="app.3d-fizika-oyini.b454ff1f.js"></script>
 
 <script type="module" src="app.ielts-mock-test-markazi.14332fe7.js"></script>
 

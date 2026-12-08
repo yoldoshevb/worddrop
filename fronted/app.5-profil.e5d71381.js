@@ -144,14 +144,18 @@ window.__wdSyncProfile=function(immediate){
   if(!window.__sb || !window.__sbUser) return;
   const doIt=async ()=>{
     try{
-      const { error } = await window.__sb.from('profiles').upsert({
+      const FRL=(window.__wdLearnLang==='fr');
+      const row={
         id:window.__sbUser.id,
         name:(window.__wdName||'').slice(0,20),
-        xp:Math.round(window.__wdXP||0),
         avatar:(window.__wdAvatar||''),
         title_id:(window.__wdTitleId||null),   // taqilgan titul — reytingda ko'rinadi
         updated_at:new Date().toISOString()
-      });
+      };
+      if(!FRL) row.xp=Math.round(window.__wdXP||0);   // ingliz tili reytingi (profiles.xp)
+      const { error } = await window.__sb.from('profiles').upsert(row);
+      // Fransuz tili reytingi alohida ustunda (xp_fr); ustun hali bo'lmasa — jim o'tamiz
+      if(FRL && !error){ try{ await window.__sb.from('profiles').update({xp_fr:Math.round(window.__wdXP||0)}).eq('id',window.__sbUser.id); }catch(_){} }
       if(error){ window.__sbError='Yozish xatosi: '+error.message; }
       else if(window.__sbError && window.__sbError.indexOf('Yozish')===0){ window.__sbError=''; }
       if(window.__wdRefreshStatus) window.__wdRefreshStatus();
@@ -166,9 +170,12 @@ window.__wdRefreshBoard=async function(){
   if(!window.__sb || __boardBusy) return;
   __boardBusy=true;
   try{
-    const { data, error } = await window.__sb
-      .rpc('wd_leaderboard', { lim: 500 });   // faqat ro'yxatli (email) — mehmonlar reytingga kirmaydi
-    if(error){ window.__sbError='O\'qish xatosi: '+error.message; if(window.__wdRefreshStatus) window.__wdRefreshStatus(); }
+    const FRL=(window.__wdLearnLang==='fr');
+    const { data, error } = FRL
+      ? await window.__sb.rpc('wd_leaderboard_lang', { p_lang:'fr', lim: 500 })   // fransuz tili reytingi — alohida
+      : await window.__sb.rpc('wd_leaderboard', { lim: 500 });   // faqat ro'yxatli (email) — mehmonlar reytingga kirmaydi
+    if(error && FRL){ __boardCache=[]; if(screens.leaderboard && screens.leaderboard.classList.contains('active')) renderLeaderboardScreen(); }
+    else if(error){ window.__sbError='O\'qish xatosi: '+error.message; if(window.__wdRefreshStatus) window.__wdRefreshStatus(); }
     else if(Array.isArray(data)){
       const meId=window.__sbUser&&window.__sbUser.id;
       // Takror "arvoh" profillarni ISM bo'yicha birlashtiramiz: eng yuqori XP li
@@ -484,6 +491,7 @@ function jmHomeRefresh(){
 
 /* Jamoa rejimiga ko'prik: alohida sahifa (community.html), app.html ichiga yuklanmaydi */
 function wdJamoaBridgeHtml(){
+  if(window.__wdLearnLang==='fr') return '';   // Jamoa Arena — ingliz tili reytingiga bog'liq
   return `<a class="jm-bridge" href="community.html" aria-label="Jamoa Arena: hafta dueli, jamoa reytingi va ligalar">
       <span class="jm-bridge-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.8-3.4 3-5 5.5-5s4.7 1.6 5.5 5"/><circle cx="16.5" cy="9" r="2.6"/><path d="M15.5 14.2c2.3.2 4.2 1.6 5 4.8"/></svg></span>
       <span class="jm-bridge-tx"><b>Jamoa Arena</b><span>Hafta dueli, jamoa reytingi va ligalar</span></span>
@@ -639,7 +647,7 @@ function renderLeaderboardScreen(){
     </div>` : '';
 
   sec.innerHTML=`
-    <div class="shd"><div><h1>Liga</h1><p>${esc(R.label)}</p></div></div>
+    <div class="shd"><div><h1>Liga</h1><p>${window.__wdLearnLang==='fr'?'Fransuz tili · ':''}${esc(R.label)}</p></div>${typeof window.__wdLangChipHtml==='function'?window.__wdLangChipHtml():''}</div>
     <div class="sscroll">
       <div id="lbStatus" class="lb-status" style="display:none"></div>
       ${hero}
@@ -668,6 +676,7 @@ function renderLeaderboardScreen(){
       <div style="height:16px"></div>
     </div>`;
 
+  const llcL=sec.querySelector('#llChip'); if(llcL) llcL.addEventListener('click',()=>{ if(window.__wdOpenLangSheet) window.__wdOpenLangSheet(); });
   // Event: search — DOM ni qayta chizmasdan, faqat ro'yxatni yangilaymiz
   const searchEl = sec.querySelector('#lbSearch');
   if(searchEl){
@@ -1167,13 +1176,17 @@ function renderProfileInner(){
         </button>
         <p>${inf.title} · ${leagueFor(inf.level).name} ligasi</p>
       </div>
-      ${(()=>{ try{ const C=detCareer(); return `<button class="pf-det" id="pfDet">${detMedal(C.idx,52)}<div><small>Ingliz detektivi</small><b>${C.rank.uz}</b><span>${C.solved} ta ish · o'rtacha ${C.avg||0} ball${detStore().cert?' · tasdiqnoma bor':''}</span></div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg></button>`; }catch(e){ return ''; } })()}
+      ${(()=>{ const i=(window.__wdLangInfo?window.__wdLangInfo():{code:'en',short:'EN',name:'Ingliz tili'}); return `<button class="card ll-card" id="pfLearnLang" type="button">
+        <span class="ll-flag big ll-${i.code}" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="ll-card-t"><small>O'rganish tili</small><b>${i.name}</b><span>Progress, XP va reyting shu tilga tegishli</span></span>
+        <span class="ll-card-go">Almashtirish</span></button>`; })()}
+      ${window.__wdLearnLang==='fr'?'':(()=>{ try{ const C=detCareer(); return `<button class="pf-det" id="pfDet">${detMedal(C.idx,52)}<div><small>Ingliz detektivi</small><b>${C.rank.uz}</b><span>${C.solved} ta ish · o'rtacha ${C.avg||0} ball${detStore().cert?' · tasdiqnoma bor':''}</span></div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg></button>`; }catch(e){ return ''; } })()}
       <div class="card xp-card">
         <div class="xp-top"><span>Daraja ${inf.level}</span><span>${inf.inLevel} / ${inf.need} XP</span></div>
         <div class="xp-bar"><div class="xp-fill" style="width:${pct}%"></div></div>
         <div class="xp-next">Keyingi darajagacha ${inf.need-inf.inLevel} XP</div>
       </div>
-      ${onbLevelCardHtml()}
+      ${window.__wdLearnLang==='fr'?'':onbLevelCardHtml()}
       <button class="card onb-card" id="pfInvite"><div class="onb-ic bl">${BADGE.trophy}</div><div class="onb-t"><span class="onb-lbl">Do'st taklif qilish</span><b class="onb-val">3 do'st = 7 kun Pro</b><span class="onb-sub">Har 3 ta do'stingiz qo'shilganda</span></div><svg viewBox="0 0 24 24" class="onb-chev"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       ${onbGoalCardHtml()}
       ${onbInterestsCardHtml()}
@@ -1188,7 +1201,7 @@ function renderProfileInner(){
         <div class="card stat-card"><div class="sc-ic cy">${BADGE.diamond}</div><b>${window.__wdPerfect||0}</b><span>Mukammal</span></div>
       </div>
       ${streakCardHtml()}
-      ${ieltsProgressCard()}
+      ${window.__wdLearnLang==='fr'?'':ieltsProgressCard()}
       <div id="weeklyReportWrap"></div>
       <div class="ach-head">
         <div class="slbl" style="margin:0">Yutuqlar (${gotCount}/${totalAch})</div>
@@ -1207,7 +1220,7 @@ function renderProfileInner(){
         <div class="srow"><div class="icw">${IC.bell}</div><div class="slabel">Bildirishnomalar</div><div class="sw ${window.__wdNotifOn?'on':''}" id="sw1"><b></b></div></div>
         <div class="srow"><div class="icw">${IC.sound}</div><div class="slabel">Ovoz effektlari</div><div class="sw ${window.__wdSoundOn?'on':''}" id="sw2"><b></b></div></div>
         <div class="srow" id="rDaily"><div class="icw">${IC.bolt||IC.about}</div><div class="slabel">Kunlik maqsad</div><div class="sval">${window.__wdDailyMin?window.__wdDailyMin+' daq':'—'}</div><div class="schev">${IC.chevR}</div></div>
-        <div class="srow" id="rLang"><div class="icw">${IC.globe}</div><div class="slabel">Til</div><div class="schev">${IC.chevR}</div></div>
+        <div class="srow" id="rLang"><div class="icw">${IC.globe}</div><div class="slabel">Interfeys tili</div><div class="schev">${IC.chevR}</div></div>
         <div class="srow" id="rFrame"><div class="icw">${IC.star||IC.about}</div><div class="slabel">Profil ramkasi</div><div class="schev">${IC.chevR}</div></div>
         <div class="srow" id="rNameColor"><div class="icw">${IC.star||IC.about}</div><div class="slabel">Ism rangi</div><div class="schev">${IC.chevR}</div></div>
         <div class="srow" id="rFeedback"><div class="icw"><svg viewBox="0 0 24 24" class="ic"><path d="M21 14.5a2.5 2.5 0 0 1-2.5 2.5H8l-4.5 4V5.5A2.5 2.5 0 0 1 6 3h12.5A2.5 2.5 0 0 1 21 5.5z"/><path d="M8 9h8M8 12.5h5"/></svg></div><div class="slabel">Fikr bildirish</div><div class="schev">${(window.__wdFbReplyNew?'<i class="fb-dot"></i>':'')}${IC.chevR}</div></div>
@@ -1253,6 +1266,7 @@ function renderProfileInner(){
   })();
   const pfAv=document.getElementById('pfAvatar'); if(pfAv) pfAv.addEventListener('click',triggerAvatarPick);
   const pfNm=document.getElementById('pfNameBtn'); if(pfNm) pfNm.addEventListener('click',openNameSheet);
+  const pfLL=document.getElementById('pfLearnLang'); if(pfLL) pfLL.addEventListener('click',()=>{ if(window.__wdOpenLangSheet) window.__wdOpenLangSheet(); });
   const pfDt=document.getElementById('pfDet'); if(pfDt) pfDt.addEventListener('click',()=>detOpen());
   // Onboarding profil handlerlari
   const onbLv=document.getElementById('onbLevelBtn');

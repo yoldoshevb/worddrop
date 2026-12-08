@@ -35,6 +35,7 @@
 
 // Deno.serve — zamonaviy native API (std/http/server.ts deprecated)
 import { llmFetch } from "../_shared/llm.ts";
+import { handleFrench } from "./fr.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -400,6 +401,14 @@ Deno.serve(async (req: Request) => {
     if (!apiKey) {
       console.error("[FATAL] GROQ_API_KEY topilmadi");
       return json({ error: "Server xatosi" }, 500);
+    }
+
+    /* Fransuz tili (o'rganish tili = fr): alohida promptlar fr.ts'da */
+    if (body && body.lang === "fr" && mode !== "health" && mode !== "stt") {
+      const fr = await handleFrench(mode, body, {
+        apiKey, groqJson, json, sanitizeText, UZBEK_QUALITY_RULES, UZBEK_FEEDBACK_RULES,
+      });
+      if (fr) return fr;
     }
 
     /* ═══════════════════════════════════════════════════════════════════════

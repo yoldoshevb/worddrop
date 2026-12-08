@@ -1916,6 +1916,10 @@ const DX_MODES={
   sentence:{n:"Gap tuzish",     d:"Aralash so'zlardan gap yasang", sec:35},
   pattern: {n:"Shablon jangi",  d:"Shablon bilan o'z gapingizni yozing", sec:45}
 };
+/* Fransuz tilida shablon jangi yo'q (shablonlar faqat ingliz tilida) */
+if(window.__wdLearnLang==='fr') delete DX_MODES.pattern;
+/* Duel matnlari uchun harflar: ingliz + fransuz (urg'uli) */
+const DUEL_LETTERS=/^[A-Za-z\u00C0-\u00D6\u00D8-\u00F6\u00F8-\u00FF\u0152\u0153][A-Za-z\u00C0-\u00D6\u00D8-\u00F6\u00F8-\u00FF\u0152\u0153' ]*$/;
 let duelCh=null, duelSt=null, duelQT=null, duelTick=null, duelSearchTick=null, duelLobbyMode='words';
 
 function duelName(){ return ((window.__wdName&&window.__wdName.trim())||'Player').slice(0,16); }
@@ -1957,13 +1961,13 @@ function duelBuildQs(){
   return qs.length>=5?qs:null;
 }
 function duelCode(){ const A='ABCDEFGHJKMNPQRSTUVWXYZ23456789'; let s=''; for(let i=0;i<4;i++) s+=A[Math.floor(Math.random()*A.length)]; return s; }
-const DUEL_TY_LBL={t1:'Tarjimasini toping',t2:'Inglizchasini toping',t3:"Ta'rifga mos so'z",t4:"Bo'sh joyni to'ldiring",listen:'Eshitib yozing',sentence:'Gapni to\'g\'ri tuzing',pattern:'Shablon bilan gap tuzing'};
+const DUEL_TY_LBL={t1:'Tarjimasini toping',t2:(window.__wdLearnLang==='fr'?'Fransuzchasini toping':'Inglizchasini toping'),t3:"Ta'rifga mos so'z",t4:"Bo'sh joyni to'ldiring",listen:'Eshitib yozing',sentence:'Gapni to\'g\'ri tuzing',pattern:'Shablon bilan gap tuzing'};
 /* Rejimga qarab har savol uchun vaqt (sekund) */
 function duelSec(){ const m=duelSt&&duelSt.mode; return m==='listen'?15 : m==='sentence'?35 : m==='pattern'?45 : DUEL_QSEC; }
-function duelNorm(s){ return String(s||'').toLowerCase().trim().replace(/[^a-z' ]/g,'').replace(/\s+/g,' ').trim(); }
+function duelNorm(s){ return String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[\u2019\u02BC]/g,"'").replace(/\u0153/g,'oe').trim().replace(/[^a-z' ]/g,'').replace(/\s+/g,' ').trim(); }
 function duelBuildQsListen(){
   const pool=duelPool();
-  const good=pool.filter(w=>{ const en=w.en||''; return en.length>=2&&en.length<=18&&/^[A-Za-z][A-Za-z' ]*$/.test(en); });
+  const good=pool.filter(w=>{ const en=w.en||''; return en.length>=2&&en.length<=18&&DUEL_LETTERS.test(en); });
   if(good.length<5) return null;
   const sh=good.slice().sort(()=>Math.random()-0.5);
   const qs=[];
@@ -1981,9 +1985,9 @@ async function duelSentencesAI(count){
   const data = await aiRequest({ mode:'duel_sentence', count:(count||8) });
   if(data && Array.isArray(data.items) && data.items.length>=5){
     const items=data.items.map(it=>({
-      en:String((it&&it.en)||'').replace(/[.,!?;:]/g,'').trim(),
+      en:String((it&&it.en)||'').replace(/[.,!?;:]/g,'').replace(/[\u2019\u02BC]/g,"'").trim(),
       uz:String((it&&it.uz)||'').trim()
-    })).filter(it=>{ const w=it.en.split(/\s+/).filter(Boolean); return w.length>=4&&w.length<=11&&/^[A-Za-z][A-Za-z' ]*$/.test(it.en); });
+    })).filter(it=>{ const w=it.en.split(/\s+/).filter(Boolean); return w.length>=(window.__wdLearnLang==='fr'?3:4)&&w.length<=11&&DUEL_LETTERS.test(it.en); });
     if(items.length>=5) return items;
   }
   return null;
@@ -2410,7 +2414,7 @@ async function duelAutoFind(mode){
   duelAutoState={mode:(mode||'words'),me,qsub:null,active:true};
   duelShowSearch(mode);
   try{
-    const { data, error } = await sb.rpc('duel_find_match',{p_mode:(mode||'words')});
+    const { data, error } = await sb.rpc('duel_find_match',{p_mode:(window.__wdLearnLang==='fr'?'fr:':'')+(mode||'words')});
     if(!duelAutoState||!duelAutoState.active) return;
     if(error){ duelAutoFail(error.message); return; }
     if(data && data.status==='matched'){
@@ -4074,16 +4078,17 @@ function renderHome(){
       <i class="soon-lbl">Tez kunda</i>
     </div>`;
   sec.innerHTML=`
-    <div class="shd"><div><h1>Boshi</h1><p>Bugungi 10 daqiqa — bir umrga qadam</p></div></div>
+    <div class="shd"><div><h1>Boshi</h1><p>${window.__wdLearnLang==='fr'?"Fransuz tili · noldan, A1 darajasidan":"Bugungi 10 daqiqa — bir umrga qadam"}</p></div>${typeof window.__wdLangChipHtml==='function'?window.__wdLangChipHtml():''}</div>
     <div class="sscroll">
       ${dailyCardHtml()}
       ${srsHomeHero()}
       ${boostActive()?`<div class="boost-banner">${PREM_ITEMS.find(x=>x.id==='boost').ic}<div><b>XP Booster faol</b><span>2x XP · ${boostLeftTxt()} qoldi</span></div></div>`:''}
-      ${detHomeBanner()}
-      ${typeof jmHomeCard==='function'?jmHomeCard():''}
+      ${window.__wdLearnLang==='fr'?'':detHomeBanner()}
+      ${window.__wdLearnLang!=='fr'&&typeof jmHomeCard==='function'?jmHomeCard():''}
+      ${window.__wdLearnLang==='fr'&&typeof window.__wdFrHomeHtml==='function'?window.__wdFrHomeHtml():''}
       <div class="hub-lbl">Barcha rejimlar</div>
       <div class="hub3">${duelHomeCard()}${srsHomeCard()}${pronHomeCard()}${shopHomeCard()}</div>
-      <button class="ielts-banner ml-banner" id="mlBanner">
+      ${window.__wdLearnLang==='fr'?'':`<button class="ielts-banner ml-banner" id="mlBanner">
         <div class="ib-mark">CEFR</div>
         <div class="ib-txt">
           <div class="ib-kicker">Multilevel</div>
@@ -4116,7 +4121,7 @@ function renderHome(){
           <div class="ib-sub">Listening · Reading · Writing · Speaking</div>
         </div>
         ${(()=>{const h=window.__wdIelts||[];if(!h.length)return '';const best=Math.max(...h.map(r=>r.overall||0));return `<div class="ib-band"><b>${best.toFixed(1)}</b><span>Eng ko'p</span></div>`;})()}
-      </button>
+      </button>`}
       <div class="map-header-card card" style="--pct:${pct}%">
         <div class="map-ring"><b>${pct}%</b></div>
         <div class="map-txt"><h3>${done}/${TOTAL_LEVELS} bosqich</h3><p>Har bir quti — yangi so'zlar to'plami</p></div>
@@ -4132,6 +4137,9 @@ function renderHome(){
   sec.querySelectorAll('.lvl-node').forEach(n=>{
     n.addEventListener('click',()=>onLevelTap(Number(n.dataset.level)));
   });
+  const llc=sec.querySelector('#llChip');
+  if(llc) llc.addEventListener('click',()=>{ if(window.__wdOpenLangSheet) window.__wdOpenLangSheet(); });
+  if(window.__wdLearnLang==='fr' && typeof window.__wdFrHomeBind==='function'){ try{ window.__wdFrHomeBind(sec); }catch(e){} }
   // Yangi hub tugmalar
   const pronCard=sec.querySelector('#pronHomeCard');
   if(pronCard) pronCard.addEventListener('click',()=>{

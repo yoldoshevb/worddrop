@@ -4,7 +4,7 @@ import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 
 /* 1-bosqich so'zlari — qo'lda yozilgan namuna; qolgan bosqichlarni AI tuzadi */
-let WORDS=[
+let WORDS=(window.__wdLearnLang==='fr' && Array.isArray(window.__WD_FR_L1)) ? window.__WD_FR_L1.slice() : [
   {term:"crucial",pos:"adj",tr:"juda muhim, hal qiluvchi",ipa:"ˈkruːʃəl",def:"Natijaga katta ta'sir ko'rsatadigan darajada muhim.",ex:"Getting enough sleep is crucial for your health.",forms:["crucial"]},
   {term:"predicament",pos:"noun",tr:"qiyin vaziyat",ipa:"prɪˈdɪkəmənt",def:"Chiqish yo'li topilishi qiyin bo'lgan noqulay holat.",ex:"She found herself in a difficult predicament.",forms:["predicament","predicaments"]},
   {term:"transform",pos:"verb",tr:"o'zgartirmoq",ipa:"trænsˈfɔːm",def:"Biror narsaning shaklini yoki holatini tubdan o'zgartirish.",ex:"The city plans to transform the old factory into a museum.",forms:["transform","transforms","transformed","transforming","transformation"]},
@@ -19,8 +19,9 @@ let WORDS=[
 
 /* Grammar check helpers */
 function hasWordForm(sentence, forms){
-  const lower=sentence.toLowerCase();
-  return forms.some(f=>lower.includes(f.toLowerCase()));
+  const n=x=>String(x).toLowerCase().replace(/[\u2019\u02BC]/g,"'");
+  const lower=n(sentence);
+  return forms.some(f=>lower.includes(n(f)));
 }
 function checkBasicGrammar(sentence, word){
   const issues=[];

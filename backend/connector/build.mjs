@@ -2,7 +2,7 @@ import { readFile } from 'node:fs/promises';
 import { runInNewContext } from 'node:vm';
 import { build } from 'esbuild';
 
-const sourceUrl = new URL('../../fronted/app.listening-tinglash.d2627127.js', import.meta.url);
+const sourceUrl = new URL('../../fronted/app.listening-tinglash.957a44a2.js', import.meta.url);
 const source = await readFile(sourceUrl, 'utf8');
 const dataBoundary = source.indexOf('window.__wdLessons=LESSONS;');
 if (dataBoundary < 0) throw new Error('Cannot find the WordDrop Listening catalog.');

@@ -439,7 +439,8 @@ const LESSON_12={
       "American life. We're probably not that different from you."]}
   ]
 };
-const LESSONS=[LISTEN_LESSON, LESSON_2, LESSON_3, LESSON_4, LESSON_5, LESSON_6, LESSON_7, LESSON_8, LESSON_9, LESSON_10, LESSON_11, LESSON_12];
+/* Fransuz tilida — fransuzcha darslar (listening-fr/lessons.json, learnlang.v1.js yuklaydi) */
+const LESSONS=(window.__wdLearnLang==='fr' && Array.isArray(window.__WD_FR_LISTEN)) ? window.__WD_FR_LISTEN : [LISTEN_LESSON, LESSON_2, LESSON_3, LESSON_4, LESSON_5, LESSON_6, LESSON_7, LESSON_8, LESSON_9, LESSON_10, LESSON_11, LESSON_12];
 window.__wdLessons=LESSONS;
 try{ if(typeof renderHome==='function') renderHome(); }catch(e){}
 let LS=null;

@@ -277,3 +277,34 @@ Boshqa tomon hududida o'zgarish kerak bo'lsa — avval Bexruz orqali kelishiladi
 - Qora banddagi raqamlar qurish vaqtida hisoblanadi: 61 dars, 412 R&W savoli.
 - audit JAMI 0; geometriya: faqat `/` (hero); `/app` farqi — «Kunning savoli» sanaga bog'liq.
 - **Tuzatish (2026-12-09, Telegram WebView):** sahna 1em = 4–6px shriftga tayangan edi. Android WebView'ning minimal shrift o'lchami ularni majburan kattalashtirgan: sahna taxminan 2,2 barobar katta chiqqan, mayda matnlar qatorga sig'magan. Endi sahna qat'iy 1400×940 px (1em = 20px) chiziladi va `transform: scale(--k)` bilan kichraytiriladi. `--k` sahna ostidagi inline skriptda (ResizeObserver) hisoblanadi, CSS'da zaxira qiymat bor. `text-size-adjust:none`. Eng mayda matn 14px; 360/390/1440 da yon tomonga toshish yo'q.
+
+## 2026-12-09 (2) — WordDrop: ikkinchi o'rganish tili — fransuz (A1 dan)
+- **Til tanlash:** profilda «O'rganish tili» kartasi, bosh sahifa, Grammatika va Liga sarlavhasida EN/FR tugmasi. Almashtirishda holat diskka va bulutga yoziladi, sahifa shu til holati bilan qayta ochiladi. Interfeys tili («Til» → «Interfeys tili») alohida sozlama bo'lib qoldi.
+- **Hammasi alohida (egasi tanlovi):** XP, tanga, streak, bosqichlar, so'zlar, SRS, duel tarixi, kunlik topshiriqlar.
+  - Mahalliy holat: `worddrop_state_fr_v1`, ega belgisi: `worddrop_state_owner_fr`.
+  - Bulut: `wd_state_lang (user_id, lang)`. Ingliz tilidagi `wd_state` o'zgarmagan.
+  - Fransuz holati birinchi marta ochilganda inglizchadan faqat ism, avatar, tungi rejim va sozlamalar olinadi.
+  - `wd_events` (haftalik hisobot, XP tiklash jurnali) faqat ingliz tili uchun yoziladi.
+- **Reyting:** fransuz XP `profiles.xp_fr` da, `wd_leaderboard_lang('fr')`. Ingliz reytingi (`profiles.xp`) fransuz rejimida yozilmaydi.
+- **So'z o'yini:**
+  - 1-bosqich — qo'lda tanlangan 10 ta A1 so'z.
+  - Keyingi bosqichlar AI orqali: 1–20 A1, 21–45 A2, 46–80 B1, 81+ B2. Otlar artikl bilan beriladi, `forms` artiklsiz.
+  - Gap tekshirishda urg'u belgilarining yo'qligi xato hisoblanmaydi; `’` va `'` bir xil.
+  - Ovoz qurilmadagi fr-FR. Server ovozi faqat inglizcha bo'lgani uchun fransuzda ishlatilmaydi. Talaffuz studiyasi mikrofoni fr-FR.
+- **check-sentence:** `body.lang==='fr'` → `fr.ts`. Unda check, examples, story, translate, meaning, level, duel_sentence, assistant va yangi `fr_grammar_check` bor. IELTS, shablon va TTS rejimlari fransuzda «faqat ingliz tilida» javobini qaytaradi. Ingliz promptlari tegilmagan.
+- **Duel:** navbat rejimi `fr:words` va boshqalar (ingliz o'yinchilari bilan aralashmaydi). Shablon jangi fransuzda yo'q. Urg'uli harflar qabul qilinadi va tekshiruv urg'usiz solishtiradi.
+- **Grammatika (Shablonlar tabi fransuzda «Grammatika»):**
+  - 16 ta interaktiv A1 dars, 4 bo'lim (`fr-a1-data.v1.js`). Talaffuzdan boshlanib passé composé bilan tugaydi.
+  - Har darsda nazariya bor: jadval, ovozli misollar va eslatma.
+  - Mashqlar 7–9 ta, 6 turda: tanlash, bo'sh joy (fransuz harflari klaviaturasi bilan), gap tuzish, juftlash, eshitib tanlash va AI tekshiradigan erkin yozish.
+  - Xato javob dars oxirida yana bir marta beriladi.
+  - Natija: aniqlik, XP (20 + 2 × to'g'ri javob), 10 WC va xatolar ro'yxati.
+  - Progress `completedPatterns` da saqlanadi (fransuz holatida = darslar). Admin va promokod egasi uchun hamma dars ochiq.
+- **Fransuz asboblari (bosh sahifa):** fe'l tuslash (≈40 noto'g'ri fe'l, -er/-ir/-re qoidalari, se + fe'l; présent, passé composé, futur proche), raqamlar trenajyori (0–100, eshitib yozish, 4 daraja), «le yoki la?» (jins mashqi). «So'zlar» tabida 6 ta fransuzcha A1 to'plam.
+- **Fransuzda yashirilgan:** IELTS, SAT, Multilevel, Adabiyot, Detektiv va Jamoa Arena, shuningdek IELTS va tinglash topshiriqlari.
+- **Tinglash:** `fronted/listening-fr/` (`lessons.json` = [], `audio/`, README — format va 8 darslik reja). Fayl to'ldirilgach xarita nuqtalari o'zi ochiladi.
+- Kesh: o'zgargan 5 ta JS fayl yangi hash nomlarida; yangi fayllar: `learnlang.v1.js/.css`, `fr-a1-data.v1.js`, `fr-a1.v1.js`, `fr-tools.v1.js`.
+- QA:
+  - 390, 1440 va tungi rejimda skrinshotlar; to'liq dars oqimi va EN↔FR almashuvi (inglizcha XP saqlanib qoldi) tekshirildi.
+  - Audit (kichik bosish maydoni, mayda matn, kontrast) fransuz komponentlarida 0. Umumiy `.hubt` kartalari va pastki tablardagi eski topilmalar ingliz rejimida ham bor.
+- **Kutilmoqda:** `backend/supabase/migrations/20261209_wd_learn_lang.sql` avtomatik rejimda rad etildi, egasining ruxsati kerak. Qo'llanmaguncha fransuz progressi faqat qurilmada saqlanadi va fransuz reytingida faqat «Siz» ko'rinadi. Ilova jadvalsiz ham xatosiz ishlaydi.

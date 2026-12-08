@@ -65,6 +65,8 @@ function __wdAiErrKind(status, detail){
 
 window.__wdAI=(p)=>aiRequest(p);
 async function aiRequest(payload, _retry){
+  // O'rganish tili fransuz bo'lsa — server shu tilga mos promptlardan foydalanadi
+  if(window.__wdLearnLang==='fr' && payload && typeof payload==='object' && !payload.lang && !_retry) payload=Object.assign({lang:'fr'}, payload);
   const ctrl = (typeof AbortController!=='undefined') ? new AbortController() : null;
   const timer = ctrl ? setTimeout(()=>{ try{ ctrl.abort(); }catch(e){} }, AI_TIMEOUT_MS) : null;
   try{
@@ -207,7 +209,12 @@ async function levelWordsAI(level, avoid){
   let data=null;
   const LVS=['A1','A2','B1','B2','C1'];
   const base=LVS.indexOf(window.__wdCEFR||'');
-  if(base>=0){
+  if(window.__wdLearnLang==='fr'){
+    // Fransuz: noldan. 1–20 A1, 21–45 A2, 46–80 B1, 81+ B2
+    const n=Math.max(1,Number(level)||1);
+    const cefr=n<=20?'A1':n<=45?'A2':n<=80?'B1':'B2';
+    data = await aiRequest({ mode:'level', lang:'fr', cefr, level, avoid:(avoid||[]).slice(-400), interests, goal });
+  }else if(base>=0){
     const cefr=LVS[Math.min(LVS.length-1, base+Math.floor((Math.max(1,Number(level)||1)-1)/15))];
     try{
       const r=await fetch('https://jgeycbyaoiybpudakgmk.supabase.co/functions/v1/wd-lesson',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({cefr,lesson:level,avoid:(avoid||[]).slice(-400),interests,goal})});
@@ -230,7 +237,20 @@ async function levelWordsAI(level, avoid){
   return null;
 }
 /* ========== LOCAL STORAGE — progress hech qachon yo'qolmasligi uchun ========== */
-const LS_KEY='worddrop_state_v1';
+const LS_KEY=(window.__wdLearnLang==='fr')?'worddrop_state_fr_v1':'worddrop_state_v1';
+/* Qo'shimcha tillar (fr) bulutda wd_state_lang jadvalida, ingliz tili — eski wd_state'da */
+const WD_LL=(window.__wdLearnLang==='fr')?'fr':'en';
+function __wdStSelect(cols, uid){
+  let q=window.__sb.from(WD_LL==='en'?'wd_state':'wd_state_lang').select(cols).eq('user_id', uid);
+  if(WD_LL!=='en') q=q.eq('lang', WD_LL);
+  return q.maybeSingle();
+}
+function __wdStUpsert(row){
+  if(WD_LL==='en') return window.__sb.from('wd_state').upsert(row);
+  return window.__sb.from('wd_state_lang').upsert(Object.assign({lang:WD_LL}, row), {onConflict:'user_id,lang'});
+}
+/* Jadval hali yaratilmagan bo'lsa (migratsiya qo'llanmagan) — bulutsiz, faqat qurilmada ishlaymiz */
+function __wdStMissing(err){ return !!(err && (err.code==='42P01' || err.code==='PGRST205' || /does not exist|schema cache/i.test(err.message||''))); }
 function loadState(){
   try{
     const raw=localStorage.getItem(LS_KEY);
@@ -314,6 +334,7 @@ let __wdEvXP, __wdEvWords, __wdEvPerfect, __wdEvDay;
 
 window.__wdLogEvent = function(type, xpDelta, wordsDelta, payload){
   if(!window.__sb || !window.__sbUser) return; // ulanish yo'q — jim o'tkazib yuboramiz
+  if(WD_LL!=='en') return; // wd_events — ingliz tili jurnali (haftalik hisobot, XP tiklash); boshqa tillar unga aralashmaydi
   try{
     window.__sb.from('wd_events').insert({
       user_id: window.__sbUser.id,
@@ -519,9 +540,8 @@ window.__wdSignIn=async function(email,password){
    Bulutda progress yo'q bo'lsa — hisob toza (0'dan) boshlanadi. */
 async function __wdForceRestoreForUser(){
   try{
-    const { data, error } = await window.__sb.from('wd_state')
-      .select('state').eq('user_id', window.__sbUser.id).maybeSingle();
-    if(error) return false;
+    const { data, error } = await __wdStSelect('state', window.__sbUser.id);
+    if(error && !__wdStMissing(error)) return false;
     __wdRestoredFor = window.__sbUser.id;
     try{ localStorage.setItem(LS_OWNER, __wdOwnerTag(window.__sbUser)); }catch(e){}
     if(data && data.state){
@@ -540,7 +560,7 @@ window.__wdSignOut=async function(){
   try{ await window.__sb.auth.signOut(); }catch(e){}
   // Chiqganda mahalliy nusxa ham tozalanadi — mehmon toza holatda boshlaydi.
   // (Progress bulutda saqlangan, qayta kirsa qaytadi.)
-  try{ localStorage.removeItem(LS_KEY); }catch(e){}
+  try{ localStorage.removeItem('worddrop_state_v1'); localStorage.removeItem('worddrop_state_fr_v1'); }catch(e){}
   // Onboarding local flag'larini tozalash — chiqqan foydalanuvchi
   // yangi mehmon rejim uchun toza holatda bo'lishi kerak
   try{
@@ -607,7 +627,7 @@ let __wdCloudTimer=null, __wdCloudBusy=false;
    o'sha hisob uchun tiklash tugamaguncha bulutga HECH NARSA yozilmaydi (aks holda mehmonning
    bo'sh holati hisobning progressi ustidan yozilib ketardi — 2026-12 dagi progress yo'qolishi sababi). */
 let __wdRestoredFor=null, __wdRestoring=null;
-const LS_OWNER='worddrop_state_owner';
+const LS_OWNER=(WD_LL==='en')?'worddrop_state_owner':('worddrop_state_owner_'+WD_LL);
 /* Mahalliy nusxa egasi: hisob ID; mehmon (anonim) bo'lsa 'anon:' bilan — mehmon progressi kirgan hisobga o'tishi mumkin */
 function __wdOwnerTag(u){ return u ? ((u.is_anonymous?'anon:':'')+u.id) : ''; }
 function __wdIsForeign(owner, uid){ return !!(owner && owner!==uid && owner.indexOf('anon:')!==0); }
@@ -627,7 +647,7 @@ window.__wdCloudSync=function(immediate){
       const st=__wdCurrentStateObj();
       const owner=localStorage.getItem(LS_OWNER);
       if(st && (!owner || owner===window.__sbUser.id || owner===__wdOwnerTag(window.__sbUser))){
-        await window.__sb.from('wd_state').upsert({
+        await __wdStUpsert({
           user_id: window.__sbUser.id,
           state: st,
           saved_at: st.savedAt || Date.now(),
@@ -640,6 +660,18 @@ window.__wdCloudSync=function(immediate){
   clearTimeout(__wdCloudTimer);
   if(immediate) doIt(); else __wdCloudTimer=setTimeout(doIt, 2500);
 };
+/* Til almashtirishdan oldin: holatni darhol diskka va bulutga yozish (va'da qaytaradi) */
+window.__wdFlushStateNow=function(){ try{ if(__wdSaveTimer){ clearTimeout(__wdSaveTimer); __wdSaveTimer=null; } __wdWriteState(); }catch(e){} };
+window.__wdCloudSyncNow=async function(){
+  if(!window.__sb || !window.__sbUser || __wdRestoredFor!==window.__sbUser.id) return;
+  try{
+    const st=__wdCurrentStateObj();
+    const owner=localStorage.getItem(LS_OWNER);
+    if(st && (!owner || owner===window.__sbUser.id || owner===__wdOwnerTag(window.__sbUser))){
+      await __wdStUpsert({ user_id: window.__sbUser.id, state: st, saved_at: st.savedAt || Date.now(), updated_at: new Date().toISOString() });
+    }
+  }catch(e){}
+};
 /* Kirgan hisob uchun bir marta: bulut va mahalliy nusxadan PROGRESSI KO'PROG'I tanlanadi
    (faqat vaqt bo'yicha emas). Mahalliy nusxa boshqa hisobniki bo'lsa — bulut olinadi. */
 window.__wdCloudRestore=async function(){
@@ -648,8 +680,8 @@ window.__wdCloudRestore=async function(){
   if(__wdRestoredFor===uid || __wdRestoring===uid) return;
   __wdRestoring=uid;
   try{
-    const { data, error } = await window.__sb.from('wd_state')
-      .select('state,saved_at').eq('user_id', uid).maybeSingle();
+    let { data, error } = await __wdStSelect('state,saved_at', uid);
+    if(error && __wdStMissing(error)){ error=null; data=null; window.__wdNoCloudLang=true; }
     if(error){ __wdRestoring=null; setTimeout(()=>{ if(window.__wdCloudRestore) window.__wdCloudRestore(); }, 8000); return; }
     if(!window.__sbUser || window.__sbUser.id!==uid){ __wdRestoring=null; return; }
     const local=__wdCurrentStateObj();
@@ -1087,6 +1119,12 @@ const WEEKLY_POOL = [
   {id:'w_ielts',   goal:2,   coin:160, vo:45, icon:'cap',    verb:"2 ta IELTS modulini topshiring", hook:'ielts'},
   {id:'w_new',     goal:40,  coin:140, vo:40, icon:'book',   verb:"40 ta yangi so'zni xotiraga joylang", hook:'srsnew'}
 ];
+/* Fransuz tilida: IELTS va tinglash vazifalari yo'q (hozircha), shablon o'rniga grammatika darsi */
+if(window.__wdLearnLang==='fr'){
+  const drop=new Set(['listen','ch_ielts','w_listen','w_ielts']);
+  [DAILY_POOL,DAILY_CHALLENGES,WEEKLY_POOL].forEach(arr=>{ for(let i=arr.length-1;i>=0;i--) if(drop.has(arr[i].id)) arr.splice(i,1); });
+  const pt=DAILY_POOL.find(t=>t.id==='pattern'); if(pt) pt.verb="Bitta grammatika darsini yakunlang";
+}
 /* Haftalik sandiq yo'lagi (vazifa ochkolari bo'yicha) */
 const WEEK_TIERS=[
   {vo:50,  coin:60,  label:'Bronza sandiq',  tone:'br'},
@@ -1472,7 +1510,15 @@ if('speechSynthesis' in window){
   __refreshVoices();
   speechSynthesis.onvoiceschanged = __refreshVoices; // ko'p brauzerlarda ovozlar asinxron yuklanadi
 }
+function pickFrenchVoice(){
+  if(!__ttsVoices.length) return null;
+  const preferred=[/Google fran/i,/Microsoft.*(Denise|Henri|Eloise|Vivienne)/i,/Am[ée]lie/i,/Thomas/i,/Audrey/i,/Aur[ée]lie/i];
+  const fr=__ttsVoices.filter(v=>/^fr/i.test(v.lang));
+  for(const re of preferred){ const v=fr.find(v=>re.test(v.name)); if(v) return v; }
+  return fr.find(v=>v.lang==='fr-FR') || fr[0] || null;
+}
 function pickEnglishVoice(){
+  if(window.__wdLearnLang==='fr') return pickFrenchVoice();
   if(!__ttsVoices.length) return null;
   const preferred=[/Google US English/i,/Microsoft.*Aria/i,/Microsoft.*Guy/i,/Samantha/i,/Daniel/i,/Alex/i];
   for(const re of preferred){ const v=__ttsVoices.find(v=>re.test(v.name)); if(v) return v; }
@@ -1486,7 +1532,8 @@ function speakNative(term){
   const u=new SpeechSynthesisUtterance(term);
   const v=pickEnglishVoice();
   if(v) u.voice=v;
-  u.lang='en-US'; u.rate=0.86; u.pitch=1; u.volume=1;
+  if(window.__wdLearnLang==='fr'){ u.lang='fr-FR'; u.rate=0.82; } else { u.lang='en-US'; u.rate=0.86; }
+  u.pitch=1; u.volume=1;
   u.onerror=()=>{};
   speechSynthesis.speak(u);
 }
@@ -1495,7 +1542,7 @@ window.__wdSpeakNative=speakNative;
    qisqa so'zlar tizim ovozida — bepul kvotani behuda sarflamaslik uchun. */
 function speak(term){
   const txt=String(term||'').trim();
-  if(typeof window.__wdServerSpeak==='function' && txt.length>=40){
+  if(typeof window.__wdServerSpeak==='function' && txt.length>=40 && window.__wdLearnLang!=='fr'){
     window.__wdServerSpeak(txt).then(ok=>{ if(!ok) speakNative(txt); });
     return;
   }
@@ -2647,7 +2694,7 @@ function closeSheet(){
     const w = document.createElement('div'); w.className = 'drop-welcome';
     w.innerHTML = '<div class="drop-welcome-av">'+dropSVG('happy')+'</div><h3></h3><p></p><div class="drop-sugg"></div>';
     w.querySelector('h3').textContent = nm ? ('Salom, ' + nm + '!') : 'Salom!';
-    w.querySelector('p').textContent = "Men Drop AI — WordDrop'dagi yordamchingizman. Ilova, ingliz tilini o\u2018rganish yoki motivatsiya haqida so\u2018rang.";
+    w.querySelector('p').textContent = "Men Drop AI — WordDrop'dagi yordamchingizman. Ilova, "+(window.__wdLearnLang==='fr'?'fransuz':'ingliz')+" tilini o\u2018rganish yoki motivatsiya haqida so\u2018rang.";
     const g = w.querySelector('.drop-sugg');
     if(remaining() <= 0){ g.remove(); list.appendChild(w); return; }
     QUICK_ACTIONS.forEach(qa=>{
