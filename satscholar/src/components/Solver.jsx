@@ -1,7 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
 import SolveGraph, { Tex } from './SolveGraph.jsx';
-import Keypad from './Keypad.jsx';
-const touchUI = () => { try { return window.matchMedia('(pointer:coarse)').matches || window.innerWidth < 820; } catch (e) { return false; } };
 import { askMentor, MENTOR } from '../lib/mentor.js';
 import { loadCore } from '../lib/core.js';
 import { richText } from '../lib/mdtext.js';
@@ -19,19 +17,40 @@ const loadHist = () => { try { return JSON.parse(localStorage.getItem(HKEY) || '
 const saveHist = (h) => { try { localStorage.setItem(HKEY, JSON.stringify(h.slice(0, 8))); } catch (e) { /* xotira yopiq */ } };
 const plainTex = (t) => String(t || '').replace(/\\frac\{([^{}]*)\}\{([^{}]*)\}/g, '$1/$2').replace(/\\sqrt\{([^{}]*)\}/g, '√$1').replace(/\\left|\\right|\\,/g, '').replace(/\\pi/g, 'π').replace(/[{}\\]/g, '');
 
-function MathField({ value, onInput, onEnter, onFocus, WDCalc, label }) {
+// MathLive klaviaturasi: qatlamlar telefon kengligiga sig'adi (qatorda 9 tugma) va SAT'ga moslangan.
+// Standart «∞≠∈» qatlami 12+ tugmali bo'lgani uchun telefonda siqilardi — u o'rniga «f(x)».
+const KC = (latex, extra) => ({ latex, ...extra });
+const FN = (n) => ({ label: n, insert: `\\${n}\\left(#0\\right)`, class: 'small' });
+const ML_LAYOUTS = [
+  { label: '123', tooltip: 'Raqamlar', rows: [
+    [KC('x'), KC('y'), '[7]', '[8]', '[9]', KC('\\frac{#@}{#?}'), KC('#@^{2}'), KC('#@^{#?}'), '[backspace]'],
+    ['[(]', '[)]', '[4]', '[5]', '[6]', '[*]', KC('\\sqrt{#0}'), KC('\\left|#0\\right|'), '[left]'],
+    [KC('<'), KC('>'), '[1]', '[2]', '[3]', '[-]', KC('\\le'), KC('\\ge'), '[right]'],
+    [KC('\\pi'), { label: ',', insert: ',' }, '[0]', '[.]', '[=]', '[+]', { label: ';', insert: ';' }, { label: '%', insert: '\\%' }, '[return]'],
+  ] },
+  { label: 'f(x)', tooltip: 'Funksiyalar', rows: [
+    [FN('sin'), FN('cos'), FN('tan'), KC('\\theta'), FN('ln'), FN('log'), KC('e^{#?}'), KC('\\sqrt[#?]{#0}'), '[backspace]'],
+    [KC('a'), KC('b'), KC('c'), KC('t'), KC('#@!'), KC('\\ne'), KC('\\left[#0\\right]'), KC('\\div'), '[left]'],
+    [KC('m'), KC('n'), KC('k'), KC('r'), KC('h'), KC('#@^{3}'), KC('\\sqrt[3]{#0}'), KC('\\infty'), '[right]'],
+  ] },
+  'alphabetic',
+];
+let mlReady = false;
+function setupKeyboard() {
+  if (mlReady || !window.mathVirtualKeyboard) return; mlReady = true;
+  try { window.mathVirtualKeyboard.layouts = ML_LAYOUTS; } catch (e) { /* eski MathLive: standart qatlamlar qoladi */ }
+}
+function MathField({ value, onInput, onEnter, WDCalc, label }) {
   const host = useRef(null), mf = useRef(null), cur = useRef(value), cb = useRef({ onInput, onEnter }); const [fallback, setFallback] = useState(false);
-  cur.current = value; cb.current = { onInput, onEnter, onFocus };   // tinglovchilar har doim eng so'nggi holatni ko'radi
+  cur.current = value; cb.current = { onInput, onEnter };   // tinglovchilar har doim eng so'nggi holatni ko'radi
   useEffect(() => {
     let alive = true;
     WDCalc.loadMathLive().then(() => {
       if (!alive || !host.current) return;
+      setupKeyboard();
       const el = document.createElement('math-field');
       el.setAttribute('aria-label', label || 'Ifoda');
-      // MathLive'ning umumiy klaviaturasi o'rniga o'zimizning SAT klaviaturasi (Keypad.jsx)
-      try { el.mathVirtualKeyboardPolicy = 'manual'; el.smartFence = true; el.defaultMode = 'math'; el.menuItems = []; el.placeholder = '\\text{masalan: } 2x+3=7'; } catch (e) { /* eski MathLive */ }
-      try { if (window.mathVirtualKeyboard) window.mathVirtualKeyboard.hide(); } catch (e) { /* yo'q */ }
-      el.addEventListener('focusin', () => { try { window.mathVirtualKeyboard && window.mathVirtualKeyboard.hide(); } catch (e) { /* yo'q */ } cb.current.onFocus && cb.current.onFocus(el); });
+      try { el.mathVirtualKeyboardPolicy = 'auto'; el.smartFence = true; el.defaultMode = 'math'; } catch (e) { /* eski MathLive */ }
       el.value = cur.current || '';
       el.addEventListener('input', () => { cur.current = el.value; cb.current.onInput(el.value); });
       el.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); cb.current.onEnter(); } });
@@ -113,8 +132,6 @@ export default function Solver({ WDCalc, WD, onOpenGraph, initial }) {
   const [mi, setMi] = useState(0), [gi, setGi] = useState(0);
   const [hist, setHist] = useState(loadHist());
   const [copied, setCopied] = useState(false);
-  const [kp, setKp] = useState(false); const active = useRef(null);
-  const focusField = (el) => { active.current = el; if (touchUI()) { setKp(true); setTimeout(() => { try { el.scrollIntoView({ block: 'center', behavior: 'smooth' }); } catch (e) { /* eski brauzer */ } }, 60); } };
   const plainOf = (ls) => ls.map((l) => (l.includes('\\') || l.includes('{') ? WDCalc.latexToPlain(l) : l)).map((s) => s.trim()).filter(Boolean).join('; ');
   const run = (ls = linesRef.current, md = mode) => {
     const src = plainOf(ls); if (!src) { setRes(null); return; }
@@ -144,8 +161,7 @@ export default function Solver({ WDCalc, WD, onOpenGraph, initial }) {
   const badge = !res?.ok ? null : res.approx ? ['warn', 'Taqribiy javob'] : res.check == null || !(res.check.rows || []).length ? null : res.check.ok ? ['ok', 'Tekshirildi'] : ['bad', "Tekshiruvdan o'tmadi"];
 
   return (
-    <div class={'sx' + (kp && cat === 'alg' ? ' kp-on' : '')}>
-      {kp && cat === 'alg' && <Keypad field={() => active.current || document.querySelector('.sx-mf math-field')} onGo={() => run()} onHide={() => { setKp(false); try { document.activeElement && document.activeElement.blur(); } catch (e) { /* yo'q */ } }} />}
+    <div class="sx">
       <div class="sx-main">
         <section class="card sx-in" aria-label="Masala">
           <div class="sx-cats" role="tablist" aria-label="Bo'lim">
@@ -156,7 +172,7 @@ export default function Solver({ WDCalc, WD, onOpenGraph, initial }) {
               <div class="sx-lines">
                 {lines.map((l, i) => (
                   <div class="sx-line">
-                    <MathField WDCalc={WDCalc} value={l} onFocus={focusField} label={lines.length > 1 ? `${i + 1}-tenglama` : 'Tenglama yoki ifoda'} onInput={(v) => { const n = linesRef.current.slice(); n[i] = v; setLines(n); }} onEnter={() => run()} />
+                    <MathField WDCalc={WDCalc} value={l} label={lines.length > 1 ? `${i + 1}-tenglama` : 'Tenglama yoki ifoda'} onInput={(v) => { const n = linesRef.current.slice(); n[i] = v; setLines(n); }} onEnter={() => run()} />
                     {lines.length > 1 && <button class="sx-x" aria-label={`${i + 1}-qatorni olib tashlash`} onClick={() => { const n = lines.filter((_, j) => j !== i); setLines(n); }}>×</button>}
                   </div>
                 ))}
@@ -164,7 +180,6 @@ export default function Solver({ WDCalc, WD, onOpenGraph, initial }) {
               <div class="sx-acts">
                 <button class="btn btn-primary sx-go" onClick={() => run()}>Yechish</button>
                 {lines.length < 3 && <button class="btn btn-ghost" onClick={() => setLines([...lines, ''])}>+ Tenglama</button>}
-                <button class={'btn btn-ghost sx-kbb' + (kp ? ' on' : '')} aria-pressed={kp} aria-label="Matematik klaviatura" onClick={() => { const on = !kp; setKp(on); if (on) { const f = active.current || document.querySelector('.sx-mf math-field'); active.current = f; try { f && f.focus({ preventScroll: true }); } catch (e) { /* yo'q */ } } }}><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="6" width="19" height="12" rx="2.5" /><path d="M6.5 10h.01M10 10h.01M14 10h.01M17.5 10h.01M8 14h8" /></svg></button>
                 <div class="sx-modes" role="group" aria-label="Ifoda bilan nima qilish">
                   {MODES.map(([k, l]) => <button class={mode === k ? 'on' : ''} aria-pressed={mode === k} onClick={() => { setMode(k); run(lines, k); }}>{l}</button>)}
                 </div>

@@ -860,29 +860,5 @@ body .cw{background-image:linear-gradient(rgba(91,61,245,.15) 1px,transparent 1p
 .sx-whyt p+p,.sx-whyt ol,.sx-whyt ul{margin-top:8px}
 .sx-whye{margin-top:8px;font-size:14px;color:#A3262C}
 .fb-cwa{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.fb-cwa .btn{margin:0}
-
-/* ── yechuvchi klaviaturasi (kp-) ── */
-.sx-mf math-field::part(virtual-keyboard-toggle){display:none}
-.sx-kbb{width:48px;padding:0}.sx-kbb svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.sx-kbb.on{background:var(--b1);color:var(--b7)}
-.sx.kp-on{padding-bottom:300px}
-.kp{position:fixed;left:0;right:0;bottom:0;z-index:55;background:#EEECF7;border-top:1.5px solid var(--black);padding:6px 6px calc(8px + env(safe-area-inset-bottom));user-select:none;-webkit-user-select:none;touch-action:manipulation}
-@media(min-width:900px){.kp{left:50%;right:auto;bottom:16px;width:640px;transform:translateX(-50%);border:1.5px solid var(--black);border-radius:18px;box-shadow:4px 4px 0 var(--black)}}
-.kp-top{display:flex;align-items:center;gap:4px;margin-bottom:6px}
-.kp-top button{min-height:36px;padding:0 14px;border:none;border-radius:9px;background:transparent;font:700 14px/1 var(--font);color:var(--i5);cursor:pointer}
-.kp-top button.on{background:#fff;color:var(--i9);box-shadow:0 1px 0 rgba(21,19,31,.18)}
-.kp-top .kp-hide{margin-left:auto;width:44px;padding:0;display:grid;place-items:center}
-.kp-top .kp-hide svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.kp-grid{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:5px}
-.kp-grid.abc{grid-template-columns:repeat(10,minmax(0,1fr))}
-.kp-k{height:46px;min-width:0;margin:0;padding:0 2px;border:none;border-radius:10px;background:#fff;color:var(--i9);box-shadow:0 1px 0 rgba(21,19,31,.22);display:flex;align-items:center;justify-content:center;font:500 18px/1 var(--font);cursor:pointer;overflow:hidden}
-.kp-k .katex{font-size:17px}
-.kp-k.d{font-size:20px;font-weight:600}
-.kp-k.f{font-size:14px;font-weight:600}
-.kp-k.o{background:var(--b1);color:var(--b7);font-size:22px;font-weight:600}
-@media(pointer:coarse){.sx-kbb{display:none}}
-.kp-k.n{background:#D9D5EA}
-.kp-k.go{background:var(--b6);color:#fff}
-.kp-k svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.kp-k:active{transform:translateY(1px);box-shadow:none}
-@media(max-width:360px){.kp-k{height:42px;font-size:16px}.kp-k .katex{font-size:15px}}
+/* MathLive klaviaturasi — sayt palitrasida */
+body{--keyboard-accent-color:#5B3DF5;--keycap-secondary-background:#ECE8FF;--keycap-secondary-text:#4327D8;--keyboard-toolbar-text-active:#5B3DF5}

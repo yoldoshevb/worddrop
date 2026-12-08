@@ -200,7 +200,7 @@ Boshqa tomon hududida o'zgarish kerak bo'lsa — avval Bexruz orqali kelishiladi
 - satcalc: `graph()` da nuqta yozuvlarini o'chirish (`labels:false`) — WordDrop'ga ta'siri yo'q.
 - Sinov: `scripts/qa/solve_test.mjs` — tasodifiy masalalar (standart 2921 ta; `N=1500` bilan 10 mingdan ortiq, turli `SEED`) — hammasi to'g'ri. audit JAMI 0 (yechilgan holatlar ham ro'yxatda); boshqa sahifalar o'lchami o'zgarmagan (geometriya solishtiruvi).
 
-## 2026-12-08 (5) — Yechuvchi: o'zimizning SAT klaviaturasi
-- Sabab: telefonda MathLive'ning umumiy klaviaturasi chiqardi (∀, ∃, integral, lim; sayt stillari bilan siqilgan).
-- `Keypad.jsx`: 123 / f(x) / abc qatlamlari — raqamlar, x, y, daraja, kasr, ildiz, modul, ≤ ≥, π, %, «;» (sistema), funksiyalar; Enter — «Yechish». Sayt palitrasida; telefonda pastda to'liq kenglikda, kompyuterda tugma bilan ochiladigan suzuvchi panel.
-- MathLive klaviaturasi o'chirildi (`mathVirtualKeyboardPolicy = 'manual'`, toggle yashirilgan); maydonga bosilganda u klaviatura ustiga suriladi. audit JAMI 0.
+## 2026-12-08 (5) — Yechuvchi: MathLive klaviaturasi tuzatildi
+- Muammo: telefonda MathLive'ning standart «∞≠∈» qatlami (qatorda 12+ tugma, ∀ ∃ ∈ ∪ lim ∫) siqilib qolardi.
+- Avval xato yo'l tutildi: klaviatura o'zimiznikiga almashtirildi (1803ab2). Egasi tuzatishni so'ragan edi — o'sha commit bekor qilindi, MathLive klaviaturasi qaytarildi.
+- Tuzatish: `mathVirtualKeyboard.layouts` — «123» (raqamlar, x, y, kasr, daraja, ildiz, modul, ≤ ≥, π, «;», %), «f(x)» (sin, cos, tan, θ, ln, log, eˣ, ⁿ√, n!, ≠, ∞) va standart «abc»; har qatorda 9 ta tugma, 360px da ham sig'adi. Urg'u rangi sayt palitrasida. audit JAMI 0.
