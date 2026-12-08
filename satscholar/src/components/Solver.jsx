@@ -148,7 +148,9 @@ export default function Solver({ WDCalc, WD, onOpenGraph, initial }) {
   const [mi, setMi] = useState(0), [gi, setGi] = useState(0);
   const [hist, setHist] = useState(loadHist());
   const [copied, setCopied] = useState(false);
-  const plainOf = (ls) => ls.map((l) => (l.includes('\\') || l.includes('{') ? WDCalc.latexToPlain(l) : l)).map((s) => s.trim()).filter(Boolean).join('; ');
+  // MathLive «|» larni \\left| ... \\right| juftiga noto'g'ri bog'lashi mumkin: hammasini oddiy «|» ga keltirib, juftlashni tahlilchiga qoldiramiz
+  const bars = (l) => String(l).replace(/\\(left|right|middle|bigl|bigr|Bigl|Bigr)\s*(\\vert|\\lvert|\\rvert|\\mid|\|)/g, '\\vert ').replace(/\\(lvert|rvert|mid)\b/g, '\\vert ');
+  const plainOf = (ls) => ls.map((l) => (l.includes('\\') || l.includes('{') ? WDCalc.latexToPlain(bars(l)) : l)).map((s) => s.trim()).filter(Boolean).join('; ');
   const run = (ls = linesRef.current, md = mode) => {
     const src = plainOf(ls); if (!src) { setRes(null); return; }
     const r = WD.solve(src, md === 'auto' ? {} : { mode: md }); setRes(r); setMi(0); setGi(0);

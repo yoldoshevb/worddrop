@@ -77,6 +77,16 @@ for (let i = 0; i < N / 2; i++) {
   const src = `(${ri(-9, 9)}${sgn(ri(1, 9))})*${ri(1, 6)}^${ri(0, 3)}-${ri(1, 30)}/${ri(1, 9)}`; const r = solve(src);
   expect('arifmetika', src, r.ok && near(r.answer.values[0].v, evalAst(parse(src))), r);
 }
+// 11b) kompleks sonlar: (a+bi)(c+di) va (a+bi)/(c+di) — natija a+bi ko'rinishida tekshiriladi
+const cval = (t) => { const m = t.replace(/\\frac\{(-?\d+)\}\{(\d+)\}/g, '($1/$2)').replace(/\s/g, ''); let re = 0, im = 0; const parts = m.match(/[+-]?[^+-]+/g) || []; for (const p of parts) { if (p.endsWith('i')) { const k = p.slice(0, -1); im += k === '' || k === '+' ? 1 : k === '-' ? -1 : Function('return ' + k)(); } else re += Function('return ' + p)(); } return [re, im]; };
+for (let i = 0; i < N / 2; i++) {
+  const a = ri(-6, 6), b = nz(-6, 6), c = ri(-6, 6), d = nz(-6, 6); const div = rnd() < 0.5;
+  const src = `(${a}${sgn(b)}i)${div ? '/' : ''}(${c}${sgn(d)}i)`; const r = solve(src);
+  const den = c * c + d * d; const exp = div ? [(a * c + b * d) / den, (b * c - a * d) / den] : [a * c - b * d, a * d + b * c];
+  let ok = false; try { const [re, im] = cval(r.answer.tex); ok = near(re, exp[0]) && near(im, exp[1]); } catch (e) { ok = false; }
+  expect('kompleks', src, r.ok && ok, r);
+}
+for (const [src, ttl] of [['|z-1|+|z-i|=3', 'Ellips'], ['|z-1|=2', 'Aylana'], ['|z-2i|=|z+1|', "To'g'ri chiziq"], ['|z|+|z-3|=2', "Yechim yo'q"], ['z^2+4=0', 'Kvadrat tenglama (kompleks)']]) { const r = solve(src); expect('kompleks-tenglama', src, r.ok && r.title === ttl, r); }
 // 12) masala turlari: barcha standart qiymatlar
 for (const g of Object.values(WORD)) for (const it of g.items) { const r = solve('', { word: it.id, data: Object.fromEntries(it.fields.map((f) => [f.k, f.v])) }); expect('masala', it.id, r.ok && (!r.check || r.check.ok), r); }
 // har natijada grafik bo'lishi shart

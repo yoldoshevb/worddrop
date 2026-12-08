@@ -10,6 +10,7 @@ import { standardLin, solveLinSystem, solveSubstSystem } from './sys.mjs';
 import { solveExpr } from './expr.mjs';
 import { analyzeFunction, setSolver } from './func.mjs';
 import { WORD, solveWord, UNITS, UNIT_NAMES } from './word.mjs';
+import { complexArith, complexEquation, cTex } from './complex.mjs';
 
 const pickVar = (vs) => (vs.includes('x') ? 'x' : vs.length ? vs.sort()[0] : 'x');
 const fnSrc = (a) => plain(a);
@@ -92,6 +93,24 @@ function splitStatements(s) {
 /* ═════════ tenglama ═════════ */
 function solveEquationTop(L0, R0, opt) {
   const vs = [...new Set([...varsOf(L0), ...varsOf(R0)])];
+  if (vs.includes('z') && vs.every((v) => v === 'z' || v === 'i') && (vs.includes('i') || has(L0, (n) => n.t === 'fn' && n.f === 'abs') || has(R0, (n) => n.t === 'fn' && n.f === 'abs'))) {
+    const r = complexEquation(L0, R0);
+    if (r && r.ok) return r;
+    if (r && r.system) {
+      const [re, im] = r.system; const lins = [standardLin(re, num(0)), standardLin(im, num(0))];
+      let sr = lins.every(Boolean) ? solveLinSystem(lins, ['x', 'y']) : solveSubstSystem([{ lhs: re, rhs: num(0) }, { lhs: im, rhs: num(0) }], ['x', 'y'], solveEq1);
+      if (!sr) return { ok: false, error: 'Bu kompleks tenglama turi hozircha qo\'llab-quvvatlanmaydi' };
+      const sol = sr.sol || []; const m0 = sr.methods[0];
+      const steps = [...r.steps, ...(m0 ? m0.steps.slice(1) : [])];
+      const zs = sol.map((p) => cTex(valNum(p.x) === 0 ? Q.of(0) : p.x instanceof Q ? p.x : Q.of(valNum(p.x)), p.y instanceof Q ? p.y : Q.of(valNum(p.y))));
+      if (zs.length) steps.push(step('Javob', zs.map((z) => `z = ${z}`).join(',\\; ')));
+      const pts = sol.map((p, i) => ({ x: valNum(p.x), y: valNum(p.y), label: sol.length > 1 ? `z${i + 1}` : 'z', vec: true }));
+      const span = Math.max(4, ...pts.map((p) => Math.max(Math.abs(p.x), Math.abs(p.y)) * 2.8));
+      return { ok: true, kind: 'complex-eq', title: 'Kompleks tenglama', input: `${tex(L0)} = ${tex(R0)}`, answer: { tex: sr.none ? "\\text{Yechim yo'q}" : sr.all ? "\\text{Cheksiz ko'p yechim}" : zs.map((z) => `z = ${z}`).join(',\\quad ') },
+        methods: [{ name: "Haqiqiy va mavhum qismlar", steps }], check: null, forms: [], props: [],
+        graphs: pts.length ? [{ kind: 'plot', exprs: pts.map((p) => ({ src: `(0,0),(${p.x},${p.y})`, col: COL.a, join: true })), points: pts, extra: [], bounds: { xmin: -span / 2, xmax: span / 2, ymin: -span * 0.36, ymax: span * 0.36 }, caption: "Yechim kompleks tekislikda: gorizontal o'q — haqiqiy qism, vertikal — mavhum qism." }] : [] };
+    }
+  }
   // y = f(x) yoki f(x) = y — funksiya tahlili
   if (vs.length === 2 && vs.includes('y') && vs.includes('x')) {
     const Ls = simplify(L0), Rs = simplify(R0);
@@ -106,6 +125,7 @@ function solveEquationTop(L0, R0, opt) {
     return { ok: true, kind: 'numeric-eq', title: 'Tenglikni tekshirish', input: `${tex(L0)} = ${tex(R0)}`, answer: { tex: ok ? '\\text{To\'g\'ri}' : '\\text{Noto\'g\'ri}' }, methods: [{ name: 'Hisoblash', steps: [step('Chap tomon', `${tex(L0)} = ${niceNum(a)}`), step("O'ng tomon", `${tex(R0)} = ${niceNum(b)}`)] }], graphs: [numBars([['Chap', a], ["O'ng", b]])] };
   }
   const r = solveEq1(L0, R0, x);
+  if (x === 'z' && !(r.roots || []).length && r.poly && r.poly.deg === 2) { const c = complexEquation(L0, R0); if (c && c.ok) return c; }
   let roots = r.roots || []; const checkRows = []; const dropped = [];
   roots.forEach((v) => { const c = checkRoot(L0, R0, x, v); checkRows.push({ tex: `${x} = ${valTex(v)}: \\quad ${niceNum(c.a)} ${c.ok ? '=' : '\\ne'} ${niceNum(c.b)}`, ok: c.ok }); if (!c.ok) dropped.push(v); });
   if (dropped.length && r.needCheck) {
@@ -121,6 +141,8 @@ function solveEquationTop(L0, R0, opt) {
     const a = r.poly.coef(2), b = r.poly.coef(1), c = r.poly.coef(0); const h = b.neg().div(a.mul(2)), k = r.poly.evalQ(h);
     props.push({ label: 'Diskriminant', tex: `D = ${valTex(b.mul(b).sub(a.mul(c).mul(4)))}` });
     props.push({ label: 'Parabola uchi', tex: `(${valTex(h)};\\ ${valTex(k)})` });
+    const Dq = b.mul(b).sub(a.mul(c).mul(4));
+    if (Dq.sign() < 0) { const im = Surd.from(0, Q.of(1).div(a.mul(2)).abs(), Dq.neg()); const imT = im ? im.tex() : niceNum(Math.sqrt(-Dq.v) / Math.abs(2 * a.v)); const re = valTex(h); props.push({ label: 'Kompleks ildizlar', tex: `${x}_{1,2} = ${h.isZero() ? '' : re}\\pm ${imT === '1' ? '' : imT}i` }); }
     if (roots.length === 2) { props.push({ label: "Ildizlar yig'indisi (Viyet)", tex: `${x}_1 + ${x}_2 = -\\frac{b}{a} = ${valTex(b.neg().div(a))}` }); props.push({ label: "Ildizlar ko'paytmasi (Viyet)", tex: `${x}_1 ${x}_2 = \\frac{c}{a} = ${valTex(c.div(a))}` }); }
     extra.xs = [h.v]; extra.ys = [k.v]; extra.points = [{ x: h.v, y: k.v, label: 'uchi' }];
   }
@@ -216,6 +238,7 @@ function solveSystem(parts) {
 /* ═════════ ifoda (tenglik belgisisiz) ═════════ */
 function solveExprTop(e, opt) {
   const vs = [...varsOf(e)];
+  if (vs.length === 1 && vs[0] === 'i') { const r = complexArith(e); if (r) return r; }
   if (vs.length === 1 && !opt.mode) {
     // f(x) — funksiya tahlili + soddalashtirish
     return analyzeFunction(e, vs[0], { withExpr: true });

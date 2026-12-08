@@ -210,3 +210,12 @@ Boshqa tomon hududida o'zgarish kerak bo'lsa — avval Bexruz orqali kelishiladi
 - Tuzatish: `body{--keycap-width:min(58px, calc((100vw - 6px)/10))}` — cqw'siz; `--keycap-height` 48px (360px dan torda 44px).
 - 4 qatlam: 123, f(x), abc, αβγ (yunon harflari, ±, ≈, °, ∠, ∥, ⊥, kesma, vektor, ∈ ∪ ∩ ∅, ⇒, indeks, qavslar, $, :). Har qator 10 birlik (amal tugmalari 2 birlik) — ekran chetigacha teng to'ladi.
 - Virtual ⏎ masalani yechadi (`insertLineBreak`). cqw o'chirilgan holatda sinaldi: 360 va 412px da barcha tugmalar bir xil kenglikda. audit JAMI 0.
+
+## 2026-12-08 (7) — Yechuvchi: modul belgilari va kompleks sonlar
+- `|z−1|+|z−i|=3` «Kutilmagan belgi» bergan edi: MathLive klaviaturadan yozilgan «|» larni `\left| … \right|` ga noto'g'ri juftlaydi, `latexToPlain` esa ularni `abs(`/`)` qiladi. Endi barcha variantlar (`\left|`, `\right|`, `\middle|`, `\vert`, `\lvert`, `\rvert`, `\mid`) oddiy «|» ga keltiriladi, juftlashni yechuvchi tahlilchisi qiladi.
+- Yangi `sat-core/src/solve/complex.mjs` (i — mavhum birlik, z — kompleks o'zgaruvchi):
+  - hisoblash: ko'paytirish, i darajalari, bo'lishda qo'shma songa ko'paytirish; modul, argument, qo'shma son; kompleks tekislikdagi vektor;
+  - z li tenglamalar: chiziqli va kompleks koeffitsiyentli — Re = 0, Im = 0 sistemasi; kvadrat — kompleks ildizlar;
+  - modulli tenglamalar — geometrik o'rin: |z−a| = r aylana, |z−a| = |z−b| o'rta perpendikulyar, |z−a|+|z−b| = 2a ellips (fokuslar, yarim o'qlar aniq), kesma yoki yechim yo'q; har biri kompleks tekislikda chiziladi.
+- Haqiqiy koeffitsiyentli kvadrat tenglamada D < 0 bo'lsa, xossalarda kompleks ildizlar ham ko'rsatiladi.
+- Avtotest: 3126/3126 (kompleks hisoblar va geometrik o'rinlar qo'shildi). audit JAMI 0.
