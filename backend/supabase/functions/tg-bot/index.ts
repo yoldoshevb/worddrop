@@ -1184,6 +1184,7 @@ async function tgLogin(body: any) {
       (kimdir begona havolani yuborgan bo'lsa, u raqamni bilmaydi).
    3) Sayt tgw_poll bilan kutadi; tasdiqlangach bir marta token_hash oladi. */
 const TGW_TTL = 10 * 60_000;
+const TGW_REISSUE = 2 * 60_000;   // tasdiqlangan so'rov uchun takroriy tekshiruv oynasi
 const tgwFresh = (row: any) => row && Date.now() - Date.parse(row.created_at) < TGW_TTL;
 async function tgwStart(req: Request, body: any) {
   await db.from("wd_tg_web_login").delete().lt("created_at", new Date(Date.now() - 3600_000).toISOString());
@@ -1207,9 +1208,25 @@ async function tgwPoll(body: any) {
   if (!/^[A-Za-z0-9_-]{20,40}$/.test(token)) return json({ status: "expired" });
   const { data: row } = await db.from("wd_tg_web_login").select("*").eq("token", token).maybeSingle();
   if (!row || (!tgwFresh(row) && row.status !== "used")) return json({ status: "expired" });
+  // Takroriy so'rov (brauzer qaytganda ikkinchi tekshiruv, javob yo'qolishi, sahifa qayta yuklanishi):
+  // ishlatilganidan keyin TGW_REISSUE ichida xuddi shu token egasiga kirish havolasi yana beriladi.
+  // Token — 24 baytli maxfiy qiymat, faqat so'rovni boshlagan brauzerda bor; havola esa bir martalik.
+  if (row.status === "used") {
+    if (!row.used_at || Date.now() - Date.parse(row.used_at) > TGW_REISSUE || !row.tg_id) return json({ status: "used" });
+    if (await blockedTelegram(Number(row.tg_id))) return json({ status: "blocked", code: "WD_BLOCKED", error: "Bu hisob bilan hozir WordDrop’ga kirish imkoni yo‘q." }, 403);
+    const again = await sessionForTg({ id: Number(row.tg_id), ...(row.tg_user || {}) });
+    return again ? json({ status: "ok", ...again }) : json({ status: "error", error: "Kirish havolasi yaratilmadi" }, 500);
+  }
   if (row.status !== "approved") return json({ status: row.status });
   const { data: took } = await db.from("wd_tg_web_login").update({ status: "used", used_at: new Date().toISOString() }).eq("token", token).eq("status", "approved").select("tg_id, tg_user").maybeSingle();
-  if (!took) return json({ status: "used" });
+  if (!took) {
+    // parallel so'rov birinchi bo'lib «used» qildi — bir lahzadan keyin qayta ishlatish oynasidan o'tamiz
+    const { data: r2 } = await db.from("wd_tg_web_login").select("tg_id, tg_user, used_at").eq("token", token).maybeSingle();
+    if (!r2?.tg_id) return json({ status: "used" });
+    if (await blockedTelegram(Number(r2.tg_id))) return json({ status: "blocked", code: "WD_BLOCKED", error: "Bu hisob bilan hozir WordDrop’ga kirish imkoni yo‘q." }, 403);
+    const again = await sessionForTg({ id: Number(r2.tg_id), ...(r2.tg_user || {}) });
+    return again ? json({ status: "ok", ...again }) : json({ status: "error", error: "Kirish havolasi yaratilmadi" }, 500);
+  }
   if (await blockedTelegram(Number(took.tg_id))) return json({ status: "blocked", code: "WD_BLOCKED", error: "Bu hisob bilan hozir WordDrop’ga kirish imkoni yo‘q." }, 403);
   const r = await sessionForTg({ id: Number(took.tg_id), ...(took.tg_user || {}) });
   return r ? json({ status: "ok", ...r }) : json({ status: "error", error: "Kirish havolasi yaratilmadi" }, 500);

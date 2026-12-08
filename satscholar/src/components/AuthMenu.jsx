@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'preact/hooks';
 import { sb, displayName } from '../lib/supabase.js';
+import { signOutClean } from '../lib/store.js';
 
 // Sarlavhadagi kirish holati: kirmagan bo'lsa «Kirish», kirgan bo'lsa ism va «Chiqish».
 export default function AuthMenu() {
@@ -21,8 +22,8 @@ export default function AuthMenu() {
       </button>
       {open && (
         <div class="am-menu" role="menu">
-          <a href="/app" role="menuitem">Bugungi reja</a><a href="/progress" role="menuitem">Natijalar</a>
-          <button role="menuitem" onClick={async () => { await sb().auth.signOut(); location.href = '/'; }}>Chiqish</button>
+          <a href="/profile" role="menuitem">Profil</a><a href="/app" role="menuitem">Bugungi reja</a><a href="/progress" role="menuitem">Natijalar</a>
+          <button role="menuitem" onClick={async () => { await signOutClean(); location.href = '/'; }}>Chiqish</button>
         </div>
       )}
     </div>

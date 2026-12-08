@@ -219,3 +219,13 @@ Boshqa tomon hududida o'zgarish kerak bo'lsa — avval Bexruz orqali kelishiladi
   - modulli tenglamalar — geometrik o'rin: |z−a| = r aylana, |z−a| = |z−b| o'rta perpendikulyar, |z−a|+|z−b| = 2a ellips (fokuslar, yarim o'qlar aniq), kesma yoki yechim yo'q; har biri kompleks tekislikda chiziladi.
 - Haqiqiy koeffitsiyentli kvadrat tenglamada D < 0 bo'lsa, xossalarda kompleks ildizlar ham ko'rsatiladi.
 - Avtotest: 3126/3126 (kompleks hisoblar va geometrik o'rinlar qo'shildi). audit JAMI 0.
+
+## 2026-12-08 (8) — SATScholar: kirish, parolni tiklash, profil
+- «Bu so'rov allaqachon ishlatilgan» sababi: Telegram'dan qaytilganda `visibilitychange` ikkinchi `tgw_poll` yuborardi. Server birinchisida qatorni `used` qilib, sekin `sessionForTg` ni kutayotganda ikkinchisi darhol `used` olardi va sahifa xato ko'rsatardi; birinchisining `ok` javobi e'tiborsiz qolardi. Android sahifani qayta yuklasa, so'rov umuman yo'qolardi.
+- Server (`tg-bot` `tgwPoll`): idempotent. `used` bo'lgandan keyin 2 daqiqa ichida shu token bilan kelgan so'rovga kirish havolasi qayta beriladi (bloklash tekshiruvi bilan). Parallel so'rov poygani yutqazsa ham `ok` oladi. Token maxfiy, faqat so'rovni boshlagan brauzerda bor. WordDrop'ning `tglogin` ham shundan foyda oladi.
+- Mijoz (`LoginPanel.jsx`): bir vaqtda faqat bitta tekshiruv (`flying`). Kutilayotgan so'rov `sessionStorage` (`sx-tgw`) da turadi va sahifa qayta yuklansa raqam bilan davom etadi. Sinov: 6 marta `visibilitychange` — parallel so'rovlar soni 1.
+- Email: kirish, ro'yxatdan o'tish (tasdiqlash xati → `/login?verified=1`), «Parolni unutdingizmi?» (`resetPasswordForEmail` → `/login?reset=1`, `PASSWORD_RECOVERY` → «Yangi parol»). Xatolar o'zbekcha (`authMsg`, WordDrop matnlari bilan bir xil). Mehmon profilini bog'lash (`wd_link_guest_profile`) saqlangan.
+- `/profile` (yangi): ism (tahrirlanadi), avatar, a'zolik sanasi, Pro holati (`wd_pro_status`), daraja va XP, seriya, savollar, aniqlik. Kirish usullari: Telegram, Google (ulash — `linkIdentity`), email (parolni o'zgartirish). Natijalarni bulutdan qayta yuklash, chiqish, «Barcha qurilmalardan chiqish» (`scope: global`). Menyuda «Profil».
+- `store.js`: mahalliy natijalarning egasi (`owner`). Boshqa hisob kirsa, avvalgi hisobning nusxasi tozalanadi (ular o'z bulutida). Chiqishda avval saqlanmaganlari yuboriladi, so'ng brauzerdagi nusxa tozalanadi. Bitta qurilmada ikki kishining natijalari aralashmaydi.
+- Eslatma: email havolalari ishlashi uchun Supabase Auth → Redirect URLs ro'yxatida `https://sat.worddrop.uz/**` bo'lishi kerak.
+- audit JAMI 0 (`/profile` qo'shildi); geometriya: faqat `/login` o'zgardi; 390/1440 skrinshotlar ko'rildi.

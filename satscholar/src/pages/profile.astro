@@ -1,0 +1,10 @@
+---
+import App from '../layouts/App.astro';
+import Profile from '../components/Profile.jsx';
+---
+<App title="Profil — SATScholar" active="profile">
+  <div class="pad">
+    <header class="pg-head"><h1>Profil</h1><p class="muted">Hisob, kirish usullari va natijalar.</p></header>
+    <Profile client:only="preact" />
+  </div>
+</App>

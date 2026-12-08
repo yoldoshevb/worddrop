@@ -2,7 +2,7 @@
 import asyncio, json, sys
 from playwright.async_api import async_playwright
 B='http://localhost:8790'
-PAGES=['/','/app/','/learn/','/learn/lesson/?id=lin1','/practice/','/progress/','/login/','/calculator/','/calculator/?q=6x%5E2%2Bx-2%3D0','/calculator/?q=x%5E2-x-6%3E%3D0','/calculator/?q=2x%2B3y%3D12%3B%204x-y%3D10','/calculator/?q=(x%5E2-4)%2F(x-2)','/mock/','/draw/','/s/?c=Ab3dE5fG']
+PAGES=['/','/app/','/learn/','/learn/lesson/?id=lin1','/practice/','/progress/','/login/','/profile/','/calculator/','/calculator/?q=6x%5E2%2Bx-2%3D0','/calculator/?q=x%5E2-x-6%3E%3D0','/calculator/?q=2x%2B3y%3D12%3B%204x-y%3D10','/calculator/?q=(x%5E2-4)%2F(x-2)','/mock/','/draw/','/s/?c=Ab3dE5fG']
 SHARE={'kind':'test','author':'Bexruz','views':3,'n':5,'ok':3,'counts':[3,2,0,0],'data':{'v':1,'measure':True,'q':"To'g'ri burchakli uchburchakning katetlari 6 va 8. Gipotenuzani toping.",'opts':['10','12','14','$2\\sqrt{7}$'],'items':[{'t':'poly','p':[[96,96],[96,240],[288,240]],'right':[1],'col':'#12172B','w':2.8,'fill':'#C7D7FE'}]}}
 async def rpc(route):
     u=route.request.url
