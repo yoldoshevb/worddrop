@@ -128,6 +128,12 @@ const nRW = WORDS.sets.reduce((n, x) => n + x.w.length, 0) + RULES.rules.reduce(
             </div>
           </div>
         </div>
+        <script is:inline>
+        /* sahna masshtabi: konteyner kengligi / 1400 (birinchi chizishdan oldin) */
+        (function(){var st=document.currentScript.previousElementSibling;if(!st||!st.classList.contains('lx-stage'))return;
+          function fit(){var w=st.clientWidth;if(w)st.style.setProperty('--k',(w/1400).toFixed(5));}
+          fit(); if(window.ResizeObserver) new ResizeObserver(fit).observe(st); else addEventListener('resize',fit);})();
+        </script>
       </div>
       <div class="lx-ruler" role="img" aria-label="SAT ball shkalasi: 400 dan 1600 gacha">
         <div class="wrap"><div class="lx-ruler-in">

@@ -44,10 +44,13 @@
 @media(max-width:699px){.lx-nums span:nth-child(even){display:none}}
 
 /* ── noutbuk + telefon: CSS 3D sahna (em birlikda; .lx-scale konteyner kengligiga qarab masshtab beradi) ── */
-.lx-stage{container-type:inline-size;width:100%;max-width:680px;justify-self:center}
-/* eski WebView (Telegram ichki brauzeri) container query bilmaydi: vw bo'yicha zaxira */
-.lx-scale{position:relative;font-size:calc(min(100vw - 40px, 580px) / 70);width:70em;height:47em;--px:0;--py:0}
-@supports (width:1cqw){.lx-scale{font-size:calc(100cqw / 70)}}
+/* Sahna qat'iy 1400×940 px (1em = 20px) chiziladi va konteynerga transform bilan kichraytiriladi.
+   Mayda em-shrift (4–6px) ishlatilmaydi: Android WebView (Telegram) minimal shrift o'lchami ularni majburan
+   kattalashtirib, butun tuzilmani buzardi. --k ni sahna ostidagi skript aniq hisoblaydi; quyidagilar — skriptgacha zaxira. */
+.lx-stage{position:relative;width:100%;max-width:680px;justify-self:center;aspect-ratio:70/47;-webkit-text-size-adjust:none;text-size-adjust:none;--k:.4857}
+.lx-scale{position:absolute;left:0;top:0;font-size:20px;width:70em;height:47em;transform-origin:0 0;transform:scale(var(--k));--px:0;--py:0}
+@media(max-width:720px){.lx-stage{--k:.2286}}
+@media(min-width:420px) and (max-width:720px){.lx-stage{--k:.27}}
 /* imtihon ekrani (Bluebook uslubi) */
 .lxe-top,.lxe-bot{position:relative;display:flex;align-items:center;justify-content:space-between;padding:0 1.8em;height:3.4em;font-size:1em;background:#fff}
 .lxe-top::after,.lxe-bot::before{content:"";position:absolute;left:0;right:0;height:.22em;background:repeating-linear-gradient(90deg,#1E3A8A 0 1.4em,transparent 1.4em 1.8em,#C8333A 1.8em 2.6em,transparent 2.6em 3em,#E0A429 3em 3.8em,transparent 3.8em 4.2em)}
@@ -156,9 +159,9 @@
 .dv-tab{width:3.4em}
 .dv-app{position:relative;flex:1;display:flex;flex-direction:column;min-height:0}
 .dv-tools{display:flex;gap:1.4em;font-weight:600;color:#3B4252}
-.dv-tools span{display:inline-flex;flex-direction:column;align-items:center;gap:.15em;font-size:.78em}
+.dv-tools span{display:inline-flex;flex-direction:column;align-items:center;gap:.15em;font-size:.875em}
 .dv-tools svg{width:1.45em;height:1.45em;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-.dv-abc{margin-left:auto;font-size:.82em;font-weight:800;padding:.15em .45em;border:.12em solid #1C1C1C;border-radius:.35em;text-decoration:line-through}
+.dv-abc{margin-left:auto;font-size:.875em;font-weight:800;padding:.15em .45em;border:.12em solid #1C1C1C;border-radius:.35em;text-decoration:line-through}
 .dv-app .lxe-q mark{background:#FFE58A;color:inherit;padding:0 .1em;border-radius:.15em}
 .dv-x{color:#9A9AA6;border-color:#C9C9D2}.dv-x .lxe-l{border-color:#C9C9D2}.dv-x s{text-decoration-thickness:.12em}
 .lxe-bot .dv-me{font-weight:700;font-size:.95em}

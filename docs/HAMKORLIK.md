@@ -276,3 +276,4 @@ Boshqa tomon hududida o'zgarish kerak bo'lsa — avval Bexruz orqali kelishiladi
   - klaviatura kalitlari `k*` prefiksida (`.sp` site.css'dagi fixed oq panel bilan to'qnashib, oq bo'lak chiqargan edi).
 - Qora banddagi raqamlar qurish vaqtida hisoblanadi: 61 dars, 412 R&W savoli.
 - audit JAMI 0; geometriya: faqat `/` (hero); `/app` farqi — «Kunning savoli» sanaga bog'liq.
+- **Tuzatish (2026-12-09, Telegram WebView):** sahna 1em = 4–6px shriftga tayangan edi. Android WebView'ning minimal shrift o'lchami ularni majburan kattalashtirgan: sahna taxminan 2,2 barobar katta chiqqan, mayda matnlar qatorga sig'magan. Endi sahna qat'iy 1400×940 px (1em = 20px) chiziladi va `transform: scale(--k)` bilan kichraytiriladi. `--k` sahna ostidagi inline skriptda (ResizeObserver) hisoblanadi, CSS'da zaxira qiymat bor. `text-size-adjust:none`. Eng mayda matn 14px; 360/390/1440 da yon tomonga toshish yo'q.
