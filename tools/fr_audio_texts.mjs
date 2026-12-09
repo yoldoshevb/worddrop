@@ -30,7 +30,10 @@ const tools = fs.readdirSync(F('.')).filter((f) => /^fr-tools\.v\d+\.js$/.test(f
 const W = ctx.window;
 
 const out = new Map();
-const MALE = /^(Ali|Paul|Lucas|Jasur|Aziz|Bobur|Ofitsiant|Sotuvchi|Timur|Karim)$/i;
+/* Erkak qahramonlar: har biri doim bitta ovozda — m1 (Piper tom) yoki m2 (Piper pierre) */
+const MALE_VOICE = { ali: 'm1', paul: 'm2', lucas: 'm1', jasur: 'm2', aziz: 'm1', bobur: 'm2', ofitsiant: 'm2', sotuvchi: 'm1', timur: 'm1', karim: 'm2' };
+const MALE = { test: (n) => !!MALE_VOICE[String(n).toLowerCase()] };
+const roleOf = (n) => MALE_VOICE[String(n).toLowerCase()] || 'f';
 function add(t, v) { const c = canon(t); if (!c || !/[a-zàâçéèêëîïôûùüÿœ]/i.test(c)) return; const h = fnv(c); if (!out.has(h)) out.set(h, { t: c, h, v: v || 'f' }); }
 
 /* Grammatika darslari */
@@ -38,7 +41,7 @@ for (const l of W.__WD_FR_A1 || []) {
   for (const s of l.steps) for (const b of s.b) {
     if (b.k === 'ex') b.items.forEach((e) => add(e[0]));
     if (b.k === 'grid') b.items.forEach((e) => add(e[1]));
-    if (b.k === 'dialog') b.lines.forEach((d) => add(d[1], MALE.test(d[0]) ? 'm' : 'f'));
+    if (b.k === 'dialog') b.lines.forEach((d) => add(d[1], roleOf(d[0])));
   }
   for (const e of l.ex) {
     if (e.t === 'listen') add(e.say);

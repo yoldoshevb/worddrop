@@ -1,62 +1,704 @@
 [
- {"id":"fr01","title":"Se présenter","subtitle":"A1 · Tanishuv dialogi","lines":[
-  {"sp":"MARIE","v":"f","toks":["Bonjour ! Je m'appelle Marie. Et toi ?"]},
-  {"sp":"ALI","v":"m","toks":["Salut ! Je m'appelle Ali. Je suis",{"a":"ouzbek","o":["ouzbek","anglais","français"]},"."]},
-  {"sp":"MARIE","v":"f","toks":["Enchantée, Ali ! Tu habites à",{"a":"Paris","o":["Paris","Lyon","Nice"]},"?"]},
-  {"sp":"ALI","v":"m","toks":["Oui, j'habite à Paris depuis deux",{"a":"mois","o":["mois","ans","jours"]},"."]},
-  {"sp":"MARIE","v":"f","toks":["Tu es étudiant ?"]},
-  {"sp":"ALI","v":"m","toks":["Oui, j'étudie le",{"a":"français","o":["français","sport","piano"]},"à l'université."]},
-  {"sp":"MARIE","v":"f","toks":["Super ! Moi, je suis",{"a":"professeure","o":["professeure","médecin","étudiante"]},"de musique."]},
-  {"sp":"ALI","v":"m","toks":["C'est génial ! À",{"a":"bientôt","o":["bientôt","demain","lundi"]},", Marie !"]}
- ]},
- {"id":"fr02","title":"Au café","subtitle":"A1 · Buyurtma berish","lines":[
-  {"sp":"SERVEUR","v":"m","toks":["Bonjour, madame. Vous désirez ?"]},
-  {"sp":"CLIENTE","v":"f","toks":["Bonjour ! Je voudrais un",{"a":"café","o":["café","thé","jus"]},", s'il vous plaît."]},
-  {"sp":"SERVEUR","v":"m","toks":["Un café. Avec du",{"a":"sucre","o":["sucre","lait","sel"]},"?"]},
-  {"sp":"CLIENTE","v":"f","toks":["Non, merci. Et un",{"a":"croissant","o":["croissant","sandwich","gâteau"]},", aussi."]},
-  {"sp":"SERVEUR","v":"m","toks":["Très bien. Vous mangez ici ou vous emportez ?"]},
-  {"sp":"CLIENTE","v":"f","toks":["Je mange",{"a":"ici","o":["ici","là-bas","demain"]},". C'est combien ?"]},
-  {"sp":"SERVEUR","v":"m","toks":["Ça fait",{"a":"quatre","o":["quatre","quatorze","quarante"]},"euros cinquante."]},
-  {"sp":"CLIENTE","v":"f","toks":["Voilà. Merci et bonne",{"a":"journée","o":["journée","nuit","soirée"]},"!"]}
- ]},
- {"id":"fr03","title":"Ma famille","subtitle":"A1 · Hikoya","lines":[
-  {"sp":"LÉA","v":"f","toks":["Bonjour ! Je m'appelle Léa et j'ai",{"a":"vingt","o":["vingt","douze","trente"]},"ans."]},
-  {"sp":"LÉA","v":"f","toks":["J'habite à Lyon avec ma",{"a":"famille","o":["famille","sœur","amie"]},"."]},
-  {"sp":"LÉA","v":"f","toks":["Mon père s'appelle Pierre. Il est",{"a":"médecin","o":["médecin","professeur","cuisinier"]},"."]},
-  {"sp":"LÉA","v":"f","toks":["Ma mère s'appelle Anne. Elle travaille dans une banque."]},
-  {"sp":"LÉA","v":"f","toks":["J'ai un frère et",{"a":"deux","o":["deux","trois","une"]},"sœurs."]},
-  {"sp":"LÉA","v":"f","toks":["Mon frère Hugo a quinze ans. Il aime le",{"a":"football","o":["football","tennis","piano"]},"."]},
-  {"sp":"LÉA","v":"f","toks":["Nous avons aussi un petit",{"a":"chat","o":["chat","chien","oiseau"]},"noir."]},
-  {"sp":"LÉA","v":"f","toks":["Le dimanche, nous mangeons tous ensemble. J'adore ma famille !"]}
- ]},
- {"id":"fr04","title":"À la gare","subtitle":"A1 · Raqamlar va soat","lines":[
-  {"sp":"ANNONCE","v":"f","toks":["Mesdames et messieurs, bonjour et bienvenue à la gare de Lyon."]},
-  {"sp":"ANNONCE","v":"f","toks":["Le train pour Marseille part à",{"a":"quatorze","o":["quatorze","quatre","quarante"]},"heures trente."]},
-  {"sp":"ANNONCE","v":"f","toks":["Il part de la voie",{"a":"sept","o":["sept","six","dix-sept"]},"."]},
-  {"sp":"ANNONCE","v":"f","toks":["Le train pour Bordeaux a",{"a":"vingt","o":["vingt","dix","trente"]},"minutes de retard."]},
-  {"sp":"ANNONCE","v":"f","toks":["Le prochain train pour Nice arrive à",{"a":"seize","o":["seize","six","dix"]},"heures."]},
-  {"sp":"ANNONCE","v":"f","toks":["Un billet aller-retour pour Paris coûte",{"a":"soixante-quinze","o":["soixante-quinze","soixante-cinq","quatre-vingt-quinze"]},"euros."]},
-  {"sp":"ANNONCE","v":"f","toks":["Le guichet est ouvert de",{"a":"huit","o":["huit","neuf","onze"]},"heures à vingt heures."]},
-  {"sp":"ANNONCE","v":"f","toks":["Merci et bon voyage !"]}
- ]},
- {"id":"fr05","title":"Dans la ville","subtitle":"A1 · Yo'l so'rash","lines":[
-  {"sp":"TOURISTE","v":"m","toks":["Excusez-moi, madame. Où est la",{"a":"pharmacie","o":["pharmacie","boulangerie","poste"]},", s'il vous plaît ?"]},
-  {"sp":"DAME","v":"f","toks":["C'est simple. Allez tout",{"a":"droit","o":["droit","gauche","loin"]},"."]},
-  {"sp":"DAME","v":"f","toks":["Au feu, tournez à",{"a":"gauche","o":["gauche","droite","côté"]},"."]},
-  {"sp":"DAME","v":"f","toks":["La pharmacie est à côté de la",{"a":"banque","o":["banque","gare","plage"]},"."]},
-  {"sp":"TOURISTE","v":"m","toks":["C'est loin ?"]},
-  {"sp":"DAME","v":"f","toks":["Non, c'est à",{"a":"cinq","o":["cinq","quinze","cent"]},"minutes à pied."]},
-  {"sp":"TOURISTE","v":"m","toks":["Merci beaucoup, madame !"]},
-  {"sp":"DAME","v":"f","toks":["De",{"a":"rien","o":["rien","bien","tout"]},". Bonne journée !"]}
- ]},
- {"id":"fr06","title":"Mon week-end","subtitle":"A1 · O'tgan zamon","lines":[
-  {"sp":"HUGO","v":"m","toks":["Le week-end dernier, je suis allé à la",{"a":"mer","o":["mer","montagne","campagne"]},"avec mes amis."]},
-  {"sp":"HUGO","v":"m","toks":["Samedi matin, nous avons pris le",{"a":"train","o":["train","bus","taxi"]},"à huit heures."]},
-  {"sp":"HUGO","v":"m","toks":["Il a fait très",{"a":"beau","o":["beau","froid","mauvais"]},"."]},
-  {"sp":"HUGO","v":"m","toks":["L'après-midi, nous avons nagé et nous avons joué au volley."]},
-  {"sp":"HUGO","v":"m","toks":["Le soir, nous avons mangé du",{"a":"poisson","o":["poisson","poulet","fromage"]},"au restaurant."]},
-  {"sp":"HUGO","v":"m","toks":["Dimanche, je suis",{"a":"resté","o":["resté","allé","venu"]},"à l'hôtel parce qu'il a plu."]},
-  {"sp":"HUGO","v":"m","toks":["J'ai lu un livre et j'ai regardé un",{"a":"film","o":["film","match","journal"]},"."]},
-  {"sp":"HUGO","v":"m","toks":["C'était un super week-end !"]}
- ]}
+ {
+  "id": "fr01",
+  "title": "Se présenter",
+  "subtitle": "A1 · Tanishuv dialogi",
+  "lines": [
+   {
+    "sp": "MARIE",
+    "v": "f",
+    "toks": [
+     "Bonjour ! Je m'appelle Marie. Et toi ?"
+    ]
+   },
+   {
+    "sp": "ALI",
+    "v": "m1",
+    "toks": [
+     "Salut ! Je m'appelle Ali. Je suis",
+     {
+      "a": "ouzbek",
+      "o": [
+       "ouzbek",
+       "anglais",
+       "français"
+      ]
+     },
+     "."
+    ]
+   },
+   {
+    "sp": "MARIE",
+    "v": "f",
+    "toks": [
+     "Enchantée, Ali ! Tu habites à",
+     {
+      "a": "Paris",
+      "o": [
+       "Paris",
+       "Lyon",
+       "Nice"
+      ]
+     },
+     "?"
+    ]
+   },
+   {
+    "sp": "ALI",
+    "v": "m1",
+    "toks": [
+     "Oui, j'habite à Paris depuis deux",
+     {
+      "a": "mois",
+      "o": [
+       "mois",
+       "ans",
+       "jours"
+      ]
+     },
+     "."
+    ]
+   },
+   {
+    "sp": "MARIE",
+    "v": "f",
+    "toks": [
+     "Tu es étudiant ?"
+    ]
+   },
+   {
+    "sp": "ALI",
+    "v": "m1",
+    "toks": [
+     "Oui, j'étudie le",
+     {
+      "a": "français",
+      "o": [
+       "français",
+       "sport",
+       "piano"
+      ]
+     },
+     "à l'université."
+    ]
+   },
+   {
+    "sp": "MARIE",
+    "v": "f",
+    "toks": [
+     "Super ! Moi, je suis",
+     {
+      "a": "professeure",
+      "o": [
+       "professeure",
+       "médecin",
+       "étudiante"
+      ]
+     },
+     "de musique."
+    ]
+   },
+   {
+    "sp": "ALI",
+    "v": "m1",
+    "toks": [
+     "C'est génial ! À",
+     {
+      "a": "bientôt",
+      "o": [
+       "bientôt",
+       "demain",
+       "lundi"
+      ]
+     },
+     ", Marie !"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "fr02",
+  "title": "Au café",
+  "subtitle": "A1 · Buyurtma berish",
+  "lines": [
+   {
+    "sp": "SERVEUR",
+    "v": "m2",
+    "toks": [
+     "Bonjour, madame. Vous désirez ?"
+    ]
+   },
+   {
+    "sp": "CLIENTE",
+    "v": "f",
+    "toks": [
+     "Bonjour ! Je voudrais un",
+     {
+      "a": "café",
+      "o": [
+       "café",
+       "thé",
+       "jus"
+      ]
+     },
+     ", s'il vous plaît."
+    ]
+   },
+   {
+    "sp": "SERVEUR",
+    "v": "m2",
+    "toks": [
+     "Un café. Avec du",
+     {
+      "a": "sucre",
+      "o": [
+       "sucre",
+       "lait",
+       "sel"
+      ]
+     },
+     "?"
+    ]
+   },
+   {
+    "sp": "CLIENTE",
+    "v": "f",
+    "toks": [
+     "Non, merci. Et un",
+     {
+      "a": "croissant",
+      "o": [
+       "croissant",
+       "sandwich",
+       "gâteau"
+      ]
+     },
+     ", aussi."
+    ]
+   },
+   {
+    "sp": "SERVEUR",
+    "v": "m2",
+    "toks": [
+     "Très bien. Vous mangez ici ou vous emportez ?"
+    ]
+   },
+   {
+    "sp": "CLIENTE",
+    "v": "f",
+    "toks": [
+     "Je mange",
+     {
+      "a": "ici",
+      "o": [
+       "ici",
+       "là-bas",
+       "demain"
+      ]
+     },
+     ". C'est combien ?"
+    ]
+   },
+   {
+    "sp": "SERVEUR",
+    "v": "m2",
+    "toks": [
+     "Ça fait",
+     {
+      "a": "quatre",
+      "o": [
+       "quatre",
+       "quatorze",
+       "quarante"
+      ]
+     },
+     "euros cinquante."
+    ]
+   },
+   {
+    "sp": "CLIENTE",
+    "v": "f",
+    "toks": [
+     "Voilà. Merci et bonne",
+     {
+      "a": "journée",
+      "o": [
+       "journée",
+       "nuit",
+       "soirée"
+      ]
+     },
+     "!"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "fr03",
+  "title": "Ma famille",
+  "subtitle": "A1 · Hikoya",
+  "lines": [
+   {
+    "sp": "LÉA",
+    "v": "f",
+    "toks": [
+     "Bonjour ! Je m'appelle Léa et j'ai",
+     {
+      "a": "vingt",
+      "o": [
+       "vingt",
+       "douze",
+       "trente"
+      ]
+     },
+     "ans."
+    ]
+   },
+   {
+    "sp": "LÉA",
+    "v": "f",
+    "toks": [
+     "J'habite à Lyon avec ma",
+     {
+      "a": "famille",
+      "o": [
+       "famille",
+       "sœur",
+       "amie"
+      ]
+     },
+     "."
+    ]
+   },
+   {
+    "sp": "LÉA",
+    "v": "f",
+    "toks": [
+     "Mon père s'appelle Pierre. Il est",
+     {
+      "a": "médecin",
+      "o": [
+       "médecin",
+       "professeur",
+       "cuisinier"
+      ]
+     },
+     "."
+    ]
+   },
+   {
+    "sp": "LÉA",
+    "v": "f",
+    "toks": [
+     "Ma mère s'appelle Anne. Elle travaille dans une banque."
+    ]
+   },
+   {
+    "sp": "LÉA",
+    "v": "f",
+    "toks": [
+     "J'ai un frère et",
+     {
+      "a": "deux",
+      "o": [
+       "deux",
+       "trois",
+       "une"
+      ]
+     },
+     "sœurs."
+    ]
+   },
+   {
+    "sp": "LÉA",
+    "v": "f",
+    "toks": [
+     "Mon frère Hugo a quinze ans. Il aime le",
+     {
+      "a": "football",
+      "o": [
+       "football",
+       "tennis",
+       "piano"
+      ]
+     },
+     "."
+    ]
+   },
+   {
+    "sp": "LÉA",
+    "v": "f",
+    "toks": [
+     "Nous avons aussi un petit",
+     {
+      "a": "chat",
+      "o": [
+       "chat",
+       "chien",
+       "oiseau"
+      ]
+     },
+     "noir."
+    ]
+   },
+   {
+    "sp": "LÉA",
+    "v": "f",
+    "toks": [
+     "Le dimanche, nous mangeons tous ensemble. J'adore ma famille !"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "fr04",
+  "title": "À la gare",
+  "subtitle": "A1 · Raqamlar va soat",
+  "lines": [
+   {
+    "sp": "ANNONCE",
+    "v": "f",
+    "toks": [
+     "Mesdames et messieurs, bonjour et bienvenue à la gare de Lyon."
+    ]
+   },
+   {
+    "sp": "ANNONCE",
+    "v": "f",
+    "toks": [
+     "Le train pour Marseille part à",
+     {
+      "a": "quatorze",
+      "o": [
+       "quatorze",
+       "quatre",
+       "quarante"
+      ]
+     },
+     "heures trente."
+    ]
+   },
+   {
+    "sp": "ANNONCE",
+    "v": "f",
+    "toks": [
+     "Il part de la voie",
+     {
+      "a": "sept",
+      "o": [
+       "sept",
+       "six",
+       "dix-sept"
+      ]
+     },
+     "."
+    ]
+   },
+   {
+    "sp": "ANNONCE",
+    "v": "f",
+    "toks": [
+     "Le train pour Bordeaux a",
+     {
+      "a": "vingt",
+      "o": [
+       "vingt",
+       "dix",
+       "trente"
+      ]
+     },
+     "minutes de retard."
+    ]
+   },
+   {
+    "sp": "ANNONCE",
+    "v": "f",
+    "toks": [
+     "Le prochain train pour Nice arrive à",
+     {
+      "a": "seize",
+      "o": [
+       "seize",
+       "six",
+       "dix"
+      ]
+     },
+     "heures."
+    ]
+   },
+   {
+    "sp": "ANNONCE",
+    "v": "f",
+    "toks": [
+     "Un billet aller-retour pour Paris coûte",
+     {
+      "a": "soixante-quinze",
+      "o": [
+       "soixante-quinze",
+       "soixante-cinq",
+       "quatre-vingt-quinze"
+      ]
+     },
+     "euros."
+    ]
+   },
+   {
+    "sp": "ANNONCE",
+    "v": "f",
+    "toks": [
+     "Le guichet est ouvert de",
+     {
+      "a": "huit",
+      "o": [
+       "huit",
+       "neuf",
+       "onze"
+      ]
+     },
+     "heures à vingt heures."
+    ]
+   },
+   {
+    "sp": "ANNONCE",
+    "v": "f",
+    "toks": [
+     "Merci et bon voyage !"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "fr05",
+  "title": "Dans la ville",
+  "subtitle": "A1 · Yo'l so'rash",
+  "lines": [
+   {
+    "sp": "TOURISTE",
+    "v": "m2",
+    "toks": [
+     "Excusez-moi, madame. Où est la",
+     {
+      "a": "pharmacie",
+      "o": [
+       "pharmacie",
+       "boulangerie",
+       "poste"
+      ]
+     },
+     ", s'il vous plaît ?"
+    ]
+   },
+   {
+    "sp": "DAME",
+    "v": "f",
+    "toks": [
+     "C'est simple. Allez tout",
+     {
+      "a": "droit",
+      "o": [
+       "droit",
+       "gauche",
+       "loin"
+      ]
+     },
+     "."
+    ]
+   },
+   {
+    "sp": "DAME",
+    "v": "f",
+    "toks": [
+     "Au feu, tournez à",
+     {
+      "a": "gauche",
+      "o": [
+       "gauche",
+       "droite",
+       "côté"
+      ]
+     },
+     "."
+    ]
+   },
+   {
+    "sp": "DAME",
+    "v": "f",
+    "toks": [
+     "La pharmacie est à côté de la",
+     {
+      "a": "banque",
+      "o": [
+       "banque",
+       "gare",
+       "plage"
+      ]
+     },
+     "."
+    ]
+   },
+   {
+    "sp": "TOURISTE",
+    "v": "m2",
+    "toks": [
+     "C'est loin ?"
+    ]
+   },
+   {
+    "sp": "DAME",
+    "v": "f",
+    "toks": [
+     "Non, c'est à",
+     {
+      "a": "cinq",
+      "o": [
+       "cinq",
+       "quinze",
+       "cent"
+      ]
+     },
+     "minutes à pied."
+    ]
+   },
+   {
+    "sp": "TOURISTE",
+    "v": "m2",
+    "toks": [
+     "Merci beaucoup, madame !"
+    ]
+   },
+   {
+    "sp": "DAME",
+    "v": "f",
+    "toks": [
+     "De",
+     {
+      "a": "rien",
+      "o": [
+       "rien",
+       "bien",
+       "tout"
+      ]
+     },
+     ". Bonne journée !"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "fr06",
+  "title": "Mon week-end",
+  "subtitle": "A1 · O'tgan zamon",
+  "lines": [
+   {
+    "sp": "HUGO",
+    "v": "m1",
+    "toks": [
+     "Le week-end dernier, je suis allé à la",
+     {
+      "a": "mer",
+      "o": [
+       "mer",
+       "montagne",
+       "campagne"
+      ]
+     },
+     "avec mes amis."
+    ]
+   },
+   {
+    "sp": "HUGO",
+    "v": "m1",
+    "toks": [
+     "Samedi matin, nous avons pris le",
+     {
+      "a": "train",
+      "o": [
+       "train",
+       "bus",
+       "taxi"
+      ]
+     },
+     "à huit heures."
+    ]
+   },
+   {
+    "sp": "HUGO",
+    "v": "m1",
+    "toks": [
+     "Il a fait très",
+     {
+      "a": "beau",
+      "o": [
+       "beau",
+       "froid",
+       "mauvais"
+      ]
+     },
+     "."
+    ]
+   },
+   {
+    "sp": "HUGO",
+    "v": "m1",
+    "toks": [
+     "L'après-midi, nous avons nagé et nous avons joué au volley."
+    ]
+   },
+   {
+    "sp": "HUGO",
+    "v": "m1",
+    "toks": [
+     "Le soir, nous avons mangé du",
+     {
+      "a": "poisson",
+      "o": [
+       "poisson",
+       "poulet",
+       "fromage"
+      ]
+     },
+     "au restaurant."
+    ]
+   },
+   {
+    "sp": "HUGO",
+    "v": "m1",
+    "toks": [
+     "Dimanche, je suis",
+     {
+      "a": "resté",
+      "o": [
+       "resté",
+       "allé",
+       "venu"
+      ]
+     },
+     "à l'hôtel parce qu'il a plu."
+    ]
+   },
+   {
+    "sp": "HUGO",
+    "v": "m1",
+    "toks": [
+     "J'ai lu un livre et j'ai regardé un",
+     {
+      "a": "film",
+      "o": [
+       "film",
+       "match",
+       "journal"
+      ]
+     },
+     "."
+    ]
+   },
+   {
+    "sp": "HUGO",
+    "v": "m1",
+    "toks": [
+     "C'était un super week-end !"
+    ]
+   }
+  ]
+ }
 ]

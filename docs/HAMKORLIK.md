@@ -346,3 +346,4 @@ Boshqa tomon hududida o'zgarish kerak bo'lsa — avval Bexruz orqali kelishiladi
   - Har bo'lim 25 ball. Test paytida javob ko'rsatilmaydi; oxirida bo'limlar bo'yicha natija va xatolar tahlili chiqadi.
   - Eng yaxshi natija `grRev.__test` da. Birinchi marta 60 va undan yuqori ball — +50 XP va +30 WC.
 - Fayllar: `fr-a1.v3.js`, `learnlang.v3.css`, `fr-audio.v1.js`, `fr-a1-test.v1.js`. `app.svg-ikonkalar` yangi hashda (`speakDevice`, `grRev`).
+- **Erkak ovozlari (egasi ikkalasini tanladi):** har bir erkak qahramon doim bitta ovozda gapiradi. m1 — Piper `tom` (Ali, Lucas, Aziz, Timur, sotuvchi, Hugo); m2 — Piper `pierre` (Paul, Jasur, Bobur, Karim, ofitsiant, turist, serveur). Ayol ovozi — Kokoro. Rollar `tools/fr_audio_texts.mjs` (MALE_VOICE) va `tools/fr_listen_src.json` (`v`) da belgilanadi. 19 ta dialog qatori va 6 ta tinglash darsi qayta yaratildi; MP3 manzillarida `?v=` bor, shuning uchun kesh eskirmaydi.

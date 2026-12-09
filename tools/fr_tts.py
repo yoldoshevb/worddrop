@@ -2,8 +2,8 @@
 
 Muhit o'zgaruvchilari:
   FR_KOKORO_DIR  — kokoro-v1.0.int8.onnx va voices-v1.0.bin papkasi
-  FR_MALE        — erkak ovozi: 'piper:tom' (fr_FR-tom-medium), 'piper:pierre' (fr_FR-upmc-medium, 1-spiker)
-                   yoki 'ff_siwis' (erkak ovozi yo'q — ayol ovozi ishlatiladi)
+  Rollar: 'f' — ayol (Kokoro ff_siwis); 'm1' — erkak, Piper tom; 'm2' — erkak, Piper pierre (upmc, 1-spiker);
+          'm' — 'm1' bilan bir xil. FR_MALE=ff_siwis bo'lsa, erkak rollari ham ayol ovozida (Piper yo'q muhit uchun).
   FR_PIPER_DIR   — Piper .onnx va .onnx.json fayllari papkasi
 synth(matn, rol) → (numpy float32, 24 kHz). Ikkala ovoz bir xil balandlikka (RMS) keltiriladi.
 """
@@ -12,7 +12,8 @@ import numpy as np, soundfile as sf
 
 SR = 24000
 FEMALE = 'ff_siwis'
-MALE = os.environ.get('FR_MALE', 'ff_siwis')
+MALE_OFF = os.environ.get('FR_MALE', '') == 'ff_siwis'
+ROLE = {'m': 'piper:tom', 'm1': 'piper:tom', 'm2': 'piper:pierre'}
 PIPER = {'piper:tom': ('fr_FR-tom-medium', None), 'piper:pierre': ('fr_FR-upmc-medium', 1)}
 _k = None
 
@@ -47,7 +48,9 @@ def _piper(text, name, speaker, speed):
     return a
 
 def voice_for(role):
-    return MALE if role == 'm' else FEMALE
+    if role in ROLE and not MALE_OFF:
+        return ROLE[role]
+    return FEMALE
 
 def synth(text, role='f', speed=0.9):
     v = voice_for(role)

@@ -3,9 +3,9 @@
   "id": "fr01",
   "title": "Se présenter",
   "subtitle": "A1 · Tanishuv dialogi",
-  "audioUrl": "listening-fr/audio/fr01.mp3?v=ca81e404",
+  "audioUrl": "listening-fr/audio/fr01.mp3?v=f940703f",
   "startAt": 0,
-  "maxTime": 24.7,
+  "maxTime": 29.8,
   "lines": [
    {
     "sp": "MARIE",
@@ -32,7 +32,7 @@
    },
    {
     "sp": "MARIE",
-    "t": 6.9,
+    "t": 8.1,
     "toks": [
      "Enchantée, Ali ! Tu habites à",
      {
@@ -48,7 +48,7 @@
    },
    {
     "sp": "ALI",
-    "t": 10.01,
+    "t": 11.21,
     "toks": [
      "Oui, j'habite à Paris depuis deux",
      {
@@ -64,14 +64,14 @@
    },
    {
     "sp": "MARIE",
-    "t": 12.93,
+    "t": 15.29,
     "toks": [
      "Tu es étudiant ?"
     ]
    },
    {
     "sp": "ALI",
-    "t": 14.97,
+    "t": 17.34,
     "toks": [
      "Oui, j'étudie le",
      {
@@ -87,7 +87,7 @@
    },
    {
     "sp": "MARIE",
-    "t": 18.36,
+    "t": 22.23,
     "toks": [
      "Super ! Moi, je suis",
      {
@@ -103,7 +103,7 @@
    },
    {
     "sp": "ALI",
-    "t": 22.01,
+    "t": 25.87,
     "toks": [
      "C'est génial ! À",
      {
@@ -123,9 +123,9 @@
   "id": "fr02",
   "title": "Au café",
   "subtitle": "A1 · Buyurtma berish",
-  "audioUrl": "listening-fr/audio/fr02.mp3?v=2a94568b",
+  "audioUrl": "listening-fr/audio/fr02.mp3?v=4c58dd53",
   "startAt": 0,
-  "maxTime": 23.9,
+  "maxTime": 27.1,
   "lines": [
    {
     "sp": "SERVEUR",
@@ -136,7 +136,7 @@
    },
    {
     "sp": "CLIENTE",
-    "t": 3.11,
+    "t": 4.4,
     "toks": [
      "Bonjour ! Je voudrais un",
      {
@@ -152,7 +152,7 @@
    },
    {
     "sp": "SERVEUR",
-    "t": 6.6,
+    "t": 7.89,
     "toks": [
      "Un café. Avec du",
      {
@@ -168,7 +168,7 @@
    },
    {
     "sp": "CLIENTE",
-    "t": 9.29,
+    "t": 11.26,
     "toks": [
      "Non, merci. Et un",
      {
@@ -184,14 +184,14 @@
    },
    {
     "sp": "SERVEUR",
-    "t": 12.27,
+    "t": 14.25,
     "toks": [
      "Très bien. Vous mangez ici ou vous emportez ?"
     ]
    },
    {
     "sp": "CLIENTE",
-    "t": 15.79,
+    "t": 18.66,
     "toks": [
      "Je mange",
      {
@@ -207,7 +207,7 @@
    },
    {
     "sp": "SERVEUR",
-    "t": 18.6,
+    "t": 21.47,
     "toks": [
      "Ça fait",
      {
@@ -223,7 +223,7 @@
    },
    {
     "sp": "CLIENTE",
-    "t": 21.33,
+    "t": 24.48,
     "toks": [
      "Voilà. Merci et bonne",
      {
@@ -243,7 +243,7 @@
   "id": "fr03",
   "title": "Ma famille",
   "subtitle": "A1 · Hikoya",
-  "audioUrl": "listening-fr/audio/fr03.mp3?v=d1bc2065",
+  "audioUrl": "listening-fr/audio/fr03.mp3?v=8c13dd75",
   "startAt": 0,
   "maxTime": 25.7,
   "lines": [
@@ -363,7 +363,7 @@
   "id": "fr04",
   "title": "À la gare",
   "subtitle": "A1 · Raqamlar va soat",
-  "audioUrl": "listening-fr/audio/fr04.mp3?v=27cf8691",
+  "audioUrl": "listening-fr/audio/fr04.mp3?v=00188f36",
   "startAt": 0,
   "maxTime": 26.1,
   "lines": [
@@ -483,9 +483,9 @@
   "id": "fr05",
   "title": "Dans la ville",
   "subtitle": "A1 · Yo'l so'rash",
-  "audioUrl": "listening-fr/audio/fr05.mp3?v=09439ee9",
+  "audioUrl": "listening-fr/audio/fr05.mp3?v=3abadefd",
   "startAt": 0,
-  "maxTime": 21.2,
+  "maxTime": 23.8,
   "lines": [
    {
     "sp": "TOURISTE",
@@ -505,7 +505,7 @@
    },
    {
     "sp": "DAME",
-    "t": 4.41,
+    "t": 6.06,
     "toks": [
      "C'est simple. Allez tout",
      {
@@ -521,7 +521,7 @@
    },
    {
     "sp": "DAME",
-    "t": 6.64,
+    "t": 8.29,
     "toks": [
      "Au feu, tournez à",
      {
@@ -537,7 +537,7 @@
    },
    {
     "sp": "DAME",
-    "t": 8.75,
+    "t": 10.4,
     "toks": [
      "La pharmacie est à côté de la",
      {
@@ -553,14 +553,14 @@
    },
    {
     "sp": "TOURISTE",
-    "t": 11.86,
+    "t": 13.51,
     "toks": [
      "C'est loin ?"
     ]
    },
    {
     "sp": "DAME",
-    "t": 13.61,
+    "t": 15.48,
     "toks": [
      "Non, c'est à",
      {
@@ -576,14 +576,14 @@
    },
    {
     "sp": "TOURISTE",
-    "t": 16.42,
+    "t": 18.29,
     "toks": [
      "Merci beaucoup, madame !"
     ]
    },
    {
     "sp": "DAME",
-    "t": 18.98,
+    "t": 21.53,
     "toks": [
      "De",
      {
@@ -603,9 +603,9 @@
   "id": "fr06",
   "title": "Mon week-end",
   "subtitle": "A1 · O'tgan zamon",
-  "audioUrl": "listening-fr/audio/fr06.mp3?v=a17782e4",
+  "audioUrl": "listening-fr/audio/fr06.mp3?v=8d194646",
   "startAt": 0,
-  "maxTime": 27.7,
+  "maxTime": 32.3,
   "lines": [
    {
     "sp": "HUGO",
@@ -625,7 +625,7 @@
    },
    {
     "sp": "HUGO",
-    "t": 4.92,
+    "t": 5.68,
     "toks": [
      "Samedi matin, nous avons pris le",
      {
@@ -641,7 +641,7 @@
    },
    {
     "sp": "HUGO",
-    "t": 8.45,
+    "t": 10.02,
     "toks": [
      "Il a fait très",
      {
@@ -657,14 +657,14 @@
    },
    {
     "sp": "HUGO",
-    "t": 10.28,
+    "t": 11.83,
     "toks": [
      "L'après-midi, nous avons nagé et nous avons joué au volley."
     ]
    },
    {
     "sp": "HUGO",
-    "t": 14.25,
+    "t": 16.58,
     "toks": [
      "Le soir, nous avons mangé du",
      {
@@ -680,7 +680,7 @@
    },
    {
     "sp": "HUGO",
-    "t": 17.87,
+    "t": 20.86,
     "toks": [
      "Dimanche, je suis",
      {
@@ -696,7 +696,7 @@
    },
    {
     "sp": "HUGO",
-    "t": 21.36,
+    "t": 25.16,
     "toks": [
      "J'ai lu un livre et j'ai regardé un",
      {
@@ -712,7 +712,7 @@
    },
    {
     "sp": "HUGO",
-    "t": 24.6,
+    "t": 29.27,
     "toks": [
      "C'était un super week-end !"
     ]
