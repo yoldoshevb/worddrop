@@ -307,4 +307,4 @@ Boshqa tomon hududida o'zgarish kerak bo'lsa — avval Bexruz orqali kelishiladi
 - QA:
   - 390, 1440 va tungi rejimda skrinshotlar; to'liq dars oqimi va EN↔FR almashuvi (inglizcha XP saqlanib qoldi) tekshirildi.
   - Audit (kichik bosish maydoni, mayda matn, kontrast) fransuz komponentlarida 0. Umumiy `.hubt` kartalari va pastki tablardagi eski topilmalar ingliz rejimida ham bor.
-- **Kutilmoqda:** `backend/supabase/migrations/20261209_wd_learn_lang.sql` avtomatik rejimda rad etildi, egasining ruxsati kerak. Qo'llanmaguncha fransuz progressi faqat qurilmada saqlanadi va fransuz reytingida faqat «Siz» ko'rinadi. Ilova jadvalsiz ham xatosiz ishlaydi.
+- **Qo'llandi (egasi ruxsati bilan, 2026-12-09 09:24):** `20261209_wd_learn_lang.sql` — `wd_state_lang` (RLS, 3 siyosat, faqat `authenticated` ga select/insert/update), himoya triggeri, `profiles.xp_fr`, `wd_leaderboard_lang`. Himoya sinovi bekor qilinadigan tranzaksiyada o'tkazildi: mijozdan XP 120 → 5 ga tushirish rad etildi; bazada sinov izi qolmadi.
