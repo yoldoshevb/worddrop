@@ -1,6 +1,7 @@
-/* ========== FRANSUZ OVOZLARI (Kokoro MP3) ==========
-   tools/fr_audio.py fransuzcha matnlarni Kokoro (ff_siwis) bilan fr-audio/<xesh>.mp3 ga aylantiradi.
-   Bu fayl matnning xeshini hisoblab, fayl bo'lsa uni o'ynatadi; bo'lmasa qurilma ovoziga qaytadi.
+/* ========== FRANSUZ OVOZLARI: qurilma ovozi asosiy, Kokoro MP3 — zaxira ==========
+   Egasining qarori (2026-12-09): so'z va misollarni eshitishda brauzer/telefon ovozi sifatliroq,
+   Kokoro/Piper faqat tinglash darslari uchun (listening-fr). Shuning uchun fr-audio/<xesh>.mp3 faqat
+   qurilmada fransuz ovozi umuman bo'lmasa ishlatiladi (yoki opt.force bilan).
    canon() va fnv() — tools/fr_audio_texts.mjs dagi bilan aynan bir xil bo'lishi shart. */
 (function(){
   if(window.__wdLearnLang!=='fr') return;
@@ -19,9 +20,19 @@
   window.__wdFrKey=function(t){ return fnv(canon(t)); };
   window.__wdFrHasAudio=function(t){ return !!(IDX && IDX[fnv(canon(t))]); };
   window.__wdFrStop=function(){ try{ if(cur){ cur.pause(); cur=null; } }catch(e){} };
-  /* true qaytarsa — ovoz shu fayldan chiqadi */
+  /* Qurilmada fransuz ovozi bormi? Ovozlar ro'yxati hali yuklanmagan bo'lsa — bor deb hisoblaymiz */
+  function deviceHasFrench(){
+    try{
+      if(!('speechSynthesis' in window)) return false;
+      var v=speechSynthesis.getVoices()||[];
+      if(!v.length) return true;
+      return v.some(function(x){ return /^fr/i.test(x.lang||''); });
+    }catch(e){ return true; }
+  }
+  /* true qaytarsa — ovoz shu fayldan chiqadi (faqat qurilmada fransuz ovozi yo'q bo'lsa yoki force) */
   window.__wdFrAudio=function(t, opt){
     if(!IDX) return false;
+    if(!(opt && opt.force) && deviceHasFrench()) return false;
     var c=canon(t), h=fnv(c);
     if(!IDX[h]) return false;
     try{ if('speechSynthesis' in window) speechSynthesis.cancel(); }catch(e){}
