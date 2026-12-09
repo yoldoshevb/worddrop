@@ -162,15 +162,39 @@
     return 'cent';
   }
   window.__wdFrNum=frNum;
+  /* Sonning fransuzcha mantig'i: 97 = 4 × 20 + 17 */
+  function why(n){
+    if(n<=16||n===20||n===30||n===40||n===50||n===60||n===100) return '';
+    if(n<20) return '10 + '+(n-10);
+    if(n<70){ var t=Math.floor(n/10)*10; return t+' + '+(n-t)+(n%10===1?' («et» bilan)':''); }
+    if(n<80) return '60 + '+(n-60);
+    if(n===80) return '4 × 20';
+    return '4 × 20 + '+(n-80);
+  }
   window.__wdFrNumbers=function(){
     var LV=[['0–20',0,20],['21–69',21,69],['70–100',70,100],['Aralash',0,100]];
     var el=open('Raqamlar','<div class="fa-body"><div class="fa-in ft-num"></div></div><div class="fa-foot" id="ftFoot"></div>');
     var box=el.querySelector('.ft-num'), foot=el.querySelector('#ftFoot');
     function menu(){
       box.innerHTML='<div class="fa-title"><h1>Eshiting va yozing</h1><p>Raqam fransuzcha aytiladi — siz uni raqam bilan yozasiz. 10 ta savol.</p></div>'+
-        '<div class="ft-lv">'+LV.map(function(l,i){ return '<button type="button" class="card ft-lvb" data-i="'+i+'"><b>'+l[0]+'</b><span>'+(i===2?'eng qiyin: 70, 80, 90':i===3?'hammasi birga':i===0?'boshlang\'ich':'o\'nliklar')+'</span></button>'; }).join('')+'</div>';
+        '<div class="ft-lv">'+LV.map(function(l,i){ return '<button type="button" class="card ft-lvb" data-i="'+i+'"><b>'+l[0]+'</b><span>'+(i===2?'eng qiyin: 70, 80, 90':i===3?'hammasi birga':i===0?'boshlang\'ich':'o\'nliklar')+'</span></button>'; }).join('')+'</div>'+
+        '<button type="button" class="card ft-tab" data-act="table"><b>Raqamlar jadvali</b><span>0 dan 100 gacha: bosing — eshiting, mantig\'ini ko\'ring</span></button>';
       foot.innerHTML='';
       box.querySelectorAll('.ft-lvb').forEach(function(b){ b.addEventListener('click',function(){ game(LV[Number(b.getAttribute('data-i'))]); }); });
+      box.querySelector('[data-act="table"]').addEventListener('click',table);
+    }
+    function table(){
+      var cells=''; for(var n=0;n<=100;n++){ cells+='<button type="button" class="ft-tc" data-n="'+n+'"><b>'+n+'</b></button>'; }
+      box.innerHTML='<div class="ft-tinfo card" aria-live="polite"><b>Raqamni bosing</b><span>Fransuzcha yozilishi, o\'qilishi va mantig\'i shu yerda chiqadi.</span></div><div class="ft-tg">'+cells+'</div>';
+      foot.className='fa-foot'; foot.innerHTML='<button type="button" class="fa-sec" data-act="menu">Mashqqa qaytish</button>';
+      foot.querySelector('[data-act="menu"]').addEventListener('click',menu);
+      var info=box.querySelector('.ft-tinfo');
+      box.querySelectorAll('.ft-tc').forEach(function(c){ c.addEventListener('click',function(){
+        var n=Number(c.getAttribute('data-n')), w=why(n);
+        box.querySelectorAll('.ft-tc.on').forEach(function(x){ x.classList.remove('on'); }); c.classList.add('on');
+        info.innerHTML='<b>'+n+' — <span lang="fr">'+esc(frNum(n))+'</span></b><span>'+(w?'Mantig\'i: '+esc(w):'Bu son yodlanadi')+'</span>';
+        say(frNum(n));
+      }); });
     }
     function game(lv){
       var qs=[], used={}; while(qs.length<10){ var n=lv[1]+Math.floor(Math.random()*(lv[2]-lv[1]+1)); if(!used[n]||qs.length>=lv[2]-lv[1]){ used[n]=1; qs.push(n); } }
@@ -189,7 +213,7 @@
         chk.addEventListener('click',function(){
           var good=Number(inp.value)===n; if(good) ok++; inp.disabled=true; inp.classList.add(good?'ok':'bad');
           sfx(good?'correct':'wrong');
-          box.querySelector('.ft-said').innerHTML='<b>'+n+'</b> — <i lang="fr">'+esc(frNum(n))+'</i>';
+          box.querySelector('.ft-said').innerHTML='<b>'+n+'</b> — <i lang="fr">'+esc(frNum(n))+'</i>'+(why(n)?'<div class="ft-why">Mantig\'i: <b>'+n+' = '+esc(why(n))+'</b></div>':'');
           foot.className='fa-foot fb '+(good?'ok':'bad');
           foot.innerHTML='<div class="fa-fb"><b>'+(good?'To\'g\'ri!':'Bu '+n+' edi')+'</b></div><button type="button" class="fa-main" data-act="nx">Davom etish</button>';
           foot.querySelector('[data-act="nx"]').addEventListener('click',function(){ i++; q(); });

@@ -308,3 +308,18 @@ Boshqa tomon hududida o'zgarish kerak bo'lsa — avval Bexruz orqali kelishiladi
   - 390, 1440 va tungi rejimda skrinshotlar; to'liq dars oqimi va EN↔FR almashuvi (inglizcha XP saqlanib qoldi) tekshirildi.
   - Audit (kichik bosish maydoni, mayda matn, kontrast) fransuz komponentlarida 0. Umumiy `.hubt` kartalari va pastki tablardagi eski topilmalar ingliz rejimida ham bor.
 - **Qo'llandi (egasi ruxsati bilan, 2026-12-09 09:24):** `20261209_wd_learn_lang.sql` — `wd_state_lang` (RLS, 3 siyosat, faqat `authenticated` ga select/insert/update), himoya triggeri, `profiles.xp_fr`, `wd_leaderboard_lang`. Himoya sinovi bekor qilinadigan tranzaksiyada o'tkazildi: mijozdan XP 120 → 5 ga tushirish rad etildi; bazada sinov izi qolmadi.
+
+## 2026-12-09 (3) — Fransuz grammatikasi v2: noldan boshlovchi uchun chuqur darslar
+- Egasining fikri: darslar sayoz, ma'lumot kam, raqamlar qismi tushunarsiz. Grammatika to'liq qayta yozildi.
+- **20 ta dars, 5 bo'lim** (`fr-a1-u1..u5.v2.js`): o'qish va salomlashish · ot, artikl, être, avoir · raqamlar va vaqt · gap tuzish · kundalik hayot. Jami 114 ta nazariya bosqichi va 239 ta mashq.
+- **Raqamlar 1 darsdan 4 darsga:**
+  - 0–20, 21–69, 70–100 va narxlar, soat-kun-oy-sana.
+  - Bosilganda ovozi eshitiladigan kataklar, «70 = 60 + 10», «80 = 4 × 20» formulalari, oldin-keyin talaffuz farqlari.
+  - Raqamlar trenajyorida «Raqamlar jadvali» (0–100: bosing, eshiting, mantig'ini ko'ring). Xato javobdan keyin sonning mantig'i ko'rsatiladi.
+- **Har bir fransuzcha misol ostida o'qilishi o'zbek harflarida** (ö, ü, ŋ belgilari 1-darsda tushuntiriladi), tarjima va kerakli joyda so'zma-so'z tarjima chiplari.
+- **Bosqichli dars:**
+  - Oqim: kirish (maqsad, nega kerak, reja) → har ekranda bitta tushuncha → konspekt → mashqlar → natija.
+  - Yangi bloklar: formula, dialog (ovozli), bosiladigan kataklar, «Ko'p uchraydigan xato», «O'zbek tili bilan solishtiring», «Yodlash usuli», dars ichidagi tekshiruv.
+- **Yakunlash chegarasi 60%:** pastroq natijada dars yakunlanmaydi (+5 XP). «Mashqlarni qayta ishlash» va «Konspektni ko'rish» taklif qilinadi.
+- **v1 progressi ko'chirildi** (1–16 → 101–120; masalan, eski 11-dars → 108–110). Bulutdan eski holat kelsa ham ro'yxat chizilganda qayta ko'chiriladi.
+- Fayllar: `fr-a1.v2.js`, `fr-tools.v2.js`, `learnlang.v2.css`. v1 fayllari o'chirildi.
