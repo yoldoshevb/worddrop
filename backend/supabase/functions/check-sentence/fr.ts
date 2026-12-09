@@ -19,6 +19,15 @@ const FR_THEMES = [
   "les saisons", "la musique", "les métiers", "le logement", "les directions", "le marché",
 ];
 
+/* So'z o'yini bosqichlari grammatika kursi tartibida: 2-bosqichdan boshlab shu ro'yxat bo'yicha, keyin aralash */
+const FR_CURRICULUM = [
+  "se présenter", "la politesse", "la famille", "les nombres", "l'heure et les jours", "la nourriture",
+  "au café", "la maison", "la ville", "les directions", "les vêtements", "les couleurs", "la météo",
+  "le temps libre", "l'école", "les métiers", "le corps", "la santé", "les transports", "faire les courses",
+  "au restaurant", "les voyages", "les animaux", "la nature", "les émotions", "le téléphone et internet",
+  "le sport", "les fêtes", "les saisons", "à l'hôtel",
+];
+
 const FR_LETTERS = /^[A-Za-zÀ-ÖØ-öø-ÿŒœÆæ' ]+$/;
 
 const LEARNER =
@@ -146,7 +155,9 @@ Respond with JSON ONLY: {"meaning": "<the Uzbek hint>"}`;
     const cefrIn = String(body.cefr || "");
     const cefr = ["A1", "A2", "B1", "B2"].includes(cefrIn) ? cefrIn : (level <= 20 ? "A1" : level <= 45 ? "A2" : level <= 80 ? "B1" : "B2");
     const avoid = (Array.isArray(body.avoid) ? body.avoid : []).slice(-400).map((t: any) => sanitizeText(t, 40)).filter(Boolean);
-    const theme = FR_THEMES[(level * 7 + Math.floor(Math.random() * 3)) % FR_THEMES.length];
+    const theme = level >= 2 && level - 2 < FR_CURRICULUM.length
+      ? FR_CURRICULUM[level - 2]
+      : FR_THEMES[(level * 7 + Math.floor(Math.random() * 3)) % FR_THEMES.length];
     const system =
 `You design French vocabulary lessons.
 ${LEARNER}

@@ -254,6 +254,9 @@ datasets/
 *.mp3
 # Multilevel imtihon yozuvlari saytda xizmat qiladi (tools/ml_audio.py)
 !fronted/ml-audio/**/*.mp3
+# Fransuz tili ovozlari (tools/fr_audio.py, tools/fr_listen_build.py)
+!fronted/fr-audio/*.mp3
+!fronted/listening-fr/audio/*.mp3
 *.wav
 *.flac
 *.aac

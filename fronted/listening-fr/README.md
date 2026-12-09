@@ -1,6 +1,9 @@
 # Fransuz tili: tinglash darslari
 
-Bu papka WordDrop'dagi fransuzcha tinglash darslari uchun. Hozircha bo'sh, darslarni birga to'ldiramiz.
+Bu papka WordDrop'dagi fransuzcha tinglash darslari uchun. Hozir 6 ta A1 darsi bor (2026-12-09).
+Darslar `tools/fr_listen_src.json` da yoziladi va `python3 tools/fr_listen_build.py <Kokoro papkasi>` bilan
+`lessons.json` hamda `audio/<id>.mp3` ga aylantiriladi: ovoz Kokoro (ayol) va Piper (erkak, `FR_MALE`),
+har qatorning boshlanish vaqti `t` avtomatik hisoblanadi. Qo'lda `lessons.json` ni tahrirlamang.
 Ilova `lessons.json` faylini o'zi o'qiydi. Fayl bo'sh bo'lsa, xaritadagi tinglash nuqtalari «tez orada» bo'lib ko'rinadi.
 Dars qo'shilsa, nuqta o'zi ochiladi: birinchisi 1-bosqichdan keyin, qolganlari har 10 bosqichda bittadan.
 

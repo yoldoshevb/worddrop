@@ -323,3 +323,26 @@ Boshqa tomon hududida o'zgarish kerak bo'lsa — avval Bexruz orqali kelishiladi
 - **Yakunlash chegarasi 60%:** pastroq natijada dars yakunlanmaydi (+5 XP). «Mashqlarni qayta ishlash» va «Konspektni ko'rish» taklif qilinadi.
 - **v1 progressi ko'chirildi** (1–16 → 101–120; masalan, eski 11-dars → 108–110). Bulutdan eski holat kelsa ham ro'yxat chizilganda qayta ko'chiriladi.
 - Fayllar: `fr-a1.v2.js`, `fr-tools.v2.js`, `learnlang.v2.css`. v1 fayllari o'chirildi.
+
+## 2026-12-09 (4) — Fransuz: Kokoro ovozlari, takrorlash, gapirish, tinglash, A1 yakuniy test
+- Egasining savoli: «Shu darslik bilan rostdan o'rganadimi?». Halol javob: poydevor beradi, lekin takrorlash, gapirish va tinglash yetishmaydi. Egasi 5 ta qo'shimchani tasdiqladi.
+- **Kokoro ovozlari** (`tools/fr_audio_texts.mjs` → `tools/fr_audio.py` → `fronted/fr-audio/<xesh>.mp3` + `index.json`):
+  - Darslardagi barcha misollar, dialoglar, raqamlar (0–100), jins mashqi otlari, so'z to'plamlari va test tinglash matnlari ovozlashtirildi (taxminan 730 ta).
+  - Ilova (`fr-audio.v1.js`) matn xeshini hisoblaydi: fayl bo'lsa MP3 ni o'ynatadi, bo'lmasa qurilma ovoziga o'tadi. `speakNative` fransuzda avval shuni tekshiradi.
+  - Erkak ovozi (dialoglar) — Piper (`tools/fr_tts.py`, `FR_MALE=piper:tom|piper:pierre`); ikkala ovoz bir xil balandlikka keltiriladi.
+- **1. Grammatikani takrorlash:**
+  - Dars yakunlangach 1, 3, 7, 21, 60 kunlik oraliqlar bilan takrorlash. Holat `grRev` (state) da saqlanadi.
+  - Bosh sahifa va Grammatika ro'yxatida «Takrorlash vaqti keldi» kartasi chiqadi. Sessiya: 4 tagacha darsdan aralash mashqlar.
+  - Xatosiz o'tilgan dars keyingi oraliqqa o'tadi, xato bo'lsa ertaga qaytadi.
+- **2. Gapirish mashqi:**
+  - Har darsga uning o'z misollaridan 2 ta «Ovoz chiqarib ayting» mashqi avtomatik qo'shiladi: avval Kokoro ovozi, keyin mikrofon.
+  - Tanib olish: brauzerda fr-FR, Telegram ichida server Whisper (`lang=fr`).
+  - Natija: tanilgan so'zlar yashil, yetishmaganlari qizil; 70% va undan yuqori — to'g'ri, 3 tagacha urinish.
+  - Mikrofon yo'q, ruxsat berilmagan yoki mehmon bo'lsa — «3 marta ovoz chiqarib ayting» rejimi. Ballga qo'shilmaydi, har to'g'ri talaffuz +2 XP.
+- **3. So'z o'yini:** 2–31-bosqich mavzulari grammatika kursi tartibida (`FR_CURRICULUM`, `check-sentence/fr.ts`), keyin aralash.
+- **4. Tinglash:** 6 ta A1 dars (tanishuv, kafe, oila, vokzal e'lonlari, yo'l so'rash, dam olish — passé composé). Bosh sahifadagi «Tinglash» endi darslar ro'yxatini ochadi.
+- **5. A1 yakuniy test (DELF A1 uslubida, `fr-a1-test.v1.js`):**
+  - 8 ta tinglash (har biri 2 martagacha eshitiladi), 8 ta o'qish (taklifnoma, menyu, e'lon, matn), 12 ta grammatika va lug'at, 1 ta yozma xabar (AI baholaydi).
+  - Har bo'lim 25 ball. Test paytida javob ko'rsatilmaydi; oxirida bo'limlar bo'yicha natija va xatolar tahlili chiqadi.
+  - Eng yaxshi natija `grRev.__test` da. Birinchi marta 60 va undan yuqori ball — +50 XP va +30 WC.
+- Fayllar: `fr-a1.v3.js`, `learnlang.v3.css`, `fr-audio.v1.js`, `fr-a1-test.v1.js`. `app.svg-ikonkalar` yangi hashda (`speakDevice`, `grRev`).

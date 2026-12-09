@@ -33,6 +33,16 @@
 /sw.js
   Cache-Control: no-cache, no-store, must-revalidate
 
+# Fransuz ovozlari: ro'yxatlar har doim yangi, MP3 manzillarida ?v= bor
+/fr-audio/index.json
+  Cache-Control: no-cache, must-revalidate
+/listening-fr/lessons.json
+  Cache-Control: no-cache, must-revalidate
+/fr-audio/*.mp3
+  Cache-Control: public, max-age=31536000, immutable
+/listening-fr/audio/*
+  Cache-Control: public, max-age=31536000, immutable
+
 /manifest.json
   Cache-Control: no-cache, no-store, must-revalidate
   Content-Type: application/manifest+json
