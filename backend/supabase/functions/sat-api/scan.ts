@@ -1,4 +1,4 @@
-// action "scan" — «Rasmdan yordam»: o'quvchi masala rasmini yuboradi, Mentor uni o'qiydi va
+// action "scan" — «Rasmdan yordam» (/scan): o'quvchi masala rasmini yuboradi, Mentor uni o'qiydi va
 // javobni AYTMASDAN yechishga yo'naltiradi.
 //   mode "read"   — rasm (data URL) → masala matni, variantlar, chizma tavsifi, berilganlar, nima topiladi, mavzu.
 //                   Rasm faqat Gemini'ga yuboriladi (Groq'da rasm modeli yo'q). Rasm saqlanmaydi.

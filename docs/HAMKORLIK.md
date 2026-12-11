@@ -395,3 +395,15 @@ Boshqa tomon hududida o'zgarish kerak bo'lsa — avval Bexruz orqali kelishiladi
 - **About:** «100% bepul» o'rniga «0 reklama, asosiy darslar bepul»; vaqt chizig'iga Sentabr–Dekabr bandi.
 - **FAQ:** «WordDrop bepulmi?» javobi Pro'ni ochiq aytadi.
 - `sitemap.xml` lastmod yangilandi.
+- **Tuzatish 2 (egasining sinovi, 21:45 — «endless»):** ichma-ich kasrli masalada Mentor aylanib qoldi.
+  - Sabablar:
+    - Oraliq natijani topish uchun yechimdagi har qanday son (1, 2, 4) bilan solishtirilardi, shuning uchun noto'g'ri javoblar ham «Oraliq natija to'g'ri» deb chiqardi.
+    - Oraliq javoblar urinish hisoblanmagani uchun to'liq yechim hech qachon ochilmasdi.
+    - Mentor yechimning qaysi bosqichida turganini bilmasdi va bir qadamni qayta-qayta so'rardi.
+  - Endi:
+    - Oraliq javobni model yechim rejasi (raqamlangan qadamlar) bo'yicha baholaydi.
+    - Har javobda rejada bir qadam oldinga yuriladi. Bir qadamda ikki marta adashilsa, o'sha qadam ochiq ko'rsatilib, keyingisiga o'tiladi.
+    - Murabbiy javoblari «medium» darajadagi fikrlash bilan beriladi, chunki «low» darajada kasr hisoblarida ham adashardi.
+    - To'liq yechim 4 ta urinish yoki savol, 2 ta xato yoki 3 ta ishoradan keyin ochiladi.
+    - Masala matni katta kasrlar bilan chiqadi.
+  - Deploy workflow: Supabase CLI versiyasi 3.6.0 ga qotirildi, chunki «latest» GitHub API cheklovi tufayli ikki marta yiqildi.
