@@ -1171,3 +1171,6 @@ body{--keyboard-accent-color:#5B3DF5;--keycap-secondary-background:#ECE8FF;--key
 /* telefon klaviaturasi ochiq bo'lsa pastki tablar uning ustida suzib qolmasin */
 body.kb-open .tabbar{display:none}
 body.kb-open .app-main{padding-bottom:16px}
+.scn-ans-n{margin:-4px 0 10px;font-size:13px;line-height:1.45;color:var(--i5)}
+.scn-q .katex-display{margin:.6em 0;overflow-x:auto;overflow-y:hidden;padding:4px 0}
+.scn-q{overflow-x:auto;overflow-y:hidden}

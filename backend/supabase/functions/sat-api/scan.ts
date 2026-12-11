@@ -204,23 +204,18 @@ Qat'iy qoidalar:
 - Qisqa yoz: 2–6 gap. Formulalar $...$ ichida LaTeX. Sarlavha, jadval va emoji ishlatma.
 - Hisoblarni o'zing tekshir; berilgan to'g'ri javobga zid gapirma.
 - O'quvchi suhbatda aslida yozmagan narsani «siz yozdingiz» dema; faqat uning yuborgan javobi va savollariga tayan.
-- Pul miqdorini «2,40 dollar» deb so'z bilan yoz; $ belgisini faqat formulalar uchun ishlat.`;
+- Pul miqdorini «2,40 dollar» deb so'z bilan yoz; $ belgisini faqat formulalar uchun ishlat.
+- Suhbatni yechim rejasi bo'yicha OLDINGA olib bor: o'quvchi to'g'ri topgan yoki sen tasdiqlagan qadamni qayta so'rama, o'z oldingi gaplaringga zid gapirma. Agar o'quvchi bir qadamda ikki marta adashgan yoki «bilmayman» desa, shu qadamni ochiq hisoblab ko'rsat va keyingi qadamga o't — aylanib qolma.`;
 const REVEAL_SYS = `Sen Mentor — SATScholar murabbiyisan. O'quvchi masala ustida ishlab bo'ldi va endi to'liq yechimni so'radi: bu safar yechimni oxirigacha, javobi bilan ko'rsat.
 Faqat o'zbek tilida (lotin), «siz» deb yoz. Formulalar $...$ ichida LaTeX. Pul miqdorini «2,40 dollar» deb so'z bilan yoz. Sarlavha, jadval va emoji ishlatma. Berilgan to'g'ri javobga va tekshirilgan yechimga tayan.`;
 function ctx(b: any, sd: any) {
-  return `Masala:\n${problemText(b)}\nTo'g'ri javob (FAQAT SEN UCHUN, o'quvchiga aytma): ${sd.a}\nTekshirilgan yechim qadamlari (FAQAT SEN UCHUN): ${(sd.st || []).join(" | ")}\nAsosiy g'oya: ${sd.k || ""}\n`;
+  const plan = (sd.st || []).map((x: string, i: number) => `${i + 1}) ${x}`).join("\n");
+  return `Masala:\n${problemText(b)}\nTo'g'ri javob (FAQAT SEN UCHUN, o'quvchiga aytma): ${sd.a}\nTekshirilgan yechim rejasi (FAQAT SEN UCHUN):\n${plan}\nAsosiy g'oya: ${sd.k || ""}\n`;
 }
 function hist(b: any) {
-  return (Array.isArray(b.history) ? b.history : []).slice(-8)
+  return (Array.isArray(b.history) ? b.history : []).slice(-12)
     .filter((m: any) => m && (m.role === "user" || m.role === "assistant"))
     .map((m: any) => `${m.role === "user" ? "O'quvchi" : "Mentor"}: ${clip(m.content, 700)}`).join("\n");
-}
-// O'quvchi javobi yechimdagi oraliq natijaga tengmi (masalan savol tomonni so'raydi, o'quvchi burchakni topgan)?
-function isStep(sd: any, user: string, q: string) {
-  const x = numOf(user); if (x == null) return false;
-  const nums = (t: string) => (t.replace(/\\frac\{(-?[\d.]+)\}\{(-?[\d.]+)\}/g, (_m, a, b) => String(Number(a) / Number(b))).match(/-?\d+(?:\.\d+)?/g) || []).map(Number);
-  const given = new Set(nums(q));
-  return nums((sd.st || []).join(" ")).some((v) => !given.has(v) && Math.abs(v - x) <= 1e-6 * Math.max(1, Math.abs(v)));
 }
 function isRight(sd: any, user: string) {
   if (sd.t === "mc") return normAns(user) === normAns(sd.a);
@@ -259,15 +254,23 @@ export async function scanCoach(b: any, json: J, charge: Charge & { left?: () =>
       right = !!(v && v.equivalent === true);
     }
     if (right) return json({ correct: true, text: "", left });
-    if (sd.t !== "mc" && isStep(sd, ua, clip(b.q, 3000))) {
-      user = `${c}${h ? "Suhbat:\n" + h + "\n" : ""}O'quvchi javob sifatida «${ua}» ni yubordi. Bu son yechimdagi TO'G'RI ORALIQ NATIJA, lekin savol boshqa kattalikni so'raydi.
-Avval uni maqta: «${ua}» qaysi kattalik ekanini ayt va u to'g'ri ekanini tasdiqla. Keyin savolda aynan nima topilishi kerakligini eslat va shu oraliq natijadan keyingi bitta qadamni topishga yo'naltiruvchi savol ber. Yakuniy javobni va keyingi oraliq sonlarni aytma. 2–4 gap.`;
-      const t = await text(COACH_SYS, user, { max: 900, temp: 0.3 });
-      if (!t) return json({ error: "ai_unavailable", msg: "Mentor hozir javob bera olmadi. Birozdan keyin qayta urinib ko'ring." }, 503);
-      return json({ correct: false, partial: true, text: t, left });
-    }
-    user = `${c}${h ? "Suhbat:\n" + h + "\n" : ""}O'quvchi javob berdi: «${ua}» — bu savolga yakuniy javob sifatida XATO.
-Agar bu javobga olib keladigan tipik xato aniq ko'rinsa (masalan foizni ayirish o'rniga ko'paytirish, ishorani unutish, noto'g'ri tomonni olish), uni ehtiyotkorlik bilan «balki ...» deb ayt; aniq bo'lmasa, taxmin to'qima — o'quvchidan hisobini qadamma-qadam yozib ko'rsatishni so'ra. Qaysi qadamni qayta tekshirish kerakligini ko'rsat, lekin to'g'ri javobni, to'g'ri variantni, yakuniy sonni va oraliq natijalarni aytma; o'quvchi topishi kerak bo'lgan hech qanday sonni yozma. Agar o'quvchi suhbatda shu javobni oldin ham yuborgan bo'lsa, xuddi o'sha gapni takrorlama — boshqa tomondan yondash (masalan savolda aynan nima so'ralganini birga o'qishni taklif qil). Oxirida o'quvchiga o'z hisobini qaytadan tekshirishi uchun bitta aniq savol ber. 2–5 gap.`;
+    // Yakuniy javob emas. O'quvchi ko'pincha Mentorning oraliq savoliga javob beradi — model shuni baholaydi
+    // va rejada bir qadam oldinga yuradi (aylanib qolmaslik uchun).
+    const turn = Math.max(1, Math.min(40, Number(b.turn) || 1));
+    const judge = `${c}${h ? "Suhbat:\n" + h + "\n" : ""}O'quvchining yangi javobi: «${ua}» (bu masalaning YAKUNIY javobi sifatida noto'g'ri; o'quvchi bilan ${turn}-marta gaplashilmoqda).
+Avval o'zing aniqla:
+- Bu javob Mentorning oxirgi savoliga (yoki rejadagi hali tasdiqlanmagan biror oraliq natijaga) TO'G'RI javobmi? Hisobni o'zing qayta tekshir.
+- O'quvchi rejaning qaysi qadamida turibdi? Shu qadamda oldin ham adashganmi?
+So'ng FAQAT bitta JSON qaytar: {"verdict": "step_right" | "wrong", "text": "o'quvchiga javob"}.
+"text" qoidalari:
+- step_right: qisqa tasdiqla (bu qaysi kattalik ekanini ayt), so'ng rejaning KEYINGI qadamiga bitta aniq savol ber. Tasdiqlangan qadamni qayta so'rama.
+- wrong va bu qadamda birinchi xato: xato qayerdaligini ko'rsat (kerak bo'lsa «balki ...» deb), to'g'ri sonni aytma, o'sha savolni boshqa so'z bilan, osonroq qilib ber.
+- wrong va o'quvchi shu qadamda oldin ham adashgan: shu qadamni ochiq hisoblab ko'rsat va keyingi qadamga savol ber.
+- Masalaning yakuniy javobini hech qachon aytma. 2–5 gap. Formulalar $...$ ichida, JSON ichida teskari chiziqni ikkilantir (masalan \\\\frac).`;
+    const raw = await text(COACH_SYS, judge, { max: 4000, temp: 0.2, effort: "medium" });
+    const jv = parseJson(raw || "");
+    if (!jv || !jv.text) return json({ error: "ai_unavailable", msg: "Mentor hozir javob bera olmadi. Birozdan keyin qayta urinib ko'ring." }, 503);
+    return json({ correct: false, partial: jv.verdict === "step_right", text: clip(jv.text, 2500), left });
   } else if (kind === "ask") {
     user = `${c}${h ? "Suhbat:\n" + h + "\n" : ""}O'quvchining savoli: «${clip(b.msg, 600)}»
 Savolga Sokrat uslubida javob ber: tushunchani tushuntir yoki yo'naltiruvchi savol ber, lekin yakuniy javobni va oxirgi hisobni aytma. Agar o'quvchi to'g'ridan-to'g'ri javobni so'rasa, muloyimlik bilan rad et va keyingi kichik qadamni taklif qil.`;
@@ -275,9 +278,10 @@ Savolga Sokrat uslubida javob ber: tushunchani tushuntir yoki yo'naltiruvchi sav
     user = `${c}O'quvchi masala ustida ishladi va endi to'liq yechimni ko'rmoqchi. To'liq yechimni raqamlangan qadamlar bilan yoz (3–7 qadam), oxirida javobni ayt.
 So'ng alohida xatboshida: «SAT maslahati:» deb boshlab, shu turdagi savolni imtihonda tezroq yechish usulini (masalan Desmos, javoblardan orqaga ishlash, son qo'yib tekshirish) bir-ikki gapda ayt. Oxirida «Tipik tuzoq:» deb, bu masalada ko'p uchraydigan xatoni bir gapda ayt.`;
   } else return json({ error: "bad_request" }, 400);
-  if (kind !== "check") { const r = await pay(); if (r) return r; }
-  const t = await text(kind === "reveal" ? REVEAL_SYS : COACH_SYS, user, { max: kind === "reveal" ? 2200 : 1200, temp: 0.3 });
+  { const r = await pay(); if (r) return r; }
+  // medium: past darajada model oddiy kasr hisoblarida ham adashardi
+  const t = await text(kind === "reveal" ? REVEAL_SYS : COACH_SYS, user, { max: kind === "reveal" ? 5000 : 3500, temp: 0.3, effort: "medium" });
   if (!t) return json({ error: "ai_unavailable", msg: "Mentor hozir javob bera olmadi. Birozdan keyin qayta urinib ko'ring." }, 503);
-  return json({ text: t, correct: kind === "check" ? false : undefined, unsure: !!sd.u, left });
+  return json({ text: t, unsure: !!sd.u, left });
 }
-export const _t = { numOf, isRight, isStep, parseJson };
+export const _t = { numOf, isRight, parseJson };

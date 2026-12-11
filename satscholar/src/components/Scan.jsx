@@ -166,7 +166,7 @@ export default function Scan({ lessons = {} }) {
 function Problem({ M, p }) {
   return (
     <div class="scn-prob">
-      <div class="scn-q" dangerouslySetInnerHTML={{ __html: md(M, p.q) }} />
+      <div class="scn-q" dangerouslySetInnerHTML={{ __html: mdBig(M, p.q) }} />
       {p.figure && <details class="scn-fig"><summary>Chizma yoki jadval tavsifi</summary><p dangerouslySetInnerHTML={{ __html: md(M, p.figure) }} /></details>}
       {p.type === 'mc' && p.opts.length > 0 && (
         <ol class="scn-opts">{p.opts.map((o, i) => <li><b>{L[i]}</b><span dangerouslySetInnerHTML={{ __html: mdBig(M, o) }} /></li>)}</ol>
@@ -255,7 +255,9 @@ function Work({ M, p, img, lessons, onNew, onSave }) {
   const touch = useTouch();
   const endRef = useRef(null);
   const hints = msgs.filter((m) => m.kind === 'hint').length;
-  const canReveal = solved || tries >= 2 || hints >= 3;
+  const turns = msgs.filter((m) => m.role === 'user').length;
+  // Aylanib qolmaslik uchun: 2 ta xato, 3 ta ishora yoki 4 ta urinish/savoldan keyin to'liq yechim ochiladi
+  const canReveal = solved || tries >= 2 || hints >= 3 || turns >= 4;
   const les = p.topic && lessons[p.topic];
 
   useEffect(() => {
@@ -300,7 +302,7 @@ function Work({ M, p, img, lessons, onNew, onSave }) {
     // Bir xil javobni qayta yuborish so'rov sarflamaydi
     if (v.replace(/\s/g, '') === lastWrong) { setNote("Bu javob hozirgina tekshirildi. Mentorning savolini o'qing yoki ishora oling."); return; }
     setNote('');
-    const r = await coach('check', { answer: v }, { role: 'user', kind: 'q', content: `Javobim: ${v.replace(/-/g, '−')}` });
+    const r = await coach('check', { answer: v, turn: turns + 1 }, { role: 'user', kind: 'q', content: `Javobim: ${v.replace(/-/g, '−')}` });
     if (!r) return;
     if (r.d.correct) { setSolved(true); setMsgs([...r.base, { role: 'assistant', kind: 'ok', content: "To'g'ri! Masalani o'zingiz yechdingiz." }]); }
     else {
@@ -313,7 +315,7 @@ function Work({ M, p, img, lessons, onNew, onSave }) {
     const r = await coach('reveal', {}, null);
     if (r) { setRevealed(true); setMsgs([...r.base, { role: 'assistant', kind: 'sol', content: r.d.text }]); }
   }
-  const lockNote = tries >= 1 ? `Yana ${Math.max(0, 2 - tries)} marta urinib ko'ring yoki ishoralardan foydalaning.` : "Avval o'zingiz urinib ko'ring: 2 ta javob yoki 3 ta ishoradan keyin ochiladi.";
+  const lockNote = turns >= 1 ? `Yana ${Math.max(1, 4 - turns)} ta javob yoki savoldan keyin ochiladi.` : "Avval o'zingiz urinib ko'ring: bir necha javob yoki 3 ta ishoradan keyin ochiladi.";
 
   return (
     <div class="scn-work">
@@ -372,7 +374,8 @@ function Work({ M, p, img, lessons, onNew, onSave }) {
 
           {!solved && seal && (
             <div class="scn-ans">
-              <p class="scn-lab">Sizning javobingiz</p>
+              <p class="scn-lab">Javobingiz</p>
+              <p class="scn-ans-n">{MENTOR}ning savoliga javob yoki masalaning yakuniy javobi — qaysi ekanini o'zi ajratadi.</p>
               {p.type === 'mc'
                 ? <div class="scn-abcd" role="radiogroup" aria-label="Javob varianti">{p.opts.map((o, i) => <button role="radio" aria-checked={sel === i} class={sel === i ? 'on' : ''} onClick={() => { setSel(i); setNote(''); }}>{L[i]}</button>)}</div>
                 : txtMode
