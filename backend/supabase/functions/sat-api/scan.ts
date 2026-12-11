@@ -205,6 +205,7 @@ Qat'iy qoidalar:
 - Hisoblarni o'zing tekshir; berilgan to'g'ri javobga zid gapirma.
 - O'quvchi suhbatda aslida yozmagan narsani «siz yozdingiz» dema; faqat uning yuborgan javobi va savollariga tayan.
 - Pul miqdorini «2,40 dollar» deb so'z bilan yoz; $ belgisini faqat formulalar uchun ishlat.
+- Har qanday formula va LaTeX buyrug'i faqat $...$ ichida bo'lsin. Inglizcha atama ishlatma: numerator — surat, denominator — maxraj.
 - Suhbatni yechim rejasi bo'yicha OLDINGA olib bor: o'quvchi to'g'ri topgan yoki sen tasdiqlagan qadamni qayta so'rama, o'z oldingi gaplaringga zid gapirma. Agar o'quvchi bir qadamda ikki marta adashgan yoki «bilmayman» desa, shu qadamni ochiq hisoblab ko'rsat va keyingi qadamga o't — aylanib qolma.`;
 const REVEAL_SYS = `Sen Mentor — SATScholar murabbiyisan. O'quvchi masala ustida ishlab bo'ldi va endi to'liq yechimni so'radi: bu safar yechimni oxirigacha, javobi bilan ko'rsat.
 Faqat o'zbek tilida (lotin), «siz» deb yoz. Formulalar $...$ ichida LaTeX. Pul miqdorini «2,40 dollar» deb so'z bilan yoz. Sarlavha, jadval va emoji ishlatma. Berilgan to'g'ri javobga va tekshirilgan yechimga tayan.`;
@@ -259,11 +260,12 @@ export async function scanCoach(b: any, json: J, charge: Charge & { left?: () =>
     const turn = Math.max(1, Math.min(40, Number(b.turn) || 1));
     const judge = `${c}${h ? "Suhbat:\n" + h + "\n" : ""}O'quvchining yangi javobi: «${ua}» (bu masalaning YAKUNIY javobi sifatida noto'g'ri; o'quvchi bilan ${turn}-marta gaplashilmoqda).
 Avval o'zing aniqla:
-- Bu javob Mentorning oxirgi savoliga (yoki rejadagi hali tasdiqlanmagan biror oraliq natijaga) TO'G'RI javobmi? Hisobni o'zing qayta tekshir.
+- Bu javob Mentorning oxirgi savoliga TO'G'RI javobmi? Agar yo'q bo'lsa, rejadagi BOSHQA biror oraliq natijaga (masalan butun maxraj yoki butun surat qiymatiga) tengmi? Rejadagi har bir oraliq qiymatni o'zing hisoblab, o'quvchi javobi bilan solishtir — o'quvchi oldinga o'tib ketgan bo'lishi mumkin.
+- O'quvchi aynan «${ua}» deb yozdi; boshqa son yozgan deb aytma.
 - O'quvchi rejaning qaysi qadamida turibdi? Shu qadamda oldin ham adashganmi?
 So'ng FAQAT bitta JSON qaytar: {"verdict": "step_right" | "wrong", "text": "o'quvchiga javob"}.
 "text" qoidalari:
-- step_right: qisqa tasdiqla (bu qaysi kattalik ekanini ayt), so'ng rejaning KEYINGI qadamiga bitta aniq savol ber. Tasdiqlangan qadamni qayta so'rama.
+- step_right: qisqa tasdiqla (bu qaysi kattalik ekanini ayt; o'quvchi bir necha qadamni birdan bajargan bo'lsa, shuni ham tan ol), so'ng rejaning KEYINGI qadamiga bitta aniq savol ber. Tasdiqlangan qadamni qayta so'rama.
 - wrong va bu qadamda birinchi xato: xato qayerdaligini ko'rsat (kerak bo'lsa «balki ...» deb), to'g'ri sonni aytma, o'sha savolni boshqa so'z bilan, osonroq qilib ber.
 - wrong va o'quvchi shu qadamda oldin ham adashgan: shu qadamni ochiq hisoblab ko'rsat va keyingi qadamga savol ber.
 - Masalaning yakuniy javobini hech qachon aytma. 2–5 gap. Formulalar $...$ ichida, JSON ichida teskari chiziqni ikkilantir (masalan \\\\frac).`;
