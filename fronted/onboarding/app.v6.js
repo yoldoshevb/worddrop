@@ -1,4 +1,4 @@
-/* WordDrop onboarding v5 — bitta savol, bitta ekran.
+/* WordDrop onboarding v6 — bitta savol, bitta ekran.
    Ma'lumot shakli o'zgarmagan (`wd_profile_v3`, `wd_onb_done_v3`, Supabase
    `wd_profiles`), shuning uchun app.html bilan to'liq mos. */
 import { h, render } from "./preact-10.29.8.js";
@@ -152,7 +152,12 @@ function App() {
   const idx = Math.max(0, flow.indexOf(screen === "check" ? "level" : screen));
   const progress = screen === "plan" ? 1 : (idx + (screen === "check" ? 0.5 : 0)) / (flow.length - 1);
 
-  const go = (name) => { clearTimeout(timer.current); setNotice(""); setHist((h) => [...h, name]); };
+  const go = (name) => {
+    clearTimeout(timer.current); setNotice("");
+    /* Birinchi ekrandan o'tdi (javob yoki "O'tkazish") — funnelning 2-bosqichi. */
+    if (screen === "goal") window.wdLogEvent?.("steps_started", { once: true });
+    setHist((h) => [...h, name]);
+  };
   const back = () => { clearTimeout(timer.current); setHist((h) => (h.length > 1 ? h.slice(0, -1) : h)); };
   const nextOf = (cur, p = profile) => {
     const f = ["goal", ...(p.goal?.value === "ielts" ? ["exam"] : []), "level", "skill", "minutes", "days", "topics", "plan"];
@@ -207,7 +212,7 @@ function App() {
 
   const topics = profile.interests?.values || [];
   const S = {
-    goal: { q: "Ingliz tili sizga nima uchun kerak?", body: html`<${Options} items=${GOALS} value=${profile.goal?.value}
+    goal: { q: "Ingliz tili sizga nima uchun kerak?", sub: "Bir necha qisqa savol. Javoblaringizga qarab birinchi darsingizni tuzamiz.", body: html`<${Options} items=${GOALS} value=${profile.goal?.value}
       onPick=${(v) => choose("goal", (p) => (p.goal = { value: v, label: title(GOALS, v) }))} />` },
     exam: { q: "Qaysi imtihonga tayyorlanyapsiz?", body: html`<${Options} items=${EXAMS} value=${s.exam}
       onPick=${(v) => choose("exam", (p, st) => (st.exam = v))} />` },
