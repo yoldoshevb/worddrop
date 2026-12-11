@@ -3,6 +3,7 @@ import { loadCore } from '../lib/core.js';
 import { askMentor, MENTOR } from '../lib/mentor.js';
 import { richText } from '../lib/mdtext.js';
 import MentorMark from './MentorMark.jsx';
+import GridInput, { useTouch } from './GridInput.jsx';
 
 /* Rasmdan yordam: o'quvchi masala suratini yuboradi → Mentor uni o'qiydi → o'quvchi o'qilganini tasdiqlaydi →
    berilganlar va nima topilishi ko'rsatiladi → Mentor javobni aytmasdan yo'l ko'rsatadi. To'g'ri javob serverda
@@ -248,6 +249,10 @@ function Work({ M, p, img, lessons, onNew, onSave }) {
   const [err, setErr] = useState('');
   const [left, setLeft] = useState(null);
   const [showImg, setShowImg] = useState(false);
+  const [txtMode, setTxtMode] = useState(false);   // javob son emas (ifoda) — oddiy klaviatura
+  const [lastWrong, setLastWrong] = useState('');
+  const [note, setNote] = useState('');
+  const touch = useTouch();
   const endRef = useRef(null);
   const hints = msgs.filter((m) => m.kind === 'hint').length;
   const canReveal = solved || tries >= 2 || hints >= 3;
@@ -292,11 +297,17 @@ function Work({ M, p, img, lessons, onNew, onSave }) {
   async function check() {
     const v = p.type === 'mc' ? (sel == null ? '' : L[sel]) : ans.trim();
     if (!v) return;
-    const shown = p.type === 'mc' ? `Javobim: ${v}` : `Javobim: ${v}`;
-    const r = await coach('check', { answer: v }, { role: 'user', kind: 'q', content: shown });
+    // Bir xil javobni qayta yuborish so'rov sarflamaydi
+    if (v.replace(/\s/g, '') === lastWrong) { setNote("Bu javob hozirgina tekshirildi. Mentorning savolini o'qing yoki ishora oling."); return; }
+    setNote('');
+    const r = await coach('check', { answer: v }, { role: 'user', kind: 'q', content: `Javobim: ${v.replace(/-/g, '−')}` });
     if (!r) return;
     if (r.d.correct) { setSolved(true); setMsgs([...r.base, { role: 'assistant', kind: 'ok', content: "To'g'ri! Masalani o'zingiz yechdingiz." }]); }
-    else { setTries((n) => n + 1); setMsgs([...r.base, { role: 'assistant', kind: 'a', content: r.d.text }]); }
+    else {
+      setLastWrong(v.replace(/\s/g, ''));
+      if (!r.d.partial) setTries((n) => n + 1);
+      setMsgs([...r.base, { role: 'assistant', kind: r.d.partial ? 'part' : 'a', content: r.d.text }]);
+    }
   }
   async function reveal() {
     const r = await coach('reveal', {}, null);
@@ -352,7 +363,7 @@ function Work({ M, p, img, lessons, onNew, onSave }) {
                 ? <div class="mn-row me"><div class="mn-bub">{m.content}</div></div>
                 : m.kind === 'ok'
                   ? <div class="scn-ok" role="status"><b>{m.content}</b><span>Endi yechimni {MENTOR}niki bilan solishtirishingiz mumkin.</span></div>
-                  : <div class="mn-row"><MentorMark /><div class={'mn-bub' + (m.kind === 'sol' ? ' scn-sol' : '')}>{m.kind === 'hint' && <span class="mn-tag">{msgs.filter((x) => x.kind === 'hint').indexOf(m) + 1}-ishora</span>}{m.kind === 'sol' && <span class="mn-tag">To'liq yechim</span>}<div class="rt" dangerouslySetInnerHTML={{ __html: rich(M, m.content) }} /></div></div>)}
+                  : <div class="mn-row"><MentorMark /><div class={'mn-bub' + (m.kind === 'sol' ? ' scn-sol' : '')}>{m.kind === 'hint' && <span class="mn-tag">{msgs.filter((x) => x.kind === 'hint').indexOf(m) + 1}-ishora</span>}{m.kind === 'sol' && <span class="mn-tag">To'liq yechim</span>}{m.kind === 'part' && <span class="mn-tag scn-tag-part">Oraliq natija to'g'ri</span>}<div class="rt" dangerouslySetInnerHTML={{ __html: rich(M, m.content) }} /></div></div>)}
               {busy && <div class="mn-row"><MentorMark /><div class="mn-bub mn-busy"><i /><i /><i /></div></div>}
               <div ref={endRef} />
             </div>
@@ -363,9 +374,14 @@ function Work({ M, p, img, lessons, onNew, onSave }) {
             <div class="scn-ans">
               <p class="scn-lab">Sizning javobingiz</p>
               {p.type === 'mc'
-                ? <div class="scn-abcd" role="radiogroup" aria-label="Javob varianti">{p.opts.map((o, i) => <button role="radio" aria-checked={sel === i} class={sel === i ? 'on' : ''} onClick={() => setSel(i)}>{L[i]}</button>)}</div>
-                : <input class="scn-in" value={ans} onInput={(e) => setAns(e.currentTarget.value)} placeholder="Masalan: 15, 3/4 yoki 0.75" inputMode="decimal" maxLength={40} aria-label="Javob" onKeyDown={(e) => { if (e.key === 'Enter') check(); }} />}
-              <button class="btn btn-primary scn-chk" disabled={busy || (p.type === 'mc' ? sel == null : !ans.trim())} onClick={check}>Tekshirish</button>
+                ? <div class="scn-abcd" role="radiogroup" aria-label="Javob varianti">{p.opts.map((o, i) => <button role="radio" aria-checked={sel === i} class={sel === i ? 'on' : ''} onClick={() => { setSel(i); setNote(''); }}>{L[i]}</button>)}</div>
+                : txtMode
+                  ? <input class="scn-in" value={ans} onInput={(e) => { setAns(e.currentTarget.value); setNote(''); }} placeholder="Masalan: 2x+3" maxLength={60} aria-label="Javob" autoComplete="off" autoCapitalize="off" onKeyDown={(e) => { if (e.key === 'Enter') check(); }} />
+                  : <GridInput value={ans} onChange={(v) => { setAns(v); setNote(''); }} onSubmit={check}
+                      preview={ans && /\//.test(ans) ? <span dangerouslySetInnerHTML={{ __html: M.tx(M.inputTex(ans)) }} /> : null} />}
+              {note && <p class="scn-note" role="status">{note}</p>}
+              {(p.type === 'mc' || txtMode || !touch) && <button class="btn btn-primary scn-chk" disabled={busy || (p.type === 'mc' ? sel == null : !ans.trim())} onClick={check}>Tekshirish</button>}
+              {p.type !== 'mc' && <button class="scn-link" onClick={() => { setTxtMode((t) => !t); setAns(''); }}>{txtMode ? 'Son bilan javob berish' : "Javob son emasmi? Ifoda bilan yozing"}</button>}
             </div>
           )}
 

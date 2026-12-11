@@ -1164,3 +1164,10 @@ body{--keyboard-accent-color:#5B3DF5;--keycap-secondary-background:#ECE8FF;--key
   .scn-thumb img{max-height:520px}
   .scn-work{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}
 }
+.scn-tag-part{color:var(--ok);background:var(--ok-bg)}
+.scn-note{margin:10px 0 0;font-size:14px;color:#6A4A00;background:var(--amber-bg);padding:8px 12px;border-radius:var(--rs)}
+.scn-ans .gi-help{font-size:13px}
+.scn-ans>.scn-link{display:block;margin-top:4px}
+/* telefon klaviaturasi ochiq bo'lsa pastki tablar uning ustida suzib qolmasin */
+body.kb-open .tabbar{display:none}
+body.kb-open .app-main{padding-bottom:16px}

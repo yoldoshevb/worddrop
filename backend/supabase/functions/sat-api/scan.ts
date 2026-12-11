@@ -140,12 +140,12 @@ function problemText(b: any) {
 const SOLVE_SYS = `You are an expert SAT tutor. Solve the problem carefully and verify every calculation. Respond with ONE JSON object only.`;
 const SOLVE_USER = (b: any) => `${problemText(b)}
 
-Return JSON: {"answer": final answer as short text (for multiple choice: the letter only, e.g. "B"), "value": final numeric value if the answer is a number else null, "steps": ["step 1", "step 2", ...] (2–7 short steps in English with LaTeX in $...$), "skill": the key idea in a few words}`;
+Return JSON: {"answer": final answer as short text (for multiple choice: the letter only, e.g. "B"), "value": final numeric value if the answer is a number else null, "steps": ["step 1", "step 2", ...] (2–7 short steps in English with LaTeX in $...$), "skill": the key idea in a few words, "approx": true if the final answer is a rounded decimal approximation else false}`;
 
 const normAns = (s: string) => String(s || "").trim().replace(/^\(?([A-E])\)?[.)]?$/i, "$1").toUpperCase();
 function numOf(s: unknown): number | null {
   if (typeof s === "number") return Number.isFinite(s) ? s : null;
-  let t = String(s ?? "").replace(/\$|\\,|\s/g, "").replace(/\\frac\{(-?[\d.]+)\}\{(-?[\d.]+)\}/g, "$1/$2").replace(/,/g, ".").replace(/^-?\\?[a-z]+=/i, "");
+  let t = String(s ?? "").replace(/\$|\\,|\s|≈|~|\\approx|\^\{?\\circ\}?|°|\\text\{[^}]*\}/g, "").replace(/(?<=\d)(cm|mm|m|km|kg|g|s|dollars?|sm|daraja|degrees?|units?)$/i, "").replace(/\\frac\{(-?[\d.]+)\}\{(-?[\d.]+)\}/g, "$1/$2").replace(/,/g, ".").replace(/^-?\\?[a-z]+=/i, "");
   const f = t.match(/^(-?\d+(?:\.\d+)?)\/(-?\d+(?:\.\d+)?)$/);
   if (f) { const d = Number(f[2]); return d ? Number(f[1]) / d : null; }
   if (/^-?\d*\.?\d+%?$/.test(t)) return Number(t.replace("%", ""));
@@ -175,7 +175,7 @@ export async function scanPrep(b: any, json: J) {
   if (!pick || !pick.answer) return json({ error: "ai_unavailable", msg: "Mentor masalani hozir tahlil qila olmadi. Birozdan keyin qayta urinib ko'ring." }, 503);
   const ans = type === "mc" ? normAns(pick.answer) : clip(pick.answer, 200);
   const steps = (Array.isArray(pick.steps) ? pick.steps : []).slice(0, 8).map((x: unknown) => clip(x, 400));
-  const s = await seal({ a: ans, v: pick.value ?? numOf(pick.answer), st: steps, k: clip(pick.skill, 120), t: type, u: unsure, h: await qHash(clip(b.q, 3000)), ts: Date.now() });
+  const s = await seal({ a: ans, v: pick.value ?? numOf(pick.answer), st: steps, k: clip(pick.skill, 120), t: type, approx: pick.approx === true, u: unsure, h: await qHash(clip(b.q, 3000)), ts: Date.now() });
   return json({ seal: s, unsure, steps: steps.length, left });
 }
 
@@ -198,12 +198,22 @@ function hist(b: any) {
     .filter((m: any) => m && (m.role === "user" || m.role === "assistant"))
     .map((m: any) => `${m.role === "user" ? "O'quvchi" : "Mentor"}: ${clip(m.content, 700)}`).join("\n");
 }
+// O'quvchi javobi yechimdagi oraliq natijaga tengmi (masalan savol tomonni so'raydi, o'quvchi burchakni topgan)?
+function isStep(sd: any, user: string, q: string) {
+  const x = numOf(user); if (x == null) return false;
+  const nums = (t: string) => (t.replace(/\\frac\{(-?[\d.]+)\}\{(-?[\d.]+)\}/g, (_m, a, b) => String(Number(a) / Number(b))).match(/-?\d+(?:\.\d+)?/g) || []).map(Number);
+  const given = new Set(nums(q));
+  return nums((sd.st || []).join(" ")).some((v) => !given.has(v) && Math.abs(v - x) <= 1e-6 * Math.max(1, Math.abs(v)));
+}
 function isRight(sd: any, user: string) {
   if (sd.t === "mc") return normAns(user) === normAns(sd.a);
   const x = numOf(user), y = sd.v ?? numOf(sd.a);
   if (x != null && y != null) {
     // SAT gridded javob: o'nli kasr qisqartirilgan bo'lsa ham qabul (masalan 1/3 → .3333 yoki .333)
-    const tol = /\.\d{3,}/.test(String(user)) ? 1.5e-3 * Math.max(1, Math.abs(y)) : 1e-6 * Math.max(1, Math.abs(y));
+    let tol = /\.\d{3,}/.test(String(user)) ? 1.5e-3 * Math.max(1, Math.abs(y)) : 1e-6 * Math.max(1, Math.abs(y));
+    // Taqribiy javob (masalan a ≈ 27.32): o'quvchi yozgan aniqlikkacha yaxlitlash qabul qilinadi (27.3 yoki 27.32).
+    const yd = (String(sd.a).match(/\.(\d+)/) || ["", ""])[1].length, ud = (String(user).match(/[.,](\d+)/) || ["", ""])[1].length;
+    if ((sd.approx || yd >= 2) && ud >= 1 && ud < Math.max(yd, 3)) tol = Math.max(tol, 0.5 * 10 ** -ud + 1e-9);
     return Math.abs(x - y) <= tol;
   }
   return null;   // son emas — model hal qiladi
@@ -232,8 +242,15 @@ export async function scanCoach(b: any, json: J, charge: Charge & { left?: () =>
       right = !!(v && v.equivalent === true);
     }
     if (right) return json({ correct: true, text: "", left });
-    user = `${c}${h ? "Suhbat:\n" + h + "\n" : ""}O'quvchi javob berdi: «${ua}» — bu XATO.
-Agar bu javobga olib keladigan tipik xato aniq ko'rinsa (masalan foizni ayirish o'rniga ko'paytirish, ishorani unutish, noto'g'ri tomonni olish), uni ehtiyotkorlik bilan «balki ...» deb ayt; aniq bo'lmasa, taxmin to'qima — o'quvchidan hisobini qadamma-qadam yozib ko'rsatishni so'ra. Qaysi qadamni qayta tekshirish kerakligini ko'rsat, lekin to'g'ri javobni, to'g'ri variantni, yakuniy sonni va oraliq natijalarni aytma. Oxirida o'quvchiga o'z hisobini qaytadan tekshirishi uchun bitta aniq savol ber. 2–5 gap.`;
+    if (sd.t !== "mc" && isStep(sd, ua, clip(b.q, 3000))) {
+      user = `${c}${h ? "Suhbat:\n" + h + "\n" : ""}O'quvchi javob sifatida «${ua}» ni yubordi. Bu son yechimdagi TO'G'RI ORALIQ NATIJA, lekin savol boshqa kattalikni so'raydi.
+Avval uni maqta: «${ua}» qaysi kattalik ekanini ayt va u to'g'ri ekanini tasdiqla. Keyin savolda aynan nima topilishi kerakligini eslat va shu oraliq natijadan keyingi bitta qadamni topishga yo'naltiruvchi savol ber. Yakuniy javobni va keyingi oraliq sonlarni aytma. 2–4 gap.`;
+      const t = await text(COACH_SYS, user, { max: 900, temp: 0.3 });
+      if (!t) return json({ error: "ai_unavailable", msg: "Mentor hozir javob bera olmadi. Birozdan keyin qayta urinib ko'ring." }, 503);
+      return json({ correct: false, partial: true, text: t, left });
+    }
+    user = `${c}${h ? "Suhbat:\n" + h + "\n" : ""}O'quvchi javob berdi: «${ua}» — bu savolga yakuniy javob sifatida XATO.
+Agar bu javobga olib keladigan tipik xato aniq ko'rinsa (masalan foizni ayirish o'rniga ko'paytirish, ishorani unutish, noto'g'ri tomonni olish), uni ehtiyotkorlik bilan «balki ...» deb ayt; aniq bo'lmasa, taxmin to'qima — o'quvchidan hisobini qadamma-qadam yozib ko'rsatishni so'ra. Qaysi qadamni qayta tekshirish kerakligini ko'rsat, lekin to'g'ri javobni, to'g'ri variantni, yakuniy sonni va oraliq natijalarni aytma; o'quvchi topishi kerak bo'lgan hech qanday sonni yozma. Agar o'quvchi suhbatda shu javobni oldin ham yuborgan bo'lsa, xuddi o'sha gapni takrorlama — boshqa tomondan yondash (masalan savolda aynan nima so'ralganini birga o'qishni taklif qil). Oxirida o'quvchiga o'z hisobini qaytadan tekshirishi uchun bitta aniq savol ber. 2–5 gap.`;
   } else if (kind === "ask") {
     user = `${c}${h ? "Suhbat:\n" + h + "\n" : ""}O'quvchining savoli: «${clip(b.msg, 600)}»
 Savolga Sokrat uslubida javob ber: tushunchani tushuntir yoki yo'naltiruvchi savol ber, lekin yakuniy javobni va oxirgi hisobni aytma. Agar o'quvchi to'g'ridan-to'g'ri javobni so'rasa, muloyimlik bilan rad et va keyingi kichik qadamni taklif qil.`;
@@ -246,3 +263,4 @@ So'ng alohida xatboshida: «SAT maslahati:» deb boshlab, shu turdagi savolni im
   if (!t) return json({ error: "ai_unavailable", msg: "Mentor hozir javob bera olmadi. Birozdan keyin qayta urinib ko'ring." }, 503);
   return json({ text: t, correct: kind === "check" ? false : undefined, unsure: !!sd.u, left });
 }
+export const _t = { numOf, isRight, isStep };

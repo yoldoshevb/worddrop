@@ -39,5 +39,6 @@ const tools = [['scan', '/scan', 'Rasmdan yordam', I.scan], ['draw', '/draw', 'C
     <nav class="tabbar" aria-label="Bo'limlar">
       {tabs.map(([k, href, t]) => <a href={href} class={active === k ? 'on' : ''} aria-current={active === k ? 'page' : undefined}><svg viewBox="0 0 24 24" set:html={I[k === 'calculator' ? 'calc' : k]} /><span>{t}</span></a>)}
     </nav>
+    <script is:inline>(function(){var v=window.visualViewport;if(!v)return;var f=function(){var a=document.activeElement,t=a&&(a.tagName==='INPUT'||a.tagName==='TEXTAREA')&&!a.readOnly;document.body.classList.toggle('kb-open',!!t&&window.innerHeight-v.height>120)};v.addEventListener('resize',f);document.addEventListener('focusin',function(){setTimeout(f,300)});document.addEventListener('focusout',function(){setTimeout(f,300)})})();</script>
   </body>
 </html>
