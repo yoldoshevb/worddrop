@@ -188,7 +188,6 @@ export async function scanPrep(b: any, json: J) {
     const s3 = await one(0.3);
     if (s3 && same(s3, s1, type)) { pick = s1; unsure = false; } else if (s3 && same(s3, s2, type)) { pick = s2; unsure = false; }
   }
-  if (!pick || !pick.answer) console.log("[scan] prep no answer", JSON.stringify(s1).slice(0, 300), JSON.stringify(s2).slice(0, 300));
   if (!pick || !pick.answer) return json({ error: "ai_unavailable", msg: "Mentor masalani hozir tahlil qila olmadi. Birozdan keyin qayta urinib ko'ring." }, 503);
   const ans = type === "mc" ? normAns(pick.answer) : clip(pick.answer, 200);
   const steps = (Array.isArray(pick.steps) ? pick.steps : []).slice(0, 8).map((x: unknown) => clip(x, 400));
@@ -204,6 +203,7 @@ Qat'iy qoidalar:
 - Tayyor yechim berish o'rniga savol ber: o'quvchi keyingi qadamni o'zi topsin. Har javob oxirida o'quvchiga bitta aniq savol yoki kichik topshiriq qoldir.
 - Qisqa yoz: 2–6 gap. Formulalar $...$ ichida LaTeX. Sarlavha, jadval va emoji ishlatma.
 - Hisoblarni o'zing tekshir; berilgan to'g'ri javobga zid gapirma.
+- O'quvchi suhbatda aslida yozmagan narsani «siz yozdingiz» dema; faqat uning yuborgan javobi va savollariga tayan.
 - Pul miqdorini «2,40 dollar» deb so'z bilan yoz; $ belgisini faqat formulalar uchun ishlat.`;
 const REVEAL_SYS = `Sen Mentor — SATScholar murabbiyisan. O'quvchi masala ustida ishlab bo'ldi va endi to'liq yechimni so'radi: bu safar yechimni oxirigacha, javobi bilan ko'rsat.
 Faqat o'zbek tilida (lotin), «siz» deb yoz. Formulalar $...$ ichida LaTeX. Pul miqdorini «2,40 dollar» deb so'z bilan yoz. Sarlavha, jadval va emoji ishlatma. Berilgan to'g'ri javobga va tekshirilgan yechimga tayan.`;

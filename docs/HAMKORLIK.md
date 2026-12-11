@@ -372,3 +372,11 @@ Boshqa tomon hududida o'zgarish kerak bo'lsa — avval Bexruz orqali kelishiladi
   - «javobni ayting» iltimosiga Mentor javob bermadi, keyingi qadamni so'radi.
 - UI: `satscholar/src/components/Scan.jsx`, `pages/scan.astro`, `site.css` (`.scn-*`). Chap panel va bosh sahifada «Rasmdan yordam» kartasi bor. Audit 360, 390 va 1440 px da 0.
 - Hali sinalmagan: haqiqiy qo'lyozma suratlari. Egasi yuborsa, aniqlikni tekshiramiz.
+- **Tuzatish (egasining telefon sinovidan, 18:05):**
+  - O'quvchi to'g'ri oraliq natijani yubordi (γ = 45°, savol esa tomonni so'ragan). Tizim uni «xato» dedi, Mentor esa «45° bo'lishi kerak» deb o'ziga zid gapirdi.
+    - Endi javob yechim qadamlaridagi son bilan mos kelsa (masalada berilgan sonlar bundan mustasno), «Oraliq natija to'g'ri» deb belgilanadi. Mentor savolda aynan nima so'ralganini eslatadi, bu urinish hisoblanmaydi.
+    - «Xato» javoblarda Mentor o'quvchi topishi kerak bo'lgan hech qanday sonni yozmaydi.
+  - Taqribiy javoblar (27,32 → 27,3) o'quvchi yozgan aniqlikkacha qabul qilinadi. «°», «cm», «≈» belgilari olib tashlanadi.
+  - Bir xil javobni qayta yuborish so'rov sarflamaydi, faqat eslatma chiqadi.
+  - Klaviatura: tizimning «decimal» klaviaturasi o'rniga Mashq bo'limidagi raqam klaviaturasi (a/b, −, nuqta). Javob ifoda bo'lsa, oddiy klaviaturaga o'tish mumkin. Telefon klaviaturasi ochiq bo'lganda pastki tablar yashiriladi (butun ilovada).
+  - Asosiy sabab topildi: yechuvchi model LaTeX'ni bitta teskari chiziq bilan yozganda (`\circ`) JSON o'qilmay qolardi, shuning uchun trigonometriya masalalarida yashirin yechim tayyorlanmasdi. Endi `parseJson` buni to'g'rilaydi. Fikrlash uchun token zaxirasi ham oshirildi.
