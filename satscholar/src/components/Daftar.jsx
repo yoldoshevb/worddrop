@@ -221,6 +221,8 @@ function Welcome({ M, notes, due }) {
 }
 
 /* ───────── yozuv muharriri ───────── */
+// sarlavha uzun bo'lsa qatorga o'tadi (kesilib qolmaydi)
+const fit = (el) => { if (el) { el.style.height = 'auto'; el.style.height = el.scrollHeight + 'px'; } };
 function NoteEditor({ M, WDCalc, note }) {
   const fresh = qs().get('new') === '1';
   const [n, setN] = useState(() => ({ ...note, data: { ...note.data, blocks: note.data.blocks.map(upgrade) } }));
@@ -299,7 +301,7 @@ function NoteEditor({ M, WDCalc, note }) {
       {msg && <p class="dx-msg no-print" role="status" onClick={() => setMsg('')}>{msg}</p>}
 
       <div ref={paper} class="dx-paper">
-        <input class="dx-title" value={n.data.title} onInput={(e) => setData({ title: e.currentTarget.value })} placeholder="Sarlavha" aria-label="Sarlavha" />
+        <textarea class="dx-title" rows={1} value={n.data.title} ref={fit} onInput={(e) => { fit(e.currentTarget); setData({ title: e.currentTarget.value.replace(/\n/g, ' ') }); }} onKeyDown={(e) => { if (e.key === 'Enter') e.preventDefault(); }} placeholder="Sarlavha" aria-label="Sarlavha" />
         <input class="dx-tags no-export" value={(n.data.tags || []).join(', ')} onInput={(e) => setData({ tags: e.currentTarget.value.split(',').map((t) => t.trim()).filter(Boolean).slice(0, 8) })} placeholder="Teglar: algebra, 3D, fizika…" aria-label="Teglar" />
         <h1 class="dx-print-title">{n.data.title}</h1>
         {blocks.map((b, i) => (

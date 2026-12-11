@@ -485,3 +485,8 @@ Egasining talablari: hammasi 100% LaTeX bo'lsin, joy keng va tartibli bo'lsin, i
   - Matnga formula MathLive oynasi orqali qo'yiladi. Jadval kataklari, javob va variantlar ham MathLive'da yoziladi.
 - Eski 1-versiya grafik va 3D bloklari avtomatik yangisiga o'tkaziladi (`upgrade`).
 - **Sinov:** sfera, tor va spiral, giperboloid va parametrli sirt, sferik, Möbius, 2D (sinh, log₂, tengsizlik, qutb) va notanish belgilar — hammasi chizildi, sahifada xato yo'q. Audit 390 va 1440 px da 0.
+- **Tuzatish (egasining skrinshoti, 01:46 — «LaTeX ❎»):** boshqa joydan (ChatGPT va hokazo) ko'chirilgan matnda formulalar `\( … \)` va `\[ … \]` ko'rinishida kelgan va xom holicha chiqib qolgan.
+  - `normMath` (Blocks.jsx) ko'rsatishdan oldin `\(…\)`, `\[…\]`, qator o'rtasidagi `$$…$$`, `\begin{equation|align|gather}` va qatorga bo'linib qolgan `\(` ni bitta LaTeX ko'rinishiga keltiradi.
+  - Qalin matn ichidagi formula (`**$z$**`) `\boldsymbol` bilan chiqadi, yulduzchalar ko'rinmaydi.
+  - Sarlavha maydoni endi qatorga o'tadi, ya'ni uzun sarlavha telefonda kesilmaydi.
+  - Bu tuzatish ilgari saqlangan yozuvlarga ham avtomatik ta'sir qiladi.

@@ -33,9 +33,35 @@ export function upgrade(b) {
   return b;
 }
 
-/* ───────── matn ───────── */
+/* ───────── matn ─────────
+   Boshqa joydan (ChatGPT, Word, Overleaf) ko'chirilgan matnda formula \( … \), \[ … \], $$ … $$ yoki
+   \begin{equation} … \end{equation} ko'rinishida keladi — hammasi bir xil LaTeX ko'rinishiga keltiriladi. */
+export function normMath(src) {
+  let s = String(src || '').replace(/\r/g, '');
+  s = s.replace(/\\[ \t]*\n[ \t]*([(\[])/g, '\\$1');          // qatorga bo'linib qolgan \( yoki \[
+  s = s.replace(/\\begin\{(equation|align|gather|displaymath)\*?\}([\s\S]*?)\\end\{\1\*?\}/g, (m, env, body) => `\n$$${env === 'align' ? `\\begin{aligned}${body}\\end{aligned}` : body.trim()}$$\n`);
+  s = s.replace(/\\\[([\s\S]+?)\\\]/g, (m, f) => `\n$$${f.replace(/\s*\n\s*/g, ' ').trim()}$$\n`);
+  s = s.replace(/\$\$([\s\S]+?)\$\$/g, (m, f, i, all) => { const before = all.slice(0, i), alone = /(^|\n)\s*$/.test(before); return alone ? m : `\n$$${f.trim()}$$\n`; });
+  s = s.replace(/\\\(([\s\S]+?)\\\)/g, (m, f) => `$${f.replace(/\s*\n\s*/g, ' ').trim()}$`);
+  // **… $x$ …** — qalin matn ichidagi formula ham qalin bo'lsin (aks holda yulduzchalar ko'rinib qoladi)
+  s = s.split('\n').map((line) => {
+    const parts = line.split('**');
+    if (parts.length < 3 || !line.includes('$')) return line;
+    return parts.map((p, i) => {
+      if (i % 2 === 0 || i === parts.length - 1 && parts.length % 2 === 0) return i % 2 ? '**' + p : p;   // juftsiz ** — o'z holicha
+      if (!p.includes('$')) return `**${p}**`;
+      return p.split(/(\$[^$]+\$)/).map((q) => {
+        if (/^\$[^$]+\$$/.test(q)) return `$\\boldsymbol{${q.slice(1, -1)}}$`;
+        const t = q.match(/^(\s*)([\s\S]*?)(\s*)$/); return t[2] ? `${t[1]}**${t[2]}**${t[3]}` : q;
+      }).join('');
+    }).join('');
+  }).join('\n');
+  return s.replace(/\n{3,}/g, '\n\n');
+}
+// M.tx uchun: atrofidagi $ … $, \( … \), \[ … \] olib tashlanadi
+export const bare = (t) => String(t || '').trim().replace(/^\$\$?([\s\S]*?)\$?\$$/, '$1').replace(/^\\[(\[]([\s\S]*?)\\[)\]]$/, '$1').trim();
 export function noteHtml(M, src) {
-  const lines = String(src || '').replace(/\r/g, '').split('\n'), out = []; let buf = [];
+  const lines = normMath(src).split('\n'), out = []; let buf = [];
   const flush = () => { if (buf.length) { out.push(richText(M, buf.join('\n'))); buf = []; } };
   for (const l of lines) {
     const h = l.match(/^(#{1,3})\s+(.*)$/), tip = l.match(/^>\s?(.*)$/);
@@ -89,9 +115,9 @@ function TextEdit({ M, WDCalc, b, set }) {
 function TexBlock({ M, WDCalc, b, set, active }) {
   if (!active) return (
     <figure class="nb-tex">
-      <div class="nb-tex-f" dangerouslySetInnerHTML={{ __html: b.tex ? M.tx(b.tex, true) : '' }} />
+      <div class="nb-tex-f" dangerouslySetInnerHTML={{ __html: b.tex ? M.tx(bare(b.tex), true) : '' }} />
       {!b.tex && <p class="nb-ph">Formula yozish uchun bosing…</p>}
-      {b.cap && <figcaption dangerouslySetInnerHTML={{ __html: M.md(b.cap) }} />}
+      {b.cap && <figcaption dangerouslySetInnerHTML={{ __html: M.md(normMath(b.cap).replace(/\n/g, ' ')) }} />}
     </figure>
   );
   return (
@@ -104,7 +130,7 @@ function TexBlock({ M, WDCalc, b, set, active }) {
 
 /* ───────── jadval: har katak LaTeX ───────── */
 const isWords = (s) => /^[\p{L}\s,.'ʻ’-]+$/u.test(s) && /\p{L}{3,}/u.test(s) && !/\\/.test(s);
-const cellHtml = (M, s) => { const t = String(s || '').trim(); if (!t) return ''; return isWords(t) ? M.md(t) : M.tx(t, false); };
+const cellHtml = (M, s) => { const t = String(s || '').trim(); if (!t) return ''; if (/\$|\\\(/.test(t)) return M.md(normMath(t)); return isWords(t) ? M.md(t) : M.tx(bare(t), false); };
 function TableView({ M, b }) {
   return (
     <div class="nb-tbl-w"><table class="nb-tbl">
@@ -142,9 +168,9 @@ function ProbView({ M, b }) {
       {b.q ? <div class="nb-pq rt" dangerouslySetInnerHTML={{ __html: noteHtml(M, b.q) }} /> : <p class="nb-ph">Masala yozish uchun bosing…</p>}
       {b.opts && b.opts.length > 0 && <ol class="nb-po">{b.opts.map((o, i) => (
         <li><button type="button" class={(pick === i ? 'on' : '') + (open && i === ai ? ' ok' : '') + (open && pick === i && i !== ai ? ' bad' : '')} onClick={(e) => { e.stopPropagation(); setPick(i); }} aria-pressed={pick === i}>
-          <b>{L[i]}</b><span dangerouslySetInnerHTML={{ __html: M.tx(o, false) }} /></button></li>))}</ol>}
+          <b>{L[i]}</b><span dangerouslySetInnerHTML={{ __html: M.tx(bare(o), false) }} /></button></li>))}</ol>}
       {(b.ans || b.sol) && (open
-        ? <div class="nb-psol" onClick={(e) => e.stopPropagation()}>{b.ans && <p><b>Javob:</b> <span dangerouslySetInnerHTML={{ __html: M.tx(b.ans, false) }} /></p>}{b.sol && <div class="rt" dangerouslySetInnerHTML={{ __html: noteHtml(M, b.sol) }} />}
+        ? <div class="nb-psol" onClick={(e) => e.stopPropagation()}>{b.ans && <p><b>Javob:</b> <span dangerouslySetInnerHTML={{ __html: M.tx(bare(b.ans), false) }} /></p>}{b.sol && <div class="rt" dangerouslySetInnerHTML={{ __html: noteHtml(M, b.sol) }} />}
           <button type="button" class="nb-link" onClick={() => setOpen(false)}>Yashirish</button></div>
         : <button type="button" class="nb-reveal" onClick={(e) => { e.stopPropagation(); setOpen(true); }}>{pick != null ? 'Tekshirish va yechim' : 'Javob va yechimni ko\'rish'}</button>)}
     </div>
@@ -197,7 +223,7 @@ export function previewTex(n) {
   for (const b of n.data.blocks) {
     if (b.t === 'tex' && b.tex) return b.tex;
     if (b.t === 'graph' && b.rows && b.rows.find((r) => r.tex)) return b.rows.find((r) => r.tex).tex;
-    if (b.t === 'text' && b.md) { const m = b.md.match(/\$\$?([^$]+)\$\$?/); if (m) return m[1]; }
+    if (b.t === 'text' && b.md) { const m = normMath(b.md).match(/\$\$?([^$]+)\$\$?/); if (m) return m[1].trim(); }
   }
   return '';
 }
