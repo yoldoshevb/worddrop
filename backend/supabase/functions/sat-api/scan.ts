@@ -97,6 +97,7 @@ async function text(system: string, user: string, opt: { max?: number; temp?: nu
 /* ───────── 1. rasmni o'qish ───────── */
 const READ = (pick: string) => `You read a photo or screenshot of a test problem for a student (most often SAT Math; sometimes school math or SAT Reading & Writing).
 ${pick ? `The student says which problem to take: «${pick}». Take exactly that one.` : "If the image contains several problems, take the most complete / most prominent one and mention it in \"unclear\"."}
+Do not think aloud inside the JSON.
 Transcribe the problem EXACTLY as written (keep the original language of the problem, usually English), without the problem number. Do NOT solve it and do NOT state any answer.
 Stacked / nested fractions: the MAIN fraction bar is the longest one; shorter bars belong to inner fractions above or below it. Count every bar and reproduce the exact nesting with \\frac (no \\cfrac).
 Write all math in LaTeX inside $...$ (e.g. $\\frac{3}{4}$, $x^2-5x+6=0$, $\\sqrt{2}$). Keep numbers, units, variable names exactly.
@@ -121,6 +122,13 @@ export async function scanRead(b: any, json: J, charge: Charge & { left?: () => 
   const lim = await charge(); if (lim) return lim;
   const left = charge.left ? charge.left() : null;
   let d = await vision(READ(clip(b.pick, 80)), img, 2200);
+  // Ba'zan model "q" ichiga o'z mulohazasini yozib yuboradi ("Wait, let me check...") — bir marta qayta o'qiymiz.
+  const ramble = (q: unknown) => /\b(wait|let me|let's|let us|actually|looking at the image|re-read)\b/i.test(String(q || ""));
+  if (d && d.ok !== false && ramble(d.q)) {
+    const d2 = await vision(READ(clip(b.pick, 80)) + "\nIMPORTANT: \"q\" must contain ONLY the final transcription — no reasoning, no comments, no alternatives.", img, 2200);
+    if (d2 && d2.ok !== false && d2.q && !ramble(d2.q)) d = d2;
+    else if (d.q) { const m = String(d.q).match(/\$[^$]+\$/g); if (m) d.q = m[m.length - 1]; }
+  }
   // Ko'p qavatli kasrlarni hozirgi rasm modellari ishonchsiz o'qiydi (sinovda kuchli model ham har safar boshqacha
   // o'qidi va 30–40 s oldi) — shuning uchun o'quvchidan tuzilishni rasm bilan solishtirishni alohida so'raymiz.
   const nested = (q: string) => (String(q || "").match(/\\[cd]?frac/g) || []).length >= 3 && /\{\s*\\[cd]?frac/.test(String(q || ""));
