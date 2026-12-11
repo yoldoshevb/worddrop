@@ -16,7 +16,8 @@
     "@supabase/supabase-js": "^2.120.0",
     "astro": "^7.4.14",
     "html-to-image": "^1.11.13",
-    "preact": "^11.2.0"
+    "preact": "^11.2.0",
+    "three": "^0.187.0"
   },
   "devDependencies": {
     "esbuild": "^0.28.2",

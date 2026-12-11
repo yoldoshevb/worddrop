@@ -457,3 +457,31 @@ Egasi so'radi: Notion yoki Notepad'ga o'xshash, lekin aqlli, interaktiv va inter
 - **Keyingi bosqichlar:**
   - 2 — «Konstruktor»: masala va test yig'ish, PNG, PDF va interaktiv HTML eksport;
   - 3 — «DNK» ko'prigi: HTML ichiga faqat shu testga natija yozadigan imzolangan kalit qo'yiladi va natija hisobga qaytadi.
+
+## 2026-12-12 — Daftar 2-versiya (egasining bahosi: «0/10, tor, aralash, LaTeX emas»)
+Egasining talablari: hammasi 100% LaTeX bo'lsin, joy keng va tartibli bo'lsin, istalgan formula, shu jumladan 3D, grafik bo'lib chiqsin va «belgi topilmadi» degan xabar bo'lmasin.
+- **Matematik tahlilchi** `lib/mathx.js`:
+  - LaTeX'ni AST'ga, AST'ni tezkor JS funksiyaga aylantiradi.
+  - Qo'llab-quvvatlaydi: \frac, \sqrt[n], \log_b, sin^2 x, |x|, n!, giperbolik va teskari funksiyalar, erf, Γ, min/max/mod/gcd, yunon harflari, darajada ifodalangan burchak.
+  - Notanish harf avtomatik parametrga aylanadi va slayder chiqadi. Notanish buyruq e'tiborsiz qoldiriladi, ya'ni xato chiqmaydi.
+  - Qator turini o'zi aniqlaydi:
+    - 3D: z=f(x,y), oshkormas sirt F(x,y,z)=0, parametrik egri (t), parametrik sirt (u,v), sferik ρ=f(θ,φ), silindrik r=f(θ,z), 3D nuqta;
+    - 2D: funksiya, oshkormas egri, tengsizlik, qutb, parametrik;
+    - boshqalar: parametr, funksiya ta'rifi, qiymat (kasr, ildiz va π ko'rinishida).
+  - 2D grafik WDCalc'da chiziladi (`toCalcPlain` WDCalc'da yo'q funksiyalarni ekvivalentiga almashtiradi). 3D grafik o'zimizniki.
+- **3D** `components/plot/Plot3D.jsx` (three.js, WebGL):
+  - yorug'lik va chuqurlik bilan chiziladi; oshkormas sirtlar surface nets usulida (56³ to'r);
+  - ko'p turdagi sirtlar va egrilar (trubka ko'rinishida);
+  - o'q yozuvlari va sonlar KaTeX'da; z diapazoni avtomatik aniqlanadi;
+  - faqat o'zgarganda chiziladi.
+- **Grafik laboratoriyasi** `components/plot/GraphLab.jsx`:
+  - har ifoda MathLive maydonida, ya'ni yozilayotganda ham LaTeX ko'rinishida bo'ladi;
+  - turi belgisi, qiymati, parametr slayderlari va 12 ta LaTeX namunasi bor.
+  - Alohida sahifa sifatida ham (/daftar?s=lab), yozuv ichidagi blok sifatida ham ishlaydi.
+- **Yangi ish joyi** (`Daftar.jsx`):
+  - Chap panelda: qidiruv, bo'limlar (Yozuvlar, Grafik laboratoriyasi, Formula atlasi, Takrorlash), ro'yxat (LaTeX ko'rinishi bilan) va atlas daraxti.
+  - O'ngda: keng sahifa. Telefonda ro'yxat va sahifa navbat bilan ko'rsatiladi.
+  - Bloklar ramkasiz turadi va bosilgan blok o'z joyida tahrirlanadi. Asboblar faqat sichqoncha ustida turganda yoki blok tanlanganda chiqadi. Bloklar orasiga qo'shish mumkin.
+  - Matnga formula MathLive oynasi orqali qo'yiladi. Jadval kataklari, javob va variantlar ham MathLive'da yoziladi.
+- Eski 1-versiya grafik va 3D bloklari avtomatik yangisiga o'tkaziladi (`upgrade`).
+- **Sinov:** sfera, tor va spiral, giperboloid va parametrli sirt, sferik, Möbius, 2D (sinh, log₂, tengsizlik, qutb) va notanish belgilar — hammasi chizildi, sahifada xato yo'q. Audit 390 va 1440 px da 0.

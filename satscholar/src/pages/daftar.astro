@@ -2,6 +2,6 @@
 import App from '../layouts/App.astro';
 import Daftar from '../components/Daftar.jsx';
 ---
-<App title="Daftar — SATScholar" description="Shaxsiy matematika daftari: formula, misol, 2D va 3D grafik, jadval, chizma. Bir zumda qidiruv, internetsiz ishlaydi, unutilayotganini eslatadi." active="daftar">
-  <div class="pad"><Daftar client:only="preact" /></div>
+<App full title="Daftar — SATScholar" description="Shaxsiy matematika daftari: formula, misol, 2D va 3D grafik, jadval, chizma. Bir zumda qidiruv, internetsiz ishlaydi, unutilayotganini eslatadi." active="daftar">
+  <Daftar client:only="preact" />
 </App>
