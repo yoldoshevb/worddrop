@@ -407,3 +407,6 @@ Boshqa tomon hududida o'zgarish kerak bo'lsa — avval Bexruz orqali kelishiladi
     - To'liq yechim 4 ta urinish yoki savol, 2 ta xato yoki 3 ta ishoradan keyin ochiladi.
     - Masala matni katta kasrlar bilan chiqadi.
   - Deploy workflow: Supabase CLI versiyasi 3.6.0 ga qotirildi, chunki «latest» GitHub API cheklovi tufayli ikki marta yiqildi.
+  - Yakuniy javob sizib chiqmasligi uchun tekshiruv qo'shildi. Mentor matnida yakuniy son (kasr, o'nli yoki LaTeX ko'rinishida) chiqsa, matn qayta yoziladi. Ikkinchi urinishda ham chiqsa, xavfsiz xabar beriladi va to'liq yechim ochiladi.
+  - O'qish: ko'p qavatli kasrlarni Gemini modellari har safar boshqacha o'qiydi. Kuchli model (3.6-flash) bilan qayta o'qish ham sinaldi: u ham xato o'qidi va 30–40 soniya oldi, shuning uchun bu yo'ldan voz kechildi. Endi bunday masalada o'quvchiga «kasr chiziqlarini rasm bilan tekshiring» degan ogohlantirish chiqadi. Model JSON ichida o'ylab yozib yuborsa («Wait, let me…»), rasm qayta o'qiladi.
+  - Sinov (jonli API, to'g'ri matn bilan): javoblar 1/8 → 4 → 1 → 2 → 1/2 → 4 → 1/4. Har to'g'ri oraliq javobdan keyin Mentor keyingi qadamga o'tdi, xatoda xatoni ko'rsatdi va 7-javobda masala yechildi. Aylanib qolish va yakuniy javobni aytish kuzatilmadi.
