@@ -170,7 +170,7 @@ function ProbView({ M, b }) {
         <li><button type="button" class={(pick === i ? 'on' : '') + (open && i === ai ? ' ok' : '') + (open && pick === i && i !== ai ? ' bad' : '')} onClick={(e) => { e.stopPropagation(); setPick(i); }} aria-pressed={pick === i}>
           <b>{L[i]}</b><span dangerouslySetInnerHTML={{ __html: M.tx(bare(o), false) }} /></button></li>))}</ol>}
       {(b.ans || b.sol) && (open
-        ? <div class="nb-psol" onClick={(e) => e.stopPropagation()}>{b.ans && <p><b>Javob:</b> <span dangerouslySetInnerHTML={{ __html: M.tx(bare(b.ans), false) }} /></p>}{b.sol && <div class="rt" dangerouslySetInnerHTML={{ __html: noteHtml(M, b.sol) }} />}
+        ? <div class="nb-psol" onClick={(e) => e.stopPropagation()}>{b.ans && <p><b>Javob:</b> {/^\s*[A-E]\s*$/.test(bare(b.ans)) ? <b>{bare(b.ans).trim()}</b> : <span dangerouslySetInnerHTML={{ __html: M.tx(bare(b.ans), false) }} />}</p>}{b.sol && <div class="rt" dangerouslySetInnerHTML={{ __html: noteHtml(M, b.sol) }} />}
           <button type="button" class="nb-link" onClick={() => setOpen(false)}>Yashirish</button></div>
         : <button type="button" class="nb-reveal" onClick={(e) => { e.stopPropagation(); setOpen(true); }}>{pick != null ? 'Tekshirish va yechim' : 'Javob va yechimni ko\'rish'}</button>)}
     </div>

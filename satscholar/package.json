@@ -5,8 +5,8 @@
   "version": "0.1.0",
   "scripts": {
     "core": "node ../scripts/build-sat.mjs",
-    "dev": "npm run core && astro dev",
-    "build": "npm run core && astro build",
+    "dev": "npm run core && node scripts/build-export.mjs && astro dev",
+    "build": "npm run core && node scripts/build-export.mjs && astro build",
     "preview": "astro preview"
   },
   "dependencies": {

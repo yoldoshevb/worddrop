@@ -85,11 +85,12 @@ export default function Plot3D({ M, items, params, funcs, height = 520, L = 3, o
     const d1 = new THREE.DirectionalLight(0xffffff, 1.35); d1.position.set(3, -4, 6); scene.add(d1);
     const d2 = new THREE.DirectionalLight(0xffffff, 0.45); d2.position.set(-4, 3, -2); scene.add(d2);
     const world = new THREE.Group(); scene.add(world);
+    const S0 = { narrow: false };
     const render = () => { renderer.render(scene, camera); labels.render(scene, camera); };
-    const size = () => { const w = el.clientWidth || 600, h = el.clientHeight || height; renderer.setSize(w, h, false); labels.setSize(w, h); camera.aspect = w / h; camera.updateProjectionMatrix(); render(); };
+    const size = () => { const w = el.clientWidth || 600, h = el.clientHeight || height; renderer.setSize(w, h, false); labels.setSize(w, h); camera.aspect = w / h; camera.zoom = Math.min(1, 0.22 + 0.78 * (w / h)); S0.narrow = w < 520; camera.updateProjectionMatrix(); /* tor ekranda yozuvlar kesilmasin */ render(); };
     controls.addEventListener('change', render);
     const ro = new ResizeObserver(size); ro.observe(el);
-    st.current = { renderer, labels, scene, camera, controls, world, render, size };
+    st.current = { renderer, labels, scene, camera, controls, world, render, size, S0 };
     if (canvasRef) canvasRef.current = { el, renderer, render };
     size(); setReady(true);
     return () => { ro.disconnect(); controls.dispose(); clear(world); renderer.dispose(); el.innerHTML = ''; };
@@ -220,7 +221,8 @@ export default function Plot3D({ M, items, params, funcs, height = 520, L = 3, o
     // pol to'ri va yorliqlar
     const toW = (v, r) => (2 * (v - r[0])) / (r[1] - r[0]) - 1;
     const gridM = new THREE.LineBasicMaterial({ color: 0xe7e2f6 }), G2 = [];
-    const sx = niceStep(R.x[1] - R.x[0], 6), sy = niceStep(R.y[1] - R.y[0], 6), sz = niceStep(R.z[1] - R.z[0], 5);
+    const nt = S.S0 && S.S0.narrow ? 4 : 6;   // tor ekranda kamroq son — bir-biriga yopishmasin
+    const sx = niceStep(R.x[1] - R.x[0], nt), sy = niceStep(R.y[1] - R.y[0], nt), sz = niceStep(R.z[1] - R.z[0], nt - 1);
     for (let v = Math.ceil(R.x[0] / sx) * sx; v <= R.x[1] + 1e-9; v += sx) { const w = toW(v, R.x); G2.push([w, -1, -1], [w, 1, -1]); const t = tag(M, fmt(v)); t.position.set(w, -1.13, -1); g.add(t); }
     for (let v = Math.ceil(R.y[0] / sy) * sy; v <= R.y[1] + 1e-9; v += sy) { const w = toW(v, R.y); G2.push([-1, w, -1], [1, w, -1]); const t = tag(M, fmt(v)); t.position.set(1.13, w, -1); g.add(t); }
     for (let v = Math.ceil(R.z[0] / sz) * sz; v <= R.z[1] + 1e-9; v += sz) { const w = toW(v, R.z); G2.push([-1, 1, w], [-1, -1, w], [-1, -1, w], [1, -1, w]); const t = tag(M, fmt(v)); t.position.set(-1.1, -1.06, w); g.add(t); }

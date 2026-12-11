@@ -496,3 +496,14 @@ Egasining talablari: hammasi 100% LaTeX bo'lsin, joy keng va tartibli bo'lsin, i
     - eskiroq rev yangi rev ustidan yozilmaydi (100 → 50 bo'lsa o'zgarmaydi, 200 bo'lsa yangilanadi);
     - boshqa foydalanuvchi yozuvni ko'rmaydi (0 ta).
   - Advisor faqat «anonim hisoblar ham kira oladi» degan INFO berdi. Bu kutilgan holat: anonim hisob ham faqat o'z yozuvlarini ko'radi.
+- **HTML eksport (egasi: «Nimaga HTML yuklash yo'q?»):** yozuv sahifasida «HTML» tugmasi bor. U bitta mustaqil .html fayl yaratadi (taxminan 1,3 MB), fayl internetsiz ochiladi va tashqi manzillarga murojaat qilmaydi.
+  - Formulalar KaTeX'da, shriftlar faylga base64 ko'rinishida joylangan (faqat woff2).
+  - Grafiklar jonli ishlaydi:
+    - 3D sahna aylantiriladi va kattalashtiriladi; uning ko'rsatgichi `public/export/viewer.js` esbuild bilan Preact, three.js va mathx'dan quriladi;
+    - 2D grafik WDCalc'da suriladi;
+    - JavaScript o'chiq bo'lsa, grafikning rasm nusxasi ko'rinadi.
+  - Grafik ustida formulalar LaTeX ko'rinishida, rangli belgilar bilan chiqadi.
+  - Masala blokida variant tanlanadi, «Tekshirish» bosilsa to'g'ri va xato javob belgilanadi va yechim ochiladi.
+  - Build: `npm run build` endi `scripts/build-export.mjs` ni ham ishga tushiradi. viewer.js gitga kiritilmaydi; service worker uni keshlaydi, shuning uchun eksport internetsiz ham ishlaydi.
+  - Sinov: fayl internetsiz va har qanday tarmoq so'rovi bloklangan holda ochildi. 2 ta jonli grafik ishladi, 24 ta formula LaTeX'da chiqdi, masala tekshiruvi ishladi, xato yo'q.
+  - Qo'shimcha: tor ekranda 3D kamera biroz uzoqlashadi va o'q sonlari kamroq ko'rsatiladi, shuning uchun yozuvlar kesilmaydi va bir-biriga yopishmaydi.

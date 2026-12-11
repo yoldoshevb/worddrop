@@ -29,6 +29,7 @@ const I = {
   pdf: <svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z" /><path d="M14 3v5h5M9 13h7M9 17h5" /></svg>,
   spark: <svg viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z" /></svg>,
   trash: <svg viewBox="0 0 24 24"><path d="M5 7h14M10 7V4.5h4V7M7 7l1 13h8l1-13" /></svg>,
+  code: <svg viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 4.5l-3 15" /></svg>,
   cloud: <svg viewBox="0 0 24 24"><path d="M7 18h10a4 4 0 0 0 .5-8A6 6 0 0 0 6 9.5 4.3 4.3 0 0 0 7 18z" /></svg>,
 };
 
@@ -51,7 +52,7 @@ function warm(manifest) {
   navigator.serviceWorker.ready.then((reg) => {
     const urls = [location.pathname, ...[...document.querySelectorAll('script[src],link[rel=stylesheet],link[rel=modulepreload]')].map((e) => e.src || e.href),
       ...['satm', 'satcalc', 'satlearn'].map((k) => manifest && manifest[k] && '/core/' + manifest[k]).filter(Boolean),
-      '/vendor/katex-0.19.1/katex.min.css', '/vendor/katex-0.19.1/katex.min.js', '/vendor/mathlive-0.111.4/mathlive.min.js'];
+      '/vendor/katex-0.19.1/katex.min.css', '/vendor/katex-0.19.1/katex.min.js', '/vendor/mathlive-0.111.4/mathlive.min.js', '/export/viewer.js'];
     (reg.active || navigator.serviceWorker.controller)?.postMessage({ type: 'warm', urls });
   }).catch(() => {});
 }
@@ -255,6 +256,16 @@ function NoteEditor({ M, WDCalc, note }) {
     } catch (e) { setMsg("Rasmga aylantirib bo'lmadi: " + (e.message || e)); }
     setBusy('');
   }
+  async function html() {
+    setBusy('html'); setActive(null); await flush();
+    await new Promise((r) => setTimeout(r, 400));          // bloklar ko'rinish holatiga o'tib, grafiklar chizilsin
+    try {
+      const { exportHtml } = await import('../lib/exportHtml.js');
+      const size = await exportHtml({ note: latest.current, paper: paper.current, M });
+      setMsg(`HTML fayl tayyor (${(size / 1048576).toFixed(1)} MB): internetsiz ochiladi, grafiklar aylantiriladi, masalalar tekshiriladi.`);
+    } catch (e) { setMsg("HTML faylni tayyorlab bo'lmadi: " + (e.message || e) + '. Internetni tekshirib, qayta urinib ko\'ring.'); }
+    setBusy('');
+  }
   function srs() {
     const next = n.data.srs && n.data.srs.on ? N.srsOff(latest.current) : N.srsOn(latest.current);
     put(next, true); setMsg(next.data.srs ? "Takrorlashga qo'shildi: ertaga, so'ng 3, 7, 21 va 60 kundan keyin eslatadi." : 'Takrorlashdan olindi.');
@@ -294,6 +305,7 @@ function NoteEditor({ M, WDCalc, note }) {
             )}
           </div>
           <button class="dx-ic" onClick={png} disabled={busy === 'png'}>{I.img}<span>{busy === 'png' ? '…' : 'PNG'}</span></button>
+          <button class="dx-ic" onClick={html} disabled={busy === 'html'} title="Internetsiz ochiladigan interaktiv HTML fayl">{I.code}<span>{busy === 'html' ? '…' : 'HTML'}</span></button>
           <button class="dx-ic" onClick={() => { setActive(null); setTimeout(() => window.print(), 100); }}>{I.pdf}<span>PDF</span></button>
           <button class="dx-ic danger" onClick={remove} aria-label="Yozuvni o'chirish">{I.trash}</button>
         </div>
