@@ -29,7 +29,16 @@ export const TOPICS: Record<string, string> = {
 function parseJson(t: string): any {
   const s = String(t || "").replace(/<think>[\s\S]*?<\/think>/g, "").replace(/```(json)?/g, ""), a = s.indexOf("{"), z = s.lastIndexOf("}");
   if (a < 0 || z <= a) return null;
-  try { return JSON.parse(s.slice(a, z + 1)); } catch { try { return JSON.parse(s.slice(a, z + 1).replace(/\\(?!["\\/bfnrtu])/g, "\\\\")); } catch { return null; } }
+  // Modellar LaTeX'ni ko'pincha bitta teskari chiziq bilan yozadi (\circ, \frac, \neq): bunday juftlarni ikkilantiramiz,
+  // aks holda JSON yaroqsiz bo'ladi yoki \f, \n, \t boshqaruv belgisiga aylanib ketadi. Juftlar chapdan o'ngga o'qiladi.
+  const fix = (t: string) => t.replace(/\\([\s\S])/g, (m, c, i) => {
+    if (c === "\\" || c === '"' || c === "/") return m;
+    if (c === "u" && /^[0-9a-fA-F]{4}/.test(t.slice(i + 2, i + 6))) return m;
+    if ("bfnrt".includes(c) && !/[a-zA-Z]/.test(t[i + 2] || "")) return m;
+    return "\\\\" + c;
+  });
+  const body = s.slice(a, z + 1);
+  try { return JSON.parse(fix(body)); } catch { try { return JSON.parse(body); } catch { return null; } }
 }
 
 /* ───────── seal: javob AES-GCM bilan shifrlanadi (kalit — server sirlaridan) ───────── */
@@ -271,4 +280,4 @@ So'ng alohida xatboshida: «SAT maslahati:» deb boshlab, shu turdagi savolni im
   if (!t) return json({ error: "ai_unavailable", msg: "Mentor hozir javob bera olmadi. Birozdan keyin qayta urinib ko'ring." }, 503);
   return json({ text: t, correct: kind === "check" ? false : undefined, unsure: !!sd.u, left });
 }
-export const _t = { numOf, isRight, isStep };
+export const _t = { numOf, isRight, isStep, parseJson };
