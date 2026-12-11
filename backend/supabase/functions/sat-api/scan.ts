@@ -171,7 +171,44 @@ function numOf(s: unknown): number | null {
   const f = t.match(/^(-?\d+(?:\.\d+)?)\/(-?\d+(?:\.\d+)?)$/);
   if (f) { const d = Number(f[2]); return d ? Number(f[1]) / d : null; }
   if (/^-?\d*\.?\d+%?$/.test(t)) return Number(t.replace("%", ""));
-  return null;
+  return evalExpr(texToPlain(t));
+}
+
+/* ───────── ildiz, π, kasr va darajali javoblarni son qiymatga aylantirish (eval ishlatilmaydi) ─────────
+   «2√3», «3π», «√(2)/2», «(1+√5)/2», «2^3», «\frac{\sqrt{3}}{2}» → son. Harf, «;», «[», «<» bo'lsa — null (model solishtiradi). */
+function texToPlain(t: string) {
+  let s = String(t || "").replace(/\\left|\\right|\\!|\\;|\\:|\\ /g, "").replace(/\\d?frac/g, "\\frac");
+  for (let i = 0; i < 8; i++) {
+    const n = s.replace(/\\frac\{([^{}]*)\}\{([^{}]*)\}/g, "(($1)/($2))").replace(/\\sqrt\{([^{}]*)\}/g, "√($1)").replace(/\^\{([^{}]*)\}/g, "^($1)");
+    if (n === s) break; s = n;
+  }
+  return s.replace(/\\pi/g, "π").replace(/\\cdot|\\times/g, "*").replace(/\\div/g, "/").replace(/\\sqrt(\d)/g, "√$1");
+}
+export function evalExpr(src: string): number | null {
+  const s = String(src || "").replace(/\s+/g, "").replace(/[−–]/g, "-").replace(/[×·]/g, "*").replace(/[÷:]/g, "/").replace(/,/g, ".");
+  if (!s || /[^0-9.+\-*/^()√π]/.test(s)) return null;
+  let i = 0;
+  const peek = () => s[i];
+  const startsAtom = (c: string | undefined) => !!c && /[0-9.(√π]/.test(c);
+  function expr(): number { let v = term(); while (peek() === "+" || peek() === "-") { const o = s[i++]; const r = term(); v = o === "+" ? v + r : v - r; } return v; }
+  function term(): number {
+    let v = unary();
+    for (;;) {
+      if (peek() === "*" || peek() === "/") { const o = s[i++]; const r = unary(); v = o === "*" ? v * r : v / r; }
+      else if (startsAtom(peek())) v = v * power();          // yashirin ko'paytirish: 2√3, 3π, 2(1+x)
+      else return v;
+    }
+  }
+  function unary(): number { if (peek() === "-") { i++; return -unary(); } if (peek() === "+") { i++; return unary(); } return power(); }
+  function power(): number { const b = atom(); if (peek() === "^") { i++; return Math.pow(b, unary()); } return b; }
+  function atom(): number {
+    const c = peek();
+    if (c === "(") { i++; const v = expr(); if (s[i++] !== ")") throw 0; return v; }
+    if (c === "√") { i++; const v = peek() === "(" ? atom() : power(); if (v < 0) throw 0; return Math.sqrt(v); }
+    if (c === "π") { i++; return Math.PI; }
+    const m = s.slice(i).match(/^\d*\.?\d+/); if (!m) throw 0; i += m[0].length; return Number(m[0]);
+  }
+  try { const v = expr(); return i === s.length && Number.isFinite(v) ? v : null; } catch { return null; }
 }
 function same(a: any, b: any, type: string) {
   if (!a || !b) return false;
@@ -280,7 +317,7 @@ export async function scanCoach(b: any, json: J, charge: Charge & { left?: () =>
     right = isRight(sd, ua);
     if (right !== true) { const r = await pay(); if (r) return r; }
     if (right === null) {
-      const v = parseJson(await text("You compare a student's answer with the correct answer. Reply with JSON only.", `Problem:\n${problemText(b)}\nCorrect answer: ${sd.a}\nStudent's answer: ${ua}\nAre they mathematically equivalent (same value or same expression)? {"equivalent": true|false}`, { max: 300, temp: 0 }) || "");
+      const v = parseJson(await text("You compare a student's answer with the correct answer. Reply with JSON only.", `Problem:\n${problemText(b)}\nCorrect answer: ${sd.a}\nStudent's answer: ${ua}\nStudent notation: √ = square root, π = pi, ^ = power, \";\" separates interval endpoints or coordinates (e.g. [2;5) or (3;-1)), \":\" = ratio, ≤ ≥ inequalities, ∞ infinity. Are they mathematically equivalent (same value, same expression, same interval/point/set)? {"equivalent": true|false}`, { max: 300, temp: 0 }) || "");
       right = !!(v && v.equivalent === true);
     }
     if (right) return json({ correct: true, text: "", left });
@@ -324,4 +361,4 @@ So'ng alohida xatboshida: «SAT maslahati:» deb boshlab, shu turdagi savolni im
   if (!t) return json({ error: "ai_unavailable", msg: "Mentor hozir javob bera olmadi. Birozdan keyin qayta urinib ko'ring." }, 503);
   return json({ text: t, unsure: !!sd.u, left });
 }
-export const _t = { numOf, isRight, parseJson, leaks };
+export const _t = { numOf, isRight, parseJson, leaks, evalExpr };

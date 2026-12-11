@@ -410,3 +410,12 @@ Boshqa tomon hududida o'zgarish kerak bo'lsa — avval Bexruz orqali kelishiladi
   - Yakuniy javob sizib chiqmasligi uchun tekshiruv qo'shildi. Mentor matnida yakuniy son (kasr, o'nli yoki LaTeX ko'rinishida) chiqsa, matn qayta yoziladi. Ikkinchi urinishda ham chiqsa, xavfsiz xabar beriladi va to'liq yechim ochiladi.
   - O'qish: ko'p qavatli kasrlarni Gemini modellari har safar boshqacha o'qiydi. Kuchli model (3.6-flash) bilan qayta o'qish ham sinaldi: u ham xato o'qidi va 30–40 soniya oldi, shuning uchun bu yo'ldan voz kechildi. Endi bunday masalada o'quvchiga «kasr chiziqlarini rasm bilan tekshiring» degan ogohlantirish chiqadi. Model JSON ichida o'ylab yozib yuborsa («Wait, let me…»), rasm qayta o'qiladi.
   - Sinov (jonli API, to'g'ri matn bilan): javoblar 1/8 → 4 → 1 → 2 → 1/2 → 4 → 1/4. Har to'g'ri oraliq javobdan keyin Mentor keyingi qadamga o'tdi, xatoda xatoni ko'rsatdi va 7-javobda masala yechildi. Aylanib qolish va yakuniy javobni aytish kuzatilmadi.
+- **Javob klaviaturasi (egasi so'radi, 22:16):** `satscholar/src/components/MathPad.jsx`. Faqat /scan da ishlatiladi; Mashq bo'limidagi GridInput o'zgarmadi.
+  - Telefonda ikki qatlam bor:
+    - «123»: raqamlar, / × − + . ( ) √ π ; : va Tekshirish;
+    - «f(x)»: x y ^ √ π ( ) [ ] ; < > ≤ ≥ = ° ∞ ± | , va Abc (tizim klaviaturasi).
+  - Belgi kursor turgan joyga qo'yiladi (`inputMode="none"`). √ tugmasi «√()» qo'yadi va kursorni qavs ichiga o'tkazadi. Javob KaTeX bilan qanday ko'rinishi oldindan ko'rsatiladi (2√3, kasr, daraja).
+  - Kompyuterda oddiy klaviatura bilan yoziladi, ustida maxsus belgilar qatori turadi.
+  - Server (`scan.ts` `evalExpr`) 2√3, 3π, (1+√5)/2, 2^3, 1:4 va LaTeX javoblarni (`\frac{\sqrt3}{2}`) eval ishlatmasdan hisoblab solishtiradi. Masalan 3.464 ham 2√3 ga teng deb qabul qilinadi.
+  - Oraliq [2;5), nuqta (1;−3) va tengsizlik x≥4 ko'rinishidagi javoblarni model belgilar izohi bilan solishtiradi.
+  - «Tahrirlash» oynasiga formula tugmalari qo'shildi: Formula ($$), a/b, √, xⁿ, π, ≤, ≥, °, ∠, ×.

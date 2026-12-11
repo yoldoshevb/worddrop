@@ -3,7 +3,8 @@ import { loadCore } from '../lib/core.js';
 import { askMentor, MENTOR } from '../lib/mentor.js';
 import { richText } from '../lib/mdtext.js';
 import MentorMark from './MentorMark.jsx';
-import GridInput, { useTouch } from './GridInput.jsx';
+import { useTouch } from './GridInput.jsx';
+import MathPad from './MathPad.jsx';
 
 /* Rasmdan yordam: o'quvchi masala suratini yuboradi → Mentor uni o'qiydi → o'quvchi o'qilganini tasdiqlaydi →
    berilganlar va nima topilishi ko'rsatiladi → Mentor javobni aytmasdan yo'l ko'rsatadi. To'g'ri javob serverda
@@ -207,7 +208,24 @@ function Confirm({ M, p, img, onEdit, onRetake, onOther, onOk }) {
   );
 }
 
+/* Tahrirlashda formula tugmalari: belgi kursor turgan joyga qo'yiladi, kursor birinchi {} ichiga tushadi */
+const SNIP = [['Formula', '$$', 1], ['a/b', '\\frac{}{}', 6], ['√', '\\sqrt{}', 6], ['xⁿ', '^{}', 2], ['π', '\\pi ', 4], ['≤', '\\le ', 4], ['≥', '\\ge ', 4], ['°', '^\\circ', 6], ['∠', '\\angle ', 7], ['×', '\\times ', 7]];
+function Snips({ target, set }) {
+  return (
+    <div class="scn-snip" role="group" aria-label="Formula belgilari">
+      {SNIP.map(([l, ins, c]) => (
+        <button type="button" onPointerDown={(e) => e.preventDefault()} onClick={() => {
+          const el = target.current; if (!el) return;
+          const a = el.selectionStart ?? el.value.length, b = el.selectionEnd ?? a, v = el.value;
+          set(v.slice(0, a) + ins + v.slice(b));
+          requestAnimationFrame(() => { el.focus(); el.setSelectionRange(a + c, a + c); });
+        }}>{l}</button>))}
+    </div>
+  );
+}
+
 function Editor({ M, p, onSave, onCancel }) {
+  const qRef = useRef(null), oRef = useRef(null);
   const [q, setQ] = useState(p.q);
   const [opts, setOpts] = useState(p.opts.join('\n'));
   const [fig, setFig] = useState(p.figure || '');
@@ -218,9 +236,11 @@ function Editor({ M, p, onSave, onCancel }) {
       <h2 class="scn-h2">Matnni tahrirlash</h2>
       <p class="muted scn-sub">Formulalarni $ belgilari orasida yozing: <code>$x^2+3x$</code>, <code>{'$\\frac{3}{4}$'}</code>, <code>{'$\\sqrt{5}$'}</code>. Pul uchun <code>\$27</code>.</p>
       <label for="scn-eq">Masala</label>
-      <textarea id="scn-eq" rows={5} value={q} onInput={(e) => setQ(e.currentTarget.value)} maxLength={3000} />
+      <Snips target={qRef} set={setQ} />
+      <textarea ref={qRef} id="scn-eq" rows={5} value={q} onInput={(e) => setQ(e.currentTarget.value)} maxLength={3000} />
       <label for="scn-eo">Javob variantlari — har biri alohida qatorda (variantsiz masala bo'lsa, bo'sh qoldiring)</label>
-      <textarea id="scn-eo" rows={4} value={opts} onInput={(e) => setOpts(e.currentTarget.value)} />
+      <Snips target={oRef} set={setOpts} />
+      <textarea ref={oRef} id="scn-eo" rows={4} value={opts} onInput={(e) => setOpts(e.currentTarget.value)} />
       <label for="scn-ef">Chizma yoki jadval tavsifi</label>
       <textarea id="scn-ef" rows={2} value={fig} onInput={(e) => setFig(e.currentTarget.value)} maxLength={1500} />
       <p class="scn-pv-l">Ko'rinishi</p>
@@ -381,12 +401,11 @@ function Work({ M, p, img, lessons, onNew, onSave }) {
               {p.type === 'mc'
                 ? <div class="scn-abcd" role="radiogroup" aria-label="Javob varianti">{p.opts.map((o, i) => <button role="radio" aria-checked={sel === i} class={sel === i ? 'on' : ''} onClick={() => { setSel(i); setNote(''); }}>{L[i]}</button>)}</div>
                 : txtMode
-                  ? <input class="scn-in" value={ans} onInput={(e) => { setAns(e.currentTarget.value); setNote(''); }} placeholder="Masalan: 2x+3" maxLength={60} aria-label="Javob" autoComplete="off" autoCapitalize="off" onKeyDown={(e) => { if (e.key === 'Enter') check(); }} />
-                  : <GridInput value={ans} onChange={(v) => { setAns(v); setNote(''); }} onSubmit={check}
-                      preview={ans && /\//.test(ans) ? <span dangerouslySetInnerHTML={{ __html: M.tx(M.inputTex(ans)) }} /> : null} />}
+                  ? <input class="scn-in" value={ans} onInput={(e) => { setAns(e.currentTarget.value); setNote(''); }} placeholder="Masalan: 2x+3" maxLength={60} autoFocus aria-label="Javob" autoComplete="off" autoCapitalize="off" onKeyDown={(e) => { if (e.key === 'Enter') check(); }} />
+                  : <MathPad M={M} value={ans} busy={busy} onChange={(v) => { setAns(v); setNote(''); }} onSubmit={check} onText={() => setTxtMode(true)} />}
               {note && <p class="scn-note" role="status">{note}</p>}
               {(p.type === 'mc' || txtMode || !touch) && <button class="btn btn-primary scn-chk" disabled={busy || (p.type === 'mc' ? sel == null : !ans.trim())} onClick={check}>Tekshirish</button>}
-              {p.type !== 'mc' && <button class="scn-link" onClick={() => { setTxtMode((t) => !t); setAns(''); }}>{txtMode ? 'Son bilan javob berish' : "Javob son emasmi? Ifoda bilan yozing"}</button>}
+              {p.type !== 'mc' && txtMode && <button class="scn-link" onClick={() => setTxtMode(false)}>Belgilar klaviaturasiga qaytish</button>}
             </div>
           )}
 

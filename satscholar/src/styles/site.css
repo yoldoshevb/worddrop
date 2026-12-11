@@ -1174,3 +1174,24 @@ body.kb-open .app-main{padding-bottom:16px}
 .scn-ans-n{margin:-4px 0 10px;font-size:13px;line-height:1.45;color:var(--i5)}
 .scn-q .katex-display{margin:.6em 0;overflow-x:auto;overflow-y:hidden;padding:4px 0}
 .scn-q{overflow-x:auto;overflow-y:hidden}
+/* Rasmdan yordam: javob klaviaturasi (MathPad) */
+.mp{display:grid;gap:10px}
+.mp-in{width:100%;box-sizing:border-box;height:56px;border:1.5px solid var(--i7);border-radius:14px;padding:0 16px;font:700 22px var(--font);background:#fff;color:var(--i9);caret-color:var(--b6)}
+.mp-in:focus{outline:none;box-shadow:0 0 0 3px rgba(91,61,245,.25);border-color:var(--b7)}
+.mp-prev{min-height:40px;display:flex;align-items:center;padding:6px 14px;border-radius:12px;background:var(--b0);font-size:22px;overflow-x:auto}
+.mp-pad{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.mp-k{height:52px;min-width:0;border:1px solid var(--line);border-radius:13px;background:#fff;font:700 20px var(--font);color:var(--i9);cursor:pointer;display:grid;place-items:center;box-shadow:0 2px 0 var(--line);touch-action:manipulation;padding:0}
+.mp-k:active{background:var(--b0);transform:translateY(1px)}
+.mp-k.fn{background:var(--bg);color:var(--b7);font-size:20px}
+.mp-k.sw{font-size:15px;color:var(--i7)}
+.mp-k svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linejoin:round;stroke-linecap:round}
+.mp-k.ok{grid-column:span 2;background:var(--b6);border-color:var(--b7);color:#fff;font-size:16px;box-shadow:0 3px 0 var(--b9)}
+.mp-k.ok:disabled{opacity:.45}
+.mp-strip{display:flex;flex-wrap:wrap;gap:6px}
+.mp-s{min-width:44px;height:44px;padding:0 10px;border:1px solid var(--line);border-radius:11px;background:var(--bg);font:700 18px var(--font);color:var(--b7);cursor:pointer}
+.mp-s:hover{border-color:var(--b6);background:var(--b0)}
+.mp-help{margin:0;font-size:13px;line-height:1.5;color:var(--i5)}
+.scn-snip{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;scrollbar-width:none}
+.scn-snip::-webkit-scrollbar{display:none}
+.scn-snip button{flex:none;min-width:44px;height:44px;padding:0 12px;border:1px solid var(--line);border-radius:11px;background:var(--bg);font:700 16px var(--font);color:var(--b7);cursor:pointer}
+.scn-snip button:first-child{color:var(--i9)}
