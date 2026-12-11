@@ -165,8 +165,10 @@ export async function scanPrep(b: any, json: J) {
   if (!tk || tk.tk !== 1 || Date.now() - (tk.ts || 0) > 3 * 3600e3) return json({ error: "expired", msg: "Rasm ma'lumoti eskirgan. Rasmni qaytadan yuboring." }, 400);
   const left = null;
   const type = Array.isArray(b.opts) && b.opts.length >= 2 ? "mc" : "spr";
-  const one = async (t: number) => parseJson(await text(SOLVE_SYS, SOLVE_USER(b), { max: 2400, temp: t, effort: "medium" }) || "");
-  const [s1, s2] = await Promise.all([one(0.1), one(0.6)]);
+  // gpt-oss'da fikrlash ham max_tokens ichida hisoblanadi — zaxira katta bo'lmasa javob bo'sh qaytadi.
+  const one = async (t: number, effort = "medium") => parseJson(await text(SOLVE_SYS, SOLVE_USER(b), { max: 7000, temp: t, effort }) || "");
+  let [s1, s2] = await Promise.all([one(0.1), one(0.6)]);
+  if (!s1 && !s2) [s1, s2] = await Promise.all([one(0.1, "low"), one(0.5, "low")]);
   let pick = s1 || s2, unsure = !(s1 && s2 && same(s1, s2, type));
   if (s1 && s2 && unsure) {
     const s3 = await one(0.3);
