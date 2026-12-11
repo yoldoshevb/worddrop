@@ -121,17 +121,10 @@ export async function scanRead(b: any, json: J, charge: Charge & { left?: () => 
   const lim = await charge(); if (lim) return lim;
   const left = charge.left ? charge.left() : null;
   let d = await vision(READ(clip(b.pick, 80)), img, 2200);
-  // Ichma-ich (3+ qavatli) kasrlarni tez modellar har safar boshqacha o'qiydi — kuchli model bilan qayta o'qiymiz.
+  // Ko'p qavatli kasrlarni hozirgi rasm modellari ishonchsiz o'qiydi (sinovda kuchli model ham har safar boshqacha
+  // o'qidi va 30–40 s oldi) — shuning uchun o'quvchidan tuzilishni rasm bilan solishtirishni alohida so'raymiz.
   const nested = (q: string) => (String(q || "").match(/\\[cd]?frac/g) || []).length >= 3 && /\{\s*\\[cd]?frac/.test(String(q || ""));
-  if (d && d.ok !== false && nested(d.q)) {
-    const strong = await vision(READ(clip(b.pick, 80)), img, 2200, GEMINI_REVIEW.slice(0, 1));
-    if (strong && strong.ok !== false && strong.q) {
-      const norm = (q: string) => String(q || "").replace(/\\[cd]frac/g, "\\frac").replace(/\s+/g, "");
-      const differ = norm(strong.q) !== norm(d.q);
-      d = strong;
-      if (differ) d.unclear = [d.unclear, "Ko'p qavatli kasr: har bir kasr chizig'i rasmdagidek joylashganini tekshiring — eng uzun chiziq asosiy kasr chizig'i."].filter(Boolean).join(" ");
-    }
-  }
+  if (d && d.ok !== false && nested(d.q)) d.unclear = [d.unclear, "Ko'p qavatli kasr: kasr chiziqlari rasmdagidek joylashganini albatta tekshiring (eng uzun chiziq — asosiy). Farq bo'lsa, «Tahrirlash» orqali tuzating."].filter(Boolean).join(" ");
   if (!d) return json({ error: "ai_unavailable", msg: "Rasmni hozir o'qib bo'lmadi. Birozdan keyin qayta urinib ko'ring." }, 503);
   if (d.ok === false) return json({ ok: false, reason: clip(d.reason, 200) || "Rasmda masala topilmadi.", left });
   const opts = Array.isArray(d.opts) ? d.opts.slice(0, 5).map((o: unknown) => clip(o, 300)).filter((o: string) => o.trim()) : [];
