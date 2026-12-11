@@ -5,6 +5,7 @@ import { richText } from '../lib/mdtext.js';
 import MentorMark from './MentorMark.jsx';
 import { useTouch } from './GridInput.jsx';
 import MathPad from './MathPad.jsx';
+import * as Notes from '../lib/notes.js';
 
 /* Rasmdan yordam: o'quvchi masala suratini yuboradi → Mentor uni o'qiydi → o'quvchi o'qilganini tasdiqlaydi →
    berilganlar va nima topilishi ko'rsatiladi → Mentor javobni aytmasdan yo'l ko'rsatadi. To'g'ri javob serverda
@@ -333,6 +334,19 @@ function Work({ M, p, img, lessons, onNew, onSave }) {
       setMsgs([...r.base, { role: 'assistant', kind: r.d.partial ? 'part' : 'a', content: r.d.text }]);
     }
   }
+  // Masalani Daftarga: savol, variantlar, o'quvchi topgan javob va (ochilgan bo'lsa) to'liq yechim; takrorlash yoqilgan holda
+  async function toNotes() {
+    const okAt = msgs.findIndex((m) => m.kind === 'ok');
+    const mine = okAt > 0 ? String(msgs[okAt - 1].content || '').replace(/^Javobim:\s*/, '') : '';
+    const sol = msgs.filter((m) => m.kind === 'sol').map((m) => m.content).pop() || '';
+    const hints = msgs.filter((m) => m.kind === 'hint').map((m, i) => `${i + 1}. ${m.content}`).join('\n');
+    const blocks = [{ id: Notes.bid(), t: 'prob', q: p.q + (p.figure ? `\n> Chizma: ${p.figure}` : ''), opts: p.opts || [], ans: mine, sol }];
+    if (hints && !sol) blocks.push({ id: Notes.bid(), t: 'text', md: `# Mentor ishoralari\n${hints}` });
+    blocks.push({ id: Notes.bid(), t: 'text', md: '# Mening xulosam\nBu masalada asosiy g\'oya: ' });
+    const pq = plain(p.q), title = pq.length > 70 ? pq.slice(0, 68).replace(/\s+\S*$/, '') + '…' : pq;
+    const n = await Notes.save(Notes.srsOn(Notes.blank({ title, topic: p.topic || '', tags: ['Rasmdan yordam'].concat(les ? [les.t] : []), from: { scan: p.id }, blocks })));
+    location.href = `/daftar/?n=${n.id}`;
+  }
   async function reveal() {
     const r = await coach('reveal', {}, null);
     if (r) { setRevealed(true); setMsgs([...r.base, { role: 'assistant', kind: 'sol', content: r.d.text }]); }
@@ -439,6 +453,7 @@ function Work({ M, p, img, lessons, onNew, onSave }) {
             <div class="scn-next-l">
               {les && <a class="scn-next-i pr" href={`/practice?skill=${les.skill}&auto=1`}><b>O'xshash masalalar</b><span>{les.t} mavzusida 10 ta savol</span></a>}
               {les && <a class="scn-next-i" href={`/learn/${p.topic}`}><b>Darsni takrorlash</b><span>Qoida, namuna va tipik tuzoqlar</span></a>}
+              <button class="scn-next-i" onClick={toNotes}><b>Daftarga saqlash</b><span>Masala va yechim — keyin takrorlash uchun</span></button>
               <button class="scn-next-i" onClick={onNew}><b>Yangi masala</b><span>Boshqa rasm yuborish</span></button>
             </div>
           </section>

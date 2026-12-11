@@ -938,7 +938,19 @@ body.dark .wdc-lg>span{background:rgba(14,20,36,.92);color:#E5E7EB}`;
     return P;
   }
 
-  window.WDCalc = { mount, graph, build, analyze, fmt, texRow, latexToPlain, exactTex, valueTex, loadKatex, loadMathLive, tex,
+  // Daftar 3D sirti uchun: «z = e^-(x^2+y^2)» yoki «sin(x)cos(y)» → (x, y) => son. Xato bo'lsa — tushunarli xabar bilan Error.
+  function fxy(src, opt) {
+    let s = String(src || '').trim();
+    if (/\\|\{/.test(s) && latexToPlain) s = latexToPlain(s);
+    s = s.replace(/^\s*(z|f\(x,y\))\s*=/i, '');
+    if (!s) throw new Error('Ifoda bo\'sh');
+    const ast = parseAll(tokenize(s));
+    const bad = [...vars(ast)].filter((v) => !['x', 'y', 'pi', 'e', 't'].includes(v) && !(opt && opt.params && v in opt.params));
+    if (bad.length) throw new Error('Noma\'lum o\'zgaruvchi: ' + bad.join(', '));
+    const f = compile(ast, { params: (opt && opt.params) || {}, funcs: {}, deg: false });
+    return (x, y, t) => { const v = f(x, y, t || 0, 0); return typeof v === 'number' ? v : NaN; };
+  }
+  window.WDCalc = { mount, graph, build, analyze, fmt, texRow, latexToPlain, exactTex, valueTex, loadKatex, fxy, loadMathLive, tex, fxy,
     _eval: (s, opt) => { const r = build([{ src: s }], opt); return r.info[0]; } };
   window.__wdcV3 = true;
 })();

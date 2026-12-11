@@ -419,3 +419,41 @@ Boshqa tomon hududida o'zgarish kerak bo'lsa — avval Bexruz orqali kelishiladi
   - Server (`scan.ts` `evalExpr`) 2√3, 3π, (1+√5)/2, 2^3, 1:4 va LaTeX javoblarni (`\frac{\sqrt3}{2}`) eval ishlatmasdan hisoblab solishtiradi. Masalan 3.464 ham 2√3 ga teng deb qabul qilinadi.
   - Oraliq [2;5), nuqta (1;−3) va tengsizlik x≥4 ko'rinishidagi javoblarni model belgilar izohi bilan solishtiradi.
   - «Tahrirlash» oynasiga formula tugmalari qo'shildi: Formula ($$), a/b, √, xⁿ, π, ≤, ≥, °, ∠, ×.
+
+## 2026-12-12 — SAT: «Daftar» (/daftar) — 1-bosqich
+Egasi so'radi: Notion yoki Notepad'ga o'xshash, lekin aqlli, interaktiv va internetsiz ham ishlaydigan shaxsiy matematika xotirasi. Formula, misol va chizmalar unutilmasin, istalgan formula bir zumda topilsin. Egasining tanlovi: «hisobga sinxron + offline», «atlas + o'z yozuvlarim», hamda takrorlash, masalani saqlash, chizma va Mentor.
+- **Yozuv bloklari** (`components/daftar/Blocks.jsx`):
+  - matn: # sarlavha, > eslatma, ro'yxat, $formula$, $$…$$;
+  - katta formula (MathLive bilan vizual);
+  - 2D grafik (to'liq grafik kalkulyator bilan tahrirlanadi);
+  - **3D sirt** z = f(x, y) (`Surface3D.jsx`): kutubxonasiz canvas, barmoq bilan aylantiriladi, ikki barmoq bilan kattalashtiriladi, har burilishda ekranga sig'adi;
+  - jadval (kataklarda formula yozish mumkin);
+  - qo'lda chizma (5 rang, 3 qalinlik, katak fon, orqaga qaytarish);
+  - masala (javob va yechim yashirin, o'zini sinash uchun).
+  - `satcalc.js` ga `WDCalc.fxy()` qo'shildi (z = f(x, y) uchun). Mavjud kalkulyatorga ta'sir qilmaydi.
+- **Formula atlasi** (`lib/atlas.js`): darslardagi har bo'lim va har darsning qisqa xulosasi, jami 319 sahifa. Atlas sahifasini «Daftarimga nusxalash» mumkin.
+- **Qidiruv** (`lib/search.js`): internetsiz ishlaydi. So'z, formula (x^2, a^2+b^2, \frac), sinonim (pifagor ↔ pythagorean, sinus ↔ sin) va bitta harf xatosi («pifagr») bo'yicha topadi. Klaviaturada / yoki Ctrl+K bosilsa, qidiruv maydoniga o'tadi.
+- **Takrorlash:** 1 → 3 → 7 → 21 → 60 kun oralig'ida. «Unutibman» desa, yozuv ertaga qaytadi va shu mashg'ulot oxirida yana bir marta chiqadi.
+- **Eksport:** PNG (`html-to-image`, faqat woff2 shriftlar bilan) va PDF (chop etish uslubi).
+- **Mentor:** `sat-api` → `action:"note"` (`note.ts`), rejimlari: explain, example, check. Javob yozuv oxiriga blok bo'lib qo'shiladi.
+- **Rasmdan yordam → «Daftarga saqlash»:** masala, o'quvchining javobi, yechim va ishoralar saqlanadi, takrorlash yoqilgan holda.
+- **Internetsiz ishlash:** `public/sw.js` (service worker).
+  - Sahifalar avval tarmoqdan olinadi, bo'lmasa keshdan. /assets, /core va /vendor avval keshdan olinadi.
+  - Daftar ochilganda KaTeX shriftlari, MathLive va PNG moduli oldindan keshlanadi.
+  - Sinov: internet o'chiq holda yozuv ochildi, qidiruv ishladi, MathLive bilan yangi yozuv va 3D blok yaratildi.
+- **Ma'lumotlar** (`lib/notes.js`):
+  - yozuvlar IndexedDB'da saqlanadi;
+  - ikki qurilmada bir yozuv o'zgarsa, oxirgi o'zgarish (rev) yutadi;
+  - mehmon yozuvlari hisobga kirilganda shu hisobga o'tadi;
+  - o'chirish boshqa qurilmalarga ham yetib boradi.
+  - Sinxron uchun `sat_notes` migratsiyasi (`20261212_sat_notes.sql`) **egasining ruxsatini kutmoqda**. Ungacha yozuvlar faqat qurilmada saqlanadi va interfeysda «Shu qurilmada saqlanmoqda» deb ko'rsatiladi.
+- Sinov: 360, 390 va 1440 px da audit 0. Tekshirilgan oqimlar:
+  - namunadan yozuv yaratish;
+  - har bir blok turini qo'shish va tahrirlash;
+  - PNG yuklab olish;
+  - qidiruv, atlasdan nusxalash, takrorlash;
+  - internetsiz ishlash;
+  - Rasmdan yordamdan saqlash.
+- **Keyingi bosqichlar:**
+  - 2 — «Konstruktor»: masala va test yig'ish, PNG, PDF va interaktiv HTML eksport;
+  - 3 — «DNK» ko'prigi: HTML ichiga faqat shu testga natija yozadigan imzolangan kalit qo'yiladi va natija hisobga qaytadi.

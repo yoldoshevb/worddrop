@@ -9,12 +9,14 @@
 //   mode "why"     — tanlangan javob nega xato ekanini tushuntiradi
 //   mode "chat"    — savol bo'yicha erkin suhbat (yechim ko'rsatilgandan keyin)
 // action "scan" — «Rasmdan yordam» (scan.ts): rasmni o'qish, yashirin yechish, javobni aytmasdan yo'l ko'rsatish
+// action "note" — Daftar yozuvi bo'yicha Mentor (note.ts): explain | example | check
 // Limit: mehmon 15, hisob 60 so'rov/kun; Pro va adminlar cheklanmaydi ("adminga taqiq bo'lmasin").
 import { createClient } from "npm:@supabase/supabase-js@2";
 import { llmFetch } from "../_shared/llm.ts";
 // @ts-ignore: oddiy JS modul (sat-core/src/satfig.mjs nusxasi)
 import { buildFigure } from "./satfig.mjs";
 import { scanRead, scanPrep, scanCoach } from "./scan.ts";
+import { noteHelp } from "./note.ts";
 
 export const MENTOR_NAME = "Mentor";
 const cors = {
@@ -252,9 +254,10 @@ Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: cors });
   if (req.method !== "POST") return json({ error: "POST" }, 405);
   let b: any; try { b = await req.json(); } catch { return json({ error: "bad_json" }, 400); }
-  if (b?.action !== "mentor" && b?.action !== "chizma" && b?.action !== "scan") return json({ error: "unknown_action" }, 400);
+  if (b?.action !== "mentor" && b?.action !== "chizma" && b?.action !== "scan" && b?.action !== "note") return json({ error: "unknown_action" }, 400);
   if (b.action === "scan" && !["read", "prep", "coach"].includes(b.mode)) return json({ error: "bad_request" }, 400);
   if (b.action === "mentor" && (!b.q || !["hint", "why", "chat", "step"].includes(b.mode))) return json({ error: "bad_request" }, 400);
+  if (b.action === "note" && !["explain", "example", "check"].includes(b.mode)) return json({ error: "bad_request" }, 400);
   if (b.action === "chizma" && !["make", "draw"].includes(b.mode)) return json({ error: "bad_request" }, 400);
 
   const user = await who(req);
@@ -273,6 +276,7 @@ Deno.serve(async (req) => {
   if (b.action === "scan") return b.mode === "read" ? scanRead(b, json, charge) : b.mode === "prep" ? scanPrep(b, json) : scanCoach(b, json, charge);
   { const r = await charge(); if (r) return r; }
   if (b.action === "chizma") return chizma(b, left);
+  if (b.action === "note") return noteHelp(b, json, left);
 
   const msgs: any[] = [{ role: "system", content: SYSTEM }, { role: "user", content: prompt(b) }];
   if (b.mode === "chat" && Array.isArray(b.history)) {

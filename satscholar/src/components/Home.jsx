@@ -130,6 +130,7 @@ export default function Home() {
             <div class="sc-ready"><i class="bar"><i style={`width:${readyPct}%`} /></i><b>{readyPct}%</b></div>
           </>}
         </section>
+        <a class="hm-draw hm-daftar" href="/daftar"><span class="hm-dr-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 3.5h11A1.5 1.5 0 0 1 18.5 5v14A1.5 1.5 0 0 1 17 20.5H6z" /><path d="M6 3.5v17M3.5 7.5h5M3.5 12h5M3.5 16.5h5M11 8.5h4.5M11 12h3" /></svg></span><span><b>Daftar</b><span>Formula, misol, 2D va 3D grafik — bir zumda topiladi, internetsiz ham</span></span></a>
         <a class="hm-draw hm-scan" href="/scan"><span class="hm-dr-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 8V5.5A1.5 1.5 0 0 1 5.5 4H8M16 4h2.5A1.5 1.5 0 0 1 20 5.5V8M20 16v2.5a1.5 1.5 0 0 1-1.5 1.5H16M8 20H5.5A1.5 1.5 0 0 1 4 18.5V16" /><path d="M8 12h8M8 9h5M8 15h6" /></svg></span><span><b>Rasmdan yordam</b><span>Masala suratini yuboring — Mentor yechishga yo'l ko'rsatadi</span></span></a>
         <a class="hm-draw" href="/draw"><span class="hm-dr-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20L12 5l8 15z" /><circle cx="17.5" cy="7" r="3" /></svg></span><span><b>Chizma</b><span>Shakl chizing, masala qo'shing va do'stingizga yuboring</span></span></a>
         <section class="hm-mods">
