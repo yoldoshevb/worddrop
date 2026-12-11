@@ -179,6 +179,7 @@ export async function scanPrep(b: any, json: J) {
     const s3 = await one(0.3);
     if (s3 && same(s3, s1, type)) { pick = s1; unsure = false; } else if (s3 && same(s3, s2, type)) { pick = s2; unsure = false; }
   }
+  if (!pick || !pick.answer) console.log("[scan] prep no answer", JSON.stringify(s1).slice(0, 300), JSON.stringify(s2).slice(0, 300));
   if (!pick || !pick.answer) return json({ error: "ai_unavailable", msg: "Mentor masalani hozir tahlil qila olmadi. Birozdan keyin qayta urinib ko'ring." }, 503);
   const ans = type === "mc" ? normAns(pick.answer) : clip(pick.answer, 200);
   const steps = (Array.isArray(pick.steps) ? pick.steps : []).slice(0, 8).map((x: unknown) => clip(x, 400));
