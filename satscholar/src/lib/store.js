@@ -6,8 +6,14 @@ const write = (v) => { try { localStorage.setItem(KEY, JSON.stringify(v)); } cat
 const uuid = () => (crypto.randomUUID ? crypto.randomUUID() : 'xxxxxxxx-xxxx-4xxx-8xxx-xxxxxxxxxxxx'.replace(/x/g, () => ((Math.random() * 16) | 0).toString(16)));
 
 export function attempts() { return read().a.slice().sort((x, y) => x.ts - y.ts); }
-// Ko'nikma modeli uchun javoblar oqimi: [{ k, c, t }]
-export function answerLog() { const out = []; attempts().forEach((a) => (a.items || []).forEach((it, i) => out.push({ k: it.k, c: it.c ? 1 : 0, t: a.ts + i }))); return out; }
+// Savolga haqiqatan javob berilganmi. Yangi yozuvlarda javobsiz savol u: 1 bilan belgilanadi;
+// eski yozuvlarda esa ochilmagan savol ms: 0 va c: 0 bo'lib qolgan, shuning uchun ularni ham chiqaramiz.
+export function answered(it) { return !it.u && (!!it.c || (it.ms || 0) > 0); }
+// Urinish bo'yicha: n — jami savol, done — javob berilganlari, c — to'g'rilari.
+export function attemptStat(a) { const its = a.items || []; const done = its.length ? its.filter(answered).length : (a.n || 0); return { n: a.n || its.length, done, c: a.c || 0 }; }
+// Ko'nikma modeli uchun javoblar oqimi: [{ k, c, t }]. Javobsiz yoki ochilmay qolgan savollar kirmaydi:
+// imtihon erta tugatilsa, ko'rilmagan 25 ta savol «xato» bo'lib ball prognozini tushirib yubormasin.
+export function answerLog() { const out = []; attempts().forEach((a) => (a.items || []).forEach((it, i) => { if (answered(it)) out.push({ k: it.k, c: it.c ? 1 : 0, t: a.ts + i }); })); return out; }
 
 // Mahalliy natijalar egasi: v.owner — hisob ID (null — mehmon). Boshqa hisob kirganda natijalar aralashmasin.
 // Hali bulutga yetmagan natijalar HECH QACHON o'chirilmaydi: egasi uchun alohida «kutish qutisi»ga olinadi
@@ -51,7 +57,7 @@ async function pushPending() {
   if (v.owner !== u.id) { write(switchOwner(v, u.id)); v = read(); }
   const todo = v.a.filter((a) => !a.synced);
   for (const a of todo) {
-    const { error } = await sb().from('sat_attempts').insert({ id: a.id, user_id: u.id, created_at: new Date(a.ts).toISOString(), section: a.sec, mode: a.mode, n: a.n, correct: a.c, dur_s: Math.round(a.dur || 0), items: (a.items || []).map((it) => ({ k: it.k, c: it.c ? 1 : 0, ms: it.ms || 0 })) });
+    const { error } = await sb().from('sat_attempts').insert({ id: a.id, user_id: u.id, created_at: new Date(a.ts).toISOString(), section: a.sec, mode: a.mode, n: a.n, correct: a.c, dur_s: Math.round(a.dur || 0), items: (a.items || []).map((it) => Object.assign({ k: it.k, c: it.c ? 1 : 0, ms: it.ms || 0 }, it.u ? { u: 1 } : {})) });
     if (!error || /duplicate/i.test(error.message || '')) a.synced = true; else break;
   }
   write(v);

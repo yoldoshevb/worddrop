@@ -285,7 +285,7 @@
 .pr-chips{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px}
 .pr-chip{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:14px;border:1px solid var(--line);background:var(--sur);cursor:pointer;font-size:13.5px;line-height:1.3;text-align:left}
 .pr-chip b{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:13px}
-.pr-chip.ok b{background:var(--ok)}.pr-chip.bad b{background:var(--bad)}
+.pr-chip.ok b{background:var(--ok)}.pr-chip.bad b{background:var(--bad)}.pr-chip.skip b{background:var(--line-2);color:var(--ink)}
 .pr-chip i svg{width:15px;height:15px;fill:var(--bad);stroke:none}
 .pr-again{display:flex;gap:8px;flex-wrap:wrap;margin-top:24px}
 @media(min-width:800px){.pr-res-grid{grid-template-columns:1fr 1.2fr}}
