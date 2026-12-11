@@ -1,0 +1,10 @@
+---
+import App from '../layouts/App.astro';
+import Scan from '../components/Scan.jsx';
+import { LESSONS, track } from '../../../sat-core/src/learn/index.mjs';
+// Mavzu → dars nomi va mashq ko'nikmasi (sahifaga faqat shu kichik xarita beriladi)
+const lessons = Object.fromEntries(LESSONS.filter((l) => track(l) === 'm').map((l) => [l.id, { t: l.t, skill: l.skill }]));
+---
+<App title="Rasmdan yordam — SATScholar" description="Masala suratini yuboring: Mentor uni o'qiydi va javobni aytmasdan yechishga yo'l ko'rsatadi." active="scan">
+  <div class="pad"><Scan client:only="preact" lessons={lessons} /></div>
+</App>

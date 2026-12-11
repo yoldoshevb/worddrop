@@ -348,3 +348,27 @@ Boshqa tomon hududida o'zgarish kerak bo'lsa — avval Bexruz orqali kelishiladi
 - Fayllar: `fr-a1.v3.js`, `learnlang.v3.css`, `fr-audio.v1.js`, `fr-a1-test.v1.js`. `app.svg-ikonkalar` yangi hashda (`speakDevice`, `grRev`).
 - **Erkak ovozlari (egasi ikkalasini tanladi):** har bir erkak qahramon doim bitta ovozda gapiradi. m1 — Piper `tom` (Ali, Lucas, Aziz, Timur, sotuvchi, Hugo); m2 — Piper `pierre` (Paul, Jasur, Bobur, Karim, ofitsiant, turist, serveur). Ayol ovozi — Kokoro. Rollar `tools/fr_audio_texts.mjs` (MALE_VOICE) va `tools/fr_listen_src.json` (`v`) da belgilanadi. 19 ta dialog qatori va 6 ta tinglash darsi qayta yaratildi; MP3 manzillarida `?v=` bor, shuning uchun kesh eskirmaydi.
 - **Qaror o'zgardi (egasi, 13:45):** so'z, misol va test tinglash matnlarini eshitishda qurilma (brauzer) ovozi sifatliroq. Kokoro/Piper faqat tinglash darslarida (`listening-fr`) qoladi. `fr-audio.v2.js`: `fr-audio/*.mp3` endi faqat qurilmada fransuz ovozi umuman bo'lmasa zaxira sifatida o'ynaydi.
+
+## 2026-12-11 — SAT: «Rasmdan yordam» (/scan)
+- Egasi tanlagan yo'nalish: rasmdagi masalani o'qish, lekin javobni to'g'ridan-to'g'ri **bermaslik** — o'quvchining o'zi tushunib yechishiga yordam berish.
+- **Oqim:**
+  1. Rasm yuboriladi: kamera, galereya, sudrab tashlash yoki Ctrl+V. Brauzerda EXIF bo'yicha buriladi va uzun tomoni 1600 px gacha kichraytiriladi. Rasm serverda saqlanmaydi.
+  2. «Shunday o'qidimmi?»: o'qilgan matn KaTeX bilan ko'rsatiladi. O'quvchi tasdiqlaydi yoki tahrirlaydi. Rasmda boshqa masala bo'lsa, uning raqamini yozib qayta o'qitadi.
+  3. «Masalani tushunaylik»: berilganlar, nima topilishi va mavzu (darsga havola).
+  4. Mentor:
+     - javob tekshiriladi; xato bo'lsa, to'g'ri javob aytilmaydi, faqat qaysi qadamni tekshirish kerakligi ko'rsatiladi;
+     - 1–3-ishoralar, «Qayerdan boshlay?» va erkin savol;
+     - to'liq yechim faqat 2 ta urinish yoki 3 ta ishoradan keyin ochiladi.
+  5. Yechilgach: o'xshash masalalar (`/practice?skill=…&auto=1`), darsni takrorlash, yangi masala.
+- **Backend:** `sat-api` → `action:"scan"` (`sat-api/scan.ts`).
+  - `read`: rasmni faqat Gemini o'qiydi; avval tez lite modellar, keyin og'ir model zaxira sifatida.
+  - `prep`: gpt-oss-120b masalani ikki marta mustaqil yechadi; natijalar mos kelmasa uchinchi marta yechadi, baribir mos kelmasa `unsure` belgisi qo'yiladi.
+  - Javob AES-GCM bilan shifrlangan `seal` ichida brauzerga beriladi, ya'ni o'quvchi uni ko'ra olmaydi. `seal` masala matnining xeshiga bog'langan va 3 kun amal qiladi.
+  - `coach`: hint, check, ask yoki reveal. MC javobi va son javoblar (kasr, o'nli kasr, SAT gridda yaxlitlash) kodda aniq tekshiriladi.
+- **Limit:** rasm o'qish — 1 so'rov; Mentorning har bir javobi — 1 so'rov. Masalani yashirin yechish (read chiptasi bilan, 3 soat) va kodda aniqlangan to'g'ri javob bepul. Pro va admin cheklanmagan.
+- **Sinov (jonli API):**
+  - ekran skrinshoti, qiyshiq va shovqinli qog'oz surati (ikki masaladan keraklisini tanlash bilan), grafikli masala, pul va foizli SPR — hammasi to'g'ri o'qildi;
+  - masalasiz rasm rad etildi;
+  - «javobni ayting» iltimosiga Mentor javob bermadi, keyingi qadamni so'radi.
+- UI: `satscholar/src/components/Scan.jsx`, `pages/scan.astro`, `site.css` (`.scn-*`). Chap panel va bosh sahifada «Rasmdan yordam» kartasi bor. Audit 360, 390 va 1440 px da 0.
+- Hali sinalmagan: haqiqiy qo'lyozma suratlari. Egasi yuborsa, aniqlikni tekshiramiz.

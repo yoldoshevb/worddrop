@@ -130,6 +130,7 @@ export default function Home() {
             <div class="sc-ready"><i class="bar"><i style={`width:${readyPct}%`} /></i><b>{readyPct}%</b></div>
           </>}
         </section>
+        <a class="hm-draw hm-scan" href="/scan"><span class="hm-dr-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 8V5.5A1.5 1.5 0 0 1 5.5 4H8M16 4h2.5A1.5 1.5 0 0 1 20 5.5V8M20 16v2.5a1.5 1.5 0 0 1-1.5 1.5H16M8 20H5.5A1.5 1.5 0 0 1 4 18.5V16" /><path d="M8 12h8M8 9h5M8 15h6" /></svg></span><span><b>Rasmdan yordam</b><span>Masala suratini yuboring — Mentor yechishga yo'l ko'rsatadi</span></span></a>
         <a class="hm-draw" href="/draw"><span class="hm-dr-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20L12 5l8 15z" /><circle cx="17.5" cy="7" r="3" /></svg></span><span><b>Chizma</b><span>Shakl chizing, masala qo'shing va do'stingizga yuboring</span></span></a>
         <section class="hm-mods">
           <a href="/practice?mode=exam&n=22&sec=m&auto=1"><b>Math moduli</b><span>22 savol, 35 daqiqa</span></a>
