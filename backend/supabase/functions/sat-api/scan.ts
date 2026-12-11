@@ -10,6 +10,7 @@
 import { llmFetch, routes, call, body, GEMINI_REVIEW } from "../_shared/llm.ts";
 
 type J = (b: unknown, status?: number) => Response;
+type Charge = () => Promise<Response | null>;
 const clip = (s: unknown, n: number) => String(s ?? "").slice(0, n);
 
 export const TOPICS: Record<string, string> = {
@@ -104,9 +105,11 @@ Respond with ONE JSON object only:
  "unclear": in UZBEK — anything unreadable, cut off or ambiguous, or "" if everything is clear}
 If the image does not contain a problem at all (selfie, blank, random photo), respond {"ok": false, "reason": "<short reason in UZBEK>"}.`;
 
-export async function scanRead(b: any, json: J, left: number | null) {
+export async function scanRead(b: any, json: J, charge: Charge & { left?: () => number | null }) {
   const img = String(b.img || "");
   if (!/^data:image\/(jpeg|png|webp);base64,/.test(img) || img.length > 2_400_000) return json({ error: "bad_image", msg: "Rasm formati yoki hajmi mos emas. Iltimos, boshqa rasm tanlang." }, 400);
+  const lim = await charge(); if (lim) return lim;
+  const left = charge.left ? charge.left() : null;
   const d = await vision(READ(clip(b.pick, 80)), img, 2200);
   if (!d) return json({ error: "ai_unavailable", msg: "Rasmni hozir o'qib bo'lmadi. Birozdan keyin qayta urinib ko'ring." }, 503);
   if (d.ok === false) return json({ ok: false, reason: clip(d.reason, 200) || "Rasmda masala topilmadi.", left });
@@ -125,7 +128,8 @@ export async function scanRead(b: any, json: J, left: number | null) {
     left,
   };
   if (!out.q.trim()) return json({ ok: false, reason: "Rasmdan masala matnini ajratib bo'lmadi. Masalani yaqinroqdan, yorug' joyda suratga oling.", left });
-  return json(out);
+  // chipta: shu o'qishdan keyin 3 soat ichida bepul "prep" uchun (o'quvchi matnni tahrirlashi mumkin)
+  return json({ ...out, ticket: await seal({ tk: 1, ts: Date.now() }) });
 }
 
 /* ───────── 2. yashirin yechish ───────── */
@@ -155,8 +159,11 @@ function same(a: any, b: any, type: string) {
   return String(a.answer).replace(/\s|\$/g, "").toLowerCase() === String(b.answer).replace(/\s|\$/g, "").toLowerCase();
 }
 
-export async function scanPrep(b: any, json: J, left: number | null) {
+export async function scanPrep(b: any, json: J) {
   if (!clip(b.q, 3000).trim()) return json({ error: "bad_request" }, 400);
+  const tk = await unseal(b.ticket);
+  if (!tk || tk.tk !== 1 || Date.now() - (tk.ts || 0) > 3 * 3600e3) return json({ error: "expired", msg: "Rasm ma'lumoti eskirgan. Rasmni qaytadan yuboring." }, 400);
+  const left = null;
   const type = Array.isArray(b.opts) && b.opts.length >= 2 ? "mc" : "spr";
   const one = async (t: number) => parseJson(await text(SOLVE_SYS, SOLVE_USER(b), { max: 2400, temp: t, effort: "medium" }) || "");
   const [s1, s2] = await Promise.all([one(0.1), one(0.6)]);
@@ -179,7 +186,10 @@ Qat'iy qoidalar:
 - Yakuniy javobni, to'g'ri variant harfini, yakuniy sonni va javobga olib boradigan oxirgi hisobni HECH QACHON aytma (faqat "reveal" so'ralganda bundan mustasno).
 - Tayyor yechim berish o'rniga savol ber: o'quvchi keyingi qadamni o'zi topsin. Har javob oxirida o'quvchiga bitta aniq savol yoki kichik topshiriq qoldir.
 - Qisqa yoz: 2–6 gap. Formulalar $...$ ichida LaTeX. Sarlavha, jadval va emoji ishlatma.
-- Hisoblarni o'zing tekshir; berilgan to'g'ri javobga zid gapirma.`;
+- Hisoblarni o'zing tekshir; berilgan to'g'ri javobga zid gapirma.
+- Pul miqdorini «2,40 dollar» deb so'z bilan yoz; $ belgisini faqat formulalar uchun ishlat.`;
+const REVEAL_SYS = `Sen Mentor — SATScholar murabbiyisan. O'quvchi masala ustida ishlab bo'ldi va endi to'liq yechimni so'radi: bu safar yechimni oxirigacha, javobi bilan ko'rsat.
+Faqat o'zbek tilida (lotin), «siz» deb yoz. Formulalar $...$ ichida LaTeX. Pul miqdorini «2,40 dollar» deb so'z bilan yoz. Sarlavha, jadval va emoji ishlatma. Berilgan to'g'ri javobga va tekshirilgan yechimga tayan.`;
 function ctx(b: any, sd: any) {
   return `Masala:\n${problemText(b)}\nTo'g'ri javob (FAQAT SEN UCHUN, o'quvchiga aytma): ${sd.a}\nTekshirilgan yechim qadamlari (FAQAT SEN UCHUN): ${(sd.st || []).join(" | ")}\nAsosiy g'oya: ${sd.k || ""}\n`;
 }
@@ -199,7 +209,9 @@ function isRight(sd: any, user: string) {
   return null;   // son emas — model hal qiladi
 }
 
-export async function scanCoach(b: any, json: J, left: number | null) {
+export async function scanCoach(b: any, json: J, charge: Charge & { left?: () => number | null }) {
+  let left: number | null = null;
+  const pay = async () => { const r = await charge(); left = charge.left ? charge.left() : null; return r; };
   const sd = await unseal(b.seal);
   if (!sd || sd.h !== await qHash(clip(b.q, 3000)) || Date.now() - (sd.ts || 0) > 3 * 864e5) return json({ error: "expired", msg: "Masala ma'lumoti eskirgan. Rasmni qaytadan yuboring." }, 400);
   const kind = String(b.kind || "");
@@ -214,13 +226,14 @@ export async function scanCoach(b: any, json: J, left: number | null) {
   } else if (kind === "check") {
     const ua = clip(b.answer, 200);
     right = isRight(sd, ua);
+    if (right !== true) { const r = await pay(); if (r) return r; }
     if (right === null) {
       const v = parseJson(await text("You compare a student's answer with the correct answer. Reply with JSON only.", `Problem:\n${problemText(b)}\nCorrect answer: ${sd.a}\nStudent's answer: ${ua}\nAre they mathematically equivalent (same value or same expression)? {"equivalent": true|false}`, { max: 300, temp: 0 }) || "");
       right = !!(v && v.equivalent === true);
     }
     if (right) return json({ correct: true, text: "", left });
     user = `${c}${h ? "Suhbat:\n" + h + "\n" : ""}O'quvchi javob berdi: «${ua}» — bu XATO.
-O'quvchi qanday fikrlab shu javobga kelgan bo'lishi mumkinligini taxmin qil va xatoning QAYERDA ekanini nozik ko'rsat (qaysi qadam yoki qaysi tushuncha), lekin to'g'ri javobni, to'g'ri variantni va yakuniy sonni aytma. Oxirida o'quvchiga o'z hisobini qaytadan tekshirishi uchun bitta aniq savol ber. 2–5 gap.`;
+Agar bu javobga olib keladigan tipik xato aniq ko'rinsa (masalan foizni ayirish o'rniga ko'paytirish, ishorani unutish, noto'g'ri tomonni olish), uni ehtiyotkorlik bilan «balki ...» deb ayt; aniq bo'lmasa, taxmin to'qima — o'quvchidan hisobini qadamma-qadam yozib ko'rsatishni so'ra. Qaysi qadamni qayta tekshirish kerakligini ko'rsat, lekin to'g'ri javobni, to'g'ri variantni, yakuniy sonni va oraliq natijalarni aytma. Oxirida o'quvchiga o'z hisobini qaytadan tekshirishi uchun bitta aniq savol ber. 2–5 gap.`;
   } else if (kind === "ask") {
     user = `${c}${h ? "Suhbat:\n" + h + "\n" : ""}O'quvchining savoli: «${clip(b.msg, 600)}»
 Savolga Sokrat uslubida javob ber: tushunchani tushuntir yoki yo'naltiruvchi savol ber, lekin yakuniy javobni va oxirgi hisobni aytma. Agar o'quvchi to'g'ridan-to'g'ri javobni so'rasa, muloyimlik bilan rad et va keyingi kichik qadamni taklif qil.`;
@@ -228,7 +241,8 @@ Savolga Sokrat uslubida javob ber: tushunchani tushuntir yoki yo'naltiruvchi sav
     user = `${c}O'quvchi masala ustida ishladi va endi to'liq yechimni ko'rmoqchi. To'liq yechimni raqamlangan qadamlar bilan yoz (3–7 qadam), oxirida javobni ayt.
 So'ng alohida xatboshida: «SAT maslahati:» deb boshlab, shu turdagi savolni imtihonda tezroq yechish usulini (masalan Desmos, javoblardan orqaga ishlash, son qo'yib tekshirish) bir-ikki gapda ayt. Oxirida «Tipik tuzoq:» deb, bu masalada ko'p uchraydigan xatoni bir gapda ayt.`;
   } else return json({ error: "bad_request" }, 400);
-  const t = await text(COACH_SYS, user, { max: kind === "reveal" ? 2200 : 1200, temp: 0.3 });
+  if (kind !== "check") { const r = await pay(); if (r) return r; }
+  const t = await text(kind === "reveal" ? REVEAL_SYS : COACH_SYS, user, { max: kind === "reveal" ? 2200 : 1200, temp: 0.3 });
   if (!t) return json({ error: "ai_unavailable", msg: "Mentor hozir javob bera olmadi. Birozdan keyin qayta urinib ko'ring." }, 503);
   return json({ text: t, correct: kind === "check" ? false : undefined, unsure: !!sd.u, left });
 }

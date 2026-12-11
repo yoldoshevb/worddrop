@@ -260,14 +260,19 @@ Deno.serve(async (req) => {
   const user = await who(req);
   const free = user ? await unlimited(user.id) : false;
   let left: number | null = null;
-  if (!free) {
+  // Bitta so'rovni limitdan yechadi; limit tugagan bo'lsa tayyor 429 javobini qaytaradi.
+  const charge = async (): Promise<Response | null> => {
+    if (free) return null;
     const ip = (req.headers.get("cf-connecting-ip") || req.headers.get("x-forwarded-for") || "").split(",")[0].trim() || "na";
     const lim = user ? LIMIT_USER : LIMIT_GUEST, n = await take(user ? "u:" + user.id : "ip:" + ip, lim);
     if (n < 0) return json({ error: "limit", limit: lim, msg: user ? `Bugungi ${lim} ta ${MENTOR_NAME} so'rovi tugadi. Ertaga yana davom etamiz.` : `Mehmon uchun kunlik ${lim} ta so'rov tugadi. Kirsangiz, limit ${LIMIT_USER} taga oshadi.` }, 429);
-    left = lim - n;
-  }
+    left = lim - n; return null;
+  };
+  (charge as any).left = () => left;
+  // scan: rasm o'qish 1 ta so'rov; yashirin yechish (read chiptasi bilan) va aniq tekshiruvlar bepul — scan.ts o'zi hisoblaydi.
+  if (b.action === "scan") return b.mode === "read" ? scanRead(b, json, charge) : b.mode === "prep" ? scanPrep(b, json) : scanCoach(b, json, charge);
+  { const r = await charge(); if (r) return r; }
   if (b.action === "chizma") return chizma(b, left);
-  if (b.action === "scan") return b.mode === "read" ? scanRead(b, json, left) : b.mode === "prep" ? scanPrep(b, json, left) : scanCoach(b, json, left);
 
   const msgs: any[] = [{ role: "system", content: SYSTEM }, { role: "user", content: prompt(b) }];
   if (b.mode === "chat" && Array.isArray(b.history)) {
