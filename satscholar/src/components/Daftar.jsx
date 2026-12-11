@@ -47,6 +47,7 @@ const Tx = ({ M, t, d, cls }) => <span class={cls} dangerouslySetInnerHTML={{ __
 function warm(manifest) {
   if (!('serviceWorker' in navigator)) return;
   import('html-to-image').catch(() => {});
+  setTimeout(() => import('./plot/Plot3D.jsx').catch(() => {}), 2500);   // 3D internetsiz ham ochilsin
   navigator.serviceWorker.ready.then((reg) => {
     const urls = [location.pathname, ...[...document.querySelectorAll('script[src],link[rel=stylesheet],link[rel=modulepreload]')].map((e) => e.src || e.href),
       ...['satm', 'satcalc', 'satlearn'].map((k) => manifest && manifest[k] && '/core/' + manifest[k]).filter(Boolean),

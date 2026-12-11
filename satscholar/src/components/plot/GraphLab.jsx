@@ -1,6 +1,13 @@
 import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
 import { classify, compile, numTex, toCalcPlain, freeVars } from '../../lib/mathx.js';
-import Plot3D, { COLORS } from './Plot3D.jsx';
+// 3D dvigatel (three.js) faqat kerak bo'lganda yuklanadi — Daftar tez ochilsin
+export const COLORS = ['#5B3DF5', '#E5484D', '#0F8A55', '#E07A12', '#0891B2', '#C026D3', '#15131F'];
+let p3P = null;
+function Lazy3D(props) {
+  const [C, setC] = useState(null);
+  useEffect(() => { (p3P ||= import('./Plot3D.jsx')).then((m) => setC(() => m.default)); }, []);
+  return C ? <C {...props} /> : <div class="p3" style={{ height: props.height + 'px' }}><p class="gl-empty">3D sahna tayyorlanmoqda…</p></div>;
+}
 
 /* Grafik laboratoriyasi: ifodalar ro'yxati (har biri MathLive — yozilayotganda ham LaTeX) + ko'rinish.
    Har qator turi avtomatik aniqlanadi; birorta 3D qator bo'lsa — 3D sahna, aks holda 2D (WDCalc).
@@ -140,7 +147,7 @@ export default function GraphLab({ M, WDCalc, rows, setRows, params0, setParams,
       </div>
       <div class="gl-view">
         {mode === '3d'
-          ? <Plot3D M={M} items={items3} params={A.params} funcs={A.funcs} L={L} onL={chL} height={height} canvasRef={canvas} />
+          ? <Lazy3D M={M} items={items3} params={A.params} funcs={A.funcs} L={L} onL={chL} height={height} canvasRef={canvas} />
           : <div class="gl-2d" style={{ height: height + 'px' }}>
               <div ref={view2} class="gl-2d-c" />
               <div class="p3-zoom">
