@@ -166,7 +166,12 @@ export async function scanPrep(b: any, json: J) {
   const left = null;
   const type = Array.isArray(b.opts) && b.opts.length >= 2 ? "mc" : "spr";
   // gpt-oss'da fikrlash ham max_tokens ichida hisoblanadi — zaxira katta bo'lmasa javob bo'sh qaytadi.
-  const one = async (t: number, effort = "medium") => parseJson(await text(SOLVE_SYS, SOLVE_USER(b), { max: 7000, temp: t, effort }) || "");
+  const one = async (t: number, effort = "medium") => {
+    const raw = await text(SOLVE_SYS, SOLVE_USER(b), { max: 7000, temp: t, effort });
+    const j = parseJson(raw || "");
+    if (!j) console.log("[scan] prep parse fail", effort, raw === null ? "null" : String(raw).slice(0, 400));
+    return j;
+  };
   let [s1, s2] = await Promise.all([one(0.1), one(0.6)]);
   if (!s1 && !s2) [s1, s2] = await Promise.all([one(0.1, "low"), one(0.5, "low")]);
   let pick = s1 || s2, unsure = !(s1 && s2 && same(s1, s2, type));
