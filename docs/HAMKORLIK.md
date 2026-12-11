@@ -380,3 +380,18 @@ Boshqa tomon hududida o'zgarish kerak bo'lsa — avval Bexruz orqali kelishiladi
   - Bir xil javobni qayta yuborish so'rov sarflamaydi, faqat eslatma chiqadi.
   - Klaviatura: tizimning «decimal» klaviaturasi o'rniga Mashq bo'limidagi raqam klaviaturasi (a/b, −, nuqta). Javob ifoda bo'lsa, oddiy klaviaturaga o'tish mumkin. Telefon klaviaturasi ochiq bo'lganda pastki tablar yashiriladi (butun ilovada).
   - Asosiy sabab topildi: yechuvchi model LaTeX'ni bitta teskari chiziq bilan yozganda (`\circ`) JSON o'qilmay qolardi, shuning uchun trigonometriya masalalarida yashirin yechim tayyorlanmasdi. Endi `parseJson` buni to'g'rilaydi. Fikrlash uchun token zaxirasi ham oshirildi.
+
+
+## 2026-12-11 (2) — Landing, About va FAQ yangilandi (hali main'ga qo'shilmagan)
+- Tarmoq: `landing-yangilash-2026-12`. Egasi o'z ko'zi bilan ko'rmaguncha main'ga qo'shilmaydi.
+- **Landing (`index.html`):**
+  - Sarlavha, meta, OG va JSON-LD: Multilevel, IELTS, SAT, Telegram bot. «Asosiy darslar bepul».
+  - Yangi bo'limlar: «Qanday boshlanadi» (3 qadam), «Imtihonlar» (Multilevel, IELTS mock, SAT), «Imkoniyatlar» (9 karta), «Narxlar va Pro» (Bepul / Pro, 149⭐ · 399⭐ · 1 290⭐, do'st taklifi), «Tez orada» qayta yozildi.
+  - IELTS endi rost yoziladi: qisqartirilgan mock (L10 / R15 / W20 / S12 daqiqa), band-score taxminiy.
+  - Raqamlar: 120 bosqich, 2 800+ tekshirilgan so'z, 3 imtihon, 0 reklama.
+  - `?ref=` va `duel` parametrlari `localStorage.wd_ref_in` ga yoziladi va ilova havolalariga qo'shiladi. Ilova ularni hali hisobga olmaydi (alohida ish).
+  - `track_pageview` landingga qaytarildi (22-avgustdan beri `/` yozilmagan edi).
+  - Fraunces faqat italic 500 qoldi.
+- **About:** «100% bepul» o'rniga «0 reklama, asosiy darslar bepul»; vaqt chizig'iga Sentabr–Dekabr bandi.
+- **FAQ:** «WordDrop bepulmi?» javobi Pro'ni ochiq aytadi.
+- `sitemap.xml` lastmod yangilandi.
