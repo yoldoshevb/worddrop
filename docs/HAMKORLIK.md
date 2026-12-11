@@ -490,3 +490,9 @@ Egasining talablari: hammasi 100% LaTeX bo'lsin, joy keng va tartibli bo'lsin, i
   - Qalin matn ichidagi formula (`**$z$**`) `\boldsymbol` bilan chiqadi, yulduzchalar ko'rinmaydi.
   - Sarlavha maydoni endi qatorga o'tadi, ya'ni uzun sarlavha telefonda kesilmaydi.
   - Bu tuzatish ilgari saqlangan yozuvlarga ham avtomatik ta'sir qiladi.
+- **2026-12-12 02:08 — `sat_notes` migratsiyasi qo'llandi** (egasining ruxsati bilan: «Ha tushiring»).
+  - RLS siyosatlarida `(select auth.uid())` ishlatildi (tezroq ishlaydi).
+  - Tranzaksiya ichida tekshirildi va oxirida orqaga qaytarildi:
+    - eskiroq rev yangi rev ustidan yozilmaydi (100 → 50 bo'lsa o'zgarmaydi, 200 bo'lsa yangilanadi);
+    - boshqa foydalanuvchi yozuvni ko'rmaydi (0 ta).
+  - Advisor faqat «anonim hisoblar ham kira oladi» degan INFO berdi. Bu kutilgan holat: anonim hisob ham faqat o'z yozuvlarini ko'radi.
