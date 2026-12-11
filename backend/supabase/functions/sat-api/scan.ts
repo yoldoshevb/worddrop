@@ -98,6 +98,7 @@ async function text(system: string, user: string, opt: { max?: number; temp?: nu
 const READ = (pick: string) => `You read a photo or screenshot of a test problem for a student (most often SAT Math; sometimes school math or SAT Reading & Writing).
 ${pick ? `The student says which problem to take: «${pick}». Take exactly that one.` : "If the image contains several problems, take the most complete / most prominent one and mention it in \"unclear\"."}
 Transcribe the problem EXACTLY as written (keep the original language of the problem, usually English), without the problem number. Do NOT solve it and do NOT state any answer.
+Stacked / nested fractions: the MAIN fraction bar is the longest one; shorter bars belong to inner fractions above or below it. Count every bar and reproduce the exact nesting with \\frac (no \\cfrac).
 Write all math in LaTeX inside $...$ (e.g. $\\frac{3}{4}$, $x^2-5x+6=0$, $\\sqrt{2}$). Keep numbers, units, variable names exactly.
 A dollar sign used for MONEY must be written as \\$ outside math, e.g. "costs \\$2.40 each" — never a bare $ for money. Percent outside math: "25%".
 If there is a diagram, graph or table, describe it fully in "figure" in plain English: every label, given length/angle, axis scale, plotted points or table values. Never invent values that are not visible.
@@ -232,6 +233,22 @@ function isRight(sd: any, user: string) {
   return null;   // son emas — model hal qiladi
 }
 
+// Mentor matnida yakuniy javob ochilib qolganmi? (faqat «ko'zga tashlanadigan» javoblar: kichik butun sonlar hamma joyda uchraydi)
+function leaks(sd: any, t: string) {
+  const s = String(t || "").replace(/\s+/g, "");
+  if (sd.t === "mc") return new RegExp(`(javob|variant)[^.]{0,25}\\b${normAns(sd.a)}\\b|\\b${normAns(sd.a)}\\)?variant`, "i").test(String(t || ""));
+  const v = sd.v ?? numOf(sd.a);
+  if (v == null) return s.includes(String(sd.a).replace(/\s+/g, "")) && String(sd.a).replace(/\s+/g, "").length >= 4;
+  if (Number.isInteger(v) && Math.abs(v) <= 12) return false;
+  const forms = new Set<string>([String(sd.a).replace(/\s+|\$/g, "")]);
+  if (!Number.isInteger(v)) {
+    for (let d = 2; d <= 400; d++) { const n = Math.round(v * d); if (Math.abs(n / d - v) < 1e-9) { forms.add(`${n}/${d}`); forms.add(`\\frac{${n}}{${d}}`); forms.add(`\\dfrac{${n}}{${d}}`); break; } }
+    forms.add(String(+v.toFixed(4)));
+  } else forms.add(String(v));
+  return [...forms].some((f) => f.length >= 2 && new RegExp(`(^|[^0-9.])${f.replace(/[\\{}.^$()+*?|[\]/]/g, "\\$&")}(?![0-9])`).test(s));
+}
+const SAFE = "Siz yakuniy qadamga yetdingiz — oxirgi hisobni o'zingiz bajarib, javobni yozing. Qiynalsangiz, «To'liq yechimni ko'rish» tugmasi endi ochiq.";
+
 export async function scanCoach(b: any, json: J, charge: Charge & { left?: () => number | null }) {
   let left: number | null = null;
   const pay = async () => { const r = await charge(); left = charge.left ? charge.left() : null; return r; };
@@ -267,11 +284,16 @@ So'ng FAQAT bitta JSON qaytar: {"verdict": "step_right" | "wrong", "text": "o'qu
 "text" qoidalari:
 - step_right: qisqa tasdiqla (bu qaysi kattalik ekanini ayt; o'quvchi bir necha qadamni birdan bajargan bo'lsa, shuni ham tan ol), so'ng rejaning KEYINGI qadamiga bitta aniq savol ber. Tasdiqlangan qadamni qayta so'rama.
 - wrong va bu qadamda birinchi xato: xato qayerdaligini ko'rsat (kerak bo'lsa «balki ...» deb), to'g'ri sonni aytma, o'sha savolni boshqa so'z bilan, osonroq qilib ber.
-- wrong va o'quvchi shu qadamda oldin ham adashgan: shu qadamni ochiq hisoblab ko'rsat va keyingi qadamga savol ber.
+- wrong va o'quvchi shu qadamda oldin ham adashgan: shu qadamni ochiq hisoblab ko'rsat va keyingi qadamga savol ber. LEKIN bu rejaning oxirgi qadami bo'lsa (natijasi yakuniy javob), uni hisoblab berma — o'quvchiga oxirgi amalni o'zi bajarishini yoki «To'liq yechimni ko'rish» tugmasini bosishini ayt.
+- «To'g'ri» degan bo'lsang, verdict albatta step_right bo'lsin.
 - Masalaning yakuniy javobini hech qachon aytma. 2–5 gap. Formulalar $...$ ichida, JSON ichida teskari chiziqni ikkilantir (masalan \\\\frac).`;
-    const raw = await text(COACH_SYS, judge, { max: 4000, temp: 0.2, effort: "medium" });
-    const jv = parseJson(raw || "");
+    let jv: any = null;
+    for (let i = 0; i < 2; i++) {
+      jv = parseJson(await text(COACH_SYS, judge + (i ? "\nDIQQAT: oldingi javobing yakuniy javobni ochib qo'ydi. Yakuniy sonni yozmasdan qayta yoz." : ""), { max: 4000, temp: 0.2, effort: "medium" }) || "");
+      if (!jv || !jv.text || !leaks(sd, jv.text)) break;
+    }
     if (!jv || !jv.text) return json({ error: "ai_unavailable", msg: "Mentor hozir javob bera olmadi. Birozdan keyin qayta urinib ko'ring." }, 503);
+    if (leaks(sd, jv.text)) return json({ correct: false, partial: false, text: SAFE, unlock: true, left });
     return json({ correct: false, partial: jv.verdict === "step_right", text: clip(jv.text, 2500), left });
   } else if (kind === "ask") {
     user = `${c}${h ? "Suhbat:\n" + h + "\n" : ""}O'quvchining savoli: «${clip(b.msg, 600)}»
@@ -282,8 +304,12 @@ So'ng alohida xatboshida: «SAT maslahati:» deb boshlab, shu turdagi savolni im
   } else return json({ error: "bad_request" }, 400);
   { const r = await pay(); if (r) return r; }
   // medium: past darajada model oddiy kasr hisoblarida ham adashardi
-  const t = await text(kind === "reveal" ? REVEAL_SYS : COACH_SYS, user, { max: kind === "reveal" ? 5000 : 3500, temp: 0.3, effort: "medium" });
+  let t = await text(kind === "reveal" ? REVEAL_SYS : COACH_SYS, user, { max: kind === "reveal" ? 5000 : 3500, temp: 0.3, effort: "medium" });
+  if (t && kind !== "reveal" && leaks(sd, t)) {
+    t = await text(COACH_SYS, user + "\nDIQQAT: yakuniy javobni yozma.", { max: 3500, temp: 0.3, effort: "medium" });
+    if (t && leaks(sd, t)) return json({ text: SAFE, unlock: true, left });
+  }
   if (!t) return json({ error: "ai_unavailable", msg: "Mentor hozir javob bera olmadi. Birozdan keyin qayta urinib ko'ring." }, 503);
   return json({ text: t, unsure: !!sd.u, left });
 }
-export const _t = { numOf, isRight, parseJson };
+export const _t = { numOf, isRight, parseJson, leaks };

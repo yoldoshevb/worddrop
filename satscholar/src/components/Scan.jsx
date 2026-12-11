@@ -252,12 +252,13 @@ function Work({ M, p, img, lessons, onNew, onSave }) {
   const [txtMode, setTxtMode] = useState(false);   // javob son emas (ifoda) — oddiy klaviatura
   const [lastWrong, setLastWrong] = useState('');
   const [note, setNote] = useState('');
+  const [unlocked, setUnlocked] = useState(!!p.unlocked);
   const touch = useTouch();
   const endRef = useRef(null);
   const hints = msgs.filter((m) => m.kind === 'hint').length;
   const turns = msgs.filter((m) => m.role === 'user').length;
   // Aylanib qolmaslik uchun: 2 ta xato, 3 ta ishora yoki 4 ta urinish/savoldan keyin to'liq yechim ochiladi
-  const canReveal = solved || tries >= 2 || hints >= 3 || turns >= 4;
+  const canReveal = solved || unlocked || tries >= 2 || hints >= 3 || turns >= 4;
   const les = p.topic && lessons[p.topic];
 
   useEffect(() => {
@@ -269,9 +270,9 @@ function Work({ M, p, img, lessons, onNew, onSave }) {
   }, []);
   useEffect(() => {
     if (!seal) return;
-    const keep = { id: p.id, q: p.q, opts: p.opts, figure: p.figure, type: p.type, sec: p.sec, given: p.given, find: p.find, topic: p.topic, seal, unsure, msgs: msgs.slice(-24), tries, solved, revealed, ts: Date.now() };
+    const keep = { id: p.id, q: p.q, opts: p.opts, figure: p.figure, type: p.type, sec: p.sec, given: p.given, find: p.find, topic: p.topic, seal, unsure, msgs: msgs.slice(-24), tries, solved, revealed, unlocked, ts: Date.now() };
     onSave(keep);
-  }, [seal, msgs, tries, solved, revealed]);
+  }, [seal, msgs, tries, solved, revealed, unlocked]);
   useEffect(() => { if (msgs.length && endRef.current) endRef.current.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }, [msgs, busy]);
 
   const history = (list) => list.filter((m) => m.kind !== 'ok').map((m) => ({ role: m.role, content: m.content }));
@@ -284,6 +285,7 @@ function Work({ M, p, img, lessons, onNew, onSave }) {
     try {
       d = await api(Object.assign({ mode: 'coach', kind, seal, q: p.q, opts: p.opts, figure: p.figure, history: history(base) }, extra));
       if (d.left != null) setLeft(d.left);
+      if (d.unlock) setUnlocked(true);
     } catch (e) { setErr(e.message); setBusy(false); return null; }
     setBusy(false);
     return { d, base };
