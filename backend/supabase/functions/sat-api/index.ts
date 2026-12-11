@@ -8,11 +8,13 @@
 //   mode "hint"    — javobni aytmasdan, bosqichma-bosqich ishora (level 1..3)
 //   mode "why"     — tanlangan javob nega xato ekanini tushuntiradi
 //   mode "chat"    — savol bo'yicha erkin suhbat (yechim ko'rsatilgandan keyin)
+// action "scan" — «Rasmdan yordam» (scan.ts): rasmni o'qish, yashirin yechish, javobni aytmasdan yo'l ko'rsatish
 // Limit: mehmon 15, hisob 60 so'rov/kun; Pro va adminlar cheklanmaydi ("adminga taqiq bo'lmasin").
 import { createClient } from "npm:@supabase/supabase-js@2";
 import { llmFetch } from "../_shared/llm.ts";
 // @ts-ignore: oddiy JS modul (sat-core/src/satfig.mjs nusxasi)
 import { buildFigure } from "./satfig.mjs";
+import { scanRead, scanPrep, scanCoach } from "./scan.ts";
 
 export const MENTOR_NAME = "Mentor";
 const cors = {
@@ -250,7 +252,8 @@ Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: cors });
   if (req.method !== "POST") return json({ error: "POST" }, 405);
   let b: any; try { b = await req.json(); } catch { return json({ error: "bad_json" }, 400); }
-  if (b?.action !== "mentor" && b?.action !== "chizma") return json({ error: "unknown_action" }, 400);
+  if (b?.action !== "mentor" && b?.action !== "chizma" && b?.action !== "scan") return json({ error: "unknown_action" }, 400);
+  if (b.action === "scan" && !["read", "prep", "coach"].includes(b.mode)) return json({ error: "bad_request" }, 400);
   if (b.action === "mentor" && (!b.q || !["hint", "why", "chat", "step"].includes(b.mode))) return json({ error: "bad_request" }, 400);
   if (b.action === "chizma" && !["make", "draw"].includes(b.mode)) return json({ error: "bad_request" }, 400);
 
@@ -264,6 +267,7 @@ Deno.serve(async (req) => {
     left = lim - n;
   }
   if (b.action === "chizma") return chizma(b, left);
+  if (b.action === "scan") return b.mode === "read" ? scanRead(b, json, left) : b.mode === "prep" ? scanPrep(b, json, left) : scanCoach(b, json, left);
 
   const msgs: any[] = [{ role: "system", content: SYSTEM }, { role: "user", content: prompt(b) }];
   if (b.mode === "chat" && Array.isArray(b.history)) {

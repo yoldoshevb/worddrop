@@ -1,0 +1,228 @@
+// action "scan" — «Rasmdan yordam»: o'quvchi masala rasmini yuboradi, Mentor uni o'qiydi va
+// javobni AYTMASDAN yechishga yo'naltiradi.
+//   mode "read"   — rasm (data URL) → masala matni, variantlar, chizma tavsifi, berilganlar, nima topiladi, mavzu.
+//                   Rasm faqat Gemini'ga yuboriladi (Groq'da rasm modeli yo'q). Rasm saqlanmaydi.
+//   mode "prep"   — o'quvchi tasdiqlagan matnni server ikki marta mustaqil yechadi; javob shifrlangan "seal"
+//                   ichida qaytadi (brauzer javobni ko'rmaydi). Javoblar mos kelmasa uchinchi yechim, so'ng unsure.
+//   mode "coach"  — seal bilan: kind "hint" (1–3 daraja), "check" (o'quvchi javobini tekshirish, javobni aytmasdan),
+//                   "ask" (erkin savol — Sokrat uslubida, yakuniy javobsiz), "reveal" (to'liq yechim — mijoz
+//                   kamida 2 urinish yoki 3 ishoradan keyin ochadi).
+import { llmFetch, routes, call, body, GEMINI_REVIEW } from "../_shared/llm.ts";
+
+type J = (b: unknown, status?: number) => Response;
+const clip = (s: unknown, n: number) => String(s ?? "").slice(0, n);
+
+export const TOPICS: Record<string, string> = {
+  col: "yozma hisoblash", ops: "amallar tartibi", neg: "manfiy sonlar", frac: "kasrlar", pct: "o'nli kasrlar va foizlar",
+  pow: "darajalar va ildizlar", expr: "o'zgaruvchilar va ifodalar", lin1: "chiziqli tenglamalar", ineq: "chiziqli tengsizliklar",
+  slope: "chiziqli funksiya y = mx + b", twopt: "ikki nuqta va chiziq tenglamasi", sys: "tenglamalar sistemasi",
+  word: "so'zli masalalar, chiziqli modellar", factor: "qavs ochish, ko'paytuvchilarga ajratish", quad: "kvadrat tenglamalar",
+  vertex: "parabola uchi", func: "funksiyalar", transf: "grafik almashtirishlar", poly: "ko'phadlar", expo: "ko'rsatkichli o'sish",
+  rules: "daraja qoidalari", radical: "ildizlar, kasr ko'rsatkich", ratexp: "ratsional ifodalar", absval: "modul",
+  nlsys: "nochiziqli sistemalar", ratio: "nisbat, proporsiya, birliklar", pchg: "foiz o'zgarishi", stats: "o'rtacha, mediana, tarqoqlik",
+  data: "grafik va jadvallar", scatter: "nuqtali diagramma", prob: "ehtimollik", sample: "tanlanma va tadqiqot",
+  ang: "burchaklar, parallel chiziqlar", similar: "o'xshash uchburchaklar", pyth: "Pifagor teoremasi", area: "yuza, perimetr, hajm",
+  circle: "aylana, yoy, sektor", circeq: "aylana tenglamasi", trig: "trigonometriya", radian: "radian",
+};
+
+function parseJson(t: string): any {
+  const s = String(t || "").replace(/<think>[\s\S]*?<\/think>/g, "").replace(/```(json)?/g, ""), a = s.indexOf("{"), z = s.lastIndexOf("}");
+  if (a < 0 || z <= a) return null;
+  try { return JSON.parse(s.slice(a, z + 1)); } catch { try { return JSON.parse(s.slice(a, z + 1).replace(/\\(?!["\\/bfnrtu])/g, "\\\\")); } catch { return null; } }
+}
+
+/* ───────── seal: javob AES-GCM bilan shifrlanadi (kalit — server sirlaridan) ───────── */
+let keyP: Promise<CryptoKey> | null = null;
+function sealKey() {
+  return keyP ||= (async () => {
+    const raw = new TextEncoder().encode((Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") || "dev") + "|sat-scan-seal-v1");
+    const h = await crypto.subtle.digest("SHA-256", raw);
+    return crypto.subtle.importKey("raw", h, "AES-GCM", false, ["encrypt", "decrypt"]);
+  })();
+}
+const b64 = (u: Uint8Array) => btoa(String.fromCharCode(...u)).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+const unb64 = (s: string) => Uint8Array.from(atob(s.replace(/-/g, "+").replace(/_/g, "/")), (c) => c.charCodeAt(0));
+async function qHash(q: string) {
+  const h = new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(q.replace(/\s+/g, " ").trim())));
+  return b64(h.slice(0, 9));
+}
+async function seal(obj: unknown) {
+  const iv = crypto.getRandomValues(new Uint8Array(12));
+  const ct = new Uint8Array(await crypto.subtle.encrypt({ name: "AES-GCM", iv }, await sealKey(), new TextEncoder().encode(JSON.stringify(obj))));
+  return b64(iv) + "." + b64(ct);
+}
+async function unseal(s: string): Promise<any | null> {
+  try {
+    const [iv, ct] = String(s || "").split(".");
+    const pt = await crypto.subtle.decrypt({ name: "AES-GCM", iv: unb64(iv) }, await sealKey(), unb64(ct));
+    return JSON.parse(new TextDecoder().decode(pt));
+  } catch { return null; }
+}
+
+/* ───────── modellar ───────── */
+async function vision(prompt: string, img: string, maxTok: number) {
+  const msgs = [{ role: "user", content: [{ type: "text", text: prompt }, { type: "image_url", image_url: { url: img } }] }];
+  for (const r of routes([], { gemini: [...GEMINI_REVIEW, "gemini-3.5-flash-lite", "gemini-3.1-flash-lite"].filter((m, i, a) => a.indexOf(m) === i) })) {
+    const res = await call(r, body(r, { messages: msgs, max: maxTok, temp: 0.1, json: true }), 60000);
+    if (!res) continue;
+    const d = await res.json().catch(() => null);
+    const t = String(d?.choices?.[0]?.message?.content ?? "");
+    const j = parseJson(t);
+    if (j) return j;
+  }
+  return null;
+}
+async function text(system: string, user: string, opt: { max?: number; temp?: number; effort?: string } = {}) {
+  const r = await llmFetch({ body: JSON.stringify({ model: "openai/gpt-oss-120b", messages: [{ role: "system", content: system }, { role: "user", content: user }], temperature: opt.temp ?? 0.2, max_tokens: opt.max ?? 1800, reasoning_effort: opt.effort ?? "low", include_reasoning: false }) }, { timeoutMs: 50000 });
+  if (!r.ok) return null;
+  const d = await r.json().catch(() => null);
+  return String(d?.choices?.[0]?.message?.content ?? "").replace(/<think>[\s\S]*?<\/think>/g, "").trim() || null;
+}
+
+/* ───────── 1. rasmni o'qish ───────── */
+const READ = (pick: string) => `You read a photo or screenshot of a test problem for a student (most often SAT Math; sometimes school math or SAT Reading & Writing).
+${pick ? `The student says which problem to take: «${pick}». Take exactly that one.` : "If the image contains several problems, take the most complete / most prominent one and mention it in \"unclear\"."}
+Transcribe the problem EXACTLY as written (keep the original language of the problem, usually English). Do NOT solve it and do NOT state any answer.
+Write all math in LaTeX inside $...$ (e.g. $\\frac{3}{4}$, $x^2-5x+6=0$, $\\sqrt{2}$). Keep numbers, units, variable names exactly.
+If there is a diagram, graph or table, describe it fully in "figure" in plain English: every label, given length/angle, axis scale, plotted points or table values. Never invent values that are not visible.
+Respond with ONE JSON object only:
+{"ok": true,
+ "sec": "m" (math) or "rw" (reading/writing),
+ "type": "mc" if it has answer choices else "spr",
+ "q": problem text (and passage for reading),
+ "opts": ["choice A text", "choice B text", ...] (without the letters; [] if none),
+ "figure": diagram/graph/table description or "",
+ "given": [{"name": symbol or short name (LaTeX ok), "value": value or "", "meaning": short meaning in UZBEK}] (all given quantities, 0–8 items),
+ "find": what must be found, in UZBEK (one short sentence),
+ "topic": one id from this list that best matches: ${Object.keys(TOPICS).join(", ")} (use "" for reading/writing),
+ "unclear": in UZBEK — anything unreadable, cut off or ambiguous, or "" if everything is clear}
+If the image does not contain a problem at all (selfie, blank, random photo), respond {"ok": false, "reason": "<short reason in UZBEK>"}.`;
+
+export async function scanRead(b: any, json: J, left: number | null) {
+  const img = String(b.img || "");
+  if (!/^data:image\/(jpeg|png|webp);base64,/.test(img) || img.length > 2_400_000) return json({ error: "bad_image", msg: "Rasm formati yoki hajmi mos emas. Iltimos, boshqa rasm tanlang." }, 400);
+  const d = await vision(READ(clip(b.pick, 80)), img, 2200);
+  if (!d) return json({ error: "ai_unavailable", msg: "Rasmni hozir o'qib bo'lmadi. Birozdan keyin qayta urinib ko'ring." }, 503);
+  if (d.ok === false) return json({ ok: false, reason: clip(d.reason, 200) || "Rasmda masala topilmadi.", left });
+  const opts = Array.isArray(d.opts) ? d.opts.slice(0, 5).map((o: unknown) => clip(o, 300)).filter((o: string) => o.trim()) : [];
+  const out = {
+    ok: true,
+    sec: d.sec === "rw" ? "rw" : "m",
+    type: opts.length >= 2 ? "mc" : "spr",
+    q: clip(d.q, 3000),
+    opts,
+    figure: clip(d.figure, 1500),
+    given: (Array.isArray(d.given) ? d.given : []).slice(0, 8).map((g: any) => ({ name: clip(g?.name, 40), value: clip(g?.value, 80), meaning: clip(g?.meaning, 120) })).filter((g: any) => g.name || g.meaning),
+    find: clip(d.find, 240),
+    topic: TOPICS[d.topic] ? d.topic : "",
+    unclear: clip(d.unclear, 300),
+    left,
+  };
+  if (!out.q.trim()) return json({ ok: false, reason: "Rasmdan masala matnini ajratib bo'lmadi. Masalani yaqinroqdan, yorug' joyda suratga oling.", left });
+  return json(out);
+}
+
+/* ───────── 2. yashirin yechish ───────── */
+function problemText(b: any) {
+  const opts = Array.isArray(b.opts) ? b.opts.slice(0, 5).map((o: unknown, i: number) => `${"ABCDE"[i]}) ${clip(o, 300)}`).join("\n") : "";
+  return `${clip(b.q, 3000)}${b.figure ? `\nFigure/graph/table: ${clip(b.figure, 1500)}` : ""}${opts ? `\nAnswer choices:\n${opts}` : ""}`;
+}
+const SOLVE_SYS = `You are an expert SAT tutor. Solve the problem carefully and verify every calculation. Respond with ONE JSON object only.`;
+const SOLVE_USER = (b: any) => `${problemText(b)}
+
+Return JSON: {"answer": final answer as short text (for multiple choice: the letter only, e.g. "B"), "value": final numeric value if the answer is a number else null, "steps": ["step 1", "step 2", ...] (2–7 short steps in English with LaTeX in $...$), "skill": the key idea in a few words}`;
+
+const normAns = (s: string) => String(s || "").trim().replace(/^\(?([A-E])\)?[.)]?$/i, "$1").toUpperCase();
+function numOf(s: unknown): number | null {
+  if (typeof s === "number") return Number.isFinite(s) ? s : null;
+  let t = String(s ?? "").replace(/\$|\\,|\s/g, "").replace(/\\frac\{(-?[\d.]+)\}\{(-?[\d.]+)\}/g, "$1/$2").replace(/,/g, ".").replace(/^-?\\?[a-z]+=/i, "");
+  const f = t.match(/^(-?\d+(?:\.\d+)?)\/(-?\d+(?:\.\d+)?)$/);
+  if (f) { const d = Number(f[2]); return d ? Number(f[1]) / d : null; }
+  if (/^-?\d*\.?\d+%?$/.test(t)) return Number(t.replace("%", ""));
+  return null;
+}
+function same(a: any, b: any, type: string) {
+  if (!a || !b) return false;
+  if (type === "mc") return normAns(a.answer) === normAns(b.answer);
+  const x = a.value ?? numOf(a.answer), y = b.value ?? numOf(b.answer);
+  if (x != null && y != null) return Math.abs(x - y) <= 1e-6 * Math.max(1, Math.abs(x));
+  return String(a.answer).replace(/\s|\$/g, "").toLowerCase() === String(b.answer).replace(/\s|\$/g, "").toLowerCase();
+}
+
+export async function scanPrep(b: any, json: J, left: number | null) {
+  if (!clip(b.q, 3000).trim()) return json({ error: "bad_request" }, 400);
+  const type = Array.isArray(b.opts) && b.opts.length >= 2 ? "mc" : "spr";
+  const one = async (t: number) => parseJson(await text(SOLVE_SYS, SOLVE_USER(b), { max: 2400, temp: t, effort: "medium" }) || "");
+  const [s1, s2] = await Promise.all([one(0.1), one(0.6)]);
+  let pick = s1 || s2, unsure = !(s1 && s2 && same(s1, s2, type));
+  if (s1 && s2 && unsure) {
+    const s3 = await one(0.3);
+    if (s3 && same(s3, s1, type)) { pick = s1; unsure = false; } else if (s3 && same(s3, s2, type)) { pick = s2; unsure = false; }
+  }
+  if (!pick || !pick.answer) return json({ error: "ai_unavailable", msg: "Mentor masalani hozir tahlil qila olmadi. Birozdan keyin qayta urinib ko'ring." }, 503);
+  const ans = type === "mc" ? normAns(pick.answer) : clip(pick.answer, 200);
+  const steps = (Array.isArray(pick.steps) ? pick.steps : []).slice(0, 8).map((x: unknown) => clip(x, 400));
+  const s = await seal({ a: ans, v: pick.value ?? numOf(pick.answer), st: steps, k: clip(pick.skill, 120), t: type, u: unsure, h: await qHash(clip(b.q, 3000)), ts: Date.now() });
+  return json({ seal: s, unsure, steps: steps.length, left });
+}
+
+/* ───────── 3. murabbiy ───────── */
+const COACH_SYS = `Sen Mentor — SATScholar'da o'quvchiga masalani O'ZI yechishga yordam beradigan murabbiysan. O'quvchi — o'zbek tilida so'zlashuvchi maktab o'quvchisi yoki abituriyent.
+Qat'iy qoidalar:
+- Faqat o'zbek tilida (lotin) yoz, o'quvchiga «siz» deb murojaat qil. Inglizcha atamani kerak bo'lsa qavsda ber.
+- Yakuniy javobni, to'g'ri variant harfini, yakuniy sonni va javobga olib boradigan oxirgi hisobni HECH QACHON aytma (faqat "reveal" so'ralganda bundan mustasno).
+- Tayyor yechim berish o'rniga savol ber: o'quvchi keyingi qadamni o'zi topsin. Har javob oxirida o'quvchiga bitta aniq savol yoki kichik topshiriq qoldir.
+- Qisqa yoz: 2–6 gap. Formulalar $...$ ichida LaTeX. Sarlavha, jadval va emoji ishlatma.
+- Hisoblarni o'zing tekshir; berilgan to'g'ri javobga zid gapirma.`;
+function ctx(b: any, sd: any) {
+  return `Masala:\n${problemText(b)}\nTo'g'ri javob (FAQAT SEN UCHUN, o'quvchiga aytma): ${sd.a}\nTekshirilgan yechim qadamlari (FAQAT SEN UCHUN): ${(sd.st || []).join(" | ")}\nAsosiy g'oya: ${sd.k || ""}\n`;
+}
+function hist(b: any) {
+  return (Array.isArray(b.history) ? b.history : []).slice(-8)
+    .filter((m: any) => m && (m.role === "user" || m.role === "assistant"))
+    .map((m: any) => `${m.role === "user" ? "O'quvchi" : "Mentor"}: ${clip(m.content, 700)}`).join("\n");
+}
+function isRight(sd: any, user: string) {
+  if (sd.t === "mc") return normAns(user) === normAns(sd.a);
+  const x = numOf(user), y = sd.v ?? numOf(sd.a);
+  if (x != null && y != null) {
+    // SAT gridded javob: o'nli kasr qisqartirilgan bo'lsa ham qabul (masalan 1/3 → .3333 yoki .333)
+    const tol = /\.\d{3,}/.test(String(user)) ? 1.5e-3 * Math.max(1, Math.abs(y)) : 1e-6 * Math.max(1, Math.abs(y));
+    return Math.abs(x - y) <= tol;
+  }
+  return null;   // son emas — model hal qiladi
+}
+
+export async function scanCoach(b: any, json: J, left: number | null) {
+  const sd = await unseal(b.seal);
+  if (!sd || sd.h !== await qHash(clip(b.q, 3000)) || Date.now() - (sd.ts || 0) > 3 * 864e5) return json({ error: "expired", msg: "Masala ma'lumoti eskirgan. Rasmni qaytadan yuboring." }, 400);
+  const kind = String(b.kind || "");
+  const c = ctx(b, sd), h = hist(b);
+  let user = "", right: boolean | null = null;
+  if (kind === "hint") {
+    const level = Math.max(1, Math.min(3, Number(b.level) || 1));
+    const lv = level === 1 ? "1-ishora: faqat qaysi tushuncha yoki formula kerakligini va qayerdan boshlashni ayt. Hech qanday hisob qilma. Oxirida o'quvchiga birinchi qadam haqida savol ber."
+      : level === 2 ? "2-ishora: birinchi qadamni ko'rsat (masalan tenglamani qanday tuzish yoki qaysi qiymatni nimaga qo'yish), lekin uni oxirigacha hisoblama. Oxirida keyingi qadam haqida savol ber."
+      : "3-ishora: yechim yo'lini deyarli to'liq ko'rsat, lekin oxirgi bir-ikki hisobni va yakuniy javobni o'quvchining o'ziga qoldir.";
+    user = `${c}${h ? "Suhbat:\n" + h + "\n" : ""}${lv}`;
+  } else if (kind === "check") {
+    const ua = clip(b.answer, 200);
+    right = isRight(sd, ua);
+    if (right === null) {
+      const v = parseJson(await text("You compare a student's answer with the correct answer. Reply with JSON only.", `Problem:\n${problemText(b)}\nCorrect answer: ${sd.a}\nStudent's answer: ${ua}\nAre they mathematically equivalent (same value or same expression)? {"equivalent": true|false}`, { max: 300, temp: 0 }) || "");
+      right = !!(v && v.equivalent === true);
+    }
+    if (right) return json({ correct: true, text: "", left });
+    user = `${c}${h ? "Suhbat:\n" + h + "\n" : ""}O'quvchi javob berdi: «${ua}» — bu XATO.
+O'quvchi qanday fikrlab shu javobga kelgan bo'lishi mumkinligini taxmin qil va xatoning QAYERDA ekanini nozik ko'rsat (qaysi qadam yoki qaysi tushuncha), lekin to'g'ri javobni, to'g'ri variantni va yakuniy sonni aytma. Oxirida o'quvchiga o'z hisobini qaytadan tekshirishi uchun bitta aniq savol ber. 2–5 gap.`;
+  } else if (kind === "ask") {
+    user = `${c}${h ? "Suhbat:\n" + h + "\n" : ""}O'quvchining savoli: «${clip(b.msg, 600)}»
+Savolga Sokrat uslubida javob ber: tushunchani tushuntir yoki yo'naltiruvchi savol ber, lekin yakuniy javobni va oxirgi hisobni aytma. Agar o'quvchi to'g'ridan-to'g'ri javobni so'rasa, muloyimlik bilan rad et va keyingi kichik qadamni taklif qil.`;
+  } else if (kind === "reveal") {
+    user = `${c}O'quvchi masala ustida ishladi va endi to'liq yechimni ko'rmoqchi. To'liq yechimni raqamlangan qadamlar bilan yoz (3–7 qadam), oxirida javobni ayt.
+So'ng alohida xatboshida: «SAT maslahati:» deb boshlab, shu turdagi savolni imtihonda tezroq yechish usulini (masalan Desmos, javoblardan orqaga ishlash, son qo'yib tekshirish) bir-ikki gapda ayt. Oxirida «Tipik tuzoq:» deb, bu masalada ko'p uchraydigan xatoni bir gapda ayt.`;
+  } else return json({ error: "bad_request" }, 400);
+  const t = await text(COACH_SYS, user, { max: kind === "reveal" ? 2200 : 1200, temp: 0.3 });
+  if (!t) return json({ error: "ai_unavailable", msg: "Mentor hozir javob bera olmadi. Birozdan keyin qayta urinib ko'ring." }, 503);
+  return json({ text: t, correct: kind === "check" ? false : undefined, unsure: !!sd.u, left });
+}
