@@ -25,7 +25,7 @@ const IC = {
 
 /* ───────── matn: pul belgisi (\$) va \[ \] / \( \) formulalari ───────── */
 const CUR = '';
-const prep = (s) => String(s || '').replace(/\\\$/g, CUR).replace(/\\\[([\s\S]+?)\\\]/g, (m, f) => `\n$$${f.trim()}$$\n`).replace(/\\\(([\s\S]+?)\\\)/g, (m, f) => `$${f.trim()}$`);
+const prep = (s) => String(s || '').replace(/\\\\(?=[a-zA-Z])/g, '\\').replace(/\\\$/g, CUR).replace(/\\\[([\s\S]+?)\\\]/g, (m, f) => `\n$$${f.trim()}$$\n`).replace(/\\\(([\s\S]+?)\\\)/g, (m, f) => `$${f.trim()}$`);
 const post = (h) => h.replace(//g, '$');
 const md = (M, s) => post(M.md(prep(s)));
 // variant va qiymatlardagi kasrlar qator ichida juda mayda chiqmasin

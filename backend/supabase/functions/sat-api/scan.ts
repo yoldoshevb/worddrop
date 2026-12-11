@@ -70,10 +70,10 @@ async function unseal(s: string): Promise<any | null> {
 }
 
 /* ───────── modellar ───────── */
-async function vision(prompt: string, img: string, maxTok: number) {
+async function vision(prompt: string, img: string, maxTok: number, only?: string[]) {
   const msgs = [{ role: "user", content: [{ type: "text", text: prompt }, { type: "image_url", image_url: { url: img } }] }];
   // Tez "lite" modellar birinchi (3–5 s); og'ir model faqat zaxira — edge funksiya vaqt chegarasiga sig'ishi uchun.
-  const order = ["gemini-3.5-flash-lite", "gemini-3.1-flash-lite", ...GEMINI_REVIEW].filter((m, i, a) => a.indexOf(m) === i);
+  const order = only || ["gemini-3.5-flash-lite", "gemini-3.1-flash-lite", ...GEMINI_REVIEW].filter((m, i, a) => a.indexOf(m) === i);
   const t0 = Date.now();
   for (const r of routes([], { gemini: order })) {
     const room = 110000 - (Date.now() - t0);
@@ -120,7 +120,18 @@ export async function scanRead(b: any, json: J, charge: Charge & { left?: () => 
   if (!/^data:image\/(jpeg|png|webp);base64,/.test(img) || img.length > 2_400_000) return json({ error: "bad_image", msg: "Rasm formati yoki hajmi mos emas. Iltimos, boshqa rasm tanlang." }, 400);
   const lim = await charge(); if (lim) return lim;
   const left = charge.left ? charge.left() : null;
-  const d = await vision(READ(clip(b.pick, 80)), img, 2200);
+  let d = await vision(READ(clip(b.pick, 80)), img, 2200);
+  // Ichma-ich (3+ qavatli) kasrlarni tez modellar har safar boshqacha o'qiydi — kuchli model bilan qayta o'qiymiz.
+  const nested = (q: string) => (String(q || "").match(/\\[cd]?frac/g) || []).length >= 3 && /\{\s*\\[cd]?frac/.test(String(q || ""));
+  if (d && d.ok !== false && nested(d.q)) {
+    const strong = await vision(READ(clip(b.pick, 80)), img, 2200, GEMINI_REVIEW.slice(0, 1));
+    if (strong && strong.ok !== false && strong.q) {
+      const norm = (q: string) => String(q || "").replace(/\\[cd]frac/g, "\\frac").replace(/\s+/g, "");
+      const differ = norm(strong.q) !== norm(d.q);
+      d = strong;
+      if (differ) d.unclear = [d.unclear, "Ko'p qavatli kasr: har bir kasr chizig'i rasmdagidek joylashganini tekshiring — eng uzun chiziq asosiy kasr chizig'i."].filter(Boolean).join(" ");
+    }
+  }
   if (!d) return json({ error: "ai_unavailable", msg: "Rasmni hozir o'qib bo'lmadi. Birozdan keyin qayta urinib ko'ring." }, 503);
   if (d.ok === false) return json({ ok: false, reason: clip(d.reason, 200) || "Rasmda masala topilmadi.", left });
   const opts = Array.isArray(d.opts) ? d.opts.slice(0, 5).map((o: unknown) => clip(o, 300)).filter((o: string) => o.trim()) : [];
