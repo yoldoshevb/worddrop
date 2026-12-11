@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
 import { loadCore, loadContent } from '../lib/core.js';
-import { answerLog, saveAttempt } from '../lib/store.js';
+import { answered, answerLog, saveAttempt } from '../lib/store.js';
 import { askMentor, MENTOR } from '../lib/mentor.js';
 import GridInput, { useTouch } from './GridInput.jsx';
 import { richText } from '../lib/mdtext.js';
@@ -317,7 +317,7 @@ export default function Practice() {
   async function finish() {
     if (stage !== 'run' && stage !== 'check') return;
     stamp();
-    const rows = items.map((it, k) => ({ k: it.skill, c: isRight(M, it, ans[k].sel), ms: ans[k].ms }));
+    const rows = items.map((it, k) => { const s0 = ans[k].sel; const r = { k: it.skill, c: isRight(M, it, s0), ms: ans[k].ms }; if (s0 == null || s0 === '') r.u = 1; return r; });
     const before = S.predict(answerLog());
     const rec = await saveAttempt({ sec: cfg.sec, mode: cfg.mode, n: items.length, c: rows.filter((r) => r.c).length, dur: (Date.now() - t0) / 1000, items: rows });
     const after = S.predict(answerLog());
@@ -351,8 +351,9 @@ export default function Practice() {
   /* ── natija ── */
   if (stage === 'review' && result) {
     const { rows, before, after } = result, c = rows.filter((r) => r.c).length;
-    const bySkill = {}; rows.forEach((r) => { const b = (bySkill[r.k] ||= { n: 0, c: 0 }); b.n++; b.c += r.c ? 1 : 0; });
-    const wrongSkills = [...new Set(rows.filter((r) => !r.c).map((r) => r.k))];
+    const done = rows.filter(answered), skipped = rows.length - done.length;
+    const bySkill = {}; done.forEach((r) => { const b = (bySkill[r.k] ||= { n: 0, c: 0 }); b.n++; b.c += r.c ? 1 : 0; });
+    const wrongSkills = [...new Set(done.filter((r) => !r.c).map((r) => r.k))];
     if (revI >= 0) {
       const it = items[revI], a = ans[revI];
       return (
@@ -368,7 +369,7 @@ export default function Practice() {
     const d = after.total.score - before.total.score;
     return (
       <div class="pad pr-res">
-        <div class="pg-head"><span class="eyebrow">{cfg.mode === 'exam' ? 'Imtihon' : 'Mashq'} yakunlandi</span><h1>{c} / {rows.length} to'g'ri</h1><p class="muted">Vaqt {fmt(result.rec.dur)}, har savolga o'rtacha {fmt(result.rec.dur / rows.length)}. Imtihonda taxminan {fmt(PER_Q[cfg.sec])}.</p></div>
+        <div class="pg-head"><span class="eyebrow">{cfg.mode === 'exam' ? 'Imtihon' : 'Mashq'} yakunlandi</span><h1>{c} / {rows.length} to'g'ri</h1><p class="muted">Vaqt {fmt(result.rec.dur)}, har savolga o'rtacha {fmt(result.rec.dur / Math.max(1, done.length))}. Imtihonda taxminan {fmt(PER_Q[cfg.sec])}.</p>{skipped > 0 && <p class="muted">{skipped} ta savolga javob berilmadi. {cfg.mode === 'exam' ? 'Imtihon balida ular xato hisoblanadi, ' : ''}ko'nikmalar xaritasi va ball prognoziga esa kirmaydi.</p>}</div>
         <div class="pr-res-grid">
           <div class="card pr-pred">
             <p class="eyebrow">Taxminiy SAT ball</p>
@@ -388,7 +389,7 @@ export default function Practice() {
         </div>
         <h2 class="pr-h2">Savollar</h2>
         <p class="muted" style="margin:0 0 14px">Savolni bosing: yechim, xato sababi, kalkulyator usuli va {MENTOR}.</p>
-        <div class="pr-chips">{rows.map((r, k) => <button class={'pr-chip ' + (r.c ? 'ok' : 'bad')} onClick={() => setRevI(k)}><b>{k + 1}</b><span>{(S.skill(r.k) || {}).t}</span>{ans[k].mark && <i>{IC.flag}</i>}</button>)}</div>
+        <div class="pr-chips">{rows.map((r, k) => <button class={'pr-chip ' + (r.c ? 'ok' : answered(r) ? 'bad' : 'skip')} onClick={() => setRevI(k)}><b>{k + 1}</b><span>{(S.skill(r.k) || {}).t}</span>{ans[k].mark && <i>{IC.flag}</i>}</button>)}</div>
         <div class="pr-again">
           {wrongSkills.length > 0 && <button class="btn btn-primary" onClick={() => start({ plan: shuffle([...wrongSkills, ...wrongSkills, ...wrongSkills]).slice(0, Math.max(5, Math.min(10, wrongSkills.length * 3))), mode: 'practice' })}>Xatolar ustida ishlash</button>}
           <button class="btn btn-ghost" onClick={() => start()}>Yana shunday mashq</button>

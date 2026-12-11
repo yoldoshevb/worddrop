@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'preact/hooks';
 import { loadCore } from '../lib/core.js';
-import { answerLog, attempts, syncAttempts } from '../lib/store.js';
+import { answerLog, attempts, attemptStat, syncAttempts } from '../lib/store.js';
 
 /* Natijalar: taxminiy SAT ball (oraliq bilan), rasmiy domenlar bo'yicha ko'nikmalar xaritasi,
    eng ko'p ball beradigan keyingi qadamlar va mashqlar tarixi. */
@@ -76,9 +76,9 @@ export default function Progress() {
       <section class="pg-block">
         <div class="pg-hd"><h2>Mashqlar tarixi</h2><p class="muted">{synced ? 'Hisobingiz bilan sinxronlangan — boshqa qurilmalardagi mashqlar ham shu yerda.' : 'Bu qurilmada saqlangan. Kirsangiz, natijalar hisobingizda saqlanadi.'}</p></div>
         {at.length === 0 ? <p class="muted">Hali mashq yo'q.</p> : <>
-          <Spark pts={at.slice(-20).map((a) => a.c / Math.max(1, a.n))} />
+          <Spark pts={at.slice(-20).map((a) => a.c / Math.max(1, attemptStat(a).done))} />
           <div class="pg-hist">{at.slice(-12).reverse().map((a) => (
-            <div class="pg-h"><span>{(() => { const d = new Date(a.ts); return `${d.getDate()}-${['yan', 'fev', 'mar', 'apr', 'may', 'iyun', 'iyul', 'avg', 'sen', 'okt', 'noy', 'dek'][d.getMonth()]}`; })()}</span><span>{a.sec === 'm' ? 'Math' : 'Reading and Writing'}, {a.mode === 'exam' ? 'imtihon' : 'mashq'}</span><b>{a.c}/{a.n}</b></div>))}</div>
+            <div class="pg-h"><span>{(() => { const d = new Date(a.ts); return `${d.getDate()}-${['yan', 'fev', 'mar', 'apr', 'may', 'iyun', 'iyul', 'avg', 'sen', 'okt', 'noy', 'dek'][d.getMonth()]}`; })()}</span><span>{a.sec === 'm' ? 'Math' : 'Reading and Writing'}, {a.mode === 'exam' ? 'imtihon' : 'mashq'}</span><b>{a.c}/{a.n}{(() => { const st = attemptStat(a); return st.done < st.n ? <span class="muted" style="font-weight:400"> ({st.n - st.done} javobsiz)</span> : null; })()}</b></div>))}</div>
         </>}
       </section>
     </div>

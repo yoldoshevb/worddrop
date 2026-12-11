@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'preact/hooks';
 import { sb, displayName } from '../lib/supabase.js';
-import { attempts, syncAttempts, signOutClean } from '../lib/store.js';
+import { attempts, attemptStat, syncAttempts, signOutClean } from '../lib/store.js';
 import { stats, LEVELS } from '../lib/xp.js';
 import { authMsg } from './LoginPanel.jsx';
 
@@ -97,7 +97,7 @@ export default function Profile() {
 
   void tick;
   const st = stats(); const ats = attempts();
-  const totalQ = ats.reduce((s, a) => s + (a.n || (a.items || []).length || 0), 0);
+  const totalQ = ats.reduce((s, a) => s + attemptStat(a).done, 0);
   const correct = ats.reduce((s, a) => s + (a.c || 0), 0);
   const acc = totalQ ? Math.round((correct / totalQ) * 100) : null;
   const ids = (user.identities || []).map((i) => i.provider);
