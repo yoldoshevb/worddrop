@@ -38,7 +38,8 @@ export function noteHtml(M, src) {
   const flush = () => { if (buf.length) { out.push(richText(M, buf.join('\n'))); buf = []; } };
   for (const l of lines) {
     const h = l.match(/^(#{1,3})\s+(.*)$/), tip = l.match(/^>\s?(.*)$/);
-    if (h) { flush(); out.push(`<h${h[1].length + 2} class="nb-h">${M.md(h[2])}</h${h[1].length + 2}>`); }
+    if (/^\s*(-{3,}|\*{3,}|_{3,})\s*$/.test(l)) { flush(); out.push('<hr class="nb-hr">'); }
+    else if (h) { flush(); out.push(`<h${h[1].length + 2} class="nb-h">${M.md(h[2])}</h${h[1].length + 2}>`); }
     else if (tip) { flush(); out.push(`<div class="nb-tip">${M.md(tip[1])}</div>`); }
     else buf.push(l);
   }

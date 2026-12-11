@@ -1396,3 +1396,4 @@ h4.nb-h{font-size:17px}h5.nb-h{font-size:15.5px}
   .db-paper{background:#fff;border:0;box-shadow:none;padding:0}
   .db-blk{break-inside:avoid}
 }
+.nb-hr{border:0;border-top:1.5px dashed var(--line-2);margin:.8em 0}
