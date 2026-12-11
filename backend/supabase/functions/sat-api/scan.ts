@@ -62,8 +62,13 @@ async function unseal(s: string): Promise<any | null> {
 /* ───────── modellar ───────── */
 async function vision(prompt: string, img: string, maxTok: number) {
   const msgs = [{ role: "user", content: [{ type: "text", text: prompt }, { type: "image_url", image_url: { url: img } }] }];
-  for (const r of routes([], { gemini: [...GEMINI_REVIEW, "gemini-3.5-flash-lite", "gemini-3.1-flash-lite"].filter((m, i, a) => a.indexOf(m) === i) })) {
-    const res = await call(r, body(r, { messages: msgs, max: maxTok, temp: 0.1, json: true }), 60000);
+  // Tez "lite" modellar birinchi (3–5 s); og'ir model faqat zaxira — edge funksiya vaqt chegarasiga sig'ishi uchun.
+  const order = ["gemini-3.5-flash-lite", "gemini-3.1-flash-lite", ...GEMINI_REVIEW].filter((m, i, a) => a.indexOf(m) === i);
+  const t0 = Date.now();
+  for (const r of routes([], { gemini: order })) {
+    const room = 110000 - (Date.now() - t0);
+    if (room < 8000) break;
+    const res = await call(r, body(r, { messages: msgs, max: maxTok, temp: 0.1, json: true }), Math.min(30000, room));
     if (!res) continue;
     const d = await res.json().catch(() => null);
     const t = String(d?.choices?.[0]?.message?.content ?? "");
@@ -82,8 +87,9 @@ async function text(system: string, user: string, opt: { max?: number; temp?: nu
 /* ───────── 1. rasmni o'qish ───────── */
 const READ = (pick: string) => `You read a photo or screenshot of a test problem for a student (most often SAT Math; sometimes school math or SAT Reading & Writing).
 ${pick ? `The student says which problem to take: «${pick}». Take exactly that one.` : "If the image contains several problems, take the most complete / most prominent one and mention it in \"unclear\"."}
-Transcribe the problem EXACTLY as written (keep the original language of the problem, usually English). Do NOT solve it and do NOT state any answer.
+Transcribe the problem EXACTLY as written (keep the original language of the problem, usually English), without the problem number. Do NOT solve it and do NOT state any answer.
 Write all math in LaTeX inside $...$ (e.g. $\\frac{3}{4}$, $x^2-5x+6=0$, $\\sqrt{2}$). Keep numbers, units, variable names exactly.
+A dollar sign used for MONEY must be written as \\$ outside math, e.g. "costs \\$2.40 each" — never a bare $ for money. Percent outside math: "25%".
 If there is a diagram, graph or table, describe it fully in "figure" in plain English: every label, given length/angle, axis scale, plotted points or table values. Never invent values that are not visible.
 Respond with ONE JSON object only:
 {"ok": true,
@@ -92,7 +98,7 @@ Respond with ONE JSON object only:
  "q": problem text (and passage for reading),
  "opts": ["choice A text", "choice B text", ...] (without the letters; [] if none),
  "figure": diagram/graph/table description or "",
- "given": [{"name": symbol or short name (LaTeX ok), "value": value or "", "meaning": short meaning in UZBEK}] (all given quantities, 0–8 items),
+ "given": [{"name": a symbol in $...$ (e.g. "$AC$") or a short UZBEK word, "value": the value exactly as given (math in $...$, money as \\$27) or "", "meaning": short meaning in UZBEK}] (all given quantities, 0–8 items; do NOT list the whole equation or derived values),
  "find": what must be found, in UZBEK (one short sentence),
  "topic": one id from this list that best matches: ${Object.keys(TOPICS).join(", ")} (use "" for reading/writing),
  "unclear": in UZBEK — anything unreadable, cut off or ambiguous, or "" if everything is clear}
