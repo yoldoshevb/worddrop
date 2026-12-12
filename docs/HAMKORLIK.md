@@ -565,3 +565,14 @@ Egasining talablari: hammasi 100% LaTeX bo'lsin, joy keng va tartibli bo'lsin, i
 - **Tezlik:** orqa sahifadan ko'rinadigan matn endi kichik o'lchamda bir marta chizilib, keyin kattalashtiriladi. «Kitob · qalam» uslubini chizish 7 soniyadan 0,3 soniyaga tushdi.
 - **Hikoya rasmi (kitob sahifasi):** sahifa stol rangidagi fonda, soyasi bilan.
 - Sinov: Chrome'da 390 px ekranda The Castle, Notes from Underground va The Stranger kitoblarida sinaldi. Barcha uslublar va hikoya rasmi chizildi, xato chiqmadi.
+
+## 2026-12-13 — Iqtibos rasmi v3: haqiqiy sahifa raqami (egasi: «hammasiga 46 ko'rsatadi»)
+- `quote.v2.js` → `quote.v3.js`, `lit.v117.js` → `lit.v118.js`.
+- **Muammo:** sahifa raqami so'z sonidan taxminiy hisoblanardi (300 so'z = 1 sahifa). Shuning uchun bir bobdagi iqtiboslarga deyarli doim bir xil raqam chiqardi.
+- **Endi:**
+  - Bob rasmdagi shrift va qator o'lchamida to'liq qatorlarga bo'linadi va sahifalarga ajratiladi. 1-sahifada bob raqami turadi, shuning uchun unda qatorlar kamroq.
+  - Rasmda tanlangan joy tushgan haqiqiy sahifa chiqadi, sahifa boshi va oxiri ham kitobdagidek.
+  - Oldingi boblarning har biri yangi sahifadan boshlanadi. Ularning sahifa soni bob so'zlaridan hisoblanadi, sahifaga sig'adigan so'z soni shu bobning o'zidan o'lchanadi.
+  - Kitob boshida 2 ta sahifa (sarlavha va nashr ma'lumoti) bor deb olinadi, shuning uchun 1-bob 3-sahifadan boshlanadi.
+  - Tanlov ikki sahifaga bo'linib qolsa, butun tanlov bir sahifaga sig'adigan qilib joylanadi, raqami esa tanlov boshlangan sahifaniki bo'ladi.
+- Sinov: The Castle 3-bobi 29-sahifadan boshlandi, bob o'rtasidagi iqtibos 34-sahifaga tushdi. Bob ichida raqam 3, 5, 8, 11, 14 bo'lib o'sib bordi, xato chiqmadi.

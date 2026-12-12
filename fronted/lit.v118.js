@@ -1,5 +1,5 @@
 /* =====================================================================
-   WordDrop v117 — «Adabiyot» rejimi (v117: iqtibos rasmi quote.v2.js — 3D kitob sahifasi, qo'lda chizilgan belgilar; v116: matnni belgilab iqtibos rasmi — quote.v1.js; v115: shriftlar, ko'z himoyasi, ovozli o'qish, fokus)
+   WordDrop v118 — «Adabiyot» rejimi (v118: iqtibos rasmida haqiqiy sahifa raqami — quote.v3.js; v117: iqtibos rasmi quote.v2.js — 3D kitob sahifasi, qo'lda chizilgan belgilar; v116: matnni belgilab iqtibos rasmi — quote.v1.js; v115: shriftlar, ko'z himoyasi, ovozli o'qish, fokus)
    ---------------------------------------------------------------------
    Alohida fayl: ilova uni faqat Adabiyot ochilganda yuklaydi.
    Ma'lumot: Supabase wd_lit_works (katalog + mundarija) va
@@ -380,7 +380,7 @@ async function renderRead(id,idx){
 let qSel=null, qPill=null, qT=0, qP=null;
 function selText(){ try{ const s=getSelection(); return s&&!s.isCollapsed&&s.toString().trim().length>1; }catch(e){ return false; } }
 function loadQuote(){ if(window.WDQuote) return Promise.resolve(); if(qP) return qP;
-  qP=new Promise((res,rej)=>{ const s=document.createElement('script'); s.src='quote.v2.js'; s.async=true; s.onload=()=>res(); s.onerror=()=>{ qP=null; rej(); }; document.head.appendChild(s); }); return qP; }
+  qP=new Promise((res,rej)=>{ const s=document.createElement('script'); s.src='quote.v3.js'; s.async=true; s.onload=()=>res(); s.onerror=()=>{ qP=null; rej(); }; document.head.appendChild(s); }); return qP; }
 // tanlov chegarasini (tugun, belgi) → xatboshi raqami va inglizcha matndagi o'rni
 function selPoint(node,off,end){ const el=node.nodeType===1?node:node.parentElement; const box=el&&el.closest('.lr-p'); if(!box) return null;
   const i=+box.dataset.i, en=$(box,'.lr-en'); if(!en) return null;
@@ -410,11 +410,11 @@ function quotePill(){ if(!S.el) return;
   requestAnimationFrame(()=>qPill&&qPill.classList.add('in')); }
 async function quoteOpen(){ const q=quoteSel(); if(!q){ toast("Avval matnni belgilang"); return; }
   const w=S.work, idx=S.chIdx, c=w.toc[idx]||{};
-  const wBefore=w.toc.slice(0,idx).reduce((a,t)=>a+(t.words||0),0);
+  const prevWords=w.toc.slice(0,idx).map(t=>+t.words||0), wBefore=prevWords.reduce((a,b)=>a+b,0);
   const other=q.paras.filter((x,i)=>i<q.p0-1||i>q.p1+1).join(' ')||q.paras.join(' ');
   try{ getSelection().removeAllRanges(); }catch(e){} if(qPill) qPill.classList.remove('in');
   try{ await loadQuote(); }catch(e){ toast("Yuklanmadi. Internetni tekshiring."); return; }
-  window.WDQuote.open({...q,author:w.author,title:w.title,retold:w.edition==='study',chap:{n:idx+1,title:c.title},wBefore,wpp:300,bleed:other.slice(0,2400)}); }
+  window.WDQuote.open({...q,author:w.author,title:w.title,retold:w.edition==='study',chap:{n:idx+1,title:c.title},wBefore,prevWords,bleed:other.slice(0,2400)}); }
 function sentenceOf(span){ const t=span.closest('.lr-en'); if(!t) return ''; const all=t.textContent, w=span.textContent;
   const parts=all.split(/(?<=[.!?])\s+/); return parts.find(s=>s.includes(w))||''; }
 function markDone(id,idx){ const p=prog(id); p.done=p.done||[]; if(!p.done.includes(idx)) p.done.push(idx); saveProg(id,true); }

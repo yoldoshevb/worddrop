@@ -1,7 +1,8 @@
 /* =====================================================================
-   Iqtibos rasmi (v2) — «Adabiyot» o'quvchisida belgilangan matndan rasm.
+   Iqtibos rasmi (v3) — «Adabiyot» o'quvchisida belgilangan matndan rasm.
    v2: kitob sahifasi 3D (egilgan varaq, muqova orasidagi soya, yorug'lik),
    marker va qalam belgilari qo'lda chizilgandek — notekis, qiyshiq, bosimi o'zgaruvchan.
+   v3: sahifa raqami haqiqiy: bob sahifalarga bo'linadi, tanlangan joy tushgan sahifa va uning raqami chiqadi.
    ---------------------------------------------------------------------
    WDQuote.open(Q) — Q: {text, author, title, retold, chap:{n,title},
      paras:[...], p0,o0,p1,o1 (tanlov xatboshi/belgi o'rni), page, wpp, bleed}
@@ -311,6 +312,7 @@ defT({id:'letter',name:'Maktub',hint:"Xat va o'ylar uchun",
       drawLines(c,m.r.lines,mx,y,W-2*mx,m.L,'left',m.r.sp,(m.L-m.s)/2+0.8*m.s); drawRich(c,m.ar,mx,y+m.r.lines.length*m.L+m.gh,W-2*mx,m.as*1.45,'left',m.as*1.05); }}; } });
 
 // 8–9. Kitob sahifasi — o'qilayotgan joyning o'zi: atrofdagi matn bilan, tanlov belgilangan
+const FRONT=2; // kitob boshidagi sarlavha va nashr sahifalari — 1-bob 3-sahifadan boshlanadi
 function pagePlan(Q,opt,ctx,o){
   if(!Q.paras||Q.p0==null) return null;
   const W=1470,H=1960, mx=126, mw=W-2*mx;
@@ -319,7 +321,7 @@ function pagePlan(Q,opt,ctx,o){
   const cands=[]; for(let p=Math.max(0,Q.p0-2);p<=Q.p0;p++){ const t=Q.paras[p]||''; cands.push([p,0]);
     const lim=p===Q.p0?Q.o0:t.length; const re=/[.!?]["”’)]?\s+(?=\S)/g; let m; while((m=re.exec(t))&&m.index+m[0].length<=lim) cands.push([p,m.index+m[0].length]); }
   if(!cands.some(c=>c[0]===Q.p0&&c[1]===Q.o0)) cands.push([Q.p0,Q.o0]);
-  const build=(p,off)=>{ const out=[]; for(let i=p;i<Math.min(Q.paras.length,p+8);i++){ let t=Q.paras[i]||''; let base=0; if(i===p&&off){ t=t.slice(off); base=off; }
+  const build=(p,off,all)=>{ const out=[]; for(let i=p;i<Math.min(Q.paras.length,all?Q.paras.length:p+8);i++){ let t=Q.paras[i]||''; let base=0; if(i===p&&off){ t=t.slice(off); base=off; }
       // so'zlar va ularning belgi o'rni
       const re=/\S+/g; let m, first=true; while((m=re.exec(t))){ const a=base+m.index, b=a+m[0].length;
         const sel=(i>Q.p0||(i===Q.p0&&b>Q.o0))&&(i<Q.p1||(i===Q.p1&&a<Q.o1));
@@ -328,19 +330,28 @@ function pagePlan(Q,opt,ctx,o){
   for(let s=40;s>=32;s-=2){ ctx.font=F.gara(s); const L=s*1.36, ind=s*1.45;
     const chapStart=s0=>s0[0]===0&&s0[1]===0;
     let best=null;
-    for(const c0 of cands){ const head=chapStart(c0)?H*0.205:H*0.1; const avail=Math.floor((H*0.915-head)/L);
+    // butun bobni shu shriftda qatorlarga bo'lib, sahifalarga ajratamiz (1-sahifada bob sarlavhasi bor — qatorlar kamroq)
+    const AL=wrap(ctx,build(0,0,true),mw,ind), av1=Math.floor((H*0.915-H*0.205)/L), av=Math.floor((H*0.915-H*0.1)/L);
+    const pageOf=i=>i<av1?0:1+Math.floor((i-av1)/av); const hasSel=l=>l.t.some(k=>k.sel);
+    const A0=AL.lines.findIndex(hasSel); let B0=-1; AL.lines.forEach((l,i)=>{ if(hasSel(l)) B0=i; });
+    if(A0<0) continue;
+    const pa=pageOf(A0), pb=pageOf(B0);
+    // oldingi boblar: har biri yangi sahifadan boshlanadi; sahifadagi so'zlar shu bobning o'zidan o'lchanadi
+    const tw=AL.lines.reduce((n,l)=>n+l.t.length,0), wpl=tw/Math.max(1,AL.lines.length), wpp=wpl*av, wpp1=wpl*av1;
+    const prev=Q.prevWords?Q.prevWords.reduce((n,w)=>n+1+Math.max(0,Math.ceil((w-wpp1)/wpp)),0):Math.ceil((Q.wBefore||0)/wpp);
+    const pg=FRONT+prev+pa+1;
+    if(pa===pb){ const st=pa===0?0:av1+(pa-1)*av; best={lines:AL.lines.slice(st,st+(pa===0?av1:av)),sp:AL.sp,head:pa===0?H*0.205:H*0.1,chap:pa===0,pg}; }
+    else for(const c0 of cands){ const head=chapStart(c0)?H*0.205:H*0.1; const avail=Math.floor((H*0.915-head)/L);
       const list=build(c0[0],c0[1]); const {lines,sp}=wrap(ctx,list,mw,ind);
       const a=lines.findIndex(l=>l.t.some(k=>k.sel)); let b=-1; lines.forEach((l,i)=>{ if(l.t.some(k=>k.sel)) b=i; });
       if(a<0||b>=avail) continue; const target=Math.max(0,Math.round((avail-(b-a+1))/3)); const score=Math.abs(a-target)+(a>target?0.5:0);
-      if(!best||score<best.score) best={score,c0,lines:lines.slice(0,avail),sp,head,a,b}; }
+      if(!best||score<best.score) best={score,c0,lines:lines.slice(0,avail),sp,head,a,b,chap:chapStart(c0),pg}; }
     if(!best) continue;
-    const words=(Q.wBefore||0)+wordsOf((Q.paras.slice(0,best.c0[0]).join(' ')))+wordsOf((Q.paras[best.c0[0]]||'').slice(0,best.c0[1]));
-    const pg=Math.floor(words/(Q.wpp||300))+1;
     const B=best, bgo=TPL.find(t=>t.id===(o.hl?'page-hl':'page-pen')).bg; let cache=null;
-    return {W,H,draw(c0){ if(!cache){ const FC=layer(W,H), c=FC.getContext('2d'); c.textBaseline='alphabetic'; paper(c,W,H,bgo);
+    return {W,H,pg,draw(c0){ if(!cache){ const FC=layer(W,H), c=FC.getContext('2d'); c.textBaseline='alphabetic'; paper(c,W,H,bgo);
       if(o.bleed) bleed(c,W,H,Q.bleed,x=>F.gara(x),s,L,mx,B.head,0.05);
       const rnd=seeded(Q.q+o.id); const base=(L-s)/2+0.8*s;
-      if(chapStart(B.c0)){ c.fillStyle='#1d1d1d'; c.font=F.gara(s*1.95); c.textAlign='center'; c.fillText(String(Q.chap.n),W/2,H*0.098); c.textAlign='left'; }
+      if(B.chap){ c.fillStyle='#1d1d1d'; c.font=F.gara(s*1.95); c.textAlign='center'; c.fillText(String(Q.chap.n),W/2,H*0.098); c.textAlign='left'; }
       else { c.fillStyle='#3a3a3a'; c.font=F.gara(s*0.62); spaced(c,work,W/2,H*0.055,s*0.16,'center'); }
       c.font=F.gara(s); const pos=B.lines.map((ln,i)=>({by:B.head+i*L+base,ps:place(ln,mx,mw,'justify',B.sp)}));
       const selRows=pos.map(r=>{ const sp=r.ps.filter(p=>p.k.sel); return sp.length?{by:r.by,x:sp[0].x,w:sp[sp.length-1].x+sp[sp.length-1].w-sp[0].x}:null; });
