@@ -56,7 +56,6 @@ function bg(p: Promise<unknown>) { const q = p.catch((e) => console.error("[bg]"
 
 /* ───────── Vaqt (Toshkent, UTC+5) ───────── */
 function tz() { const d = new Date(Date.now() + 5 * 3600_000); return { day: d.toISOString().slice(0, 10), hour: d.getUTCHours(), minute: d.getUTCMinutes(), dateStr: new Date(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate()).toDateString() }; }
-function daySeed(day: string) { let h = 0; for (const c of day) h = (h * 31 + c.charCodeAt(0)) >>> 0; return h; }
 
 /* ───────── Telegram API ───────── */
 async function tg(method: string, body: Record<string, unknown>): Promise<any> {
@@ -138,13 +137,60 @@ async function draftReviewed<T>(p: { system: string; user: string }, check: (v: 
   const fixed = await groq(rv.system, rv.user, 2400, 0.2, { review: true });
   return (fixed && check(fixed)) || first;
 }
-async function wordOfDay(): Promise<any> {
-  const t = tz(); const key = "wod:" + t.day;
+/* Kun so'zi darajasi: o'quvchiga o'z darajasidan bir pog'ona yuqori so'z (i+1).
+   Daraja: ilova holati (wd_state.cefr, bot testi ham shu yerga yozadi) → bot daraja testi (wd_tg_chats.cefr) → WOD_DEFAULT.
+   Kanal, guruh va darajasi noma'lum chatlar WOD_DEFAULT oladi. */
+const CEFR = ["A1", "A2", "B1", "B2", "C1", "C2"];
+const WOD_DEFAULT = "B1";                       // daraja noma'lum: B1 o'quvchi deb, B2 so'z
+const WOD_TARGET: Record<string, string[]> = { A1: ["A2"], A2: ["B1"], B1: ["B2"], B2: ["C1"], C1: ["C1", "C2"], C2: ["C2", "C1"] };
+const WOD_NO_REPEAT_DAYS = 365;
+function cefrOf(v: unknown): string | null { const s = String(v ?? "").trim().toUpperCase(); return CEFR.includes(s) ? s : null; }
+async function chatLevel(chatId: number | string, row?: { cefr?: string | null; user_id?: string | null } | null): Promise<string> {
+  let r = row;
+  if (!r) { const { data } = await db.from("wd_tg_chats").select("cefr,user_id").eq("chat_id", chatId).maybeSingle(); r = data; }
+  if (r?.user_id) {
+    const { data } = await db.from("wd_state").select("cefr:state->>cefr").eq("user_id", r.user_id).maybeSingle();
+    const lv = cefrOf((data as any)?.cefr); if (lv) return lv;
+  }
+  return cefrOf(r?.cefr) ?? WOD_DEFAULT;
+}
+/* Kun bo'yicha yaxshi tarqalgan urug' (eski daySeed qo'shni kunlarda 1 ga farq qilib, ro'yxatdan ketma-ket so'z olardi) */
+function mixSeed(s: string): number {
+  let h = 0x811c9dc5; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 0x01000193); }
+  h ^= h >>> 16; h = Math.imul(h, 0x85ebca6b); h ^= h >>> 13; h = Math.imul(h, 0xc2b2ae35); h ^= h >>> 16;
+  return h >>> 0;
+}
+/* So'nggi bir yilda Kun so'zi bo'lgan so'zlar (hamma darajalar) — takrorlanmasin */
+async function recentWodIds(): Promise<Set<number>> {
+  const since = new Date(Date.now() - WOD_NO_REPEAT_DAYS * 86400_000).toISOString();
+  const { data } = await db.from("wd_tg_kv").select("id:val->id").like("key", "wod:%").gte("updated_at", since).limit(5000);
+  return new Set((data ?? []).map((x: any) => Number(x.id)).filter(Number.isFinite));
+}
+async function pickWod(day: string, levels: string[], attempt: number, used: Set<number>): Promise<Word | null> {
+  const { count } = await db.from("word_translations").select("id", { count: "exact", head: true }).in("level", levels).eq("verified", true);
+  if (!count) return null;
+  let fallback: Word | null = null;
+  for (let k = 0; k < 12; k++) {
+    const off = mixSeed(`${day}|${levels.join("")}|${attempt}|${k}`) % count;
+    const { data } = await db.from("word_translations").select("id,en,uz,ipa,ex,level,pos").in("level", levels).eq("verified", true).order("id").range(off, off);
+    const w = (data && data[0]) as Word | undefined;
+    if (!w) continue;
+    if (!used.has(w.id)) return w;
+    fallback ??= w;
+  }
+  return fallback;   // hammasi ishlatilgan bo'lsa — takror bo'lsa ham so'z bo'lsin
+}
+/* level: o'quvchi darajasi (A1..C2). Har maqsadli daraja uchun kuniga bitta so'z keshlanadi. */
+async function wordOfDay(level: string = WOD_DEFAULT): Promise<any> {
+  const t = tz(); const levels = WOD_TARGET[cefrOf(level) ?? WOD_DEFAULT];
+  const key = "wod:" + t.day + ":" + levels.join("");
   const cached = await kv(key); if (cached) return cached;
+  const used = await recentWodIds();
   let v: any = null;
   for (let i = 0; i < 3 && !v; i++) {
-    const w = await randomWord(daySeed(t.day) + i * 7919);
+    const w = await pickWod(t.day, levels, i, used);
     if (!w) return null;
+    used.add(w.id);
     const note = await draftReviewed(wordPrompt(w), (x) => checkWord(x, w.en));
     if (note) v = { ...w, note };
   }
@@ -434,8 +480,8 @@ async function gradePractice(chat:any, idx:number, transcript:string, seconds:nu
   await askBump(chat);
   await feedbackPage(chat.chat_id,messageId,0,(await kv(sessionKey(chat.chat_id)))?.message);
 }
-async function richWord(chatId:number) {
-  const w = await wordOfDay();
+async function richWord(chatId:number, chat?: any) {
+  const w = await wordOfDay(await chatLevel(chatId, chat));
   if (!w) return send(chatId,"Hozircha so‘z tayyor emas.");
   const html = w.note ? wordRich(w, w.note, true)+`<tg-button-row>${cb("q","Viktorina")}<tg-button type="web_app" url="${APP_URL}">WordDrop</tg-button></tg-button-row>` : `<h2>${esc(w.en)}</h2><table compact><tr><td>Tarjima</td><td>${esc(w.uz)}</td></tr>${w.ipa?`<tr><td>Talaffuz</td><td>${esc(w.ipa)}</td></tr>`:""}</table>${w.ex?`<blockquote>${esc(w.ex)}</blockquote>`:""}${w.mn_uz?`<details><summary>Eslab qolish</summary><p>${esc(w.mn_uz)}</p></details>`:""}${w.ex2?`<p>${esc(w.ex2)} — ${esc(w.ex2_uz)}</p>`:""}${w.tip_uz?`<p>${esc(w.tip_uz)}</p>`:""}<tg-button-row>${cb("q","Viktorina")}<tg-button type="web_app" url="${APP_URL}">WordDrop</tg-button></tg-button-row>`;
   const r=await show(chatId,"",{},undefined,html.replace("</tg-button-row>",cb("m","Bosh menyu")+"</tg-button-row>"));
@@ -552,7 +598,7 @@ async function onUpdate(u: any) {
     return send(chat.chat_id, `Salom${m.from?.first_name ? ", " + esc(m.from.first_name) : ""}! 💧 Men <b>Drop</b> — WordDrop yordamchisiman.\n\n• Har kuni ertalab yangi so'z yuboraman\n• Viktorina bilan bilimingizni sinaymiz\n• Inglizcha savolingizga javob beraman — shunchaki yozing\n\nIlovadagi progress bilan bog'lash uchun WordDrop'da Profil → Telegram tugmasini bosing.`, { reply_markup: KB_MAIN });
   }
   if (text === "/menu" || text === "/help") return show(chat.chat_id, "Nima qilamiz?", { reply_markup: KB_MAIN });
-  if (text === "/word") return richWord(chat.chat_id);
+  if (text === "/word") return richWord(chat.chat_id, chat);
   if (/^\/speaking(?:@WordDropUzBot)?$/i.test(text)) return speakingMenu(chat.chat_id);
   if (text === "/quiz") return sendQuiz(chat.chat_id);
   if (/^\/daftar(?:@\w+)?$/i.test(text)) return daftarList(chat);
@@ -592,7 +638,7 @@ async function onCallback(cq: any) {
   if (data === "P") return proOffer(chat);
   if (data === "Pt") return show(chatId, TERMS_TEXT);
   if (data === "Pc") { const r = chat.user_id ? await cancelSub(chat.user_id) : { ok: false, error: "Hisob ulanmagan" }; return show(chatId, r.ok ? `Obuna bekor qilindi. Pro ${fmtDay(Date.parse((r as any).until))} gacha ishlashda davom etadi.` : "Bekor qilinmadi: " + esc((r as any).error)); }
-  if (data === "w") return richWord(chatId);
+  if (data === "w") return richWord(chatId, chat);
   if (data === "dl") return daftarList(chat, cq.message?.message_id);
   if (data.startsWith("dn:")) return daftarNote(chat, data.slice(3), cq.message?.message_id);
   const review=/^(rx|rp|rr):(\d+)(?::(\d+))?$/.exec(data);
@@ -1657,10 +1703,13 @@ async function cron() {
   }
   // 3) Ertalabki Kun so'zi — 08:00 dan boshlab, har chatga kuniga bir marta (bir martada 200 ta)
   if (t.hour >= 8 && t.hour < 12) {
-    const { data: rows } = await db.from("wd_tg_chats").select("chat_id").eq("active", true).eq("morning", true).or(`last_morning.is.null,last_morning.lt.${t.day}`).limit(200);
+    const { data: rows } = await db.from("wd_tg_chats").select("chat_id,cefr,user_id").eq("active", true).eq("morning", true).or(`last_morning.is.null,last_morning.lt.${t.day}`).limit(200);
     if (rows?.length) {
-      const v = await wordOfDay(); const txt = wodText(v ?? {});
+      const byLevel = new Map<string, string>();   // har daraja uchun bitta matn
       for (const r of rows) {
+        const lv = await chatLevel(r.chat_id, r);
+        if (!byLevel.has(lv)) byLevel.set(lv, wodText(await wordOfDay(lv) ?? {}));
+        const txt = byLevel.get(lv)!;
         const res = await send(r.chat_id, txt, { reply_markup: { inline_keyboard: [[{ text: "🎯 Viktorina", callback_data: "q" }, { text: "📱 O'rganish", url: APP_URL }]] } });
         await db.from("wd_tg_chats").update(res.ok ? { last_morning: t.day } : (res.error_code === 403 ? { active: false } : { last_morning: t.day })).eq("chat_id", r.chat_id);
         await sleep(40);
@@ -1915,9 +1964,9 @@ Deno.serve(async (req) => {
     { const r = await proAdminApi(action, body); if (r) return r; }
     if (action === "plan") { const posts = await plan(body); if (!posts.length) return json({ error: "Drop reja tuza olmadi, qayta urining" }, 502); return json({ posts }); }
     if (action === "test") {
-      const { data } = await db.from("wd_tg_chats").select("chat_id").eq("user_id", user.id).maybeSingle();
+      const { data } = await db.from("wd_tg_chats").select("chat_id,cefr,user_id").eq("user_id", user.id).maybeSingle();
       if (!data) return json({ error: "Avval o'z Telegram'ingizni ulang (Profil → Telegram)" }, 400);
-      const r = await send(data.chat_id, "✅ Test: bot ishlayapti. " + wodText(await wordOfDay() ?? {}));
+      const r = await send(data.chat_id, "✅ Test: bot ishlayapti. " + wodText(await wordOfDay(await chatLevel(data.chat_id, data)) ?? {}));
       return json({ ok: !!r.ok, error: r.ok ? null : r.description });
     }
     return json({ error: "Noma'lum amal" }, 400);
