@@ -1,5 +1,5 @@
 /* =====================================================================
-   WordDrop v115 — «Adabiyot» rejimi (v115: shriftlar, ko'z himoyasi, ovozli o'qish, fokus, ekran o'chmasin)
+   WordDrop v116 — «Adabiyot» rejimi (v116: matnni belgilab iqtibos rasmi — quote.v1.js; v115: shriftlar, ko'z himoyasi, ovozli o'qish, fokus)
    ---------------------------------------------------------------------
    Alohida fayl: ilova uni faqat Adabiyot ochilganda yuklaydi.
    Ma'lumot: Supabase wd_lit_works (katalog + mundarija) va
@@ -335,7 +335,7 @@ async function renderRead(id,idx){
     <header class="lr-hd"><span>${c.part?c.part+'-qism · ':''}${idx+1}-bob</span><h1>${esc(c.title)}</h1><p>${esc(c.title_uz)} · ${mins(c.words)} daqiqa</p></header>
     ${w.edition==='study'&&idx===0?`<p class="lr-ed">O'quv nashri: asar mazmuni WordDrop qayta hikoyasida, asl matn emas.</p>`:''}
     <div class="lr-body">${(body.paras||[]).map((pp,i)=>`<div class="lr-p${pp.uz?'':' need'}" data-i="${i}"><p class="lr-en" lang="en">${markup(pp.en||'',keys)}</p><p class="lr-uz">${pp.uz?esc(pp.uz):''}</p><button class="lr-pt" data-pt="${i}" aria-label="Tarjima">${I.tr}</button></div>`).join('')}</div>
-    <p class="lr-hint">So'zni bosing — tarjimasi chiqadi. Belgilangan so'zlar bob lug'atida.</p>
+    <p class="lr-hint">So'zni bosing — tarjimasi chiqadi. Jumlani belgilang — undan iqtibos rasmi yasaysiz.</p>
     ${body.recap_uz?`<section class="lr-box"><h2>Qisqacha</h2><p>${esc(body.recap_uz)}</p></section>`:''}
     ${(body.gloss||[]).length?`<section class="lr-box"><div class="lr-bh"><h2>Bob lug'ati</h2><button class="lt-ghost sm" data-addall>${I.plus} Hammasini Takrorimga</button></div>
       <ul class="lr-gl">${body.gloss.map((g,i)=>`<li><button data-gi="${i}"><b>${esc(g.t)}</b><span>${esc(g.uz)}</span></button></li>`).join('')}</ul></section>`:''}
@@ -349,6 +349,7 @@ async function renderRead(id,idx){
   </article>`;
   // so'zlar
   sc.addEventListener('click',e=>{
+    if(selText()) return;
     const g=e.target.closest('.lr-g'); if(g){ const it=body.gloss[+g.dataset.g]; wordSheet(g.textContent,it,sentenceOf(g)); return; }
     const wd=e.target.closest('.lr-w'); if(wd){ wordSheet(wd.textContent,null,sentenceOf(wd)); return; }
     const pt=e.target.closest('[data-pt]'); if(pt){ const box=pt.parentElement; box.classList.toggle('show'); if(box.classList.contains('show')&&box.classList.contains('need')) needTr(id,idx,[box]); return; }
@@ -370,10 +371,50 @@ async function renderRead(id,idx){
   const fin=$(sc,'[data-fin]'); if(fin) fin.onclick=()=>{ markDone(id,idx); finishSheet(w); };
   // tarjimasi yo'q xatboshilar: «Doim» rejimida ko'ringanda avtomatik tarjima qilinadi
   watchTr(sc,id,idx);
+  quoteWatch(sc);
   // joyni tiklash va kuzatish
   const pos=sameChap?p.pos:0;
   requestAnimationFrame(()=>{ if(pos>0.02) sc.scrollTop=pos*(sc.scrollHeight-sc.clientHeight); trackScroll(sc,id); startExtras(sc,c.words||0); });
 }
+/* ---------- iqtibos rasmi: matnni belgilash → quote.v1.js ---------- */
+let qSel=null, qPill=null, qT=0, qP=null;
+function selText(){ try{ const s=getSelection(); return s&&!s.isCollapsed&&s.toString().trim().length>1; }catch(e){ return false; } }
+function loadQuote(){ if(window.WDQuote) return Promise.resolve(); if(qP) return qP;
+  qP=new Promise((res,rej)=>{ const s=document.createElement('script'); s.src='quote.v1.js'; s.async=true; s.onload=()=>res(); s.onerror=()=>{ qP=null; rej(); }; document.head.appendChild(s); }); return qP; }
+// tanlov chegarasini (tugun, belgi) → xatboshi raqami va inglizcha matndagi o'rni
+function selPoint(node,off,end){ const el=node.nodeType===1?node:node.parentElement; const box=el&&el.closest('.lr-p'); if(!box) return null;
+  const i=+box.dataset.i, en=$(box,'.lr-en'); if(!en) return null;
+  if(!en.contains(node)) return {i,o:end?en.textContent.length:0};
+  const r=document.createRange(); r.setStart(en,0); r.setEnd(node,off); return {i,o:r.toString().length}; }
+function quoteSel(){ const sc=S.el&&$(S.el,'#ltSc'); if(!sc||!S.ch) return null;
+  let s; try{ s=getSelection(); }catch(e){ return null; } if(!s||s.isCollapsed||!s.rangeCount) return null;
+  const r=s.getRangeAt(0); const body=$(sc,'.lr-body'); if(!body||!body.contains(r.commonAncestorContainer)&&!(body.contains(r.startContainer)&&body.contains(r.endContainer))) return null;
+  const a=selPoint(r.startContainer,r.startOffset,false), b=selPoint(r.endContainer,r.endOffset,true); if(!a||!b) return null;
+  const paras=(S.ch.paras||[]).map(p=>p.en||''); let t='';
+  for(let i=a.i;i<=b.i;i++){ const x=paras[i]||''; t+=(t?' ':'')+x.slice(i===a.i?a.o:0,i===b.i?b.o:x.length); }
+  t=t.replace(/\s+/g,' ').trim(); if(t.split(' ').length<2) return null;
+  // tanlov so'z o'rtasidan boshlansa/tugasa — so'zni to'liq olamiz
+  const ws=(x,o)=>{ while(o>0&&/\S/.test(x[o-1])) o--; return o; }, we=(x,o)=>{ while(o<x.length&&/\S/.test(x[o])) o++; return o; };
+  const o0=ws(paras[a.i]||'',a.o), o1=we(paras[b.i]||'',b.o); t='';
+  for(let i=a.i;i<=b.i;i++){ const x=paras[i]||''; t+=(t?' ':'')+x.slice(i===a.i?o0:0,i===b.i?o1:x.length); }
+  return {text:t.replace(/\s+/g,' ').trim(),p0:a.i,o0,p1:b.i,o1,paras}; }
+function quoteWatch(sc){ quoteOff();
+  qSel=()=>{ clearTimeout(qT); qT=setTimeout(()=>{ const q=quoteSel(); if(q) quotePill(); else if(qPill) qPill.classList.remove('in'); },180); };
+  document.addEventListener('selectionchange',qSel); }
+function quoteOff(){ if(qSel) document.removeEventListener('selectionchange',qSel); qSel=null; clearTimeout(qT); if(qPill){ qPill.remove(); qPill=null; } }
+function quotePill(){ if(!S.el) return;
+  if(!qPill||!qPill.isConnected){ qPill=document.createElement('button'); qPill.className='lr-qpill'; qPill.type='button';
+    qPill.innerHTML=`<svg viewBox="0 0 24 24" fill="currentColor"><path d="M10 7H6a2 2 0 0 0-2 2v4a2 2 0 0 0 2 2h2v1.5A1.5 1.5 0 0 1 6.5 18H6v2h.5A3.5 3.5 0 0 0 10 16.5zm10 0h-4a2 2 0 0 0-2 2v4a2 2 0 0 0 2 2h2v1.5a1.5 1.5 0 0 1-1.5 1.5H16v2h.5a3.5 3.5 0 0 0 3.5-3.5z"/></svg>Iqtibos rasmi`;
+    qPill.addEventListener('pointerdown',e=>e.preventDefault()); qPill.addEventListener('mousedown',e=>e.preventDefault());
+    qPill.onclick=quoteOpen; S.el.appendChild(qPill); }
+  requestAnimationFrame(()=>qPill&&qPill.classList.add('in')); }
+async function quoteOpen(){ const q=quoteSel(); if(!q){ toast("Avval matnni belgilang"); return; }
+  const w=S.work, idx=S.chIdx, c=w.toc[idx]||{};
+  const wBefore=w.toc.slice(0,idx).reduce((a,t)=>a+(t.words||0),0);
+  const other=q.paras.filter((x,i)=>i<q.p0-1||i>q.p1+1).join(' ')||q.paras.join(' ');
+  try{ getSelection().removeAllRanges(); }catch(e){} if(qPill) qPill.classList.remove('in');
+  try{ await loadQuote(); }catch(e){ toast("Yuklanmadi. Internetni tekshiring."); return; }
+  window.WDQuote.open({...q,author:w.author,title:w.title,retold:w.edition==='study',chap:{n:idx+1,title:c.title},wBefore,wpp:300,bleed:other.slice(0,2400)}); }
 function sentenceOf(span){ const t=span.closest('.lr-en'); if(!t) return ''; const all=t.textContent, w=span.textContent;
   const parts=all.split(/(?<=[.!?])\s+/); return parts.find(s=>s.includes(w))||''; }
 function markDone(id,idx){ const p=prog(id); p.done=p.done||[]; if(!p.done.includes(idx)) p.done.push(idx); saveProg(id,true); }
@@ -550,7 +591,7 @@ function restCard(){ if(!S.el) return; const d=document.createElement('div'); d.
 
 /* ---------- boshqaruv ---------- */
 function startExtras(sc,words){ S.chWords=words; applyFilter(); focusWatch(); if(S.set.wake) wakeOn(); if(S.set.rest&&!restT) restStart(); if(sc&&sc.dispatchEvent) sc.dispatchEvent(new Event('scroll')); }
-function stopExtras(){ if(TTS&&tts.on) ttsStop(); if(focusObs){ focusObs.disconnect(); focusObs=null; } wakeOff(); restStop(); restSec=0; }
+function stopExtras(){ quoteOff(); if(TTS&&tts.on) ttsStop(); if(focusObs){ focusObs.disconnect(); focusObs=null; } wakeOff(); restStop(); restSec=0; }
 function finishSheet(w){
   const p=prog(w.id); const qs=Object.values(p.quiz||{}); const ok=qs.reduce((a,b)=>a+b,0);
   sheet(`<div class="ls-lock">${cover(w,'s')}<h3>«${esc(w.title)}» tugadi</h3>
@@ -757,6 +798,9 @@ function css(){
 .lr-p{position:relative;margin:0 0 1.1em}
 .lr-en{margin:0;font-size:1em;hyphens:auto;-webkit-hyphens:auto}
 .lr-w{cursor:pointer;border-radius:3px}
+.lr-en{-webkit-user-select:text;user-select:text}.lr-en::selection,.lr-en ::selection{background:rgba(122,162,255,.35)}
+.lr-qpill{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));z-index:30;transform:translate(-50%,24px);opacity:0;pointer-events:none;display:flex;align-items:center;gap:8px;border:0;border-radius:999px;padding:12px 20px;background:#111;color:#fff;font:600 15px/1 Inter,system-ui,sans-serif;box-shadow:0 10px 30px rgba(0,0,0,.3);transition:opacity .18s,transform .18s;cursor:pointer}
+.lr-qpill svg{width:18px;height:18px}.lr-qpill.in{opacity:1;transform:translate(-50%,0);pointer-events:auto}
 .lr-w:hover{background:var(--accs)}
 .lr-g{cursor:pointer;background:linear-gradient(transparent 62%,var(--hl) 62%);border-radius:2px}
 .lr-uz{display:none;margin:.45em 0 0;font-family:'Inter',system-ui,sans-serif;font-size:.8em;line-height:1.6;color:var(--uzc);padding-left:12px;border-left:2px solid var(--line)}

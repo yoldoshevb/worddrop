@@ -524,3 +524,25 @@ Egasining talablari: hammasi 100% LaTeX bo'lsin, joy keng va tartibli bo'lsin, i
   - Daftar `tg_login` (initData) orqali avtomatik kiradi, yozuvlarni tortib oladi, faylni yasab shu chatga yuboradi va o'zi yopiladi.
   - Fayl serverda emas, brauzerda yasaladi: formula, 3D va 2D grafikni to'g'ri chizish uchun brauzer kerak.
 - Sinov: lokal sinovda PDF, PNG va HTML yuklab olindi (PDF ichini tekshirdim). Hisobga kirilmagan holda bot xabari to'g'ri chiqdi. Audit 0.
+
+## 2026-12-13 — Adabiyot: iqtibos rasmi (egasi: «o'qish vaqtida yoqqan jumlani estetik iqtibos qilib PNG, hikoya, Drop AI bot orqali ulashish»)
+- **O'quvchi (`lit.v115.js` → `lit.v116.js`).** Matn belgilansa, pastda «Iqtibos rasmi» tugmasi chiqadi.
+  - Tanlov xatboshi va belgi o'rni bo'yicha olinadi. Faqat inglizcha matn olinadi, so'z o'rtasidan kesilgan bo'lsa so'z to'liq olinadi.
+  - Belgilash paytida so'z oynasi ochilmaydi.
+- **`quote.v1.js` (yangi, kerak bo'lganda yuklanadi).** 10 ta uslub, egasi yuborgan namunalar asosida:
+  - Oddiy, Portret, Kitobxon, Marker, She'r, Parcha, Maktub, Sahifa;
+  - Kitob · marker va Kitob · qalam: o'qilayotgan joyning o'zi, atrofdagi matn bilan, sahifa raqami taxminiy.
+  - Shriftlar namunadagilarga mos: Tinos (Times), Gelasio (Georgia), Arimo (Arial), Libre Baskerville, Sorts Mill Goudy, Source Serif 4, EB Garamond.
+  - Matn uzunligiga qarab uslublar saralanadi, birinchi 3 tasiga «Tavsiya» belgisi qo'yiladi.
+  - Matn sig'magan uslub ko'rsatilmaydi: shrift kichrayadi yoki rasm bo'yi uzayadi, shuning uchun kesilish bo'lmaydi.
+  - Rasmda faqat inglizcha matn, muallif va asar (xohlasa bob) yoziladi, ilova nomi yozilmaydi. O'quv nashrlarida asar nomidan keyin «(retold)» qo'shiladi.
+- **Ulashish:**
+  - PNG yuklab olish. Telegram ichida yuklash `downloadFile` orqali, eski versiyada rasm botga yuboriladi.
+  - «Drop AI'ga»: PNG fayl to'liq sifatda yuboriladi.
+  - «Hikoyaga»: 1080×1920 rasm. Telegram'da `shareToStory`, boshqa joyda tizim ulashish oynasi orqali.
+  - Tizimning «Ulashish» oynasi.
+- **Server:**
+  - Yangi `lit-share` funksiyasi (`send` — bot, `upload` — ochiq havola), v1, verify_jwt=false, hisob tekshiruvi funksiya ichida.
+  - Yangi ochiq `quote-cards` papkasi (8 MB, faqat png va jpeg) — migratsiya `20261213010000_quote_cards_bucket.sql`.
+  - Cheklovlar: kuniga 40 ta yuborish va 60 ta joylash.
+- Sinov: Chrome'da 390 px ekranda Castle, Notes from Underground va The Stranger kitoblarida qisqa (7 so'z), o'rtacha (28 so'z) va uzun (116 so'z) tanlovlar sinaldi. Hamma uslub va hikoya rasmi chizildi, xato chiqmadi. lit-share funksiyasi javob bermoqda.
