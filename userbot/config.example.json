@@ -1,0 +1,33 @@
+{
+  "timezone": "Asia/Tashkent",
+  "translate": { "enabled": true },
+  "voice": { "enabled": true, "private_only": true, "max_seconds": 300 },
+  "digest": {
+    "enabled": true,
+    "hour": 21,
+    "chats": ["@guruh_username", -1001234567890],
+    "max_messages": 300
+  },
+  "keywords": {
+    "enabled": true,
+    "words": ["WordDrop", "Drop AI"],
+    "ignore_chats": ["@worddrop_uz"],
+    "cooldown_minutes": 10
+  },
+  "away": {
+    "enabled": true,
+    "mode": "auto",
+    "work_start": 9,
+    "work_end": 21,
+    "repeat_hours": 12,
+    "contacts_only": false,
+    "text": "Assalomu alaykum! Hozir band edim, xabaringizni ko'rdim va imkon bo'lishi bilan javob beraman."
+  },
+  "share": {
+    "enabled": true,
+    "targets": ["@birinchi_guruh", "@ikkinchi_guruh"],
+    "max_targets": 10,
+    "daily_limit": 20,
+    "delay_seconds": [40, 90]
+  }
+}
