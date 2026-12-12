@@ -3771,9 +3771,10 @@ const DEF_THEME={duel:'ink',srs:'paper',ielts:'signal',level:'electric',weekly:'
 let cur={kind:'',data:{},theme:'ink',blob:null,url:''};
 
 function refCode(){
-  try{ const id=(window.__sbUser&&window.__sbUser.id)||''; if(id) return id.replace(/-/g,'').slice(0,8).toUpperCase(); }catch(e){}
+  try{ const id=(window.__sbUser&&window.__sbUser.id)||''; if(id) return id.replace(/-/g,'').toUpperCase(); }catch(e){}   // to'liq uid: wd_ref_claim taklif qilganni aniq topadi
   try{ let g=localStorage.getItem('wd_ref_local'); if(!g){ g=Math.random().toString(36).slice(2,10).toUpperCase(); localStorage.setItem('wd_ref_local',g); } return g; }catch(e){ return 'WORDDROP'; }
 }
+function refShort(){ return refCode().slice(0,8); }   // rasmda ko'rinadigan qisqa kod
 function shareUrl(kind){ return 'https://worddrop.uz/?ref='+refCode()+(kind==='duel'?'&duel=1':''); }
 function nm(){ return ((window.__wdName||'').trim()||'Men').slice(0,22); }
 const clamp01=v=>Math.max(0,Math.min(1,Number(v)||0));
@@ -3914,7 +3915,7 @@ async function render(kind,data,theme){
   const ty=qy+56+(l2?cs*1.05:0)+56;
   c.font=`500 34px ${FB}`; c.fillStyle=T.mute; const s2=fit(c,S.ctaSub,tw,34,500,FB,24); c.font=`500 ${s2}px ${FB}`; c.fillText(S.ctaSub,M,ty);
   c.font=`700 38px ${FB}`; c.fillStyle=T.acc; c.fillText('worddrop.uz',M,Math.max(ty+62,qy+qs-8));
-  c.font=`500 28px ${FB}`; c.fillStyle=T.mute; c.textAlign='left'; c.fillText(`Taklif kodi ${refCode()}`,M,SH-64);
+  c.font=`500 28px ${FB}`; c.fillStyle=T.mute; c.textAlign='left'; c.fillText(`Taklif kodi ${refShort()}`,M,SH-64);
   c.textAlign='right'; c.fillText('@worddrop_uz',SW-M,SH-64); c.textAlign='left';
   return cv;
 }

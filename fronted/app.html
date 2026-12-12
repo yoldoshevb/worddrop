@@ -32,6 +32,15 @@
 /* v102: splash — saqlangan qorong'i rejimni sahifa chizilishidan oldin qo'llaymiz (miltillamasin) */
 (function(){ try{ var r=localStorage.getItem('worddrop_state_v1')||''; if(/"darkMode"\s*:\s*true/.test(r)) document.documentElement.classList.add('wd-boot-dark'); }catch(e){} })();
 </script>
+<script>
+/* Taklif havolasi: app.html?ref=KOD ham eslab qolinadi (landing ham shu kalitga yozadi).
+   Hisob ulangach __wdClaimRef() kodni bazaga (wd_ref_claim) yuboradi. Birinchi kod ustun. */
+(function(){ try{
+  var q=new URLSearchParams(location.search), ref=(q.get('ref')||'').replace(/[^A-Za-z0-9_-]/g,'').slice(0,32);
+  if(!ref || localStorage.getItem('wd_ref_in')) return;
+  localStorage.setItem('wd_ref_in', JSON.stringify({code:ref, duel:q.get('duel')==='1', at:Date.now()}));
+}catch(e){} })();
+</script>
 <style>
 /* ===== SPLASH v104 — silliq motion (~3.3 s) + sintez ovoz =====
    Qoidalar (izlanishdan): harakatlanadigan har bir qism alohida HTML qatlam va faqat transform/opacity animatsiya
@@ -1094,7 +1103,7 @@ window.__wdOpenPro=openPro;
 
 </script>
 
-<script src="app.1-boshi.522ee347.js"></script>
+<script src="app.1-boshi.d573a977.js"></script>
 
 <script src="app.2-shablonlar.6052af76.js"></script>
 <script src="fr-a1-u1.v2.js"></script>
@@ -2081,11 +2090,27 @@ try{
       resolveReady('nodb'); refreshUI();
     } else { session = data.session; }
   }
+  /* Taklif kodini hisoblash: faqat haqiqiy (anonim bo'lmagan) hisobda. Anonim bo'lsa kod
+     saqlanib turadi va hisob ulanganda (SIGNED_IN / USER_UPDATED) qayta urinadi. */
+  window.__wdClaimRef = async function(){
+    if(window.__wdRefBusy) return; let raw=null;
+    try{ raw=JSON.parse(localStorage.getItem('wd_ref_in')||'null'); }catch(_){}
+    if(!raw || !raw.code) return;
+    if(Date.now()-(raw.at||0) > 30*86400000){ try{ localStorage.removeItem('wd_ref_in'); }catch(_){} return; }
+    const u=window.__sbUser; if(!u || u.is_anonymous) return;
+    window.__wdRefBusy=true;
+    try{
+      const { data, error } = await sb.rpc('wd_ref_claim', { c: raw.code });
+      if(!error && data && data.reason!=='anon' && data.reason!=='no_session'){ try{ localStorage.removeItem('wd_ref_in'); }catch(_){} }
+    }catch(e){ console.warn('[WordDrop] taklif:', e); }
+    finally{ window.__wdRefBusy=false; }
+  };
   if(session){
     if(!await checkAccess()) throw new Error('WD_BLOCKED');
     window.__sbUser = session.user;
     window.__sbStatus = 'ulandi';
     resolveReady('ok');
+    window.__wdClaimRef();
     refreshUI();
     if(window.__wdCloudRestore) window.__wdCloudRestore();     // bulutdagi progressni tiklash
     if(window.__wdSyncProfile) window.__wdSyncProfile(true);   // ilk yozuv
@@ -2132,6 +2157,7 @@ try{
     sb.auth.onAuthStateChange((event, sess)=>{
       if(!sess) return;
       window.__sbUser = sess.user;
+      if((event === 'SIGNED_IN' || event === 'USER_UPDATED') && window.__wdClaimRef) window.__wdClaimRef();
 
       if(event === 'SIGNED_IN'){
         // OAuth qaytishini local session'dan farqlash: URL'da access_token
