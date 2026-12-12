@@ -1,0 +1,828 @@
+{
+ "id": "camus-the-fall",
+ "title": "The Fall",
+ "author": "Albert Camus",
+ "year": 1956,
+ "orig_lang": "fr",
+ "edition": "study",
+ "level": "B2–C1",
+ "genres": [
+  "Ekzistensializm",
+  "Falsafa",
+  "Qissa"
+ ],
+ "sort": 11,
+ "free_chapters": 1,
+ "published": true,
+ "cover": {
+  "bg": "#FFFFFF",
+  "ink": "#0D1230",
+  "accent": "#0D1230",
+  "motif": "none",
+  "img": "/lit-covers/camus-the-fall.v1.webp"
+ },
+ "meta": {
+  "title_uz": "Qulash",
+  "orig_title": "La Chute",
+  "blurb_uz": "Amsterdamdagi «Meksiko-Siti» barida sobiq parijlik advokat Jan-Batist Klamans notanish yurtdoshi bilan suhbat boshlaydi. Olti kun davomida u o'z hayotini hikoya qiladi: bir paytlar hamma hurmat qilgan, bevalar va yetimlarni himoya qilgan «yaxshi odam» bo'lgan, toki bir oqshom bo'm-bo'sh ko'prikda ortidan kulgi eshitmaguncha. Kulgi unga yillar oldin ko'mib qo'ygan bir tunni eslatadi: ko'prikdan suvga tashlangan yosh ayolni va o'zining hech narsa qilmaganini.",
+  "why_uz": "Kamyuning eng qisqa va eng achchiq romani: butun kitob bitta odamning monologi. U vijdon, ikkiyuzlamachilik, aybdorlik va «boshqalardan yuqorida bo'lish» istagi haqida. Klamans sizga gapiradi, siz esa sekin-asta uning hikoyasida o'zingizni ko'ra boshlaysiz. B2–C1 darajadagi o'quvchi uchun so'zlashuv tilidagi boy ingliz tili, ko'plab axloqiy va huquqiy atamalar.",
+  "author_uz": "Alber Kamyu (1913–1960) — Jazoirda tug'ilgan fransuz yozuvchisi va faylasufi, «Begona», «Vabo» va «Sizif afsonasi» muallifi. 1957-yilda Nobel mukofotini olgan. «Qulash» (1956) uning so'nggi tugallangan romani: unda Kamyu absurd falsafasidan aybdorlik va hukm qilish mavzusiga o'tadi va o'z davridagi Parij ziyolilarini ham kinoya qiladi.",
+  "edition_uz": "Bu — WordDrop o'quv nashri. «Qulash» hali mualliflik huquqi bilan himoyalangan (O'zbekistonda 2030-yil oxirigacha), shuning uchun bu yerda Kamyuning asl matni emas, balki WordDrop jamoasi yozgan to'liq qayta hikoya berilgan: romanning olti kuni tartib bilan, Klamans ovozida, ingliz tilida, har bir xatboshining o'zbekcha tarjimasi, lug'at, savollar va tahlil bilan. Voqealar, qahramonlar va g'oyalar asl romanga sodiq, lekin jumlalar bizniki. Asl kitobni (fransuzcha «La Chute», 1956; inglizcha Justin O'Brien tarjimasi) kitob do'konidan yoki kutubxonadan o'qishingiz mumkin. Muqova rasmi — Vintage International nashri dizayni.",
+  "source_uz": "WordDrop o'quv nashri; asl asar: Albert Camus, La Chute (Gallimard, 1956).",
+  "warn_uz": "Romanda ko'prikdan suvga tashlangan ayol (o'z joniga qasd) voqeasi markaziy o'rin tutadi va bir necha marta eslanadi. Shuningdek, ichkilikbozlik, yengil munosabatlar, urushdagi qamoq lageri va o'lim, din haqida tanqidiy fikrlar bor. Agar bu mavzular sizga shaxsan og'ir bo'lsa, ishongan odamingiz yoki mutaxassis bilan gaplashing.",
+  "characters": [
+   {
+    "name": "Jean-Baptiste Clamence",
+    "uz": "Jan-Batist Klamans — hikoyachi, Parijning sobiq mashhur advokati, endi Amsterdamda yashaydigan o'zini «sudya-tavbachi» deb ataydigan odam"
+   },
+   {
+    "name": "The listener",
+    "uz": "Suhbatdosh — Klamans barda uchratgan parijlik yurtdosh; u hech gapirmaydi, oxirida u ham advokat ekani ma'lum bo'ladi"
+   },
+   {
+    "name": "The barman",
+    "uz": "Barmen — «Meksiko-Siti» barining kamgap, faqat gollandcha gapiradigan egasi; Klamans uni «gorilla» deb ataydi"
+   },
+   {
+    "name": "The young woman on the bridge",
+    "uz": "Ko'prikdagi yosh ayol — Pont Royal ko'prigidan Senaga tashlangan noma'lum ayol; Klamansning eng katta aybi"
+   },
+   {
+    "name": "The motorcyclist",
+    "uz": "Mototsiklchi — chorrahada Klamansni kamsitgan kichik odam; bu voqea uning hukmronlik istagini ochib beradi"
+   }
+  ],
+  "themes": [
+   {
+    "t": "Guilt",
+    "uz": "Aybdorlik — Klamansga ko'ra, hech kim aybsiz emas, faqat yaxshiroq yashiringan"
+   },
+   {
+    "t": "Judgment",
+    "uz": "Hukm qilish — har kim boshqalarni hukm qilishni va o'zi hukm qilinmaslikni istaydi"
+   },
+   {
+    "t": "Hypocrisy",
+    "uz": "Ikkiyuzlamachilik — yaxshilik ham kibr va obro' uchun qilinishi mumkin"
+   },
+   {
+    "t": "Confession",
+    "uz": "E'tirof — tavba ham boshqalar ustidan hokimiyat quroliga aylanishi mumkin"
+   },
+   {
+    "t": "Freedom",
+    "uz": "Erkinlik — og'ir yuk: o'zingni har kuni o'zing hukm qilish; ko'pchilik undan xo'jayin topib qochadi"
+   },
+   {
+    "t": "Indifference",
+    "uz": "Befarqlik — qonun bo'yicha aybsiz, lekin vijdon oldida aybdor bo'lish"
+   }
+  ]
+ },
+ "chapters": [
+  {
+   "part": null,
+   "title": "Mexico City",
+   "title_uz": "«Meksiko-Siti» bari",
+   "paras": [
+    {
+     "en": "May I offer you my help, sir? I saw that you were trying to order a drink and that our friend behind the bar was simply ignoring you. Please do not take it personally. He is a huge, silent man who speaks only Dutch, and he refuses on principle to understand any other language. If you allow me, I will translate for you. There, he has understood, and your gin is on its way. My name is Jean-Baptiste Clamence, and I am at your service. I come here almost every evening. Amsterdam has a great many bars, but this one, strangely named Mexico City, is where I do my work.",
+     "uz": "Sizga yordam bersam maylimi, janob? Ichimlik buyurmoqchi bo'lganingizni, peshtaxta ortidagi do'stimiz esa sizni shunchaki ko'rmaslikka olayotganini payqadim. Iltimos, xafa bo'lmang. U ulkan gavdali, kamgap odam, faqat gollandcha gapiradi va boshqa tilni tushunmaslikni o'ziga qoida qilib olgan. Ruxsat bersangiz, men tarjima qilaman. Mana, tushundi, jiningiz keltirilyapti. Ismim Jan-Batist Klamans, xizmatingizga tayyorman. Bu yerga deyarli har oqshom kelaman. Amsterdamda barlar juda ko'p, lekin g'alati qilib «Meksiko-Siti» deb atalgan mana shu bar — mening ish joyim."
+    },
+    {
+     "en": "Look at the barman for a moment. He has the heavy brow and the long arms of a gorilla, and he moves among his bottles like someone who has never quite trusted the human race. He dislikes people who talk too much, yet he serves them all night long. I am fond of him precisely because he does not pretend. He does not smile to please you, and he does not hide his contempt. In a world full of polite masks, a man who shows his real face is almost a work of art. Let us drink to him, and to our meeting.",
+     "uz": "Barmenga bir qarang. Uning qoshlari og'ir, qo'llari gorillanikiday uzun, butilkalar orasida esa insoniyatga hech qachon to'liq ishonmagan odamday harakat qiladi. Ko'p gapiradiganlarni yoqtirmaydi, lekin tun bo'yi aynan ularga xizmat qiladi. Men uni aynan o'zini boshqacha ko'rsatmagani uchun yaxshi ko'raman. U sizga yoqish uchun jilmaymaydi, nafratini ham yashirmaydi. Xushmuomala niqoblarga to'la dunyoda haqiqiy yuzini ko'rsatadigan odam deyarli san'at asariga teng. Keling, uning sog'lig'i uchun va tanishuvimiz uchun ichaylik."
+    },
+    {
+     "en": "You are French, I think, and from Paris, judging by your clothes and the careful way you hold your glass. We are compatriots, then, and strangers in this foggy city. You will forgive me for talking so much. I have a weakness for conversation, especially with educated people. And you seem educated: your hands are soft, your eyes are attentive, and you listen without interrupting. I would guess that you are about forty, that you live comfortably, and that you have never had to work with your hands. Am I right? Never mind; you will tell me later, if you wish.",
+     "uz": "Siz fransuz bo'lsangiz kerak, kiyimingiz va qadahni ehtiyotkorlik bilan ushlashingizga qaraganda, parijliksiz. Demak, biz yurtdoshmiz va bu tumanli shaharda ikkalamiz ham begonamiz. Ko'p gapirayotganim uchun meni kechirasiz. Suhbatga, ayniqsa o'qimishli odamlar bilan suhbatga zaifligim bor. Siz esa o'qimishli ko'rinasiz: qo'llaringiz yumshoq, ko'zlaringiz diqqatli va gapni bo'lmasdan tinglaysiz. Taxminimcha, yoshingiz qirqlarda, to'kin yashaysiz va hech qachon qo'l mehnati bilan shug'ullanmagansiz. To'g'ri topdimmi? Mayli, xohlasangiz, keyinroq aytarsiz."
+    },
+    {
+     "en": "As for me, I am a judge-penitent. No, do not laugh; it is a real profession, although you will not find it in any official list. I will explain it to you another day, because it needs time and a certain amount of trust. For now it is enough to say that I was once a lawyer in Paris, and a rather famous one. I left that life behind, and I came here, to the edge of Europe, where the sea and the land are always arguing about who owns the ground. It suits me. A man who has fallen should live in a place where everything is slightly underwater.",
+     "uz": "Menga kelsak, men sudya-tavbachiman. Yo'q, kulmang, bu haqiqiy kasb, garchi uni hech bir rasmiy ro'yxatda topa olmasangiz ham. Buni sizga boshqa kuni tushuntiraman, chunki buning uchun vaqt va ma'lum darajada ishonch kerak. Hozircha shuni aytish kifoya: bir paytlar Parijda advokat bo'lganman, yana ancha mashhur advokat. O'sha hayotni ortda qoldirib, bu yerga, Yevropaning chekkasiga keldim, bu yerda dengiz bilan quruqlik yer kimniki ekanini doim talashadi. Bu menga mos keladi. Yiqilgan odam hamma narsa biroz suv ostida bo'lgan joyda yashashi kerak."
+    },
+    {
+     "en": "Have you looked at the canals of Amsterdam? They are arranged in rings, one inside the other, like the circles that old poets imagined in hell. The outer rings are full of light, shops and busy people. The further you go towards the centre, the darker and quieter it becomes. This bar stands in one of the inner circles. We are, so to speak, close to the bottom. And yet the people here are kind, clean and orderly. They ride their bicycles, they grow tulips, they count their money. They seem to live in a dream of peace, while the fog hides everything that is not peaceful.",
+     "uz": "Amsterdam kanallariga e'tibor berdingizmi? Ular bir-birining ichida halqa-halqa joylashgan, xuddi qadimgi shoirlar do'zaxda tasavvur qilgan doiralar kabi. Tashqi halqalar yorug'lik, do'konlar va shoshilayotgan odamlarga to'la. Markazga qancha yaqinlashsangiz, shuncha qorong'i va jimjit bo'lib boradi. Bu bar ichki doiralardan birida joylashgan. Ta'bir joiz bo'lsa, biz tubga yaqinmiz. Shunga qaramay, bu yerdagi odamlar mehribon, ozoda va tartibli. Ular velosiped haydaydi, lola o'stiradi, pullarini sanaydi. Go'yo tinchlik tushida yashayotganday, tuman esa tinch bo'lmagan hamma narsani yashirib turadi."
+    },
+    {
+     "en": "Of course, this city has also seen terrible things. Not far from here, during the war, families were taken from their homes and never came back. Their houses are still standing, and other people live in them now. I think about that sometimes when I walk along the water at night. A city can be clean and still remember a crime. A man can be polite and still carry one inside him. But I am becoming gloomy, and gloom is bad for business. Another gin? The barman will bring it if I ask him nicely, which means if I ask him in Dutch.",
+     "uz": "Albatta, bu shahar dahshatli voqealarni ham ko'rgan. Bu yerdan uncha uzoq bo'lmagan joyda, urush yillarida oilalar uylaridan olib ketilgan va qaytib kelmagan. Ularning uylari hamon turibdi, endi u yerda boshqalar yashaydi. Kechasi suv bo'yida yurganimda ba'zan shu haqda o'ylayman. Shahar toza bo'lishi va baribir jinoyatni eslab yurishi mumkin. Odam xushmuomala bo'lishi va baribir ichida jinoyat ko'tarib yurishi mumkin. Lekin men g'amgin bo'lib ketyapman, g'amginlik esa ishga zarar. Yana jin ichasizmi? Iltimos bilan so'rasam, ya'ni gollandcha so'rasam, barmen olib keladi."
+    },
+    {
+     "en": "You know, I have noticed something about our fellow men. Each of us needs to feel above someone. We look for a person to judge, a servant to command, or at least a dog that obeys. People who have nothing else to rule over will rule over their wives or their children. Even the poorest beggar keeps a few others below him in his mind. This is not a crime; it is simply how we are made. But it explains a great deal, as you will see. I myself have spent my life climbing to places from which I could look down. That habit, I believe, is the key to my story.",
+     "uz": "Bilasizmi, men odamlar haqida bir narsani payqaganman. Har birimizga kimdandir yuqorida ekanimizni his qilish kerak. Biz hukm qiladigan odam, buyruq beradigan xizmatkor yoki hech bo'lmasa gapimizga kiradigan it qidiramiz. Boshqa hech narsaga hukmronlik qilolmaydigan odamlar xotini yoki bolalari ustidan hukmronlik qiladi. Hatto eng kambag'al tilanchi ham xayolida o'zidan pastda yana bir nechta odamni saqlab turadi. Bu jinoyat emas, biz shunchaki shunday yaralganmiz. Lekin bu ko'p narsani tushuntiradi, o'zingiz ko'rasiz. Men ham butun umrim davomida pastga qarab turish mumkin bo'lgan joylarga ko'tarilish bilan o'tdim. Menimcha, mening hikoyamning kaliti aynan shu odatda."
+    },
+    {
+     "en": "But it is late, and you have been patient with me. Allow me to walk you back to your hotel. The streets are confusing for a visitor, and the fog makes every canal look like the last one you crossed. No, it is no trouble at all; I enjoy walking at night. There is only one thing I will not do. When we come to the bridge, I will leave you there. I made a promise to myself, some time ago, never to cross a bridge at night. Do not ask me why, not yet. Let us say that bridges and I had a disagreement once, and I have never forgotten it.",
+     "uz": "Lekin kech bo'lib qoldi, siz esa menga sabr bilan quloq soldingiz. Ruxsat bering, sizni mehmonxonangizgacha kuzatib qo'yay. Ko'chalar mehmon uchun chalkash, tuman esa har bir kanalni hozirgina o'tganingizga o'xshatib qo'yadi. Yo'q, aslo malol kelmaydi, kechasi yurishni yaxshi ko'raman. Faqat bitta narsani qilmayman. Ko'prikka yetganimizda sizni o'sha yerda qoldiraman. Ancha oldin o'zimga kechasi hech qachon ko'prikdan o'tmaslikka va'da berganman. Nega deb so'ramang, hozircha so'ramang. Aytaylik, bir paytlar ko'priklar bilan oramizda kelishmovchilik bo'lgan va men uni hech qachon unutmaganman."
+    },
+    {
+     "en": "Here is your bridge, and on the other side, your hotel, with its warm lights. Goodnight, sir. If you are still in Amsterdam tomorrow, you will find me at Mexico City at about the same hour. I will tell you more about my former life, the life of a happy man. Yes, I was happy once, and admired, and I thought I deserved it. Do not let the fog frighten you. It is only water pretending to be air. In this country everything pretends a little, except our gorilla. Goodnight, dear compatriot.",
+     "uz": "Mana ko'prigingiz, narigi tomonda esa iliq chiroqlari bilan mehmonxonangiz. Xayrli tun, janob. Agar ertaga ham Amsterdamda bo'lsangiz, meni taxminan shu soatda «Meksiko-Siti»da topasiz. Sizga sobiq hayotim, baxtli odamning hayoti haqida ko'proq aytib beraman. Ha, men bir paytlar baxtli edim, hamma meni hurmat qilardi va men bunga loyiq deb o'ylardim. Tuman sizni qo'rqitmasin. U shunchaki havo bo'lib ko'rinayotgan suv, xolos. Bu mamlakatda hamma narsa biroz o'zini boshqacha ko'rsatadi, gorillamizdan tashqari. Xayrli tun, aziz yurtdoshim."
+    }
+   ],
+   "gloss": [
+    {
+     "t": "compatriot",
+     "uz": "yurtdosh, vatandosh",
+     "ex": "We are compatriots, then, and strangers in this foggy city."
+    },
+    {
+     "t": "on principle",
+     "uz": "qoida sifatida, prinsip bo'yicha",
+     "ex": "He refuses on principle to understand any other language."
+    },
+    {
+     "t": "contempt",
+     "uz": "nafrat, mensimaslik",
+     "ex": "He does not hide his contempt."
+    },
+    {
+     "t": "judge-penitent",
+     "uz": "sudya-tavbachi (Klamansning o'zi o'ylab topgan «kasb»)",
+     "ex": "As for me, I am a judge-penitent."
+    },
+    {
+     "t": "gloomy",
+     "uz": "g'amgin, ma'yus",
+     "ex": "But I am becoming gloomy, and gloom is bad for business."
+    },
+    {
+     "t": "look down",
+     "uz": "pastga qaramoq; mensimay qaramoq",
+     "ex": "I myself have spent my life climbing to places from which I could look down."
+    },
+    {
+     "t": "fond of",
+     "uz": "yaxshi ko'rmoq, mehr qo'ymoq",
+     "ex": "I am fond of him precisely because he does not pretend."
+    },
+    {
+     "t": "pretend",
+     "uz": "o'zini ... qilib ko'rsatmoq",
+     "ex": "In this country everything pretends a little."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "Why does Clamence offer to help the visitor at the bar?",
+     "o": [
+      "The visitor is his old friend",
+      "The barman speaks only Dutch and ignores the visitor",
+      "The visitor has lost his wallet",
+      "Clamence works at the bar"
+     ],
+     "a": 1,
+     "why_uz": "Barmen faqat gollandcha gapiradi va boshqa tilni tushunmaslikka qasddan harakat qiladi, shuning uchun Klamans tarjimon bo'lishni taklif qiladi."
+    },
+    {
+     "q": "What does Clamence compare the canals of Amsterdam to?",
+     "o": [
+      "The rings of a tree",
+      "The circles of hell imagined by old poets",
+      "A spider's web",
+      "The lines on a map of Paris"
+     ],
+     "a": 1,
+     "why_uz": "Kanallar halqa-halqa joylashgan, markazga yaqinlashgan sari qorong'ilashadi, xuddi do'zax doiralari kabi. Klamans «biz tubga yaqinmiz» deydi."
+    },
+    {
+     "q": "What will Clamence not do at night?",
+     "o": [
+      "Drink gin",
+      "Speak Dutch",
+      "Cross a bridge",
+      "Walk alone"
+     ],
+     "a": 2,
+     "why_uz": "U o'ziga kechasi ko'prikdan o'tmaslikka va'da bergan. Sababini hali aytmaydi, keyingi boblarda bu sir ochiladi."
+    }
+   ],
+   "recap_uz": "Amsterdamdagi «Meksiko-Siti» barida Jan-Batist Klamans parijlik bir yurtdoshi bilan tanishadi va gollandcha gapiradigan barmenga tarjimonlik qiladi. U o'zini «sudya-tavbachi» deb tanishtiradi, bir paytlar Parijda mashhur advokat bo'lganini aytadi, Amsterdam kanallarini do'zax doiralariga o'xshatadi va mehmonni mehmonxonasigacha kuzatib qo'yadi, lekin kechasi ko'prikdan o'tmaydi.",
+   "note_uz": "«Qulash» — bitta ovozdan iborat roman: butun kitob davomida faqat Klamans gapiradi, suhbatdoshning javoblarini esa uning gaplaridan taxmin qilamiz. Birinchi kunning o'zidayoq asosiy belgilar paydo bo'ladi: niqob va haqiqiy yuz, «yuqorida bo'lish» istagi, do'zax doiralari va kechasi ko'prikdan o'tmaslik sirli va'dasi. Klamansning xushmuomalaligiga ishonmang: u har bir so'zini ma'lum maqsad bilan aytayotgan advokat."
+  },
+  {
+   "part": null,
+   "title": "The Lawyer of Noble Causes",
+   "title_uz": "Ezgu ishlar advokati",
+   "paras": [
+    {
+     "en": "Good evening, dear compatriot. I am glad you came back; I was afraid that the fog had swallowed you. Sit down, the gorilla already knows what you drink. Yesterday I promised to tell you about my life in Paris. Let me begin with a confession that will sound like boasting: I was a very good man. Or rather, I was a man whom everyone considered good, and I agreed with everyone. For many years I lived without the smallest doubt about my own excellence. You may smile, but I assure you it was a pleasant way to live.",
+     "uz": "Xayrli oqshom, aziz yurtdoshim. Qaytib kelganingizdan xursandman, tuman sizni yutib yubordi deb qo'rqqan edim. O'tiring, gorilla nima ichishingizni allaqachon biladi. Kecha sizga Parijdagi hayotim haqida aytib berishga va'da bergan edim. Maqtanchoqlikday eshitiladigan bir e'tirof bilan boshlay: men juda yaxshi odam edim. Aniqrog'i, hamma meni yaxshi odam deb hisoblardi, men ham hammaga qo'shilardim. Ko'p yillar davomida o'z a'loligimga zarracha shubha qilmay yashadim. Jilmayishingiz mumkin, lekin ishontirib aytamanki, bu yoqimli hayot edi."
+    },
+    {
+     "en": "I was a lawyer, and I specialised in what people call noble causes. I defended widows and orphans, the poor, the weak, those who had been treated unfairly by the powerful. I never took money from a client who could not afford it. I never accepted a bribe, and I never flattered a judge. In court I spoke with passion, and I often won, because I truly believed that I was on the side of justice. Imagine the comfort of that position: every day I stood on the right side, and every day I was paid in gratitude as well as in money.",
+     "uz": "Men advokat edim va odamlar «ezgu ishlar» deb ataydigan ishlarga ixtisoslashgan edim. Bevalar va yetimlarni, kambag'allarni, zaiflarni, kuchlilar tomonidan nohaq xo'rlanganlarni himoya qilardim. To'lashga qurbi yetmaydigan mijozdan hech qachon pul olmaganman. Hech qachon pora olmaganman, hech bir sudyaga xushomad qilmaganman. Sudda ehtiros bilan gapirardim va ko'pincha yutardim, chunki adolat tomonida turganimga chin dildan ishonardim. Bu holatning qanchalik qulay ekanini tasavvur qiling: har kuni haq tomonda turardim va har kuni menga pul bilan birga minnatdorchilik bilan ham haq to'lashardi."
+    },
+    {
+     "en": "Outside the courtroom I was the same. I helped blind people across the street. I gave up my seat on the bus, I carried heavy bags for old ladies, I gave money to beggars with a light and generous hand. If a stranger asked me for directions, I walked with him to the right corner. I enjoyed these small kindnesses enormously. Each one gave me a little warm feeling, like a coin dropping into a box. I did not notice at the time that the box was mine, and that I was collecting.",
+     "uz": "Sud zalidan tashqarida ham xuddi shunday edim. Ko'zi ojizlarni ko'chadan o'tkazib qo'yardim. Avtobusda joyimni bo'shatib berardim, keksa ayollarning og'ir sumkalarini ko'tarib qo'yardim, tilanchilarga yengil va saxiy qo'l bilan pul berardim. Notanish odam yo'l so'rasa, uni to'g'ri burchakkacha kuzatib borardim. Bu kichik yaxshiliklardan behad zavqlanardim. Ularning har biri menga xuddi qutichaga tanga tushganday iliq bir tuyg'u berardi. O'shanda bu quticha o'zimniki ekanini va men yig'ib borayotganimni payqamagan edim."
+    },
+    {
+     "en": "I was also courteous, in a way that people admired. I knew how to listen, how to praise without seeming to praise, how to lower my voice at the right moment. I was good at sports, I danced well, I read the right books, and women found me attractive. My health was excellent and my mind was quick. In short, life had given me everything, and I accepted it as my natural due. When something went well, I thought it was because I deserved it. When something went badly, I thought it was an accident that had nothing to do with me.",
+     "uz": "Men odamlar qoyil qoladigan darajada xushmuomala ham edim. Tinglashni, maqtayotganday ko'rinmay maqtashni, kerakli paytda ovozimni pasaytirishni bilardim. Sportda yaxshi edim, chiroyli raqs tushardim, «to'g'ri» kitoblarni o'qirdim, ayollar meni jozibali deb bilishardi. Sog'lig'im a'lo, fikrim tez edi. Qisqasi, hayot menga hamma narsani bergan edi, men esa buni o'zimga tegishli haq deb qabul qilardim. Biror ish yaxshi chiqsa, bunga loyiq bo'lganim uchun deb o'ylardim. Yomon chiqsa, buni menga hech qanday aloqasi yo'q tasodif deb hisoblardim."
+    },
+    {
+     "en": "There is one detail that will help you understand me. I have always loved heights. I felt at ease only above other people. On a ship I preferred the upper deck; in the mountains I liked the highest peaks; in a theatre I was happiest in a box above the crowd. I avoided basements, the underground, and low, narrow streets. Up there I could breathe. Up there I could look down on the little ants of humanity with kindness, the way a god looks at his creatures. My profession gave me the same pleasure: a lawyer stands above the accused and above the judge, because he speaks for virtue itself.",
+     "uz": "Meni tushunishingizga yordam beradigan bir tafsilot bor. Men doim balandlikni yaxshi ko'rganman. O'zimni faqat boshqalardan yuqorida bo'lganimda erkin his qilardim. Kemada yuqori palubani afzal ko'rardim, tog'da eng baland cho'qqilarni yoqtirardim, teatrda olomondan yuqoridagi lojada eng baxtli bo'lardim. Yerto'lalardan, metrodan, past va tor ko'chalardan qochardim. U yerda, yuqorida nafas ola olardim. U yerdan insoniyatning kichkina chumolilariga xuddi xudo o'z maxluqlariga qaraganday mehr bilan pastga qarardim. Kasbim ham menga xuddi shu zavqni berardi: advokat ayblanuvchidan ham, sudyadan ham yuqorida turadi, chunki u fazilatning o'zi nomidan gapiradi."
+    },
+    {
+     "en": "Notice that I never had to judge anyone myself. The judge judged, the accused was judged, and I simply defended. I was free from the burden of condemning. I could feel morally superior without paying the price of punishing. It was the perfect position for a man who wanted to be admired. People thanked me, the newspapers praised me, and my colleagues respected me, sometimes a little bitterly. I lived, you might say, in a garden of my own virtues, and every flower in it turned towards me.",
+     "uz": "E'tibor bering, men hech qachon o'zim birovni hukm qilishga majbur bo'lmaganman. Sudya hukm qilardi, ayblanuvchi hukm qilinardi, men esa shunchaki himoya qilardim. Ayblash yukidan ozod edim. Jazolash bahosini to'lamay turib, o'zimni axloqan ustun his qila olardim. Bu hayratga sazovor bo'lishni istagan odam uchun ideal o'rin edi. Odamlar menga rahmat aytardi, gazetalar maqtardi, hamkasblarim esa ba'zan biroz achchiq bo'lsa ham hurmat qilardi. Aytish mumkinki, men o'z fazilatlarim bog'ida yashardim va undagi har bir gul menga qarab o'girilgan edi."
+    },
+    {
+     "en": "Then, one autumn evening, everything began to change. I had had a wonderful day. In the afternoon I had won a difficult case, and in the evening I had dined with friends who praised me. I was walking home along the river, and I stopped on the Pont des Arts, the footbridge in the centre of Paris. It was nearly empty. I lit a cigarette and looked at the dark water and the lights of the city. I felt powerful, complete, at peace with myself. I remember thinking that the whole world was in harmony with me.",
+     "uz": "Keyin, bir kuz oqshomida hammasi o'zgara boshladi. Ajoyib kun o'tkazgan edim. Tushdan keyin qiyin bir ishni yutgan edim, kechqurun esa meni maqtagan do'stlarim bilan kechki ovqat qilgan edim. Daryo bo'ylab uyga qaytayotgan edim va Parij markazidagi piyodalar ko'prigi — Pont des Arts ustida to'xtadim. U deyarli bo'm-bo'sh edi. Sigaret tutatib, qora suvga va shahar chiroqlariga qaradim. O'zimni qudratli, mukammal va o'zim bilan murosada his qildim. Butun dunyo men bilan uyg'un, deb o'ylaganimni eslayman."
+    },
+    {
+     "en": "And at that moment I heard a laugh behind me. It was not loud. It was a quiet, natural, almost friendly laugh, and yet it went straight through me. I turned round quickly. There was nobody on the bridge. I went to the railing and looked down at the water: no boat, no swimmer, nothing. I looked along the quays: empty. The laugh seemed to move away, down the river, and then it was gone. My heart was beating fast. I stood there for a long time, holding my cigarette, which had gone out.",
+     "uz": "Aynan o'sha paytda ortimdan kulgi eshitdim. U baland emas edi. Sokin, tabiiy, deyarli do'stona kulgi edi, shunga qaramay u meni teshib o'tdi. Tezda ortimga o'girildim. Ko'prikda hech kim yo'q edi. Panjaraga borib suvga qaradim: na qayiq, na suzuvchi, hech narsa. Sohil bo'ylab qaradim: bo'm-bo'sh. Kulgi daryo bo'ylab uzoqlashayotganday tuyuldi, keyin g'oyib bo'ldi. Yuragim tez urayotgan edi. O'chib qolgan sigaretimni ushlab, o'sha yerda uzoq turdim."
+    },
+    {
+     "en": "I went home, and in the bathroom I looked at myself in the mirror. I was smiling, as usual, but the smile seemed doubled, as if a second face behind my face were smiling at me. I told myself that I was tired, that I had drunk a little too much, that some joker had been hiding under the bridge. I went to bed and slept badly. The next day I had almost forgotten it. Almost. You see, that laugh had found a small door inside me that I did not know existed, and it had left the door open.",
+     "uz": "Uyga qaytdim va hammomda ko'zguga qaradim. Odatdagiday jilmayib turardim, lekin jilmayishim ikkilanganday, go'yo yuzim ortidagi ikkinchi bir yuz menga jilmayayotganday edi. O'zimga charchaganimni, biroz ko'proq ichib qo'yganimni, ko'prik tagida qandaydir hazilkash yashiringan bo'lsa kerakligini aytdim. Yotdim va yomon uxladim. Ertasi kuni bu voqeani deyarli unutdim. Deyarli. Ko'ryapsizmi, o'sha kulgi ichimda borligini bilmagan kichik bir eshikni topgan va uni ochiq qoldirgan edi."
+    },
+    {
+     "en": "But here we are, it is late again, and the gorilla is wiping the bar with that patient hatred of his. I have talked for hours about myself. That is the danger of meeting a good listener: one begins to feel important. Tomorrow, if you like, I will tell you what that laugh made me remember. It is not a pleasant story, and I will not tell it all at once. A confession, like a good meal, should be served in several courses. Goodnight, my friend. Mind the bridge.",
+     "uz": "Mana, yana kech bo'ldi, gorilla esa o'ziga xos sabrli nafrati bilan peshtaxtani artyapti. Soatlab o'zim haqimda gapirdim. Yaxshi tinglovchi bilan uchrashishning xavfi shunda: odam o'zini muhim his qila boshlaydi. Ertaga, xohlasangiz, o'sha kulgi menga nimalarni eslatganini aytib beraman. Bu yoqimli hikoya emas va men uni birdaniga aytmayman. E'tirof ham yaxshi taom kabi bir necha bosqichda tortilishi kerak. Xayrli tun, do'stim. Ko'prikdan ehtiyot bo'ling."
+    }
+   ],
+   "gloss": [
+    {
+     "t": "noble causes",
+     "uz": "ezgu ishlar (adolatli, oliyjanob maqsadlar)",
+     "ex": "I specialised in what people call noble causes."
+    },
+    {
+     "t": "bribe",
+     "uz": "pora",
+     "ex": "I never accepted a bribe, and I never flattered a judge."
+    },
+    {
+     "t": "flatter",
+     "uz": "xushomad qilmoq",
+     "ex": "I never accepted a bribe, and I never flattered a judge."
+    },
+    {
+     "t": "courteous",
+     "uz": "xushmuomala, odobli",
+     "ex": "I was also courteous, in a way that people admired."
+    },
+    {
+     "t": "due",
+     "uz": "tegishli haq",
+     "ex": "I accepted it as my natural due."
+    },
+    {
+     "t": "superior",
+     "uz": "ustun, yuqori",
+     "ex": "I could feel morally superior without paying the price of punishing."
+    },
+    {
+     "t": "railing",
+     "uz": "panjara",
+     "ex": "I went to the railing and looked down at the water."
+    },
+    {
+     "t": "quay",
+     "uz": "sohil, qirg'oq yo'lagi",
+     "ex": "I looked along the quays: empty."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "What kind of cases did Clamence take as a lawyer?",
+     "o": [
+      "Cases for rich companies",
+      "Noble causes: widows, orphans and the poor",
+      "Only criminal cases for murderers",
+      "Divorce cases"
+     ],
+     "a": 1,
+     "why_uz": "U «ezgu ishlar»ga ixtisoslashgan: bevalar, yetimlar, kambag'allar va nohaq xo'rlanganlarni himoya qilgan."
+    },
+    {
+     "q": "Why did Clamence love heights?",
+     "o": [
+      "He was a mountain guide",
+      "He felt at ease only when he was above other people",
+      "He was afraid of water",
+      "The view helped him write speeches"
+     ],
+     "a": 1,
+     "why_uz": "U o'zini faqat boshqalardan yuqorida bo'lganda erkin his qilardi. Bu jismoniy odat uning ichki g'ururining ramzi."
+    },
+    {
+     "q": "What happened on the Pont des Arts?",
+     "o": [
+      "He saved a drowning man",
+      "He met his future wife",
+      "He heard a laugh behind him, but nobody was there",
+      "He lost an important case"
+     ],
+     "a": 2,
+     "why_uz": "Eng baxtli paytida u ortidan kulgi eshitadi, lekin ko'prikda ham, suvda ham hech kim yo'q edi. Shu kulgi uning qulashining boshlanishi bo'ladi."
+    }
+   ],
+   "recap_uz": "Klamans Parijdagi sobiq hayotini hikoya qiladi: u kambag'al va zaiflarni himoya qiladigan, pora olmaydigan, ko'chada ko'zi ojizlarga yordam beradigan, hamma hurmat qiladigan advokat edi. U balandlikni, boshqalardan yuqorida bo'lishni sevardi. Bir kuz oqshomi Pont des Arts ko'prigida u ortidan kulgi eshitadi, lekin hech kim yo'q edi. Uyda ko'zguda o'z jilmayishi unga ikkilanganday tuyuladi.",
+   "note_uz": "Bu bobda Klamans o'zini maqtayotganday ko'rinadi, aslida esa o'z ustidan sud o'tkazmoqda. Uning yaxshiliklari chin bo'lgan, lekin har biri «qutichaga tushgan tanga» edi: u boshqalarga emas, o'z obro'siga xizmat qilardi. Kulgi — tashqaridan kelgan ovozmi yoki vijdonning ovozimi? Kamyu javob bermaydi. Muhimi shuki, kulgidan keyin Klamans o'ziga avvalgidek qaray olmaydi."
+  },
+  {
+   "part": null,
+   "title": "What the Laugh Remembered",
+   "title_uz": "Kulgi eslatgan narsalar",
+   "paras": [
+    {
+     "en": "You are punctual, I see. That is a good sign in a listener, and a rare one. Tonight I must tell you what happened after the laugh on the bridge. At first, nothing. I went to court, I defended my widows, I dined with my friends. But something had changed in the way I saw myself. It was as if a light had been switched on in a room I had always kept dark. Little by little, memories began to come back, and they were not the memories of a good man.",
+     "uz": "Ko'ryapmanki, siz vaqtga aniq odamsiz. Bu tinglovchida yaxshi belgi, yana kamdan-kam uchraydigan belgi. Bugun sizga ko'prikdagi kulgidan keyin nima bo'lganini aytib berishim kerak. Avvaliga hech narsa. Sudga borardim, bevalarimni himoya qilardim, do'stlarim bilan ovqatlanardim. Lekin o'zimga qarashimda nimadir o'zgargan edi. Go'yo doim qorong'i saqlagan xonamda chiroq yoqib qo'yilganday edi. Asta-sekin xotiralar qayta boshladi va ular yaxshi odamning xotiralari emas edi."
+    },
+    {
+     "en": "The first was a small, ridiculous incident. One day, some time before the bridge, I was driving in Paris and stopped at a red light. When it turned green, the motorcycle in front of me did not move. Its rider, a thin little man in glasses, was trying to start the engine, which kept dying. I asked him politely to move aside. He refused and told me, in very rude words, what I could do with my politeness. I got out of my car, ready to teach him a lesson.",
+     "uz": "Birinchisi kichik, kulgili voqea edi. Bir kuni, ko'prikdagi voqeadan ancha oldin, Parijda mashina haydab ketayotib qizil chiroqda to'xtadim. Chiroq yashil bo'lganda oldimdagi mototsikl qo'zg'almadi. Uning haydovchisi, ko'zoynakli, ozg'in kichkina odam, tez-tez o'chib qolayotgan dvigatelni yoqishga urinayotgan edi. Men undan xushmuomalalik bilan chetga chiqishni so'radim. U rad etdi va juda qo'pol so'zlar bilan xushmuomalaligimni nima qilishim mumkinligini aytdi. Men mashinamdan tushdim, unga bir saboq bermoqchi edim."
+    },
+    {
+     "en": "At that moment a stranger stepped out of the crowd, told me to leave the poor man alone, and hit me on the ear. I was so surprised that I did nothing. The motorcycle started at last and drove away. The cars behind me were sounding their horns. I got back into my car, humiliated, and drove off without striking back. For days afterwards I imagined what I should have done: a quick, perfect blow, the stranger on the ground, the crowd applauding. I won that fight a hundred times in my head.",
+     "uz": "Shu payt olomon ichidan bir notanish odam chiqdi, menga bechora odamni tinch qo'yishni aytdi va qulog'imga urdi. Shunchalik hayron qoldimki, hech narsa qilmadim. Nihoyat mototsikl o't oldi va jo'nab ketdi. Ortimdagi mashinalar signal chalayotgan edi. Kamsitilgan holda mashinamga o'tirdim va javob qaytarmay jo'nab ketdim. Keyin bir necha kun davomida nima qilishim kerak bo'lganini tasavvur qildim: tez, benuqson zarba, yerda yotgan notanish odam, qarsak chalayotgan olomon. Bu jangni xayolimda yuz marta yutdim."
+    },
+    {
+     "en": "Why did such a small event hurt me so much? Because it showed me what I really wanted. I did not want justice for the man on the motorcycle; I wanted to win. I wanted to be the strongest, the one who gives orders and is obeyed. All my kindness, all my noble causes, had been a way of standing above others. When someone refused to let me stand above him, I was ready for violence. That is not a pleasant discovery to make at forty.",
+     "uz": "Nega bunday kichik voqea meni shunchalik og'ritdi? Chunki u menga aslida nimani xohlashimni ko'rsatdi. Men mototsikldagi odam uchun adolat istamagan edim, men g'alaba qozonishni istagan edim. Eng kuchli bo'lishni, buyruq beradigan va gapiga kiriladigan odam bo'lishni istardim. Barcha mehribonligim, barcha ezgu ishlarim boshqalardan yuqorida turishning bir usuli bo'lgan ekan. Kimdir menga o'zidan yuqorida turishga yo'l qo'ymaganida, zo'ravonlikka tayyor bo'lib chiqdim. Qirq yoshda bunday kashfiyot qilish yoqimli emas."
+    },
+    {
+     "en": "Then I remembered women. I had loved many, or at least I had told many that I loved them. In truth I loved being loved. I enjoyed the conquest, the moment when a woman finally gave in, and then I grew bored. I broke promises without thinking. Once, a woman I had left spoke about me to others with a little mockery. I could not bear it. I went back to her, won her again, and when she was completely mine, I humiliated her and left her for good. My vanity was satisfied. Hers was destroyed.",
+     "uz": "Keyin ayollarni esladim. Ko'plarini sevgan edim yoki hech bo'lmasa ko'plariga sevaman degan edim. Aslida men sevilishni sevardim. Zabt etishdan, ayol nihoyat taslim bo'lgan lahzadan zavqlanardim, keyin esa zerikib qolardim. Va'dalarimni o'ylamay buzardim. Bir marta men tashlab ketgan ayol boshqalarga men haqimda biroz masxara bilan gapiribdi. Men bunga chiday olmadim. Uning oldiga qaytdim, uni yana o'zimga og'dirdim va u butunlay meniki bo'lganda uni kamsitib, butunlay tashlab ketdim. Kibrim qondi. Uning qadr-qimmati esa toptaldi."
+    },
+    {
+     "en": "I also remembered my friends, and how I listened to their troubles while thinking about my own reflection in the window. I remembered funerals where I felt sincere sorrow, and yet admired the dignity of my own sorrow. I remembered the pleasure of forgiving people, which is a very elegant way of reminding them that they were wrong. Everywhere I looked in my past, I found the same man: charming, generous, and always, secretly, admiring himself.",
+     "uz": "Do'stlarimni ham esladim: ularning dardini tinglayotib, derazadagi o'z aksim haqida o'ylaganimni. Chin dildan qayg'urgan dafn marosimlarini, lekin shu bilan birga o'z qayg'umning salobatiga qoyil qolganimni esladim. Odamlarni kechirishdan olgan zavqimni esladim, bu esa ularga xato qilganini eslatishning juda nafis usulidir. O'tmishimning qayeriga qaramay, o'sha bir odamni topardim: maftunkor, saxiy va doim, yashirincha, o'ziga qoyil qolib yurgan."
+    },
+    {
+     "en": "But all of this was only the beginning. There was one memory I had buried more deeply than the others, and now I must tell it to you. Two or three years before the evening of the laugh, on a November night, I was walking home across the Pont Royal, another bridge over the Seine. It was past midnight, it was raining a little, and the streets were empty. On the bridge I passed a young woman in a dark dress. She was leaning over the railing, looking at the river. I saw the back of her neck, slim and pale under her hair. I hesitated for a second, and then I walked on.",
+     "uz": "Lekin bularning hammasi faqat boshlanish edi. Boshqalaridan ham chuqurroq ko'mib qo'ygan bir xotiram bor edi, endi uni sizga aytib berishim kerak. Kulgi oqshomidan ikki-uch yil oldin, noyabr kechasi men Sena ustidagi boshqa bir ko'prik — Pont Royal orqali uyga qaytayotgan edim. Yarim tundan o'tgan, biroz yomg'ir yog'ayotgan, ko'chalar bo'm-bo'sh edi. Ko'prikda qora ko'ylakdagi yosh ayolning yonidan o'tdim. U panjaraga engashib, daryoga qarab turardi. Sochlari ostidagi ingichka va oqish bo'ynini ko'rdim. Bir soniya ikkilandim, keyin yo'limda davom etdim."
+    },
+    {
+     "en": "I had gone perhaps fifty metres when I heard the sound of a body hitting the water. It was not loud, but in the silence of the night it was very clear. I stopped. I did not turn round. A moment later I heard a cry, several times, moving down the river, and then it stopped. The silence that followed seemed endless. I wanted to run, and I did not move. I told myself that it was too late, that the water was too cold, that I was too far away. I was trembling, from the cold, I thought.",
+     "uz": "Taxminan ellik metr yurgan edim, suvga tana tushgan ovozni eshitdim. U baland emas edi, lekin tunning jimjitligida juda aniq eshitildi. To'xtadim. Ortimga o'girilmadim. Bir lahzadan keyin daryo bo'ylab pastga ketayotgan qichqiriqni bir necha marta eshitdim, keyin u tindi. Undan keyingi sukunat cheksizday tuyuldi. Yugurgim keldi, lekin qimirlamadim. O'zimga kech bo'lganini, suv juda sovuqligini, juda uzoqdaligimni aytdim. Qaltirayotgan edim, sovuqdan, deb o'yladim."
+    },
+    {
+     "en": "Then I walked home slowly. I told no one. The next day, and the days after, I did not read the newspapers. I did not want to know who she was, or whether anyone had found her. I simply went on with my life, my noble causes, my admired kindness. And the strange thing is that I truly forgot. The memory sank to the bottom of my mind, like a stone in the river, and the surface became smooth again. It stayed there for years, until a laugh on another bridge made the water move.",
+     "uz": "Keyin sekin uyga yurdim. Hech kimga aytmadim. Ertasi kuni ham, undan keyingi kunlarda ham gazeta o'qimadim. Uning kimligini yoki uni kimdir topgan-topmaganini bilishni istamadim. Shunchaki hayotimni, ezgu ishlarimni, hamma qoyil qoladigan mehribonligimni davom ettirdim. G'alati joyi shundaki, men haqiqatan ham unutdim. Xotira daryodagi tosh kabi ongimning tubiga cho'kdi, sirt yana silliq bo'lib qoldi. U yerda yillar davomida yotdi, toki boshqa bir ko'prikdagi kulgi suvni qo'zg'atmaguncha."
+    },
+    {
+     "en": "Now you understand why I do not cross bridges at night. Do not look at me like that; I am not asking for your pity, and I am certainly not asking for your forgiveness. I am only telling you the facts, as a good lawyer should. Tomorrow is Sunday. If the weather is fine, would you come with me to the island of Marken? It is a short trip, and the sea there is the colour of the sky. It is a good landscape for the rest of my story.",
+     "uz": "Endi nega kechasi ko'priklardan o'tmasligimni tushundingiz. Menga bunday qaramang, men sizdan na rahm-shafqat so'rayapman, na kechirim. Men shunchaki yaxshi advokat qilishi kerakdek dalillarni aytib beryapman. Ertaga yakshanba. Havo yaxshi bo'lsa, men bilan Marken oroliga borasizmi? Bu qisqa safar, u yerdagi dengiz osmon rangida. Hikoyamning davomi uchun yaxshi manzara."
+    }
+   ],
+   "gloss": [
+    {
+     "t": "punctual",
+     "uz": "vaqtga aniq, kechikmaydigan",
+     "ex": "You are punctual, I see."
+    },
+    {
+     "t": "humiliated",
+     "uz": "kamsitilgan, xo'rlangan",
+     "ex": "I got back into my car, humiliated, and drove off without striking back."
+    },
+    {
+     "t": "strike back",
+     "uz": "javob zarbasi bermoq",
+     "ex": "I got back into my car, humiliated, and drove off without striking back."
+    },
+    {
+     "t": "conquest",
+     "uz": "zabt etish, bo'ysundirish",
+     "ex": "I enjoyed the conquest, the moment when a woman finally gave in."
+    },
+    {
+     "t": "vanity",
+     "uz": "kibr, manmanlik",
+     "ex": "My vanity was satisfied."
+    },
+    {
+     "t": "dignity",
+     "uz": "salobat, qadr-qimmat",
+     "ex": "Yet admired the dignity of my own sorrow."
+    },
+    {
+     "t": "hesitate",
+     "uz": "ikkilanmoq",
+     "ex": "I hesitated for a second, and then I walked on."
+    },
+    {
+     "t": "tremble",
+     "uz": "qaltiramoq",
+     "ex": "I was trembling, from the cold, I thought."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "What did the motorcycle incident teach Clamence about himself?",
+     "o": [
+      "That he was a bad driver",
+      "That he wanted to win and dominate, not to be just",
+      "That Parisians are rude",
+      "That he should learn to fight"
+     ],
+     "a": 1,
+     "why_uz": "U mototsikl haydovchisi uchun adolat emas, g'alaba istaganini tushunadi: uning yaxshiliklari ham boshqalardan yuqorida turish usuli bo'lgan."
+    },
+    {
+     "q": "How did Clamence treat the woman who mocked him?",
+     "o": [
+      "He forgave her",
+      "He sued her in court",
+      "He won her back and then humiliated her",
+      "He never spoke to her again"
+     ],
+     "a": 2,
+     "why_uz": "Kibri yaralangani uchun u ayolni yana o'ziga og'diradi va keyin kamsitib tashlab ketadi."
+    },
+    {
+     "q": "What did Clamence do when he heard the young woman fall into the Seine?",
+     "o": [
+      "He jumped in to save her",
+      "He called the police",
+      "He stopped, did not turn round, and walked home",
+      "He shouted for help"
+     ],
+     "a": 2,
+     "why_uz": "U to'xtadi, lekin ortiga o'girilmadi, hech narsa qilmadi va hech kimga aytmadi. Romanning markazidagi aybi shu."
+    }
+   ],
+   "recap_uz": "Kulgidan keyin Klamansga o'tmish xotiralari qayta boshlaydi: mototsikl haydovchisi bilan janjalda kamsitilgani uning g'alaba va hukmronlik istagini ochib beradi; ayollarga munosabati kibrga asoslangan edi. Eng chuqur ko'milgan xotira: bir necha yil oldin Pont Royal ko'prigida yonidan o'tgan yosh ayol suvga tashlanadi, Klamans esa qichqiriqni eshitib ham hech narsa qilmaydi va voqeani unutadi.",
+   "note_uz": "Ko'prikdagi ayol — romanning yuragi. Klamans hech qanday jinoyat qilmagan: u shunchaki hech narsa qilmagan. Kamyu aynan shu «befarqlik aybi»ni ko'rsatadi: qonun bo'yicha aybsiz odam vijdon oldida aybdor bo'lishi mumkin. E'tibor bering, Klamans bu xotirani mototsikl va ayollar haqidagi hikoyalardan keyin aytadi: yaxshi advokatdek u eng og'ir dalilni oxiriga saqlab qo'ygan."
+  },
+  {
+   "part": null,
+   "title": "On the Zuiderzee",
+   "title_uz": "Zuyderze bo'yida",
+   "paras": [
+    {
+     "en": "Look around you, dear friend. Is it not beautiful? The sea is grey, the sky is grey, and the line between them has disappeared. There are no trees, no hills, nothing for the eye to hold on to. The little island behind us, with its painted wooden houses, is the last solid thing in the world. Some people find this landscape sad. I find it honest. It is a hell without fire, made of soft water and soft light, where everything dissolves slowly. Here, at last, there are no heights for me to climb.",
+     "uz": "Atrofingizga qarang, aziz do'stim. Chiroyli emasmi? Dengiz kulrang, osmon kulrang, ular orasidagi chiziq esa yo'qolib ketgan. Na daraxt, na tepalik, ko'z ilinadigan hech narsa yo'q. Ortimizdagi bo'yalgan yog'och uylari bilan kichkina orol — dunyodagi oxirgi qattiq narsa. Ba'zilar bu manzarani g'amgin deb biladi. Men uni samimiy deb bilaman. Bu olovsiz do'zax, yumshoq suv va yumshoq yorug'likdan yaratilgan, bu yerda hamma narsa sekin erib ketadi. Bu yerda, nihoyat, men ko'tarila oladigan balandliklar yo'q."
+    },
+    {
+     "en": "Let me continue. After I remembered the woman on the bridge, I could no longer live comfortably inside my old self. Every compliment made me hear the laugh again. When a client thanked me, I thought: if he only knew. When I helped a blind man across the street, I felt like an actor taking a bow. I understood that I had been playing a part all my life, and that the audience had never noticed. Worse: I had never noticed either. The mask had grown into my skin.",
+     "uz": "Davom etay. Ko'prikdagi ayolni eslaganimdan keyin men eski «men»im ichida qulay yashay olmay qoldim. Har bir maqtov menga o'sha kulgini qayta eshittirardi. Mijoz rahmat aytganda: «Agar u bilganida edi», deb o'ylardim. Ko'zi ojizni ko'chadan o'tkazib qo'yganimda o'zimni ta'zim qilayotgan aktyorday his qilardim. Butun umrim davomida rol o'ynaganimni va tomoshabinlar buni hech qachon payqamaganini tushundim. Eng yomoni: men ham buni hech qachon payqamagan ekanman. Niqob terimga o'sib kirib ketgan edi."
+    },
+    {
+     "en": "So I decided to break the mask myself, before others could do it. I began to say shocking things at dinner parties. I insulted people I had always praised. In court I made jokes that made the judges frown. Once, during a respectable meeting, I wanted to shout that I was a fraud and that everyone present was a fraud too. I did not quite dare, but I said enough to worry my friends. I wanted to destroy my reputation, because my reputation was a lie. But a reputation is a strong animal; it does not die easily.",
+     "uz": "Shunda men niqobni boshqalar sindirmasdan oldin o'zim sindirishga qaror qildim. Ziyofatlarda odamlarni hayratga soladigan gaplarni gapira boshladim. Doim maqtab kelgan odamlarimni haqorat qildim. Sudda sudyalarni qovoq soldiradigan hazillar qildim. Bir marta hurmatli yig'ilishda o'zimning yolg'onchi ekanimni va bu yerdagi hamma yolg'onchi ekanini baqirib aytmoqchi bo'ldim. Bunga to'liq jur'at qilmadim, lekin do'stlarimni xavotirga solishga yetarlicha gapirdim. Obro'yimni yo'q qilmoqchi edim, chunki obro'yim yolg'on edi. Lekin obro' kuchli jonivor, u oson o'lmaydi."
+    },
+    {
+     "en": "I discovered something unpleasant. When I mocked myself, people found me charming. When I criticised others, they saw it as courage. Even my attempts to fall were admired. Then I understood that people were waiting for one thing: to judge me. As long as I was respected, they were jealous and silent. The moment I showed a weakness, they would attack together, like birds that smell blood. The world, I realised, is a huge courtroom, and everyone is both judge and accused, though each wants only to be the judge.",
+     "uz": "Men yoqimsiz bir narsani kashf qildim. O'zimni masxara qilganimda odamlar meni maftunkor deb bilishardi. Boshqalarni tanqid qilganimda buni jasorat deb ko'rishardi. Hatto yiqilishga urinishlarim ham hayrat uyg'otardi. Keyin odamlar bir narsani kutib turishganini tushundim: meni hukm qilishni. Hurmatda ekanman, ular hasad qilib jim turardi. Zaiflik ko'rsatgan zahotim, qon hidini sezgan qushlarday birgalashib hujum qilishardi. Angladimki, dunyo ulkan sud zali, unda har kim ham sudya, ham ayblanuvchi, lekin har kim faqat sudya bo'lishni istaydi."
+    },
+    {
+     "en": "Next I tried pleasure. If I could not be good, I thought, I could at least be free. I drank a great deal. I spent nights with women whose names I did not ask. For a time this was a kind of sleep. Alcohol and bodies do not judge you; they ask nothing about your past. I felt lighter, almost innocent, the way an animal is innocent. But every morning the light came back, and with it a small, cold voice. Pleasure did not cure me. It only made the nights shorter and the mornings longer.",
+     "uz": "Keyin men lazzatni sinab ko'rdim. Yaxshi bo'la olmasam, hech bo'lmasa erkin bo'la olaman, deb o'yladim. Juda ko'p ichdim. Ismlarini so'ramagan ayollar bilan tunlar o'tkazdim. Bir muddat bu o'ziga xos uyqu edi. Ichkilik va tanalar sizni hukm qilmaydi, o'tmishingiz haqida hech narsa so'ramaydi. O'zimni yengilroq, deyarli aybsiz his qildim, xuddi hayvon aybsiz bo'lgani kabi. Lekin har tong yorug'lik qaytib kelardi, u bilan birga kichik, sovuq bir ovoz ham. Lazzat meni davolamadi. U faqat tunlarni qisqartirdi, tonglarni esa uzaytirdi."
+    },
+    {
+     "en": "Then I tried love, true love, the kind that is supposed to save a man. I looked for a woman who would give me back my innocence. But I could not love without watching myself love. Each tender word I spoke, I heard myself speaking it, and I judged its effect. Love requires forgetting oneself, and I could not forget myself for one minute. I came to the conclusion that I was incapable of love, and that perhaps most people are incapable of it too; they simply do not notice.",
+     "uz": "Keyin men sevgini, haqiqiy sevgini, odamni qutqarishi kerak bo'lgan sevgini sinab ko'rdim. Menga aybsizligimni qaytarib beradigan ayol qidirdim. Lekin men sevayotganimni kuzatmasdan seva olmasdim. Aytgan har bir mehrli so'zimni o'zim gapirayotganimni eshitib, uning ta'sirini baholardim. Sevgi o'zini unutishni talab qiladi, men esa o'zimni bir daqiqa ham unuta olmasdim. Men sevishga qodir emasman, degan xulosaga keldim, ehtimol ko'pchilik odamlar ham bunga qodir emas, faqat buni payqamaydi."
+    },
+    {
+     "en": "Have you ever heard of the little-ease? In the Middle Ages it was a prison cell built too low to stand in and too narrow to lie down in. The prisoner had to live bent and twisted, day and night. He was not beaten; he was simply denied the right to be comfortable in his own body. After a few days he understood that he was guilty, because innocence moves freely, and he could not move at all. That is where I lived after the bridge. Not in a stone cell, but in a cell of my own making.",
+     "uz": "«Noqulay hujra» haqida eshitganmisiz? O'rta asrlarda bu tik turib bo'lmaydigan darajada past va yotib bo'lmaydigan darajada tor qilib qurilgan qamoq hujrasi edi. Mahbus kechayu kunduz bukchaygan va qiyshaygan holda yashashi kerak edi. Uni urishmasdi, shunchaki o'z tanasida qulay bo'lish huquqidan mahrum qilishardi. Bir necha kundan keyin u aybdor ekanini tushunardi, chunki aybsizlik erkin harakat qiladi, u esa umuman qimirlay olmasdi. Ko'prikdan keyin men aynan shunday joyda yashadim. Tosh hujrada emas, o'zim yasagan hujrada."
+    },
+    {
+     "en": "And slowly I reached a conclusion, the one that changed my life. If I was guilty, then everyone was guilty. Not of the same crime, perhaps, but each of us has a bridge somewhere in his past, a cry he did not answer, a hand he did not hold out. No one is innocent; we are only more or less well hidden. This idea did not comfort me at first. But later I understood that it could be used. If everyone is guilty, then the question is no longer whether one is innocent, but who will speak first.",
+     "uz": "Va asta-sekin men hayotimni o'zgartirgan xulosaga keldim. Agar men aybdor bo'lsam, demak hamma aybdor. Ehtimol, bir xil jinoyatda emas, lekin har birimizning o'tmishimizda qayerdadir ko'prik, javob bermagan qichqirig'imiz, cho'zmagan qo'limiz bor. Hech kim aybsiz emas, faqat ba'zilarimiz yaxshiroq yashiringanmiz. Bu fikr avvaliga menga taskin bermadi. Lekin keyin undan foydalanish mumkinligini tushundim. Agar hamma aybdor bo'lsa, savol endi kim aybsiz ekanida emas, balki kim birinchi gapirishida."
+    },
+    {
+     "en": "But look, the boat is coming to take us back, and the evening is falling over the water. You are cold; I can see it. Here, take my scarf. We will go back to Amsterdam, and tomorrow I will finally explain my profession to you. I warn you: when you understand it, you may want to leave and never come back. Or you may want to stay and listen forever. People react in different ways to a mirror. Let us see which kind of man you are.",
+     "uz": "Lekin qarang, bizni qaytarib olib ketish uchun qayiq kelyapti, suv ustiga esa oqshom tushyapti. Sizga sovuq bo'lyapti, ko'rib turibman. Mana, sharfimni oling. Amsterdamga qaytamiz va ertaga nihoyat sizga kasbimni tushuntiraman. Ogohlantiraman: uni tushunganingizda ketib, hech qachon qaytmaslikni istashingiz mumkin. Yoki qolib, abadiy tinglashni istashingiz mumkin. Odamlar ko'zguga turlicha munosabatda bo'ladi. Ko'raylik-chi, siz qanday odamsiz."
+    }
+   ],
+   "gloss": [
+    {
+     "t": "dissolve",
+     "uz": "erib ketmoq, yo'qolib ketmoq",
+     "ex": "Everything dissolves slowly."
+    },
+    {
+     "t": "take a bow",
+     "uz": "ta'zim qilmoq (tomoshabinlarga)",
+     "ex": "I felt like an actor taking a bow."
+    },
+    {
+     "t": "fraud",
+     "uz": "yolg'onchi, firibgar",
+     "ex": "I wanted to shout that I was a fraud and that everyone present was a fraud too."
+    },
+    {
+     "t": "reputation",
+     "uz": "obro', nom",
+     "ex": "I wanted to destroy my reputation, because my reputation was a lie."
+    },
+    {
+     "t": "mock",
+     "uz": "masxara qilmoq",
+     "ex": "When I mocked myself, people found me charming."
+    },
+    {
+     "t": "incapable",
+     "uz": "qodir emas, qo'lidan kelmaydigan",
+     "ex": "I came to the conclusion that I was incapable of love."
+    },
+    {
+     "t": "little-ease",
+     "uz": "«noqulay hujra» — tik turib ham, yotib ham bo'lmaydigan o'rta asr qamoq hujrasi",
+     "ex": "Have you ever heard of the little-ease?"
+    },
+    {
+     "t": "denied",
+     "uz": "mahrum qilingan (deny — mahrum qilmoq)",
+     "ex": "He was simply denied the right to be comfortable in his own body."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "Why did Clamence's attempts to destroy his reputation fail at first?",
+     "o": [
+      "Nobody heard him",
+      "People admired even his self-mockery and criticism",
+      "He stopped trying after one day",
+      "His friends defended him in court"
+     ],
+     "a": 1,
+     "why_uz": "U o'zini masxara qilganda odamlar uni maftunkor deb, boshqalarni tanqid qilganda jasur deb bilishardi: obro' oson o'lmaydi."
+    },
+    {
+     "q": "What is the 'little-ease'?",
+     "o": [
+      "A small bar in Amsterdam",
+      "A medieval cell too low to stand and too narrow to lie down in",
+      "A type of boat",
+      "A legal term for a light sentence"
+     ],
+     "a": 1,
+     "why_uz": "Bu o'rta asr qamoq hujrasi: unda na tik turib, na yotib bo'ladi. Klamans uchun bu aybdorlik bilan yashashning ramzi."
+    },
+    {
+     "q": "What conclusion does Clamence reach at the end of this day?",
+     "o": [
+      "That he is innocent after all",
+      "That only lawyers are guilty",
+      "That everyone is guilty, so the question is who speaks first",
+      "That he must return to Paris"
+     ],
+     "a": 2,
+     "why_uz": "Agar u aybdor bo'lsa, hamma aybdor. Endi savol — kim birinchi bo'lib gapiradi. Bu uning «sudya-tavbachi» kasbiga olib boradi."
+    }
+   ],
+   "recap_uz": "Yakshanba kuni Klamans va mehmon Marken oroliga boradi. Kulrang dengiz bo'yida Klamans ko'prik xotirasidan keyin qanday qochishga urinib ko'rganini aytadi: obro'sini o'zi buzishga harakat qildi, lekin odamlar buni ham hayrat bilan qabul qildi; ichkilik va lazzatga berildi; sevgini sinab ko'rdi, lekin o'zini unuta olmadi. U o'z holatini o'rta asrlardagi «noqulay hujra»ga o'xshatadi va hamma aybdor, degan xulosaga keladi.",
+   "note_uz": "Bu bobda Klamans qochishning uch yo'lini sinaydi: masxara, lazzat va sevgi. Uchalasi ham muvaffaqiyatsiz, chunki muammo tashqarida emas, ichida: u har bir harakatini kuzatib, baholab turadi. «Hamma aybdor» xulosasi bir qarashda kamtarlikday ko'rinadi, lekin oxirgi gapga e'tibor bering: «kim birinchi gapiradi». Klamans tavba qilishni emas, yana yuqoriga chiqish yo'lini qidirmoqda."
+  },
+  {
+   "part": null,
+   "title": "The Judge-Penitent",
+   "title_uz": "Sudya-tavbachi",
+   "paras": [
+    {
+     "en": "You came back. I knew you would. Sit down, the gorilla has kept your stool warm. Tonight I will keep my promise and explain my profession. But first, a short story from the war, because it belongs here. You will see why. After the defeat of France, I travelled to Africa, partly out of curiosity and partly because Paris had become unbearable. I was arrested there and spent some time in a prison camp. It was hot, there was little water, and men died of fever and thirst.",
+     "uz": "Qaytib keldingiz. Qaytishingizni bilardim. O'tiring, gorilla kursingizni iliq saqlab turibdi. Bugun va'damni bajaraman va kasbimni tushuntiraman. Lekin avval urush davridan bir qisqa hikoya, chunki u shu yerga tegishli. Nega ekanini ko'rasiz. Fransiya mag'lubiyatidan keyin men Afrikaga jo'nadim, qisman qiziqqanim uchun, qisman Parij chidab bo'lmas holga kelgani uchun. U yerda meni hibsga olishdi va bir muddat asirlar lagerida o'tkazdim. Issiq edi, suv kam edi, odamlar isitma va chanqoqdan o'lardi."
+    },
+    {
+     "en": "One of the prisoners, a young Frenchman full of enthusiasm, had an idea. He said that we needed a leader who would understand our suffering, someone like a pope for the camp, and that this pope should be chosen among us because he was weak and miserable like us. The others laughed, but they agreed, and for some reason they chose me. Perhaps it was my lawyer's voice, or my manners. I accepted, half joking. I became responsible for sharing out the water and settling quarrels.",
+     "uz": "Mahbuslardan biri, g'ayratga to'la yosh fransuz, bir g'oya o'ylab topdi. U bizga azob-uqubatimizni tushunadigan rahbar, lager uchun papaga o'xshagan kimdir kerakligini va bu papa bizning oramizdan, xuddi biz kabi zaif va baxtsiz bo'lgani uchun tanlanishi kerakligini aytdi. Boshqalar kulishdi, lekin rozi bo'lishdi va negadir meni tanlashdi. Balki advokatlik ovozim yoki odob-axloqim sabab bo'lgandir. Yarim hazil bilan rozi bo'ldim. Suvni taqsimlash va janjallarni hal qilish menga yuklandi."
+    },
+    {
+     "en": "One day a comrade was dying in the heat. He could hardly speak, and his ration of water stood beside him. I looked at it for a long time. Then I drank it. I told myself that he would die anyway, that the others needed me, that a leader must survive for the good of all. These were excellent arguments, the arguments of a good lawyer. I tell you this so that you understand: the bridge was not an accident. I have always found reasons to save myself first, and I have always found them very convincing.",
+     "uz": "Bir kuni bir safdoshim jaziramada jon berayotgan edi. U zo'rg'a gapirardi, suv ulushi esa yonida turardi. Unga uzoq qaradim. Keyin uni ichib qo'ydim. O'zimga u baribir o'ladi, boshqalarga men kerakman, rahbar hamma uchun omon qolishi shart, dedim. Bular ajoyib dalillar, yaxshi advokatning dalillari edi. Buni sizga aytayotganim, tushunishingiz uchun: ko'prik tasodif emas edi. Men doim birinchi bo'lib o'zimni qutqarish uchun sabab topganman va doim bu sabablarni juda ishonarli deb bilganman."
+    },
+    {
+     "en": "Now, my profession. When I understood that everyone is guilty and that everyone wants to judge, I asked myself a practical question: how can a man judge others when he is not innocent himself? The answer is simple and beautiful. He must accuse himself first. He must make a public confession, the most complete and detailed confession possible. Once he has condemned himself, no one can say that he is a hypocrite. And then, and only then, he earns the right to judge everybody else.",
+     "uz": "Endi kasbim haqida. Hamma aybdor ekanini va hamma hukm qilishni istashini tushunganimda o'zimga amaliy savol berdim: odam o'zi aybsiz bo'lmasa, boshqalarni qanday hukm qila oladi? Javob oddiy va go'zal. U avval o'zini ayblashi kerak. U ommaviy e'tirof qilishi, iloji boricha to'liq va batafsil e'tirof qilishi kerak. O'zini hukm qilganidan keyin hech kim uni ikkiyuzlamachi deya olmaydi. Shundan keyingina u boshqa hammani hukm qilish huquqiga ega bo'ladi."
+    },
+    {
+     "en": "So that is what I do. I sit in this bar, and I wait for people like you: educated, comfortable, a little bored, with a clear conscience that is not quite clear. I tell them my story. But I tell it in a special way. I choose details that belong not only to me but to everyone: vanity, cowardice, small betrayals, a cry not answered. I build a portrait that is mine and not mine, a face in which every listener slowly recognises his own. I hold up the portrait like a mirror, and I wait.",
+     "uz": "Mana, men shu ish bilan shug'ullanaman. Bu barda o'tirib, siz kabi odamlarni kutaman: o'qimishli, to'kin yashaydigan, biroz zerikkan, vijdoni toza, lekin unchalik ham toza bo'lmagan odamlarni. Ularga hikoyamni aytaman. Lekin uni alohida usulda aytaman. Faqat menga emas, hammaga tegishli tafsilotlarni tanlayman: kibr, qo'rqoqlik, kichik xiyonatlar, javobsiz qolgan qichqiriq. Meniki bo'lgan va meniki bo'lmagan portret yarataman, unda har bir tinglovchi asta-sekin o'z yuzini taniydi. Portretni ko'zgu kabi tutaman va kutaman."
+    },
+    {
+     "en": "And it works, my friend. At the beginning my listeners smile, as you did. Then they become silent. Then, without my asking, they begin to confess too. They tell me about their own bridges. And at that moment I am no longer a sinner among sinners. I am the one who listens, the one who understands, the one who forgives or does not forgive. I have climbed back to the heights, by the back staircase. The more I accuse myself, the more I have the right to accuse you. That is the whole secret.",
+     "uz": "Va bu ish beradi, do'stim. Boshida tinglovchilarim siz kabi jilmayishadi. Keyin jim bo'lib qolishadi. Keyin men so'ramasam ham ular ham e'tirof qila boshlashadi. Menga o'z ko'priklari haqida gapirib berishadi. Va o'sha lahzada men endi gunohkorlar orasidagi gunohkor emasman. Men tinglaydigan, tushunadigan, kechiradigan yoki kechirmaydigan odamman. Balandlikka qayta chiqib oldim, orqa zinadan. O'zimni qancha ko'p ayblasam, sizni ayblashga shuncha ko'p haqqim bor. Butun sir shunda."
+    },
+    {
+     "en": "Do you find this monstrous? Perhaps it is. But think about the alternative. People do not want to be free. Freedom is a heavy and lonely thing; it means judging yourself, every day, without anyone to tell you that you did well. Most of us would rather have a master, a rule, a church, a party, anything that will decide for us what is good. Since we cannot all be innocent, we want at least to be told what to do. I simply offer a smaller service: I let people kneel, and I let them feel that they are not alone on their knees.",
+     "uz": "Buni dahshatli deb bilasizmi? Balki shundaydir. Lekin muqobilini o'ylab ko'ring. Odamlar erkin bo'lishni istamaydi. Erkinlik og'ir va yolg'iz narsa, u har kuni o'zingizni hukm qilish demak, yaxshi ish qildingiz deydigan hech kim bo'lmagan holda. Ko'pchiligimiz xo'jayin, qoida, cherkov, partiya, nima bo'lmasin, biz uchun nima yaxshi ekanini hal qiladigan narsa bo'lishini afzal ko'ramiz. Hammamiz aybsiz bo'la olmasligimiz sababli, hech bo'lmasa nima qilishimizni aytib turishlarini istaymiz. Men shunchaki kichikroq xizmat taklif qilaman: odamlarga tiz cho'kishga imkon beraman va ularga tiz cho'kkanda yolg'iz emasligini his qildiraman."
+    },
+    {
+     "en": "Even the most innocent man in history, the one whose followers built churches in his name, was not entirely at peace, according to an old story. Soldiers killed many children when he was born, because a king was looking for him. He was saved, they were not. I sometimes think he carried that sorrow all his life, and that this is why he did not defend himself at the end. I tell you this not as a preacher, but as a lawyer. Even he could not be sure he was innocent. How could we be?",
+     "uz": "Qadimgi bir rivoyatga ko'ra, tarixdagi eng aybsiz inson, izdoshlari uning nomiga cherkovlar qurgan odam ham butunlay xotirjam bo'lmagan. U tug'ilganda bir podsho uni qidirgani uchun askarlar ko'plab bolalarni o'ldirgan. U qutulib qolgan, ular esa yo'q. Ba'zan o'ylaymanki, u bu qayg'uni butun umr ko'tarib yurgan va shuning uchun oxirida o'zini himoya qilmagan. Buni sizga voiz sifatida emas, advokat sifatida aytyapman. Hatto u ham aybsiz ekaniga ishonch hosil qila olmagan. Biz qanday qilib ishonch hosil qilamiz?"
+    },
+    {
+     "en": "There, I have told you my method. You are free to despise me. But notice that you are still sitting here, and that you are thinking about something, a memory perhaps, which you have not told me. Do not tell me tonight. I am tired, and I feel a little fever coming. Tomorrow, if I am ill, come and see me at my flat; the gorilla will give you the address. I have something to show you there, something that nobody in this city knows I have. Goodnight, dear colleague.",
+     "uz": "Mana, usulimni aytib berdim. Meni mensimaslikka haqqingiz bor. Lekin e'tibor bering, siz hali ham shu yerda o'tiribsiz va nimadir haqida, ehtimol menga aytmagan biror xotirangiz haqida o'ylayapsiz. Uni bugun aytmang. Charchadim va ozgina isitmam ko'tarilayotganini sezyapman. Ertaga, agar kasal bo'lsam, uyimga kelib meni ko'ring, manzilni gorilla beradi. U yerda sizga ko'rsatadigan narsam bor, bu shaharda hech kim menda borligini bilmaydigan narsa. Xayrli tun, aziz hamkasbim."
+    }
+   ],
+   "gloss": [
+    {
+     "t": "ration",
+     "uz": "ulush, belgilangan miqdor",
+     "ex": "His ration of water stood beside him."
+    },
+    {
+     "t": "convincing",
+     "uz": "ishonarli",
+     "ex": "I have always found them very convincing."
+    },
+    {
+     "t": "hypocrite",
+     "uz": "ikkiyuzlamachi",
+     "ex": "No one can say that he is a hypocrite."
+    },
+    {
+     "t": "conscience",
+     "uz": "vijdon",
+     "ex": "With a clear conscience that is not quite clear."
+    },
+    {
+     "t": "cowardice",
+     "uz": "qo'rqoqlik",
+     "ex": "Vanity, cowardice, small betrayals, a cry not answered."
+    },
+    {
+     "t": "betrayal",
+     "uz": "xiyonat",
+     "ex": "Vanity, cowardice, small betrayals, a cry not answered."
+    },
+    {
+     "t": "monstrous",
+     "uz": "dahshatli, bema'ni",
+     "ex": "Do you find this monstrous?"
+    },
+    {
+     "t": "despise",
+     "uz": "mensimaslik, nafratlanmoq",
+     "ex": "You are free to despise me."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "What did Clamence do in the prison camp?",
+     "o": [
+      "He escaped and saved his comrades",
+      "He drank the water ration of a dying comrade",
+      "He refused to become the 'pope'",
+      "He gave his own water to others"
+     ],
+     "a": 1,
+     "why_uz": "«Papa» etib saylangan Klamans jon berayotgan safdoshining suv ulushini ichib qo'yadi va buni ishonarli dalillar bilan oqlaydi."
+    },
+    {
+     "q": "What is the method of a 'judge-penitent'?",
+     "o": [
+      "To forgive everyone without judging",
+      "To accuse himself first so that he earns the right to judge others",
+      "To become a real judge in court",
+      "To keep his past secret"
+     ],
+     "a": 1,
+     "why_uz": "U avval o'zini ayblaydi, tinglovchi esa portretda o'z yuzini taniydi. Shunda Klamans yana «yuqoriga» chiqib, boshqalarni hukm qila oladi."
+    },
+    {
+     "q": "According to Clamence, why do most people not want freedom?",
+     "o": [
+      "Because it is expensive",
+      "Because freedom means judging yourself alone, without anyone telling you that you did well",
+      "Because the law forbids it",
+      "Because they are lazy"
+     ],
+     "a": 1,
+     "why_uz": "Erkinlik og'ir va yolg'iz: o'zingizni har kuni o'zingiz hukm qilishingiz kerak. Shuning uchun odamlar xo'jayin yoki qoida bo'lishini afzal ko'radi, deydi Klamans."
+    }
+   ],
+   "recap_uz": "Klamans Afrikadagi asirlar lageri haqida gapiradi: mahbuslar uni o'zlariga «papa» qilib saylagan, u esa jon berayotgan safdoshining suvini ichib qo'ygan. Keyin u kasbini tushuntiradi: sudya-tavbachi avval o'zini batafsil ayblaydi, hikoyasini shunday quradiki, tinglovchi unda o'zini taniydi va e'tirof qila boshlaydi. Shunda Klamans yana boshqalardan yuqorida bo'ladi. U erkinlik og'ir yuk ekani haqida gapiradi va ertaga uyida bir sirni ko'rsatishga va'da beradi.",
+   "note_uz": "Bu romanning eng achchiq g'oyasi: tavba ham hokimiyat quroli bo'lishi mumkin. Klamans o'zini ayblaydi, lekin maqsadi poklanish emas, boshqalarni hukm qilish. Kamyu bu bilan o'z davridagi «hammani ayblaydigan» mafkuralar va ziyolilarni ham tanqid qilgan. Klamans suhbatdoshini «hamkasb» deb atashiga e'tibor bering: bu oxirgi bobga ishora."
+  },
+  {
+   "part": null,
+   "title": "The Just Judges",
+   "title_uz": "Adolatli sudyalar",
+   "paras": [
+    {
+     "en": "Come in, come in, and forgive me for receiving you in bed. As you see, I have a fever, nothing serious, the usual Amsterdam fever that comes with the damp. Sit in that chair by the window. My room is simple, as you can see: a bed, a table, a cupboard, a few books. A judge-penitent does not need luxury. Look outside. It is snowing. The first snow of the winter is falling on the canals, and the whole city is suddenly white and quiet. Even the gulls look like doves today.",
+     "uz": "Kiring, kiring, sizni to'shakda kutib olayotganim uchun kechiring. Ko'rib turibsiz, isitmam bor, jiddiy narsa emas, namgarchilik bilan keladigan odatdagi Amsterdam isitmasi. Deraza yonidagi kursiga o'tiring. Xonam oddiy, ko'rib turibsiz: karavot, stol, javon, bir nechta kitob. Sudya-tavbachiga hashamat kerak emas. Tashqariga qarang. Qor yog'yapti. Qishning birinchi qori kanallar ustiga tushyapti va butun shahar birdan oppoq va jimjit bo'lib qoldi. Bugun hatto chag'alaylar ham kaptarlarga o'xshaydi."
+    },
+    {
+     "en": "Snow is a kind of innocence, don't you think? For a few hours it covers everything, the dirt, the old stains, the tracks of every crime, and the world looks newly created. Then people walk on it, and by evening it is grey slush. I love the first hour of snow precisely because I know it will not last. It reminds me of a time when I thought I was clean. Now, open the cupboard, please. The left door. Yes, behind the coats. Take out the painting carefully.",
+     "uz": "Qor o'ziga xos aybsizlik, shunday emasmi? Bir necha soat u hamma narsani — kirni, eski dog'larni, har bir jinoyatning izlarini yopadi va dunyo yangi yaratilganday ko'rinadi. Keyin odamlar uning ustidan yuradi va kechga borib u kulrang loyqaga aylanadi. Qorning birinchi soatini aynan uzoqqa bormasligini bilganim uchun yaxshi ko'raman. U menga o'zimni toza deb o'ylagan davrimni eslatadi. Endi, iltimos, javonni oching. Chap eshigini. Ha, paltolar orqasida. Rasmni ehtiyotlik bilan oling."
+    },
+    {
+     "en": "Do you recognise it? Of course not; very few people would. It is a panel from a famous altarpiece in the cathedral of Ghent, painted by the Van Eyck brothers five hundred years ago. It is called The Just Judges: a group of rich, serious men on horseback, riding to worship the holy lamb. Many years ago this panel was stolen from the cathedral, and it has never been found. The police of Belgium are still looking for it. And here it is, in my cupboard, behind my winter coat.",
+     "uz": "Taniyapsizmi? Albatta, yo'q, buni juda kam odam taniydi. Bu Gent soboridagi mashhur mehrob suratining bir qismi, uni besh yuz yil oldin aka-uka Van Eyklar chizgan. U «Adolatli sudyalar» deb ataladi: muqaddas qo'zichoqqa sig'inishga ot ustida ketayotgan boy, jiddiy odamlar guruhi. Ko'p yillar oldin bu qism sobordan o'g'irlangan va hech qachon topilmagan. Belgiya politsiyasi uni hali ham qidirmoqda. Mana u, mening javonimda, qishki paltom orqasida."
+    },
+    {
+     "en": "How did I get it? Quite simply. Some time ago a customer at Mexico City, a man with no money and a great thirst, offered our gorilla a painting in exchange for a bottle of gin. The gorilla accepted and hung it on the wall of the bar, where it stayed for a long time among the bottles, and no one looked at it twice. I recognised it. I explained to our friend, in Dutch, that it was dangerous for him to keep it, and I persuaded him to give it to me. He was relieved. So was I, for different reasons.",
+     "uz": "U menga qanday kelgan? Juda oddiy. Bir muddat oldin «Meksiko-Siti»ga keladigan bir mijoz, puli yo'q, lekin chanqog'i katta odam, gorillamizga bir butilka jin evaziga rasm taklif qilgan. Gorilla rozi bo'lgan va uni bar devoriga osib qo'ygan, u uzoq vaqt butilkalar orasida osilib turgan, hech kim unga ikkinchi marta qaramagan. Men uni tanidim. Do'stimizga, gollandcha, uni saqlash xavfli ekanini tushuntirdim va uni menga berishga ko'ndirdim. U yengil tortdi. Men ham, lekin boshqa sabablarga ko'ra."
+    },
+    {
+     "en": "Why do I keep it? I have several reasons, and you, as a man of law, will appreciate them. First, the cathedral now shows a copy in its place, and nobody can tell the difference, which proves that justice and its imitation look exactly the same. Second, as long as the true judges are hidden in my cupboard, the world has only false ones, and that is an accurate picture of our time. Third, it gives my life a little danger. Every knock at the door might be the police. Every evening I go to sleep as a man who could be arrested tomorrow.",
+     "uz": "Nega uni saqlayman? Bir necha sababim bor, siz esa huquqshunos sifatida ularni qadrlaysiz. Birinchidan, sobor endi uning o'rnida nusxasini ko'rsatadi va hech kim farqini ajrata olmaydi, bu esa adolat va uning taqlidi bir xil ko'rinishini isbotlaydi. Ikkinchidan, haqiqiy sudyalar mening javonimda yashirin ekan, dunyoda faqat soxtalari qoladi, bu esa zamonamizning aniq tasviri. Uchinchidan, u hayotimga ozgina xavf qo'shadi. Eshikning har bir taqillashi politsiya bo'lishi mumkin. Har oqshom ertaga hibsga olinishi mumkin bo'lgan odam sifatida uxlashga yotaman."
+    },
+    {
+     "en": "And do you know, sometimes I hope they will come. I imagine it in detail: the arrest, the trial, the newspapers, perhaps even a sentence that would cut me off from the world once and for all. Then at last I would be judged openly, by others, and I could stop judging myself. That would be a kind of rest. But no one comes. In this modern world, even punishment has become rare. We are left alone with our crimes, and we have to make our own little-ease, every day, with our own hands.",
+     "uz": "Bilasizmi, ba'zan ular kelishini istayman. Buni batafsil tasavvur qilaman: hibsga olish, sud, gazetalar, balki meni dunyodan butunlay ajratib qo'yadigan hukm ham. Shunda nihoyat boshqalar meni ochiqchasiga hukm qilardi va men o'zimni hukm qilishni to'xtata olardim. Bu o'ziga xos dam olish bo'lardi. Lekin hech kim kelmaydi. Bu zamonaviy dunyoda hatto jazo ham kamyob bo'lib qoldi. Biz jinoyatlarimiz bilan yolg'iz qolamiz va har kuni o'z qo'limiz bilan o'z «noqulay hujra»mizni yasashimiz kerak."
+    },
+    {
+     "en": "But I am talking too much again; the fever makes me eloquent. I am happy, you know. Yes, happy. I have found my place. I accuse myself all day, and in exchange I may judge everyone I meet. I am again on the heights, and I can look down from them without shame, because I have already confessed everything. Every morning I start again. It is not innocence, but it is the nearest thing to it that a man like me can have. And what about you, dear friend? I have been waiting all week to ask.",
+     "uz": "Lekin yana ko'p gapirib yubordim, isitma meni notiq qilib qo'yadi. Bilasizmi, men baxtliman. Ha, baxtliman. O'z o'rnimni topdim. Kun bo'yi o'zimni ayblayman, evaziga esa uchratgan har bir odamni hukm qila olaman. Men yana balandlikdaman va u yerdan uyalmay pastga qaray olaman, chunki allaqachon hamma narsani tan olganman. Har tong qaytadan boshlayman. Bu aybsizlik emas, lekin menga o'xshagan odam ega bo'lishi mumkin bo'lgan eng yaqin narsa. Sizchi, aziz do'stim? Butun hafta buni so'rashni kutdim."
+    },
+    {
+     "en": "What is your profession? Ah, I thought so. You are a lawyer, in Paris, like I was. We are colleagues, then, and I suspected it from the first evening, from the way you listened to my arguments as if you were preparing a reply. So tell me, my colleague: what happened to you one night on the quays of the Seine? How did you manage never to risk your life? There, you do not answer. You look out at the snow. I know that silence very well. It is the silence of a man recognising himself in a mirror.",
+     "uz": "Kasbingiz nima? A, shunday deb o'ylagan edim. Siz advokatsiz, Parijda, men kabi. Demak, biz hamkasbmiz, men buni birinchi oqshomdanoq, dalillarimni go'yo javob tayyorlayotganday tinglaganingizdan sezgan edim. Xo'sh, ayting-chi, hamkasbim: bir kecha Sena sohilida sizga nima bo'lgan? Qanday qilib hech qachon hayotingizni xavf ostiga qo'ymaslikka erishdingiz? Mana, javob bermayapsiz. Qorga qarab turibsiz. Men bu sukunatni juda yaxshi bilaman. Bu ko'zguda o'zini taniyotgan odamning sukunati."
+    },
+    {
+     "en": "Sometimes, at night, I say a little speech to the young woman on the bridge. I ask her to throw herself into the water once more, so that this time I may jump in after her and save us both, her life and mine. It is a fine speech, and I say it very well. But let us be honest, as colleagues should be. If she did it again, and if someone actually asked me to jump, I would have to do it, and the water is so cold at night. Too late. It will always be too late, fortunately.",
+     "uz": "Ba'zan tunlari ko'prikdagi yosh ayolga kichik bir nutq aytaman. Undan yana bir marta suvga tashlanishini so'rayman, toki bu safar men ham uning ortidan sakrab, ikkalamizni ham, uning hayotini ham, menikini ham qutqara olay. Bu chiroyli nutq va men uni juda yaxshi aytaman. Lekin halol bo'laylik, hamkasblar shunday bo'lishi kerak. Agar u buni yana qilsa va kimdir mendan haqiqatan ham sakrashni so'rasa, men sakrashga majbur bo'lardim, tunda esa suv shunchalik sovuq. Juda kech. Doim juda kech bo'ladi, baxtimizga."
+    },
+    {
+     "en": "Now go, dear colleague, before the snow turns grey. Take care on the bridges. Think of me sometimes, in my little room, between my fever and my stolen judges. And if one evening, in Paris, you hear a laugh behind you on an empty bridge, do not turn round too quickly. It may only be the wind. Or it may be someone who knows you very well. Goodbye. The doves are still flying over the city, white against the white sky, and none of them, I am afraid, will come down to us.",
+     "uz": "Endi boring, aziz hamkasbim, qor kulrang bo'lib ketmasdan. Ko'priklarda ehtiyot bo'ling. Ba'zan meni, isitmam va o'g'irlangan sudyalarim orasidagi kichkina xonamda eslab turing. Agar bir oqshom Parijda bo'm-bo'sh ko'prikda ortingizdan kulgi eshitsangiz, juda tez o'girilmang. Bu shunchaki shamol bo'lishi mumkin. Yoki sizni juda yaxshi biladigan kimdir bo'lishi mumkin. Xayr. Kaptarlar hamon shahar ustida, oppoq osmonda oppoq bo'lib uchib yuribdi va qo'rqamanki, ularning hech biri bizning oldimizga tushmaydi."
+    }
+   ],
+   "gloss": [
+    {
+     "t": "altarpiece",
+     "uz": "mehrob surati (cherkov mehrobi ustidagi katta rasm)",
+     "ex": "It is a panel from a famous altarpiece in the cathedral of Ghent."
+    },
+    {
+     "t": "panel",
+     "uz": "taxta rasm, rasm qismi",
+     "ex": "Many years ago this panel was stolen from the cathedral."
+    },
+    {
+     "t": "slush",
+     "uz": "loyqa qor, chalpak",
+     "ex": "By evening it is grey slush."
+    },
+    {
+     "t": "persuade",
+     "uz": "ko'ndirmoq",
+     "ex": "I persuaded him to give it to me."
+    },
+    {
+     "t": "relieved",
+     "uz": "yengil tortgan",
+     "ex": "He was relieved."
+    },
+    {
+     "t": "imitation",
+     "uz": "taqlid, nusxa",
+     "ex": "Justice and its imitation look exactly the same."
+    },
+    {
+     "t": "sentence",
+     "uz": "hukm, jazo (sudda)",
+     "ex": "Perhaps even a sentence that would cut me off from the world once and for all."
+    },
+    {
+     "t": "eloquent",
+     "uz": "notiq, so'zga chechan",
+     "ex": "The fever makes me eloquent."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "What is hidden in Clamence's cupboard?",
+     "o": [
+      "Money from his old clients",
+      "The stolen panel 'The Just Judges' from the Ghent altarpiece",
+      "Letters from the young woman",
+      "A gun"
+     ],
+     "a": 1,
+     "why_uz": "Javonda Gent soboridan o'g'irlangan «Adolatli sudyalar» rasmi yashiringan. U barga bir butilka jin evaziga kelgan, Klamans uni barmendan olgan."
+    },
+    {
+     "q": "Why does Clamence sometimes hope that the police will come?",
+     "o": [
+      "He wants the reward money",
+      "He wants to return to Paris",
+      "If others judged him openly, he could stop judging himself",
+      "He is tired of the painting"
+     ],
+     "a": 2,
+     "why_uz": "Ochiq hukm unga o'ziga o'zi sudya bo'lishdan dam berardi. Lekin hech kim kelmaydi va u o'z «noqulay hujra»sida qoladi."
+    },
+    {
+     "q": "What is the listener's profession?",
+     "o": [
+      "A doctor",
+      "A painter",
+      "A lawyer in Paris, like Clamence",
+      "A police officer"
+     ],
+     "a": 2,
+     "why_uz": "Suhbatdosh ham Parijlik advokat ekan. Klamans uni «hamkasb» deb ataydi va undan ham Sena sohilida bo'lgan voqeani so'raydi: ko'zgu endi uning o'ziga qaratilgan."
+    }
+   ],
+   "recap_uz": "Oxirgi kuni Klamans isitmalab yotgan holda mehmonni o'z xonasida qabul qiladi. Tashqarida birinchi qor yog'yapti. U javonidan Gent soboridan o'g'irlangan «Adolatli sudyalar» rasmini chiqartiradi va uni nega saqlashini tushuntiradi. U o'zini baxtli deb ataydi: kun bo'yi o'zini ayblaydi va evaziga hammani hukm qiladi. Mehmon ham Parijlik advokat ekani ma'lum bo'ladi. Klamans ko'prikdagi ayolga «yana bir marta suvga tashlan» degan xayoliy nutqini aytadi, lekin darhol «juda kech» deb tugatadi.",
+   "note_uz": "Roman ochiq oxir bilan tugaydi: Klamans o'zgarmaydi, suhbatdosh esa endi o'z ko'zgusiga qaraydi. «Adolatli sudyalar» rasmi — romanning asosiy ramzi: haqiqiy adolat yashirilgan, dunyoda esa faqat uning nusxasi qolgan. Oxirgi «baxtimizga» so'zi achchiq kinoya: ikkinchi imkoniyat bo'lmagani uchun Klamans o'z jasoratini hech qachon sinamaydi. Kamyu o'quvchiga savol qoldiradi: siz ham kimdandir yuqorida turish uchun tavba qilmayapsizmi?"
+  }
+ ]
+}

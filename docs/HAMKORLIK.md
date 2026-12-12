@@ -576,3 +576,16 @@ Egasining talablari: hammasi 100% LaTeX bo'lsin, joy keng va tartibli bo'lsin, i
   - Kitob boshida 2 ta sahifa (sarlavha va nashr ma'lumoti) bor deb olinadi, shuning uchun 1-bob 3-sahifadan boshlanadi.
   - Tanlov ikki sahifaga bo'linib qolsa, butun tanlov bir sahifaga sig'adigan qilib joylanadi, raqami esa tanlov boshlangan sahifaniki bo'ladi.
 - Sinov: The Castle 3-bobi 29-sahifadan boshlandi, bob o'rtasidagi iqtibos 34-sahifaga tushdi. Bob ichida raqam 3, 5, 8, 11, 14 bo'lib o'sib bordi, xato chiqmadi.
+
+## 2026-12-13 — Yangi asar: Albert Camus, «The Fall» (o'quv nashri) (egasi: «The Fall'ni to'laqonli qo'shing, retold bo'lsa ham»)
+- `content/adabiyot/camus-the-fall.json` qo'shildi:
+  - o'quv nashri (`edition: study`, chunki asar hali mualliflik huquqi bilan himoyalangan), daraja B2–C1;
+  - 6 bob (romandagi 6 kun), 57 xatboshi, taxminan 5 500 so'z;
+  - Klamans ovozidagi to'liq qayta hikoya, jumlalar bizniki;
+  - har bir xatboshining o'zbekcha tarjimasi;
+  - har bobda 8 ta lug'at so'zi, 3 ta savol, qisqacha mazmun va tahlil.
+- Meta: asar tavsifi, nega o'qish kerakligi, muallif haqida, 5 ta qahramon, 6 ta mavzu, nashr izohi va ogohlantirish (ko'prikdagi o'z joniga qasd voqeasi, ichkilik).
+- Muqova: egasi yuborgan rasm (Vintage International nashri dizayni), `fronted/lit-covers/camus-the-fall.v1.jpg` / `.webp`, o'lchami 600×925.
+- 1-bob bepul, `sort` = 11.
+- `lit-sync` orqali bazaga yozildi.
+- Sinov: o'quvchi va iqtibos rasmi lokal sinovda ochildi, xato chiqmadi.
