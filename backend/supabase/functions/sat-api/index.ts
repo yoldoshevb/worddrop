@@ -10,6 +10,7 @@
 //   mode "chat"    — savol bo'yicha erkin suhbat (yechim ko'rsatilgandan keyin)
 // action "scan" — «Rasmdan yordam» (scan.ts): rasmni o'qish, yashirin yechish, javobni aytmasdan yo'l ko'rsatish
 // action "note" — Daftar yozuvi bo'yicha Mentor (note.ts): explain | example | check
+// action "tg-send" (multipart) / "tg-status" — Daftar faylini Drop AI botga yuborish (tg.ts)
 // Limit: mehmon 15, hisob 60 so'rov/kun; Pro va adminlar cheklanmaydi ("adminga taqiq bo'lmasin").
 import { createClient } from "npm:@supabase/supabase-js@2";
 import { llmFetch } from "../_shared/llm.ts";
@@ -17,6 +18,7 @@ import { llmFetch } from "../_shared/llm.ts";
 import { buildFigure } from "./satfig.mjs";
 import { scanRead, scanPrep, scanCoach } from "./scan.ts";
 import { noteHelp } from "./note.ts";
+import { tgSend, tgStatus } from "./tg.ts";
 
 export const MENTOR_NAME = "Mentor";
 const cors = {
@@ -253,7 +255,14 @@ async function chizma(b: any, left: number | null) {
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: cors });
   if (req.method !== "POST") return json({ error: "POST" }, 405);
+  // Daftar → Drop AI bot: fayl (multipart) yuborish
+  if ((req.headers.get("content-type") || "").startsWith("multipart/form-data")) {
+    let form: FormData; try { form = await req.formData(); } catch { return json({ error: "bad_form" }, 400); }
+    if (form.get("action") !== "tg-send") return json({ error: "unknown_action" }, 400);
+    return tgSend(SB, await who(req), form, json, take);
+  }
   let b: any; try { b = await req.json(); } catch { return json({ error: "bad_json" }, 400); }
+  if (b?.action === "tg-status") return tgStatus(SB, await who(req), json);
   if (b?.action !== "mentor" && b?.action !== "chizma" && b?.action !== "scan" && b?.action !== "note") return json({ error: "unknown_action" }, 400);
   if (b.action === "scan" && !["read", "prep", "coach"].includes(b.mode)) return json({ error: "bad_request" }, 400);
   if (b.action === "mentor" && (!b.q || !["hint", "why", "chat", "step"].includes(b.mode))) return json({ error: "bad_request" }, 400);

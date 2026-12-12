@@ -29,6 +29,8 @@ const I = {
   pdf: <svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z" /><path d="M14 3v5h5M9 13h7M9 17h5" /></svg>,
   spark: <svg viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z" /></svg>,
   trash: <svg viewBox="0 0 24 24"><path d="M5 7h14M10 7V4.5h4V7M7 7l1 13h8l1-13" /></svg>,
+  tg: <svg viewBox="0 0 24 24"><path d="M21 4.5L2.8 11.4c-.9.4-.9 1.6 0 1.9l4.4 1.5 1.7 5.2c.3.8 1.3 1 1.9.4l2.5-2.4 4.6 3.4c.7.5 1.7.1 1.9-.8L22.6 6c.3-1-.7-1.9-1.6-1.5z" /><path d="M7.2 14.8L18 7.5l-8.2 8.3" /></svg>,
+  dl: <svg viewBox="0 0 24 24"><path d="M12 4v11M7 10.5l5 5 5-5M5 19.5h14" /></svg>,
   code: <svg viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 4.5l-3 15" /></svg>,
   cloud: <svg viewBox="0 0 24 24"><path d="M7 18h10a4 4 0 0 0 .5-8A6 6 0 0 0 6 9.5 4.3 4.3 0 0 0 7 18z" /></svg>,
 };
@@ -62,6 +64,13 @@ export default function Daftar() {
   const [notes, setNotes] = useState(null);
   const [route, setRoute] = useState(() => Object.fromEntries(qs()));
   const [sync, setSync] = useState(N.status.state);
+  // Drop AI bot tugmasidan (Telegram Mini App) ochilgan bo'lsa: Telegram orqali kirib, yozuvlarni tortib olamiz
+  const viaTg = (() => { const q = qs(); return q.get('tg') === '1' || !!q.get('send'); })();
+  const [tgReady, setTgReady] = useState(!viaTg);
+  useEffect(() => {
+    if (!viaTg) return;
+    import('../lib/share.js').then((m) => m.tgLogin()).then(() => N.sync()).catch(() => {}).finally(() => setTgReady(true));
+  }, []);
   useEffect(() => { loadCore('satm', 'satcalc', 'satlearn').then((c) => { setCore(c); warm(c.manifest); c.WDCalc.loadMathLive().catch(() => {}); }); }, []);
   useEffect(() => {
     const load = () => N.all().then(setNotes).then(() => setSync(N.status.state));
@@ -74,13 +83,13 @@ export default function Daftar() {
   }, []);
   const atlas = useMemo(() => (core ? atlasDocs(core.WDLearn) : []), [core]);
   const index = useMemo(() => (notes ? buildIndex([...notes.map((n) => ({ id: n.id, kind: 'note', title: n.data.title || 'Nomsiz yozuv', text: n.data.blocks.map(blockText).join(' '), tags: n.data.tags || [], n })), ...atlas]) : []), [notes, atlas]);
-  if (!core || !notes) return <div class="dx-load"><span /><p>Daftar ochilmoqda…</p></div>;
+  if (!core || !notes || !tgReady) return <div class="dx-load"><span /><p>{viaTg && !tgReady ? 'Telegram orqali kirilmoqda…' : 'Daftar ochilmoqda…'}</p></div>;
 
   const M = core.WDMath, WDCalc = core.WDCalc, L = core.WDLearn;
   const s = route.s || 'notes', open = !!(route.n || route.a || s === 'lab' || s === 'review');
   const due = notes.filter((n) => N.isDue(n));
   let main;
-  if (route.n) { const n = notes.find((x) => x.id === route.n); main = n ? <NoteEditor key={n.id} M={M} WDCalc={WDCalc} note={n} /> : <Missing />; }
+  if (route.n) { const n = notes.find((x) => x.id === route.n); main = n ? <NoteEditor key={n.id} M={M} WDCalc={WDCalc} note={n} /> : sync === 'syncing' ? <div class="dx-load"><span /><p>Yozuv yuklanmoqda…</p></div> : <Missing />; }
   else if (route.a) main = <AtlasPage key={route.a} M={M} L={L} id={route.a} />;
   else if (s === 'lab') main = <Lab M={M} WDCalc={WDCalc} />;
   else if (s === 'review') main = <Review M={M} WDCalc={WDCalc} notes={notes} />;
@@ -231,12 +240,20 @@ function NoteEditor({ M, WDCalc, note }) {
   const [ins, setIns] = useState(null);
   const [busy, setBusy] = useState('');
   const [msg, setMsg] = useState('');
-  const [menu, setMenu] = useState(false);
+  const [menu, setMenu] = useState(null);     // 'mentor' | 'dl' | 'tg'
+  const [tgLink, setTgLink] = useState(null);
   const paper = useRef(null), latest = useRef(n), dirty = useRef(false), saveT = useRef(null);
   const flush = () => { clearTimeout(saveT.current); if (!dirty.current) return Promise.resolve(); dirty.current = false; return N.save(latest.current); };
   useEffect(() => { const h = () => flush(); window.addEventListener('pagehide', h); return () => { window.removeEventListener('pagehide', h); flush(); }; }, []);
   useEffect(() => { if (fresh) go({ n: note.id }, true); }, []);
-  useEffect(() => { const k = (e) => { if (e.key === 'Escape') { setActive(null); setIns(null); setMenu(false); } }; window.addEventListener('keydown', k); return () => window.removeEventListener('keydown', k); }, []);
+  useEffect(() => { const k = (e) => { if (e.key === 'Escape') { setActive(null); setIns(null); setMenu(null); } }; window.addEventListener('keydown', k); return () => window.removeEventListener('keydown', k); }, []);
+  // bot tugmasi: ?send=png|pdf|html — ochilishi bilan faylni tayyorlab botga yuboradi
+  useEffect(() => {
+    const k = qs().get('send'); if (!['png', 'pdf', 'html'].includes(k)) return;
+    go({ n: note.id }, true);
+    const t = setTimeout(() => file(k, 'tg', true), 1600);
+    return () => clearTimeout(t);
+  }, []);
 
   function put(next, now) { latest.current = next; setN(next); dirty.current = true; clearTimeout(saveT.current); saveT.current = setTimeout(flush, now ? 0 : 700); }
   const setData = (patch) => { const cur = latest.current; put({ ...cur, data: { ...cur.data, ...(typeof patch === 'function' ? patch(cur.data) : patch) } }); };
@@ -246,24 +263,23 @@ function NoteEditor({ M, WDCalc, note }) {
   const dup = (i) => setData((d) => { const B = [...d.blocks], c = JSON.parse(JSON.stringify(B[i])); c.id = Math.random().toString(36).slice(2, 10); B.splice(i + 1, 0, c); return { blocks: B }; });
   const add = (i, t) => { const b = newBlock(t); setData((d) => { const B = [...d.blocks]; B.splice(i, 0, b); return { blocks: B }; }); setIns(null); setActive(b.id); };
 
-  async function png() {
-    setBusy('png'); setActive(null);
-    await new Promise((r) => setTimeout(r, 150));
+  const KL = { png: 'PNG rasm', pdf: 'PDF', html: 'HTML fayl' };
+  async function file(kind, dest, auto) {
+    setMenu(null); setBusy(kind + dest); setActive(null); setTgLink(null); setMsg(dest === 'tg' ? `${KL[kind]} tayyorlanib, Telegram'ga yuborilmoqda…` : '');
+    await flush(); await new Promise((r) => setTimeout(r, 450));     // bloklar ko'rinish holatiga o'tib, grafiklar chizilsin
     try {
-      const { toPng } = await import('html-to-image');
-      const url = await toPng(paper.current, { pixelRatio: 2, preferredFontFormat: 'woff2', backgroundColor: '#ffffff', filter: (el) => !(el.classList && (el.classList.contains('no-export') || el.classList.contains('p3-zoom') || el.classList.contains('gl-list'))) });
-      const a = document.createElement('a'); a.href = url; a.download = (n.data.title || 'daftar').replace(/[^\p{L}\p{N} _-]/gu, '').trim().slice(0, 60) + '.png'; a.click();
-    } catch (e) { setMsg("Rasmga aylantirib bo'lmadi: " + (e.message || e)); }
-    setBusy('');
-  }
-  async function html() {
-    setBusy('html'); setActive(null); await flush();
-    await new Promise((r) => setTimeout(r, 400));          // bloklar ko'rinish holatiga o'tib, grafiklar chizilsin
-    try {
-      const { exportHtml } = await import('../lib/exportHtml.js');
-      const size = await exportHtml({ note: latest.current, paper: paper.current, M });
-      setMsg(`HTML fayl tayyor (${(size / 1048576).toFixed(1)} MB): internetsiz ochiladi, grafiklar aylantiriladi, masalalar tekshiriladi.`);
-    } catch (e) { setMsg("HTML faylni tayyorlab bo'lmadi: " + (e.message || e) + '. Internetni tekshirib, qayta urinib ko\'ring.'); }
+      const S = await import('../lib/share.js');
+      const f = await S.makeFile(kind, { note: latest.current, paper: paper.current, M });
+      if (dest === 'dl') { S.download(f); setMsg(kind === 'html' ? `HTML fayl tayyor (${(f.blob.size / 1048576).toFixed(1)} MB): internetsiz ochiladi, grafiklar aylantiriladi, masalalar tekshiriladi.` : ''); }
+      else {
+        const r = await S.sendTg(kind, f, latest.current);
+        if (r.ok) {
+          setMsg(`${KL[kind]} Drop AI botga yuborildi — Telegram'dagi chatni oching.`);
+          if (auto && S.inTelegram()) setTimeout(() => { try { window.Telegram.WebApp.close(); } catch (e) {} }, 1800);
+        } else if (r.error === 'not_linked') { setTgLink(r.link); setMsg(r.msg || "Avval Telegram'ni ulang: botni ochib «Start» ni bosing, so'ng qayta yuboring."); }
+        else setMsg(r.msg || "Telegram'ga yuborish uchun hisobingizga kiring.");
+      }
+    } catch (e) { setMsg("Faylni tayyorlab bo'lmadi: " + (e.message || e)); }
     setBusy('');
   }
   function srs() {
@@ -275,7 +291,7 @@ function NoteEditor({ M, WDCalc, note }) {
     clearTimeout(saveT.current); dirty.current = false; await N.remove(n.id); go({}, true);
   }
   async function mentor(mode) {
-    setMenu(false); setBusy(mode); setMsg('');
+    setMenu(null); setBusy(mode); setMsg('');
     try {
       const text = latest.current.data.blocks.map((b) => `[${b.t}] ${blockText(b)}`).join('\n').slice(0, 6000);
       const d = await askMentor({ action: 'note', mode, title: latest.current.data.title, text });
@@ -295,8 +311,8 @@ function NoteEditor({ M, WDCalc, note }) {
         <div class="dx-nh-acts">
           <button class={'dx-ic' + (on ? ' on' : '')} onClick={srs}>{I.loop}<span>{on ? 'Takrorlash ' + inDays(n.data.srs.due) : 'Takrorlash'}</span></button>
           <div class="dx-menu-w">
-            <button class="dx-ic" onClick={() => setMenu(!menu)} aria-expanded={menu} disabled={!!busy && busy !== 'png'}>{I.spark}<span>{busy && busy !== 'png' ? 'Yozmoqda…' : MENTOR}</span></button>
-            {menu && (
+            <button class="dx-ic" onClick={() => setMenu(menu === 'mentor' ? null : 'mentor')} aria-expanded={menu === 'mentor'} disabled={['explain', 'example', 'check'].includes(busy)}>{I.spark}<span>{['explain', 'example', 'check'].includes(busy) ? 'Yozmoqda…' : MENTOR}</span></button>
+            {menu === 'mentor' && (
               <div class="dx-menu" role="menu">
                 <button role="menuitem" onClick={() => mentor('explain')}><b>Soddaroq tushuntir</b><span>Oddiy tilda, hayotiy misol bilan</span></button>
                 <button role="menuitem" onClick={() => mentor('example')}><b>Yangi misol qo'sh</b><span>Yechimi va mashqi bilan</span></button>
@@ -304,13 +320,32 @@ function NoteEditor({ M, WDCalc, note }) {
               </div>
             )}
           </div>
-          <button class="dx-ic" onClick={png} disabled={busy === 'png'}>{I.img}<span>{busy === 'png' ? '…' : 'PNG'}</span></button>
-          <button class="dx-ic" onClick={html} disabled={busy === 'html'} title="Internetsiz ochiladigan interaktiv HTML fayl">{I.code}<span>{busy === 'html' ? '…' : 'HTML'}</span></button>
-          <button class="dx-ic" onClick={() => { setActive(null); setTimeout(() => window.print(), 100); }}>{I.pdf}<span>PDF</span></button>
+          <div class="dx-menu-w">
+            <button class="dx-ic" onClick={() => setMenu(menu === 'dl' ? null : 'dl')} aria-expanded={menu === 'dl'} disabled={busy.endsWith('dl')}>{I.dl}<span>{busy.endsWith('dl') ? 'Tayyorlanmoqda…' : 'Yuklab olish'}</span></button>
+            {menu === 'dl' && (
+              <div class="dx-menu" role="menu">
+                <button role="menuitem" onClick={() => file('png', 'dl')}><b>PNG rasm</b><span>Butun yozuv bitta rasmda</span></button>
+                <button role="menuitem" onClick={() => file('pdf', 'dl')}><b>PDF fayl</b><span>A4 sahifalarga bo'lingan</span></button>
+                <button role="menuitem" onClick={() => file('html', 'dl')}><b>Interaktiv HTML</b><span>Internetsiz ochiladi, grafiklar aylanadi</span></button>
+                <button role="menuitem" onClick={() => { setMenu(null); setActive(null); setTimeout(() => window.print(), 100); }}><b>Chop etish</b><span>Printer yoki «PDF sifatida saqlash»</span></button>
+              </div>
+            )}
+          </div>
+          <div class="dx-menu-w">
+            <button class="dx-ic tg" onClick={() => setMenu(menu === 'tg' ? null : 'tg')} aria-expanded={menu === 'tg'} disabled={busy.endsWith('tg')}>{I.tg}<span>{busy.endsWith('tg') ? 'Yuborilmoqda…' : 'Botga'}</span></button>
+            {menu === 'tg' && (
+              <div class="dx-menu" role="menu">
+                <p class="dx-menu-h">Drop AI botga (Telegram) yuborish</p>
+                <button role="menuitem" onClick={() => file('png', 'tg')}><b>PNG rasm</b><span>Chatda darrov ko'rinadi</span></button>
+                <button role="menuitem" onClick={() => file('pdf', 'tg')}><b>PDF fayl</b><span>A4 sahifalar</span></button>
+                <button role="menuitem" onClick={() => file('html', 'tg')}><b>Interaktiv HTML</b><span>Telefonda ham internetsiz ochiladi</span></button>
+              </div>
+            )}
+          </div>
           <button class="dx-ic danger" onClick={remove} aria-label="Yozuvni o'chirish">{I.trash}</button>
         </div>
       </header>
-      {msg && <p class="dx-msg no-print" role="status" onClick={() => setMsg('')}>{msg}</p>}
+      {msg && <div class="dx-msg no-print" role="status"><span onClick={() => setMsg('')}>{msg}</span>{tgLink && <a class="btn btn-primary" href={tgLink} target="_blank" rel="noopener">Botni ochib ulash</a>}</div>}
 
       <div ref={paper} class="dx-paper">
         <textarea class="dx-title" rows={1} value={n.data.title} ref={fit} onInput={(e) => { fit(e.currentTarget); setData({ title: e.currentTarget.value.replace(/\n/g, ' ') }); }} onKeyDown={(e) => { if (e.key === 'Enter') e.preventDefault(); }} placeholder="Sarlavha" aria-label="Sarlavha" />

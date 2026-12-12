@@ -16,6 +16,7 @@
     "@supabase/supabase-js": "^2.120.0",
     "astro": "^7.4.14",
     "html-to-image": "^1.11.13",
+    "jspdf": "^3.0.4",
     "preact": "^11.2.0",
     "three": "^0.187.0"
   },

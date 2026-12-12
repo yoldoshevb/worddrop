@@ -1524,3 +1524,7 @@ h4.nb-h{font-size:19px}h5.nb-h{font-size:16.5px}
 }
 .bk.t-graph>.bk-tools{right:70px}
 .nb-tbl .mx-field math-field::part(virtual-keyboard-toggle),.nb-opt .mx-field math-field::part(virtual-keyboard-toggle){display:none}
+.dx-menu-h{margin:4px 8px 6px;font:700 12.5px var(--font);color:var(--mute)}
+.dx-ic.tg{color:#1C6A9E}
+.dx-msg{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.dx-msg span{flex:1;min-width:200px;cursor:pointer}

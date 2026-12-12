@@ -18,7 +18,7 @@ async function b64(url) {
   return btoa(s);
 }
 // KaTeX CSS: faqat woff2 shriftlar, base64 ko'rinishida ichiga
-async function katexCss() {
+export async function katexCss() {
   let css = await text(KATEX + 'katex.min.css');
   const fonts = [...new Set([...css.matchAll(/url\((fonts\/[^)]+\.woff2)\)/g)].map((m) => m[1]))];
   const data = {};
@@ -30,7 +30,7 @@ async function katexCss() {
   return css;
 }
 
-export async function exportHtml({ note, paper, M }) {
+export async function buildHtml({ note, paper, M }) {
   const d = note.data;
   const [kcss, kjs, man, viewer] = await Promise.all([
     katexCss(), text(KATEX + 'katex.min.js'), fetch('/core/manifest.json', { cache: 'no-cache' }).then((r) => r.json()), text('/export/viewer.js'),
@@ -85,11 +85,6 @@ ${parts.join('\n')}
 <script>window.SAT_VENDOR_BASE='';${safeJs(calc)}</script>
 <script>${safeJs(viewer)}</script>
 </body></html>`;
-  const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
-  const a = document.createElement('a');
-  a.href = URL.createObjectURL(blob); a.download = title.replace(/[^\p{L}\p{N} _-]/gu, '').trim().slice(0, 60) + '.html';
-  document.body.appendChild(a); a.click(); a.remove();
-  setTimeout(() => URL.revokeObjectURL(a.href), 4000);
-  return blob.size;
+  return new Blob([html], { type: 'text/html;charset=utf-8' });
 }
 function CSS_ID(id) { return window.CSS && window.CSS.escape ? window.CSS.escape(id) : id; }

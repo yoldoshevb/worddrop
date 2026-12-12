@@ -507,3 +507,20 @@ Egasining talablari: hammasi 100% LaTeX bo'lsin, joy keng va tartibli bo'lsin, i
   - Build: `npm run build` endi `scripts/build-export.mjs` ni ham ishga tushiradi. viewer.js gitga kiritilmaydi; service worker uni keshlaydi, shuning uchun eksport internetsiz ham ishlaydi.
   - Sinov: fayl internetsiz va har qanday tarmoq so'rovi bloklangan holda ochildi. 2 ta jonli grafik ishladi, 24 ta formula LaTeX'da chiqdi, masala tekshiruvi ishladi, xato yo'q.
   - Qo'shimcha: tor ekranda 3D kamera biroz uzoqlashadi va o'q sonlari kamroq ko'rsatiladi, shuning uchun yozuvlar kesilmaydi va bir-biriga yopishmaydi.
+
+## 2026-12-12 — Daftar fayllarini Drop AI bot orqali olish (egasi: «PDF/PNG/HTML ni Drop AI bot orqali ham olish mumkin bo'lsin»)
+- **Daftar → bot.** Yozuv sahifasida ikkita menyu bor:
+  - «Yuklab olish»: PNG, PDF, interaktiv HTML, chop etish;
+  - «Botga»: PNG, PDF, HTML.
+  - PDF endi haqiqiy fayl (jsPDF, A4). Uzun yozuv sahifalarga bo'linadi va kesish joyi bo'sh qatorga to'g'ri keladi, shuning uchun matn qatori o'rtasidan kesilmaydi.
+  - PNG va PDF'da KaTeX shriftlari aniq og'irligi bilan joylanadi (`fontEmbedCSS`), oldin formulalar qalin chiqib qolardi. Grafik yonidagi formulalar ro'yxati ham rasmga tushadi.
+- **Server:** `sat-api` multipart so'rovni qabul qiladi (`action=tg-send`, `tg.ts`).
+  - Fayl foydalanuvchining ulangan chatiga (`wd_tg_chats.user_id`) `sendDocument` bilan yuboriladi. Xabarda sarlavha bo'ladi va «Daftarda ochish» tugmasi qo'shiladi.
+  - Hisob ulanmagan yoki bot bloklangan bo'lsa, bir martalik `wd_tg_codes` kodi yaratiladi va Daftar «Botni ochib ulash» tugmasini ko'rsatadi. Bu ulash botdagi mavjud /start <kod> oqimi orqali ishlaydi.
+  - Cheklovlar: kuniga 40 ta fayl, bitta fayl 20 MB gacha.
+- **Bot → Daftar.**
+  - `/daftar` buyrug'i va asosiy menyudagi «SAT Daftar» tugmasi `sat_notes` dan oxirgi 8 ta yozuvni ko'rsatadi.
+  - Yozuv tanlansa, PNG, PDF va HTML tugmalari chiqadi. Ular Daftarni Telegram Mini App sifatida ochadi (`?n=<id>&send=png|pdf|html`).
+  - Daftar `tg_login` (initData) orqali avtomatik kiradi, yozuvlarni tortib oladi, faylni yasab shu chatga yuboradi va o'zi yopiladi.
+  - Fayl serverda emas, brauzerda yasaladi: formula, 3D va 2D grafikni to'g'ri chizish uchun brauzer kerak.
+- Sinov: lokal sinovda PDF, PNG va HTML yuklab olindi (PDF ichini tekshirdim). Hisobga kirilmagan holda bot xabari to'g'ri chiqdi. Audit 0.

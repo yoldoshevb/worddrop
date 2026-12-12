@@ -36,6 +36,7 @@ const GROQ = Deno.env.get("GROQ_API_KEY") ?? "";
 const SB_URL = Deno.env.get("SUPABASE_URL")!;
 const SB_SERVICE = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
 const APP_URL = "https://worddrop.uz/app.html";
+const SAT_DAFTAR = "https://sat.worddrop.uz/daftar/";
 const FN_URL = `${SB_URL}/functions/v1/tg-bot`;
 const db = createClient(SB_URL, SB_SERVICE, { auth: { persistSession: false } });
 
@@ -207,6 +208,7 @@ const KB_MAIN = { inline_keyboard: [
   [{ text: "☀️ Kun so'zi", callback_data: "w" }, { text: "🎯 Viktorina", callback_data: "q" }],
   [{ text: "🧠 Takrorim", callback_data: "r" }, { text: "🏆 Reyting", callback_data: "t" }],
   [{ text: "⚙️ Sozlamalar", callback_data: "s" }, { text: "📱 WordDrop'ni ochish", web_app: { url: APP_URL } }],
+  [{ text: "📒 SAT Daftar (PNG · PDF · HTML)", callback_data: "dl" }],
   [{ text: "⭐ WordDrop Pro", callback_data: "P" }],
 ] };
 function kbSettings(c: any) {
@@ -226,6 +228,41 @@ async function upsertChat(from: any, chatId: number) {
   await db.from("wd_tg_chats").insert(row);
   const { data: d2 } = await db.from("wd_tg_chats").select("*").eq("chat_id", chatId).maybeSingle();
   return d2;
+}
+
+/* ───────── SATScholar Daftar: yozuvlarni PNG / PDF / HTML qilib olish ─────────
+   Fayl brauzerda yasaladi (formula, 2D/3D grafik) — shuning uchun tugmalar Daftarni Telegram Mini App sifatida ochadi:
+   ?send=png|pdf|html — Daftar Telegram orqali kiradi, faylni tayyorlab shu chatga yuboradi va o'zi yopiladi. */
+async function daftarList(chat: any, edit?: number) {
+  const open = { text: "📒 Daftarni ochish", web_app: { url: SAT_DAFTAR + "?tg=1" } };
+  if (!chat.user_id) {
+    const t = "📒 <b>SAT Daftar</b>\nFormula, 2D/3D grafik va masalalar yozilgan shaxsiy daftaringizni shu yerga PNG, PDF yoki interaktiv HTML qilib olasiz.\n\nDaftarni ochganingizda Telegram hisobingiz bilan avtomatik kirasiz.";
+    return edit ? tg("editMessageText", { chat_id: chat.chat_id, message_id: edit, text: t, parse_mode: "HTML", reply_markup: { inline_keyboard: [[open]] } }) : send(chat.chat_id, t, { reply_markup: { inline_keyboard: [[open]] } });
+  }
+  const { data } = await db.from("sat_notes").select("id,data,updated_at").eq("user_id", chat.user_id).eq("deleted", false).order("updated_at", { ascending: false }).limit(8);
+  const list = (data || []).filter((n: any) => n.data);
+  const t = list.length
+    ? `📒 <b>SAT Daftar</b> — oxirgi yozuvlar\nYozuvni tanlang — PNG, PDF yoki interaktiv HTML qilib shu chatga yuboraman.`
+    : "📒 <b>SAT Daftar</b>\nHali hisobingizga saqlangan yozuv yo'q. Daftarni ochib birinchi yozuvni yarating — keyin uni shu yerda fayl qilib olasiz.";
+  const rows: any[][] = list.map((n: any) => [{ text: clip(n.data.title || "Nomsiz yozuv", 60), callback_data: "dn:" + n.id }]);
+  rows.push([open]);
+  return edit ? tg("editMessageText", { chat_id: chat.chat_id, message_id: edit, text: t, parse_mode: "HTML", reply_markup: { inline_keyboard: rows } }) : send(chat.chat_id, t, { reply_markup: { inline_keyboard: rows } });
+}
+async function daftarNote(chat: any, id: string, edit?: number) {
+  if (!chat.user_id || !/^[0-9a-f-]{36}$/i.test(id)) return daftarList(chat, edit);
+  const { data: n } = await db.from("sat_notes").select("id,data").eq("id", id).eq("user_id", chat.user_id).eq("deleted", false).maybeSingle();
+  if (!n) return daftarList(chat, edit);
+  const blocks = Array.isArray(n.data?.blocks) ? n.data.blocks : [];
+  const kinds: Record<string, string> = { text: "matn", tex: "formula", graph: "grafik", table: "jadval", prob: "masala", draw: "chizma" };
+  const parts = [...new Set(blocks.map((b: any) => kinds[b.t]).filter(Boolean))].join(", ");
+  const u = (k: string) => ({ web_app: { url: `${SAT_DAFTAR}?n=${n.id}&send=${k}` } });
+  const t = `📒 <b>${esc(n.data.title || "Nomsiz yozuv")}</b>\n${parts ? "Ichida: " + parts + "\n" : ""}\nQaysi ko'rinishda yuboray?`;
+  const kb = { inline_keyboard: [
+    [{ text: "🖼 PNG", ...u("png") }, { text: "📄 PDF", ...u("pdf") }, { text: "🌐 HTML", ...u("html") }],
+    [{ text: "✏️ Daftarda ochish", web_app: { url: `${SAT_DAFTAR}?n=${n.id}&tg=1` } }],
+    [{ text: "⬅️ Ro'yxat", callback_data: "dl" }],
+  ] };
+  return edit ? tg("editMessageText", { chat_id: chat.chat_id, message_id: edit, text: t, parse_mode: "HTML", reply_markup: kb }) : send(chat.chat_id, t, { reply_markup: kb });
 }
 
 /* ───────── Viktorina ───────── */
@@ -518,6 +555,7 @@ async function onUpdate(u: any) {
   if (text === "/word") return richWord(chat.chat_id);
   if (/^\/speaking(?:@WordDropUzBot)?$/i.test(text)) return speakingMenu(chat.chat_id);
   if (text === "/quiz") return sendQuiz(chat.chat_id);
+  if (/^\/daftar(?:@\w+)?$/i.test(text)) return daftarList(chat);
   if (text === "/review") return onCallback({ data: "r", message: { chat: { id: chat.chat_id, type: "private" } }, id: "" });
   if (text === "/top") return onCallback({ data: "t", message: { chat: { id: chat.chat_id, type: "private" } }, id: "" });
   if (text === "/settings") return show(chat.chat_id, "⚙️ <b>Sozlamalar</b>\nEslatmalar Toshkent vaqti bo'yicha keladi.", { reply_markup: kbSettings(chat) });
@@ -555,6 +593,8 @@ async function onCallback(cq: any) {
   if (data === "Pt") return show(chatId, TERMS_TEXT);
   if (data === "Pc") { const r = chat.user_id ? await cancelSub(chat.user_id) : { ok: false, error: "Hisob ulanmagan" }; return show(chatId, r.ok ? `Obuna bekor qilindi. Pro ${fmtDay(Date.parse((r as any).until))} gacha ishlashda davom etadi.` : "Bekor qilinmadi: " + esc((r as any).error)); }
   if (data === "w") return richWord(chatId);
+  if (data === "dl") return daftarList(chat, cq.message?.message_id);
+  if (data.startsWith("dn:")) return daftarNote(chat, data.slice(3), cq.message?.message_id);
   const review=/^(rx|rp|rr):(\d+)(?::(\d+))?$/.exec(data);
   if(review && cq.from?.id===chatId){
     const id=Number(review[2]), n=Number(review[3]||0);
@@ -1543,7 +1583,7 @@ async function setupBot() {
       { command: "speaking", description: "Multilevel Speaking mashqi" }, { command: "word", description: "Kun so'zi" }, { command: "quiz", description: "Viktorina" },
       { command: "review", description: "Takrorim" }, { command: "top", description: "Reyting" },
       { command: "settings", description: "Eslatmalar" }, { command: "pro", description: "WordDrop Pro (Stars)" },
-      { command: "paysupport", description: "To'lov bo'yicha yordam" }, { command: "terms", description: "Pro shartlari" }, { command: "menu", description: "Menyu" } ] });
+      { command: "daftar", description: "SAT Daftar: PNG, PDF, HTML" }, { command: "paysupport", description: "To'lov bo'yicha yordam" }, { command: "terms", description: "Pro shartlari" }, { command: "menu", description: "Menyu" } ] });
     await tg("setMyCommands", { scope: { type: "all_group_chats" }, commands: [
       { command: "quiz", description: "Guruh viktorinasi" }, { command: "word", description: "Kun so'zi" },
       { command: "unut", description: "Drop men haqimdagi xotirani o'chirsin" }, { command: "qayt", description: "Drop yana menga gapirsin" },
