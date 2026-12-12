@@ -546,3 +546,22 @@ Egasining talablari: hammasi 100% LaTeX bo'lsin, joy keng va tartibli bo'lsin, i
   - Yangi ochiq `quote-cards` papkasi (8 MB, faqat png va jpeg) — migratsiya `20261213010000_quote_cards_bucket.sql`.
   - Cheklovlar: kuniga 40 ta yuborish va 60 ta joylash.
 - Sinov: Chrome'da 390 px ekranda Castle, Notes from Underground va The Stranger kitoblarida qisqa (7 so'z), o'rtacha (28 so'z) va uzun (116 so'z) tanlovlar sinaldi. Hamma uslub va hikoya rasmi chizildi, xato chiqmadi. lit-share funksiyasi javob bermoqda.
+
+## 2026-12-13 — Iqtibos rasmi v2: haqiqiy kitob ko'rinishi va qo'lda chizilgan belgilar (egasi: «3D yuza, haqiqiy kitob atmosferasi; marker va qalam belgilari inson xatolari bilan»)
+- `quote.v1.js` → `quote.v2.js`, `lit.v116.js` → `lit.v117.js` (yangi modul nomi uchun).
+- **Kitob sahifasi (Kitob · marker, Kitob · qalam):** sahifa avval tekis chiziladi, keyin varaq egiladi.
+  - Muqova tomonga yaqinlashgan sari matn siqiladi va qatorlar silliq egiladi.
+  - Muqova orasida chuqur soya, egilgan joyda yengil yaltirash, notekis yorug'lik, pastki qismi va burchaklari biroz qoraygan.
+  - Varaq biroz qiyshaygan, kamera xiraligi va qog'oz donadorligi bor.
+  - Toq sahifada muqova chapda, juft sahifada o'ngda.
+- **«Sahifa» (kulrang) uslubi:** muqova soyasisiz, yengil fotosurat ko'rinishi.
+- **Marker (kartada ham, sahifada ham):** qo'lda chizilgandek.
+  - Uchi qiya, yuqori va pastki qirrasi notekis, chiziq qator bo'ylab og'adi.
+  - Ba'zan kech boshlanadi yoki so'zdan oshib ketadi.
+  - Ikki marta o'tilgan joy to'qroq, boshida siyoh yig'iladi, ichida quruq marker izi bor.
+- **Qalam:**
+  - Tagiga chizilgan chiziq egri va titroq, qalinligi bosimga qarab o'zgaradi, oxiri ingichkalashadi, ba'zan ikki marta o'tilgan.
+  - Qavslarning burchaklari va ilmoqlari har xil uzunlikda, vertikal chizig'i egilgan.
+- **Tezlik:** orqa sahifadan ko'rinadigan matn endi kichik o'lchamda bir marta chizilib, keyin kattalashtiriladi. «Kitob · qalam» uslubini chizish 7 soniyadan 0,3 soniyaga tushdi.
+- **Hikoya rasmi (kitob sahifasi):** sahifa stol rangidagi fonda, soyasi bilan.
+- Sinov: Chrome'da 390 px ekranda The Castle, Notes from Underground va The Stranger kitoblarida sinaldi. Barcha uslublar va hikoya rasmi chizildi, xato chiqmadi.
