@@ -676,3 +676,14 @@ Egasining talablari: hammasi 100% LaTeX bo'lsin, joy keng va tartibli bo'lsin, i
   - atamalardan qavslar olib tashlandi, chunki model ularni matnga ko'chirib qo'yayotgan edi;
   - ter, ikki qo'shuv ikki va idiomalar qoidasi qo'shildi («How can I help it?» va boshqalar).
 - Jonli sinovda (3.2-bob, 6 ta xatboshi) atamalar, «sen/siz» murojaati, «» va apostrof to'g'ri chiqdi. Sinov paytida bob vaqtincha bepul qilingan edi, keyin yana pullik holatiga qaytarildi.
+
+## 2026-12-13 — Yangi asar: Albert Camus, «The Rebel» (o'quv nashri) (egasi: «The Stranger kabi, The Fall kabi to'laqonli o'quv nashri qilib qo'shing, lekin chala emas»)
+- `content/adabiyot/camus-the-rebel.json` qo'shildi:
+  - o'quv nashri (`edition: study`, chunki asar hali mualliflik huquqi bilan himoyalangan), daraja B2–C1;
+  - 28 bob, 205 xatboshi, taxminan 15 700 so'z: kirish bobi, Kirish (mantiqiy jinoyat), Birinchi qism (isyonkor), Ikkinchi qism (metafizik isyon: Qobil, Sad, dendilar, Ivan Karamazov, Shtirner, Nitsshe, Lotreamon, syurrealizm, nigilizm va tarix), Uchinchi qism (tarixiy isyon: qirolqotillar, Terror, Hegel, rus terrorchilari, Kalyayev, fashizm, Marks, isyon va inqilob), To'rtinchi qism (isyon va san'at, roman, uslub), Beshinchi qism (tushlik tafakkuri, me'yor, nigilizmdan narida) va xotima (Sartr bilan janjal, meros, savollar) — hech bir bo'lim tushib qolmagan;
+  - matn to'liq bizning qayta bayonimiz, faqat bir necha juda qisqa iqtibos; egasi yuborgan tarjima fayli ilovaga qo'yilmadi, faqat bizning matnimiz unga o'xshab qolmaganini tekshirish uchun ishlatildi (7 so'zli takrorlar qidirildi va qayta yozildi);
+  - har bir xatboshining o'zbekcha tarjimasi; har bobda 8 ta lug'at so'zi, 3 ta savol, qisqacha mazmun va izoh.
+- Meta: asar tavsifi, nega o'qish kerakligi, muallif haqida, 11 ta siymo, 6 ta mavzu, nashr izohi va ogohlantirish (qotillik, terror, qatllar, lagerlar, shafqatsizlik, o'z joniga qasd).
+- Muqova: egasi yuborgan rasm (Vintage International nashri dizayni), `fronted/lit-covers/camus-the-rebel.v1.jpg` / `.webp`, o'lchami 600×930.
+- 1-bob bepul, `sort` = 11.
+- `lit-sync` orqali bazaga yozildi.
