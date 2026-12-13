@@ -687,3 +687,16 @@ Egasining talablari: hammasi 100% LaTeX bo'lsin, joy keng va tartibli bo'lsin, i
 - Muqova: egasi yuborgan rasm (Vintage International nashri dizayni), `fronted/lit-covers/camus-the-rebel.v1.jpg` / `.webp`, o'lchami 600×930.
 - 1-bob bepul, `sort` = 11.
 - `lit-sync` orqali bazaga yozildi.
+
+## 2026-12-13 — Yangi asar: Albert Camus, «Exile and the Kingdom» (o'quv nashri) (egasi: «keyingi asari Exile and The Kingdom asarini ham full qo'shing hozirgi kabi»)
+- `content/adabiyot/camus-exile-and-the-kingdom.json` qo'shildi:
+  - o'quv nashri (`edition: study`, chunki asar hali mualliflik huquqi bilan himoyalangan), daraja B2–C1;
+  - to'plamdagi oltita hikoyaning hammasi, har biri ikki bobda — 12 bob, 92 xatboshi, taxminan 8 700 so'z: «Xiyonatkor ayol», «Murtad yoki chalkash aql», «Jim qolganlar», «Mehmon», «Iona yoki ishdagi rassom», «O'sayotgan tosh» — boshidan oxirigacha, hech bir hikoya tushib qolmagan;
+  - matn to'liq bizning qayta hikoyamiz; O'Brien va Cosman tarjimalaridan matn olinmagan, tarjimadagi mashhur jumlalarga o'xshab qolgan joylar qayta yozildi;
+  - har bir xatboshining o'zbekcha tarjimasi; har bobda 8 ta lug'at so'zi, 3 ta savol, qisqacha mazmun va izoh.
+- Meta: asar tavsifi, nega o'qish kerakligi, muallif haqida, 11 ta qahramon, 6 ta mavzu, nashr izohi va ogohlantirish (qotillik, mayib qilish, shafqatsiz marosimlar, bolaning kasalligi, xiyonat, mustamlakachilik).
+- `part` = null (hikoya nomi bob sarlavhasida), shuning uchun mundarijada «N-qism» sarlavhalari chiqmaydi.
+- Janr: «Hikoyalar» (yangi filtr), «Ekzistensializm», «Klassika».
+- Muqova: egasi yuborgan rasm (Vintage International nashri, Carol Cosman tarjimasi dizayni), `fronted/lit-covers/camus-exile-and-the-kingdom.v1.jpg` / `.webp`, o'lchami 600×926.
+- 1-bob bepul, `sort` = 11.
+- `lit-sync` orqali bazaga yozildi.

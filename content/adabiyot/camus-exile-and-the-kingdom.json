@@ -1,0 +1,1508 @@
+{
+ "id": "camus-exile-and-the-kingdom",
+ "title": "Exile and the Kingdom",
+ "author": "Albert Camus",
+ "year": 1957,
+ "orig_lang": "fr",
+ "edition": "study",
+ "level": "B2–C1",
+ "genres": [
+  "Hikoyalar",
+  "Ekzistensializm",
+  "Klassika"
+ ],
+ "sort": 11,
+ "free_chapters": 1,
+ "published": true,
+ "cover": {
+  "bg": "#FFFFFF",
+  "ink": "#111111",
+  "accent": "#111111",
+  "motif": "none",
+  "img": "/lit-covers/camus-exile-and-the-kingdom.v1.webp"
+ },
+ "meta": {
+  "title_uz": "Surgun va saltanat",
+  "orig_title": "L'Exil et le royaume",
+  "blurb_uz": "Oltita hikoya, oltita yolg'iz inson. Zerikarli nikohda yashayotgan ayol cho'l ustidagi yulduzli tunda o'zini qayta topadi. Tuz shahrida tili kesilgan missioner sevgi Xudosidan nafrat butiga o'tadi. Mag'lub bo'lgan ishchilar xo'jayinga qarshi sukut saqlaydi. Qorli yassi tog'likdagi o'qituvchi qotil mahbusni qamoqxonaga topshirishni istamaydi. Mashhur rassom olomondan qochib, shift ostidagi qorong'i xonachaga yashirinadi. Braziliyadagi fransuz muhandisi esa birovning og'ir toshini ko'tarib, cherkovga emas, kambag'allar uyiga olib boradi.",
+  "why_uz": "Kamyuning tugallangan so'nggi badiiy kitobi, u Nobel mukofotini olgan yili chiqqan. Har bir hikoya bitta savol atrofida: inson o'zini begona his qilgan dunyoda — nikohda, cho'lda, ustaxonada, urush arafasidagi Jazoirda, shon-shuhrat ichida — o'z «saltanati»ni, ya'ni erkinlik va birdamlikni qanday topadi? Bu nashrda oltita hikoyaning har biri ikki bobda, boshidan oxirigacha tushunarli ingliz tilida qayta hikoya qilingan. Hikoyalar qisqa va har biri alohida o'qiladi, shuning uchun B2–C1 o'quvchi uchun Kamyu bilan tanishishning eng qulay yo'llaridan biri; «Mehmon» esa dunyo bo'ylab maktab va universitetlarda eng ko'p o'qitiladigan hikoyalardan.",
+  "author_uz": "Alber Kamyu (1913–1960) — Jazoirda tug'ilgan fransuz yozuvchisi, dramaturgi va faylasufi. Kambag'al oilada, kar onasi bilan o'sgan; amakisi bochkasoz bo'lgan. «Begona», «Vabo», «Sizif afsonasi», «Isyonkor inson», «Qulash» asarlari muallifi. «Surgun va saltanat» 1957-yilning bahorida chiqqan, o'sha yilning kuzida esa Kamyu 44 yoshida Nobel mukofotini olgan. Jazoir mustaqillik urushi yillarida u ham mustamlakachilik adolatsizligini, ham terrorni rad etgan. 1960-yilda avtohalokatda vafot etgan.",
+  "edition_uz": "Bu — WordDrop o'quv nashri. «Surgun va saltanat» hali mualliflik huquqi bilan himoyalangan (O'zbekistonda 2030-yil oxirigacha), shuning uchun bu yerda Kamyuning asl matni ham, uning inglizcha tarjimalari ham emas, balki WordDrop jamoasi yozgan to'liq qayta hikoya berilgan: to'plamdagi oltita hikoyaning hammasi — «Xiyonatkor ayol», «Murtad yoki chalkash aql», «Jim qolganlar», «Mehmon», «Iona yoki ishdagi rassom», «O'sayotgan tosh» — har biri ikki bobda, boshidan oxirigacha, ingliz tilida, har bir xatboshining o'zbekcha tarjimasi, lug'at, savollar va izohlar bilan. Voqealar, qahramonlar va g'oyalar asl hikoyalarga sodiq, jumlalar bizniki. Asl kitobni (fransuzcha «L'Exil et le royaume», Gallimard, 1957; inglizcha Justin O'Brien tarjimasi, 1958, va Carol Cosman tarjimasi, 2006) kitob do'konidan yoki kutubxonadan o'qishingiz mumkin. Muqova rasmi — Vintage International nashri (Carol Cosman tarjimasi) dizayni.",
+  "source_uz": "WordDrop o'quv nashri; asl asar: Albert Camus, L'Exil et le royaume (Gallimard, 1957).",
+  "warn_uz": "Hikoyalarda zo'ravonlik va qotillik (otib o'ldirish, o'roq-pichoq bilan o'ldirilgan odam), qiynoq va mayib qilish (tilni kesish), shafqatsiz diniy marosimlar, bolaning to'satdan og'ir kasal bo'lib qolishi, ichkilikbozlik va nikohdagi xiyonat, mustamlakachilik va irqiy keskinlik, dinga tanqidiy qarashlar uchraydi. Ular og'ir tafsilotlarsiz hikoya qilingan. Agar bu mavzular sizga shaxsan og'ir bo'lsa, ishongan odamingiz yoki mutaxassis bilan gaplashing.",
+  "characters": [
+   {
+    "name": "Janine and Marcel",
+    "uz": "Janin va Marsel — «Xiyonatkor ayol»dagi er-xotin: gazmol sotadigan Marsel va zerikarli nikohda o'zini yo'qotgan, cho'lda bir lahzaga erkinlikni his qilgan Janin"
+   },
+   {
+    "name": "The renegade",
+    "uz": "Murtad — Tag'aza tuz shahriga borib, sevgi Xudosidan Fetish butiga sig'inishga o'tgan, tili kesilgan missioner"
+   },
+   {
+    "name": "Yvars",
+    "uz": "Ivar — «Jim qolganlar»dagi qirq yoshli bochkasoz; mag'lub bo'lgan ish tashlashdan keyin ishga qaytgan ishchi"
+   },
+   {
+    "name": "Lassalle",
+    "uz": "Lassal — bochka ustaxonasining yosh egasi; ishchilar sukutiga duch kelgan xo'jayin"
+   },
+   {
+    "name": "Daru",
+    "uz": "Daru — «Mehmon»dagi qorli yassi tog'likda yolg'iz yashaydigan o'qituvchi; mahbusni topshirishni rad etgan odam"
+   },
+   {
+    "name": "The Arab prisoner",
+    "uz": "Arab mahbus — amakivachchasini o'ldirgan, Daruning mehmoni bo'lgan va oxirida qamoqxona yo'lini tanlagan odam"
+   },
+   {
+    "name": "Balducci",
+    "uz": "Balduchchi — mahbusni maktabga olib kelgan keksa korsikalik jandarm"
+   },
+   {
+    "name": "Gilbert Jonas",
+    "uz": "Jilber Iona — o'z omad yulduziga ishongan, shon-shuhrat ichida ijod qila olmay qolgan parijlik rassom"
+   },
+   {
+    "name": "Louise and Rateau",
+    "uz": "Luiza va Rato — Ionaning o'ziga butunlay berilgan xotini va uning halol, bolalikdan do'sti, me'mor"
+   },
+   {
+    "name": "D'Arrast",
+    "uz": "D'Arrast — Braziliyaning Iguape shaharchasiga to'g'on qurish uchun kelgan, o'z joyini izlayotgan fransuz muhandisi"
+   },
+   {
+    "name": "The cook",
+    "uz": "Oshpaz — kemasi cho'kkanda qutulib qolsa, yurishda ellik kilogrammlik tosh ko'tarishga va'da bergan sobiq kema oshpazi"
+   }
+  ],
+  "themes": [
+   {
+    "t": "Exile",
+    "uz": "Surgun — begona joyda yoki begona hayotda o'zini o'z o'rnida his qilmaslik; har bir qahramonning boshlang'ich holati"
+   },
+   {
+    "t": "The kingdom",
+    "uz": "Saltanat — erkinlik, tabiat bilan birlik yoki boshqalar bilan birdamlik lahzasi; ko'pincha qisqa va mo'rt"
+   },
+   {
+    "t": "Solitary or solidary",
+    "uz": "Yolg'iz yoki birdam — Ionaning kartinasidagi so'z: inson yolg'izlik va boshqalarga tegishlilik orasida yashaydi"
+   },
+   {
+    "t": "Silence and communication",
+    "uz": "Sukunat va muloqot — kesilgan til, ishchilar sukuti, aytilmagan so'zlar: odamlar bir-birini tushuntira olmaydi"
+   },
+   {
+    "t": "Power and fanaticism",
+    "uz": "Hokimiyat va mutaassiblik — mutlaq xo'jayin izlagan aql («Murtad») va uning zo'ravonlikka olib borishi"
+   },
+   {
+    "t": "Choice and responsibility",
+    "uz": "Tanlov va mas'uliyat — Daru va D'Arrastning qarorlari: insonni qonun yoki odat emas, vijdon boshqaradi"
+   }
+  ]
+ },
+ "chapters": [
+  {
+   "part": null,
+   "title": "The Adulterous Woman (I): the bus across the plateau",
+   "title_uz": "Xiyonatkor ayol (I): yassi tog'likdagi avtobus",
+   "paras": [
+    {
+     "en": "A fly had been buzzing inside the bus for a long time, even though every window was closed. It flew slowly up and down, tired and silent, and Janine watched it without really seeing it. Outside, a cold wind was blowing sand against the glass. It was winter on the high plateau of Algeria, and the old bus was crossing a land of stones and dust on its way south. Beside her, her husband Marcel was half asleep, his head falling forward and then jerking up again each time the bus hit a hole in the road.",
+     "uz": "Hamma derazalar yopiq bo'lsa ham, avtobus ichida bir pashsha anchadan beri g'ing'illab uchib yurardi. U charchagan va jimgina holda sekin yuqoriga-pastga uchar, Janin esa unga qarab tursa-da, aslida uni ko'rmasdi. Tashqarida sovuq shamol oynaga qum urib turardi. Jazoirning baland yassi tog'ligida qish edi, eski avtobus esa janubga qarab tosh va changdan iborat yerlarni kesib o'tmoqda edi. Uning yonida eri Marsel yarim uyquda o'tirardi: boshi oldinga osilib tushar, avtobus yo'ldagi har bir chuqurga tushganda esa birdan yana ko'tarilardi."
+    },
+    {
+     "en": "Marcel sold cloth. He had a shop in the coastal town where they lived, and before the war it had done well. After the war, business became difficult, and he decided to stop paying the middlemen. He would travel himself to the villages of the south and sell his fabrics directly to the Arab shopkeepers there. Janine had not wanted to come. She disliked long journeys, and she was afraid of being bored. But Marcel had insisted, and in the end she had agreed, partly because she had imagined a softer Africa, full of palm trees and warm golden sand.",
+     "uz": "Marsel gazmol sotardi. Ular yashaydigan sohil shahrida uning do'koni bor edi va urushdan oldin ishlari yaxshi borardi. Urushdan keyin savdo qiyinlashdi va u vositachilarga pul to'lashni to'xtatishga qaror qildi. U janubdagi qishloqlarga o'zi borib, gazmollarini u yerdagi arab do'kondorlarga to'g'ridan-to'g'ri sotmoqchi edi. Janin kelishni istamagan edi. U uzoq safarlarni yoqtirmas va zerikib qolishdan qo'rqardi. Lekin Marsel qattiq turib oldi va oxiri u rozi bo'ldi, qisman shuning uchunki xayolida xurmo daraxtlari va iliq oltin qumga to'la mayinroq bir Afrikani tasavvur qilgan edi."
+    },
+    {
+     "en": "Now she saw only grey stones under a grey sky. Janine was a large woman, tall and heavy, and in the narrow seat she felt her own body pressing against everything. Twenty-five years earlier she had been slim and strong. She had studied law, she had loved swimming and sport, and young men had looked at her. She had married Marcel because he loved her, and because being loved made her feel that she existed. They had no children. Over the years the shop, the flat and the quiet evenings had filled her life, and she had stopped asking what else it might contain.",
+     "uz": "Endi u faqat kulrang osmon ostidagi kulrang toshlarni ko'rardi. Janin yirik ayol edi, baland bo'yli va to'la, tor o'rindiqda esa o'z tanasi hamma narsaga tirab turganini his qilardi. Yigirma besh yil oldin u ozg'in va baquvvat bo'lgan. Huquqshunoslikni o'qigan, suzish va sportni yaxshi ko'rgan, yigitlar unga qarab qolishgan. U Marselga uni sevgani uchun turmushga chiqqan edi, chunki sevilish unga o'zining mavjudligini his qildirardi. Ularning farzandi yo'q edi. Yillar davomida do'kon, kvartira va sokin oqshomlar uning hayotini to'ldirdi va u bu hayotda yana nima bo'lishi mumkinligini so'rashni to'xtatgan edi."
+    },
+    {
+     "en": "The other passengers were Arabs, wrapped in their woollen burnouses against the cold, sitting very still and saying almost nothing. Only one other European was on board: a young French soldier sitting opposite her. He was thin, with a narrow sunburned face, and he kept looking at her with his pale eyes. Janine felt his stare on her skin. At first it embarrassed her, then it made her strangely aware of herself, of her heavy arms, of her age. Later the soldier leaned forward and silently offered her a little tin of sweets. She took one, and he looked away.",
+     "uz": "Boshqa yo'lovchilar arablar edi: sovuqdan saqlanish uchun jun burnuslarga o'ranib olgan, qimir etmay o'tirgan va deyarli hech narsa demaydigan odamlar. Avtobusda yana faqat bitta yevropalik bor edi: uning ro'parasida o'tirgan yosh fransuz askari. U ozg'in edi, ingichka yuzini oftob qoraytirgan, och rangli ko'zlari bilan Janinga tinmay qarab turardi. Janin uning nigohini terisida his qildi. Avvaliga bu uni xijolat qildi, keyin esa g'alati tarzda o'zini — og'ir qo'llarini, yoshini — anglashga majbur qildi. Keyinroq askar oldinga engashib, indamay unga kichik bir quti konfet uzatdi. Janin bittasini oldi, askar esa nigohini boshqa tomonga burdi."
+    },
+    {
+     "en": "In the afternoon the wind grew stronger and the air turned yellow with sand. The bus slowed down and finally stopped. The driver climbed out, covered his face with a scarf and began to work on the engine, while the passengers waited in silence. When the storm calmed a little, Janine saw figures standing around the bus. They had appeared from nowhere, thin men in rags, and a child, and they stood without moving, looking at the travellers. Nobody spoke to them. Then the engine started again, the bus moved on, and the figures disappeared into the empty land as if they had never been there.",
+     "uz": "Tushdan keyin shamol kuchaydi va havo qumdan sarg'ayib ketdi. Avtobus sekinlashdi va nihoyat to'xtadi. Haydovchi pastga tushib, yuzini sharf bilan o'radi va motorni tuzata boshladi, yo'lovchilar esa jim kutib o'tirishdi. Bo'ron biroz tinchiganda Janin avtobus atrofida turgan qora sharpalarni ko'rdi. Ular qayerdandir paydo bo'lgan edi: juldur kiyimli ozg'in erkaklar va bir bola. Ular qimirlamay turib, yo'lovchilarga qarashardi. Hech kim ular bilan gaplashmadi. Keyin motor yana ishga tushdi, avtobus yo'lida davom etdi va sharpalar xuddi hech qachon bo'lmagandek bo'm-bo'sh yerlar ichida g'oyib bo'ldi."
+    },
+    {
+     "en": "They reached the oasis town at the end of the day. The hotel was simple and cold, with bare walls and a high narrow window that looked onto palm trees and flat roofs. Marcel unpacked his two trunks of samples and complained about the price of the room. Janine sat on the bed and felt the cold climb into her legs. She was tired, and the dry wind had left sand in her hair and between her teeth. Below the window she could hear voices speaking a language she did not understand, and somewhere a dog barking without stopping.",
+     "uz": "Ular kun oxirida vohadagi shaharchaga yetib kelishdi. Mehmonxona oddiy va sovuq edi: devorlari yalang'och, baland va tor derazasi xurmo daraxtlari va tekis tomlarga qarardi. Marsel namunalar solingan ikki sandig'ini ochdi va xona narxidan nolidi. Janin karavotga o'tirib, sovuq oyoqlaridan yuqoriga o'rmalab chiqayotganini his qildi. U charchagan edi, quruq shamol esa sochlariga va tishlari orasiga qum to'ldirib ketgan edi. Deraza tagidan u tushunmaydigan tilda gaplashayotgan ovozlar, qayerdadir esa to'xtovsiz huriyotgan itning ovozi eshitilardi."
+    },
+    {
+     "en": "The next day Janine went with Marcel to visit the merchants. Two Arab porters carried the trunks through the narrow streets to the small dark shops. The shopkeepers sat on their mats and listened politely, but they did not seem in a hurry to buy anything. Marcel opened his samples, praised the quality of his cloth, and bargained with growing irritation. In one shop he sold a good deal, in another nothing at all. Janine stood behind him, useless and embarrassed. She was too big for these shops, and the merchants looked at her as if she were a piece of furniture.",
+     "uz": "Ertasi kuni Janin Marsel bilan savdogarlarni ko'rgani bordi. Ikki arab hammol sandiqlarni tor ko'chalar orqali kichik, qorong'i do'konlarga olib bordi. Do'kondorlar gilamchalarida o'tirib, xushmuomalalik bilan tinglashardi, lekin biror narsa sotib olishga shoshilmayotganga o'xshardi. Marsel namunalarini ochib, gazmolining sifatini maqtadi va borgan sari asabiylashib savdolashdi. Bir do'konda u ancha narsa sotdi, boshqasida esa umuman hech narsa. Janin uning orqasida keraksiz va xijolat bo'lib turardi. U bu do'konlar uchun juda katta edi, savdogarlar esa unga xuddi bir jihozga qaragandek qarashardi."
+    },
+    {
+     "en": "On the way back, a tall Arab in a burnous came towards them along a narrow street. He walked straight ahead, proud and calm, and he did not step aside. Marcel and Janine had to press themselves against the wall to let him pass. He went by as if they did not exist. Marcel was angry and muttered that these people now thought they could do as they liked. Janine said nothing. She was thinking of the man's face, of his freedom. At the hotel the owner told them that the view from the old fort was worth seeing before sunset, and Marcel, still sulking, agreed to go up.",
+     "uz": "Qaytishda tor ko'chada burnus kiygan baland bo'yli bir arab ularga qarab kelardi. U mag'rur va xotirjam holda to'g'ri yurib kelar, yo'l bermasdi. Uni o'tkazib yuborish uchun Marsel va Janin devorga qapishib turishlariga to'g'ri keldi. U xuddi ular mavjud emasdek o'tib ketdi. Marsel jahli chiqib, bu odamlar endi xohlaganini qila olaman deb o'ylashyapti, deb to'ng'illadi. Janin hech narsa demadi. U o'sha odamning yuzi, uning erkinligi haqida o'ylardi. Mehmonxonada egasi ularga kun botishidan oldin eski qal'adan ochiladigan manzara ko'rishga arziydi, dedi va hali ham arazlab yurgan Marsel yuqoriga chiqishga rozi bo'ldi."
+    }
+   ],
+   "gloss": [
+    {
+     "t": "insisted",
+     "uz": "qattiq turib oldi, talab qildi",
+     "ex": "But Marcel had insisted, and in the end she had agreed, partly because she had imagined a…"
+    },
+    {
+     "t": "middlemen",
+     "uz": "vositachilar",
+     "ex": "After the war, business became difficult, and he decided to stop paying the middlemen."
+    },
+    {
+     "t": "fabrics",
+     "uz": "gazmollar, matolar",
+     "ex": "He would travel himself to the villages of the south and sell his fabrics directly to the Arab shopkeepers there."
+    },
+    {
+     "t": "stare",
+     "uz": "tikilib qarash, nigoh",
+     "ex": "Janine felt his stare on her skin."
+    },
+    {
+     "t": "embarrassed",
+     "uz": "xijolat qildi, uyaltirdi",
+     "ex": "At first it embarrassed her, then it made her strangely aware of herself, of her heavy arms, of her age."
+    },
+    {
+     "t": "oasis",
+     "uz": "voha",
+     "ex": "They reached the oasis town at the end of the day."
+    },
+    {
+     "t": "bargained",
+     "uz": "savdolashdi",
+     "ex": "Marcel opened his samples, praised the quality of his cloth, and bargained with growing irritation."
+    },
+    {
+     "t": "sulking",
+     "uz": "arazlab, xafa bo'lib",
+     "ex": "…from the old fort was worth seeing before sunset, and Marcel, still sulking, agreed to go up."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "Why are Janine and Marcel travelling south?",
+     "o": [
+      "Marcel wants to sell his cloth directly to Arab merchants",
+      "They are looking for a new house",
+      "Marcel has been sent there by the army",
+      "To visit Janine's family"
+     ],
+     "a": 0,
+     "why_uz": "Urushdan keyin savdo yomonlashgan, shuning uchun Marsel vositachilarsiz, janubdagi do'kondorlarga gazmolini o'zi sotmoqchi."
+    },
+    {
+     "q": "Why did Janine marry Marcel, according to the story?",
+     "o": [
+      "Because he loved her, and being loved made her feel she existed",
+      "Because her parents chose him",
+      "Because he was rich",
+      "Because they studied law together"
+     ],
+     "a": 0,
+     "why_uz": "Janin Marselni sevgani uchun emas, balki u uni sevgani va sevilish unga mavjudligini his qildirgani uchun tanlagan."
+    },
+    {
+     "q": "What does the tall Arab in the narrow street do?",
+     "o": [
+      "He asks Marcel for money",
+      "He buys all of Marcel's cloth",
+      "He invites them to his house",
+      "He walks straight on without stepping aside"
+     ],
+     "a": 3,
+     "why_uz": "U yo'l bermaydi, Marsel va Janin devorga qapishib turishadi. Marsel bundan jahli chiqadi, Janin esa uning erkinligi haqida o'ylaydi."
+    }
+   ],
+   "recap_uz": "Janin va eri Marsel qishda eski avtobusda Jazoirning yassi tog'ligidan janubga ketmoqda: Marsel gazmolini arab do'kondorlarga o'zi sotmoqchi. Yo'lda Janin o'z hayoti, yoshligi va farzandsiz nikohi haqida o'ylaydi, yosh askarning nigohini his qiladi. Qum bo'roni avtobusni to'xtatadi. Vohadagi shaharchada Marsel savdolashadi, Janin esa o'zini keraksiz his qiladi. Tor ko'chada yo'l bermagan mag'rur arab Marselning jahlini chiqaradi. Kechqurun ular qal'aga chiqishga qaror qilishadi.",
+   "note_uz": "«Surgun va saltanat» — Kamyuning 1957-yilda chiqqan oltita hikoyadan iborat to'plami, bu uning tugallangan so'nggi badiiy kitobi. Har bir hikoyada bir odam o'zini qandaydir «surgun»da — begona joyda yoki begona hayotda — his qiladi va bir lahzaga bo'lsa ham o'z «saltanati»ni, ya'ni haqiqiy erkinlik yoki birdamlikni topishga intiladi. Birinchi hikoyada Janinning surguni — sovuq yassi tog'lik emas, balki zerikarli, sevgisiz nikoh va og'irlashgan tanasi. Sarlavha atayin kutilmagan: hikoyada hech qanday sevishgan erkak bo'lmaydi."
+  },
+  {
+   "part": null,
+   "title": "The Adulterous Woman (II): the fort and the night",
+   "title_uz": "Xiyonatkor ayol (II): qal'a va tun",
+   "paras": [
+    {
+     "en": "The fort stood above the town, and they climbed to it by a long stone staircase. Marcel was out of breath and kept stopping. Janine went up faster, as if something were pulling her. When she reached the terrace at the top, the wind had dropped and the air was suddenly clear and cold. In front of her, beyond the last palm trees, the desert opened out to the horizon: an immense plain of stone and sand, coloured gold and then rose by the setting sun, stretching away so far that it seemed to have no end.",
+     "uz": "Qal'a shaharcha tepasida turardi va ular unga uzun tosh zinapoya orqali ko'tarilishdi. Marselning nafasi qisib, tez-tez to'xtab qolardi. Janin esa go'yo nimadir uni tortayotgandek tezroq chiqib bordi. U tepadagi ayvonga yetganida shamol tingan, havo birdan tiniq va sovuq bo'lib qolgan edi. Uning ro'parasida, so'nggi xurmo daraxtlaridan narida, cho'l ufqqacha yoyilib yotardi: botayotgan quyosh avval oltin, keyin pushti rangga bo'yagan tosh va qumdan iborat ulkan tekislik shu qadar uzoqqa cho'zilgan ediki, go'yo uning oxiri yo'qdek tuyulardi."
+    },
+    {
+     "en": "Far below, at the edge of the oasis, Janine could see the black tents of the nomads, and near them a few camels, tiny and motionless. Smoke rose from a fire. She knew almost nothing about these people, only that they owned nothing, that they moved constantly across the desert, and that they served nobody. It seemed to her that they were the poor and free lords of a strange kingdom. Looking at them, she had the odd sense that this kingdom had been meant for her since the beginning of time, and that she would never possess it, or would possess it only now, for the length of a few heartbeats.",
+     "uz": "Pastda, vohaning chetida Janin ko'chmanchilarning qora chodirlarini, ularning yonida esa mitti va qimirlamay turgan bir nechta tuyani ko'rdi. Gulxandan tutun ko'tarilardi. U bu odamlar haqida deyarli hech narsa bilmasdi: faqat ularning hech narsasi yo'qligini, cho'l bo'ylab doimo ko'chib yurishlarini va hech kimga xizmat qilmasliklarini bilardi. Unga ular g'alati bir saltanatning kambag'al, lekin erkin hukmdorlaridek tuyuldi. Ularga qarab turib, u g'alati bir tuyg'uni his qildi: bu saltanat azaldan unga atalgandek, lekin u hech qachon unga ega bo'lmaydigandek — yoki faqat hozir, bir necha yurak urishi davomidagina ega bo'ladigandek."
+    },
+    {
+     "en": "For a while Janine stood without moving, her hands on the cold parapet. The light was fading slowly, the sky was becoming enormous, and a deep silence lay over everything. It was as if time had stopped. She felt that something she had been waiting for all her life, without knowing it, was very close. Her heart beat faster. Then Marcel said that he was cold and that they should go down. The spell was broken. She followed him down the stairs, and with every step she felt her body becoming heavy and tired again.",
+     "uz": "Bir muddat Janin qo'llarini sovuq parapetga qo'yib, qimir etmay turdi. Yorug'lik sekin so'nib borar, osmon ulkanlashib borar, hamma narsa ustida chuqur sukunat cho'kib yotardi. Go'yo vaqt to'xtab qolgandek edi. U butun umri davomida o'zi bilmagan holda kutib kelgan nimadir juda yaqin ekanini his qildi. Yuragi tezroq ura boshladi. Keyin Marsel sovqotganini va pastga tushish kerakligini aytdi. Sehr buzildi. Janin uning ortidan zinadan tushdi va har bir qadam bilan tanasi yana og'ir va charchoq bo'lib borayotganini sezdi."
+    },
+    {
+     "en": "At dinner Marcel talked about his sales and his money, and about the merchants he would visit tomorrow. Then they went to bed under thick blankets in the cold room. Marcel fell asleep at once. Janine lay awake beside him, listening to his breathing. She thought about her life with him. He needed her, she knew that; he needed her at night, like a child who is afraid of the dark. And she needed him too. But perhaps it was not love that held them together. Perhaps it was only the fear of being alone, the fear of growing old and dying alone.",
+     "uz": "Kechki ovqatda Marsel savdosi va puli haqida, ertaga boradigan savdogarlar haqida gapirdi. Keyin ular sovuq xonada qalin ko'rpalar ostida yotishdi. Marsel darhol uxlab qoldi. Janin uning yonida uyg'oq yotib, nafas olishini tinglardi. U Marsel bilan o'tgan hayoti haqida o'yladi. Marselga u kerak edi, buni bilardi; kechalari unga, xuddi qorong'idan qo'rqadigan boladek, Janin kerak edi. Janinga ham u kerak edi. Lekin ehtimol ularni bir-biriga bog'lab turgan narsa sevgi emasdir. Ehtimol bu shunchaki yolg'iz qolishdan, yolg'iz qarib, yolg'iz o'lishdan qo'rqishdir."
+    },
+    {
+     "en": "Suddenly she could not stay in the bed any longer. Very quietly she got up, dressed in the dark, and left the room. The hotel was asleep. Outside, the night was freezing, and the streets were empty and white under the moon. Janine began to walk quickly, then to run, past the closed doors, past a night watchman wrapped in his cloak, while dogs barked behind the walls. She did not know exactly why she was running. She only knew that she had to go back up to the terrace of the fort.",
+     "uz": "To'satdan u boshqa karavotda yota olmay qoldi. Juda sekin turdi, qorong'ida kiyindi va xonadan chiqdi. Mehmonxona uxlab yotardi. Tashqarida tun muzdek sovuq, ko'chalar esa oy ostida bo'm-bo'sh va oppoq edi. Janin tez yura boshladi, keyin yopiq eshiklar yonidan, plashiga o'ralib olgan tungi qorovul yonidan yugurib o'tdi, devorlar ortida esa itlar hurardi. U nega yugurayotganini aniq bilmasdi. Faqat yana qal'aning ayvoniga chiqishi kerakligini bilardi."
+    },
+    {
+     "en": "She climbed the stairs breathless and leaned against the parapet. Above her the sky was full of stars, thousands of them, so bright and so near that they seemed to be falling slowly towards the desert. The cold air burned her lungs. Little by little her breathing grew calm. Everything she had been carrying for years, her fears, her boredom, the weight of her body and of her days, seemed to leave her. She opened herself to the night. The night filled her completely, cold and pure, and she cried out softly, pressed against the stone, given up entirely to the sky.",
+     "uz": "U zinadan hansirab chiqdi va parapetga suyandi. Tepasida osmon minglab yulduzlarga to'la edi: ular shu qadar yorqin va yaqin ediki, go'yo sekin-asta cho'l tomon tushib kelayotgandek tuyulardi. Sovuq havo o'pkasini kuydirardi. Asta-sekin uning nafasi tinchidi. Yillar davomida ko'tarib yurgan hamma narsasi — qo'rquvlari, zerikishi, tanasi va kunlarining og'irligi — go'yo uni tark etayotgandek edi. U o'zini tunga ochdi. Sovuq va pokiza tun uni butunlay to'ldirdi va u toshga qapishgan holda, o'zini butunlay osmonga topshirib, sekingina ingrab yubordi."
+    },
+    {
+     "en": "This is the adultery of the title. Janine has not betrayed her husband with another man. For a few minutes she has given herself to something greater than her marriage and her small life: to the night, the desert and the stars, to a freedom she had forgotten. Then the moment passed. She walked slowly back through the sleeping town, entered the hotel, and lay down again beside Marcel, shivering. He woke up and asked her where she had been. She did not answer. She began to cry, and could not stop.",
+     "uz": "Sarlavhadagi xiyonat ana shu. Janin eriga boshqa erkak bilan xiyonat qilgani yo'q. Bir necha daqiqa davomida u o'zini nikohidan va kichkina hayotidan kattaroq bir narsaga — tunga, cho'lga va yulduzlarga, o'zi unutib qo'ygan erkinlikka topshirdi. Keyin bu lahza o'tib ketdi. U uxlab yotgan shaharcha bo'ylab sekin qaytdi, mehmonxonaga kirdi va titrab, yana Marselning yonida yotdi. Marsel uyg'onib, qayerda bo'lganini so'radi. U javob bermadi. U yig'lay boshladi va to'xtay olmadi."
+    },
+    {
+     "en": "Marcel did not understand. He sat up in the bed, rubbing his eyes, and asked her again and again what was wrong. He thought she was ill, or that she had had a bad dream. Janine went on crying, her face turned towards the wall. Through her tears she kept repeating to him that it was nothing, really nothing at all. And in a sense she was telling the truth. Nothing had happened that she could explain to him, and nothing in their life would change. But she had touched, for one night, the kingdom she could not keep.",
+     "uz": "Marsel tushunmadi. U karavotda o'tirib, ko'zlarini ishqalab, unga nima bo'lganini qayta-qayta so'radi. U Janinni kasal bo'lib qolgan yoki yomon tush ko'rgan deb o'yladi. Janin yuzini devorga burib, yig'lashda davom etdi. Ko'z yoshlari orasidan u Marselga bu hech narsa emas, rostdan ham hech narsa emas, deb takrorlardi. Ma'lum ma'noda u rost gapirardi. Unga tushuntirib bera oladigan hech narsa sodir bo'lmagan edi va ularning hayotida hech narsa o'zgarmasdi. Lekin u bir kechaga bo'lsa ham, o'zi saqlab qola olmaydigan saltanatga tegib ko'rgan edi."
+    }
+   ],
+   "gloss": [
+    {
+     "t": "horizon",
+     "uz": "ufq",
+     "ex": "…her, beyond the last palm trees, the desert opened out to the horizon: an immense plain of stone and sand, coloured gold and then rose by…"
+    },
+    {
+     "t": "nomads",
+     "uz": "ko'chmanchilar",
+     "ex": "Far below, at the edge of the oasis, Janine could see the black tents of the nomads, and near them a few camels, tiny and motionless."
+    },
+    {
+     "t": "parapet",
+     "uz": "parapet, devor to'sig'i",
+     "ex": "For a while Janine stood without moving, her hands on the cold parapet."
+    },
+    {
+     "t": "spell",
+     "uz": "sehr, afsun",
+     "ex": "The spell was broken."
+    },
+    {
+     "t": "freezing",
+     "uz": "muzdek sovuq",
+     "ex": "Outside, the night was freezing, and the streets were empty and white under the moon."
+    },
+    {
+     "t": "breathless",
+     "uz": "hansirab, nafasi qisib",
+     "ex": "She climbed the stairs breathless and leaned against the parapet."
+    },
+    {
+     "t": "adultery",
+     "uz": "xiyonat, zino",
+     "ex": "This is the adultery of the title."
+    },
+    {
+     "t": "shivering",
+     "uz": "titrab, qaltirab",
+     "ex": "She walked slowly back through the sleeping town, entered the hotel, and lay down again beside Marcel, shivering."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "What does Janine see from the terrace of the fort?",
+     "o": [
+      "The desert and the black tents of the nomads",
+      "A great city with towers",
+      "The sea and the port",
+      "A battle between soldiers"
+     ],
+     "a": 0,
+     "why_uz": "Qal'adan ufqqacha cho'zilgan cho'l va vohaning chetidagi ko'chmanchilarning qora chodirlari ko'rinadi."
+    },
+    {
+     "q": "What does Janine think might really hold her and Marcel together?",
+     "o": [
+      "Their children",
+      "The fear of being alone and of dying alone",
+      "The shop's money",
+      "Their love of travel"
+     ],
+     "a": 1,
+     "why_uz": "U ularni bog'lab turgan narsa sevgi emas, yolg'izlik va o'limdan qo'rqish bo'lishi mumkin, deb o'ylaydi."
+    },
+    {
+     "q": "Who or what is the 'lover' in Janine's adultery?",
+     "o": [
+      "A nomad from the tents",
+      "The young soldier",
+      "The night, the desert and the stars",
+      "The hotel owner"
+     ],
+     "a": 2,
+     "why_uz": "Janin hech qanday erkak bilan xiyonat qilmaydi; u o'zini tunga va osmonga, unutilgan erkinlikka topshiradi."
+    }
+   ],
+   "recap_uz": "Qal'a ayvonidan Janin cheksiz cho'lni va ko'chmanchilarning qora chodirlarini ko'radi, o'ziga va'da qilingan, lekin hech qachon uniki bo'lmaydigan saltanatni his qiladi. Kechasi u uxlay olmaydi, Marsel bilan ularni sevgi emas, yolg'izlikdan qo'rqish bog'lab turganini o'ylaydi. U muzdek tunda yana qal'aga yugurib chiqadi va o'zini yulduzli osmonga topshiradi. Mehmonxonaga qaytgach yig'laydi va tushunmagan eriga bu hech narsa emasligini aytadi.",
+   "note_uz": "Hikoyaning markaziy sahnasi — tungi ayvon: Kamyu ayolning tabiat bilan birlashishini deyarli muhabbat sahnasi tilida tasvirlaydi. Shu tariqa «xiyonat» so'zi kinoyaga aylanadi: Janin eriga emas, aksincha, yillar davomida o'z-o'ziga xiyonat qilib kelgan bo'lishi mumkin. Ko'chmanchilar — hech narsasi yo'q, lekin erkin odamlar — to'plam nomidagi «saltanat»ning birinchi timsoli. E'tibor bering: Janin hikoya oxirida hech narsani o'zgartirmaydi; saltanat faqat bir lahzalik."
+  },
+  {
+   "part": null,
+   "title": "The Renegade (I): the city of salt",
+   "title_uz": "Murtad (I): tuz shahri",
+   "paras": [
+    {
+     "en": "The second story is a monologue that takes place entirely inside one man's head. He cannot speak aloud, because his tongue has been cut out, and so his thoughts pour out in a confused stream, jumping from memory to hatred to fear. It is early morning in the desert. He is hiding among hot rocks above a trail, holding a rifle, waiting for someone. As the sun rises and the heat grows, he tells himself his own story, again and again, as if he were trying to understand how he came to be here.",
+     "uz": "Ikkinchi hikoya — butunlay bir odamning boshi ichida kechadigan monolog. U ovoz chiqarib gapira olmaydi, chunki tili kesib tashlangan, shuning uchun uning o'ylari xotiradan nafratga, nafratdan qo'rquvga sakrab, chalkash oqim bo'lib to'kiladi. Cho'lda erta tong. U qo'lida miltiq ushlab, so'qmoq tepasidagi qizigan qoyalar orasida yashirinib, kimnidir kutmoqda. Quyosh ko'tarilib, jazirama kuchaygan sari u o'z hikoyasini o'ziga qayta-qayta so'zlab beradi, go'yo bu yerga qanday kelib qolganini tushunishga urinayotgandek."
+    },
+    {
+     "en": "He was born in a poor village in the mountains of central France. His father was a rough, hard man, and the boy grew up stubborn, proud and full of anger. A priest noticed that he was clever and persuaded his family to send him to a seminary. There he learned Latin and theology, but what excited him most were the stories of missionaries who had gone among savage peoples and had made them kneel before the cross. He dreamed of power, not of gentleness. He wanted to conquer souls the way a soldier conquers a city.",
+     "uz": "U Fransiya markazidagi tog'larda, kambag'al qishloqda tug'ilgan. Otasi qo'pol, qattiqqo'l odam edi va bola o'jar, mag'rur va g'azabga to'la bo'lib o'sdi. Bir ruhoniy uning aqlli ekanini payqab, oilasini uni seminariyaga yuborishga ko'ndirdi. U yerda u lotin tili va ilohiyotni o'rgandi, lekin uni eng ko'p hayajonga solgan narsa — yovvoyi xalqlar orasiga borib, ularni xoch oldida tiz cho'ktirgan missionerlar haqidagi hikoyalar edi. U yumshoqlikni emas, hokimiyatni orzu qilardi. U qalblarni xuddi askar shaharni zabt etgandek zabt etmoqchi edi."
+    },
+    {
+     "en": "At the seminary in Algiers he heard about Taghâza, a city of salt hidden deep in the desert. Its people were said to be the cruellest in the world. They worshipped a fetish, a strange idol, and no stranger had ever been able to live among them. One missionary who had tried had been sent back mutilated, with his tongue cut out. To the young man this was not a warning but an invitation. He would go where no one else dared to go, and he would bring these terrible people to his God by the strength of his faith alone.",
+     "uz": "Jazoir shahridagi seminariyada u Tag'aza haqida eshitdi — cho'lning ichkarisida yashiringan tuz shahri. Aytishlaricha, uning aholisi dunyodagi eng shafqatsiz odamlar edi. Ular fetishga, ya'ni g'alati bir butga sig'inishar va biror begona ular orasida yashay olmagan edi. U yerga borishga uringan bir missioner mayib qilinib, tili kesilgan holda qaytarib yuborilgan edi. Yosh yigit uchun bu ogohlantirish emas, balki taklif edi. U hech kim borishga jur'at qilmagan joyga boradi va bu dahshatli odamlarni faqat e'tiqodining kuchi bilan o'z Xudosiga olib keladi."
+    },
+    {
+     "en": "His superiors told him that the plan was madness and refused to let him go. So he stole money from the seminary and left in secret. He travelled south, then hired a guide to lead him across the desert. After many days the guide robbed him of everything he had and abandoned him near the city. Half dead from heat and thirst, he walked on alone until he saw it: a city built in a hollow among the rocks, its houses cut from blocks of white salt, shining so fiercely under the sun that it hurt his eyes.",
+     "uz": "Ustozlari unga bu reja aqldan ozganlik ekanini aytib, borishiga ruxsat bermadilar. Shunda u seminariyadan pul o'g'irlab, yashirincha ketdi. U janubga yo'l oldi, keyin cho'ldan olib o'tish uchun yo'lboshchi yolladi. Ko'p kunlardan keyin yo'lboshchi uning bor-yo'g'ini o'g'irlab, uni shahar yaqinida tashlab ketdi. Issiq va tashnalikdan yarim o'lik holda u yolg'iz o'zi yurib boraverdi va nihoyat uni ko'rdi: qoyalar orasidagi chuqurlikda qurilgan, uylari oq tuz bo'laklaridan kesib yasalgan, quyosh ostida ko'zni og'ritadigan darajada qattiq yaltirab turgan shahar."
+    },
+    {
+     "en": "The people of Taghâza came out to meet him in silence, dressed in black. They seized him at once, beat him and dragged him through the streets. They threw him into a room of salt that they called the House of the Fetish. In the middle of it stood the idol itself, with a head shaped like an axe blade and a face of cold, hard cruelty. The sorcerer who served the Fetish came and stood over him. The missionary had come to conquer; now he lay on the floor, bleeding, while the sorcerer looked down at him without pity.",
+     "uz": "Tag'aza aholisi qora kiyim kiyib, uni jimgina kutib olishga chiqdi. Ular darhol uni ushlab olishdi, kaltaklashdi va ko'chalar bo'ylab sudrab ketishdi. Ular uni o'zlari Fetish uyi deb atagan tuz xonasiga tashlashdi. Xonaning o'rtasida butning o'zi turardi: boshi bolta tig'iga o'xshagan, yuzida sovuq, qattiq shafqatsizlik bor edi. Fetishga xizmat qiluvchi sehrgar kelib, uning tepasida turdi. Missioner zabt etish uchun kelgan edi; endi esa u qonga belanib polda yotar, sehrgar esa unga shafqatsiz nigoh bilan yuqoridan qarab turardi."
+    },
+    {
+     "en": "He stayed in the salt house for a long time. The heat was terrible by day, the cold terrible by night, and he was always thirsty. The sorcerer beat him regularly and forced him to watch the rites of the tribe, which were full of violence and humiliation. At first he prayed. Then, slowly, something in him changed. He saw that these people obeyed their master completely, that the Fetish ruled by fear and force, and that nobody here pretended to be kind. Beside this naked power, the God of love he had preached began to seem weak to him, even false.",
+     "uz": "U tuz uyida uzoq qoldi. Kunduzi issiq, kechasi sovuq dahshatli edi va u doim tashna edi. Sehrgar uni muntazam kaltaklar va qabilaning zo'ravonlik va xo'rlashga to'la marosimlarini tomosha qilishga majburlardi. Avvaliga u ibodat qildi. Keyin sekin-asta uning ichida nimadir o'zgardi. U bu odamlar o'z xo'jayiniga butunlay bo'ysunishini, Fetish qo'rquv va kuch bilan hukmronlik qilishini va bu yerda hech kim o'zini mehribon qilib ko'rsatmasligini ko'rdi. Bu yalang'och kuch yonida u targ'ib qilgan sevgi Xudosi unga kuchsiz, hatto soxta bo'lib tuyula boshladi."
+    },
+    {
+     "en": "One day, during a ceremony, he could not keep quiet any longer and cried out. As punishment, they cut out his tongue, as they had done to the missionary before him. After that he became the Fetish's slave in body and mind. He knelt before the idol, he adored it, he hated everything he had once believed. Evil, he told himself, was the only honest master, because it did not lie; it simply ruled. He wanted to serve it completely. In his confused mind he dreamed that the reign of the Fetish might one day spread over the whole world.",
+     "uz": "Bir kuni marosim paytida u boshqa jim tura olmay, qichqirib yubordi. Jazo sifatida ular, avvalgi missionerga qilganlaridek, uning tilini kesib tashlashdi. Shundan keyin u tanasi va aqli bilan Fetishning quliga aylandi. U but oldida tiz cho'kar, unga sig'inar, bir paytlar ishongan hamma narsasidan nafratlanardi. Yovuzlik, derdi u o'ziga, yagona halol xo'jayin, chunki u yolg'on gapirmaydi, shunchaki hukmronlik qiladi. U unga butunlay xizmat qilmoqchi edi. Chalkash aqlida u Fetishning hukmronligi bir kun butun dunyoga yoyilishini orzu qilardi."
+    },
+    {
+     "en": "Then came news from outside. Soldiers had arrived in the region, and the people of Taghâza, afraid of them, had agreed to receive a new missionary. A priest was already on his way across the desert. To the renegade this was the worst betrayal of all. The old lie of love was coming back to spoil the pure kingdom of hatred he had chosen. During the night he took an old rifle, slipped out of the city, and went to wait for the priest among the rocks above the trail. That is where we found him at the beginning.",
+     "uz": "Keyin tashqaridan xabar keldi. Hududga askarlar kelgan, ulardan qo'rqqan Tag'aza aholisi esa yangi missionerni qabul qilishga rozi bo'lgan edi. Bir ruhoniy allaqachon cho'l bo'ylab yo'lga chiqqan edi. Murtad uchun bu eng katta xiyonat edi. Sevgi haqidagi eski yolg'on u tanlagan nafratning pok saltanatini buzish uchun qaytib kelmoqda edi. Kechasi u eski bir miltiqni olib, shahardan sirg'alib chiqdi va so'qmoq tepasidagi qoyalar orasida ruhoniyni kutish uchun bordi. Biz uni boshida aynan shu yerda uchratgan edik."
+    }
+   ],
+   "gloss": [
+    {
+     "t": "monologue",
+     "uz": "monolog, bir kishining nutqi",
+     "ex": "The second story is a monologue that takes place entirely inside one man's head."
+    },
+    {
+     "t": "stubborn",
+     "uz": "o'jar, qaysar",
+     "ex": "His father was a rough, hard man, and the boy grew up stubborn, proud and full of anger."
+    },
+    {
+     "t": "seminary",
+     "uz": "seminariya, ruhoniylar maktabi",
+     "ex": "A priest noticed that he was clever and persuaded his family to send him to a seminary."
+    },
+    {
+     "t": "fetish",
+     "uz": "fetish, sig'iniladigan but",
+     "ex": "They worshipped a fetish, a strange idol, and no stranger had ever been able to live among them."
+    },
+    {
+     "t": "mutilated",
+     "uz": "mayib qilingan",
+     "ex": "One missionary who had tried had been sent back mutilated, with his tongue cut out."
+    },
+    {
+     "t": "sorcerer",
+     "uz": "sehrgar, jodugar",
+     "ex": "The sorcerer who served the Fetish came and stood over him."
+    },
+    {
+     "t": "humiliation",
+     "uz": "xo'rlash, kamsitish",
+     "ex": "The sorcerer beat him regularly and forced him to watch the rites of the tribe, which were full of violence and humiliation."
+    },
+    {
+     "t": "renegade",
+     "uz": "murtad, o'z e'tiqodidan qaytgan odam",
+     "ex": "To the renegade this was the worst betrayal of all."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "Why does the narrator speak only inside his head?",
+     "o": [
+      "He has taken a vow of silence",
+      "His tongue has been cut out",
+      "He is alone and has no one to talk to",
+      "He has forgotten French"
+     ],
+     "a": 1,
+     "why_uz": "Tag'azada uning tili kesib tashlangan, shuning uchun butun hikoya uning chalkash ichki monologidir."
+    },
+    {
+     "q": "Why did the young man want to go to Taghâza?",
+     "o": [
+      "To trade in salt",
+      "To find his lost brother",
+      "To convert the cruellest people by the force of his faith",
+      "To escape the police"
+     ],
+     "a": 2,
+     "why_uz": "U yumshoqlikni emas, hokimiyatni orzu qilgan: hech kim bora olmagan joyga borib, eng shafqatsiz xalqni zabt etmoqchi edi."
+    },
+    {
+     "q": "What makes the renegade decide to wait on the trail with a rifle?",
+     "o": [
+      "He wants to escape to France",
+      "A new missionary is coming to Taghâza",
+      "The soldiers have attacked the city",
+      "The sorcerer ordered him to hunt"
+     ],
+     "a": 1,
+     "why_uz": "Askarlardan qo'rqqan qabila yangi missionerni qabul qilishga rozi bo'lgan; murtad buni o'zi tanlagan «nafrat saltanati»ga xiyonat deb biladi."
+    }
+   ],
+   "recap_uz": "Tili kesilgan bir odam cho'lda qoyalar orasida miltiq bilan kimnidir kutib, o'z hikoyasini ichida so'zlaydi. U Fransiya tog'larida qattiqqo'l ota qo'lida o'sgan, seminariyada missioner bo'lib, qalblarni kuch bilan zabt etishni orzu qilgan. Ustozlaridan yashirincha u shafqatsiz tuz shahri Tag'azaga boradi. U yerda uni kaltaklab, Fetish uyiga qamashadi. Azob ichida u kuch va yovuzlikka sig'ina boshlaydi, tili kesilgach, Fetishning quliga aylanadi. Yangi missioner kelayotganini eshitib, uni o'ldirish uchun yo'lga chiqadi.",
+   "note_uz": "Asl sarlavha — «Murtad yoki chalkash aql». Bu — to'plamning eng qorong'i va eng g'alati hikoyasi. Kamyu bunda bir g'oyani ko'rsatadi: hokimiyat va mutlaq haqiqatni orzu qilgan odam bir e'tiqoddan ikkinchisiga osongina o'tadi, chunki unga sevgi emas, bo'ysunish kerak. Missioner avval Xudoni, keyin Fetishni «hammani tiz cho'ktiradigan kuch» sifatida sevadi. Ko'p o'quvchilar bu hikoyada XX asrning totalitar mafkuralariga ishora ko'radi — «Isyonkor inson» kitobidagi fikrlarga yaqin."
+  },
+  {
+   "part": null,
+   "title": "The Renegade (II): the ambush",
+   "title_uz": "Murtad (II): pistirma",
+   "paras": [
+    {
+     "en": "The sun climbs higher, and the rocks around the renegade begin to burn. Sweat runs into his eyes. He grips the rifle and stares at the empty trail where the caravan must appear. In his head the words keep pouring out, broken and repeated, like the thoughts of a man with a fever. He curses his teachers, the gentle priests of Europe, who spoke of mercy and forgiveness. They lied, he tells himself. The world belongs to the strong, to those who know how to make others kneel, and only the Fetish has dared to say so openly.",
+     "uz": "Quyosh yuqoriroq ko'tariladi va murtad atrofidagi qoyalar qizib keta boshlaydi. Ter ko'zlariga oqib tushadi. U miltiqni mahkam ushlab, karvon paydo bo'lishi kerak bo'lgan bo'm-bo'sh so'qmoqqa tikilib turadi. Boshida so'zlar uzuq-yuluq va takror-takror, xuddi isitmalagan odamning o'ylaridek to'kilaveradi. U o'z ustozlarini — rahm-shafqat va kechirim haqida gapirgan Yevropaning yumshoq ruhoniylarini — la'natlaydi. Ular yolg'on gapirishgan, deydi u o'ziga. Dunyo kuchlilarniki, boshqalarni tiz cho'ktirishni biladiganlarniki, va buni ochiq aytishga faqat Fetish jur'at qilgan."
+    },
+    {
+     "en": "He dreams of a kingdom of malice. In it there would be no more lies about love, only masters and slaves, and the truth of force. He imagines the soldiers defeated, the missionaries driven out, and the Fetish ruling over cities far beyond the desert, perhaps even over Europe itself. These visions excite him and comfort him. But between them other images slip in: his mother's face, the cool church of his village, the taste of bread. He pushes them away angrily. He has chosen, he tells himself. There is no way back.",
+     "uz": "U yovuzlik saltanatini orzu qiladi. Unda endi sevgi haqidagi yolg'onlar bo'lmaydi, faqat xo'jayinlar va qullar, kuch haqiqati bo'ladi. U askarlar mag'lub bo'lganini, missionerlar quvib chiqarilganini va Fetish cho'ldan ancha uzoqdagi shaharlar ustidan, balki Yevropaning o'zi ustidan ham hukmronlik qilayotganini tasavvur qiladi. Bu xayollar uni hayajonga soladi va taskin beradi. Lekin ular orasiga boshqa manzaralar ham sirg'alib kiradi: onasining yuzi, qishlog'idagi salqin cherkov, nonning ta'mi. U ularni jahl bilan nari suradi. Men tanladim, deydi u o'ziga. Ortga yo'l yo'q."
+    },
+    {
+     "en": "At last, far away on the trail, two figures appear, riding slowly through the heat. One of them is dressed in black: the new missionary. The renegade's heart pounds. He waits until they are close, until he can see the priest's tired face under his hat. Then he fires. The priest falls from his animal onto the stones, and the other rider flees. The renegade runs down from the rocks, shouting without a voice, and strikes the body again and again with the butt of his rifle, as if he could destroy with it everything the man stood for.",
+     "uz": "Nihoyat, so'qmoqning uzoq bir joyida jazirama ichida sekin kelayotgan ikki otliq ko'rinadi. Ulardan biri qora kiyimda: bu yangi missioner. Murtadning yuragi gursillab uradi. U ular yaqinlashguncha, ruhoniyning shlyapa ostidagi charchagan yuzini ko'ra olguncha kutadi. Keyin o'q uzadi. Ruhoniy minib kelayotgan jonivoridan toshlar ustiga yiqiladi, ikkinchi otliq esa qochib ketadi. Murtad qoyalardan yugurib tushib, ovozsiz qichqiradi va go'yo shu bilan bu odam ifodalagan hamma narsani yo'q qila oladigandek, jasadni miltiq qo'ndog'i bilan qayta-qayta uradi."
+    },
+    {
+     "en": "Then, suddenly, the excitement is gone. He stands alone in the sun beside the dead man, out of breath, and a terrible emptiness opens inside him. He waits for some sign from the Fetish, some reward, some feeling of triumph. Nothing comes. The desert is silent. He begins to understand that he has not won anything. He has only killed a tired stranger who came, as he himself once came, full of hope. The confused voice in his head begins to tremble and to contradict itself.",
+     "uz": "Keyin birdaniga hayajon yo'qoladi. U quyosh ostida, o'lik odamning yonida, hansirab, yolg'iz turadi va ichida dahshatli bir bo'shliq ochiladi. U Fetishdan qandaydir belgi, qandaydir mukofot, g'alaba tuyg'usini kutadi. Hech narsa kelmaydi. Cho'l jim. U hech narsada g'alaba qozonmaganini tushuna boshlaydi. U faqat o'zi ham bir paytlar shunday kelgani kabi, umidga to'la holda kelgan charchoq bir begonani o'ldirdi, xolos. Boshidagi chalkash ovoz titray va o'ziga o'zi qarshi gapira boshlaydi."
+    },
+    {
+     "en": "Now he hears voices and sees men coming towards him from the direction of the city. They are the people of Taghâza, and they are furious. The killing of the missionary will bring the soldiers down on them; the renegade has put the whole tribe in danger. He tries to explain, to show them that he has served their god, but he has no tongue, and they do not want to understand. They surround him. He falls to the ground among the stones, and the blows begin.",
+     "uz": "Endi u ovozlarni eshitadi va shahar tomondan o'ziga qarab kelayotgan odamlarni ko'radi. Bular Tag'aza aholisi va ular g'azabdan quturgan. Missionerning o'ldirilishi askarlarni ularning boshiga olib keladi; murtad butun qabilani xavf ostiga qo'ydi. U tushuntirishga, ularning xudosiga xizmat qilganini ko'rsatishga urinadi, lekin uning tili yo'q, ular esa tushunishni istamaydi. Ular uni o'rab olishadi. U toshlar orasiga yiqiladi va zarbalar boshlanadi."
+    },
+    {
+     "en": "In the last moments, the stream of words in his head changes direction once more. Perhaps he was wrong, he thinks. Perhaps the old faith, the faith of mercy that he betrayed, was not a lie after all. He reaches towards it in his mind, he calls out to it silently, he wonders whether it is too late to be forgiven. But his body is held down, and someone forces a handful of salt into his mouth. Salt, the white salt of Taghâza, packs his mouth, and the restless voice that never stopped chattering inside him is stopped for ever.",
+     "uz": "So'nggi lahzalarda uning boshidagi so'zlar oqimi yana bir bor yo'nalishini o'zgartiradi. Balki men adashgandirman, deb o'ylaydi u. Balki o'zi xiyonat qilgan eski e'tiqod, rahm-shafqat e'tiqodi, aslida yolg'on bo'lmagandir. U xayolan unga qo'l cho'zadi, ovozsiz uni chaqiradi, kechirilish uchun kech emasmikin, deb o'ylaydi. Lekin tanasi bosib turilgan va kimdir uning og'ziga bir hovuch tuz tiqadi. Tuz, Tag'azaning oppoq tuzi, uning og'zini to'ldirib tashlaydi va ichida hech to'xtamay vaysagan bezovta ovoz abadiyga tinadi."
+    },
+    {
+     "en": "It is a story about a mind that wants an absolute master, whatever that master may be. The missionary never truly loved his God; he loved power, conquest and obedience, and when he met a more brutal power he simply changed sides. He moves from one fanaticism to another, from a faith that dreams of conquest to a cult of pure hatred, without ever passing through doubt, freedom or kindness. His tongue is cut, but in a sense he was already unable to speak with others, because he only ever wanted to command or to obey.",
+     "uz": "Bu — qanday bo'lmasin, mutlaq xo'jayin istagan aql haqidagi hikoya. Missioner hech qachon o'z Xudosini chinakam sevmagan; u hokimiyatni, zabt etishni va itoatni sevgan va shafqatsizroq kuchga duch kelganda shunchaki tomonini o'zgartirgan. U bir mutaassiblikdan boshqasiga — zabt etishni orzu qiladigan e'tiqoddan sof nafrat kultiga — shubha, erkinlik yoki mehribonlikdan o'tmasdan o'tadi. Uning tili kesilgan, lekin ma'lum ma'noda u allaqachon boshqalar bilan gaplasha olmas edi, chunki u faqat buyruq berishni yoki bo'ysunishni istagan."
+    }
+   ],
+   "gloss": [
+    {
+     "t": "curses",
+     "uz": "la'natlaydi, so'kadi",
+     "ex": "He curses his teachers, the gentle priests of Europe, who spoke of mercy and forgiveness."
+    },
+    {
+     "t": "malice",
+     "uz": "yovuzlik, g'araz",
+     "ex": "He dreams of a kingdom of malice."
+    },
+    {
+     "t": "pounds",
+     "uz": "gursillab uradi",
+     "ex": "The renegade's heart pounds."
+    },
+    {
+     "t": "flees",
+     "uz": "qochib ketadi",
+     "ex": "The priest falls from his animal onto the stones, and the other rider flees."
+    },
+    {
+     "t": "emptiness",
+     "uz": "bo'shliq",
+     "ex": "He stands alone in the sun beside the dead man, out of breath, and a terrible emptiness opens inside him."
+    },
+    {
+     "t": "furious",
+     "uz": "g'azabdan quturgan, juda jahldor",
+     "ex": "They are the people of Taghâza, and they are furious."
+    },
+    {
+     "t": "forgiven",
+     "uz": "kechirilgan",
+     "ex": "He reaches towards it in his mind, he calls out to it silently, he wonders whether it is too late to be forgiven."
+    },
+    {
+     "t": "fanaticism",
+     "uz": "mutaassiblik, fanatizm",
+     "ex": "He moves from one fanaticism to another, from a faith that dreams of conquest to a cult of…"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "How does the renegade feel right after the killing?",
+     "o": [
+      "Empty; no sign or reward comes",
+      "Happy to return to France",
+      "Proud and rewarded by the Fetish",
+      "Calm and peaceful"
+     ],
+     "a": 0,
+     "why_uz": "U Fetishdan mukofot kutadi, lekin hech narsa kelmaydi; ichida dahshatli bo'shliq ochiladi."
+    },
+    {
+     "q": "Why are the people of Taghâza angry with the renegade?",
+     "o": [
+      "Killing the missionary will bring the soldiers' punishment on the tribe",
+      "He stole their idol",
+      "He refused to kill the priest",
+      "He tried to escape to the soldiers"
+     ],
+     "a": 0,
+     "why_uz": "Qabila askarlardan qo'rqib yangi missionerni qabul qilishga rozi bo'lgan edi; qotillik ularni xavf ostiga qo'yadi."
+    },
+    {
+     "q": "According to the chapter, what did the missionary really love from the beginning?",
+     "o": [
+      "His family",
+      "Poetry",
+      "The desert",
+      "Power, conquest and obedience"
+     ],
+     "a": 3,
+     "why_uz": "U Xudoni emas, kuch va itoatni sevgan, shuning uchun kuchliroq hokimiyatga duch kelganda osongina tomonini o'zgartirgan."
+    }
+   ],
+   "recap_uz": "Jazirama ostida murtad yovuzlik saltanatini orzu qiladi, lekin xayollari orasiga onasi va qishlog'i haqidagi xotiralar ham kirib keladi. Yangi missioner kelganda u uni otib o'ldiradi va jasadni miltiq qo'ndog'i bilan uradi. Keyin hayajon o'rnini bo'shliq egallaydi. Askarlardan qo'rqqan Tag'aza aholisi uni o'rab olib kaltaklaydi. So'nggi lahzada u eski e'tiqodiga qaytishni o'ylaydi, lekin og'ziga bir hovuch tuz tiqiladi va ovozi abadiyga tinadi.",
+   "note_uz": "Hikoyaning oxiri ataylab noaniq: murtad haqiqatan ham tavba qiladimi yoki bu ham uning chalkash aqlining yana bir burilishimi? Kamyu javob bermaydi. Tuz timsoli butun hikoya bo'ylab takrorlanadi: tuz shahri, tuz uyi, og'izdagi tuz. Tuz hayotni saqlaydi, lekin unda hech narsa o'smaydi — bu bepusht, qotib qolgan, sevgisiz dunyoning ramzi. Shu ma'noda Tag'aza to'plamdagi eng dahshatli «surgun»dir."
+  },
+  {
+   "part": null,
+   "title": "The Silent Men (I): back to work",
+   "title_uz": "Jim qolganlar (I): ishga qaytish",
+   "paras": [
+    {
+     "en": "It was the middle of winter, yet the day was bright and sunny in the little port town on the Mediterranean coast. Early in the morning Yvars rode his bicycle along the road by the sea, pedalling slowly. He was forty years old, and lately he had begun to feel his age. His legs were stiffer than before, and the ride to work, which once seemed easy, now tired him. The sea on his right was calm and shining, but he hardly looked at it. That morning he was going back to the workshop, and he was not happy about it.",
+     "uz": "Qishning o'rtasi edi, lekin O'rta yer dengizi sohilidagi kichik port shaharchasida kun yorug' va quyoshli edi. Erta tongda Ivar velosipedida dengiz yoqasidagi yo'ldan sekin pedal aylantirib borardi. U qirq yoshda edi va so'nggi paytlarda yoshini his qila boshlagan edi. Oyoqlari avvalgidan qotib qolgan, bir paytlar oson tuyulgan ishga boradigan yo'l endi uni charchatardi. O'ng tomonidagi dengiz sokin va yaltiroq edi, lekin u unga deyarli qaramadi. O'sha tongda u ustaxonaga qaytayotgan edi va bundan xursand emas edi."
+    },
+    {
+     "en": "Yvars was a cooper. He made barrels in a small workshop owned by Monsieur Lassalle, and he loved the craft: the smell of the wood, the curve of the staves, the sound of the hammer on the iron hoops. But the trade was dying. Wine was now carried in tanker trucks and ships, and fewer people needed barrels. The workers had asked for higher wages, the boss had said he could not pay more, and they had gone on strike. For twenty days the workshop had stood silent. Then, with no money left, the men had given up. Today they were returning with nothing.",
+     "uz": "Ivar bochkasoz edi. U janob Lassalga tegishli kichik ustaxonada bochka yasardi va bu hunarni yaxshi ko'rardi: yog'ochning hidini, taxtachalarning egilishini, temir halqalarga urilayotgan bolg'aning ovozini. Lekin bu kasb o'lib borardi. Endi sharob sisterna mashinalari va kemalarda tashilar, bochkalar kamroq kerak bo'lardi. Ishchilar ish haqini oshirishni so'rashgan, xo'jayin ko'proq to'lay olmasligini aytgan va ular ish tashlashgan edi. Yigirma kun davomida ustaxona jim turdi. Keyin pullari tugagach, erkaklar taslim bo'lishdi. Bugun ular qo'llarida hech narsa bo'lmagan holda qaytishmoqda edi."
+    },
+    {
+     "en": "Yvars thought of his wife, Fernande, and of their son, and of the small house with the terrace that faced the sea. He had always liked to sit there in the evening. The strike had not been only about money. It had been about dignity, about being treated as men and not as tools. Now they had lost, and he felt the defeat like a weight on his chest. It was worse than being tired. It was the feeling of having been humiliated, and of not being able to do anything about it.",
+     "uz": "Ivar xotini Fernanda, o'g'li va dengizga qaragan ayvonli kichik uyi haqida o'yladi. U doim kechqurunlari o'sha yerda o'tirishni yaxshi ko'rardi. Ish tashlash faqat pul haqida emas edi. U qadr-qimmat haqida, asbob sifatida emas, odam sifatida munosabatda bo'lish haqida edi. Endi ular yutqazishgan edi va u mag'lubiyatni ko'kragidagi yukdek his qilardi. Bu charchoqdan ham yomonroq edi. Bu xo'rlangandek bo'lish va bu borada hech narsa qila olmaslik tuyg'usi edi."
+    },
+    {
+     "en": "When he reached the workshop, the big iron gate was still closed. The other men were waiting in front of it, saying little. There was Esposito, big and hot-tempered; Marcou, the union delegate, who liked to sing while he worked; old Ballester, the foreman, who had been there longer than anyone; and Saïd, the only Arab in the workshop, quiet and gentle. Nobody made jokes. When Ballester opened the gate, they went in one after another and changed into their work clothes in silence.",
+     "uz": "U ustaxonaga yetib kelganida katta temir darvoza hali yopiq edi. Boshqa erkaklar uning oldida kam gapirib kutib turishardi. U yerda Esposito — katta gavdali va qiziqqon odam; Marku — ishlayotganda qo'shiq aytishni yaxshi ko'radigan kasaba uyushmasi vakili; keksa Ballester — hammadan uzoqroq ishlagan usta; va Said — ustaxonadagi yagona arab, kamgap va muloyim yigit bor edi. Hech kim hazil qilmadi. Ballester darvozani ochganda ular birin-ketin ichkariga kirishdi va jimgina ish kiyimlarini kiyishdi."
+    },
+    {
+     "en": "They began to work. The familiar noises returned: the hammers, the saws, the crackle of the fire where the staves were bent. But the men did not talk to each other, and Marcou did not sing. Each one kept his eyes on his own work, as if speaking would bring the shame of their defeat into the open. Yvars worked mechanically. His hands knew what to do, and he let them do it. The smell of fresh wood shavings, which he usually loved, seemed to him that morning like the smell of something that was ending.",
+     "uz": "Ular ishlay boshlashdi. Tanish shovqinlar qaytdi: bolg'alar, arralar, taxtachalar egiladigan olovning chirsillashi. Lekin erkaklar bir-biri bilan gaplashmas, Marku esa qo'shiq aytmasdi. Har biri ko'zini o'z ishidan uzmasdi, go'yo gapirish mag'lubiyatlari sharmandaligini oshkor qiladigandek. Ivar mexanik tarzda ishlardi. Qo'llari nima qilish kerakligini bilar va u ularni o'z holiga qo'yardi. Odatda u yaxshi ko'radigan yangi yog'och qirindilarining hidi o'sha tongda unga nimadir tugayotgandek hid bo'lib tuyuldi."
+    },
+    {
+     "en": "Around mid-morning Lassalle came into the workshop. He was still young, tall and well dressed. He had inherited the business from his father, who had worked side by side with these same men, and he liked to think of himself as a good boss. He came in cheerfully, as if nothing had happened, and wished everyone good morning. No one answered. The silence was total. Lassalle hesitated, and his smile faded. He spoke to Ballester, then to one or two others, and received only short, polite words without looking at him.",
+     "uz": "Taxminan tushdan oldin ustaxonaga Lassal kirib keldi. U hali yosh, baland bo'yli va yaxshi kiyingan edi. U biznesni otasidan meros qilib olgan, otasi esa aynan shu erkaklar bilan yelkama-yelka ishlagan edi va u o'zini yaxshi xo'jayin deb o'ylashni yoqtirardi. U go'yo hech narsa bo'lmagandek, quvnoq holda kirib, hammaga xayrli tong tiladi. Hech kim javob bermadi. Sukunat to'liq edi. Lassal ikkilanib qoldi va tabassumi so'ndi. U Ballesterga, keyin bir-ikki boshqa kishiga gapirdi, lekin unga qaramay aytilgan qisqa, odobli so'zlardan boshqa javob olmadi."
+    },
+    {
+     "en": "Later he asked Marcou and Esposito to come to his office. He wanted, he said, to explain his position, to make peace. The two men went, but they came back after a few minutes without a word, and Esposito's face was red with anger. Lassalle had told them, more or less, that he understood their bad mood and that it would pass. The men went on with their silence. It was the only weapon they had left. They could not win, but they could refuse to pretend that everything was fine.",
+     "uz": "Keyinroq u Marku va Espositoni o'z idorasiga chaqirdi. U o'z pozitsiyasini tushuntirmoqchi, yarashmoqchi ekanini aytdi. Ikki erkak bordi, lekin bir necha daqiqadan so'ng indamay qaytib kelishdi, Espositoning yuzi esa jahldan qizargan edi. Lassal ularga taxminan ularning yomon kayfiyatini tushunishini va bu o'tib ketishini aytgan edi. Erkaklar sukutlarini davom ettirishdi. Bu ularda qolgan yagona qurol edi. Ular g'alaba qozona olmasdi, lekin hammasi joyida degandek o'zlarini ko'rsatishni rad eta olishardi."
+    },
+    {
+     "en": "At noon they sat down together to eat in the shade of the workshop. Saïd had brought very little, only some bread and a few figs, and Yvars quietly shared his sandwich with him. Saïd smiled and thanked him. It was a small gesture, but in the heavy silence of that day it meant a great deal: whatever the boss did, the workers still belonged to each other. After the meal they lay for a moment in the sun, their eyes closed, then went back to their hammers.",
+     "uz": "Tushda ular ustaxona soyasida birga ovqatlanishga o'tirishdi. Said juda oz narsa — faqat bir oz non va bir necha anjir olib kelgan edi, Ivar esa jimgina sendvichini u bilan bo'lishdi. Said jilmayib, unga minnatdorchilik bildirdi. Bu kichik ishora edi, lekin o'sha kunning og'ir sukunatida u juda ko'p narsani anglatardi: xo'jayin nima qilmasin, ishchilar hali ham bir-biriga tegishli edi. Ovqatdan keyin ular ko'zlarini yumib, bir lahza quyoshda yotishdi, keyin yana bolg'alariga qaytishdi."
+    }
+   ],
+   "gloss": [
+    {
+     "t": "cooper",
+     "uz": "bochkasoz",
+     "ex": "Yvars was a cooper."
+    },
+    {
+     "t": "staves",
+     "uz": "bochka taxtachalari",
+     "ex": "…loved the craft: the smell of the wood, the curve of the staves, the sound of the hammer on the iron hoops."
+    },
+    {
+     "t": "hoops",
+     "uz": "halqalar (bochka halqalari)",
+     "ex": "…curve of the staves, the sound of the hammer on the iron hoops."
+    },
+    {
+     "t": "on strike",
+     "uz": "ish tashlagan holda",
+     "ex": "The workers had asked for higher wages, the boss had said he could not pay more, and they had gone on strike."
+    },
+    {
+     "t": "dignity",
+     "uz": "qadr-qimmat, izzat",
+     "ex": "It had been about dignity, about being treated as men and not as tools."
+    },
+    {
+     "t": "foreman",
+     "uz": "usta, ishboshi",
+     "ex": "…union delegate, who liked to sing while he worked; old Ballester, the foreman, who had been there longer than anyone; and Saïd, the only Arab in…"
+    },
+    {
+     "t": "inherited",
+     "uz": "meros qilib olgan",
+     "ex": "He had inherited the business from his father, who had worked side by side with these…"
+    },
+    {
+     "t": "shared",
+     "uz": "bo'lishdi, baham ko'rdi",
+     "ex": "Saïd had brought very little, only some bread and a few figs, and Yvars quietly shared his sandwich with him."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "Why is the coopers' trade dying?",
+     "o": [
+      "Wood has become too expensive",
+      "The town has banned wine",
+      "Wine is now carried in tanker trucks and ships",
+      "The workers are too old"
+     ],
+     "a": 2,
+     "why_uz": "Sharob endi sisterna mashinalari va kemalarda tashiladi, shuning uchun bochkaga ehtiyoj kamaygan."
+    },
+    {
+     "q": "How do the workers respond when Lassalle wishes them good morning?",
+     "o": [
+      "They ask for more money",
+      "They thank him warmly",
+      "They shout at him",
+      "Nobody answers"
+     ],
+     "a": 3,
+     "why_uz": "Ular sukut saqlaydi: bu mag'lubiyatdan keyin ularda qolgan yagona qurol."
+    },
+    {
+     "q": "What does Yvars do at lunch?",
+     "o": [
+      "He argues with Esposito",
+      "He shares his sandwich with Saïd",
+      "He goes home to eat",
+      "He visits the boss's office"
+     ],
+     "a": 1,
+     "why_uz": "Saidning ovqati oz edi, Ivar sendvichini u bilan bo'lishadi — ishchilar birdamligining kichik belgisi."
+    }
+   ],
+   "recap_uz": "Qishning quyoshli kunida qirq yoshli bochkasoz Ivar velosipedda ustaxonaga qaytmoqda. Ishchilar ish haqini oshirish uchun yigirma kun ish tashlashgan, lekin hech narsaga erisha olmay taslim bo'lishgan. Ular ustaxonaga jim kirishadi va gaplashmay ishlashadi. Yosh xo'jayin Lassal hech narsa bo'lmagandek salom beradi, lekin hech kim javob bermaydi; uning yarashish urinishi ham natija bermaydi. Tushlikda Ivar sendvichini arab ishchisi Said bilan bo'lishadi.",
+   "note_uz": "Bu — to'plamdagi eng realistik, ijtimoiy hikoya: unda hech qanday cho'l yoki sir yo'q, faqat ishchilar, kasb va pul. Kamyu ishchi oilasida o'sgan, uning amakisi bochkasoz bo'lgan, shuning uchun ustaxona hayoti juda aniq tasvirlangan. Sarlavhadagi «sukunat» — ham qurol, ham qamoqxona: ishchilar o'z qadr-qimmatini sukut bilan himoya qiladi, lekin keyin o'sha sukutdan chiqa olmay qolishadi. Kelgusi bobda bu ziddiyat og'ir sinovdan o'tadi."
+  },
+  {
+   "part": null,
+   "title": "The Silent Men (II): the evening on the terrace",
+   "title_uz": "Jim qolganlar (II): ayvondagi oqshom",
+   "paras": [
+    {
+     "en": "In the middle of the afternoon a cry came from the boss's house, which stood next to the workshop. A moment later a bell rang, and then the maid ran past the door, frightened. Lassalle's little daughter had suddenly fallen ill. Nobody knew exactly what had happened; someone said she had had a fit. Lassalle came running across the yard without a jacket, his face white. Soon an ambulance arrived, its siren loud in the quiet street, and the men saw the child being carried out, and Lassalle climbing in beside her.",
+     "uz": "Kunning ikkinchi yarmida ustaxona yonida turgan xo'jayinning uyidan qichqiriq eshitildi. Bir lahzadan keyin qo'ng'iroq jiringladi, keyin xizmatkor ayol qo'rqib eshik yonidan yugurib o'tdi. Lassalning kichkina qizi to'satdan kasal bo'lib qolgan edi. Nima bo'lganini hech kim aniq bilmasdi; kimdir qizchada tutqanoq bo'ldi, dedi. Lassal kurtkasiz, yuzi oqarib, hovli bo'ylab yugurib keldi. Ko'p o'tmay sokin ko'chada sirenasi baland chalib tez yordam mashinasi keldi va erkaklar bolani olib chiqishayotganini, Lassal esa uning yoniga chiqib o'tirayotganini ko'rishdi."
+    },
+    {
+     "en": "The workers stopped working. They stood in the doorway of the workshop and watched in silence. Every one of them was a father or had been a child; every one of them felt pity for the little girl and, in spite of everything, for the man who loved her. Yvars felt a lump in his throat. He wanted to go over to Lassalle, to say a word, any word. But the strike, the defeat and the morning's silence stood between them like a wall. Nobody moved. The ambulance drove away, and they went back to their benches.",
+     "uz": "Ishchilar ishni to'xtatishdi. Ular ustaxona eshigi oldida turib, jimgina kuzatishdi. Ularning har biri ota edi yoki bir paytlar bola bo'lgan edi; har biri kichkina qizga, hamma narsaga qaramay, uni sevgan odamga ham achindi. Ivar tomog'iga nimadir tiqilib kelganini his qildi. U Lassal oldiga borib, bir so'z, qanday bo'lmasin bir so'z aytmoqchi edi. Lekin ish tashlash, mag'lubiyat va ertalabki sukunat ular orasida devordek turardi. Hech kim qimirlamadi. Tez yordam mashinasi jo'nab ketdi va ular yana dastgohlariga qaytishdi."
+    },
+    {
+     "en": "The rest of the afternoon passed slowly. The men worked without spirit, thinking of the child. At the end of the day, as they were washing their hands and changing their clothes, Lassalle came back into the workshop. He looked tired and much older than in the morning. He stood in the doorway and said, in a low voice, simply, 'Good night.' Then he went out. Each man felt that he should answer, that a word of sympathy was needed now, but the words would not come. They had kept silent for too long, and now they could not stop.",
+     "uz": "Kunning qolgan qismi sekin o'tdi. Erkaklar bolani o'ylab, ruhsiz ishlashdi. Kun oxirida ular qo'llarini yuvib, kiyimlarini almashtirayotganlarida Lassal yana ustaxonaga kirdi. U charchagan va ertalabkidan ancha keksaroq ko'rinardi. U eshik oldida turib, past ovozda oddiygina «Xayrli tun» dedi. Keyin chiqib ketdi. Har bir erkak javob berishi kerakligini, hozir hamdardlik so'zi zarurligini his qildi, lekin so'zlar chiqmadi. Ular juda uzoq jim turishgan edi va endi to'xtay olmasdilar."
+    },
+    {
+     "en": "Yvars rode home slowly along the sea road. The sun was going down, and the water was turning dark. He felt more tired than ever, not in his legs this time but somewhere deeper. He thought of the boss's frightened face, of the child, of the silence that he and his friends had chosen and that had turned against them. He did not know whether they had done right or wrong. He only knew that something sad had happened that day, and that it could not be undone.",
+     "uz": "Ivar dengiz yoqasidagi yo'ldan sekin uyiga qaytdi. Quyosh botmoqda, suv esa qorayib bormoqda edi. U o'zini har qachongidan ham charchagan his qilardi, bu safar oyoqlarida emas, qayerdadir chuqurroqda. U xo'jayinning qo'rqib ketgan yuzi, bola va o'zi va do'stlari tanlagan, so'ng ularning o'ziga qarshi burilgan sukunat haqida o'yladi. Ular to'g'ri qildimi yoki noto'g'ri — bilmasdi. U faqat o'sha kuni qandaydir qayg'uli narsa sodir bo'lganini va uni ortga qaytarib bo'lmasligini bilardi."
+    },
+    {
+     "en": "At home Fernande was waiting for him. He washed, and then they sat together on the terrace, as they did every evening, looking at the sea. For a long time he said nothing. Then he told her about the day: the closed gate, the silence, the little girl, the ambulance, and the boss saying good night with no one to answer him. Fernande listened and took his hand. She did not try to give him advice. She understood that he did not need advice, only someone to listen.",
+     "uz": "Uyda Fernanda uni kutib turardi. U yuvindi, keyin ular har oqshomdagidek ayvonda birga o'tirib, dengizga qarashdi. U uzoq vaqt hech narsa demadi. Keyin xotiniga kun haqida gapirib berdi: yopiq darvoza, sukunat, kichkina qiz, tez yordam mashinasi va hech kim javob bermagan xo'jayinning «xayrli tun»i haqida. Fernanda tinglab, uning qo'lini ushladi. U maslahat berishga urinmadi. U eriga maslahat emas, faqat tinglaydigan odam kerakligini tushunardi."
+    },
+    {
+     "en": "When he had finished, Yvars said that it was partly the boss's fault and partly their own, and that in the end it was nobody's fault. Then he looked out at the dark water, where the last light was disappearing beyond the horizon. Across the sea there were other lands. If he were young again, he said, he and Fernande would go away, far across the water, and start again somewhere else. Fernande held his hand more tightly. They both knew he would never go. He was forty, his legs were tired, and tomorrow he would ride back to the workshop.",
+     "uz": "U gapirib bo'lgach, Ivar bunda qisman xo'jayin, qisman ularning o'zlari aybdor, oxir-oqibat esa hech kim aybdor emas, dedi. Keyin u so'nggi yorug'lik ufq ortida g'oyib bo'layotgan qorong'i suvga qaradi. Dengizning narigi tomonida boshqa yurtlar bor edi. Agar men yana yosh bo'lganimda, dedi u, Fernanda bilan suvning narigi tomoniga, uzoqlarga ketib, hammasini boshqa joyda qaytadan boshlardik. Fernanda uning qo'lini mahkamroq siqdi. Ikkalasi ham uning hech qachon ketmasligini bilardi. U qirq yoshda edi, oyoqlari charchagan va ertaga u yana velosipedda ustaxonaga boradi."
+    },
+    {
+     "en": "The story ends there, quietly, without any victory. Camus shows that silence can be a form of dignity: the workers refuse to smile for a man who has defeated them. But silence can also become a prison. When real suffering arrives, they are unable to break it and to offer the simple human sympathy they all feel. The kingdom in this story is small and fragile. It is the friendship among the workers, the bread shared with Saïd, the hand of a wife on a terrace above the sea.",
+     "uz": "Hikoya shu yerda, hech qanday g'alabasiz, sokin tugaydi. Kamyu sukunat qadr-qimmatning bir shakli bo'lishi mumkinligini ko'rsatadi: ishchilar o'zlarini mag'lub etgan odamga jilmayishni rad etishadi. Lekin sukunat qamoqxonaga ham aylanishi mumkin. Haqiqiy azob kelganda ular uni buza olmaydi va hammasi his qilayotgan oddiy insoniy hamdardlikni bildira olmaydi. Bu hikoyadagi saltanat kichik va mo'rt. U — ishchilar orasidagi do'stlik, Said bilan bo'lishilgan non, dengiz ustidagi ayvonda xotinning qo'li."
+    }
+   ],
+   "gloss": [
+    {
+     "t": "maid",
+     "uz": "xizmatkor ayol, oqsoch",
+     "ex": "A moment later a bell rang, and then the maid ran past the door, frightened."
+    },
+    {
+     "t": "fit",
+     "uz": "tutqanoq, xuruj",
+     "ex": "Nobody knew exactly what had happened; someone said she had had a fit."
+    },
+    {
+     "t": "ambulance",
+     "uz": "tez yordam mashinasi",
+     "ex": "Soon an ambulance arrived, its siren loud in the quiet street, and the men saw the child being carried out, and Lassalle climbing in beside her."
+    },
+    {
+     "t": "in spite of",
+     "uz": "...ga qaramay",
+     "ex": "…child; every one of them felt pity for the little girl and, in spite of everything, for the man who loved her."
+    },
+    {
+     "t": "sympathy",
+     "uz": "hamdardlik",
+     "ex": "Each man felt that he should answer, that a word of sympathy was needed now, but the words would not come."
+    },
+    {
+     "t": "undone",
+     "uz": "bekor qilingan, ortga qaytarilgan",
+     "ex": "He only knew that something sad had happened that day, and that it could not be undone."
+    },
+    {
+     "t": "advice",
+     "uz": "maslahat",
+     "ex": "She did not try to give him advice."
+    },
+    {
+     "t": "fragile",
+     "uz": "mo'rt, nozik",
+     "ex": "The kingdom in this story is small and fragile."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "What happens to Lassalle's daughter?",
+     "o": [
+      "She suddenly falls ill and is taken away by ambulance",
+      "She falls into the sea",
+      "She runs away from home",
+      "She visits the workshop"
+     ],
+     "a": 0,
+     "why_uz": "Qizcha to'satdan kasal bo'lib qoladi (ehtimol tutqanoq), uni tez yordam mashinasida olib ketishadi."
+    },
+    {
+     "q": "Why does nobody answer when Lassalle says 'Good night'?",
+     "o": [
+      "They are glad his daughter is ill",
+      "They have kept silent so long that they cannot break the silence",
+      "They did not hear him",
+      "Ballester ordered them to stay quiet"
+     ],
+     "a": 1,
+     "why_uz": "Ular hamdardlik bildirmoqchi, lekin kun bo'yi davom etgan sukut endi ular uchun qamoqxonaga aylangan."
+    },
+    {
+     "q": "What does Yvars wish he could do if he were young again?",
+     "o": [
+      "Go far away across the sea with Fernande and start again",
+      "Become the boss of the workshop",
+      "Join the army",
+      "Go back to school"
+     ],
+     "a": 0,
+     "why_uz": "U dengizning narigi tomoniga ketib, hayotni yangidan boshlashni orzu qiladi, lekin bu amalga oshmasligini ikkalasi ham biladi."
+    }
+   ],
+   "recap_uz": "Tushdan keyin xo'jayin Lassalning kichkina qizi to'satdan kasal bo'lib qoladi va uni tez yordam olib ketadi. Ishchilar unga achinishadi, lekin sukutni buza olmaydi. Kechqurun Lassal ularga «xayrli tun» deydi, hech kim javob bermaydi. Ivar uyga qaytib, ayvonda xotini Fernandaga hammasini gapirib beradi va yosh bo'lganida dengizning narigi tomoniga ketib qolishlarini aytadi. Ikkalasi ham bu orzu amalga oshmasligini biladi.",
+   "note_uz": "Kamyu ishchilarni ham, xo'jayinni ham yovuz qilib ko'rsatmaydi: Lassal ham, ishchilar ham o'z joyida haq va bir vaqtning o'zida nochor. Hikoyaning kuchi — aytilmagan so'zda. O'quvchi sifatida o'zingizdan so'rang: siz Ivarning o'rnida bo'lganingizda Lassalga javob bergan bo'larmidingiz? Ayvon va dengiz — Kamyuning sevimli timsollari: kambag'al odam uchun ham bepul bo'lgan go'zallik va erkinlik orzusi."
+  },
+  {
+   "part": null,
+   "title": "The Guest (I): the prisoner in the schoolhouse",
+   "title_uz": "Mehmon (I): maktabdagi mahbus",
+   "paras": [
+    {
+     "en": "From the window of his schoolhouse, Daru watched two men climbing slowly up the hill towards him. One was on horseback; the other was walking behind, at the end of a rope. Snow covered the high plateau. It had fallen suddenly a few days earlier, after eight months of drought, and the children from the scattered villages could no longer come to school. Daru lived alone in the little building on the bare hillside, with a classroom, a small room for himself, and a shed where he kept bags of wheat.",
+     "uz": "Daru maktabining derazasidan ikki odamning tepalikka, unga qarab sekin ko'tarilib kelayotganini kuzatardi. Biri ot ustida edi; ikkinchisi arqonning uchida, orqada piyoda kelardi. Baland yassi tog'likni qor qoplagan edi. U bir necha kun oldin, sakkiz oylik qurg'oqchilikdan keyin to'satdan yoqqan va tarqoq qishloqlardagi bolalar endi maktabga kela olmay qolgan edi. Daru yalang'och tepalik yonbag'ridagi kichik binoda yolg'iz yashardi: unda sinfxona, o'zi uchun kichik xona va bug'doy qoplari saqlanadigan omborxona bor edi."
+    },
+    {
+     "en": "The drought had been terrible. The harvest had failed, animals had died, and many families were starving. The administration sent sacks of wheat, and Daru had the job of giving it out to the children's families. He had been born in this country, and he loved it in spite of its hardness: the stones, the empty spaces, the silence. In his bare room, with his bed, his books and his stove, he felt like a lord. Everywhere else he would have felt an exile.",
+     "uz": "Qurg'oqchilik dahshatli bo'lgan edi. Hosil nobud bo'lgan, hayvonlar o'lgan, ko'p oilalar och qolgan edi. Ma'muriyat qop-qop bug'doy yuborar, Daru esa uni bolalarning oilalariga tarqatish vazifasini bajarardi. U shu yurtda tug'ilgan va uning qattiqligiga qaramay — toshlari, bo'm-bo'sh kengliklari, sukunatiga qaramay — uni sevardi. Karavoti, kitoblari va pechkasi bor yalang'och xonasida u o'zini hukmdordek his qilardi. Boshqa har qanday joyda u o'zini surgundagidek his qilgan bo'lardi."
+    },
+    {
+     "en": "The rider was Balducci, an old gendarme whom Daru knew well. The man on foot was an Arab, his hands tied, a rope around his neck, wearing a faded robe and a cloth around his head. Daru welcomed them inside, made mint tea, and asked Balducci to untie the prisoner's hands so that he could drink. Balducci shrugged and did so. The Arab drank in silence, squatting near the stove, and watched Daru with dark, feverish eyes.",
+     "uz": "Otliq Balduchchi edi — Daru yaxshi taniydigan keksa jandarm. Piyoda kelgan odam arab edi: qo'llari bog'langan, bo'yniga arqon solingan, egnida rangi o'chgan to'n, boshida esa o'ralgan mato. Daru ularni ichkariga taklif qildi, yalpizli choy damladi va mahbus ichishi uchun Balduchchidan uning qo'llarini yechishni so'radi. Balduchchi yelka qisib, shunday qildi. Arab pechka yonida cho'nqayib o'tirib, jimgina choy ichdi va qorong'i, isitmali ko'zlari bilan Daruga qarab turdi."
+    },
+    {
+     "en": "Balducci explained. The Arab had killed his cousin with a billhook, in a family quarrel, perhaps over some grain. He had to be taken to the police at Tinguit, a town a day's walk away. Balducci himself had to go back at once: there was unrest in the region, talk of revolt, and every gendarme was needed. So the orders were that Daru would deliver the prisoner to Tinguit himself, the next day. Daru stared at him. He was a schoolteacher, he said, not a policeman. This was not his job.",
+     "uz": "Balduchchi tushuntirdi. Arab oilaviy janjalda, ehtimol bir oz don ustida, amakivachchasini o'roq-pichoq bilan o'ldirgan. Uni bir kunlik piyoda yo'ldagi Tinguit shaharchasidagi politsiyaga olib borish kerak edi. Balduchchining o'zi darhol qaytishi kerak edi: hududda notinchlik, qo'zg'olon haqida gap-so'zlar bor, har bir jandarm kerak edi. Shuning uchun buyruqqa ko'ra, ertaga mahbusni Tinguitga Daruning o'zi olib borishi kerak edi. Daru unga tikilib qoldi. Men o'qituvchiman, dedi u, politsiyachi emasman. Bu mening ishim emas."
+    },
+    {
+     "en": "Balducci was surprised and then hurt. In times like these, he said, everyone had to do his share; it was almost a war. Daru repeated that he would not hand the man over. The old gendarme did not argue any further. He took out a paper, made Daru sign it to show that he had received the prisoner, and left him his revolver, in case of trouble. Then he put on his coat, said a stiff goodbye and went out into the snow. He was offended, and Daru was sorry, but he did not call him back.",
+     "uz": "Balduchchi avval hayron bo'ldi, keyin xafa bo'ldi. Bunday paytlarda, dedi u, har kim o'z ulushini qilishi kerak; bu deyarli urush. Daru odamni topshirmasligini takrorladi. Keksa jandarm boshqa bahslashmadi. U bir qog'oz chiqarib, mahbusni qabul qilganini tasdiqlash uchun Daruga imzo chektirdi va mabodo biror muammo bo'lsa deb unga to'pponchasini qoldirdi. Keyin paltosini kiyib, quruqqina xayrlashdi va qorga chiqib ketdi. U ranjigan edi, Daru esa afsuslandi, lekin uni qaytib chaqirmadi."
+    },
+    {
+     "en": "Now Daru was alone with the prisoner. He felt angry, with Balducci, with the authorities, with this man who had killed, and with himself. He put the revolver in his desk drawer. Then, because it was evening and they were both hungry, he cooked a simple meal and laid the table for two. The Arab hesitated, then ate. After a while he asked why Daru was eating with him. Daru answered that he was hungry. The prisoner asked whether Daru was the judge. Daru said no; his only task was to hold him for one night.",
+     "uz": "Endi Daru mahbus bilan yolg'iz qoldi. U Balduchchidan ham, hukumatdan ham, odam o'ldirgan bu kishidan ham, o'zidan ham jahli chiqardi. U to'pponchani stoli tortmasiga solib qo'ydi. Keyin, kech kirgani va ikkalasi ham och bo'lgani uchun, oddiy ovqat pishirdi va stolga ikki kishilik dasturxon yozdi. Arab ikkilandi, keyin ovqatlandi. Bir ozdan keyin u Daru nega u bilan birga ovqatlanayotganini so'radi. Daru qornim och, deb javob berdi. Mahbus Daru sudyami, deb so'radi. Daru yo'q, dedi; uning vazifasi faqat uni bir kecha ushlab turish edi."
+    },
+    {
+     "en": "Daru asked him why he had killed his cousin. The man shrugged: the cousin had run away, and he had run after him. Then he asked a question of his own. Would the gendarme come back tomorrow? Daru said he did not know. And then, unexpectedly, the prisoner asked Daru whether he would come with them. Daru did not understand what he meant, and the man did not explain. Daru made up a camp bed for him in the same room, and they lay down in the dark.",
+     "uz": "Daru undan nega amakivachchasini o'ldirganini so'radi. Odam yelka qisdi: amakivachchasi qochgan, u esa uning ortidan quvgan. Keyin u o'zi bir savol berdi. Jandarm ertaga qaytib keladimi? Daru bilmasligini aytdi. Va keyin, kutilmaganda, mahbus Darudan ular bilan birga boradimi, deb so'radi. Daru u nima demoqchi ekanini tushunmadi, odam esa tushuntirmadi. Daru unga o'sha xonaning o'zida yig'ma karavot to'shab berdi va ular qorong'ida yotishdi."
+    },
+    {
+     "en": "Daru could not sleep. He lay listening to the other man's breathing and was strangely aware of him, as if they were two soldiers sharing a tent. In the middle of the night the Arab got up quietly and went to the door. Daru held his breath. He thought: he is running away, and that is good, it solves everything. But the man only went outside for a moment and then came back, lay down again, and fell asleep. Daru stayed awake for a long time, angry and uneasy, not knowing what he would do in the morning.",
+     "uz": "Daru uxlay olmadi. U ikkinchi odamning nafasini tinglab yotar va go'yo ular bir chodirni baham ko'rayotgan ikki askar bo'lgandek, uni g'alati tarzda yaqindan his qilardi. Yarim tunda arab sekin turib, eshik tomon yurdi. Daru nafasini ichiga yutdi. U o'yladi: u qochyapti va bu yaxshi, bu hamma narsani hal qiladi. Lekin odam faqat bir lahzaga tashqariga chiqdi, keyin qaytib kelib, yana yotdi va uxlab qoldi. Daru ertalab nima qilishini bilmay, jahldor va bezovta holda uzoq vaqt uyg'oq yotdi."
+    }
+   ],
+   "gloss": [
+    {
+     "t": "drought",
+     "uz": "qurg'oqchilik",
+     "ex": "It had fallen suddenly a few days earlier, after eight months of drought, and the children from the scattered villages could no longer come to school."
+    },
+    {
+     "t": "scattered",
+     "uz": "tarqoq, sochilgan",
+     "ex": "It had fallen suddenly a few days earlier, after eight months of drought, and the children from the scattered villages could no longer come to school."
+    },
+    {
+     "t": "starving",
+     "uz": "och qolgan, ochlikdan qiynalgan",
+     "ex": "The harvest had failed, animals had died, and many families were starving."
+    },
+    {
+     "t": "gendarme",
+     "uz": "jandarm, qishloq politsiyachisi",
+     "ex": "The rider was Balducci, an old gendarme whom Daru knew well."
+    },
+    {
+     "t": "billhook",
+     "uz": "o'roq-pichoq, egri pichoq",
+     "ex": "The Arab had killed his cousin with a billhook, in a family quarrel, perhaps over some grain."
+    },
+    {
+     "t": "unrest",
+     "uz": "notinchlik, g'alayon",
+     "ex": "Balducci himself had to go back at once: there was unrest in the region, talk of revolt, and every gendarme was needed."
+    },
+    {
+     "t": "offended",
+     "uz": "ranjigan, xafa bo'lgan",
+     "ex": "He was offended, and Daru was sorry, but he did not call him back."
+    },
+    {
+     "t": "uneasy",
+     "uz": "bezovta, notinch",
+     "ex": "Daru stayed awake for a long time, angry and uneasy, not knowing what he would do in the morning."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "What does Balducci order Daru to do?",
+     "o": [
+      "Give the prisoner wheat",
+      "Join the army",
+      "Take the prisoner to the police at Tinguit",
+      "Close the school"
+     ],
+     "a": 2,
+     "why_uz": "Buyruqqa ko'ra, Daru ertasi kuni mahbusni Tinguitdagi politsiyaga o'zi olib borishi kerak."
+    },
+    {
+     "q": "What crime has the Arab committed?",
+     "o": [
+      "He killed his cousin in a quarrel",
+      "He stole wheat",
+      "He burned a house",
+      "He attacked a gendarme"
+     ],
+     "a": 0,
+     "why_uz": "U oilaviy janjalda amakivachchasini o'roq-pichoq bilan o'ldirgan."
+    },
+    {
+     "q": "What does the prisoner do in the middle of the night?",
+     "o": [
+      "He takes the revolver",
+      "He escapes",
+      "He steps outside for a moment and comes back",
+      "He attacks Daru"
+     ],
+     "a": 2,
+     "why_uz": "Daru uni qochyapti deb o'ylaydi va hatto bundan yengil tortadi, lekin arab qaytib kelib, yana uxlaydi."
+    }
+   ],
+   "recap_uz": "Qorli yassi tog'likdagi yolg'iz maktabga keksa jandarm Balduchchi bog'langan arab mahbusni olib keladi: u amakivachchasini o'ldirgan. Buyruqqa ko'ra o'qituvchi Daru uni ertaga Tinguitdagi politsiyaga topshirishi kerak. Daru bu uning ishi emasligini aytadi, lekin qog'ozga imzo chekadi; Balduchchi ranjib ketadi. Daru mahbusni boqadi, u bilan bir stolda ovqatlanadi va bir xonada uxlaydi. Kechasi arab tashqariga chiqib, yana qaytib keladi.",
+   "note_uz": "Hikoyaning fransuzcha nomi «L'Hôte» ikki ma'noni anglatadi: «mezbon» va «mehmon». Daru — mezbon, arab — mehmon, lekin qaysi biri qaysi ekani tobora noaniq bo'lib boradi. Voqea Jazoir mustaqillik urushi boshlanayotgan paytda kechadi: Balduchchi aytgan «qo'zg'olon» shunga ishora. Daru ikki dunyo orasida qolgan: u Jazoirda tug'ilgan fransuz, uni na hukumat, na arablar o'zlariniki deb biladi. U faqat odobli insondek mehmonga muomala qilishni xohlaydi."
+  },
+  {
+   "part": null,
+   "title": "The Guest (II): two roads on the plateau",
+   "title_uz": "Mehmon (II): yassi tog'likdagi ikki yo'l",
+   "paras": [
+    {
+     "en": "In the morning the sky was clear and blue, and the sun was already melting the snow on the slopes. When Daru got up, his guest was still sleeping, wrapped tight in the blanket, and in sleep he looked very young and very tired. Daru woke him, and for a moment the man looked at him with wild fear, not remembering where he was. Then he calmed down. Daru gave him water to wash and made coffee, and they drank it in silence, sitting on the folding bed.",
+     "uz": "Ertalab osmon tiniq va moviy edi, quyosh esa allaqachon yonbag'irlardagi qorni eritmoqda edi. Daru turganida mehmoni hali adyolga mahkam o'ralib uxlab yotardi va uyquda u juda yosh va juda charchagan ko'rinardi. Daru uni uyg'otdi va bir lahza odam qayerda ekanini eslay olmay, unga vahshiy qo'rquv bilan qaradi. Keyin tinchlandi. Daru unga yuvinish uchun suv berdi va qahva damladi, ular yig'ma karavotda o'tirib, uni jimgina ichishdi."
+    },
+    {
+     "en": "Daru went outside alone for a few minutes and stood on the hill. Everything was silent and shining under the sun. He felt a strange anger against this man who had committed a stupid crime, and against the people who had put him in this position. To hand the prisoner over went against everything he understood by honour; even imagining it made him ashamed. And yet to let him go was to betray Balducci and the law of his own people. He went back in, decided at least on one thing: he would not take the man to prison himself.",
+     "uz": "Daru bir necha daqiqaga yolg'iz tashqariga chiqib, tepalikda turdi. Quyosh ostida hamma narsa jim va yaltiroq edi. U ahmoqona jinoyat qilgan bu odamga ham, uni bu holatga solib qo'ygan odamlarga ham g'alati bir g'azab his qildi. Mahbusni topshirish uning sha'n haqidagi butun tushunchasiga zid edi; hatto buni tasavvur qilishning o'zi uni uyaltirardi. Shunga qaramay, uni qo'yib yuborish Balduchchiga va o'z xalqining qonuniga xiyonat qilish bo'lardi. U ichkariga qaytdi va hech bo'lmaganda bir narsaga qaror qildi: u odamni qamoqxonaga o'zi olib bormaydi."
+    },
+    {
+     "en": "He filled a small package with dates, bread and sugar, enough food for two days. Then he locked the schoolhouse, and the two men set off on foot towards the east. They walked for an hour across the stony plateau without speaking, the Arab a few steps behind. When they reached a rocky height from which the land could be seen far in every direction, Daru stopped. He gave the package to the prisoner, and with it a thousand francs.",
+     "uz": "U kichik bir tugunga ikki kunga yetadigan xurmo, non va qand soldi. Keyin maktabni qulfladi va ikki odam piyoda sharq tomonga yo'lga chiqdi. Ular toshloq yassi tog'lik bo'ylab bir soat gaplashmay yurishdi, arab bir necha qadam orqada kelardi. Atrofdagi yerlar har tomonga uzoq-uzoqqacha ko'rinadigan toshloq tepalikka yetganlarida Daru to'xtadi. U tugunni mahbusga berdi va u bilan birga ming frank pul ham berdi."
+    },
+    {
+     "en": "Then he pointed out the two directions. Eastward lay Tinguit, a couple of hours on foot, the town of the officials and the police, where he was expected. Southward, a full day across the plateau, lay the grazing lands of the nomads, who would welcome and protect a stranger, as their custom required. Daru did not tell him which way to go. He only explained, and then he turned his back and walked away, leaving the man to choose for himself.",
+     "uz": "Keyin u unga ikki yo'nalishni ko'rsatdi. Sharqda, piyoda bir-ikki soatlik yo'lda, amaldorlar va politsiya joylashgan, uni kutib turishgan Tinguit shaharchasi bor edi. Janubda, yassi tog'lik bo'ylab butun bir kunlik yo'lda, ko'chmanchilarning yaylovlari bor edi: ular odatlariga ko'ra begonani qabul qilib, unga boshpana berishardi. Daru unga qaysi yo'ldan borishni aytmadi. U faqat tushuntirdi, keyin orqasini o'girib ketdi va odamni o'zi tanlash uchun qoldirdi."
+    },
+    {
+     "en": "The Arab looked at him with a kind of panic, as if he wanted to say something. Daru walked on quickly. After a while he turned round. The man was still standing on the hill, his arms hanging, looking after him. Daru's throat tightened. Annoyed with himself, he lifted a hand in a half-hearted gesture and kept going. Further up, he stopped and turned one last time. Far below, a small figure was moving slowly along the eastern road, the road that led to prison, and Daru's heart sank.",
+     "uz": "Arab go'yo nimadir demoqchidek, qandaydir vahima bilan unga qaradi. Daru tez yurib ketdi. Bir ozdan keyin u ortiga o'girildi. Odam hali ham qo'llari osilib, tepalikda uning ortidan qarab turardi. Daruning tomog'i qisildi. O'zidan jahli chiqib, u chala-chulpa qo'l silkitdi va yo'lida davom etdi. Yuqoriroqda u to'xtab, so'nggi marta orqasiga o'girildi. Pastda kichik bir sharpa sharqiy yo'l — qamoqxonaga olib boradigan yo'l bo'ylab sekin harakatlanmoqda edi va Daruning yuragi siqildi."
+    },
+    {
+     "en": "Daru went back to the schoolhouse. He felt tired and empty. In the classroom, the blackboard still showed the lesson he had drawn for the children before the snow: the four great rivers of France, traced in coloured chalk. Among those winding lines, someone had written a message in clumsy capital letters. It said that he had handed over their brother, and that he would pay for it. The prisoner's people had seen the gendarme arrive and had drawn their own conclusion.",
+     "uz": "Daru maktabga qaytdi. U o'zini charchagan va bo'm-bo'sh his qilardi. Sinfxonada doskada u qor yog'ishidan oldin bolalar uchun chizgan dars hali ham turardi: rangli bo'r bilan chizilgan Fransiyaning to'rtta buyuk daryosi. O'sha egri-bugri chiziqlar orasida kimdir qo'pol bosh harflar bilan bir xabar yozib qoldirgan edi. Unda Daru ularning birodarini topshirgani va buning uchun javob berishi aytilgan edi. Mahbusning qarindoshlari jandarm kelganini ko'rib, o'zlaricha xulosa chiqarishgan edi."
+    },
+    {
+     "en": "Daru stood at the window and looked out at the sky, the plateau and, beyond it, the invisible lands stretching all the way to the sea. He had refused to act as a jailer, he had treated the prisoner as a guest, he had left him free to choose. And the prisoner had chosen prison, while his own people now promised revenge on Daru for a betrayal he had not committed. He had loved this wide, empty country more than any place on earth, and now he stood in the middle of it with no one at all.",
+     "uz": "Daru deraza oldida turib, osmonga, yassi tog'likka va uning narigi tomonida dengizgacha cho'zilgan ko'rinmas yerlarga qaradi. U qamoqchi bo'lishni rad etgan, mahbusga mehmondek muomala qilgan, uni tanlashda erkin qoldirgan edi. Mahbus esa qamoqxonani tanladi, uning qarindoshlari esa endi Daruga u qilmagan xiyonat uchun qasos olishga va'da berishmoqda edi. U bu keng, bo'm-bo'sh yurtni dunyodagi hamma joydan ko'ra ko'proq sevgan edi, endi esa uning o'rtasida mutlaqo yolg'iz turardi."
+    },
+    {
+     "en": "Many readers see in this story the situation of Camus himself during the Algerian War. Like Daru, he was a Frenchman born in Algeria who loved the land and its people, who refused both colonial injustice and the violence of revolt, and who found himself rejected by both sides. Daru's gesture is generous and honest, but in a world divided by hatred it is misunderstood. The story asks a hard question: can a person stay free and decent when history demands that everyone choose a camp?",
+     "uz": "Ko'p o'quvchilar bu hikoyada Jazoir urushi davridagi Kamyuning o'z holatini ko'radi. Daru kabi u ham Jazoirda tug'ilgan, bu yurtni va uning xalqini sevgan, mustamlakachilik adolatsizligini ham, qo'zg'olon zo'ravonligini ham rad etgan va ikkala tomon tomonidan ham chetga surilgan fransuz edi. Daruning ishorasi saxovatli va halol, lekin nafrat bilan bo'lingan dunyoda u noto'g'ri tushuniladi. Hikoya qiyin savol beradi: tarix hammadan biror tomonni tanlashni talab qilganda inson erkin va odobli bo'lib qola oladimi?"
+    }
+   ],
+   "gloss": [
+    {
+     "t": "melting",
+     "uz": "eritmoqda, erimoqda",
+     "ex": "In the morning the sky was clear and blue, and the sun was already melting the snow on the slopes."
+    },
+    {
+     "t": "went against",
+     "uz": "...ga zid edi, ...ga qarshi edi",
+     "ex": "To hand the prisoner over went against everything he understood by honour; even imagining it made him ashamed."
+    },
+    {
+     "t": "honour",
+     "uz": "sha'n, nomus",
+     "ex": "To hand the prisoner over went against everything he understood by honour; even imagining it made him ashamed."
+    },
+    {
+     "t": "grazing lands",
+     "uz": "yaylovlar, o'tloqlar",
+     "ex": "Southward, a full day across the plateau, lay the grazing lands of the nomads, who would welcome and protect a stranger, as their custom required."
+    },
+    {
+     "t": "welcome",
+     "uz": "qabul qilmoq, kutib olmoq",
+     "ex": "Southward, a full day across the plateau, lay the grazing lands of the nomads, who would welcome and protect a stranger, as their custom required."
+    },
+    {
+     "t": "clumsy",
+     "uz": "qo'pol, beso'naqay",
+     "ex": "Among those winding lines, someone had written a message in clumsy capital letters."
+    },
+    {
+     "t": "revenge",
+     "uz": "qasos",
+     "ex": "And the prisoner had chosen prison, while his own people now promised revenge on Daru for a betrayal he had not committed."
+    },
+    {
+     "t": "jailer",
+     "uz": "qamoqchi, turma qorovuli",
+     "ex": "He had refused to act as a jailer, he had treated the prisoner as a guest, he had left him free to choose."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "What does Daru give the prisoner on the plateau?",
+     "o": [
+      "A horse",
+      "His revolver",
+      "Food and a thousand francs",
+      "A letter for the police"
+     ],
+     "a": 2,
+     "why_uz": "U ikki kunga yetadigan xurmo, non, qand va ming frank beradi, so'ng ikki yo'lni ko'rsatadi."
+    },
+    {
+     "q": "Which way does the Arab finally go?",
+     "o": [
+      "Back to the schoolhouse",
+      "East, towards the prison at Tinguit",
+      "North, to the sea",
+      "South, to the nomads"
+     ],
+     "a": 1,
+     "why_uz": "Daru tepalikdan qarab, arabning sharqqa — qamoqxona tomonga — sekin yurib ketayotganini ko'radi."
+    },
+    {
+     "q": "What message does Daru find on the blackboard?",
+     "o": [
+      "An order from Balducci",
+      "That he handed over their brother and will pay for it",
+      "A new map of France",
+      "A thank-you from the prisoner"
+     ],
+     "a": 1,
+     "why_uz": "Mahbusning qarindoshlari Daruni xoin deb o'ylab, qasos olishga va'da qilishadi, garchi u mahbusni topshirmagan bo'lsa ham."
+    }
+   ],
+   "recap_uz": "Ertalab Daru mahbusni qamoqxonaga o'zi olib bormaslikka qaror qiladi. U unga oziq-ovqat va ming frank berib, tepalikda ikki yo'lni ko'rsatadi: sharqda politsiya va qamoqxona, janubda unga boshpana beradigan ko'chmanchilar. Daru tanlovni unga qoldirib ketadi, lekin keyin arabning qamoqxona tomonga ketayotganini ko'radi. Maktabga qaytgach, doskada «birodarimizni topshirding, buning uchun javob berasan» degan yozuvni topadi. U sevgan ulkan yurtda yolg'iz qoladi.",
+   "note_uz": "Bu — to'plamdagi eng mashhur va eng ko'p o'qitiladigan hikoya. Arab nega qamoqxonani tanlaydi? Kamyu javob bermaydi: balki u qo'rqqan, balki Daruning ishonchiga xiyonat qilmoqchi bo'lmagan, balki o'z jinoyati uchun javob berishni istagan. Muhimi — Daru uni erkin tanlovga qo'yadi, lekin bu erkinlik ham hech kimni qutqarmaydi. Daruning «saltanati» — yolg'iz va sokin yassi tog'lik — hikoya oxirida «surgun»ga aylanadi."
+  },
+  {
+   "part": null,
+   "title": "Jonas (I): the painter and his star",
+   "title_uz": "Iona (I): rassom va uning yulduzi",
+   "paras": [
+    {
+     "en": "Gilbert Jonas, a painter in Paris, believed in his star. He was convinced that some kindly fate watched over him and arranged things in his favour, and for a long time events seemed to prove him right. His parents separated when he was young, and his father, a publisher, felt so guilty that he gave the boy every freedom. Jonas worked for a while in his father's office and painted in his spare time. His first pictures were noticed almost at once. Success came to him easily, the way good weather comes, without his doing anything special to deserve it.",
+     "uz": "Parijlik rassom Jilber Iona o'z yulduziga ishonardi. U qandaydir mehribon taqdir uni kuzatib turishiga va ishlarni uning foydasiga hal qilishiga amin edi, uzoq vaqt davomida esa voqealar uni haq ekanini isbotlayotgandek tuyulardi. U yoshligida ota-onasi ajrashgan, otasi — noshir — o'zini shu qadar aybdor his qilganki, bolaga to'liq erkinlik bergan. Iona bir muddat otasining idorasida ishladi va bo'sh vaqtida rasm chizdi. Uning birinchi rasmlari deyarli darhol e'tiborga tushdi. Muvaffaqiyat unga xuddi yaxshi ob-havodek, hech qanday alohida harakatsiz, oson keldi."
+    },
+    {
+     "en": "He met Louise Poulin, a small, dark, energetic young woman who believed in him completely. She had always given herself entirely to whatever she loved: first literature, then politics, and now Jonas. When they married, she took charge of everything practical, the money, the visitors, the household, so that he could paint. Jonas was grateful and a little amazed. It seemed to him one more proof that his star was looking after him. Soon they had a son, then another child, and then a third.",
+     "uz": "U Luiza Pulen bilan tanishdi — kichkina, qora sochli, g'ayratli, unga butunlay ishongan yosh ayol. U har doim o'zi sevgan narsaga butunlay berilardi: avval adabiyotga, keyin siyosatga, endi esa Ionaga. Ular turmush qurgach, Luiza hamma amaliy ishlarni — pul, mehmonlar, ro'zg'orni — o'z zimmasiga oldi, toki Iona rasm chizsa bo'lsin. Iona minnatdor va biroz hayratda edi. Bu unga yulduzi uni asrab yurganining yana bir isboti bo'lib tuyuldi. Ko'p o'tmay ularning o'g'li tug'ildi, keyin yana bir bola, keyin uchinchisi."
+    },
+    {
+     "en": "The family lived in an old apartment in the historic centre of Paris. It had very high ceilings, enormous windows and very little floor space. There were only a few rooms, and the children, the beds, the canvases and the easels filled all of them. Jonas painted wherever he could find a corner: in the living room, in the bedroom, sometimes in the corridor. The noise of the children, the telephone and the visitors surrounded him constantly. At first he did not mind. He told himself that a true painter could work anywhere.",
+     "uz": "Oila Parijning tarixiy markazidagi eski kvartirada yashardi. Uning shiftlari juda baland, derazalari ulkan, poli esa juda kam edi. U yerda bir necha xonagina bo'lib, bolalar, karavotlar, kartinalar va molbertlar ularning hammasini to'ldirib yuborgan edi. Iona burchak topa olgan har qanday joyda rasm chizardi: mehmonxonada, yotoqxonada, ba'zan yo'lakda. Bolalar, telefon va mehmonlar shovqini uni doim o'rab turardi. Avvaliga u bunga e'tibor bermadi. Haqiqiy rassom har qanday joyda ishlay oladi, derdi u o'ziga."
+    },
+    {
+     "en": "Jonas had one true friend, Rateau, an architect he had known since childhood. Rateau was honest, a little rough, and never flattered him. He liked Jonas's paintings but said plainly what he thought of them, and he watched with worry as fame began to change his friend's life. For fame came quickly. Critics praised Jonas in the newspapers, collectors bought his pictures, and young painters began to call themselves his disciples. They came to the apartment, admired his work, and explained to him, in long speeches, what he had meant to paint.",
+     "uz": "Ionaning bitta chin do'sti bor edi — bolalikdan tanish me'mor Rato. Rato halol, biroz qo'pol odam edi va hech qachon Ionaga xushomad qilmasdi. U Ionaning rasmlarini yoqtirar, lekin ular haqida nima o'ylashini ochiq aytardi va shon-shuhrat do'stining hayotini o'zgartira boshlaganini xavotir bilan kuzatardi. Chunki shon-shuhrat tez keldi. Tanqidchilar gazetalarda Ionani maqtashdi, kolleksionerlar uning rasmlarini sotib olishdi, yosh rassomlar esa o'zlarini uning shogirdlari deb atay boshlashdi. Ular kvartiraga kelib, uning ishlariga qoyil qolishar va uzun nutqlarda unga u nimani chizmoqchi bo'lganini tushuntirib berishardi."
+    },
+    {
+     "en": "Jonas was too kind to send anyone away. The disciples arrived in the morning and stayed until night. They sat around him while he painted, discussed art, asked his opinion and expected answers. Visitors came to see the famous painter, journalists came to interview him, strangers came with requests. Letters arrived by every post, and Louise insisted that they must all be answered. People invited him to dinners, asked him to sign petitions, to support good causes, to give his name to committees. Jonas said yes to everything, because refusing seemed unkind.",
+     "uz": "Iona hech kimni haydab yuborolmaydigan darajada mehribon edi. Shogirdlar ertalab kelib, kechgacha qolishardi. U rasm chizayotganda ular atrofida o'tirib, san'at haqida bahslashar, uning fikrini so'rar va javob kutishardi. Mashhur rassomni ko'rish uchun mehmonlar, intervyu olish uchun jurnalistlar, iltimos bilan notanish odamlar kelardi. Har pochtada xatlar kelar, Luiza esa ularning hammasiga javob berish kerakligini ta'kidlardi. Odamlar uni kechki ziyofatlarga taklif qilishar, petitsiyalarga imzo chekishni, ezgu ishlarni qo'llab-quvvatlashni, qo'mitalarga ismini berishni so'rashardi. Iona hammasiga rozi bo'lardi, chunki rad etish beodoblikdek tuyulardi."
+    },
+    {
+     "en": "Little by little, painting became the thing he did when everything else was finished, and everything else was never finished. He painted in short moments between visits, with people talking behind his back. He began to paint less, and then much less. Yet he did not worry. His star, he believed, would take care of everything, as it always had. When Rateau warned him that he was losing himself, Jonas laughed and said that all this attention was simply the price of success, and that he was lucky to be loved by so many people.",
+     "uz": "Asta-sekin rasm chizish u qolgan hamma ishni tugatgandan keyin qiladigan narsaga aylandi, qolgan ishlar esa hech qachon tugamasdi. U orqasida odamlar gaplashib turgan holda, tashriflar orasidagi qisqa daqiqalarda rasm chizardi. U kamroq, keyin esa ancha kam chiza boshladi. Shunga qaramay u xavotirlanmadi. Yulduzim, deb ishonardi u, avvalgidek hamma narsani o'zi hal qiladi. Rato unga o'zini yo'qotayotganini aytib ogohlantirganda, Iona kulib, bu e'tibor shunchaki muvaffaqiyat narxi, shuncha odam meni sevayotgani esa omadim, dedi."
+    },
+    {
+     "en": "The apartment grew more and more crowded. The children grew bigger and needed more space; the visitors multiplied; Louise was exhausted but never complained. Jonas moved his easel from room to room, looking for a place where he could be alone for an hour. There was no such place. Even at night, when everyone had gone, he was too tired to paint, and he lay awake thinking of the pictures he had not made. For the first time, a small cold doubt entered his heart: perhaps his star was not quite so reliable after all.",
+     "uz": "Kvartira tobora tiqilinch bo'lib borardi. Bolalar kattalashib, ko'proq joy talab qilardi; mehmonlar ko'payardi; Luiza holdan toygan, lekin hech qachon nolimasdi. Iona bir soat yolg'iz qola oladigan joy izlab, molbertini xonadan xonaga ko'chirardi. Bunday joy yo'q edi. Hatto kechasi, hamma ketgandan keyin ham u rasm chizish uchun juda charchagan bo'lar va chizmagan rasmlari haqida o'ylab uyg'oq yotardi. Birinchi marta uning yuragiga kichik, sovuq bir shubha kirdi: balki yulduzi uncha ishonchli emasdir."
+    }
+   ],
+   "gloss": [
+    {
+     "t": "publisher",
+     "uz": "noshir",
+     "ex": "His parents separated when he was young, and his father, a publisher, felt so guilty that he gave the boy every freedom."
+    },
+    {
+     "t": "in his favour",
+     "uz": "uning foydasiga",
+     "ex": "…was convinced that some kindly fate watched over him and arranged things in his favour, and for a long time events seemed to prove him right."
+    },
+    {
+     "t": "took charge of",
+     "uz": "o'z zimmasiga oldi, boshqarishni oldi",
+     "ex": "When they married, she took charge of everything practical, the money, the visitors, the household, so that he could paint."
+    },
+    {
+     "t": "easels",
+     "uz": "molbertlar",
+     "ex": "There were only a few rooms, and the children, the beds, the canvases and the easels filled all of them."
+    },
+    {
+     "t": "flattered",
+     "uz": "xushomad qildi",
+     "ex": "Rateau was honest, a little rough, and never flattered him."
+    },
+    {
+     "t": "disciples",
+     "uz": "shogirdlar, muxlislar",
+     "ex": "Critics praised Jonas in the newspapers, collectors bought his pictures, and young painters began to call themselves his disciples."
+    },
+    {
+     "t": "petitions",
+     "uz": "petitsiyalar, jamoaviy arizalar",
+     "ex": "People invited him to dinners, asked him to sign petitions, to support good causes, to give his name to committees."
+    },
+    {
+     "t": "reliable",
+     "uz": "ishonchli",
+     "ex": "For the first time, a small cold doubt entered his heart: perhaps his star was not quite so reliable after all."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "What does Jonas believe in?",
+     "o": [
+      "The church",
+      "Political revolution",
+      "Hard work and discipline",
+      "His lucky star"
+     ],
+     "a": 3,
+     "why_uz": "Iona mehribon taqdir — «yulduzi» — uni asrab, ishlarini o'z-o'zidan hal qilib berishiga ishonadi."
+    },
+    {
+     "q": "Why does Jonas paint less and less?",
+     "o": [
+      "He becomes a publisher",
+      "Visitors, disciples, letters and causes take all his time",
+      "Louise forbids him to paint",
+      "He loses his eyesight"
+     ],
+     "a": 1,
+     "why_uz": "Shon-shuhrat bilan kelgan mehmonlar, shogirdlar, xatlar va iltimoslar uning butun vaqtini egallaydi."
+    },
+    {
+     "q": "Who is Rateau?",
+     "o": [
+      "Louise's brother",
+      "Jonas's son",
+      "Jonas's honest childhood friend, an architect",
+      "A critic who hates Jonas"
+     ],
+     "a": 2,
+     "why_uz": "Rato — bolalikdan do'st, me'mor, Ionaga xushomad qilmaydigan va uni ogohlantiradigan yagona odam."
+    }
+   ],
+   "recap_uz": "Parijlik rassom Jilber Iona o'z omad yulduziga ishonadi: muvaffaqiyat unga oson keladi. U o'ziga butunlay berilgan Luizaga uylanadi, uchta farzand ko'radi, oila baland shiftli, lekin tor kvartirada yashaydi. Shon-shuhrat bilan uyga shogirdlar, mehmonlar, jurnalistlar, xatlar va iltimoslar oqib keladi. Mehribon Iona hech kimni rad eta olmaydi va tobora kamroq rasm chizadi. Halol do'sti Rato uni ogohlantiradi, lekin Iona yulduziga ishonishda davom etadi, toki yuragiga ilk shubha kirmaguncha.",
+   "note_uz": "Asl sarlavha — «Iona yoki ishdagi rassom». Iona — Injil va Qur'ondagi Yunus payg'ambarning nomi: u dengizga tashlanib, kit qornida qoladi. Kamyu hikoyani Ionaning so'zlari bilan boshlangan epigraf bilan ochadi. Bu hikoya to'plamdagi yagona kulgili, kinoyali hikoya: unda Kamyu Parijdagi o'z shon-shuhrati, uni o'rab olgan muxlislar, siyosiy talablar va «ijodkor jamiyatga nima qarzdor» degan savol ustidan kuladi."
+  },
+  {
+   "part": null,
+   "title": "Jonas (II): the loft",
+   "title_uz": "Iona (II): shift ostidagi xonacha",
+   "paras": [
+    {
+     "en": "The doubt grew. Jonas found that he could hardly paint at all any more. He sat in front of a canvas for hours without touching it, while the life of the apartment went on around him. Meanwhile the fashion in the art world began to change. Some critics who had praised him now wrote that his work repeated itself, that he had nothing new to say. The disciples became fewer; some of them began to criticise him in their turn. His pictures sold less well, and money became a worry again for Louise.",
+     "uz": "Shubha kuchaydi. Iona endi deyarli umuman rasm chiza olmayotganini payqadi. U kvartiradagi hayot atrofida davom etayotgan paytda soatlab kartina oldida unga tegmasdan o'tirardi. Bu orada san'at olamidagi moda o'zgara boshladi. Uni maqtagan ba'zi tanqidchilar endi uning ishlari o'zini takrorlayapti, uning aytadigan yangi gapi yo'q, deb yozishardi. Shogirdlar kamaydi, ulardan ba'zilari endi o'zlari uni tanqid qila boshlashdi. Uning rasmlari yomonroq sotila boshladi va Luiza uchun pul yana tashvishga aylandi."
+    },
+    {
+     "en": "Jonas did not know what to do with himself. He began to go out, to sit in cafés and drink, to spend evenings with other women. He told himself that he was looking for inspiration, but he knew it was not true. He came home late, ashamed, and found Louise waiting for him, tired and sad, but without reproaches. Her silence hurt him more than anger would have done. He loved her and the children, and he did not understand how his life had become so full and so empty at the same time.",
+     "uz": "Iona o'zini qayerga qo'yishni bilmasdi. U ko'chaga chiqib, qahvaxonalarda o'tirib ichadigan, oqshomlarni boshqa ayollar bilan o'tkazadigan bo'ldi. U o'ziga ilhom izlayapman, deb aytardi, lekin bu rost emasligini bilardi. U kech, uyalib uyga qaytar va charchagan, g'amgin, lekin hech qanday ta'na qilmay kutib o'tirgan Luizani ko'rardi. Uning sukuti Ionaga g'azabdan ham ko'ra og'irroq botardi. U Luizani ham, bolalarni ham sevardi va hayoti qanday qilib bir vaqtning o'zida shu qadar to'la va shu qadar bo'm-bo'sh bo'lib qolganini tushunmasdi."
+    },
+    {
+     "en": "One day he had an idea. The apartment had no free room, but it had those very high ceilings. In the corridor, high above the floor, there was space. Jonas bought planks and built himself a loft up there, a kind of wooden platform just under the ceiling, reached by a ladder. It was dark, low and narrow; he could not stand upright in it. He took up a lamp, a stool and a canvas, climbed the ladder, and announced to everyone that from now on he would work up there, alone.",
+     "uz": "Bir kuni uning xayoliga bir fikr keldi. Kvartirada bo'sh xona yo'q edi, lekin o'sha juda baland shiftlar bor edi. Yo'lakda, poldan ancha balandda bo'sh joy bor edi. Iona taxtalar sotib olib, o'sha yerda o'ziga shift ostida, narvon bilan chiqiladigan o'ziga xos yog'och supa — xonacha qurdi. U qorong'i, past va tor edi; unda tik turib bo'lmasdi. U yuqoriga chiroq, kursi va kartina olib chiqdi va hammaga bundan buyon u yerda yolg'iz ishlashini e'lon qildi."
+    },
+    {
+     "en": "But up in the loft Jonas did not paint. He sat in the half-dark and listened. Below him the life of his family went on: the children's voices, Louise's footsteps, the doorbell, the visitors asking for him and being told that he was working. He found that he liked to hear them without being seen. He thought about his life, about his art, about the people he loved. Louise brought his meals up the ladder. Rateau came to visit and called up to him; Jonas answered that he was working, and that everything was fine.",
+     "uz": "Lekin xonachada Iona rasm chizmadi. U yarim qorong'ida o'tirib, tinglardi. Uning ostida oilasining hayoti davom etardi: bolalarning ovozlari, Luizaning qadam tovushlari, eshik qo'ng'irog'i, uni so'rab kelgan va u ishlayapti degan javob olgan mehmonlar. U ularni o'zi ko'rinmasdan eshitish yoqishini payqadi. U o'z hayoti, san'ati, o'zi sevgan odamlar haqida o'yladi. Luiza ovqatini narvon orqali yuqoriga olib chiqardi. Rato kelib, uni pastdan chaqirdi; Iona ishlayapman, hammasi joyida, deb javob berdi."
+    },
+    {
+     "en": "Days passed. Jonas stayed in the loft longer and longer, even at night. Sometimes he put out the lamp and sat in complete darkness. Through a small window he could see a piece of night sky, and in it a single star. He looked at it for a long time, and it seemed to him that it was his star, that it had come back. A great joy filled him, a quiet happiness he had not felt for years. He understood something, though he could not have said what. One night, at the height of this joy, he fell forward and lost consciousness.",
+     "uz": "Kunlar o'tdi. Iona xonachada tobora uzoqroq, hatto kechalari ham qoladigan bo'ldi. Ba'zan u chiroqni o'chirib, butunlay qorong'ida o'tirardi. Kichik derazadan u tungi osmonning bir bo'lagini, unda esa yolg'iz bir yulduzni ko'rardi. U unga uzoq tikilib qarar va unga bu o'zining yulduzi, u qaytib kelgandek tuyulardi. Uni ulkan quvonch, yillardan beri his qilmagan sokin baxt to'ldirdi. U nimanidir tushundi, garchi buni so'z bilan ayta olmasa ham. Bir kechasi, ana shu quvonchning eng yuqori nuqtasida, u oldinga yiqilib, hushini yo'qotdi."
+    },
+    {
+     "en": "They brought him down and called a doctor. Rateau climbed up into the loft and found the canvas Jonas had been working on all that time. It was completely white, except in the very centre, where Jonas had written a single word in tiny letters. Rateau looked at it closely but could not tell how to read it. The word might have been solitary, or it might have been solidary. The difference was just one or two letters, and the painter's hand had left it uncertain.",
+     "uz": "Uni pastga tushirib, shifokor chaqirishdi. Rato xonachaga chiqib, Iona shu vaqt davomida ustida ishlagan kartinani topdi. U butunlay oppoq edi, faqat aynan markazida Iona mitti harflar bilan bitta so'z yozgan edi. Rato unga yaqindan qaradi, lekin uni qanday o'qishni ajrata olmadi. So'z «solitary» — yolg'iz, yoki «solidary» — birdam bo'lishi mumkin edi. Farq bor-yo'g'i bir-ikki harfda edi va rassomning qo'li uni noaniq qoldirgan edi."
+    },
+    {
+     "en": "In the next room the doctor examined Jonas and reassured Louise. Rest was all he needed, the doctor said; he had driven himself too hard, and within a few days he would be well. Louise, worn out, began to cry with relief. The children were sent to play. And Rateau stood under the empty loft, holding the white canvas with its one small, ambiguous word, wondering what his friend had discovered up there in the dark.",
+     "uz": "Qo'shni xonada shifokor Ionani ko'rikdan o'tkazib, Luizani tinchlantirdi. Unga faqat dam olish kerak, dedi shifokor; u o'zini haddan tashqari qiynagan va bir necha kundan keyin sog'ayib ketadi. Holdan toygan Luiza yengil tortganidan yig'lab yubordi. Bolalarni o'ynagani yuborishdi. Rato esa bo'm-bo'sh xonacha ostida, qo'lida bitta kichik, ikki xil ma'noli so'zi bor oq kartinani ushlab, do'sti o'sha qorong'ilikda nimani kashf etgan ekan, deb o'ylab turardi."
+    },
+    {
+     "en": "That single word is the key to the story, and perhaps to the whole book. An artist needs solitude to create, to hear himself think; but he also belongs to other people, to his family, his friends and his society, and he cannot live or work without them. Jonas has been crushed by the crowd, yet when he hides from it completely, he ends up in the dark, listening for the voices he loves. Camus suggests that the artist's task is to hold both words together: to be alone and to be with others, solitary and solidary at once.",
+     "uz": "Ana shu bitta so'z — hikoyaning, balki butun kitobning kaliti. Rassomga ijod qilish, o'z fikrini eshitish uchun yolg'izlik kerak; lekin u boshqa odamlarga — oilasiga, do'stlariga, jamiyatiga ham tegishli va ularsiz yashay ham, ishlay ham olmaydi. Ionani olomon ezib tashladi, lekin undan butunlay yashiringanda u qorong'ida qolib, o'zi sevgan ovozlarni tinglaydi. Kamyu rassomning vazifasi ikkala so'zni birga ushlab turish ekaniga ishora qiladi: ham yolg'iz, ham boshqalar bilan bo'lish — bir vaqtning o'zida ham «solitary», ham «solidary»."
+    }
+   ],
+   "gloss": [
+    {
+     "t": "reproaches",
+     "uz": "ta'nalar, malomatlar",
+     "ex": "He came home late, ashamed, and found Louise waiting for him, tired and sad, but without reproaches."
+    },
+    {
+     "t": "inspiration",
+     "uz": "ilhom",
+     "ex": "He told himself that he was looking for inspiration, but he knew it was not true."
+    },
+    {
+     "t": "loft",
+     "uz": "shift ostidagi xonacha, cherdak",
+     "ex": "Jonas bought planks and built himself a loft up there, a kind of wooden platform just under the ceiling, reached by a ladder."
+    },
+    {
+     "t": "ladder",
+     "uz": "narvon",
+     "ex": "Jonas bought planks and built himself a loft up there, a kind of wooden platform just under the ceiling, reached by a ladder."
+    },
+    {
+     "t": "consciousness",
+     "uz": "hush, ong",
+     "ex": "One night, at the height of this joy, he fell forward and lost consciousness."
+    },
+    {
+     "t": "reassured",
+     "uz": "tinchlantirdi, ko'nglini ko'tardi",
+     "ex": "In the next room the doctor examined Jonas and reassured Louise."
+    },
+    {
+     "t": "ambiguous",
+     "uz": "ikki ma'noli, noaniq",
+     "ex": "…under the empty loft, holding the white canvas with its one small, ambiguous word, wondering what his friend had discovered up there in the dark."
+    },
+    {
+     "t": "solitude",
+     "uz": "yolg'izlik, xilvat",
+     "ex": "An artist needs solitude to create, to hear himself think; but he also belongs to other people,…"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "Why does Jonas build a loft under the ceiling?",
+     "o": [
+      "To hide from his creditors",
+      "To store old paintings",
+      "To give the children a bedroom",
+      "To find a place where he can be alone"
+     ],
+     "a": 3,
+     "why_uz": "Kvartirada bo'sh xona yo'q, shuning uchun u baland shift ostida yolg'iz qolish uchun yog'och xonacha quradi."
+    },
+    {
+     "q": "What does Jonas do in the loft?",
+     "o": [
+      "He paints his greatest masterpiece",
+      "He hardly paints; he sits, listens and looks at a star",
+      "He writes letters to critics",
+      "He sleeps all day"
+     ],
+     "a": 1,
+     "why_uz": "U rasm chizmaydi: yarim qorong'ida oilasining ovozlarini tinglaydi va derazadan yulduzga qaraydi."
+    },
+    {
+     "q": "What is written on the white canvas?",
+     "o": [
+      "The name of his star",
+      "A message to Louise",
+      "Jonas's signature",
+      "A tiny word that could be read as solitary or solidary"
+     ],
+     "a": 3,
+     "why_uz": "Oq kartina markazida bitta mitti so'z bor: uni «yolg'iz» deb ham, «birdam» deb ham o'qish mumkin."
+    }
+   ],
+   "recap_uz": "Iona deyarli rasm chiza olmay qoladi, tanqidchilar undan yuz o'giradi, shogirdlar kamayadi. U qahvaxonalarda ichib, boshqa ayollar bilan vaqt o'tkaza boshlaydi, Luiza esa sabr bilan kutadi. Keyin Iona yo'lakda shift ostida yog'och xonacha qurib, u yerda yolg'iz qoladi, lekin rasm chizmaydi: oilasini tinglaydi va derazadagi yulduzga qaraydi. Bir kechasi u quvonch ichida hushini yo'qotadi. Rato oq kartina markazida «solitary» yoki «solidary» deb o'qish mumkin bo'lgan mitti so'zni topadi. Shifokor Iona tuzalishini aytadi.",
+   "note_uz": "Fransuzcha «solitaire» (yolg'iz) va «solidaire» (birdam) so'zlari faqat bir-ikki harf bilan farq qiladi — bu o'yin to'plamning asosiy savolini ifodalaydi: inson o'z «saltanati»ni yolg'izlikda topadimi yoki boshqalar bilan birdamlikdami? Kamyu 1957-yilda Nobel nutqida ham san'atkor o'zini jamiyatdan ajratib ham, unga butunlay bo'ysunib ham qo'ymasligi kerak, degan fikrni aytgan. Ionaning hikoyasi — o'sha fikrning kulgili, lekin achchiq ko'rinishi."
+  },
+  {
+   "part": null,
+   "title": "The Growing Stone (I): the engineer in Iguape",
+   "title_uz": "O'sayotgan tosh (I): Iguapedagi muhandis",
+   "paras": [
+    {
+     "en": "A car was moving slowly along a muddy road through the Brazilian forest at night. Its headlights showed only wet trees, red earth and clouds of insects. At the wheel sat Socrates, a cheerful, talkative local driver. Beside him sat D'Arrast, a tall, broad-shouldered French engineer who had come a long way to do a job in a small town called Iguape. After many hours the road ended at a wide river. There was no bridge. The car would have to cross on a ferry.",
+     "uz": "Kechasi braziliya o'rmoni orqali o'tgan loy yo'lda bir mashina sekin harakatlanardi. Uning chiroqlari faqat ho'l daraxtlarni, qizil tuproqni va hasharotlar to'dasini yoritardi. Rulda Sokrat — quvnoq, sergap mahalliy haydovchi o'tirardi. Uning yonida D'Arrast — Iguape degan kichik shaharchada ish bajarish uchun uzoq yo'l bosib kelgan baland bo'yli, keng yelkali fransuz muhandisi o'tirardi. Ko'p soatlardan keyin yo'l keng daryo bo'yida tugadi. Ko'prik yo'q edi. Mashina paromda o'tishi kerak edi."
+    },
+    {
+     "en": "The ferry was a large raft that moved along a cable stretched across the water. It was worked by a group of Black ferrymen, half naked, who pushed it forward with long poles, silent in the darkness. D'Arrast stood on the raft beside the car and watched the black water and the black forest on both banks. The air was hot and heavy, full of the smell of rotting leaves. He felt very far from Europe, as if he had come to the edge of the world, or to its beginning.",
+     "uz": "Parom suv ustida tortilgan arqon bo'ylab harakatlanadigan katta sol edi. Uni qorong'ida jimgina, uzun xodalar bilan oldinga itarib boradigan yarim yalang'och qora tanli paromchilar guruhi boshqarardi. D'Arrast sol ustida mashina yonida turib, qora suvga va ikkala sohildagi qora o'rmonga qarardi. Havo issiq va og'ir, chirigan barglar hidiga to'la edi. U o'zini Yevropadan juda uzoqda, go'yo dunyoning chekkasiga yoki uning boshlanishiga kelib qolgandek his qildi."
+    },
+    {
+     "en": "In the morning the town's important men received him: the mayor, the judge, the harbour master and the chief of police. They were very polite and very formal, and they made speeches of welcome. D'Arrast had come to build a dike to protect the lower part of Iguape, where the poor lived, from the floods of the river. Only the chief of police behaved badly. He was clearly drunk, and he demanded to see D'Arrast's passport. D'Arrast did not have it with him. The chief became threatening, and the judge, embarrassed, quickly took the engineer away.",
+     "uz": "Ertalab uni shaharchaning nufuzli odamlari — shahar boshlig'i, sudya, port boshlig'i va politsiya boshlig'i qabul qilishdi. Ular juda xushmuomala va juda rasmiy edi, xush kelibsiz nutqlarini so'zlashdi. D'Arrast Iguapening kambag'allar yashaydigan quyi qismini daryo toshqinlaridan himoya qiladigan to'g'on qurish uchun kelgan edi. Faqat politsiya boshlig'i o'zini yomon tutdi. U aniq mast edi va D'Arrastdan pasportini ko'rsatishni talab qildi. Pasport D'Arrastning yonida yo'q edi. Boshliq tahdid qila boshladi, xijolat bo'lgan sudya esa muhandisni tezda olib ketdi."
+    },
+    {
+     "en": "D'Arrast asked to see the poor quarter. Down by the river, among mud and palm leaves, stood rows of small huts. Children ran after the visitors; women stared at them from doorways; old men sat silently in the shade. D'Arrast entered one of the huts and was offered a drink. The people were very poor, but they received him with a strange, grave courtesy. He looked at them and felt both close to them and completely foreign, unable to speak their language or share their life.",
+     "uz": "D'Arrast kambag'allar mahallasini ko'rishni so'radi. Pastda, daryo bo'yida, loy va xurmo barglari orasida qator-qator kichik kulbalar turardi. Bolalar mehmonlar ortidan yugurishar, ayollar eshik oldidan ularga tikilib qarashar, keksalar soyada jim o'tirishardi. D'Arrast kulbalardan biriga kirdi va unga ichimlik taklif qilishdi. Odamlar juda kambag'al edi, lekin uni g'alati, jiddiy xushmuomalalik bilan qabul qilishdi. U ularga qarab, o'zini ham ularga yaqin, ham tilini bilmaydigan va hayotini baham ko'ra olmaydigan butunlay begona his qildi."
+    },
+    {
+     "en": "There he met a man everyone called the cook, because he had once been a cook on a ship. He was a strong, lively man who spoke a little French. He told D'Arrast his story. Years before, his ship had caught fire and sunk off the coast. He had found himself alone in the dark sea, and he had prayed to the good Jesus of Iguape and promised that if he was saved, he would carry a heavy stone, fifty kilos, on his head in the saint's procession. A boat had picked him up. Tomorrow was the day of the procession, and he would keep his promise.",
+     "uz": "U yerda u hamma «oshpaz» deb ataydigan bir odam bilan tanishdi, chunki u bir paytlar kemada oshpaz bo'lgan edi. U kuchli, quvnoq odam edi va bir oz fransuzcha gapirardi. U D'Arrastga o'z hikoyasini so'zlab berdi. Yillar oldin uning kemasi yonib, sohil yaqinida cho'kib ketgan. U qorong'i dengizda yolg'iz qolgan va Iguapening ezgu Isosiga yolvorib, agar qutulib qolsa, avliyo yurishida boshida og'ir tosh — ellik kilogramm — ko'tarib borishga va'da bergan. Bir qayiq uni qutqarib olgan. Ertaga yurish kuni edi va u va'dasini bajarmoqchi edi."
+    },
+    {
+     "en": "The judge explained the legend behind the festival. Long ago, a statue of the good Jesus had been found washed up on the river bank. The fishermen had carried it to a grotto and washed it there, and since that day a stone had begun to grow in the grotto. Every year pilgrims came and broke off pieces of it with hammers to take home, and every year the stone grew back. D'Arrast went to see it: a dark rock in a damp cave, surrounded by candles and people praying. He did not believe in miracles, but he watched the faces with respect.",
+     "uz": "Sudya bayram ortidagi afsonani tushuntirib berdi. Uzoq yillar oldin daryo sohilida suv chiqarib tashlagan ezgu Iso haykali topilgan. Baliqchilar uni g'orga olib borib, o'sha yerda yuvishgan va o'sha kundan boshlab g'orda bir tosh o'sa boshlagan. Har yili ziyoratchilar kelib, uyiga olib ketish uchun bolg'alar bilan undan bo'laklar sindirib olishar, har yili esa tosh yana o'sib chiqardi. D'Arrast uni ko'rgani bordi: nam g'ordagi, shamlar va ibodat qilayotgan odamlar bilan o'ralgan qorong'i qoya. U mo'jizalarga ishonmasdi, lekin yuzlarga hurmat bilan qaradi."
+    },
+    {
+     "en": "The cook asked D'Arrast to be his friend and to walk beside him in the procession. D'Arrast promised. Later the judge apologised for the police chief's behaviour and offered to punish him severely. D'Arrast asked him instead to let the man go free; he had no wish for anyone to suffer because of him. The judge was surprised but agreed, and invited him to watch the procession from his balcony. That evening D'Arrast wandered alone by the river, thinking of the Europe he had left behind, where he had never felt that he truly belonged.",
+     "uz": "Oshpaz D'Arrastdan do'sti bo'lishini va yurishda uning yonida yurishini so'radi. D'Arrast va'da berdi. Keyinroq sudya politsiya boshlig'ining xatti-harakati uchun uzr so'rab, uni qattiq jazolashni taklif qildi. D'Arrast buning o'rniga uni qo'yib yuborishni so'radi; u o'zi sababli hech kim azob chekishini istamasdi. Sudya hayron bo'ldi, lekin rozi bo'ldi va uni yurishni o'z balkonidan tomosha qilishga taklif qildi. O'sha oqshom D'Arrast daryo bo'yida yolg'iz kezib, o'zi tashlab kelgan Yevropa haqida o'yladi: u yerda u hech qachon o'zini chinakam o'z joyida his qilmagan edi."
+    }
+   ],
+   "gloss": [
+    {
+     "t": "headlights",
+     "uz": "mashina chiroqlari, faralar",
+     "ex": "Its headlights showed only wet trees, red earth and clouds of insects."
+    },
+    {
+     "t": "ferry",
+     "uz": "parom",
+     "ex": "The car would have to cross on a ferry."
+    },
+    {
+     "t": "raft",
+     "uz": "sol",
+     "ex": "The ferry was a large raft that moved along a cable stretched across the water."
+    },
+    {
+     "t": "dike",
+     "uz": "to'g'on, damba",
+     "ex": "D'Arrast had come to build a dike to protect the lower part of Iguape, where the poor lived, from the floods of the river."
+    },
+    {
+     "t": "courtesy",
+     "uz": "xushmuomalalik, odob",
+     "ex": "The people were very poor, but they received him with a strange, grave courtesy."
+    },
+    {
+     "t": "procession",
+     "uz": "diniy yurish, kortej",
+     "ex": "…carry a heavy stone, fifty kilos, on his head in the saint's procession."
+    },
+    {
+     "t": "pilgrims",
+     "uz": "ziyoratchilar",
+     "ex": "Every year pilgrims came and broke off pieces of it with hammers to take home, and every year the stone grew back."
+    },
+    {
+     "t": "apologised",
+     "uz": "uzr so'radi",
+     "ex": "Later the judge apologised for the police chief's behaviour and offered to punish him severely."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "Why has D'Arrast come to Iguape?",
+     "o": [
+      "To escape the police",
+      "To visit his family",
+      "To build a dike against the river's floods",
+      "To study the local religion"
+     ],
+     "a": 2,
+     "why_uz": "U kambag'allar yashaydigan quyi mahallani daryo toshqinlaridan himoya qiladigan to'g'on qurish uchun kelgan."
+    },
+    {
+     "q": "What promise did the cook make when his ship sank?",
+     "o": [
+      "To carry a fifty-kilo stone in the procession",
+      "To never go to sea again",
+      "To become a priest",
+      "To build a new church"
+     ],
+     "a": 0,
+     "why_uz": "Qutulib qolsa, ezgu Iso yurishida boshida ellik kilogrammlik tosh ko'tarib borishga va'da bergan."
+    },
+    {
+     "q": "What does D'Arrast ask the judge to do about the drunk police chief?",
+     "o": [
+      "Punish him severely",
+      "Send him to prison",
+      "Let him go free",
+      "Make him apologise in public"
+     ],
+     "a": 2,
+     "why_uz": "D'Arrast o'zi sababli hech kim azob chekishini istamaydi va boshliqni kechirishni so'raydi."
+    }
+   ],
+   "recap_uz": "Fransuz muhandisi D'Arrast va haydovchi Sokrat kechasi braziliya o'rmonidan o'tib, paromda daryodan kechib, Iguape shaharchasiga yetib kelishadi. D'Arrast kambag'allar mahallasini toshqindan himoya qiladigan to'g'on qurishi kerak. Shahar boshliqlari uni rasmiy kutib oladi, mast politsiya boshlig'i esa pasport talab qilib, janjal chiqaradi. D'Arrast kemasi cho'kkanda qutulib qolsa, yurishda ellik kilogrammlik tosh ko'tarishga va'da bergan oshpaz bilan tanishadi va unga yonida bo'lishga va'da beradi. Sudya o'sib chiqadigan mo'jizaviy tosh afsonasini so'zlaydi.",
+   "note_uz": "Oxirgi hikoya Jazoirdan uzoqda, Braziliyada kechadi: Kamyu 1949-yilda Janubiy Amerikaga safar qilgan va Iguapedagi bu bayramni o'z ko'zi bilan ko'rgan. D'Arrast — to'plamdagi barcha «surgun»lar ichida eng aniq surgun: u Yevropani tark etgan, yangi yurtda esa hali begona. Uning kuchli tanasi, kamgapligi va boshqalarga zarar istamasligi oxirgi bobdagi qarorga tayyorlaydi. O'sib chiqadigan tosh — chidamlilik va qayta tug'ilish timsoli."
+  },
+  {
+   "part": null,
+   "title": "The Growing Stone (II): the stone in the fire",
+   "title_uz": "O'sayotgan tosh (II): olovdagi tosh",
+   "paras": [
+    {
+     "en": "That night the cook came to fetch D'Arrast and took him to a dance in the poor quarter. It was held in a large hut lit by candles, around a pole in the centre. Drums beat without stopping, and men and women danced in a circle, slowly at first, then faster and faster, until some of them fell into a kind of trance. The air was thick with smoke and heat. The cook had said he would not dance, so that he would be strong for the procession in the morning. But soon he too was in the circle, his eyes closed, dancing with the others.",
+     "uz": "O'sha kechasi oshpaz D'Arrastni olib ketgani keldi va uni kambag'allar mahallasidagi raqsga olib bordi. U shamlar bilan yoritilgan, o'rtasida ustun turgan katta kulbada bo'lardi. Nog'oralar to'xtovsiz chalinar, erkaklar va ayollar davra bo'lib raqs tushishardi: avval sekin, keyin tobora tezroq, toki ulardan ba'zilari qandaydir esankirash holatiga tushguncha. Havo tutun va issiqdan quyuq edi. Oshpaz ertalabki yurish uchun kuchli bo'lishi uchun raqs tushmasligini aytgan edi. Lekin ko'p o'tmay u ham ko'zlarini yumib, davrada boshqalar bilan raqs tushayotgan edi."
+    },
+    {
+     "en": "D'Arrast watched for a long time. The music, the smoke and the endless movement made his head spin. He felt that he was witnessing something powerful and ancient that he could never share. At last he could not breathe, and he went out into the night alone. He looked back at the lighted hut, full of drums and shadows, and he felt the cook was lost to him. He walked back to his room through the dark, wet streets, worried about his friend's promise.",
+     "uz": "D'Arrast uzoq vaqt kuzatib turdi. Musiqa, tutun va tinimsiz harakat uning boshini aylantirdi. U o'zi hech qachon baham ko'ra olmaydigan qandaydir kuchli va qadimiy narsaning guvohi bo'layotganini his qildi. Nihoyat u nafas ololmay qoldi va tunga yolg'iz chiqib ketdi. U nog'oralar va soyalarga to'la yoritilgan kulbaga orqasiga o'girilib qaradi va oshpaz uning uchun yo'qolganini his qildi. U do'stining va'dasidan xavotirlanib, qorong'i, nam ko'chalar orqali xonasiga qaytdi."
+    },
+    {
+     "en": "The next morning the whole town filled the streets for the festival. Bells rang, fireworks exploded, and the statue of the good Jesus was carried out of the church on the shoulders of the faithful. D'Arrast stood on the judge's balcony with the important men of the town and searched the crowd for the cook. At last he appeared, far behind, with the huge stone on his head, resting on a small pad. His face was grey with exhaustion. He had danced all night. He walked slowly, staggering, his legs trembling under the weight.",
+     "uz": "Ertasi tongda butun shahar bayram uchun ko'chalarga to'ldi. Qo'ng'iroqlar chalindi, mushakbozlik portladi va ezgu Iso haykalini dindorlar yelkalarida cherkovdan olib chiqishdi. D'Arrast shaharning nufuzli odamlari bilan birga sudyaning balkonida turib, olomon ichidan oshpazni qidirdi. Nihoyat u ancha orqada, boshida kichik yostiqcha ustiga qo'yilgan ulkan tosh bilan paydo bo'ldi. Uning yuzi charchoqdan kulrang edi. U tun bo'yi raqs tushgan edi. U gandiraklab, oyoqlari yuk ostida titrab, sekin yurardi."
+    },
+    {
+     "en": "D'Arrast went down into the street and walked beside him, as he had promised. The cook's brother was there too, encouraging him. But the procession moved on and left them behind, and the cook grew weaker with every step. He stumbled, then fell to his knees, and the stone slid from his head. They lifted it back for him; he went a little further and fell again. He was crying now. He would never reach the church. He had failed in his promise to the saint who had saved his life.",
+     "uz": "D'Arrast ko'chaga tushib, va'da qilganidek uning yonida yurdi. Oshpazning ukasi ham shu yerda bo'lib, unga dalda berib borardi. Lekin yurish oldinga ketib, ularni ortda qoldirdi, oshpaz esa har qadamda zaiflashib borardi. U qoqildi, keyin tiz cho'kib yiqildi va tosh boshidan sirg'alib tushdi. Ular toshni yana uning boshiga qo'yishdi; u yana bir oz yurib, yana yiqildi. Endi u yig'lardi. U hech qachon cherkovga yetib bora olmasdi. U hayotini saqlab qolgan avliyoga bergan va'dasini bajara olmagan edi."
+    },
+    {
+     "en": "Then D'Arrast bent down, lifted the stone himself, and placed it on his own head. It was terribly heavy, but he was strong, and he began to walk. The people watching fell silent and made way for him. He climbed the street towards the church square, where the crowd was waiting and the bells were ringing. But when he reached the square, he did not go towards the church. Without hesitating, he turned his back on it and set off in the other direction, down towards the river and the poor quarter.",
+     "uz": "Shunda D'Arrast engashib, toshni o'zi ko'tardi va o'z boshiga qo'ydi. U dahshatli darajada og'ir edi, lekin D'Arrast kuchli edi va yura boshladi. Tomosha qilayotgan odamlar jim bo'lib, unga yo'l berishdi. U olomon kutib turgan va qo'ng'iroqlar chalinayotgan cherkov maydoni tomon ko'chadan yuqoriga ko'tarildi. Lekin maydonga yetganda u cherkov tomonga burilmadi. Ikkilanmasdan unga orqasini o'girdi va qarama-qarshi tomonga — pastga, daryo va kambag'allar mahallasi tomon yo'l oldi."
+    },
+    {
+     "en": "He walked through the narrow lanes, sweating, his heart pounding, while children ran after him. He came to the cook's hut, pushed open the door with his shoulder, and went inside. In the middle of the room a fire was smouldering under the ashes. D'Arrast lifted the stone from his head and threw it down onto the hearth, where it lay among the embers. Then he stood up straight in the dim room. He was exhausted, but a strange, fierce happiness rose in him, as if he had at last found a place for himself.",
+     "uz": "U terlab, yuragi gursillab, ortidan bolalar yugurib kelayotgan holda tor ko'chalardan o'tdi. U oshpazning kulbasiga yetib keldi, eshikni yelkasi bilan itarib ochib, ichkariga kirdi. Xonaning o'rtasida kul ostida olov biqsib yonardi. D'Arrast toshni boshidan olib, o'choqqa tashladi, tosh cho'g'lar orasida yotib qoldi. Keyin u xira xonada qaddini rostlab turdi. U holdan toygan edi, lekin uning ichida g'alati, kuchli baxt ko'tarildi, go'yo u nihoyat o'zi uchun joy topgandek."
+    },
+    {
+     "en": "Soon the cook arrived with his brother and other members of the family. They stood in the doorway and looked at D'Arrast and at the stone in the fire. Nobody spoke. Then they came in quietly and sat down on the floor in a circle around the hearth. The brother moved a little to one side, leaving an empty place between them. He looked up at the tall foreigner and, simply, without any ceremony, invited him to take that place among them.",
+     "uz": "Ko'p o'tmay oshpaz ukasi va oilaning boshqa a'zolari bilan yetib keldi. Ular eshik oldida turib, D'Arrastga va olovdagi toshga qarashdi. Hech kim gapirmadi. Keyin ular sekin ichkariga kirib, o'choq atrofida davra qurib polga o'tirishdi. Uka bir oz chetga surilib, ular orasida bo'sh joy qoldirdi. U baland bo'yli begonaga qarab, oddiygina, hech qanday rasmiyatsiz, uni o'sha joyga, ularning orasiga o'tirishga taklif qildi."
+    },
+    {
+     "en": "With this simple invitation the book ends. D'Arrast, the exile who belonged nowhere, has broken a promise to a saint he does not believe in, in order to keep his promise to a man. He has carried the stone not to the church but to the home of the poor, and he has been welcomed into their circle. For a moment he has found what so many characters in this book were searching for: not a kingdom of power or solitude, but a place among other people. It is the most hopeful ending in the collection.",
+     "uz": "Kitob ana shu oddiy taklif bilan tugaydi. Hech qayerga tegishli bo'lmagan surgun D'Arrast odamga bergan va'dasini bajarish uchun o'zi ishonmaydigan avliyoga berilgan va'dani buzdi. U toshni cherkovga emas, kambag'allarning uyiga olib keldi va ularning davrasiga qabul qilindi. Bir lahzaga u bu kitobdagi ko'p qahramonlar izlagan narsani topdi: hokimiyat yoki yolg'izlik saltanatini emas, balki boshqa odamlar orasidagi o'rinni. Bu to'plamdagi eng umidli yakun."
+    }
+   ],
+   "gloss": [
+    {
+     "t": "trance",
+     "uz": "esankirash, o'zini unutish holati",
+     "ex": "…faster and faster, until some of them fell into a kind of trance."
+    },
+    {
+     "t": "witnessing",
+     "uz": "guvohi bo'lish",
+     "ex": "He felt that he was witnessing something powerful and ancient that he could never share."
+    },
+    {
+     "t": "fireworks",
+     "uz": "mushakbozlik",
+     "ex": "Bells rang, fireworks exploded, and the statue of the good Jesus was carried out of the church on the shoulders of the faithful."
+    },
+    {
+     "t": "exhaustion",
+     "uz": "holdan toyish, haddan tashqari charchoq",
+     "ex": "His face was grey with exhaustion."
+    },
+    {
+     "t": "stumbled",
+     "uz": "qoqildi",
+     "ex": "He stumbled, then fell to his knees, and the stone slid from his head."
+    },
+    {
+     "t": "smouldering",
+     "uz": "biqsib yonayotgan",
+     "ex": "In the middle of the room a fire was smouldering under the ashes."
+    },
+    {
+     "t": "hearth",
+     "uz": "o'choq",
+     "ex": "D'Arrast lifted the stone from his head and threw it down onto the hearth, where it lay among the embers."
+    },
+    {
+     "t": "invitation",
+     "uz": "taklif",
+     "ex": "With this simple invitation the book ends."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "Why is the cook so weak during the procession?",
+     "o": [
+      "He danced all night",
+      "The police beat him",
+      "He is ill with fever",
+      "He has not eaten for days"
+     ],
+     "a": 0,
+     "why_uz": "U raqs tushmaslikka va'da bergan edi, lekin tun bo'yi raqs tushdi va ertalab holdan toygan edi."
+    },
+    {
+     "q": "Where does D'Arrast finally carry the stone?",
+     "o": [
+      "Back to the grotto",
+      "To the cook's hut, where he throws it into the fire",
+      "Into the church",
+      "Into the river"
+     ],
+     "a": 1,
+     "why_uz": "Maydonda u cherkovga orqasini o'girib, toshni kambag'allar mahallasidagi oshpazning kulbasiga olib boradi va o'choqqa tashlaydi."
+    },
+    {
+     "q": "How does the story end?",
+     "o": [
+      "D'Arrast returns to France",
+      "The stone grows back in the hut",
+      "The cook's family invites D'Arrast to sit with them",
+      "The judge arrests D'Arrast"
+     ],
+     "a": 2,
+     "why_uz": "Oila o'choq atrofida o'tiradi, uka D'Arrastga joy qoldirib, ular bilan birga o'tirishni taklif qiladi."
+    }
+   ],
+   "recap_uz": "Kechasi oshpaz va'dasiga qaramay marosim raqsida tun bo'yi raqs tushadi, D'Arrast esa nafas ololmay chiqib ketadi. Ertasi kuni yurishda holdan toygan oshpaz toshni ko'tarib bora olmay, bir necha bor yiqiladi va yig'laydi. D'Arrast toshni o'z boshiga oladi, lekin maydonda cherkovga emas, kambag'allar mahallasiga burilib, toshni oshpazning kulbasidagi o'choqqa tashlaydi. Oshpazning oilasi kelib, o'choq atrofida o'tiradi va D'Arrastni ular bilan birga o'tirishga taklif qiladi.",
+   "note_uz": "To'plam Janinning bir lahzalik, yolg'iz «saltanati» bilan boshlanib, D'Arrastning boshqalar orasida topgan o'rni bilan tugaydi. Oltita hikoyani birga ko'rib chiqing: tuz shahridagi murtad — eng qorong'i surgun, Ivar va Daru — sukut va yolg'izlik, Iona — «yolg'iz»mi yoki «birdam»mi degan savol, D'Arrast esa birdamlik javobi. Kamyu aytmoqchi: insonning saltanati osmonda yoki hokimiyatda emas, balki boshqa odamlar bilan bo'lingan oddiy hayotda bo'lishi mumkin. Endi o'zingizga savol bering: sizningcha, qaysi qahramon o'z saltanatiga eng yaqin keldi?"
+  }
+ ]
+}
