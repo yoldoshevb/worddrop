@@ -1,5 +1,5 @@
 /* =====================================================================
-   WordDrop v120 — «Adabiyot» rejimi (v120: quote.v5.js; v119: quote.v4.js; v118: iqtibos rasmida haqiqiy sahifa raqami — quote.v3.js; v117: iqtibos rasmi quote.v2.js — 3D kitob sahifasi, qo'lda chizilgan belgilar; v116: matnni belgilab iqtibos rasmi — quote.v1.js; v115: shriftlar, ko'z himoyasi, ovozli o'qish, fokus)
+   WordDrop v121 — «Adabiyot» rejimi (v121: to'plamlarda part asar nomi bo'lsa (masalan, pyesa nomi), mundarijada va bob sarlavhasida shu nom chiqadi, iqtibos rasmi ostida to'plam emas, shu asar nomi va uning ichidagi bob raqami; v120: quote.v5.js; v119: quote.v4.js; v118: iqtibos rasmida haqiqiy sahifa raqami — quote.v3.js; v117: iqtibos rasmi quote.v2.js — 3D kitob sahifasi, qo'lda chizilgan belgilar; v116: matnni belgilab iqtibos rasmi — quote.v1.js; v115: shriftlar, ko'z himoyasi, ovozli o'qish, fokus)
    ---------------------------------------------------------------------
    Alohida fayl: ilova uni faqat Adabiyot ochilganda yuklaydi.
    Ma'lumot: Supabase wd_lit_works (katalog + mundarija) va
@@ -192,6 +192,9 @@ let rzT=0; window.addEventListener('resize',()=>{ clearTimeout(rzT); rzT=setTime
 /* =====================================================================
    ASAR SAHIFASI
    ===================================================================== */
+// part: raqam (1, 2…) — «N-qism»; matn (masalan, «Caligula») — to'plam ichidagi alohida asar nomi
+const namedPart=p=>typeof p==='string'&&p.trim()!==''&&isNaN(+p);
+const partName=p=>namedPart(p)?esc(p):p+'-qism';
 function renderWork(id){
   const w=S.works.find(x=>x.id===id); if(!w){ back(); return; }
   S.work=w; const m=w.meta||{}, p=prog(id), done=new Set(p.done||[]);
@@ -219,7 +222,7 @@ function renderWork(id){
     </section>
     <nav class="lw-tabs"><button class="on" data-tab="toc">Boblar</button><button data-tab="about">Asar haqida</button></nav>
     <section class="lw-pane" data-pane="toc">
-      ${parts.length>1?parts.map(pt=>`<h3 class="lw-part">${pt}-qism</h3>${w.toc.filter(c=>c.part===pt).map(chRow).join('')}`).join(''):w.toc.map(chRow).join('')}
+      ${parts.length>1?parts.map(pt=>`<h3 class="lw-part">${partName(pt)}</h3>${w.toc.filter(c=>c.part===pt).map(chRow).join('')}`).join(''):w.toc.map(chRow).join('')}
       ${!isPro()?`<div class="lw-pro"><b>Barcha boblar — Pro'da</b><p>Birinchi bob hammaga ochiq. Pro bilan barcha asarlarning har bir bobi, tarjimasi, lug'ati va savollari ochiladi.</p><button data-pro>Pro'ni ko'rish</button></div>`:''}
     </section>
     <section class="lw-pane" data-pane="about" hidden>
@@ -332,7 +335,7 @@ async function renderRead(id,idx){
   const qz=(p.quiz||{})[idx];
   const prev=w.toc[idx-1], next=w.toc[idx+1];
   sc.innerHTML=`<article class="${artCls()}" style="--fs:${S.set.fs}px">
-    <header class="lr-hd"><span>${c.part?c.part+'-qism · ':''}${idx+1}-bob</span><h1>${esc(c.title)}</h1><p>${esc(c.title_uz)} · ${mins(c.words)} daqiqa</p></header>
+    <header class="lr-hd"><span>${c.part?partName(c.part)+' · ':''}${idx+1}-bob</span><h1>${esc(c.title)}</h1><p>${esc(c.title_uz)} · ${mins(c.words)} daqiqa</p></header>
     ${w.edition==='study'&&idx===0?`<p class="lr-ed">O'quv nashri: asar mazmuni WordDrop qayta hikoyasida, asl matn emas.</p>`:''}
     <div class="lr-body">${(body.paras||[]).map((pp,i)=>`<div class="lr-p${pp.uz?'':' need'}" data-i="${i}"><p class="lr-en" lang="en">${markup(pp.en||'',keys)}</p><p class="lr-uz">${pp.uz?esc(pp.uz):''}</p><button class="lr-pt" data-pt="${i}" aria-label="Tarjima">${I.tr}</button></div>`).join('')}</div>
     <p class="lr-hint">So'zni bosing — tarjimasi chiqadi. Jumlani belgilang — undan iqtibos rasmi yasaysiz.</p>
@@ -414,7 +417,9 @@ async function quoteOpen(){ const q=quoteSel(); if(!q){ toast("Avval matnni belg
   const other=q.paras.filter((x,i)=>i<q.p0-1||i>q.p1+1).join(' ')||q.paras.join(' ');
   try{ getSelection().removeAllRanges(); }catch(e){} if(qPill) qPill.classList.remove('in');
   try{ await loadQuote(); }catch(e){ toast("Yuklanmadi. Internetni tekshiring."); return; }
-  window.WDQuote.open({...q,author:w.author,title:w.title,retold:w.edition==='study',chap:{n:idx+1,title:c.title},wBefore,prevWords,bleed:other.slice(0,2400)}); }
+  // to'plamda part asar nomi bo'lsa (pyesalar), iqtibos ostida to'plam emas, shu asar nomi va uning ichidagi bob raqami
+  const own=namedPart(c.part), title=own?String(c.part):w.title, n=own?w.toc.slice(0,idx+1).filter(t=>t.part===c.part).length:idx+1;
+  window.WDQuote.open({...q,author:w.author,title,retold:w.edition==='study',chap:{n,title:c.title},wBefore,prevWords,bleed:other.slice(0,2400)}); }
 function sentenceOf(span){ const t=span.closest('.lr-en'); if(!t) return ''; const all=t.textContent, w=span.textContent;
   const parts=all.split(/(?<=[.!?])\s+/); return parts.find(s=>s.includes(w))||''; }
 function markDone(id,idx){ const p=prog(id); p.done=p.done||[]; if(!p.done.includes(idx)) p.done.push(idx); saveProg(id,true); }

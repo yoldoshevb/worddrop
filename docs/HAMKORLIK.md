@@ -700,3 +700,17 @@ Egasining talablari: hammasi 100% LaTeX bo'lsin, joy keng va tartibli bo'lsin, i
 - Muqova: egasi yuborgan rasm (Vintage International nashri, Carol Cosman tarjimasi dizayni), `fronted/lit-covers/camus-exile-and-the-kingdom.v1.jpg` / `.webp`, o'lchami 600×926.
 - 1-bob bepul, `sort` = 11.
 - `lit-sync` orqali bazaga yozildi.
+
+## 2026-12-13 — Yangi asar: Albert Camus, «Caligula and Three Other Plays» (o'quv nashri) + iqtibosda pyesa nomi (egasi: «Caligula va uchta sahnalarini yozing, The Misunderstanding ham bo'lsin, iqtibos'ni nusxa olish vaqtida har bir pyesaning nomi pastda tursin, umumiy emas»)
+- `content/adabiyot/camus-caligula-and-three-other-plays.json` qo'shildi:
+  - o'quv nashri (`edition: study`, chunki pyesalar hali mualliflik huquqi bilan himoyalangan), daraja B2–C1;
+  - to'rtta pyesaning hammasi, parda-parda: «Caligula» (4 bob), «The Misunderstanding» (3 bob), «The State of Siege» (3 bob), «The Just Assassins» (5 bob) — 15 bob, 135 xatboshi, taxminan 12 200 so'z;
+  - matn to'liq bizning qayta hikoyamiz (sahnalar hikoya qilib berilgan); Gilbert, Jones va Bloom tarjimalaridan matn olinmagan;
+  - har bir xatboshining o'zbekcha tarjimasi; har bobda 8 ta lug'at so'zi, 3 ta savol, qisqacha mazmun va izoh.
+- Har bobning `part` maydoni — pyesa nomi (matn). Shu sababli mundarija pyesalar bo'yicha guruhlanadi va bob sarlavhasida «Caligula · 2-bob» chiqadi.
+- `lit.v120.js` → `lit.v121.js`: `part` raqam bo'lmasa (asar nomi bo'lsa), mundarijada «N-qism» o'rniga shu nom yoziladi; iqtibos rasmi ostida to'plam nomi o'rniga pyesa nomi, «Bob bilan» rejimida esa pyesa ichidagi bob raqami chiqadi (masalan, «The Misunderstanding (retold), Chapter 2»). Raqamli `part`li va `part`siz asarlarda hech narsa o'zgarmaydi. `lit-sync` o'zgarmadi (`part` toc'ga avvaldan yoziladi).
+- Meta: tavsif, nega o'qish kerakligi, muallif haqida, 15 ta qahramon, 6 ta mavzu, nashr izohi va ogohlantirish (qotillik, qatl, terror, epidemiya, o'z joniga qasd, xo'rlash).
+- Janr: «Pyesalar» (yangi filtr), «Ekzistensializm», «Klassika».
+- Muqova: egasi yuborgan rasm (Vintage International nashri, Ryan Bloom tarjimasi dizayni), `fronted/lit-covers/camus-caligula-and-three-other-plays.v1.jpg` / `.webp`, o'lchami 600×925.
+- 1-bob bepul, `sort` = 11.
+- `lit-sync` orqali bazaga yozildi.
