@@ -714,3 +714,14 @@ Egasining talablari: hammasi 100% LaTeX bo'lsin, joy keng va tartibli bo'lsin, i
 - Muqova: egasi yuborgan rasm (Vintage International nashri, Ryan Bloom tarjimasi dizayni), `fronted/lit-covers/camus-caligula-and-three-other-plays.v1.jpg` / `.webp`, o'lchami 600×925.
 - 1-bob bepul, `sort` = 11.
 - `lit-sync` orqali bazaga yozildi.
+
+## 2026-12-13 — Yangi asar: Franz Kafka, «The Trial» / «Jarayon» (to'liq matn) (egasi: «Endi Frans Kafka'ning The Trial asarini full qo'shing, chunki uning mualliflik huquqi yo'q, jamoat mulki»)
+- `content/adabiyot/kafka-the-trial.json` qo'shildi:
+  - to'liq matn (`edition: full`), daraja B2–C1; Kafka 1924-yilda vafot etgan, nemischa asl matn jamoat mulki;
+  - inglizcha tarjimalar tekshirildi: David Wyllie tarjimasi (Project Gutenberg #7849) «Copyrighted» deb belgilangan, Muirlar tarjimasi (1937) ham himoyada. Shuning uchun inglizcha matn — WordDrop'ning nemischa asl nusxadan yangi tarjimasi («The Castle» va «Metamorphosis» kabi), o'zbekcha parallel tarjima ham WordDrop'niki;
+  - nemischa manba: GitHub'dagi Kafka_topic_modeling korpusi (`data/raw_chunks/der_prozess_01..29`, Projekt Gutenberg-DE matni). Diqqat: korpusdagi 29-bo'lak 20-bo'lakdan keyin keladi (Titorelli bilan suhbatning davomi, 7-bob oxiri);
+  - Brodning 1925-yilgi tartibida 10 bob, 579 xatboshi, taxminan 80 900 so'z EN + to'liq UZ; matn qisqartirilmagan, faqat uzun xatboshilar bo'lingan. Kafkaning tugallanmagan parchalari kiritilmagan;
+  - har bobda 8 ta lug'at so'zi, 3 ta savol (7-bobda 4 ta), qisqacha mazmun va izoh; meta: tavsif, muallif, nashr izohi, manba, 10 qahramon, 5 mavzu, ogohlantirish (qatl sahnasi).
+- Muqova: egasi yuborgan rasm, `fronted/lit-covers/kafka-the-trial.v1.jpg` / `.webp`, o'lchami 600×799.
+- 1-bob bepul, `sort` = 16. Janr: «Roman», «Klassika», «Ekzistensializm».
+- `lit-sync` orqali bazaga yozildi.
