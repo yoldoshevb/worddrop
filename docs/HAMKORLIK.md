@@ -628,7 +628,7 @@ Egasining talablari: hammasi 100% LaTeX bo'lsin, joy keng va tartibli bo'lsin, i
 ## 2026-12-13 — Yangi asar: Aldous Huxley, «Brave New World» (o'quv nashri) (egasi: «iloji boricha mashhur jumla va dialoglarni as-is qiling»)
 - `content/adabiyot/huxley-brave-new-world.json` qo'shildi:
   - o'quv nashri, chunki asar O'zbekistonda 2033-yil oxirigacha himoyada (Haksli 1963-yilda vafot etgan), daraja B2–C1;
-  - romanning 18 bobi 12 bobda, 101 xatboshi, taxminan 7 950 so'z;
+  - romanning 18 bobi 12 bobda, 96 xatboshi, taxminan 7 950 so'z;
   - sahnalar dialog shaklida, lekin jumlalar bizniki;
   - har xatboshining o'zbekcha tarjimasi, har bobda lug'at, 3 ta savol, qisqacha mazmun va tahlil.
 - **Asl iqtiboslar:** Hakslining 13 ta eng mashhur qisqa jumlasi aynan keltirilgan, ro'yxati `edition_uz`da. Yana bir nechta qisqa ibora bor, ularning eng uzuni 11 so'z.
