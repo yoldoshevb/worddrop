@@ -609,3 +609,18 @@ Egasining talablari: hammasi 100% LaTeX bo'lsin, joy keng va tartibli bo'lsin, i
 - Muqova: egasi yuborgan rasm (Vintage International), `camus-the-plague.v1.jpg` / `.webp`, o'lchami 600×931.
 - **Iqtibos rasmi v4** (`quote.v3.js` → `quote.v4.js`, `lit.v118.js` → `lit.v119.js`): tanlovda ichki iqtibosning faqat bir qo'shtirnog'i qolsa, juft bo'lmagan qo'shtirnoq olib tashlanadi. Avval rasmda yopilmagan qo'shtirnoq chiqib qolardi.
 - Sinov: o'quvchi va iqtibos rasmi lokal sinovda xatosiz ishladi.
+
+## 2026-12-13 — Yangi asar: Herman Melville, «Bartleby, the Scrivener» (to'liq matn) + iqtibos rasmi v5 (egasi: «Bartleby'dan boshlaylik, full yozing»)
+- `content/adabiyot/melville-bartleby.json` qo'shildi:
+  - to'liq asl matn (`edition: full`, 1853, jamoat mulki), manba Project Gutenberg #11231 (1856-yilgi «The Piazza Tales» nashri);
+  - 251 xatboshi, 14 455 so'z;
+  - asar boblarga bo'linmagan, shuning uchun hikoyaning burilishlari bo'yicha 9 bobga ajratildi, bob nomlari bizniki;
+  - har bir xatboshining o'zbekcha tarjimasi qo'lda qilingan (o'zbekcha va inglizcha hajm nisbati har bobda 1,00–1,07);
+  - kalit ibora izchil tarjima qilingan: «I would prefer not to» — «Qilmaslikni afzal ko'rardim»;
+  - har bobda 8–9 ta lug'at so'zi, 3 ta savol, qisqacha mazmun va tahlil.
+- Meta: 6 ta qahramon, 6 ta mavzu, muallif haqida, ogohlantirish (yolg'izlik, qamoq, qahramonning o'limi).
+- Muqova: egasi yuborgan rasm (Melville House «The Art of the Novella»), `melville-bartleby.v1.jpg` / `.webp`, o'lchami 600×840.
+- **Iqtibos rasmi v5** (`quote.v4.js` → `quote.v5.js`, `lit.v119.js` → `lit.v120.js`):
+  - belgilangan dialog qatoridagi ichki qo'shtirnoqlar “…” → ‘…’ ga aylanadi (kitob qoidasi). Avval ““I would prefer not to,” said he.” kabi qo'shtirnoq ikki marta chiqardi;
+  - iqtibos oxirida qolgan vergul, nuqtali vergul va tire olib tashlanadi.
+- Sinov: o'quvchi va iqtibos rasmi lokal sinovda xatosiz ishladi.

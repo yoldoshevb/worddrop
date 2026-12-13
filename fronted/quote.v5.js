@@ -1,7 +1,8 @@
 /* =====================================================================
-   Iqtibos rasmi (v4) — «Adabiyot» o'quvchisida belgilangan matndan rasm.
+   Iqtibos rasmi (v5) — «Adabiyot» o'quvchisida belgilangan matndan rasm.
    v2: kitob sahifasi 3D (egilgan varaq, muqova orasidagi soya, yorug'lik),
    marker va qalam belgilari qo'lda chizilgandek — notekis, qiyshiq, bosimi o'zgaruvchan.
+   v5: ichki dialog qo'shtirnoqlari ‘…’ ga aylanadi, oxiridagi vergul olinadi.
    v4: yarim belgilangan ichki qo'shtirnoqlar olib tashlanadi.
    v3: sahifa raqami haqiqiy: bob sahifalarga bo'linadi, tanlangan joy tushgan sahifa va uning raqami chiqadi.
    ---------------------------------------------------------------------
@@ -53,6 +54,10 @@ function stripQ(t){ t=clean(t); const m=t.match(/^["“”'‘’]+(.*?)["“”
   // yarmi belgilangan ichki iqtibos: ochilib yopilmagan qo'shtirnoqlarni olib tashlaymiz
   if((t.match(/“/g)||[]).length!==(t.match(/”/g)||[]).length) t=t.replace(/[“”]/g,'');
   if(((t.match(/"/g)||[]).length)%2) t=t.replace(/"/g,'');
+  // ichki dialog: tashqi qo'shtirnoq bilan to'qnashmasin — “…” → ‘…’ (kitob qoidasi)
+  t=t.replace(/“/g,'‘').replace(/”/g,'’').replace(/"([^"]*)"/g,'‘$1’');
+  // iqtibos oxirida qolgan vergul, nuqtali vergul, tire
+  t=t.replace(/[\s,;:—–-]+$/,'');
   return clean(t); }
 function wordsOf(t){ return clean(t).split(' ').filter(Boolean).length; }
 // matn → so'zlar (belgilangan qism, xatboshi boshi bilan)
