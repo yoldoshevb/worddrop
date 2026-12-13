@@ -1,0 +1,1512 @@
+{
+ "id": "huxley-brave-new-world",
+ "title": "Brave New World",
+ "author": "Aldous Huxley",
+ "year": 1932,
+ "orig_lang": "en",
+ "edition": "study",
+ "level": "B2–C1",
+ "genres": [
+  "Antiutopiya",
+  "Roman",
+  "Klassika"
+ ],
+ "sort": 11,
+ "free_chapters": 1,
+ "published": true,
+ "cover": {
+  "bg": "#454F8D",
+  "ink": "#FFFFFF",
+  "accent": "#F3DCD4",
+  "motif": "none",
+  "img": "/lit-covers/huxley-brave-new-world.v1.webp"
+ },
+ "meta": {
+  "title_uz": "Jasur yangi dunyo",
+  "orig_title": "Brave New World",
+  "blurb_uz": "Forddan keyingi 632-yil. Odamlar tug'ilmaydi — ular inkubatoriyada «ishlab chiqariladi» va beshta kastaga bo'linadi. Uyqu paytida o'rgatilgan maqollar ularning fikriga aylanadi, har qanday g'am esa «soma» tabletkasi bilan yo'qoladi. Hamma baxtli. Bu dunyoga Nyu-Meksiko qo'riqxonasida onadan tug'ilgan, Shekspirni yod bilgan yigit — «Yovvoyi» Jon kirib keladi. U sevgi, Xudo, she'riyat va erkinlikni izlaydi, lekin bu dunyoda ularning hech biri uchun joy yo'q.",
+  "why_uz": "XX asrning «1984» bilan bir qatorda turadigan eng muhim antiutopiyasi. Orwell qo'rquv orqali boshqariladigan jamiyatni tasvirlagan bo'lsa, Haksli lazzat va qulaylik orqali boshqariladigan jamiyatni ko'rsatadi — va bu bugungi iste'mol, ko'ngilochar va «baxt tabletkalari» davrida ayniqsa dolzarb. Roman bahs uchun boy savollar beradi: baxtmi yoki erkinlik? Barqarorlikmi yoki haqiqat?",
+  "author_uz": "Oldos Haksli (1894–1963) — ingliz yozuvchisi va faylasufi, mashhur olimlar oilasidan (bobosi Tomas Haksli — Darvinning himoyachisi). Yoshligida ko'zi deyarli ko'r bo'lib qolgani uni shifokorlikdan voz kechishga majbur qildi. «Jasur yangi dunyo»ni 1931-yilda, to'rt oyda yozgan. Keyinroq Kaliforniyaga ko'chib, ong, din va falsafa haqida yozdi. U 1963-yil 22-noyabrda — Kennedi o'ldirilgan kuni — vafot etgan.",
+  "edition_uz": "Bu — WordDrop o'quv nashri. «Brave New World» hali mualliflik huquqi bilan himoyalangan (O'zbekistonda 2033-yil oxirigacha), shuning uchun bu yerda Hakslining to'liq matni emas, balki WordDrop jamoasi yozgan to'liq qayta hikoya berilgan: romanning 18 bobi 12 bobda, dialoglar sahna shaklida, ingliz tilida, har bir xatboshining o'zbekcha tarjimasi, lug'at, savollar va tahlil bilan. Hakslining eng mashhur qisqa jumlalari qo'shtirnoq ichida aynan keltirilgan (har biri 15 so'zdan qisqa): «A squat grey building of only thirty-four stories», «Community, Identity, Stability», «Ninety-six identical twins working ninety-six identical machines!», «History is bunk», «every one belongs to every one else», «Ending is better than mending», «A gramme is better than a damn», «When the individual feels, the community reels», «Myself and nasty. Not somebody else, however jolly», «Christianity without tears—that's what soma is», «One believes things because one has been conditioned to believe them», «I want God, I want poetry, I want real danger, I want freedom», «I'm claiming the right to be unhappy» va boshqa bir necha qisqa ibora. Boshqa dialoglar bizning so'zlarimiz bilan yozilgan. Jon aytadigan Shekspir satrlari (jamoat mulki) aynan berilgan. Asl kitobni kitob do'konidan yoki kutubxonadan o'qishingiz mumkin.",
+  "source_uz": "WordDrop o'quv nashri; asl asar: Aldous Huxley, Brave New World (Chatto & Windus, London, 1932). Shekspir satrlari: «The Tempest», «Hamlet», «Othello», «King Lear».",
+  "warn_uz": "Romanda inson ustida tajribalar, giyohvandlikka o'xshash «soma» iste'moli, erkin jinsiy munosabatlar va «orgiya» sahnalari (batafsil emas), bolalarga elektr toki bilan ta'sir qilish, qamchilash va o'zini jazolash, onaning o'limi va oxirida bosh qahramonning o'z joniga qasd qilishi bor. Agar bu mavzular sizga shaxsan og'ir bo'lsa, ishongan odamingiz yoki mutaxassis bilan gaplashing.",
+  "characters": [
+   {
+    "name": "John the Savage",
+    "uz": "«Yovvoyi» Jon — qo'riqxonada onadan tug'ilgan, Shekspir asarlari bilan o'sgan yigit; Direktorning o'g'li"
+   },
+   {
+    "name": "Bernard Marx",
+    "uz": "Bernard Marks — past bo'yli, o'ziga ishonmaydigan Alfa Plyus psixolog; tizimdan norozi, lekin shuhratga uchqur"
+   },
+   {
+    "name": "Lenina Crowne",
+    "uz": "Lenina Kraun — chiroyli Beta hamshira, tizimning «namunali» fuqarosi; Jonni sevib qoladi"
+   },
+   {
+    "name": "Helmholtz Watson",
+    "uz": "Gelmgolts Uotson — iqtidorli Alfa yozuvchi-o'qituvchi; haqiqiy, kuchli narsa yozishni istaydi"
+   },
+   {
+    "name": "Mustapha Mond",
+    "uz": "Mustafa Mond — G'arbiy Yevropaning Jahon Nazoratchisi; haqiqatni barqarorlik uchun qurbon qilgan sobiq olim"
+   },
+   {
+    "name": "Linda",
+    "uz": "Linda — Jonning onasi, qo'riqxonada qolib ketgan Beta ayol"
+   },
+   {
+    "name": "The Director (Tomakin)",
+    "uz": "Direktor (Tomakin) — Inkubatoriya va Tarbiyalash Direktori, Jonning otasi"
+   },
+   {
+    "name": "Fanny Crowne",
+    "uz": "Fanni Kraun — Leninaning dugonasi, jamiyat qoidalarining sadoqatli himoyachisi"
+   }
+  ],
+  "themes": [
+   {
+    "t": "Happiness vs. freedom",
+    "uz": "Baxt va erkinlik — barqaror baxt uchun erkinlik, haqiqat va san'atdan voz kechish mumkinmi?"
+   },
+   {
+    "t": "Control through pleasure",
+    "uz": "Lazzat orqali boshqarish — qo'rquv emas, qulaylik va ko'ngilochar narsalar bilan nazorat"
+   },
+   {
+    "t": "Technology and the human being",
+    "uz": "Texnologiya va inson — fan insonni mahsulotga aylantirganda"
+   },
+   {
+    "t": "Individuality",
+    "uz": "Shaxsiyat — bir xillik jamiyatida «boshqacha» bo'lishning narxi"
+   },
+   {
+    "t": "Love and family",
+    "uz": "Sevgi va oila — chuqur tuyg'ular «xavfli» deb e'lon qilingan dunyo"
+   },
+   {
+    "t": "Art and suffering",
+    "uz": "San'at va azob — og'riqsiz dunyoda buyuk san'at bo'lishi mumkinmi?"
+   }
+  ]
+ },
+ "chapters": [
+  {
+   "title": "The Hatchery",
+   "title_uz": "Inkubatoriy",
+   "paras": [
+    {
+     "en": "“A squat grey building of only thirty-four stories.” That is how the story begins, in London, in the year 632 After Ford. Over the main entrance are the words CENTRAL LONDON HATCHERY AND CONDITIONING CENTRE, and on a shield, the motto of the World State: “Community, Identity, Stability.” Inside, everything is cold and bright. The workers wear white overalls and rubber gloves. The light in the laboratories is pale, almost dead, as if it too had been manufactured.",
+     "uz": "«Bor-yo'g'i o'ttiz to'rt qavatli, pakana kulrang bino». Hikoya shunday boshlanadi: Londonda, Forddan keyingi 632-yilda. Asosiy kirish ustida MARKAZIY LONDON INKUBATORIYASI VA TARBIYALASH MARKAZI degan yozuv, gerbda esa Jahon Davlatining shiori: «Jamoa, O'xshashlik, Barqarorlik». Ichkarida hamma narsa sovuq va yorug'. Ishchilar oq kombinezon va rezina qo'lqop kiygan. Laboratoriyalardagi yorug'lik xira, deyarli o'lik, go'yo u ham zavodda ishlab chiqarilgandek."
+    },
+    {
+     "en": "The Director of Hatcheries and Conditioning, a tall, thin man with a long chin, is showing a group of new students around. They are very young, and they write down everything he says in their notebooks. He promises to begin at the beginning, and he leads them into the Fertilizing Room. Here, three hundred workers bend over their instruments. Human eggs are kept warm in test tubes, fertilized, and sent down long conveyor belts. Nobody here is born. Everyone is decanted.",
+     "uz": "Inkubatoriya va Tarbiyalash Direktori — uzun iyakli, baland bo'yli, ozg'in odam — bir guruh yangi talabalarga markazni ko'rsatmoqda. Ular juda yosh va u aytgan hamma narsani daftarlariga yozib olishadi. U boshidan boshlashga va'da beradi va ularni Urug'lantirish xonasiga olib kiradi. Bu yerda uch yuz ishchi asboblari ustiga engashgan. Inson tuxum hujayralari probirkalarda iliq saqlanadi, urug'lantiriladi va uzun konveyer lentalari bo'ylab jo'natiladi. Bu yerda hech kim tug'ilmaydi. Hamma idishdan «quyib olinadi»."
+    },
+    {
+     "en": "Then the Director explains the most important invention of all: Bokanovsky's Process. One fertilized egg is treated so that it divides again and again. Instead of one baby, it produces up to ninety-six identical babies. “Ninety-six identical twins working ninety-six identical machines!” the Director says, and his voice almost trembles with emotion. This, he tells the students, is the secret of social stability. Identical people do not quarrel; they do not want different things.",
+     "uz": "Keyin Direktor eng muhim ixtironi tushuntiradi: Bokanovskiy jarayoni. Bitta urug'langan tuxum hujayrasi shunday ishlov beriladiki, u qayta-qayta bo'linadi. Bitta chaqaloq o'rniga to'qson oltitagacha bir xil chaqaloq hosil bo'ladi. «To'qson oltita bir xil mashinada ishlayotgan to'qson oltita bir xil egizak!» deydi Direktor va ovozi hayajondan deyarli titraydi. Bu, deydi u talabalarga, ijtimoiy barqarorlikning siri. Bir xil odamlar janjallashmaydi, ular har xil narsalarni xohlamaydi."
+    },
+    {
+     "en": "Society is divided into five castes: Alphas, Betas, Gammas, Deltas and Epsilons. Alphas and Betas are made from single eggs and are given the best conditions; they become managers, scientists and engineers. The lower castes are made in Bokanovsky groups, and their development is deliberately damaged. Less oxygen is given to the Epsilon embryos, so that they will be small and not very intelligent, perfect for simple, repetitive work. They will never want anything better, because they will not be able to imagine it.",
+     "uz": "Jamiyat besh kastaga bo'lingan: Alfa, Beta, Gamma, Delta va Epsilon. Alfa va Betalar yagona tuxum hujayradan yaratiladi va eng yaxshi sharoitga ega bo'ladi; ular rahbar, olim va muhandis bo'ladi. Quyi kastalar Bokanovskiy guruhlarida yaratiladi va ularning rivojlanishi ataylab buziladi. Epsilon embrionlariga kamroq kislorod beriladi, toki ular kichik va unchalik aqlli bo'lmasin, oddiy, takroriy ish uchun ayni muddao bo'lsin. Ular hech qachon yaxshiroq narsani xohlamaydi, chunki uni tasavvur ham qila olmaydi."
+    },
+    {
+     "en": "A young man named Henry Foster, one of the Hatchery's best scientists, joins the group and proudly gives the students numbers: so many eggs, so many embryos, so many workers ready each year. Embryos destined for hot countries are trained to love heat; those who will work in mines are trained to love the dark. Happiness and virtue, the Director says, have one simple secret: “liking what you've got to do.” All conditioning aims at that: making people like their unavoidable social destiny.",
+     "uz": "Inkubatoriyaning eng yaxshi olimlaridan biri, Genri Foster ismli yigit guruhga qo'shiladi va talabalarga g'urur bilan raqamlar aytadi: shuncha tuxum hujayra, shuncha embrion, har yili shuncha ishchi tayyor. Issiq mamlakatlarga mo'ljallangan embrionlar issiqni sevishga o'rgatiladi; konlarda ishlaydiganlar qorong'ilikni sevishga o'rgatiladi. Baxt va fazilatning, deydi Direktor, bitta oddiy siri bor: «qilishing shart bo'lgan narsani yoqtirish». Barcha tarbiyalashning maqsadi shu: odamlarni o'zlarining qochib bo'lmas ijtimoiy taqdirini sevishga majbur qilish."
+    },
+    {
+     "en": "In another room the students watch a group of Delta babies, eight months old, crawling towards a row of bowls full of roses and a few brightly coloured picture books. The babies laugh and reach out. Then the head nurse presses a lever. A terrible alarm sounds, and a mild electric shock passes through the floor. The babies scream. The experiment is repeated two hundred times. By the end, the Director explains, these children will hate books and flowers for the rest of their lives. Books waste time; love of nature does not make people buy things.",
+     "uz": "Boshqa xonada talabalar sakkiz oylik bir guruh Delta chaqaloqlarining atirgullar va bir nechta rang-barang rasmli kitoblar solingan idishlar qatori tomon emaklab borayotganini kuzatishadi. Chaqaloqlar kulib, qo'l cho'zishadi. Keyin bosh hamshira dastakni bosadi. Dahshatli signal yangraydi va poldan kuchsiz elektr toki o'tadi. Chaqaloqlar chinqirib yuborishadi. Tajriba ikki yuz marta takrorlanadi. Oxirida, tushuntiradi Direktor, bu bolalar butun umr kitob va gullardan nafratlanadi. Kitoblar vaqtni behuda o'tkazadi; tabiatni sevish esa odamlarni narsa sotib olishga undamaydi."
+    },
+    {
+     "en": "Then the Director tells the students about sleep-teaching, or hypnopaedia. Long ago, he says, a Polish boy fell asleep while a radio was playing a lecture in English, and woke up able to repeat it word for word. Today children hear the same sentences thousands of times while they sleep. They learn which caste is best, how to behave, what to think. They do not learn facts; they learn feelings. By the time they are adults, these sentences have become their own thoughts.",
+     "uz": "Keyin Direktor talabalarga uyqu orqali o'qitish — gipnopediya haqida gapirib beradi. Ancha oldin, deydi u, bir polyak bola radio inglizcha ma'ruza eshittirayotganda uxlab qolgan va uyg'onganda uni so'zma-so'z takrorlay olgan. Bugun bolalar uxlayotganda bir xil jumlalarni minglab marta eshitishadi. Ular qaysi kasta eng yaxshi ekanini, o'zlarini qanday tutishni, nima deb o'ylashni o'rganishadi. Ular faktlarni emas, tuyg'ularni o'rganishadi. Katta bo'lganlarida bu jumlalar ularning o'z fikrlariga aylanib qolgan bo'ladi."
+    },
+    {
+     "en": "In one dormitory, eighty Beta children lie asleep, and a soft voice whispers from under every pillow. It tells them that Alpha children work much harder and are terribly clever, that Gammas are stupid and Deltas wear ugly colours, and that it is wonderful to be a Beta. The students smile. The Director smiles too. In the end, he explains, there is no difference between the child and the whispered sentences: “the sum of the suggestions is the child's mind.” And the grown man will carry the same sentences until he dies.",
+     "uz": "Bir yotoqxonada sakson nafar Beta bolasi uxlab yotibdi va har bir yostiq ostidan mayin ovoz shivirlaydi. U ularga Alfa bolalari ancha ko'p ishlashini va juda aqlli ekanini, Gammalar ahmoq, Deltalar esa xunuk rangli kiyim kiyishini va Beta bo'lish ajoyib ekanini aytadi. Talabalar jilmayishadi. Direktor ham jilmayadi. Oxir-oqibat, tushuntiradi u, bola bilan shivirlangan jumlalar o'rtasida hech qanday farq qolmaydi: «singdirilgan fikrlar yig'indisi — bolaning ongi». Katta odam ham shu jumlalarni o'lgunicha ko'tarib yuradi."
+    }
+   ],
+   "gloss": [
+    {
+     "t": "hatchery",
+     "uz": "inkubatoriy, jo'ja (bu yerda bola) chiqaradigan joy",
+     "ex": "Central London Hatchery and Conditioning Centre."
+    },
+    {
+     "t": "conditioning",
+     "uz": "tarbiyalash, shartli refleks hosil qilish",
+     "ex": "All conditioning aims at that."
+    },
+    {
+     "t": "stability",
+     "uz": "barqarorlik",
+     "ex": "This is the secret of social stability."
+    },
+    {
+     "t": "identical",
+     "uz": "bir xil, aynan o'xshash",
+     "ex": "Ninety-six identical twins working ninety-six identical machines!"
+    },
+    {
+     "t": "caste",
+     "uz": "kasta, tabaqa",
+     "ex": "Society is divided into five castes."
+    },
+    {
+     "t": "embryo",
+     "uz": "embrion, homila",
+     "ex": "Less oxygen is given to the Epsilon embryos."
+    },
+    {
+     "t": "destiny",
+     "uz": "taqdir",
+     "ex": "Making people like their unavoidable social destiny."
+    },
+    {
+     "t": "hypnopaedia",
+     "uz": "gipnopediya — uyqu paytida o'qitish",
+     "ex": "About sleep-teaching, or hypnopaedia."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "What is the motto of the World State?",
+     "o": [
+      "Liberty, Equality, Fraternity",
+      "Community, Identity, Stability",
+      "Work, Family, Country",
+      "Peace, Love, Happiness"
+     ],
+     "a": 1,
+     "why_uz": "Jahon Davlatining shiori: «Community, Identity, Stability» — jamoa, o'xshashlik, barqarorlik."
+    },
+    {
+     "q": "What does Bokanovsky's Process do?",
+     "o": [
+      "It makes babies grow faster",
+      "It divides one egg so that it produces up to ninety-six identical babies",
+      "It teaches children while they sleep",
+      "It makes people happy with soma"
+     ],
+     "a": 1,
+     "why_uz": "Bitta tuxum hujayra bo'linib, to'qson oltitagacha bir xil egizak hosil qiladi. Direktor buni barqarorlik siri deb biladi."
+    },
+    {
+     "q": "Why are Delta babies given electric shocks near books and flowers?",
+     "o": [
+      "To punish them",
+      "To make them hate books and nature for life",
+      "To test the electricity",
+      "To make them stronger"
+     ],
+     "a": 1,
+     "why_uz": "Kitoblar vaqtni behuda o'tkazadi, tabiatni sevish esa iste'molni oshirmaydi. Shuning uchun bolalar ulardan nafratlanishga o'rgatiladi."
+    }
+   ],
+   "recap_uz": "Forddan keyingi 632-yil, London. Inkubatoriya Direktori talabalarga odamlar qanday «ishlab chiqarilishini» ko'rsatadi. Bokanovskiy jarayoni bitta tuxum hujayradan to'qson oltitagacha egizak yaratadi. Jamiyat beshta kastaga bo'lingan, quyi kastalar ataylab aqlsizroq qilib yaratiladi. Delta chaqaloqlari elektr toki bilan kitob va gullardan nafratlanishga o'rgatiladi. Gipnopediya, ya'ni uyqu paytida takrorlanadigan jumlalar bolalar ongini butunlay shakllantiradi.",
+   "note_uz": "Haksli romanni ilmiy-ommabop ma'ruza kabi boshlaydi: o'quvchi talabalar bilan birga «sayohat» qiladi. Bu dunyoda zo'ravonlik ochiq emas, u konveyer, kimyo va uyqu orqali ishlaydi. Shiordagi «Identity» so'ziga e'tibor bering: bu yerda u «shaxsiyat» emas, «bir xillik» degani. Haksli Genri Fordning konveyer ishlab chiqarishini insonning o'ziga qo'llaydi: «Forddan keyingi» yil hisobi ham shundan.",
+   "part": null
+  },
+  {
+   "title": "His Fordship",
+   "title_uz": "Janobi Fordlari",
+   "paras": [
+    {
+     "en": "In the garden outside, hundreds of naked children are playing in the warm afternoon sun. Some play complicated games with machines; others play erotic games, which the World State encourages from early childhood. As the Director watches them, a tall man with dark hair and a hooked nose comes towards the group. The Director turns pale with respect. It is Mustapha Mond, the Resident World Controller for Western Europe, one of the ten men who rule the whole planet.",
+     "uz": "Tashqaridagi bog'da yuzlab yalang'och bolalar iliq tushdan keyingi quyoshda o'ynashyapti. Ba'zilari mashinalar bilan murakkab o'yinlar o'ynaydi; boshqalari Jahon Davlati erta bolalikdan rag'batlantiradigan jinsiy o'yinlar o'ynaydi. Direktor ularni kuzatib turganda, qora sochli, burgut burunli baland bo'yli bir odam guruh tomon keladi. Direktor hurmatdan rangi oqarib ketadi. Bu Mustafa Mond, G'arbiy Yevropaning Doimiy Jahon Nazoratchisi, butun sayyorani boshqaradigan o'n kishidan biri."
+    },
+    {
+     "en": "Mond sits down with the students and begins to talk about the past. He quotes the great Ford, whose name is now used like the name of a god: “History is bunk.” He waves his hand as if brushing away dust, and with it Athens, Rome, Jerusalem, the cathedrals, Shakespeare and all the old books. The students look at him in fear and excitement. They have never heard anyone speak about these forbidden things so openly.",
+     "uz": "Mond talabalar bilan o'tirib, o'tmish haqida gapira boshlaydi. U nomi endi xudoning nomi kabi tilga olinadigan buyuk Forddan iqtibos keltiradi: «Tarix — bema'nilik». U changni supurib tashlaganday qo'lini silkitadi va u bilan birga Afina, Rim, Quddus, soborlar, Shekspir va barcha eski kitoblar ham supurib tashlanadi. Talabalar unga qo'rquv va hayajon bilan qarashadi. Ular hech qachon hech kimning bu taqiqlangan narsalar haqida bunchalik ochiq gapirganini eshitmagan."
+    },
+    {
+     "en": "Then he tells them about a time when human beings were born from their mothers. The students blush; for them “mother” is a dirty word, and “father” is a joke. Mond describes the old family home: a few small rooms, crowded with a man, a woman and their children, full of emotions, jealousy, possessive love and pain. “No wonder these poor pre-moderns were mad and wicked and miserable,” he says. Strong feelings, he explains, are dangerous. They make people unstable.",
+     "uz": "Keyin u ularga odamlar onalaridan tug'ilgan zamon haqida gapirib beradi. Talabalar qizarib ketishadi; ular uchun «ona» uyatli so'z, «ota» esa hazil. Mond eski oilaviy uyni tasvirlaydi: bir erkak, bir ayol va ularning bolalari bilan tiqilib ketgan, his-tuyg'u, rashk, egalik qiluvchi sevgi va og'riqqa to'la bir necha kichik xona. «Bu bechora zamonaviylikdan oldingi odamlarning aqldan ozgan, yovuz va baxtsiz bo'lgani ajablanarli emas», deydi u. Kuchli tuyg'ular, deb tushuntiradi u, xavfli. Ular odamlarni beqaror qiladi."
+    },
+    {
+     "en": "Now, Mond says, there is no family, no long love, no painful waiting. If you want something, you get it at once. If you feel unhappy, you take soma, a perfect drug with no side effects that gives you a holiday from reality. Old age has been abolished: people stay young and strong until about sixty, and then they die quickly. Nobody is lonely, because nobody is ever alone. Everyone is happy, he says. Nobody can even imagine being anything else.",
+     "uz": "Endi, deydi Mond, na oila, na uzoq sevgi, na og'riqli kutish bor. Agar biror narsani xohlasangiz, uni darhol olasiz. Agar o'zingizni baxtsiz his qilsangiz, soma qabul qilasiz — nojo'ya ta'siri yo'q, sizga haqiqatdan ta'til beradigan mukammal dori. Qarilik yo'q qilingan: odamlar taxminan oltmish yoshgacha yosh va baquvvat bo'lib qoladi, keyin tez o'lishadi. Hech kim yolg'iz emas, chunki hech kim hech qachon yakka qolmaydi. Hamma baxtli, deydi u. Hech kim boshqacha bo'lishni hatto tasavvur ham qila olmaydi."
+    },
+    {
+     "en": "Meanwhile, in the women's changing room on another floor, Lenina Crowne, a pretty Beta nurse, is getting ready for the evening. Her friend Fanny is worried about her. “You've been going about with Henry Foster for four months,” Fanny says, “and nobody else.” For Fanny this is almost a scandal. A good citizen should be promiscuous; long attachments are anti-social. Fanny reminds Lenina of the hypnopaedic proverb: “every one belongs to every one else.”",
+     "uz": "Bu orada boshqa qavatdagi ayollar kiyinish xonasida chiroyli Beta hamshirasi Lenina Kraun oqshomga tayyorlanmoqda. Dugonasi Fanni u haqda xavotirda. «To'rt oydan beri faqat Genri Foster bilan yuribsan, — deydi Fanni, — boshqa hech kim bilan». Fanni uchun bu deyarli janjal. Yaxshi fuqaro ko'pchilik bilan munosabatda bo'lishi kerak; uzoq bog'lanish jamiyatga zid. Fanni Leninaga gipnopedik maqolni eslatadi: «har kim har kimga tegishli»."
+    },
+    {
+     "en": "Lenina laughs and promises to be more sociable. In fact, she says, she has been thinking about Bernard Marx, who has invited her to visit a Savage Reservation in New Mexico. Fanny is shocked. Bernard is an Alpha Plus, but he is short and strange; people say that someone put alcohol into his blood-surrogate by mistake when he was an embryo. He likes to be alone. He does not play Obstacle Golf. Lenina admits he is odd, but she thinks it might be amusing.",
+     "uz": "Lenina kulib, ko'proq odamoxun bo'lishga va'da beradi. Aslida, deydi u, u Bernard Marks haqida o'ylab yurgan, Bernard uni Nyu-Meksikodagi Yovvoyilar qo'riqxonasiga borishga taklif qilgan. Fanni hayratda. Bernard Alfa Plyus, lekin past bo'yli va g'alati; aytishlaricha, u embrion bo'lganida kimdir xato qilib uning qon o'rnini bosuvchi suyuqligiga spirt qo'shib yuborgan. U yolg'iz qolishni yaxshi ko'radi. To'siqli golf o'ynamaydi. Lenina uning g'alati ekanini tan oladi, lekin bu qiziqarli bo'lishi mumkin deb o'ylaydi."
+    },
+    {
+     "en": "At that moment Bernard himself is in the lift lobby, and he overhears Henry Foster talking to the Assistant Predestinator about Lenina. They speak of her as if she were a piece of meat: wonderfully pneumatic, Henry says, and he recommends her warmly to his colleague. Bernard's face turns red. He wants to hit them, but he is too small, too afraid. He thinks of Lenina as something better than that, and he hates himself for thinking it.",
+     "uz": "Aynan o'sha paytda Bernardning o'zi lift oldida turgan edi va Genri Fosterning Taqdir belgilovchi yordamchisi bilan Lenina haqida gaplashayotganini eshitib qoladi. Ular u haqda xuddi bir bo'lak go'sht haqida gapirganday gapirishadi: ajoyib to'lishgan, deydi Genri va uni hamkasbiga iliq tavsiya qiladi. Bernardning yuzi qizarib ketadi. U ularni urmoqchi bo'ladi, lekin juda kichkina, juda qo'rqoq. U Leninani bundan yaxshiroq narsa deb o'ylaydi va shunday o'ylagani uchun o'zidan nafratlanadi."
+    },
+    {
+     "en": "All around them, the city hums with the rhythm of the World State. Advertisements sing in the sky. Sleep-teaching proverbs float through every mind: “Ending is better than mending,” people repeat, and they throw away old clothes instead of repairing them, because the economy needs them to buy new ones. In this world, Mond's lecture is true: nobody is unhappy. Nobody, except perhaps one small, lonely man standing by a lift, who does not know yet why he feels so different.",
+     "uz": "Ularning atrofida shahar Jahon Davlatining ritmida g'uvillaydi. Osmonda reklamalar kuylaydi. Uyqu-ta'lim maqollari har bir ongda suzib yuradi: «Tamirlashdan ko'ra tashlab yuborish yaxshi», deb takrorlashadi odamlar va eski kiyimlarni tuzatish o'rniga tashlab yuborishadi, chunki iqtisodiyotga ular yangisini sotib olishi kerak. Bu dunyoda Mondning ma'ruzasi haqiqat: hech kim baxtsiz emas. Hech kim, balki lift yonida turgan, nega o'zini shunchalik boshqacha his qilishini hali bilmaydigan kichkina, yolg'iz bir odamdan boshqa."
+    }
+   ],
+   "gloss": [
+    {
+     "t": "Controller",
+     "uz": "Nazoratchi (dunyoni boshqaradigan o'n kishidan biri)",
+     "ex": "The Resident World Controller for Western Europe."
+    },
+    {
+     "t": "bunk",
+     "uz": "bema'nilik, safsata",
+     "ex": "History is bunk."
+    },
+    {
+     "t": "wicked",
+     "uz": "yovuz",
+     "ex": "Mad and wicked and miserable."
+    },
+    {
+     "t": "abolish",
+     "uz": "bekor qilmoq, yo'q qilmoq",
+     "ex": "Old age has been abolished."
+    },
+    {
+     "t": "promiscuous",
+     "uz": "ko'pchilik bilan yaqin munosabatda bo'luvchi",
+     "ex": "A good citizen should be promiscuous."
+    },
+    {
+     "t": "reservation",
+     "uz": "qo'riqxona (mahalliy aholi uchun ajratilgan hudud)",
+     "ex": "A Savage Reservation in New Mexico."
+    },
+    {
+     "t": "overhear",
+     "uz": "tasodifan eshitib qolmoq",
+     "ex": "He overhears Henry Foster talking to the Assistant Predestinator."
+    },
+    {
+     "t": "mend",
+     "uz": "tuzatmoq, yamamoq",
+     "ex": "Ending is better than mending."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "Who is Mustapha Mond?",
+     "o": [
+      "The Director of the Hatchery",
+      "One of the ten World Controllers, ruler of Western Europe",
+      "A student",
+      "A Savage"
+     ],
+     "a": 1,
+     "why_uz": "Mustafa Mond — G'arbiy Yevropaning Jahon Nazoratchisi, sayyorani boshqaradigan o'n kishidan biri."
+    },
+    {
+     "q": "Why is Fanny worried about Lenina?",
+     "o": [
+      "Lenina is ill",
+      "Lenina has been seeing only Henry Foster for four months",
+      "Lenina wants to leave London",
+      "Lenina has stopped taking soma"
+     ],
+     "a": 1,
+     "why_uz": "Bu dunyoda uzoq va yagona munosabat jamiyatga zid hisoblanadi: «har kim har kimga tegishli»."
+    },
+    {
+     "q": "What do people say about why Bernard is different?",
+     "o": [
+      "He was born from a mother",
+      "Someone put alcohol in his blood-surrogate when he was an embryo",
+      "He grew up on the Reservation",
+      "He refuses soma"
+     ],
+     "a": 1,
+     "why_uz": "Mish-mishlarga ko'ra, embrion paytida xato bilan uning qoniga spirt qo'shilgan, shuning uchun u past bo'yli va g'alati."
+    }
+   ],
+   "recap_uz": "Bog'da bolalar o'ynayotganda Jahon Nazoratchisi Mustafa Mond paydo bo'ladi va talabalarga o'tmish haqida gapiradi: Fordning «Tarix — bema'nilik» degan so'zlari, ona va oila «uyatli» tushunchalar, kuchli tuyg'ular xavfli. Endi hamma baxtli: istak darhol qondiriladi, soma har qanday g'amni ketkazadi. Kiyinish xonasida Fanni Leninani faqat Genri bilan yurgani uchun tanqid qiladi, Lenina esa g'alati Alfa — Bernard Marks bilan Yovvoyilar qo'riqxonasiga borishni o'ylaydi. Bernard Genrining Lenina haqida qo'pol gapirganini eshitib, g'azablanadi.",
+   "note_uz": "Haksli bu bobda «baxtli» jamiyatning asosiy qoidalarini ochadi: tarix, oila va chuqur tuyg'ular yo'q qilingan, chunki ular barqarorlikka xavf soladi. Iste'mol iqtisodiyoti ham axloqqa aylangan («tamirlashdan tashlash yaxshi»). Bernard birinchi «begona»: u tizimga norozi, lekin bu norozilik hali olijanoblikdan ko'ra ko'proq kichiklik va hasaddan kelib chiqadi.",
+   "part": null
+  },
+  {
+   "title": "Bernard and Helmholtz",
+   "title_uz": "Bernard va Gelmgolts",
+   "paras": [
+    {
+     "en": "The next day, in a crowded lift full of Alpha men, Lenina meets Bernard and says loudly that she would love to go to New Mexico with him in July. Everyone hears. Bernard goes red with embarrassment. He had wanted to talk about it privately, as if it were something personal. Lenina does not understand. “What's the matter?” she asks, surprised. In her world nothing is private, and nobody is ashamed of pleasure. She steps out of the lift and flies off with Henry to play golf.",
+     "uz": "Ertasi kuni Alfa erkaklarga to'la gavjum liftda Lenina Bernardni uchratadi va iyulda u bilan Nyu-Meksikoga borishni juda istashini baland ovozda aytadi. Hamma eshitadi. Bernard xijolatdan qip-qizarib ketadi. U bu haqda yolg'iz, go'yo shaxsiy narsa haqida gaplashmoqchi edi. Lenina tushunmaydi. «Senga nima bo'ldi?» — deb so'raydi u hayron bo'lib. Uning dunyosida hech narsa shaxsiy emas va hech kim lazzatdan uyalmaydi. U liftdan chiqib, Genri bilan golf o'ynash uchun uchib ketadi."
+    },
+    {
+     "en": "Bernard goes up to the roof, where his helicopter is waiting. He has to give orders to two Delta-Minus attendants, and he feels the old humiliation. A real Alpha would speak to them with easy authority; Bernard, who is only a little taller than a Gamma, always shouts, because he is not sure they will obey him. He knows what people say about him. The more he feels inferior, the more he behaves arrogantly, and the more lonely he becomes.",
+     "uz": "Bernard vertolyoti kutib turgan tomga chiqadi. U ikki Delta-Minus xizmatchisiga buyruq berishi kerak va eski xo'rlik tuyg'usini his qiladi. Haqiqiy Alfa ular bilan bemalol, ishonch bilan gaplashardi; Gammadan sal balandroq bo'lgan Bernard esa doim baqiradi, chunki ular unga bo'ysunishiga ishonmaydi. U odamlar o'zi haqida nima deyishini biladi. O'zini qancha past his qilsa, shuncha takabburlik qiladi va shuncha yolg'izlashib boradi."
+    },
+    {
+     "en": "He flies to the College of Emotional Engineering to see his only friend, Helmholtz Watson. Helmholtz is everything Bernard is not: tall, handsome, athletic, successful with women and respected by everyone. He writes slogans, sleep-teaching rhymes and articles for the newspapers. And yet he too feels different. His trouble is the opposite of Bernard's. Bernard suffers because he is too weak; Helmholtz suffers because he is too strong, too intelligent for the work he has to do.",
+     "uz": "U yagona do'sti Gelmgolts Uotsonni ko'rish uchun Hissiyot Muhandisligi Kollejiga uchib boradi. Gelmgolts Bernard bo'lmagan hamma narsa: baland bo'yli, kelishgan, sportchi, ayollar orasida muvaffaqiyatli va hamma hurmat qiladi. U shiorlar, uyqu-ta'lim she'rlari va gazetalar uchun maqolalar yozadi. Shunga qaramay, u ham o'zini boshqacha his qiladi. Uning muammosi Bernardnikining teskarisi. Bernard juda zaif bo'lgani uchun azob chekadi; Gelmgolts esa qilishi kerak bo'lgan ish uchun juda kuchli, juda aqlli bo'lgani uchun."
+    },
+    {
+     "en": "“Have you ever had the feeling,” Helmholtz asks, “that there is a kind of power in you that you never use? Something locked up, waiting?” He wants to write something important, something powerful, like the words of the old writers that could pierce a man like an X-ray. But what can one write about in a world without pain, without passion, without solitude? He has the words, but nothing to say with them. Bernard listens, flattered to be trusted, and a little jealous.",
+     "uz": "«Ichingda hech qachon ishlatmaydigan qandaydir kuch borligini his qilganmisan? Qamalib, kutib turgan nimadir?» — deb so'raydi Gelmgolts. U muhim, kuchli bir narsa yozmoqchi, eski yozuvchilarning odamni rentgen nuridek teshib o'tadigan so'zlari kabi. Lekin og'riqsiz, ehtirossiz, yolg'izliksiz dunyoda nima haqida yozish mumkin? Uning so'zlari bor, lekin ular bilan aytadigan gapi yo'q. Bernard ishonch bildirilganidan mamnun bo'lib, biroz hasad bilan tinglaydi."
+    },
+    {
+     "en": "Meanwhile Lenina and Henry finish their game of Obstacle Golf and fly back to London in the evening. Below them they see the crematorium with its tall chimneys. Henry explains proudly that the bodies are not simply burned: ninety-eight per cent of the phosphorus is recovered and used as fertilizer. Lenina finds it a lovely thought that a person can still serve society after death, helping plants to grow, and for a moment she wonders whether Gammas and Deltas also make good fertilizer. Henry assures her that they do; everybody is equal in chemistry.",
+     "uz": "Bu orada Lenina va Genri to'siqli golf o'yinini tugatib, kechqurun Londonga uchib qaytishadi. Pastda ular baland mo'rili krematoriyni ko'rishadi. Genri jasadlar shunchaki yoqilmasligini g'urur bilan tushuntiradi: fosforning to'qson sakkiz foizi qayta olinib, o'g'it sifatida ishlatiladi. Lenina odam o'limidan keyin ham o'simliklarning o'sishiga yordam berib, jamiyatga xizmat qila olishini yoqimli fikr deb biladi va bir lahza Gamma va Deltalar ham yaxshi o'g'it bo'ladimi, deb o'ylab qoladi. Genri uni ishontiradi: kimyoda hamma teng."
+    },
+    {
+     "en": "That same evening Bernard attends his Solidarity Service, a religious meeting of the World State held every two weeks. Twelve people sit around a table, men and women alternately. They take soma, drink from a loving cup, and sing hymns to Ford. The music grows faster and louder until they feel the Greater Being coming. At the end they dance in a circle, chanting the words of the Orgy-Porgy song, and the service ends in physical union, as the ritual requires.",
+     "uz": "O'sha oqshom Bernard Birdamlik marosimiga boradi: bu Jahon Davlatining har ikki haftada o'tkaziladigan diniy yig'ilishi. O'n ikki kishi stol atrofida erkak va ayol navbatma-navbat o'tirishadi. Ular soma qabul qilishadi, «mehr kosasi»dan ichishadi va Fordga madhiyalar kuylashadi. Musiqa tezlashib, balandlashib boradi, toki ular Buyuk Zotning kelayotganini his qilishmaguncha. Oxirida ular davra qurib raqs tushishadi, «Orji-Porji» qo'shig'i so'zlarini takrorlashadi va marosim, qoidaga ko'ra, jismoniy yaqinlik bilan tugaydi."
+    },
+    {
+     "en": "Everyone around Bernard is in ecstasy. They say they can feel the Greater Being; their faces shine with peace. Bernard pretends. He shouts and dances like the others, but inside he feels nothing at all, only emptiness and a growing sense of separation. When he walks home through the night, he is more alone than before the service. He wonders why he cannot feel what everybody else feels. And a dangerous question begins to form in his mind: what if the others feel nothing either?",
+     "uz": "Bernardning atrofidagi hamma vajdga tushgan. Ular Buyuk Zotni his qilayotganlarini aytishadi; yuzlari xotirjamlikdan porlaydi. Bernard o'zini shunday ko'rsatadi. U boshqalar kabi baqiradi va raqs tushadi, lekin ichida hech narsa his qilmaydi, faqat bo'shliq va o'sib borayotgan begonalik tuyg'usi. Kechasi uyga piyoda qaytarkan, u marosimdan oldingisidan ham yolg'izroq. U nega boshqalar his qiladigan narsani his qila olmasligini o'ylaydi. Va ongida xavfli bir savol shakllana boshlaydi: agar boshqalar ham hech narsa his qilmayotgan bo'lsa-chi?"
+    }
+   ],
+   "gloss": [
+    {
+     "t": "humiliation",
+     "uz": "xo'rlik, kamsitilish",
+     "ex": "He feels the old humiliation."
+    },
+    {
+     "t": "inferior",
+     "uz": "past, kam (o'zini past his qilish)",
+     "ex": "The more he feels inferior, the more he behaves arrogantly."
+    },
+    {
+     "t": "arrogantly",
+     "uz": "takabburlik bilan",
+     "ex": "The more he behaves arrogantly."
+    },
+    {
+     "t": "slogan",
+     "uz": "shior",
+     "ex": "He writes slogans, sleep-teaching rhymes and articles."
+    },
+    {
+     "t": "crematorium",
+     "uz": "krematoriy (jasad yoqiladigan joy)",
+     "ex": "They see the crematorium with its tall chimneys."
+    },
+    {
+     "t": "fertilizer",
+     "uz": "o'g'it",
+     "ex": "Used as fertilizer."
+    },
+    {
+     "t": "solidarity",
+     "uz": "birdamlik",
+     "ex": "Bernard attends his Solidarity Service."
+    },
+    {
+     "t": "ecstasy",
+     "uz": "vajd, haddan tashqari zavq",
+     "ex": "Everyone around Bernard is in ecstasy."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "How is Helmholtz's problem different from Bernard's?",
+     "o": [
+      "Helmholtz is too weak, Bernard too strong",
+      "Bernard suffers because he is too weak; Helmholtz because he is too able for his work",
+      "They have the same problem",
+      "Helmholtz has no problem"
+     ],
+     "a": 1,
+     "why_uz": "Bernard jismonan va ijtimoiy jihatdan zaif bo'lgani uchun, Gelmgolts esa qobiliyati ishidan ortiq bo'lgani uchun o'zini begona his qiladi."
+    },
+    {
+     "q": "What happens to the bodies in the crematorium?",
+     "o": [
+      "They are buried",
+      "The phosphorus is recovered and used as fertilizer",
+      "They are sent to the Reservation",
+      "They are kept in a museum"
+     ],
+     "a": 1,
+     "why_uz": "Fosforning 98 foizi qayta olinadi: odam o'lgandan keyin ham «jamiyatga foydali» bo'lib qoladi."
+    },
+    {
+     "q": "How does Bernard feel at the Solidarity Service?",
+     "o": [
+      "Happy and peaceful like the others",
+      "Nothing but emptiness, though he pretends",
+      "Angry, so he leaves",
+      "Sleepy because of soma"
+     ],
+     "a": 1,
+     "why_uz": "U boshqalardek ko'rinadi, lekin ichida hech narsa his qilmaydi va marosimdan keyin yanada yolg'izlashadi."
+    }
+   ],
+   "recap_uz": "Lenina liftda hammaning oldida Bernard bilan qo'riqxonaga borishini aytadi, Bernard esa xijolat bo'ladi. U o'zini past his qilgani uchun quyi kastalarga baqiradi. Bernard yagona do'sti — iqtidorli va muvaffaqiyatli, lekin ichida kuchli narsa yozishni istaydigan Gelmgolts Uotsonga boradi. Lenina va Genri golfdan qaytayotib krematoriy ustidan o'tishadi: o'liklar o'g'itga aylanadi. Bernard Birdamlik marosimida boshqalar kabi zavqlanayotgandek ko'rinadi, lekin hech narsa his qilmaydi.",
+   "note_uz": "Haksli ikki xil «begona»ni ko'rsatadi: Bernard kamchiligi tufayli, Gelmgolts esa ortiqcha iqtidori tufayli tizimga sig'maydi. Gelmgoltsning savoli romanning eng muhim savollaridan biri: azob va yolg'izlik bo'lmagan joyda haqiqiy san'at bo'lishi mumkinmi? Birdamlik marosimi esa dinning parodiyasi: madhiya, «muqaddas kosa», lekin uning markazida Xudo emas, soma va lazzat.",
+   "part": null
+  },
+  {
+   "title": "Myself and Nasty",
+   "title_uz": "O'zim, yoqimsiz bo'lsam ham",
+   "paras": [
+    {
+     "en": "Lenina finds Bernard strange from their very first evening together. She suggests a game of Obstacle Golf, or a visit to the feelies, or dancing; he prefers to walk in the Lake District and talk. Walking and talking seem to her a ridiculous way to spend an afternoon. In the end they go to a wrestling match and a cabaret, where he is gloomy the whole time. On the way back, over the English Channel at night, Bernard stops the helicopter's propeller so that they hang above the dark, moving water.",
+     "uz": "Lenina birinchi oqshomdanoq Bernardni g'alati deb topadi. U to'siqli golf, «hiskino»ga borish yoki raqsga tushishni taklif qiladi; Bernard esa Ko'llar o'lkasida piyoda yurib, suhbatlashishni afzal ko'radi. Piyoda yurish va suhbatlashish Leninaga tushdan keyingi vaqtni o'tkazishning kulgili usuli bo'lib tuyuladi. Oxiri ular kurash musobaqasi va kabarega borishadi, u yerda Bernard butun vaqt ma'yus o'tiradi. Qaytishda, tunda La-Mansh bo'g'ozi ustida Bernard vertolyot parragini to'xtatadi va ular qorong'i, chayqalayotgan suv ustida osilib qolishadi."
+    },
+    {
+     "en": "“Look at it,” he says quietly. Lenina is terrified. The sea is huge and black, the moon is pale, the wind is howling, and they are completely alone. She turns on the radio at once, and a sweet voice sings a popular song. Bernard turns it off. He wants to look at the sea, he says, and to feel it. He wants to feel more like himself, not like a part of something else. Lenina stares at him, horrified. She has never heard anybody say such a terrible thing.",
+     "uz": "«Qara», deydi u sekin. Lenina dahshatga tushadi. Dengiz ulkan va qop-qora, oy xira, shamol uvillaydi va ular butunlay yolg'iz. U darhol radioni yoqadi, shirin ovoz mashhur qo'shiqni kuylaydi. Bernard uni o'chiradi. U dengizga qarashni va uni his qilishni istashini aytadi. U qandaydir boshqa narsaning bir qismi emas, ko'proq o'zi bo'lishni his qilmoqchi. Lenina unga dahshat bilan tikiladi. U hech qachon hech kimning bunday dahshatli gap aytganini eshitmagan."
+    },
+    {
+     "en": "She offers him soma. “A gramme is better than a damn,” she says, repeating one of the rhymes everyone learns in childhood. Bernard refuses. He says he would rather be miserable and real than happy and false. “Myself and nasty. Not somebody else, however jolly.” Lenina does not understand him at all. To her, unhappiness is a kind of illness, and the cure is in her handbag. She tells him another proverb: “When the individual feels, the community reels.”",
+     "uz": "U unga soma taklif qiladi. «Bir gramm — bir qarg'ishdan yaxshi», deydi u, hamma bolalikda o'rganadigan qofiyalardan birini takrorlab. Bernard rad etadi. U soxta baxtli bo'lgandan ko'ra baxtsiz, lekin haqiqiy bo'lishni afzal ko'rishini aytadi. «O'zim, yoqimsiz bo'lsam ham. Boshqa birov emas, qanchalik quvnoq bo'lsa ham». Lenina uni umuman tushunmaydi. Uning uchun baxtsizlik o'ziga xos kasallik, davosi esa uning sumkachasida. U unga yana bir maqolni aytadi: «Shaxs his qilsa, jamiyat chayqaladi»."
+    },
+    {
+     "en": "Back in London, in spite of all his talk, Bernard spends the night with Lenina, exactly as any ordinary citizen would. The next morning he is unhappy. He tells her that he wishes it had not happened so quickly, that he wanted to wait, to see what it was like to feel something slowly and strongly. Lenina is confused and a little hurt. Didn't he like it? Of course he did, he says. That is not the point. She decides that he is very peculiar indeed, but that she still wants to see New Mexico.",
+     "uz": "Londonga qaytgach, barcha gaplariga qaramay, Bernard tunni Lenina bilan o'tkazadi, xuddi har qanday oddiy fuqaro kabi. Ertasi ertalab u baxtsiz. U Leninaga bu ish bunchalik tez bo'lmaganini istashini, kutmoqchi, nimanidir sekin va kuchli his qilish qanday bo'lishini ko'rmoqchi bo'lganini aytadi. Lenina sarosimaga tushadi va biroz ranjiydi. Unga yoqmadimi? Albatta yoqdi, deydi u. Gap bunda emas. Lenina uni haqiqatan ham juda g'alati deb qaror qiladi, lekin baribir Nyu-Meksikoni ko'rmoqchi."
+    },
+    {
+     "en": "To visit the Reservation, Bernard needs a permit signed by the Director. The Director signs it, then suddenly starts talking, almost against his will. More than twenty years ago, he says, he went to the same Reservation with a girl. A storm came, she wandered off, and she was never found. He searched for her, but he had to return to London without her. As he speaks, his voice becomes soft and dreamy. Then he realises what he has revealed, and he is ashamed.",
+     "uz": "Qo'riqxonaga borish uchun Bernardga Direktor imzolagan ruxsatnoma kerak. Direktor uni imzolaydi, keyin birdan, deyarli o'z irodasiga qarshi, gapira boshlaydi. Yigirma yildan ko'proq oldin, deydi u, u ham bir qiz bilan o'sha qo'riqxonaga borgan. Bo'ron turgan, qiz adashib ketgan va hech qachon topilmagan. U uni qidirgan, lekin u holda Londonga qaytishga majbur bo'lgan. Gapirarkan, ovozi yumshoq va xayolchan bo'lib qoladi. Keyin nimani oshkor qilganini anglab, uyalib ketadi."
+    },
+    {
+     "en": "To hide his embarrassment, the Director becomes cold and severe. He has heard reports about Bernard's behaviour, he says: his refusal to take soma, his unorthodox ideas, his strange way of living alone. If there are any more complaints, Bernard will be transferred to a sub-centre in Iceland. Bernard leaves the office feeling proud, almost heroic. He tells Helmholtz the whole story, making himself sound brave. Helmholtz listens in silence. He likes Bernard, but he dislikes this boasting.",
+     "uz": "Xijolatini yashirish uchun Direktor sovuq va qattiqqo'l bo'lib qoladi. U Bernardning xulqi haqida xabarlar eshitganini aytadi: uning soma qabul qilishdan bosh tortishi, odatdan tashqari g'oyalari, yolg'iz yashashning g'alati usuli. Agar yana shikoyatlar bo'lsa, Bernard Islandiyadagi kichik markazga o'tkaziladi. Bernard idorani g'urur bilan, deyarli qahramondek his qilib tark etadi. U Gelmgoltsga butun voqeani o'zini jasur qilib ko'rsatib aytib beradi. Gelmgolts jim tinglaydi. U Bernardni yaxshi ko'radi, lekin bu maqtanchoqlikni yoqtirmaydi."
+    },
+    {
+     "en": "Bernard and Lenina fly to America. In Santa Fe they stay at a luxurious hotel with television, perfume taps and synthetic music in every room. Before they enter the Reservation, the Warden, a talkative little man, explains the rules: the Savages live completely cut off from civilization, surrounded by an electric fence; there are no doctors, no soma, no hatcheries. Children are still born there, he says with a smile of disgust. Lenina shivers.",
+     "uz": "Bernard va Lenina Amerikaga uchib ketishadi. Santa-Feda ular har bir xonasida televizor, atir jo'mraklari va sintetik musiqa bo'lgan hashamatli mehmonxonada to'xtashadi. Qo'riqxonaga kirishdan oldin, uning boshlig'i, gapdon kichkina odam qoidalarni tushuntiradi: Yovvoyilar sivilizatsiyadan butunlay uzilgan holda, elektr to'siq bilan o'ralib yashaydi; u yerda shifokor ham, soma ham, inkubatoriya ham yo'q. U yerda bolalar hali ham tug'iladi, deydi u jirkanch jilmayib. Lenina seskanib ketadi."
+    },
+    {
+     "en": "While the Warden is talking, Bernard suddenly remembers that he left the eau-de-Cologne tap running in his London flat. He telephones Helmholtz to ask him to turn it off. Helmholtz has news. The Director has decided: Bernard will be sent to Iceland. It has been announced publicly. Bernard turns pale. All his courage disappears at once. He takes soma, many grammes of it, and for the rest of the day he does not think about anything at all.",
+     "uz": "Boshliq gapirayotganda Bernard birdan Londondagi kvartirasida atir jo'mragini ochiq qoldirganini eslab qoladi. U uni yopib qo'yishni so'rash uchun Gelmgoltsga qo'ng'iroq qiladi. Gelmgoltsda yangilik bor. Direktor qaror qilgan: Bernard Islandiyaga jo'natiladi. Bu ommaviy e'lon qilingan. Bernardning rangi oqarib ketadi. Butun jasorati birdan yo'qoladi. U soma qabul qiladi, ko'p gramm, va kunning qolgan qismida hech narsa haqida o'ylamaydi."
+    }
+   ],
+   "gloss": [
+    {
+     "t": "feelies",
+     "uz": "«hiskino» — tomoshabin ekrandagi tuyg'ularni tanasi bilan his qiladigan kino",
+     "ex": "A visit to the feelies."
+    },
+    {
+     "t": "propeller",
+     "uz": "parrak",
+     "ex": "Bernard stops the helicopter's propeller."
+    },
+    {
+     "t": "horrified",
+     "uz": "dahshatga tushgan",
+     "ex": "Lenina stares at him, horrified."
+    },
+    {
+     "t": "peculiar",
+     "uz": "g'alati",
+     "ex": "She decides that he is very peculiar indeed."
+    },
+    {
+     "t": "permit",
+     "uz": "ruxsatnoma",
+     "ex": "Bernard needs a permit signed by the Director."
+    },
+    {
+     "t": "unorthodox",
+     "uz": "odatdan tashqari, rasmiy qarashlarga zid",
+     "ex": "His unorthodox ideas."
+    },
+    {
+     "t": "transfer",
+     "uz": "boshqa joyga o'tkazmoq",
+     "ex": "Bernard will be transferred to a sub-centre in Iceland."
+    },
+    {
+     "t": "warden",
+     "uz": "boshliq, nazoratchi",
+     "ex": "The Warden, a talkative little man, explains the rules."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "Why does Lenina turn on the radio over the Channel?",
+     "o": [
+      "She loves the song",
+      "She is frightened by the dark sea and the feeling of being alone",
+      "Bernard asks her to",
+      "She wants to hear the news"
+     ],
+     "a": 1,
+     "why_uz": "Qorong'i dengiz va yolg'izlik uni qo'rqitadi: bu dunyo odamlari hech qachon yakka qolishga o'rganmagan."
+    },
+    {
+     "q": "What does Bernard mean by 'Myself and nasty. Not somebody else, however jolly'?",
+     "o": [
+      "He wants to be rich",
+      "He prefers being his real self, even unhappy, to being happy as someone else",
+      "He wants to become a Savage",
+      "He dislikes Lenina"
+     ],
+     "a": 1,
+     "why_uz": "U soma bilan soxta baxtli bo'lishdan ko'ra, yoqimsiz bo'lsa ham haqiqiy o'zi bo'lishni afzal ko'radi."
+    },
+    {
+     "q": "What story does the Director tell when he signs the permit?",
+     "o": [
+      "How he became Director",
+      "How he lost a girl in a storm at the Reservation over twenty years ago",
+      "How Bokanovsky's Process was invented",
+      "How he met Mustapha Mond"
+     ],
+     "a": 1,
+     "why_uz": "Yigirma yildan ko'proq oldin u qo'riqxonada bir qiz bilan bo'lgan, bo'ronda qiz adashib, topilmagan. Bu hikoya keyinroq muhim bo'ladi."
+    }
+   ],
+   "recap_uz": "Bernard va Lenina birinchi uchrashuvda bir-birini tushunmaydi: Bernard yolg'iz sayr va suhbatni, Lenina ko'ngilochar o'yinlarni istaydi. Tunda La-Mansh ustida Bernard dengizni his qilmoqchi, Lenina esa qo'rqib radio yoqadi va soma taklif qiladi. Bernard «o'zim, yoqimsiz bo'lsam ham» deydi. Direktor ruxsatnomani imzolarkan, yigirma yil oldin qo'riqxonada bir qizni yo'qotganini aytib qo'yadi, keyin Bernardni Islandiyaga jo'natish bilan qo'rqitadi. Santa-Fega yetib kelganda Bernard telefonda Direktor uni haqiqatan ham surgun qilishga qaror qilganini bilib oladi.",
+   "note_uz": "Bernard bu bobda individual bo'lishni istaydi, lekin uning qarshiligi yuzaki: Leninadan uzoqlashmaydi, Direktor tahdid qilganda esa darhol somaga suyanadi. Leninaning maqollari muhim: bu dunyoda fikr o'rnini tayyor qofiyalar egallagan. Direktorning yo'qolgan qiz haqidagi hikoyasi esa romanning asosiy syujet tuguni: o'quvchi buni eslab qolishi kerak.",
+   "part": null
+  },
+  {
+   "title": "Malpais",
+   "title_uz": "Malpais",
+   "paras": [
+    {
+     "en": "The pueblo of Malpais stands on top of a high, flat rock in the desert, like a ship of stone. Bernard and Lenina climb up the narrow path behind their Indian guide. The heat is terrible. Dogs bark, flies buzz everywhere, and the smell of rubbish and animals fills the air. Lenina covers her nose. Everything here is dirty, old, broken and real. She has never seen anything like it. She wishes desperately that she had not left her soma at the hotel.",
+     "uz": "Malpais qishlog'i cho'ldagi baland, yassi qoya ustida, xuddi toshdan yasalgan kemadek turadi. Bernard va Lenina hindu yo'lboshchisi ortidan tor so'qmoq bo'ylab tepaga ko'tarilishadi. Issiq dahshatli. Itlar huriydi, hamma yoqda pashshalar g'ingillaydi, havoni axlat va hayvonlar hidi to'ldirgan. Lenina burnini berkitadi. Bu yerdagi hamma narsa iflos, eski, singan va haqiqiy. U hech qachon bunday narsani ko'rmagan. Somasini mehmonxonada qoldirganidan qattiq afsuslanadi."
+    },
+    {
+     "en": "Then she sees an old man. His face is covered with deep wrinkles, his body is thin and bent, his mouth has no teeth, and he moves slowly down a ladder. Lenina is shocked. In the World State nobody looks like that; old age has been abolished. “What's the matter with him?” she whispers. “He's old,” Bernard answers. Lenina cannot believe that the human body can become so ugly. Bernard, trying to seem calm and superior, pretends that he finds it interesting.",
+     "uz": "Keyin u bir cholni ko'radi. Uning yuzi chuqur ajinlar bilan qoplangan, tanasi ozg'in va bukri, og'zida tishi yo'q, u narvondan sekin tushib kelmoqda. Lenina larzaga tushadi. Jahon Davlatida hech kim bunday ko'rinmaydi; qarilik yo'q qilingan. «Unga nima bo'lgan?» — deb shivirlaydi u. «U qari», — deb javob beradi Bernard. Lenina inson tanasi shunchalik xunuk bo'lishi mumkinligiga ishona olmaydi. Xotirjam va ustun ko'rinishga harakat qilayotgan Bernard buni qiziq deb topgandek o'zini ko'rsatadi."
+    },
+    {
+     "en": "They see women feeding babies at their breasts, and Lenina turns away, blushing; Bernard says it is a beautiful, intimate thing that he has never experienced. Then drums begin to beat, and the guide leads them to the central square. A strange ceremony is taking place. Men in masks dance with live snakes, chanting. An old man throws the snakes into a hole. Then a young boy steps into the circle, and a man with a whip begins to beat him while the crowd watches in silence.",
+     "uz": "Ular chaqaloqlarni ko'krak suti bilan emizayotgan ayollarni ko'rishadi va Lenina qizarib, yuzini o'giradi; Bernard bu o'zi hech qachon boshdan kechirmagan go'zal, samimiy narsa ekanini aytadi. Keyin nog'oralar chalina boshlaydi va yo'lboshchi ularni markaziy maydonga olib boradi. G'alati marosim bo'lmoqda. Niqobli erkaklar tirik ilonlar bilan raqs tushib, qo'shiq aytishadi. Bir chol ilonlarni chuqurga tashlaydi. Keyin bir o'smir davra ichiga kiradi va qamchi ushlagan bir odam olomon jim kuzatib turganda uni ura boshlaydi."
+    },
+    {
+     "en": "The boy walks round and round the circle while the whip falls again and again. Blood drips onto the sand. He does not cry out. At last he falls on his face, and the crowd lets out a deep sigh. Lenina sobs and hides her eyes. “Oh, it's horrible, horrible,” she repeats. For the people of Malpais, Bernard later learns, the blood is a sacrifice: it makes the rain come and the corn grow. Pain, here, still has a meaning.",
+     "uz": "O'smir davra bo'ylab aylanib yuradi, qamchi esa qayta-qayta tushadi. Qum ustiga qon tomadi. U qichqirmaydi. Nihoyat yuz tuban yiqiladi va olomon chuqur xo'rsinadi. Lenina yig'lab, ko'zlarini yashiradi. «Oh, dahshat, dahshat», deb takrorlaydi u. Bernard keyinroq bilib oladiki, Malpais aholisi uchun qon qurbonlik: u yomg'ir yog'dirib, makkajo'xorini o'stiradi. Bu yerda og'riqning hali ham ma'nosi bor."
+    },
+    {
+     "en": "When the crowd disperses, a young man approaches them. He is dressed like an Indian, but his hair is fair, his eyes are blue and his skin is pale. He speaks English in a strange, old-fashioned way, full of words nobody has used for centuries. He tells them, with tears in his eyes, that he wanted to be the one in the circle. He would have walked round twice as many times, he says, without fainting. But the people of the pueblo would not let him, because he is not one of them.",
+     "uz": "Olomon tarqalgach, ularga bir yigit yaqinlashadi. U hinducha kiyingan, lekin sochlari sariq, ko'zlari ko'k, terisi oq. U ingliz tilida g'alati, eskicha, asrlar davomida hech kim ishlatmagan so'zlarga to'la tarzda gapiradi. U ko'zlarida yosh bilan davra ichidagi o'zi bo'lishini istaganini aytadi. U hushidan ketmay ikki baravar ko'p aylanib chiqqan bo'lardi, deydi. Lekin qishloq aholisi ruxsat bermagan, chunki u ulardan biri emas."
+    },
+    {
+     "en": "His name is John. His mother, he says, came from the Other Place, from beyond the fence, long ago. Bernard listens with growing excitement. A woman from the Other Place, more than twenty years ago, lost in a storm... He thinks of the Director's story and asks John what his father's name was. John does not know exactly, only that it was something like Tomakin. Bernard's heart beats fast. The Director's first name is Thomas.",
+     "uz": "Uning ismi Jon. Onasi, deydi u, ancha oldin «Boshqa joy»dan, to'siq ortidan kelgan. Bernard tobora ortib borayotgan hayajon bilan tinglaydi. «Boshqa joy»dan kelgan ayol, yigirma yildan ko'proq oldin, bo'ronda adashgan... U Direktorning hikoyasini eslaydi va Jondan otasining ismi nima ekanini so'raydi. Jon aniq bilmaydi, faqat Tomakinga o'xshash nimadir bo'lgan. Bernardning yuragi tez uradi. Direktorning ismi Tomas."
+    },
+    {
+     "en": "John takes them to his mother's house. Linda is a fat, untidy woman with broken teeth and pale, greasy hair. When she sees Lenina's clean clothes and smooth face, she bursts into tears and throws her arms around her. Lenina, disgusted by her smell, can hardly breathe. Linda talks and talks. She was a Beta, she says, she worked in the Fertilizing Room. She came here with a man, she fell and hurt her head, and the Indians found her. And then, she whispers in shame, she found out that she was going to have a baby.",
+     "uz": "Jon ularni onasining uyiga olib boradi. Linda tishlari singan, sochlari oqish va yog'li, semiz, ozoda bo'lmagan ayol. U Leninaning toza kiyimi va silliq yuzini ko'rib, yig'lab yuboradi va uni quchoqlab oladi. Uning hididan jirkangan Lenina zo'rg'a nafas oladi. Linda to'xtovsiz gapiradi. U Beta bo'lgan, deydi u, Urug'lantirish xonasida ishlagan. U bu yerga bir erkak bilan kelgan, yiqilib boshini urib olgan va hindular uni topib olishgan. Keyin esa, deb uyalib shivirlaydi u, homilador ekanini bilib qolgan."
+    },
+    {
+     "en": "“Being a mother,” she says, and she shudders. She could not get back to civilization; she was too ashamed, and there was no way out. For twenty years she has lived among people who think she is shameless, because she did what every good citizen in London does. “Every one belongs to every one else,” she says bitterly, and the Indian women beat her for it. She has had no soma, only the Indians' mescal, which makes her sick. She looks at Lenina and cries again, like a child.",
+     "uz": "«Ona bo'lish», deydi u va seskanib ketadi. U sivilizatsiyaga qayta olmagan; juda uyalgan, chiqish yo'li ham yo'q edi. Yigirma yildan beri u o'zini uyatsiz deb biladigan odamlar orasida yashaydi, chunki u Londondagi har bir yaxshi fuqaro qiladigan ishni qilgan. «Har kim har kimga tegishli», deydi u achchiq ohangda, hindu ayollar esa buning uchun uni kaltaklashgan. Unda soma bo'lmagan, faqat ko'nglini aynitadigan hindularning meskali bor edi. U Leninaga qarab, bolalardek yana yig'laydi."
+    }
+   ],
+   "gloss": [
+    {
+     "t": "pueblo",
+     "uz": "pueblo — Amerika hindularining tosh qishlog'i",
+     "ex": "The pueblo of Malpais stands on top of a high, flat rock."
+    },
+    {
+     "t": "wrinkle",
+     "uz": "ajin",
+     "ex": "His face is covered with deep wrinkles."
+    },
+    {
+     "t": "superior",
+     "uz": "ustun, yuqori",
+     "ex": "Trying to seem calm and superior."
+    },
+    {
+     "t": "intimate",
+     "uz": "samimiy, yaqin",
+     "ex": "A beautiful, intimate thing that he has never experienced."
+    },
+    {
+     "t": "ceremony",
+     "uz": "marosim",
+     "ex": "A strange ceremony is taking place."
+    },
+    {
+     "t": "whip",
+     "uz": "qamchi",
+     "ex": "A man with a whip begins to beat him."
+    },
+    {
+     "t": "sacrifice",
+     "uz": "qurbonlik",
+     "ex": "The blood is a sacrifice."
+    },
+    {
+     "t": "faint",
+     "uz": "hushidan ketmoq",
+     "ex": "Without fainting."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "What shocks Lenina most when she first arrives in Malpais?",
+     "o": [
+      "The beautiful landscape",
+      "An old man with wrinkles and no teeth",
+      "The modern hotel",
+      "The electric fence"
+     ],
+     "a": 1,
+     "why_uz": "Jahon Davlatida qarilik yo'q qilingan, shuning uchun ajinli, tishsiz chol Lenina uchun dahshatli manzara."
+    },
+    {
+     "q": "Why did John want to be whipped in the ceremony?",
+     "o": [
+      "To become famous",
+      "He wanted to prove his courage and belong to the pueblo",
+      "He was ordered to",
+      "He wanted to escape"
+     ],
+     "a": 1,
+     "why_uz": "U jasoratini ko'rsatib, qishloqqa tegishli bo'lishni istagan, lekin unga ruxsat berishmagan, chunki u «ulardan biri emas»."
+    },
+    {
+     "q": "Why does Bernard become excited when he hears John's story?",
+     "o": [
+      "He wants to marry Linda",
+      "He realises that Linda is the woman the Director lost, and John is the Director's son",
+      "He wants to stay in Malpais",
+      "He likes Shakespeare"
+     ],
+     "a": 1,
+     "why_uz": "Yigirma yil oldin bo'ronda adashgan ayol va «Tomakin» ismi Bernardga Direktorning hikoyasini eslatadi: Jon — Direktorning o'g'li."
+    }
+   ],
+   "recap_uz": "Bernard va Lenina cho'ldagi qoya ustidagi Malpais qishlog'iga kelishadi. Lenina iflos ko'chalar, qari odam va bola emizayotgan onalarni ko'rib dahshatga tushadi. Maydonda ilonli raqs va bir o'smirni qamchilash marosimi bo'ladi. Keyin ularga sariq sochli, ko'k ko'zli, eskicha ingliz tilida gapiradigan yigit — Jon yaqinlashadi. Uning onasi Linda «Boshqa joy»dan kelgan Beta ekan: yigirma yil oldin bo'ronda adashgan, homilador bo'lib, sivilizatsiyaga qaytolmagan. Bernard Jonning otasi Direktor ekanini tushunadi.",
+   "note_uz": "Malpais Jahon Davlatining to'liq teskarisi: iflos, og'riqli, qari, lekin ma'noga to'la. Haksli ikkala dunyoni ham ideallashtirmaydi: qo'riqxonada ham shafqatsizlik va xurofot bor. Linda esa ikki dunyo o'rtasida qolgan fojiali qahramon: u London axloqi bilan yashagani uchun bu yerda haqoratlanadi. Jonning eskicha ingliz tili keyingi bobda o'z siriga ega bo'ladi.",
+   "part": null
+  },
+  {
+   "title": "John's Story",
+   "title_uz": "Jonning hikoyasi",
+   "paras": [
+    {
+     "en": "Later, Bernard and John walk together on the edge of the mesa, and John tells him about his childhood. His earliest memories are of his mother's warm arms and her singing, and of the men who came to visit her. One of them, Popé, brought her mescal, which made her laugh and then sleep. The other women of the pueblo hated Linda. Once they came and whipped her, and the small boy tried to stop them, and one of them hit him. Linda did not comfort him. “I'm not your mother,” she screamed. “I won't be your mother.”",
+     "uz": "Keyinroq Bernard va Jon qoyaning chetida birga yurishadi va Jon unga bolaligini aytib beradi. Uning eng ilk xotiralari onasining iliq qo'llari va qo'shig'i, uning oldiga keladigan erkaklar haqida. Ulardan biri — Pope unga meskal olib kelardi, bu esa uni kuldirar, keyin uxlatib qo'yardi. Qishloqning boshqa ayollari Lindadan nafratlanardi. Bir marta ular kelib, uni qamchilashgan, kichkina bola ularni to'xtatmoqchi bo'lgan va ulardan biri uni urgan. Linda uni yupatmagan. «Men sening onang emasman! — deb qichqirgan u. — Sening onang bo'lmayman»."
+    },
+    {
+     "en": "And yet she loved him in her way. She told him stories of the Other Place: of flying machines, of beautiful clean cities, of music that came out of boxes, of babies in bottles, of people who were always happy. John listened to these stories like fairy tales about paradise. She taught him to read, using the only book she had: a technical manual called The Chemical and Bacteriological Conditioning of the Embryo. John learned his letters from it, without understanding a single sentence.",
+     "uz": "Shunga qaramay, u uni o'zicha sevardi. U unga «Boshqa joy» haqida hikoyalar aytib berardi: uchar mashinalar, chiroyli toza shaharlar, qutilardan chiqadigan musiqa, shishalardagi chaqaloqlar, doim baxtli odamlar haqida. Jon bu hikoyalarni jannat haqidagi ertaklardek tinglardi. U unga o'qishni o'rgatdi, qo'lidagi yagona kitobdan foydalanib: «Embrionni kimyoviy va bakteriologik tarbiyalash» degan texnik qo'llanmadan. Jon harflarni undan o'rgandi, birorta jumlani tushunmagan holda."
+    },
+    {
+     "en": "Then one day, when he was about twelve, Popé brought an old book from a chest in one of the houses. It was thick and worn, and its title was The Complete Works of William Shakespeare. Linda could not read it well, but John could. He sat with it for hours. The strange old words entered him like music. For the first time he had words for the things he felt, the love, the anger, the shame. He did not understand everything, but he felt that these words were true.",
+     "uz": "Keyin bir kuni, u taxminan o'n ikki yoshda bo'lganida, Pope uylardan biridagi sandiqdan eski kitob olib keldi. U qalin va eskirgan edi, nomi «Uilyam Shekspirning to'liq asarlari» edi. Linda uni yaxshi o'qiy olmasdi, Jon esa o'qiy olardi. U soatlab u bilan o'tirdi. G'alati eski so'zlar uning ichiga musiqadek kirib bordi. U birinchi marta his qilgan narsalari — sevgi, g'azab, uyat uchun so'z topdi. U hammasini tushunmasdi, lekin bu so'zlar haqiqat ekanini his qilardi."
+    },
+    {
+     "en": "When he came home one evening and found Popé asleep in his mother's bed, the words of Hamlet burned in his head: “Remorseless, treacherous, lecherous, kindless villain!” He took a knife and struck at Popé, but the man woke up, caught his wrist and laughed at him. Then Popé let him go. John ran out into the night. He felt, he tells Bernard, that he had at last understood what Shakespeare meant, and that it was terrible to understand.",
+     "uz": "Bir oqshom uyga kelib, Popeni onasining to'shagida uxlab yotgan holda topganida, boshida Gamletning so'zlari yondi: «Shafqatsiz, xoin, shahvatparast, mehrsiz qabih!» U pichoq olib Popega zarba berdi, lekin u uyg'onib, bilagidan ushladi va ustidan kuldi. Keyin Pope uni qo'yib yubordi. Jon tunga yugurib chiqib ketdi. U o'shanda, deydi Bernardga, nihoyat Shekspir nimani nazarda tutganini tushungandek bo'lgan va tushunish dahshatli ekanini his qilgan."
+    },
+    {
+     "en": "An old man named Mitsima taught him to shape clay and make pots, and to make a bow. For a while John was almost happy. But when the other boys of his age went down into the sacred underground room to become men, John was not allowed to follow. The boys threw stones at him. He spent that night alone on the edge of the cliff, looking at the moon, and he understood for the first time three great things: Time, and Death, and God. And that he was alone, utterly alone.",
+     "uz": "Mitsima ismli chol unga loyni shakllantirib, ko'za yasashni va kamon yasashni o'rgatdi. Bir muddat Jon deyarli baxtli edi. Lekin tengdosh bolalar erkak bo'lish uchun muqaddas yerosti xonasiga tushganda, Jonga ularning ortidan borishga ruxsat berilmadi. Bolalar unga tosh otishdi. U o'sha tunni qoya chetida yolg'iz, oyga qarab o'tkazdi va birinchi marta uchta buyuk narsani tushundi: Vaqt, O'lim va Xudo. Va o'zi yolg'iz ekanini, butunlay yolg'iz ekanini."
+    },
+    {
+     "en": "Bernard listens in silence. For the first time in his life, he meets someone lonelier than himself, and he feels sympathy, and something else too: an opportunity. If he brings John and Linda back to London, the Director will be ruined, and Bernard will be saved. He tells John that he will speak to the Controller himself and ask for permission. Would John like to come to London? To see the Other Place, the world his mother told him about?",
+     "uz": "Bernard jim tinglaydi. Hayotida birinchi marta u o'zidan ham yolg'izroq odamni uchratadi va hamdardlik his qiladi, yana boshqa narsani ham: imkoniyatni. Agar u Jon va Lindani Londonga olib borsa, Direktor sharmanda bo'ladi, Bernard esa qutuladi. U Jonga Nazoratchining o'ziga murojaat qilib, ruxsat so'rashini aytadi. Jon Londonga borishni istaydimi? «Boshqa joy»ni, onasi aytib bergan dunyoni ko'rishni?"
+    },
+    {
+     "en": "John's face lights up. He thinks of Lenina, whom he saw that morning, so clean, so golden, so beautiful that she seemed to him like an angel. And he remembers the words of Miranda in The Tempest, who had grown up on a lonely island and saw other people for the first time. He repeats them with wonder: “O wonder! How many goodly creatures are there here! How beauteous mankind is! O brave new world, That has such people in't!”",
+     "uz": "Jonning yuzi yorishadi. U o'sha ertalab ko'rgan Leninani o'ylaydi: shunchalik toza, shunchalik oltin rang, shunchalik go'zalki, u unga farishtadek tuyulgan edi. Va u «Bo'ron» asaridagi, yolg'iz orolda o'sib, birinchi marta boshqa odamlarni ko'rgan Mirandaning so'zlarini eslaydi. U ularni hayrat bilan takrorlaydi: «Ey mo'jiza! Bu yerda qancha go'zal mavjudotlar bor! Insoniyat naqadar chiroyli! Ey jasur yangi dunyo, unda shunday odamlar bor!»"
+    },
+    {
+     "en": "Bernard, a little uncomfortably, suggests that John should wait until he has actually seen the new world before praising it. But John does not hear. He is already imagining a world of noble, beautiful people, a world like the stories of his childhood and the poems of his book. Meanwhile Lenina, back at the rest-house, has swallowed six tablets of soma and is lying on her bed, far away from Malpais, in a warm and dreamless holiday.",
+     "uz": "Bernard biroz noqulay bo'lib, Jon yangi dunyoni maqtashdan oldin uni haqiqatda ko'rguncha kutishi kerakligini aytadi. Lekin Jon eshitmaydi. U allaqachon olijanob, go'zal odamlar dunyosini, bolalik hikoyalari va kitobidagi she'rlarga o'xshagan dunyoni tasavvur qilmoqda. Bu orada mehmonxonaga qaytgan Lenina oltita soma tabletkasini yutib, uzoqda, Malpaisdan olisda, iliq va tushsiz ta'tilda to'shagida yotibdi."
+    }
+   ],
+   "gloss": [
+    {
+     "t": "mesa",
+     "uz": "mesa — tepasi yassi baland qoya",
+     "ex": "Bernard and John walk together on the edge of the mesa."
+    },
+    {
+     "t": "paradise",
+     "uz": "jannat",
+     "ex": "Like fairy tales about paradise."
+    },
+    {
+     "t": "manual",
+     "uz": "qo'llanma",
+     "ex": "A technical manual called The Chemical and Bacteriological Conditioning of the Embryo."
+    },
+    {
+     "t": "worn",
+     "uz": "eskirgan, titilgan",
+     "ex": "It was thick and worn."
+    },
+    {
+     "t": "villain",
+     "uz": "qabih, yovuz odam",
+     "ex": "Remorseless, treacherous, lecherous, kindless villain!"
+    },
+    {
+     "t": "sacred",
+     "uz": "muqaddas",
+     "ex": "Into the sacred underground room."
+    },
+    {
+     "t": "utterly",
+     "uz": "butunlay",
+     "ex": "And that he was alone, utterly alone."
+    },
+    {
+     "t": "beauteous",
+     "uz": "go'zal (eskicha, she'riy)",
+     "ex": "How beauteous mankind is!"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "From which book did John first learn to read?",
+     "o": [
+      "Shakespeare",
+      "A technical manual about conditioning embryos",
+      "The Bible",
+      "A children's story book"
+     ],
+     "a": 1,
+     "why_uz": "Lindadagi yagona kitob — embrionlarni tarbiyalash haqidagi texnik qo'llanma edi. Jon undan harflarni o'rgangan."
+    },
+    {
+     "q": "Why is Shakespeare so important to John?",
+     "o": [
+      "He wants to become an actor",
+      "Shakespeare gives him words for his own feelings: love, anger and shame",
+      "It was a gift from his father",
+      "It teaches him science"
+     ],
+     "a": 1,
+     "why_uz": "Shekspir orqali Jon birinchi marta his qilgan narsalari uchun so'z topadi va bu so'zlar uning dunyoqarashini shakllantiradi."
+    },
+    {
+     "q": "Where does the phrase 'O brave new world' come from?",
+     "o": [
+      "A World State slogan",
+      "Miranda's words in Shakespeare's The Tempest",
+      "Mustapha Mond's speech",
+      "A song at the Solidarity Service"
+     ],
+     "a": 1,
+     "why_uz": "Bu Shekspirning «Bo'ron» asaridagi Mirandaning so'zlari. Roman nomi ham shundan olingan."
+    }
+   ],
+   "recap_uz": "Jon Bernardga bolaligini aytib beradi: onasi Linda boshqa erkaklar bilan yurgani uchun qishloq ayollari undan nafratlangan; Linda unga «Boshqa joy» haqida ertak aytgan va texnik qo'llanmadan o'qishni o'rgatgan. O'n ikki yoshida Jon Shekspirning to'liq asarlarini topadi va u uning tiliga aylanadi. U onasining oshig'i Popeni pichoqlamoqchi bo'ladi, keyinroq qishloq bolalari uni o'z marosimlaridan haydaydi. Bernard Jon va Lindani Londonga olib ketishga qaror qiladi. Jon Leninani eslab, Mirandaning «Ey jasur yangi dunyo» so'zlarini takrorlaydi.",
+   "note_uz": "Roman nomi Shekspirdan: Miranda bu so'zlarni sodda hayrat bilan aytadi, Haksli esa ularni chuqur kinoyaga aylantiradi. Jonning qalbi ikki dunyoning aralashmasi: hindu marosimlari va Shekspir she'riyati. U ikkalasidan ham haydalgan, lekin ikkalasi ham uni chuqur tuyg'ularga o'rgatgan. Bernardning hamdardligi esa yana xudbinlik bilan aralash: Jon uning uchun qasos quroli.",
+   "part": null
+  },
+  {
+   "title": "My Father!",
+   "title_uz": "Otajon!",
+   "paras": [
+    {
+     "en": "Bernard flies to Santa Fe and telephones Mustapha Mond himself. He explains, with all the scientific language he can find, that he has discovered a case of the greatest interest: a man born of a woman, brought up among Savages, the son of a citizen of the World State. The Controller listens and, to Bernard's delight, gives permission. Bernard may bring John and Linda to London. Suddenly Bernard feels important. His fear of Iceland has disappeared.",
+     "uz": "Bernard Santa-Fega uchib borib, Mustafa Mondning o'ziga qo'ng'iroq qiladi. U topa olgan barcha ilmiy so'zlar bilan eng katta qiziqish uyg'otadigan holatni topganini tushuntiradi: ayoldan tug'ilgan, Yovvoyilar orasida o'sgan, Jahon Davlati fuqarosining o'g'li. Nazoratchi tinglaydi va Bernardning quvonchiga ruxsat beradi. Bernard Jon va Lindani Londonga olib kelishi mumkin. Birdan Bernard o'zini muhim his qiladi. Islandiya qo'rquvi yo'qolib ketgan."
+    },
+    {
+     "en": "While Bernard is away, John goes to the rest-house where Lenina is staying. The door is open. He goes in and finds her asleep on the bed, lost in a deep soma holiday. He kneels beside her. He looks at her face, her hands, her hair, and the words of Romeo come to his lips, words about the white wonder of a beloved hand. He reaches out to touch her, then stops, ashamed. He feels that touching her would be a kind of sin, like touching something holy with dirty fingers.",
+     "uz": "Bernard yo'qligida Jon Lenina turgan mehmonxonaga boradi. Eshik ochiq. U ichkariga kirib, uni chuqur soma ta'tiliga cho'mib, to'shakda uxlab yotgan holda topadi. U uning yonida tiz cho'kadi. Uning yuziga, qo'llariga, sochlariga qaraydi va lablariga Romeoning sevgilining qo'lining oppoq mo'jizasi haqidagi so'zlari keladi. U unga tegish uchun qo'l cho'zadi, keyin uyalib to'xtaydi. Unga tegish o'ziga xos gunoh, xuddi muqaddas narsaga iflos barmoqlar bilan tegish bo'ladigandek tuyuladi."
+    },
+    {
+     "en": "The sound of a helicopter makes him jump. He runs out of the house, his heart beating. Bernard has returned. A few hours later, John and Linda are flying towards London. Linda laughs and cries all the way. She is going home, back to the clean world, back to soma, back to the life she has dreamed of for twenty years. She has forgotten that she is no longer young or pretty, and that the clean world has no place for people who look like her.",
+     "uz": "Vertolyot tovushi uni cho'chitib yuboradi. U yuragi gupillab uydan yugurib chiqadi. Bernard qaytib kelgan. Bir necha soatdan keyin Jon va Linda Londonga qarab uchib ketishmoqda. Linda butun yo'l kulib-yig'laydi. U uyiga, toza dunyoga, somaga, yigirma yildan beri orzu qilgan hayotiga qaytmoqda. U endi yosh ham, chiroyli ham emasligini va toza dunyoda o'ziga o'xshagan odamlar uchun joy yo'qligini unutib qo'ygan."
+    },
+    {
+     "en": "In London, the Director has prepared a public scene. He has chosen the Fertilizing Room, full of workers, as the place to dismiss Bernard. He stands in the middle of the room and announces, in a loud voice, that Bernard Marx has betrayed the trust placed in him. By his heresies about sport and soma, by his unorthodox sex life, by his refusal to be like everyone else, he has become an enemy of Society. He will therefore be sent to Iceland.",
+     "uz": "Londonda Direktor ommaviy sahna tayyorlab qo'ygan. Bernardni ishdan bo'shatish uchun u ishchilarga to'la Urug'lantirish xonasini tanlagan. U xonaning o'rtasida turib, baland ovozda Bernard Marks unga bildirilgan ishonchga xiyonat qilganini e'lon qiladi. Sport va soma haqidagi bid'atlari, odatdan tashqari shaxsiy hayoti, hammaga o'xshashdan bosh tortishi bilan u Jamiyat dushmaniga aylangan. Shuning uchun u Islandiyaga jo'natiladi."
+    },
+    {
+     "en": "Bernard asks if he may say something in his own defence. The Director, surprised, allows it. Bernard opens the door and calls out, and Linda walks in. The workers stare at her: at her fat, aging body, her missing teeth, her shapeless clothes. A murmur of disgust goes round the room. Linda looks around, smiling coquettishly, and then she sees the Director. “Tomakin!” she cries, and runs to him with her arms open.",
+     "uz": "Bernard o'zini himoya qilish uchun bir narsa aytishga ruxsat so'raydi. Direktor hayron bo'lib, ruxsat beradi. Bernard eshikni ochib, kimnidir chaqiradi va Linda ichkariga kiradi. Ishchilar unga tikilishadi: uning semiz, qarib borayotgan tanasiga, tushib ketgan tishlariga, shaklsiz kiyimiga. Xona bo'ylab jirkanish shivir-shiviri yuradi. Linda atrofga noz bilan jilmayib qaraydi, keyin Direktorni ko'radi. «Tomakin!» — deb qichqiradi u va qo'llarini ochib unga yuguradi."
+    },
+    {
+     "en": "The Director pulls back in horror, but Linda holds on to him. Did he not recognise her, she asks. She is Linda. He left her in New Mexico, and she had his baby. The word baby falls into the silence like a bomb. Then Linda turns to the door and calls, and John comes in. He walks straight across the room, falls on his knees in front of the Director and says, in a clear voice, the most obscene word in the language of the World State: “My father!”",
+     "uz": "Direktor dahshat bilan orqaga tortiladi, lekin Linda uni mahkam ushlab oladi. Meni tanimadingmi, deb so'raydi u. U Linda. U uni Nyu-Meksikoda tashlab ketgan va u uning bolasini tuqqan. «Bola» so'zi sukunatga bombadek tushadi. Keyin Linda eshik tomon o'girilib chaqiradi va Jon kiradi. U xonani to'g'ri kesib o'tadi, Direktor oldida tiz cho'kadi va aniq ovoz bilan Jahon Davlati tilidagi eng uyatli so'zni aytadi: «Otajon!»"
+    },
+    {
+     "en": "For a moment there is absolute silence. Then somebody laughs, and the whole room explodes. The laughter is hysterical, uncontrollable; the workers bend over, holding their sides, tears running down their faces. Father, they repeat. Father! It is the funniest, dirtiest joke they have ever heard. The Director, pale and trembling, covers his ears and rushes out of the room. A few days later it is announced that he has resigned. He never enters the Hatchery again.",
+     "uz": "Bir lahza mutlaq sukunat hukm suradi. Keyin kimdir kulib yuboradi va butun xona portlab ketadi. Kulgi isterik, to'xtatib bo'lmas; ishchilar egilib, biqinlarini ushlab, ko'zlaridan yosh oqib kulishadi. «Ota», deb takrorlashadi ular. «Ota!» Bu ular eshitgan eng kulgili, eng iflos hazil. Rangi oqargan, titrayotgan Direktor quloqlarini berkitib, xonadan otilib chiqib ketadi. Bir necha kundan keyin uning iste'foga chiqqani e'lon qilinadi. U Inkubatoriyaga boshqa hech qachon qadam bosmaydi."
+    },
+    {
+     "en": "Bernard has won. He is no longer a strange little man whom everyone ignores; he is the man who discovered the Savage. Everyone in London wants to meet John, “the Savage,” the real son of a real father. Nobody wants to meet Linda. She is old and ugly, and she reminds people of things they do not want to think about. She asks only for soma, and she gets as much as she wants. She lies in bed and disappears into it, day after day.",
+     "uz": "Bernard g'alaba qozondi. U endi hamma e'tiborsiz qoldiradigan g'alati kichkina odam emas; u Yovvoyini kashf etgan odam. Londonda hamma Jon bilan, «Yovvoyi» bilan, haqiqiy otaning haqiqiy o'g'li bilan tanishmoqchi. Linda bilan esa hech kim tanishishni istamaydi. U qari va xunuk, odamlarga o'ylashni istamaydigan narsalarni eslatadi. U faqat soma so'raydi va qancha xohlasa, shuncha oladi. U to'shakda yotib, kundan-kun unda g'oyib bo'lib boradi."
+    }
+   ],
+   "gloss": [
+    {
+     "t": "permission",
+     "uz": "ruxsat",
+     "ex": "Gives permission."
+    },
+    {
+     "t": "kneel",
+     "uz": "tiz cho'kmoq",
+     "ex": "He kneels beside her."
+    },
+    {
+     "t": "sin",
+     "uz": "gunoh",
+     "ex": "Touching her would be a kind of sin."
+    },
+    {
+     "t": "heresy",
+     "uz": "bid'at, rasmiy ta'limotga zid fikr",
+     "ex": "By his heresies about sport and soma."
+    },
+    {
+     "t": "defence",
+     "uz": "himoya",
+     "ex": "Something in his own defence."
+    },
+    {
+     "t": "obscene",
+     "uz": "uyatli, odobsiz",
+     "ex": "The most obscene word in the language of the World State."
+    },
+    {
+     "t": "hysterical",
+     "uz": "isterik, o'zini tuta olmaydigan",
+     "ex": "The laughter is hysterical, uncontrollable."
+    },
+    {
+     "t": "resign",
+     "uz": "iste'foga chiqmoq",
+     "ex": "It is announced that he has resigned."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "What does John do when he finds Lenina asleep?",
+     "o": [
+      "He wakes her up",
+      "He kneels beside her and almost touches her, but stops, feeling it would be a sin",
+      "He steals her soma",
+      "He leaves immediately"
+     ],
+     "a": 1,
+     "why_uz": "U Shekspir orqali sevgini muqaddas narsa deb biladi va uxlab yotgan Leninaga tegishni gunoh deb his qiladi."
+    },
+    {
+     "q": "Why do the workers laugh when John says 'My father!'?",
+     "o": [
+      "Because John speaks with a strange accent",
+      "Because in their world 'father' is an obscene and ridiculous word",
+      "Because the Director is wearing a funny hat",
+      "Because they are taking soma"
+     ],
+     "a": 1,
+     "why_uz": "Jahon Davlatida hech kim tug'ilmaydi, shuning uchun «ota» uyatli va kulgili so'z. Direktor sharmanda bo'lib, iste'foga chiqadi."
+    },
+    {
+     "q": "How do people in London treat Linda?",
+     "o": [
+      "She becomes famous",
+      "Nobody wants to meet her, and she lives on soma",
+      "She gets her old job back",
+      "She becomes a teacher"
+     ],
+     "a": 1,
+     "why_uz": "U qari va xunuk, odamlarga yoqimsiz narsalarni eslatadi. U faqat soma so'raydi va unda «g'oyib» bo'ladi."
+    }
+   ],
+   "recap_uz": "Bernard Mustafa Monddan Jon va Lindani Londonga olib kelishga ruxsat oladi. Jon somadan uxlab yotgan Leninani ko'rib, unga tegishga jur'at qilmaydi. Londonda Direktor Bernardni hammaning oldida Islandiyaga surgun qilishni e'lon qilmoqchi bo'ladi, lekin Bernard Lindani olib kiradi. Linda Direktorni «Tomakin» deb taniydi, Jon esa uning oldida tiz cho'kib «Otajon!» deydi. Xona kulgidan portlaydi, Direktor qochib ketadi va iste'foga chiqadi. Jon mashhur bo'ladi, Linda esa somaga cho'mib, unutiladi.",
+   "note_uz": "Bu bob — romanning eng kulgili va eng achchiq sahnasi. Biz uchun eng iliq so'zlardan biri bo'lgan «ota» bu dunyoda eng uyatli so'zga aylangan. Haksli shu orqali qadriyatlar qanday ag'darilishi mumkinligini ko'rsatadi. Bernardning g'alabasi esa olijanob emas: u Jon va Lindadan qasos quroli sifatida foydalandi. Lindaning taqdiri — bu jamiyatda qari, xunuk odam uchun joy yo'qligining dalili.",
+   "part": null
+  },
+  {
+   "title": "The Savage in London",
+   "title_uz": "Yovvoyi Londonda",
+   "paras": [
+    {
+     "en": "Bernard is appointed John's official guardian, and suddenly he is the most popular man in London. Important people invite him to dinner. Beautiful women who never looked at him before now want to spend the night with him. Bernard enjoys it all enormously. He still criticizes the World State in private, but now that the World State loves him, his criticism has become a kind of decoration, a sign of how interesting he is. Helmholtz watches him and says nothing.",
+     "uz": "Bernard Jonning rasmiy vasiysi etib tayinlanadi va birdan Londondagi eng mashhur odamga aylanadi. Muhim odamlar uni tushlikka taklif qilishadi. Avval unga qaramagan go'zal ayollar endi u bilan tun o'tkazishni xohlashadi. Bernard bularning hammasidan behad zavqlanadi. U hali ham yolg'izda Jahon Davlatini tanqid qiladi, lekin endi Jahon Davlati uni sevgani uchun bu tanqid qandaydir bezakka, uning qanchalik qiziqarli ekanining belgisiga aylangan. Gelmgolts uni kuzatib, hech narsa demaydi."
+    },
+    {
+     "en": "Bernard takes John on tours of the city. They visit a factory where electrical equipment is made. The workers are Bokanovsky groups: dozens of identical little Deltas with the same dark hair and the same faces, standing at identical machines. John stares at them. He thinks of Miranda's words, which he spoke with such hope in Malpais, and now they sound like mockery: “O brave new world...” He runs outside and is sick behind a bush.",
+     "uz": "Bernard Jonni shahar bo'ylab sayohatlarga olib boradi. Ular elektr jihozlari ishlab chiqaradigan zavodga borishadi. Ishchilar Bokanovskiy guruhlari: bir xil qora sochli, bir xil yuzli o'nlab kichkina Deltalar bir xil mashinalar oldida turishibdi. Jon ularga tikiladi. U Malpaisda shunchalik umid bilan aytgan Mirandaning so'zlarini eslaydi, endi esa ular masxaradek eshitiladi: «Ey jasur yangi dunyo...» U tashqariga yugurib chiqadi va buta ortida qusib yuboradi."
+    },
+    {
+     "en": "They visit Eton, the school for upper-caste children. The children watch a film about the Savage Reservation, about Indians whipping themselves for religion, and they laugh loudly at it. John is deeply hurt. He asks the Head Master whether the students read Shakespeare. Of course not, the Head Master answers, a little shocked; old books are not allowed. In the evening Bernard writes his report to the Controller: the Savage, he notes, is strangely disturbed by civilization.",
+     "uz": "Ular yuqori kasta bolalari uchun maktab — Itonga borishadi. Bolalar Yovvoyilar qo'riqxonasi haqida, din uchun o'zini qamchilaydigan hindular haqida film tomosha qilib, baland ovozda kulishadi. Jon qattiq ranjiydi. U direktordan talabalar Shekspirni o'qiydimi, deb so'raydi. Albatta yo'q, deb javob beradi direktor biroz hayron bo'lib; eski kitoblarga ruxsat yo'q. Kechqurun Bernard Nazoratchiga hisobot yozadi: Yovvoyi, deb qayd etadi u, sivilizatsiyadan g'alati darajada bezovta."
+    },
+    {
+     "en": "Lenina is now famous too, because she was the first to see the Savage. Everyone asks her what he is like, and she smiles mysteriously. In fact, she does not know. John seems to like her, but he never touches her. He looks at her with a strange, serious tenderness that makes her nervous. She has never wanted anybody so much, and she does not understand why he does not simply take her, as any normal man would.",
+     "uz": "Lenina ham endi mashhur, chunki Yovvoyini birinchi bo'lib u ko'rgan. Hamma undan Jon qanday odam ekanini so'raydi, u esa sirli jilmayadi. Aslida u bilmaydi. Jon uni yoqtirganga o'xshaydi, lekin unga hech qachon tegmaydi. U unga Leninani asabiylashtiradigan g'alati, jiddiy mehr bilan qaraydi. U hech qachon hech kimni bunchalik qattiq xohlamagan va nega u boshqa har qanday oddiy erkak kabi uni shunchaki o'ziniki qilmasligini tushunmaydi."
+    },
+    {
+     "en": "One evening she takes him to the feelies. The film is called Three Weeks in a Helicopter. The audience holds metal knobs on the arms of their chairs, and they feel every kiss and every touch on the screen with their own skin. The story is stupid: a huge black man and a blonde Beta girl, an accident, a rescue, a lot of sex. Lenina enjoys it. John is disgusted. He feels that the film has made something dirty out of the most sacred thing in the world.",
+     "uz": "Bir oqshom u Jonni «hiskino»ga olib boradi. Film «Vertolyotda uch hafta» deb ataladi. Tomoshabinlar kreslo suyanchiqlaridagi metall tutqichlarni ushlab turishadi va ekrandagi har bir o'pich va har bir teginishni o'z terisi bilan his qilishadi. Hikoya ahmoqona: ulkan qora tanli erkak va sariq sochli Beta qiz, baxtsiz hodisa, qutqarish va ko'plab jinsiy sahnalar. Leninaga yoqadi. Jon jirkanadi. U film dunyodagi eng muqaddas narsadan iflos narsa yasaganini his qiladi."
+    },
+    {
+     "en": "In the taxicopter afterwards, Lenina waits for him to kiss her, to come home with her. Instead, John says goodnight at her door and goes away. Lenina stands alone in her room, hurt and confused. What is wrong with her? What is wrong with him? She takes soma and goes to bed. John, in his own room, opens his Shakespeare and reads Othello until late into the night, searching for words for the storm inside him.",
+     "uz": "Keyin taksikopterda Lenina uning o'pishini, uyiga birga kelishini kutadi. Buning o'rniga Jon eshigi oldida xayrli tun deb, ketib qoladi. Lenina xonasida yolg'iz, ranjigan va sarosimada turadi. Unda nima kamchilik? Unga nima bo'lgan? U soma qabul qilib, yotadi. Jon esa o'z xonasida Shekspirini ochib, ichidagi bo'ron uchun so'z izlab, kech tungacha «Otello»ni o'qiydi."
+    },
+    {
+     "en": "Bernard's success reaches its peak when he gives a party to which all the most important people in London come, even the Arch-Community-Songster of Canterbury, the highest religious leader of the land. They have all come to see the Savage. But when Bernard goes to fetch John from his room, John refuses to come out. He is sitting on his bed with his book. He does not want to be shown like an animal in a zoo, he says. The door stays locked.",
+     "uz": "Bernardning muvaffaqiyati Londondagi eng muhim odamlar, hatto mamlakatning eng oliy diniy rahbari — Kenterberining Bosh Jamoa Qo'shiqchisi ham keladigan ziyofat berganida cho'qqiga chiqadi. Ularning hammasi Yovvoyini ko'rgani kelgan. Lekin Bernard Jonni xonasidan olib chiqish uchun borganda, Jon chiqishdan bosh tortadi. U kitobini ushlab, karavotida o'tiribdi. U hayvonot bog'idagi hayvondek ko'rsatilishni istamasligini aytadi. Eshik qulflanganicha qoladi."
+    },
+    {
+     "en": "Bernard has to go back and tell his guests that the Savage will not come. Their faces change at once. They feel cheated and insulted, and they are angry with Bernard, the little man who dared to invite them for nothing. One by one they leave without saying goodbye. In a few minutes Bernard's popularity is gone. He takes soma and weeps. And Lenina, who had come to the party only to see John, goes home sad, without understanding why her heart hurts so much.",
+     "uz": "Bernard qaytib borib, mehmonlariga Yovvoyi kelmasligini aytishga majbur bo'ladi. Ularning yuzlari darhol o'zgaradi. Ular o'zlarini aldangan va haqoratlangan his qilishadi va ularni bekorga taklif qilishga jur'at etgan kichkina odam — Bernarddan jahllari chiqadi. Birin-ketin ular xayrlashmasdan ketishadi. Bir necha daqiqada Bernardning shuhrati yo'qoladi. U soma qabul qilib, yig'laydi. Ziyofatga faqat Jonni ko'rish uchun kelgan Lenina esa yuragi nega bunchalik og'riyotganini tushunmay, g'amgin holda uyiga ketadi."
+    }
+   ],
+   "gloss": [
+    {
+     "t": "guardian",
+     "uz": "vasiy, homiy",
+     "ex": "Bernard is appointed John's official guardian."
+    },
+    {
+     "t": "decoration",
+     "uz": "bezak",
+     "ex": "His criticism has become a kind of decoration."
+    },
+    {
+     "t": "mockery",
+     "uz": "masxara",
+     "ex": "Now they sound like mockery."
+    },
+    {
+     "t": "disturbed",
+     "uz": "bezovta, notinch",
+     "ex": "The Savage is strangely disturbed by civilization."
+    },
+    {
+     "t": "tenderness",
+     "uz": "mehr, nazokat",
+     "ex": "A strange, serious tenderness."
+    },
+    {
+     "t": "disgusted",
+     "uz": "jirkangan",
+     "ex": "John is disgusted."
+    },
+    {
+     "t": "sacred",
+     "uz": "muqaddas",
+     "ex": "The most sacred thing in the world."
+    },
+    {
+     "t": "cheated",
+     "uz": "aldangan",
+     "ex": "They feel cheated and insulted."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "Why is John sick after visiting the factory?",
+     "o": [
+      "He ate bad food",
+      "Seeing dozens of identical Bokanovsky workers horrifies him",
+      "He is afraid of machines",
+      "He took too much soma"
+     ],
+     "a": 1,
+     "why_uz": "Bir xil yuzli o'nlab Deltalar Mirandaning «jasur yangi dunyo» haqidagi so'zlarini masxaraga aylantiradi."
+    },
+    {
+     "q": "How does John feel about the feelie film?",
+     "o": [
+      "He loves it",
+      "He thinks it makes something sacred into something dirty",
+      "He falls asleep",
+      "He wants to watch it again"
+     ],
+     "a": 1,
+     "why_uz": "Jon uchun sevgi muqaddas, film esa uni arzon, iflos tomoshaga aylantiradi."
+    },
+    {
+     "q": "What happens at Bernard's party?",
+     "o": [
+      "John reads Shakespeare to the guests",
+      "John refuses to come out, and the angry guests leave",
+      "Mustapha Mond arrives",
+      "Lenina and John announce their love"
+     ],
+     "a": 1,
+     "why_uz": "Jon «hayvonot bog'idagi hayvon» bo'lishni istamaydi. Mehmonlar haqoratlanib ketishadi va Bernardning shuhrati bir zumda yo'qoladi."
+    }
+   ],
+   "recap_uz": "Bernard Jonning vasiysi sifatida mashhur bo'ladi va bundan zavqlanadi. U Jonni zavodga olib boradi: bir xil Delta egizaklarni ko'rib Jon qusadi va «jasur yangi dunyo» so'zlari endi unga masxaradek tuyuladi. Itonda bolalar hindular haqidagi filmga kulishadi, Shekspir esa taqiqlangan. Lenina Jonni hiskinoga olib boradi, Jon filmdan jirkanadi va Leninani eshigi oldida qoldirib ketadi. Bernardning katta ziyofatida Jon xonasidan chiqishdan bosh tortadi, mehmonlar g'azablanib ketishadi va Bernardning shuhrati tugaydi.",
+   "note_uz": "Jon uchun «yangi dunyo»ning go'zalligi tez so'nadi: u insonlarning mahsulotga, sevgining esa tomoshaga aylanganini ko'radi. Bernardning o'zgarishi achchiq: tizimni tanqid qilish uning uchun tamoyil emas, balki diqqat tortish usuli ekan. Jon va Lenina o'rtasidagi tushunmovchilik ikki dunyoning sevgi haqidagi butunlay boshqa tasavvurlaridan kelib chiqadi.",
+   "part": null
+  },
+  {
+   "title": "Impudent Strumpet",
+   "title_uz": "Uyatsiz fohisha",
+   "paras": [
+    {
+     "en": "Helmholtz Watson is in trouble too. For his students he has written a little poem about being alone: about the silence of a room at night, about the absence of people, about how even emptiness can be full of meaning. In a world where solitude is a sin, this is dangerous. His students reported him, and the authorities have warned him. Helmholtz is not afraid. He is almost happy. For the first time, he says, he has written something he really felt.",
+     "uz": "Gelmgolts Uotson ham muammoga duch kelgan. U talabalari uchun yolg'izlik haqida kichik she'r yozgan: kechasi xonaning sukunati, odamlarning yo'qligi, hatto bo'shliq ham ma'noga to'la bo'lishi mumkinligi haqida. Yolg'izlik gunoh bo'lgan dunyoda bu xavfli. Talabalari uning ustidan xabar berishgan, rahbariyat esa uni ogohlantirgan. Gelmgolts qo'rqmaydi. U deyarli baxtli. Birinchi marta, deydi u, haqiqatan his qilgan narsasini yozgan."
+    },
+    {
+     "en": "John and Helmholtz become friends at once. John reads him his own poem, and then he reads him Shakespeare. Helmholtz listens in amazement. These old words do exactly what he has always wanted to do with his own: they pierce, they burn, they stay in the mind. But when John reads Romeo and Juliet, and comes to the scene where Juliet's mother and father want to force her to marry, Helmholtz bursts out laughing. A mother and a father, fighting about who a girl should have! It is too ridiculous.",
+     "uz": "Jon va Gelmgolts darhol do'stlashib ketishadi. Jon unga o'z she'rini, keyin Shekspirni o'qib beradi. Gelmgolts hayratda tinglaydi. Bu eski so'zlar u har doim o'z so'zlari bilan qilmoqchi bo'lgan ishni aynan qiladi: ular teshib o'tadi, kuydiradi, xotirada qoladi. Lekin Jon «Romeo va Julyetta»ni o'qib, Julyettaning onasi va otasi uni majburan turmushga bermoqchi bo'lgan sahnaga yetganda, Gelmgolts qah-qah urib kulib yuboradi. Ona va ota qiz kimga tegishi kerakligi haqida janjallashmoqda! Bu juda kulgili."
+    },
+    {
+     "en": "John is deeply offended and closes the book. Helmholtz apologizes. He understands, he says, that the old writers needed pain and madness and passion to write so well. You cannot make a good drama out of happy, stable people. But what could replace mothers and fathers in a new drama? He does not know. He thinks about it for a long time. Perhaps, he says, a writer needs something to suffer from.",
+     "uz": "Jon qattiq ranjiydi va kitobni yopadi. Gelmgolts uzr so'raydi. U eski yozuvchilarga shunchalik yaxshi yozish uchun og'riq, telbalik va ehtiros kerak bo'lganini tushunishini aytadi. Baxtli, barqaror odamlardan yaxshi drama yaratib bo'lmaydi. Lekin yangi dramada ona va otaning o'rnini nima egallashi mumkin? U bilmaydi. U bu haqda uzoq o'ylaydi. Balki, deydi u, yozuvchiga azob chekishi uchun nimadir kerakdir."
+    },
+    {
+     "en": "Meanwhile Lenina cannot stop thinking about John. She feels sick and unhappy; even soma does not help for long. Fanny tells her to stop being silly and simply go to him. Lenina takes her advice. One evening she goes to John's room. He is overjoyed to see her. He kneels before her and tries to tell her, with the words of Shakespeare, how much he loves her. He wants to do something difficult for her, he says, something to prove he is worthy, like the young prince in The Tempest who carried heavy logs for the woman he loved.",
+     "uz": "Bu orada Lenina Jon haqida o'ylashdan to'xtay olmaydi. U o'zini kasal va baxtsiz his qiladi; hatto soma ham uzoq yordam bermaydi. Fanni unga ahmoqlikni bas qilib, shunchaki uning oldiga borishni aytadi. Lenina uning maslahatiga quloq soladi. Bir oqshom u Jonning xonasiga boradi. Jon uni ko'rib behad xursand bo'ladi. U uning oldida tiz cho'kib, Shekspir so'zlari bilan uni qanchalik sevishini aytishga harakat qiladi. U uning uchun qiyin bir ish qilishni, munosib ekanini isbotlash uchun nimadir qilishni istaydi, deydi u, xuddi «Bo'ron» asaridagi sevgan ayoli uchun og'ir xodalarni tashigan yosh shahzoda kabi."
+    },
+    {
+     "en": "Lenina does not understand a word. Why should anybody carry logs when there are machines? She only hears that he loves her, and that is enough. Smiling, she begins to unzip her clothes. John stares at her in horror. He steps back. She comes closer, warm and sweet-smelling, putting her arms around his neck. And something breaks inside him. He pushes her away and shouts the words of Othello: “Impudent strumpet!”",
+     "uz": "Lenina bir so'zni ham tushunmaydi. Mashinalar bor ekan, nega kimdir xoda tashishi kerak? U faqat Jon uni sevishini eshitadi va bu yetarli. Jilmayib, u kiyimining zamogini ocha boshlaydi. Jon unga dahshat bilan tikiladi. U orqaga chekinadi. Lenina yaqinroq keladi, iliq va xushbo'y, qo'llarini uning bo'yniga tashlaydi. Va uning ichida nimadir sinadi. U uni itarib yuboradi va Otelloning so'zlarini baqiradi: «Uyatsiz fohisha!»"
+    },
+    {
+     "en": "He grabs her by the shoulders and shakes her. More lines come to him, from King Lear, about animals and insects that have no shame: “The wren goes to't, and the small gilded fly / Does lecher in my sight.” His face is wild. Lenina is terrified. She has never seen such violence, never heard such words. She escapes into the bathroom and locks the door, trembling. Through the door she hears him walking up and down, talking to himself in that strange old language.",
+     "uz": "U uni yelkalaridan ushlab, silkitadi. Unga «Qirol Lir»dan uyatni bilmaydigan hayvonlar va hasharotlar haqida yana satrlar keladi: «Chumchuq ham bunga beriladi, kichkina zarhal pashsha ham ko'z oldimda shahvatga beriladi». Uning yuzi yovvoyilashgan. Lenina dahshatga tushgan. U hech qachon bunday zo'ravonlikni ko'rmagan, bunday so'zlarni eshitmagan. U hammomga qochib kirib, titragan holda eshikni qulflaydi. Eshik orqali u Jonning u yoqdan bu yoqqa yurib, o'sha g'alati eski tilda o'zi bilan gaplashayotganini eshitadi."
+    },
+    {
+     "en": "Then the telephone rings in the other room. John answers it. Lenina hears his voice change. “Yes,” he says. “Yes... What? Who's ill?” There is a long silence. “Where?” he asks, and then: “I'll come at once.” The door slams. John is gone. Lenina waits for a long time, then creeps out of the bathroom and runs away from the flat, crying. She does not know what she did wrong. She only knows that she loved him, and that he called her names she did not even understand.",
+     "uz": "Keyin narigi xonada telefon jiringlaydi. Jon javob beradi. Lenina uning ovozi o'zgarganini eshitadi. «Ha, — deydi u. — Ha... Nima? Kim kasal?» Uzoq sukunat. «Qayerda?» — deb so'raydi u, keyin: «Hozir boraman». Eshik qarsillab yopiladi. Jon ketdi. Lenina uzoq kutadi, keyin hammomdan sekin chiqib, yig'lab kvartiradan qochib ketadi. U nima xato qilganini bilmaydi. U faqat Jonni sevganini va Jon uni o'zi tushunmaydigan so'zlar bilan haqoratlaganini biladi."
+    },
+    {
+     "en": "The telephone call was from the Park Lane Hospital for the Dying. Linda, who has spent weeks in a soma dream, is near the end. The doctors are not surprised. So much soma for so long would shorten anybody's life, they say calmly; perhaps one or two months. For them it is a reasonable exchange: a short life without pain in place of a long one with it. John runs through the streets of London, and for the first time since he arrived, he is not thinking of Lenina.",
+     "uz": "Qo'ng'iroq Park-Leyndagi O'layotganlar kasalxonasidan edi. Haftalarni soma tushida o'tkazgan Linda so'nggi damlarini yashamoqda. Shifokorlar hayron emas. Shuncha uzoq vaqt shuncha ko'p soma har kimning umrini qisqartiradi, deyishadi ular xotirjam; ehtimol bir-ikki oy. Ular uchun bu oqilona almashinuv: og'riqli uzun umr o'rniga og'riqsiz qisqa umr. Jon London ko'chalari bo'ylab yuguradi va kelganidan beri birinchi marta Lenina haqida o'ylamaydi."
+    }
+   ],
+   "gloss": [
+    {
+     "t": "solitude",
+     "uz": "yolg'izlik, tanholik",
+     "ex": "In a world where solitude is a sin."
+    },
+    {
+     "t": "pierce",
+     "uz": "teshib o'tmoq",
+     "ex": "They pierce, they burn, they stay in the mind."
+    },
+    {
+     "t": "offended",
+     "uz": "ranjigan",
+     "ex": "John is deeply offended and closes the book."
+    },
+    {
+     "t": "worthy",
+     "uz": "munosib, loyiq",
+     "ex": "Something to prove he is worthy."
+    },
+    {
+     "t": "log",
+     "uz": "xoda, yog'och g'o'la",
+     "ex": "Why should anybody carry logs when there are machines?"
+    },
+    {
+     "t": "impudent",
+     "uz": "uyatsiz, surbet",
+     "ex": "Impudent strumpet!"
+    },
+    {
+     "t": "wren",
+     "uz": "chumchuqsimon kichik qush (bo'zto'rg'ay)",
+     "ex": "The wren goes to't."
+    },
+    {
+     "t": "creep",
+     "uz": "sekin, sezdirmay yurmoq",
+     "ex": "Then creeps out of the bathroom."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "Why is Helmholtz in trouble with the authorities?",
+     "o": [
+      "He refused to take soma",
+      "He wrote a poem about being alone",
+      "He went to the Reservation",
+      "He insulted the Controller"
+     ],
+     "a": 1,
+     "why_uz": "U yolg'izlik haqida she'r yozgan. Yolg'izlik gunoh bo'lgan dunyoda bu xavfli fikr."
+    },
+    {
+     "q": "Why does Helmholtz laugh at Romeo and Juliet?",
+     "o": [
+      "He thinks Romeo is ugly",
+      "The idea of a mother and father fighting over whom their daughter marries seems ridiculous to him",
+      "He doesn't understand English",
+      "He is drunk"
+     ],
+     "a": 1,
+     "why_uz": "Uning dunyosida ota-ona ham, nikoh ham yo'q, shuning uchun bu sahna unga kulgili tuyuladi."
+    },
+    {
+     "q": "Why does John push Lenina away?",
+     "o": [
+      "He does not love her",
+      "He loves her as something sacred, and her easy offer of sex shocks and enrages him",
+      "He is afraid of Mustapha Mond",
+      "Linda tells him to"
+     ],
+     "a": 1,
+     "why_uz": "Jon Shekspir orqali sevgini sinov va fidoyilik deb biladi. Leninaning oddiy taklifi uni g'azabga soladi va u «Otello» so'zlari bilan uni haqoratlaydi."
+    }
+   ],
+   "recap_uz": "Gelmgolts yolg'izlik haqida she'r yozgani uchun ogohlantiriladi. U Jon bilan do'stlashadi va Shekspirga qoyil qoladi, lekin «Romeo va Julyetta»dagi ota-ona sahnasiga kuladi. Lenina Jonni o'ylashdan to'xtay olmay, uning xonasiga boradi. Jon unga Shekspir tilida sevgisini izhor qiladi va munosib bo'lish uchun qiyin ish qilmoqchi, Lenina esa yechina boshlaydi. Jon g'azablanib, uni «Uyatsiz fohisha!» deb haqoratlaydi, Lenina hammomga yashirinadi. Shu payt telefon jiringlaydi: Linda o'layotganlar kasalxonasida, so'nggi damlarida.",
+   "note_uz": "Bu bobda ikki xil sevgi to'qnashadi: Jonning Shekspirdan olingan sevgisi kutish, sinov va pokizalikni talab qiladi, Leninaning dunyosidagi sevgi esa darhol qondiriladigan istak. Ikkalasi ham to'liq emas: Jonning sevgisi zo'ravonlikka aylanadi, Leninaniki esa chuqurlikdan mahrum. Gelmgoltsning savoli muhim: baxtli jamiyatda buyuk san'at mumkinmi?",
+   "part": null
+  },
+  {
+   "title": "The Hospital for the Dying",
+   "title_uz": "O'layotganlar kasalxonasi",
+   "paras": [
+    {
+     "en": "The Park Lane Hospital for the Dying is a sixty-story tower of pale yellow tiles. Inside, the long ward is bright and cheerful, like a hotel. Each bed has a television, always switched on, and a tap of perfume, and synthetic music plays all the time. Death here is supposed to be pleasant and modern, like everything else. The nurse is surprised to see John so upset. Visitors are rare, and they are never upset.",
+     "uz": "Park-Leyndagi O'layotganlar kasalxonasi och sariq koshinli oltmish qavatli minora. Ichkarida uzun palata mehmonxona kabi yorug' va quvnoq. Har bir karavotda doim yoqiq turadigan televizor va atir jo'mragi bor, sintetik musiqa esa to'xtovsiz yangraydi. Bu yerda o'lim ham boshqa hamma narsa kabi yoqimli va zamonaviy bo'lishi kerak. Hamshira Jonning bunchalik iztirobda ekanini ko'rib hayron bo'ladi. Bu yerga kamdan-kam odam keladi va ular hech qachon iztirob chekmaydi."
+    },
+    {
+     "en": "Linda lies in the last bed, looking at the television without seeing it. Her face, swollen and old, wears a vague, happy smile. She is somewhere far away, in a soma dream of her youth. John sits down beside her and takes her hand. He wants her to know him, to say his name, to be his mother for a moment before she goes. He remembers her singing to him as a child, her stories of the Other Place, her warm arms.",
+     "uz": "Linda eng chekkadagi karavotda yotib, televizorga ko'rmay qarab turibdi. Uning shishgan, qari yuzida noaniq, baxtli tabassum bor. U qayerdadir uzoqda, yoshligi haqidagi soma tushida. Jon uning yonida o'tirib, qo'lini ushlaydi. U onasi uni tanishini, ismini aytishini, ketishidan oldin bir lahza uning onasi bo'lishini istaydi. U bolaligida unga qo'shiq aytganini, «Boshqa joy» haqidagi hikoyalarini, iliq qo'llarini eslaydi."
+    },
+    {
+     "en": "Suddenly the ward is filled with noise. A group of identical eight-year-old boys, a Bokanovsky group of Deltas, come running in. They are here for their death-conditioning: children visit the dying often, so that they learn to see death as something normal and uninteresting. They eat chocolate éclairs. They stare at Linda. One of them asks, with his mouth full, why she is so fat and ugly. John wants to strike him.",
+     "uz": "Birdan palata shovqinga to'lib ketadi. Bir guruh bir xil sakkiz yoshli o'g'il bolalar — Deltalarning Bokanovskiy guruhi yugurib kiradi. Ular o'limga o'rgatish mashg'ulotiga kelishgan: bolalar o'layotganlar oldiga tez-tez kelishadi, toki o'limni oddiy va qiziqarsiz narsa deb ko'rishga o'rganishsin. Ular shokoladli ekler yeyishadi. Ular Lindaga tikilishadi. Ulardan biri og'zi to'la holda nega u bunchalik semiz va xunuk ekanini so'raydi. Jon uni urmoqchi bo'ladi."
+    },
+    {
+     "en": "Linda opens her eyes and looks at John. For a moment he thinks she recognises him. But she smiles and murmurs “Popé,” the name of her old lover. John grips her hand. “Don't you know me?” he cries. She struggles to breathe. Her eyes widen with fear; she is waking up from her dream into her dying. She tries to speak, but she cannot. Her face turns blue. John shouts for the nurse. By the time the nurse arrives, Linda is dead.",
+     "uz": "Linda ko'zlarini ochib, Jonga qaraydi. Bir lahza u onasi uni tanidi deb o'ylaydi. Lekin Linda jilmayib, «Pope», deb eski oshig'ining ismini shivirlaydi. Jon uning qo'lini mahkam qisadi. «Meni tanimayapsanmi?» — deb qichqiradi u. Linda nafas olish uchun kurashadi. Ko'zlari qo'rquvdan kattalashadi; u tushidan o'limiga uyg'onmoqda. U gapirmoqchi bo'ladi, lekin gapira olmaydi. Yuzi ko'karib ketadi. Jon hamshirani chaqirib baqiradi. Hamshira yetib kelganda Linda o'lgan edi."
+    },
+    {
+     "en": "John falls on his knees beside the bed and weeps, loudly, without shame. The nurse is horrified. Such a scene might destroy the children's death-conditioning! She hurries to distract them with more chocolate. The little Deltas gather round, curious. “Is she dead?” one of them asks. John stands up, pushes them away, and walks out of the ward, blind with tears, while the children stare after him with their identical faces.",
+     "uz": "Jon karavot yonida tiz cho'kib, baland ovozda, uyalmasdan yig'laydi. Hamshira dahshatga tushadi. Bunday sahna bolalarning o'limga o'rganish tarbiyasini buzib yuborishi mumkin! U ularni ko'proq shokolad bilan chalg'itishga shoshiladi. Kichkina Deltalar qiziqib, atrofga yig'ilishadi. «U o'ldimi?» — deb so'raydi ulardan biri. Jon o'rnidan turib, ularni itarib yuboradi va ko'z yoshlaridan ko'r bo'lib palatadan chiqib ketadi, bolalar esa bir xil yuzlari bilan uning ortidan tikilib qolishadi."
+    },
+    {
+     "en": "In the hall downstairs, the hospital's Delta workers are standing in a long queue. It is the end of their shift, and they are waiting for their daily ration of soma. Two hundred identical faces, two hundred identical bodies, all waiting for their happiness to be handed out in small boxes. John looks at them, and something in him explodes. He pushes to the front of the line. “Don't take that horrible stuff,” he shouts. “It's poison! It poisons your souls as well as your bodies!”",
+     "uz": "Pastdagi zalda kasalxonaning Delta ishchilari uzun navbatda turishibdi. Smenalari tugagan va ular kundalik soma ulushini kutishmoqda. Ikki yuzta bir xil yuz, ikki yuzta bir xil tana, hammasi baxtlari kichik qutichalarda tarqatilishini kutmoqda. Jon ularga qaraydi va ichida nimadir portlaydi. U navbatning boshiga itarilib o'tadi. «Bu dahshatli narsani olmanglar! — deb baqiradi u. — Bu zahar! U tanangizni ham, ruhingizni ham zaharlaydi!»"
+    },
+    {
+     "en": "The Deltas do not understand. They only see that this strange man is standing between them and their soma, and they become angry. John grabs the boxes of tablets and throws them out of the window, handful after handful. He tells them that he has come to make them free, that they should be men, not slaves. The crowd roars and rushes at him. Bernard and Helmholtz, who were told by telephone where John was, arrive at that moment. Helmholtz laughs, cries “Men at last!” and runs to fight beside his friend.",
+     "uz": "Deltalar tushunishmaydi. Ular faqat bu g'alati odam o'zlari va somalari o'rtasida turganini ko'rishadi va g'azablanishadi. Jon tabletka qutilarini ushlab, hovuch-hovuch derazadan tashqariga ota boshlaydi. U ularni ozod qilish uchun kelganini, ular qul emas, inson bo'lishlari kerakligini aytadi. Olomon o'kirib, unga yopiriladi. Jon qayerdaligini telefon orqali bilgan Bernard va Gelmgolts aynan shu paytda yetib kelishadi. Gelmgolts kulib, «Nihoyat insonlar!» deb qichqiradi va do'sti yonida kurashish uchun yuguradi."
+    },
+    {
+     "en": "Bernard hesitates, half wanting to help, half wanting to run away. Then the police arrive. They wear gas masks and spray clouds of soma vapour over the crowd. A Synthetic Music machine is switched on, and a deep, kind voice speaks from the walls: “My friends, my friends!” It tells everyone to be happy, to be good, to love one another. The Deltas begin to cry and embrace. In a few minutes the riot is over. John, Helmholtz and Bernard are arrested and taken to see the Controller.",
+     "uz": "Bernard ikkilanadi: yarim yordam bergisi, yarim qochib ketgisi keladi. Keyin politsiya keladi. Ular gaz niqoblarini kiygan va olomon ustiga soma bug'i bulutlarini purkashadi. Sintetik musiqa apparati yoqiladi va devorlardan chuqur, mehribon ovoz gapiradi: «Do'stlarim, do'stlarim!» U hammaga baxtli bo'lishni, yaxshi bo'lishni, bir-birini sevishni aytadi. Deltalar yig'lab, bir-birini quchoqlay boshlashadi. Bir necha daqiqada g'alayon tugaydi. Jon, Gelmgolts va Bernard hibsga olinib, Nazoratchining oldiga olib ketiladi."
+    }
+   ],
+   "gloss": [
+    {
+     "t": "ward",
+     "uz": "palata",
+     "ex": "The long ward is bright and cheerful."
+    },
+    {
+     "t": "vague",
+     "uz": "noaniq, xira",
+     "ex": "Her face, swollen and old, wears a vague, happy smile."
+    },
+    {
+     "t": "death-conditioning",
+     "uz": "o'limga o'rgatish tarbiyasi",
+     "ex": "They are here for their death-conditioning."
+    },
+    {
+     "t": "distract",
+     "uz": "chalg'itmoq",
+     "ex": "She hurries to distract them with more chocolate."
+    },
+    {
+     "t": "queue",
+     "uz": "navbat",
+     "ex": "Standing in a long queue."
+    },
+    {
+     "t": "ration",
+     "uz": "ulush",
+     "ex": "Waiting for their daily ration of soma."
+    },
+    {
+     "t": "riot",
+     "uz": "g'alayon",
+     "ex": "In a few minutes the riot is over."
+    },
+    {
+     "t": "vapour",
+     "uz": "bug'",
+     "ex": "Spray clouds of soma vapour over the crowd."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "Why do Delta children visit the Hospital for the Dying?",
+     "o": [
+      "To help the nurses",
+      "For death-conditioning, so that death seems normal and uninteresting to them",
+      "To visit their parents",
+      "To get soma"
+     ],
+     "a": 1,
+     "why_uz": "Bolalar o'limni oddiy va qiziqarsiz narsa deb qabul qilishlari uchun o'layotganlar oldiga olib kelinadi va shokolad bilan siylanadi."
+    },
+    {
+     "q": "What name does Linda say before she dies?",
+     "o": [
+      "John",
+      "Tomakin",
+      "Popé",
+      "Lenina"
+     ],
+     "a": 2,
+     "why_uz": "U Jonni tanimaydi va eski oshig'i Popening ismini aytadi. Bu Jon uchun qattiq zarba."
+    },
+    {
+     "q": "How do the police stop the riot?",
+     "o": [
+      "With guns",
+      "With soma vapour and a kind synthetic voice from the walls",
+      "By arresting all the Deltas",
+      "By turning off the lights"
+     ],
+     "a": 1,
+     "why_uz": "Politsiya soma bug'i va «Do'stlarim, do'stlarim!» deydigan sintetik ovoz bilan olomonni tinchlantiradi: bu jamiyatda zo'ravonlik o'rnini kimyo egallagan."
+    }
+   ],
+   "recap_uz": "O'layotganlar kasalxonasi televizor, atir va musiqa bilan to'la. Linda soma tushida yotibdi. Jon uning yonida o'tirganda, o'limga o'rganish uchun olib kelingan bir xil Delta bolalari kirib keladi. Linda Jonni tanimay, «Pope» deb shivirlaydi va vafot etadi. Jon uyalmasdan yig'laydi. Pastda soma ulushi uchun navbatda turgan Deltalarni ko'rib, Jon somani derazadan otib tashlaydi va ularni ozodlikka chaqiradi. G'alayon boshlanadi, Gelmgolts unga qo'shiladi. Politsiya soma bug'i va sintetik ovoz bilan tartibni tiklaydi, uch do'st hibsga olinadi.",
+   "note_uz": "Lindaning o'limi romanning eng og'riqli sahnasi: zamonaviy, «yoqimli» o'lim aslida eng yolg'iz o'lim bo'lib chiqadi. Jonning qo'zg'oloni fojiali, chunki u ozod qilmoqchi bo'lgan odamlar ozodlikni istamaydi. Politsiyaning «qurollari» — bug' va mehribon ovoz — Hakslining asosiy g'oyasini ko'rsatadi: eng mustahkam zulm odamlarni qo'rqitish bilan emas, ularni rozi qilish bilan ishlaydi.",
+   "part": null
+  },
+  {
+   "title": "The Controller",
+   "title_uz": "Nazoratchi",
+   "paras": [
+    {
+     "en": "The three prisoners are taken to the Controller's study. Bernard is pale and shaking. Helmholtz is calm. John walks around the room, looking at the books. Then Mustapha Mond comes in, friendly and relaxed, and shakes their hands. He turns to John first and asks, with a smile, whether the Savage is disappointed in civilization. John admits that he is. And then, to his astonishment, the Controller begins to quote Shakespeare. He has read him. He has the forbidden book in his safe.",
+     "uz": "Uch mahbus Nazoratchining kabinetiga olib kiriladi. Bernardning rangi oqargan va titraydi. Gelmgolts xotirjam. Jon kitoblarga qarab, xona bo'ylab yuradi. Keyin Mustafa Mond do'stona va bemalol kirib, ular bilan qo'l berib ko'rishadi. U avval Jonga o'girilib, jilmayib, Yovvoyi sivilizatsiyadan hafsalasi pir bo'ldimi, deb so'raydi. Jon buni tan oladi. Keyin Nazoratchi, Jonni hayratga solib, Shekspirdan iqtibos keltira boshlaydi. U uni o'qigan. Taqiqlangan kitob uning seyfida turibdi."
+    },
+    {
+     "en": "Why, John asks, is Shakespeare forbidden? Because it is old, Mond answers, and because it is beautiful. Beautiful things attract people, and people must be attracted only to new things, things that keep the factories working. Then why not write new things like Othello? Because, Mond says, nobody could understand them. Othello is about jealousy, mothers, fathers, loneliness and passion. Our world has none of these. People are happy; they get what they want; they never want what they can't get.",
+     "uz": "Nega, deb so'raydi Jon, Shekspir taqiqlangan? Chunki u eski, deb javob beradi Mond, va chunki u go'zal. Go'zal narsalar odamlarni o'ziga tortadi, odamlar esa faqat yangi narsalarga, zavodlarni ishlatib turadigan narsalarga tortilishi kerak. Unda nega «Otello»ga o'xshagan yangi asarlar yozilmaydi? Chunki, deydi Mond, ularni hech kim tushunmaydi. «Otello» rashk, onalar, otalar, yolg'izlik va ehtiros haqida. Bizning dunyoda bularning hech biri yo'q. Odamlar baxtli; ular xohlagan narsasini oladi; hech qachon ololmaydigan narsani xohlamaydi."
+    },
+    {
+     "en": "Tragedy, the Controller explains, grows only where life is unstable. One has to choose: either happiness or what people used to call high art. The World State has chosen happiness, he says, and has given up great art in exchange for the feelies and the scent organ. John says that the feelies mean nothing. Exactly, Mond agrees. They mean nothing, but they give a great deal of pleasant sensation. Stability is the primal and ultimate need. Everything else is a luxury the world cannot afford.",
+     "uz": "Tragediya, tushuntiradi Nazoratchi, faqat hayot beqaror bo'lgan joyda o'sadi. Odam tanlashi kerak: yo baxt, yo odamlar avval «yuksak san'at» deb atagan narsa. Jahon Davlati baxtni tanlagan, deydi u, va buyuk san'atdan hiskino va hid organi evaziga voz kechgan. Jon hiskino hech narsani anglatmasligini aytadi. Aynan shunday, deb rozi bo'ladi Mond. Ular hech narsani anglatmaydi, lekin juda ko'p yoqimli his beradi. Barqarorlik — eng birlamchi va eng oliy ehtiyoj. Qolgan hamma narsa dunyo ko'tara olmaydigan hashamat."
+    },
+    {
+     "en": "Mond tells them that once, long ago, he too was a young scientist with dangerous ideas. He made discoveries about physics that could have changed the world. He was given a choice: to be sent to an island, where he could continue doing real science, or to join the Controllers and serve stability. He chose to serve. Science, too, is controlled, he explains: truth is a danger to happiness. He has given up his own truth for the happiness of others.",
+     "uz": "Mond ularga bir paytlar, ancha oldin, o'zi ham xavfli g'oyalarga ega yosh olim bo'lganini aytadi. U fizikada dunyoni o'zgartirishi mumkin bo'lgan kashfiyotlar qilgan. Unga tanlov berilgan: haqiqiy ilm bilan shug'ullanishni davom ettirishi mumkin bo'lgan orolga jo'natilish yoki Nazoratchilarga qo'shilib, barqarorlikka xizmat qilish. U xizmat qilishni tanlagan. Ilm ham nazorat ostida, tushuntiradi u: haqiqat baxt uchun xavf. U boshqalarning baxti uchun o'z haqiqatidan voz kechgan."
+    },
+    {
+     "en": "The islands are where the World State sends its interesting people: those who have too much individuality to live in society. Bernard, understanding that he is being exiled, falls on his knees and begs. It was not his fault, he cries; it was the others; please, not Iceland! He has to be carried out of the room and given soma. Helmholtz watches him go with pity. When the Controller asks Helmholtz where he would like to be sent, he chooses the Falkland Islands. He wants a terrible climate, he says. He thinks he could write better with plenty of wind and storms.",
+     "uz": "Orollar — Jahon Davlati o'zining qiziqarli odamlarini, ya'ni jamiyatda yashash uchun shaxsiyati haddan tashqari kuchli bo'lganlarni jo'natadigan joy. Surgun qilinayotganini tushungan Bernard tiz cho'kib yalinadi. Men aybdor emasman, deb qichqiradi u; boshqalar aybdor; iltimos, Islandiya emas! Uni xonadan ko'tarib olib chiqib, soma berishga to'g'ri keladi. Gelmgolts uning ortidan achinib qaraydi. Nazoratchi Gelmgoltsdan qayerga jo'natilishni xohlashini so'raganda, u Folklend orollarini tanlaydi. Unga dahshatli iqlim kerak, deydi u. Ko'p shamol va bo'ronlar bilan yaxshiroq yoza olaman deb o'ylaydi."
+    },
+    {
+     "en": "Left alone with John, Mond takes out other forbidden books: the Bible, The Imitation of Christ, old works of philosophy. Why, John asks, has God been abolished? Mond answers that God is not compatible with machinery and happiness. People turn to God when they are old, lonely and afraid. In our world nobody is old or lonely or afraid, so nobody needs Him. “One believes things because one has been conditioned to believe them.” And for every grief there is soma. “Christianity without tears—that's what soma is.”",
+     "uz": "Jon bilan yolg'iz qolgach, Mond boshqa taqiqlangan kitoblarni chiqaradi: Injil, «Masihga taqlid», eski falsafa asarlari. Nega, deb so'raydi Jon, Xudo bekor qilingan? Mond Xudo mashinalar va baxt bilan mos kelmasligini aytadi. Odamlar qariganda, yolg'iz va qo'rqqanda Xudoga murojaat qiladi. Bizning dunyoda hech kim qari, yolg'iz yoki qo'rqqan emas, shuning uchun hech kimga U kerak emas. «Odam biror narsaga ishonadi, chunki unga ishonishga o'rgatilgan». Har bir qayg'u uchun esa soma bor. «Ko'z yoshsiz nasroniylik — soma aynan shu»."
+    },
+    {
+     "en": "John protests. Without suffering, he says, there is no courage, no nobility, no tragedy, no greatness. Everything here is too easy, too cheap. He does not want comfort, he says. “I want God, I want poetry, I want real danger, I want freedom,” and goodness too, and even sin. Mond looks at him calmly and tells him that what he is really asking for is the right to be unhappy. John does not step back. “I'm claiming the right to be unhappy.”",
+     "uz": "Jon e'tiroz bildiradi. Azobsiz, deydi u, jasorat ham, olijanoblik ham, tragediya ham, buyuklik ham yo'q. Bu yerda hamma narsa juda oson, juda arzon. Unga qulaylik kerak emas, deydi u. «Menga Xudo kerak, she'riyat kerak, haqiqiy xavf kerak, erkinlik kerak», yana ezgulik, hatto gunoh ham. Mond unga xotirjam qarab, aslida u baxtsiz bo'lish huquqini so'rayotganini aytadi. Jon orqaga chekinmaydi. «Men baxtsiz bo'lish huquqini talab qilaman»."
+    },
+    {
+     "en": "Mond lists what that right includes: the right to grow old and ugly; the right to suffer disease and pain; the right to have too little to eat, to be dirty, to live in constant fear of what tomorrow will bring; the right to be tortured. There is a long silence. Then John says quietly that he claims them all. Mond shrugs his shoulders and tells him he may have them. And with these words, the conversation between the two men ends. Neither has persuaded the other.",
+     "uz": "Mond bu huquq nimalarni o'z ichiga olishini sanab beradi: qarish va xunuklashish huquqi; kasallik va og'riqdan azob chekish huquqi; yeyishga juda kam narsasi bo'lish, iflos bo'lish, ertaga nima bo'lishidan doimiy qo'rquvda yashash huquqi; qiynoqqa solinish huquqi. Uzoq sukunat cho'kadi. Keyin Jon sekin hammasini talab qilishini aytadi. Mond yelkasini qisib, ularni olishi mumkinligini aytadi. Va shu so'zlar bilan ikki odam o'rtasidagi suhbat tugaydi. Hech biri ikkinchisini ishontira olmadi."
+    }
+   ],
+   "gloss": [
+    {
+     "t": "astonishment",
+     "uz": "hayrat",
+     "ex": "To his astonishment, the Controller begins to quote Shakespeare."
+    },
+    {
+     "t": "tragedy",
+     "uz": "tragediya, fojia",
+     "ex": "You can't make tragedies without social instability."
+    },
+    {
+     "t": "luxury",
+     "uz": "hashamat, ortiqcha narsa",
+     "ex": "Everything else is a luxury the world cannot afford."
+    },
+    {
+     "t": "ultimate",
+     "uz": "oliy, eng so'nggi",
+     "ex": "Stability is the primal and ultimate need."
+    },
+    {
+     "t": "exile",
+     "uz": "surgun qilmoq",
+     "ex": "Understanding that he is being exiled."
+    },
+    {
+     "t": "compatible",
+     "uz": "mos keladigan",
+     "ex": "God is not compatible with machinery and happiness."
+    },
+    {
+     "t": "conditioned",
+     "uz": "o'rgatilgan, tarbiyalangan",
+     "ex": "One believes things because one has been conditioned to believe them."
+    },
+    {
+     "t": "claim",
+     "uz": "talab qilmoq",
+     "ex": "I'm claiming the right to be unhappy."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "Why, according to Mond, is Shakespeare forbidden?",
+     "o": [
+      "Because it is badly written",
+      "Because it is old and beautiful, and nobody in this world could understand it",
+      "Because Shakespeare was a criminal",
+      "Because it is too long"
+     ],
+     "a": 1,
+     "why_uz": "Eski va go'zal narsalar odamlarni yangi mahsulotlardan chalg'itadi, «Otello»dagi tuyg'ular esa bu dunyoda tushunarsiz."
+    },
+    {
+     "q": "What choice did Mond make as a young scientist?",
+     "o": [
+      "He went to an island to continue his research",
+      "He chose to serve stability as a Controller instead of pursuing truth",
+      "He left science for art",
+      "He refused to choose"
+     ],
+     "a": 1,
+     "why_uz": "Unga orolda haqiqiy ilm bilan shug'ullanish yoki Nazoratchi bo'lish tanlovi berilgan. U barqarorlikka xizmat qilishni tanlagan."
+    },
+    {
+     "q": "What does John claim at the end of the conversation?",
+     "o": [
+      "The right to be a Controller",
+      "The right to be unhappy",
+      "The right to return to Malpais",
+      "The right to marry Lenina"
+     ],
+     "a": 1,
+     "why_uz": "Jon qulaylik o'rniga Xudo, she'riyat, xavf, erkinlik va gunohni istaydi: «Men baxtsiz bo'lish huquqini talab qilaman»."
+    }
+   ],
+   "recap_uz": "Jon, Gelmgolts va Bernard Mustafa Mondning kabinetiga olib kelinadi. Mond Shekspirni o'qiganini tan oladi va uni taqiqlash sababini tushuntiradi: baxtli, barqaror dunyoda tragediya va yuksak san'at uchun joy yo'q. U bir paytlar o'zi ham haqiqatni barqarorlik uchun qurbon qilgan olim bo'lgan. Bernard Islandiyaga surgun qilinishini eshitib, yalinadi, Gelmgolts esa bo'ronli Folklend orollarini tanlaydi. Mond va Jon Xudo, azob va erkinlik haqida bahslashadi. Jon baxtsiz bo'lish huquqini, unga qo'shilib keladigan barcha azoblar bilan birga talab qiladi.",
+   "note_uz": "Bu romanning falsafiy markazi: Mond — eng aqlli va eng xavfli qahramon, chunki uning dalillari mantiqiy. U yovuz emas: haqiqat va san'atni barqarorlik va baxt uchun ongli ravishda qurbon qilgan. Jonning javobi esa insonning erkinlik va ma'noga bo'lgan ehtiyojini ifodalaydi, hatto bu azob olib kelsa ham. Haksli kim haq ekanini aytmaydi: savol o'quvchiga qoldiriladi.",
+   "part": null
+  },
+  {
+   "title": "The Lighthouse",
+   "title_uz": "Mayoq",
+   "paras": [
+    {
+     "en": "Helmholtz and Bernard are sent away to their islands. Before they go, Bernard apologizes to John for everything, almost in tears, and Helmholtz embraces him like a brother. John asks the Controller if he may go with them. The answer is no. Mond wants to continue the experiment; he is curious to see how the Savage will live in civilization. So John decides to escape alone. He cannot bear the city any longer. He wants silence, hard work and purity.",
+     "uz": "Gelmgolts va Bernard o'z orollariga jo'natiladi. Ketishdan oldin Bernard Jondan hamma narsa uchun, deyarli yig'lab, kechirim so'raydi, Gelmgolts esa uni aka-ukadek quchoqlaydi. Jon Nazoratchidan ular bilan borishga ruxsat so'raydi. Javob — yo'q. Mond tajribani davom ettirmoqchi; Yovvoyi sivilizatsiyada qanday yashashini ko'rish uni qiziqtiradi. Shunda Jon yolg'iz qochishga qaror qiladi. U endi shaharga chiday olmaydi. Unga sukunat, og'ir mehnat va poklik kerak."
+    },
+    {
+     "en": "He finds an old, abandoned lighthouse on a hill in Surrey, between two villages, not far from London. From the top he can see the woods and the fields and, at night, the lights of the city. He buys a few simple tools, seeds and a blanket. He makes himself a bow and arrows, as Mitsima taught him, and he plans to grow his own food and live like a hermit. For a few days he is almost at peace.",
+     "uz": "U Londondan uncha uzoq bo'lmagan, Surreydagi ikki qishloq o'rtasidagi tepalikda eski, tashlandiq mayoq topadi. Uning tepasidan o'rmonlar va dalalar, kechasi esa shahar chiroqlari ko'rinadi. U bir nechta oddiy asbob, urug'lar va adyol sotib oladi. Mitsima o'rgatganidek o'ziga kamon va o'qlar yasaydi, o'z ovqatini o'stirib, zohiddek yashashni rejalashtiradi. Bir necha kun u deyarli xotirjam."
+    },
+    {
+     "en": "But the memory of Lenina will not leave him, nor the memory of his mother's death, nor the feeling that he too has been made dirty by civilization. He punishes himself, as the people of Malpais did, with fasting and with the whip, trying to drive out what he calls his sins. It is not courage now, but despair. He works in the fields until he can hardly stand. He prays to the gods of Malpais and to the God of the Bible, and he finds no answer.",
+     "uz": "Lekin Lenina xotirasi ham, onasining o'limi xotirasi ham, sivilizatsiya uni ham iflos qilgani degan tuyg'u ham uni tark etmaydi. U Malpais aholisi qilganidek, o'zini ro'za va qamchi bilan jazolaydi, gunohlarim deb ataydigan narsalarni haydab chiqarishga urinadi. Bu endi jasorat emas, umidsizlik. U zo'rg'a oyoqda turguncha dalada ishlaydi. U Malpais xudolariga ham, Injil Xudosiga ham ibodat qiladi, lekin javob topa olmaydi."
+    },
+    {
+     "en": "His peace does not last long. Some workers see him whipping himself and the story spreads. Reporters arrive, asking for interviews; John chases them away. Then a famous feely-maker, Darwin Bonaparte, hides in the woods for three days with his cameras and films everything secretly. The result is a sensational feely called The Savage of Surrey. It is seen and felt all over Western Europe. Suddenly John is the most famous man in the world.",
+     "uz": "Uning xotirjamligi uzoq davom etmaydi. Bir necha ishchi uning o'zini qamchilayotganini ko'rib qoladi va voqea tarqaladi. Muxbirlar kelib, intervyu so'rashadi; Jon ularni haydab yuboradi. Keyin mashhur hiskino ustasi Darvin Bonapart kameralari bilan uch kun o'rmonda yashirinib, hamma narsani yashirincha suratga oladi. Natijada «Surreylik Yovvoyi» degan shov-shuvli hiskino paydo bo'ladi. Uni butun G'arbiy Yevropa ko'radi va his qiladi. Birdan Jon dunyodagi eng mashhur odamga aylanadi."
+    },
+    {
+     "en": "The next afternoon the sky above the lighthouse is full of helicopters. Hundreds of people land on the hill and stand around in a circle, staring at him as if he were an animal in a zoo. They throw peanuts at him. They shout and laugh and take pictures. “We want the whip!” they begin to chant, in rhythm, like a crowd at the Solidarity Service. John stands in the middle, holding his whip, his face white with rage and despair.",
+     "uz": "Ertasi kuni tushdan keyin mayoq ustidagi osmon vertolyotlarga to'lib ketadi. Yuzlab odamlar tepalikka qo'nib, davra qurib turishadi va unga hayvonot bog'idagi hayvonga qaraganday tikilishadi. Ular unga yeryong'oq otishadi. Ular baqirib, kulib, suratga olishadi. «Qamchi istaymiz!» deb, Birdamlik marosimidagi olomon kabi bir maromda takrorlay boshlashadi. Jon qamchisini ushlab, g'azab va umidsizlikdan oqarib ketgan yuz bilan o'rtada turibdi."
+    },
+    {
+     "en": "Then a helicopter lands, and a young woman steps out and walks towards him. It is Lenina. She looks pale and unhappy. She stretches out her arms to him, and her lips move as if she is trying to say something: his name, perhaps, or that she loves him. But John sees only the woman who tempted him, the cause of his torment. He rushes at her with the whip, shouting Shakespeare's words of hate. The crowd goes wild.",
+     "uz": "Keyin bir vertolyot qo'nadi va undan bir yosh ayol tushib, unga qarab yuradi. Bu Lenina. U rangi oqargan va baxtsiz ko'rinadi. U unga qo'llarini cho'zadi va lablari nimadir aytmoqchidek qimirlaydi: balki uning ismini, balki uni sevishini. Lekin Jon faqat uni vasvasaga solgan ayolni, azobining sababchisini ko'radi. U qamchi bilan unga tashlanadi va Shekspirning nafrat so'zlarini baqiradi. Olomon jazavaga tushadi."
+    },
+    {
+     "en": "What happens next is chaos. The crowd, excited by the violence, begins to dance, to sing the Orgy-Porgy song, to throw themselves at each other. Somebody gives John soma. The rhythm, the voices, the drug carry him away, and he joins the frenzy he hates. It goes on late into the night. When the last helicopters finally leave, John lies in the grass, asleep, exhausted, surrounded by the rubbish of the crowd.",
+     "uz": "Keyin sodir bo'lgan narsa — tartibsizlik. Zo'ravonlikdan qo'zg'algan olomon raqsga tusha boshlaydi, «Orji-Porji» qo'shig'ini aytadi, bir-biriga tashlanadi. Kimdir Jonga soma beradi. Ritm, ovozlar, dori uni olib ketadi va u o'zi nafratlangan jazavaga qo'shiladi. Bu kech tungacha davom etadi. Oxirgi vertolyotlar nihoyat ketganda, Jon olomon qoldirgan axlat orasida, holdan toyib, o'tlar ustida uxlab yotadi."
+    },
+    {
+     "en": "He wakes late the next day. The sun is high. He lies still for a long time, remembering. Then he understands what he has done, and his face fills with horror and shame. The following afternoon, the curious crowds begin to arrive again. They find the door of the lighthouse open and the rooms silent. John is dead. Unable to live in the new world, and unable to return to the old one, he has taken his own life.",
+     "uz": "U ertasi kuni kech uyg'onadi. Quyosh baland. U uzoq vaqt qimirlamay yotib, eslaydi. Keyin nima qilganini tushunadi va yuzi dahshat va uyatga to'ladi. Keyingi kuni tushdan keyin qiziquvchan olomon yana kela boshlaydi. Ular mayoq eshigini ochiq va xonalarni jimjit topishadi. Jon o'lgan. Yangi dunyoda yashay olmay va eskisiga qayta olmay, u o'z joniga qasd qilgan."
+    },
+    {
+     "en": "This is how the story of the Savage ends. The World State goes on, stable and happy, its factories humming, its children sleeping and learning, its citizens taking their soma. Helmholtz is writing on his stormy island, Bernard is complaining on his. Mustapha Mond sits in his study with his forbidden books. And the reader is left with the question that John and the Controller could not answer: is a happiness without freedom, truth and pain still a human happiness?",
+     "uz": "Yovvoyining hikoyasi shunday tugaydi. Jahon Davlati barqaror va baxtli holda davom etadi: zavodlari g'uvillaydi, bolalari uxlab o'rganadi, fuqarolari soma qabul qiladi. Gelmgolts bo'ronli orolida yozmoqda, Bernard o'z orolida nolimoqda. Mustafa Mond taqiqlangan kitoblari bilan kabinetida o'tiribdi. O'quvchiga esa Jon va Nazoratchi javob bera olmagan savol qoladi: erkinlik, haqiqat va og'riqsiz baxt hali ham insoniy baxtmi?"
+    }
+   ],
+   "gloss": [
+    {
+     "t": "lighthouse",
+     "uz": "mayoq",
+     "ex": "He finds an old, abandoned lighthouse on a hill in Surrey."
+    },
+    {
+     "t": "hermit",
+     "uz": "zohid, tarkidunyochi",
+     "ex": "Live like a hermit."
+    },
+    {
+     "t": "despair",
+     "uz": "umidsizlik",
+     "ex": "It is not courage now, but despair."
+    },
+    {
+     "t": "fasting",
+     "uz": "ro'za tutish, och qolish",
+     "ex": "With fasting and with the whip."
+    },
+    {
+     "t": "sensational",
+     "uz": "shov-shuvli",
+     "ex": "A sensational feely called The Savage of Surrey."
+    },
+    {
+     "t": "chant",
+     "uz": "bir maromda takrorlamoq",
+     "ex": "They begin to chant, in rhythm."
+    },
+    {
+     "t": "torment",
+     "uz": "azob, qiynoq",
+     "ex": "The cause of his torment."
+    },
+    {
+     "t": "frenzy",
+     "uz": "jazava, telbalarcha hayajon",
+     "ex": "He joins the frenzy he hates."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "Why does John go to the lighthouse?",
+     "o": [
+      "To work as a lighthouse keeper",
+      "To escape the city and live in solitude, work and purity",
+      "Because Mond sends him there",
+      "To meet Lenina secretly"
+     ],
+     "a": 1,
+     "why_uz": "Unga orolga borishga ruxsat berilmaydi, shuning uchun u sukunat va poklik izlab yolg'iz tashlandiq mayoqqa qochadi."
+    },
+    {
+     "q": "How does the world discover John at the lighthouse?",
+     "o": [
+      "Lenina tells everyone",
+      "A feely-maker secretly films him and the film becomes a sensation",
+      "Mond announces it",
+      "Bernard writes a book"
+     ],
+     "a": 1,
+     "why_uz": "Darvin Bonapart uni yashirincha suratga oladi va «Surreylik Yovvoyi» hiskinosi uni dunyoga mashhur qiladi, olomon esa uni tomosha qilishga keladi."
+    },
+    {
+     "q": "What question does the novel leave the reader with?",
+     "o": [
+      "Who will be the next Controller?",
+      "Whether happiness without freedom, truth and pain is still human happiness",
+      "Whether Bernard will return",
+      "How soma is made"
+     ],
+     "a": 1,
+     "why_uz": "Roman javob bermaydi: Mondning barqaror baxti va Jonning erkinlik va azob talabi o'rtasidagi savol o'quvchiga qoldiriladi."
+    }
+   ],
+   "recap_uz": "Gelmgolts va Bernard orollarga jo'natiladi, Jonga esa ular bilan borishga ruxsat berilmaydi. U Surreydagi tashlandiq mayoqqa qochib, zohiddek yashamoqchi bo'ladi, lekin xotiralar va aybdorlik tuyg'usi uni qiynaydi. Hiskino ustasi uni yashirincha suratga oladi, film shov-shuv bo'ladi va olomon vertolyotlarda uni tomosha qilgani keladi. Lenina ham keladi, Jon g'azab bilan unga tashlanadi, olomon jazavaga tushadi va Jon ham unga qo'shilib ketadi. Ertasi kuni u nima qilganini tushunib, uyat va umidsizlikdan o'z joniga qasd qiladi. Jahon Davlati esa avvalgidek barqaror davom etadi.",
+   "note_uz": "Romanning oxiri juda qorong'i: Jon na yangi dunyoda, na eskisida o'ziga joy topa oladi. Haksli keyinroq (1946-yildagi so'zboshida) Jonga faqat ikki tanlov — aqldan ozgan «baxt» va ibtidoiy azob — berilganidan afsuslanganini yozgan. Bu bob hikoyadagi eng og'ir mavzularni o'z ichiga oladi: agar u sizga shaxsan og'ir bo'lsa, ishongan odamingiz bilan gaplashing. O'zbekistonda ruhiy yordam uchun «Ishonch telefoni» xizmatlari mavjud.",
+   "part": null
+  }
+ ]
+}

@@ -624,3 +624,16 @@ Egasining talablari: hammasi 100% LaTeX bo'lsin, joy keng va tartibli bo'lsin, i
   - belgilangan dialog qatoridagi ichki qo'shtirnoqlar “…” → ‘…’ ga aylanadi (kitob qoidasi). Avval ““I would prefer not to,” said he.” kabi qo'shtirnoq ikki marta chiqardi;
   - iqtibos oxirida qolgan vergul, nuqtali vergul va tire olib tashlanadi.
 - Sinov: o'quvchi va iqtibos rasmi lokal sinovda xatosiz ishladi.
+
+## 2026-12-13 — Yangi asar: Aldous Huxley, «Brave New World» (o'quv nashri) (egasi: «iloji boricha mashhur jumla va dialoglarni as-is qiling»)
+- `content/adabiyot/huxley-brave-new-world.json` qo'shildi:
+  - o'quv nashri, chunki asar O'zbekistonda 2033-yil oxirigacha himoyada (Haksli 1963-yilda vafot etgan), daraja B2–C1;
+  - romanning 18 bobi 12 bobda, 101 xatboshi, taxminan 7 950 so'z;
+  - sahnalar dialog shaklida, lekin jumlalar bizniki;
+  - har xatboshining o'zbekcha tarjimasi, har bobda lug'at, 3 ta savol, qisqacha mazmun va tahlil.
+- **Asl iqtiboslar:** Hakslining 13 ta eng mashhur qisqa jumlasi aynan keltirilgan, ro'yxati `edition_uz`da. Yana bir nechta qisqa ibora bor, ularning eng uzuni 11 so'z.
+  - Uzun dialoglar aynan ko'chirilmadi: tekshiruvda 15 so'zdan uzun chiqib qolgan 3 ta jumla o'z so'zlarimiz bilan qayta yozildi.
+  - Jonning Shekspir satrlari (jamoat mulki) to'liq berilgan: «O brave new world…», «Remorseless, treacherous…», «Impudent strumpet!», «The wren goes to't…».
+- Meta: 8 ta qahramon, 6 ta mavzu, ogohlantirish (soma, bolalarga elektr toki, o'zini jazolash, onaning o'limi, yakunda o'z joniga qasd). Oxirgi bobda bu voqea usul tafsilotlarisiz beriladi.
+- Muqova: egasi yuborgan rasm, `huxley-brave-new-world.v1.jpg` / `.webp`, o'lchami 600×847.
+- Sinov: o'quvchi va iqtibos rasmi lokal sinovda xatosiz ishladi.
