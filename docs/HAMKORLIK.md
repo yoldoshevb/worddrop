@@ -667,7 +667,8 @@ Egasining talablari: hammasi 100% LaTeX bo'lsin, joy keng va tartibli bo'lsin, i
   - Bosh harfli atamalar katta-kichik harfga qarab tekshiriladi: `Times` «three times»ga mos kelmaydi.
 - Kesh: `tr.v` hash'ga `/gN` qo'shimchasi bo'lib qo'shiladi. Qo'llanma yangilansa (v oshirilsa), o'sha asarning eski avtomatik tarjimalari qayta tarjima qilinadi. `tr`siz asarlarning keshi o'zgarmaydi.
 - «1984» uchun qo'llanma yozildi:
-  - 93 atama, 1-bobdagi qo'lda tarjimaga mos;
+  - 98 atama (v2: Uinston, Smit, asboblar qo'shildi), 1-bobdagi qo'lda tarjimaga mos;
   - 24 mashhur jumla;
   - 8 bob uchun izoh: KITOB, qamoq, so'roq, Ilova va boshqalar.
 - «1984» meta'sida «Birinchi havo bazasi» «Birinchi Aerodrom» deb tuzatildi (1-bob tarjimasiga moslab).
+- `lit-tr` (v8): avtomatik tarjimadagi ‘ ’ ʻ ʼ belgilari oddiy apostrofga almashtiriladi. Jonli sinovda (3.2-bob) dialoglar «» ichida chiqdi; topilgan kamchiliklar (Winston, needle) qo'llanmaning v2 versiyasida tuzatildi.

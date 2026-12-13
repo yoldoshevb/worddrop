@@ -100,7 +100,7 @@
   ]
  },
  "tr": {
-  "v": 1,
+  "v": 2,
   "style": "- Write natural literary Uzbek (Latin), not word-for-word. Keep every sentence and detail; never summarize or skip.\n- Dialogue: English 'single quotes' become Uzbek «guillemets». Speech tags inside: «Gap, — dedi u, — davomi.»\n- Address: Winston and Julia say \"sen\" to each other. O'Brien says \"sen\" to Winston; Winston says \"siz\" to O'Brien. Strangers, officials and proles use \"siz\". Parsons, Syme: \"sen\" with Winston.\n- Proles speak broken Cockney ('ere, 'e, ain't, 'opeless): render as simple colloquial Uzbek (so'zlashuv uslubi), not standard.\n- Text in CAPITALS (slogans, diary, headlines) stays in CAPITALS in Uzbek.\n- Words in single quotes for Newspeak (e.g. 'doublethink') keep the Uzbek Newspeak term in «».\n- Song lines (\"Oranges and lemons…\", \"Under the spreading chestnut tree…\") and the Newspeak/Times telegraphic messages (\"times 17.3.84 bb speech malreported…\"): keep them in English exactly, then add the Uzbek meaning in brackets [ ... ].\n- Use dash — for dashes. Use ' for o', g' and tutuq belgisi; never Cyrillic letters.\n- Units: keep metres, kilometres, grammes as they are (metr, gramm); \"pint\" = pinta, \"litre\" = litr.",
   "terms": [
    [
@@ -400,6 +400,14 @@
     "O'zlikni yo'q qilish"
    ],
    [
+    "Winston",
+    "Uinston"
+   ],
+   [
+    "Smith",
+    "Smit"
+   ],
+   [
     "Goldstein",
     "Goldsteyn"
    ],
@@ -466,6 +474,18 @@
    [
     "comrade",
     "o'rtoq"
+   ],
+   [
+    "needle",
+    "ko'rsatkich mili (strelka)"
+   ],
+   [
+    "dial",
+    "shkala"
+   ],
+   [
+    "lever",
+    "dasta (richag)"
    ],
    [
     "overalls",

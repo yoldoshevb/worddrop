@@ -44,7 +44,8 @@ async function translate(work: string, author: string, items: { i: number; en: s
       const raw = String(d?.choices?.[0]?.message?.content ?? "").replace(/```json|```/g, "");
       let j: any; try { j = JSON.parse(raw); } catch { const a = raw.indexOf("{"), b = raw.lastIndexOf("}"); try { j = JSON.parse(raw.slice(a, b + 1)); } catch { continue; } }
       const out: Record<number, string> = {};
-      for (const t of (j?.t || [])) if (typeof t?.uz === "string" && t.uz.trim()) out[Number(t.i)] = t.uz.trim();
+      // o', g' va tutuq belgisi — doim oddiy apostrof (modellar ‘ ’ ʻ ʼ qo'yib yuboradi).
+      for (const t of (j?.t || [])) if (typeof t?.uz === "string" && t.uz.trim()) out[Number(t.i)] = t.uz.trim().replace(/[‘’ʻʼ`]/g, "'");
       if (Object.keys(out).length) return out;
     } catch { /* keyingi model */ }
   }
