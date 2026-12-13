@@ -1,7 +1,8 @@
 /* =====================================================================
-   Iqtibos rasmi (v3) — «Adabiyot» o'quvchisida belgilangan matndan rasm.
+   Iqtibos rasmi (v4) — «Adabiyot» o'quvchisida belgilangan matndan rasm.
    v2: kitob sahifasi 3D (egilgan varaq, muqova orasidagi soya, yorug'lik),
    marker va qalam belgilari qo'lda chizilgandek — notekis, qiyshiq, bosimi o'zgaruvchan.
+   v4: yarim belgilangan ichki qo'shtirnoqlar olib tashlanadi.
    v3: sahifa raqami haqiqiy: bob sahifalarga bo'linadi, tanlangan joy tushgan sahifa va uning raqami chiqadi.
    ---------------------------------------------------------------------
    WDQuote.open(Q) — Q: {text, author, title, retold, chap:{n,title},
@@ -48,7 +49,11 @@ const F={
 function seeded(str){ let h=1779033703^str.length; for(let i=0;i<str.length;i++){ h=Math.imul(h^str.charCodeAt(i),3432918353); h=h<<13|h>>>19; }
   return ()=>{ h=Math.imul(h^h>>>16,2246822507); h=Math.imul(h^h>>>13,3266489909); return ((h^=h>>>16)>>>0)/4294967296; }; }
 function clean(t){ return String(t||'').replace(/\s+/g,' ').trim(); }
-function stripQ(t){ t=clean(t); const m=t.match(/^["“”'‘’]+(.*?)["“”'‘’]+$/); return m&&m[1].length>3?m[1]:t; }
+function stripQ(t){ t=clean(t); const m=t.match(/^["“”'‘’]+(.*?)["“”'‘’]+$/); if(m&&m[1].length>3) t=m[1];
+  // yarmi belgilangan ichki iqtibos: ochilib yopilmagan qo'shtirnoqlarni olib tashlaymiz
+  if((t.match(/“/g)||[]).length!==(t.match(/”/g)||[]).length) t=t.replace(/[“”]/g,'');
+  if(((t.match(/"/g)||[]).length)%2) t=t.replace(/"/g,'');
+  return clean(t); }
 function wordsOf(t){ return clean(t).split(' ').filter(Boolean).length; }
 // matn → so'zlar (belgilangan qism, xatboshi boshi bilan)
 function toks(text,o){ o=o||{}; return clean(text).split(' ').filter(Boolean).map((w,i)=>({w,sel:!!o.sel,ps:i===0&&!!o.ps,ind:i===0&&!!o.ind})); }

@@ -589,3 +589,23 @@ Egasining talablari: hammasi 100% LaTeX bo'lsin, joy keng va tartibli bo'lsin, i
 - 1-bob bepul, `sort` = 11.
 - `lit-sync` orqali bazaga yozildi.
 - Sinov: o'quvchi va iqtibos rasmi lokal sinovda ochildi, xato chiqmadi.
+
+## 2026-12-13 — Yangi asar: Albert Camus, «The Plague» (o'quv nashri) + iqtibos rasmi v4 (egasi: «The Plague'ni to'liq yozing, bir nechta haqiqiy mashhur jumlalar bilan»)
+- `content/adabiyot/camus-the-plague.json` qo'shildi:
+  - o'quv nashri (`edition: study`), daraja B2–C1;
+  - romanning 5 qismi 10 bobda, 81 xatboshi, taxminan 7 650 so'z;
+  - xronika ohangida to'liq qayta hikoya, har xatboshining o'zbekcha tarjimasi;
+  - har bobda 8 ta lug'at so'zi, 3 ta savol, qisqacha mazmun va tahlil.
+- **9 ta haqiqiy iqtibos** (Stuart Gilbert tarjimasi, 1948), har biri 13 so'zdan oshmaydi va qo'shtirnoq ichida:
+  - Paneluning «Calamity has come on you…» jumlasi;
+  - Granning «One fine morning in the month of May»;
+  - Riyoning «common decency» haqidagi jumlasi;
+  - Rambertning «shameful to be happy by oneself»;
+  - Taruning «each of us has the plague within him» va «Can one be a saint without God?»;
+  - Riyoning «What interests me is being a man.»;
+  - yakundagi «more things to admire…» va «the plague bacillus never dies…».
+- Bu iqtiboslar nashr izohida ko'rsatilgan. Oxirgi bobning yakuniy xatboshilari asl matndan uzoqlashtirib, o'z so'zlarimiz bilan yozildi.
+- Meta: 8 ta qahramon, 6 ta mavzu, ogohlantirish (epidemiya, bolaning o'limi, o'z joniga qasdga urinish, qatl).
+- Muqova: egasi yuborgan rasm (Vintage International), `camus-the-plague.v1.jpg` / `.webp`, o'lchami 600×931.
+- **Iqtibos rasmi v4** (`quote.v3.js` → `quote.v4.js`, `lit.v118.js` → `lit.v119.js`): tanlovda ichki iqtibosning faqat bir qo'shtirnog'i qolsa, juft bo'lmagan qo'shtirnoq olib tashlanadi. Avval rasmda yopilmagan qo'shtirnoq chiqib qolardi.
+- Sinov: o'quvchi va iqtibos rasmi lokal sinovda xatosiz ishladi.

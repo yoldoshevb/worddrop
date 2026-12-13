@@ -1,5 +1,5 @@
 /* =====================================================================
-   WordDrop v118 — «Adabiyot» rejimi (v118: iqtibos rasmida haqiqiy sahifa raqami — quote.v3.js; v117: iqtibos rasmi quote.v2.js — 3D kitob sahifasi, qo'lda chizilgan belgilar; v116: matnni belgilab iqtibos rasmi — quote.v1.js; v115: shriftlar, ko'z himoyasi, ovozli o'qish, fokus)
+   WordDrop v119 — «Adabiyot» rejimi (v119: quote.v4.js; v118: iqtibos rasmida haqiqiy sahifa raqami — quote.v3.js; v117: iqtibos rasmi quote.v2.js — 3D kitob sahifasi, qo'lda chizilgan belgilar; v116: matnni belgilab iqtibos rasmi — quote.v1.js; v115: shriftlar, ko'z himoyasi, ovozli o'qish, fokus)
    ---------------------------------------------------------------------
    Alohida fayl: ilova uni faqat Adabiyot ochilganda yuklaydi.
    Ma'lumot: Supabase wd_lit_works (katalog + mundarija) va
@@ -380,7 +380,7 @@ async function renderRead(id,idx){
 let qSel=null, qPill=null, qT=0, qP=null;
 function selText(){ try{ const s=getSelection(); return s&&!s.isCollapsed&&s.toString().trim().length>1; }catch(e){ return false; } }
 function loadQuote(){ if(window.WDQuote) return Promise.resolve(); if(qP) return qP;
-  qP=new Promise((res,rej)=>{ const s=document.createElement('script'); s.src='quote.v3.js'; s.async=true; s.onload=()=>res(); s.onerror=()=>{ qP=null; rej(); }; document.head.appendChild(s); }); return qP; }
+  qP=new Promise((res,rej)=>{ const s=document.createElement('script'); s.src='quote.v4.js'; s.async=true; s.onload=()=>res(); s.onerror=()=>{ qP=null; rej(); }; document.head.appendChild(s); }); return qP; }
 // tanlov chegarasini (tugun, belgi) → xatboshi raqami va inglizcha matndagi o'rni
 function selPoint(node,off,end){ const el=node.nodeType===1?node:node.parentElement; const box=el&&el.closest('.lr-p'); if(!box) return null;
   const i=+box.dataset.i, en=$(box,'.lr-en'); if(!en) return null;

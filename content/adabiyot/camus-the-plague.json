@@ -1,0 +1,1280 @@
+{
+ "id": "camus-the-plague",
+ "title": "The Plague",
+ "author": "Albert Camus",
+ "year": 1947,
+ "orig_lang": "fr",
+ "edition": "study",
+ "level": "B2–C1",
+ "genres": [
+  "Roman",
+  "Ekzistensializm",
+  "Klassika"
+ ],
+ "sort": 11,
+ "free_chapters": 1,
+ "published": true,
+ "cover": {
+  "bg": "#221E1F",
+  "ink": "#FFFFFF",
+  "accent": "#FFFFFF",
+  "motif": "none",
+  "img": "/lit-covers/camus-the-plague.v1.webp"
+ },
+ "meta": {
+  "title_uz": "Vabo",
+  "orig_title": "La Peste",
+  "blurb_uz": "1940-yillar, Jazoirdagi Oran shahri. Bir kuni ertalab doktor Riyo zinada o'lik kalamushni ko'radi, bir necha kundan keyin esa odamlar o'la boshlaydi. Shahar yopiladi va o'n oy davomida tashqi dunyodan uzilib qoladi. Shifokor, jurnalist, ruhoniy, kamtar xodim, sirli kuzatuvchi va qochoq jinoyatchi — har biri vaboga o'zicha javob beradi: qochish, ibodat, foyda yoki oddiy halollik bilan kurash.",
+  "why_uz": "XX asrning eng muhim romanlaridan biri, COVID-19 pandemiyasi davrida butun dunyoda qayta o'qilgan. U falokat oldida inson qanday yashashi, kurashishi va bir-biriga yordam berishi haqida. Qahramonlik emas, halollik haqida. B2–C1 o'quvchi uchun boy, aniq ingliz tili: tibbiyot, jamiyat va axloq lug'ati.",
+  "author_uz": "Alber Kamyu (1913–1960) — Jazoirda tug'ilgan fransuz yozuvchisi va faylasufi, «Begona», «Sizif afsonasi» va «Qulash» muallifi. 1957-yilda Nobel mukofotini olgan. «Vabo»ni (1947) Ikkinchi jahon urushi va fashistlar ishg'oli yillarida yozgan; ko'plab o'quvchilar unda vaboni zulm va ishg'ol ramzi sifatida ham o'qiydi. Urush yillarida Kamyu Qarshilik harakatining «Combat» gazetasida ishlagan.",
+  "edition_uz": "Bu — WordDrop o'quv nashri. «Vabo» hali mualliflik huquqi bilan himoyalangan (O'zbekistonda 2030-yil oxirigacha), shuning uchun bu yerda Kamyuning asl matni emas, balki WordDrop jamoasi yozgan to'liq qayta hikoya berilgan: romanning besh qismi o'n bobda, xronika ohangida, ingliz tilida, har bir xatboshining o'zbekcha tarjimasi, lug'at, savollar va tahlil bilan. Voqealar, qahramonlar va g'oyalar asl romanga sodiq, jumlalar bizniki. Romandagi to'qqizta eng mashhur jumla juda qisqa iqtibos sifatida qo'shtirnoq ichida aynan keltirilgan (Stuart Gilbert ning inglizcha tarjimasi, 1948). Asl kitobni kitob do'konidan yoki kutubxonadan o'qishingiz mumkin. Muqova rasmi — Vintage International nashri dizayni.",
+  "source_uz": "WordDrop o'quv nashri; asl asar: Albert Camus, La Peste (Gallimard, 1947); iqtiboslar — Stuart Gilbert tarjimasi, The Plague (1948).",
+  "warn_uz": "Romanda epidemiya, ko'plab o'limlar va kasallik belgilari batafsil tasvirlangan, jumladan bir bolaning og'ir o'limi. Bir qahramonning o'z joniga qasd qilishga urinishi, o'lim jazosi va qatl, ommaviy dafn haqida ham so'z boradi. Agar bu mavzular sizga shaxsan og'ir bo'lsa, ishongan odamingiz yoki mutaxassis bilan gaplashing.",
+  "characters": [
+   {
+    "name": "Dr Bernard Rieux",
+    "uz": "Doktor Bernar Riyo — Oran shifokori, vaboga qarshi kurashning markazi va oxirida oshkor bo'ladigan hikoyachi"
+   },
+   {
+    "name": "Jean Tarrou",
+    "uz": "Jan Taru — sirli kuzatuvchi, daftar yuritadi, ko'ngillilar guruhlarini tuzadi; «Xudosiz avliyo» bo'lishni istaydi"
+   },
+   {
+    "name": "Raymond Rambert",
+    "uz": "Raymon Rambert — parijlik jurnalist, avval sevgilisi oldiga qochmoqchi bo'ladi, keyin qolib kurashga qo'shiladi"
+   },
+   {
+    "name": "Joseph Grand",
+    "uz": "Jozef Gran — hokimiyatning kamtar xodimi, guruhlar kotibi, mukammal birinchi jumla yozishga urinadi"
+   },
+   {
+    "name": "Father Paneloux",
+    "uz": "Ota Panelu — iyezuit ruhoniy, avval vaboni jazo deb ataydi, bolaning o'limidan keyin e'tiqodi og'ir sinovdan o'tadi"
+   },
+   {
+    "name": "Cottard",
+    "uz": "Kotar — politsiyadan qo'rqadigan, vabo davrida qora bozorda boyib, baxtli yashaydigan odam"
+   },
+   {
+    "name": "Dr Castel",
+    "uz": "Doktor Kastel — keksa shifokor, birinchi bo'lib «vabo» deydi va mahalliy zardob tayyorlaydi"
+   },
+   {
+    "name": "Monsieur Othon",
+    "uz": "Janob Oton — qattiqqo'l sudya; o'g'lining o'limidan keyin karantin lagerida ko'ngilli bo'ladi"
+   }
+  ],
+  "themes": [
+   {
+    "t": "Solidarity",
+    "uz": "Birdamlik — falokat oldida odamlar faqat birga kurashib omon qoladi"
+   },
+   {
+    "t": "Common decency",
+    "uz": "Oddiy halollik — qahramonlik emas, o'z ishini qilish"
+   },
+   {
+    "t": "Exile and separation",
+    "uz": "Surgun va ayriliq — o'z uyida mahbus bo'lish, sevganlardan uzilish"
+   },
+   {
+    "t": "Suffering of the innocent",
+    "uz": "Aybsizning azobi — bolaning o'limi «jazo» g'oyasini rad etadi"
+   },
+   {
+    "t": "Faith and doubt",
+    "uz": "E'tiqod va shubha — Panelu va Riyo bahsi"
+   },
+   {
+    "t": "The plague within",
+    "uz": "Ichimizdagi vabo — zo'ravonlik va befarqlik har birimizda bor, undan doim ehtiyot bo'lish kerak"
+   }
+  ]
+ },
+ "chapters": [
+  {
+   "part": "1",
+   "title": "The Rats",
+   "title_uz": "Kalamushlar",
+   "paras": [
+    {
+     "en": "The strange events described in this chronicle took place in the 1940s in Oran, a large French port on the coast of Algeria. At first sight Oran is an ordinary town, even an ugly one. It has no trees worth mentioning, no pigeons, no gardens where the seasons can be seen. Spring arrives in the market in baskets of flowers brought from the countryside; summer burns the houses until the walls turn grey; winter is mild and muddy. The town turns its back to the sea, which is beautiful, as if it had decided that beauty was not its business.",
+     "uz": "Bu xronikada tasvirlangan g'alati voqealar 1940-yillarda Jazoir sohilidagi katta fransuz porti — Oranda sodir bo'lgan. Bir qarashda Oran oddiy, hatto xunuk shahar. Unda tilga olishga arziydigan daraxtlar ham, kaptarlar ham, fasllar almashinuvini ko'rish mumkin bo'lgan bog'lar ham yo'q. Bahor bozorga qishloqdan savatlarda keltirilgan gullar bilan keladi; yoz uylarni kuydirib, devorlarini kulrang qilib yuboradi; qish esa yumshoq va loy bo'ladi. Shahar go'zal dengizga orqasini o'girib turadi, go'yo go'zallik uning ishi emas deb qaror qilganday."
+    },
+    {
+     "en": "The people of Oran work hard, mainly in order to get rich. They are interested above all in commerce, and their pleasures are simple: cinema, sea bathing at the weekend, card games in the cafés. They love quickly and without much thought, and when someone falls ill, the town offers him little comfort, because everyone is busy. Nothing in this place prepares a person for tragedy. That is perhaps why the events of that spring seemed so unbelievable at first. People who are used to habits do not easily believe in disasters.",
+     "uz": "Oran aholisi ko'p ishlaydi, asosan boyish uchun. Ularni eng avvalo savdo qiziqtiradi, ermaklari esa oddiy: kino, dam olish kunlari dengizda cho'milish, kafelarda karta o'yini. Ular tez va ko'p o'ylamay sevishadi, kimdir kasal bo'lib qolsa, shahar unga kam tasalli beradi, chunki hamma band. Bu joydagi hech narsa odamni fojiaga tayyorlamaydi. Ehtimol, shuning uchun o'sha bahor voqealari avvaliga shunchalik aql bovar qilmas tuyulgandir. Odatlarga o'rgangan odamlar falokatlarga oson ishonmaydi."
+    },
+    {
+     "en": "On the morning of the sixteenth of April, Dr Bernard Rieux came out of his surgery and stepped on a dead rat in the middle of the landing. He pushed it aside without thinking, but once in the street he realised that a rat had no business being there, and he went back to tell the concierge. Old Monsieur Michel was offended. There were no rats in the building, he said firmly; somebody must have brought it in as a joke. That evening Rieux found another rat on the stairs. It came out of the shadows, staggered, spun round, and fell dead with blood on its mouth.",
+     "uz": "O'n oltinchi aprel kuni ertalab doktor Bernar Riyo qabulxonasidan chiqib, zina maydonchasining o'rtasida o'lik kalamushni bosib oldi. U o'ylamasdan uni chetga surib qo'ydi, lekin ko'chaga chiqqach, kalamushning u yerda bo'lishi g'alati ekanini tushundi va qorovulga aytish uchun qaytib kirdi. Keksa janob Mishel ranjidi. Binoda kalamush yo'q, dedi u qat'iy; kimdir uni hazil uchun olib kirgan bo'lsa kerak. O'sha kuni kechqurun Riyo zinada yana bir kalamushni ko'rdi. U soyadan chiqib, gandiraklab, aylanib, og'zidan qon oqqan holda o'lib qoldi."
+    },
+    {
+     "en": "Rieux had other worries that day. His wife had been ill for a year, and the next morning she was leaving for a sanatorium in the mountains. He took her to the station, settled her in the sleeping car and promised that everything would be better when she came back. They were both a little embarrassed, as people are when they want to say important things and do not know how. The train left. On the platform Rieux met the magistrate Monsieur Othon, a stiff man who was waiting for his family, and who remarked that the rats were becoming a public problem.",
+     "uz": "O'sha kuni Riyoning boshqa tashvishlari ham bor edi. Xotini bir yildan beri kasal edi va ertasi ertalab tog'dagi sanatoriyga jo'nab ketayotgan edi. Riyo uni vokzalga olib bordi, yotoqli vagonga joylashtirdi va qaytib kelganida hammasi yaxshi bo'lishini va'da qildi. Muhim gaplarni aytmoqchi bo'lib, qanday aytishni bilmaydigan odamlardek ikkalasi ham biroz xijolat edi. Poyezd jo'nadi. Perronda Riyo oilasini kutayotgan qattiqqo'l odam, sudya janob Otonni uchratdi, u kalamushlar endi jamoat muammosiga aylanayotganini aytdi."
+    },
+    {
+     "en": "He was right. In the days that followed, the rats came out of the cellars and drains in their thousands to die in the open air. They were found in the streets, in offices, under the tables of cafés. Each morning the town's workers collected them by the hundred and burned them. The newspapers asked angry questions. The authorities promised action. People began to feel uneasy, as if the ground beneath their feet were not as solid as they had thought. Then, almost as suddenly as it had begun, the invasion stopped, and the town breathed again.",
+     "uz": "U haq edi. Keyingi kunlarda kalamushlar minglab yerto'la va oqovalardan ochiq havoda o'lish uchun chiqib kela boshladi. Ularni ko'chalarda, idoralarda, kafe stollari ostida topishardi. Har ertalab shahar ishchilari ularni yuzlab yig'ib, yoqishardi. Gazetalar g'azabli savollar berdi. Hokimiyat chora ko'rishga va'da berdi. Odamlar oyoqlari ostidagi yer o'ylaganlaridek mustahkam emasday bezovtalana boshladi. Keyin, boshlanganidek to'satdan, bu bosqin to'xtadi va shahar yana nafas oldi."
+    },
+    {
+     "en": "But on that same day Monsieur Michel fell ill. Rieux found him with a high fever, a painful swelling in his neck and under his arms, and dark patches on his skin. The old concierge kept saying that it was the rats' fault, and then, more quietly, that he was tired. Rieux treated him as well as he could, but the fever rose, and the swellings grew hard and burning. In the ambulance that took him to hospital, Michel twisted on his stretcher and cried out. He died before arriving, his face turned towards the doctor.",
+     "uz": "Lekin aynan o'sha kuni janob Mishel kasal bo'lib qoldi. Riyo uni yuqori isitma, bo'ynida va qo'ltig'ida og'riqli shish va terisida qora dog'lar bilan topdi. Keksa qorovul hadeb bunga kalamushlar aybdor, derdi, keyin esa sekinroq, charchaganini aytardi. Riyo uni qo'lidan kelgancha davoladi, lekin isitma ko'tarilib bordi, shishlar esa qotib, yonib turardi. Uni kasalxonaga olib ketayotgan tez yordam mashinasida Mishel zambilda to'lg'onib, qichqirdi. U yetib bormasdan, yuzini shifokorga qaratgan holda vafot etdi."
+    },
+    {
+     "en": "Here the narrator must introduce some of the people who will appear in this chronicle. There was Raymond Rambert, a young journalist from Paris, who had come to write about the living conditions of the Arab population and who asked Rieux for information. There was Jean Tarrou, a calm, broad-shouldered man staying at a hotel, who liked dancers and Spanish music, and who filled a notebook with strange, precise observations: for example, about an old man who called the street cats to his balcony every day and then spat on them.",
+     "uz": "Bu yerda hikoyachi xronikada ishtirok etadigan ba'zi odamlarni tanishtirishi kerak. Parijdan kelgan yosh jurnalist Raymon Rambert bor edi, u arab aholisining turmush sharoiti haqida yozish uchun kelgan va Riyodan ma'lumot so'ragan. Mehmonxonada yashaydigan, xotirjam, keng yelkali Jan Taru bor edi, u raqqosalar va ispan musiqasini yoqtirar, daftarini g'alati va aniq kuzatuvlar bilan to'ldirardi: masalan, har kuni ko'cha mushuklarini balkoniga chaqirib, keyin ularga tupuradigan bir chol haqida."
+    },
+    {
+     "en": "And there was Joseph Grand, a thin, modest clerk at the town hall, who earned very little and never complained. One evening Grand ran to fetch the doctor: his neighbour, a man named Cottard, had tried to take his own life, and Grand had found him just in time. Cottard survived. He refused to explain what he had done, and he seemed afraid of the police more than of anything else. Grand, meanwhile, told the doctor shyly that he was writing something in his spare time, a book perhaps, although he was not yet satisfied with the first sentence.",
+     "uz": "Yana Jozef Gran bor edi — shahar hokimiyatining ozg'in, kamtar xodimi, juda kam maosh olar va hech qachon nolimasdi. Bir oqshom Gran shifokorni chaqirish uchun yugurib keldi: qo'shnisi Kotar ismli odam o'z joniga qasd qilmoqchi bo'lgan, Gran esa uni o'z vaqtida topib olgan edi. Kotar tirik qoldi. U nima qilganini tushuntirishdan bosh tortdi va hammasidan ko'ra politsiyadan qo'rqayotganga o'xshardi. Gran esa shifokorga uyalinqirab, bo'sh vaqtida nimadir, balki kitob yozayotganini, lekin hali birinchi jumladan qoniqmaganini aytdi."
+    },
+    {
+     "en": "Then, in the poorer districts, other people began to die with the same fever and the same swellings as Monsieur Michel. Rieux saw two cases, then four, then ten. He telephoned colleagues and found that they were seeing the same thing. He did not yet dare to say the word that was in his mind. But one evening, looking out of his window at the ordinary spring sky, he thought of all the plagues in history, and of the fact that people are always taken by surprise by them, exactly as they are by wars. The word was coming closer.",
+     "uz": "Keyin kambag'al mahallalarda boshqa odamlar ham xuddi janob Mishel kabi isitma va shishlar bilan o'la boshladi. Riyo ikkita holatni ko'rdi, keyin to'rtta, keyin o'nta. U hamkasblariga qo'ng'iroq qildi va ular ham xuddi shu narsani ko'rayotganini bildi. U hali xayolidagi so'zni aytishga jur'at qilmadi. Lekin bir oqshom derazasidan oddiy bahor osmoniga qarab, tarixdagi barcha vabolar haqida va odamlar ulardan xuddi urushlardan kabi doim bexabar qolishi haqida o'yladi. So'z tobora yaqinlashib kelayotgan edi."
+    }
+   ],
+   "gloss": [
+    {
+     "t": "chronicle",
+     "uz": "xronika, voqealar yilnomasi",
+     "ex": "The strange events described in this chronicle took place in the 1940s in Oran."
+    },
+    {
+     "t": "commerce",
+     "uz": "savdo, tijorat",
+     "ex": "They are interested above all in commerce."
+    },
+    {
+     "t": "landing",
+     "uz": "zina maydonchasi",
+     "ex": "He stepped on a dead rat in the middle of the landing."
+    },
+    {
+     "t": "concierge",
+     "uz": "qorovul, bino nazoratchisi",
+     "ex": "He went back to tell the concierge."
+    },
+    {
+     "t": "stagger",
+     "uz": "gandiraklamoq",
+     "ex": "It came out of the shadows, staggered, spun round, and fell dead."
+    },
+    {
+     "t": "sanatorium",
+     "uz": "sanatoriy, davolash maskani",
+     "ex": "She was leaving for a sanatorium in the mountains."
+    },
+    {
+     "t": "swelling",
+     "uz": "shish",
+     "ex": "A painful swelling in his neck and under his arms."
+    },
+    {
+     "t": "stretcher",
+     "uz": "zambil",
+     "ex": "Michel twisted on his stretcher and cried out."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "What did Dr Rieux find on the landing on the sixteenth of April?",
+     "o": [
+      "A letter from his wife",
+      "A dead rat",
+      "A sick cat",
+      "A newspaper"
+     ],
+     "a": 1,
+     "why_uz": "Hammasi zina maydonchasidagi o'lik kalamushdan boshlanadi. Qorovul Mishel binoda kalamush yo'q, deb ranjiydi."
+    },
+    {
+     "q": "Why did Rieux's wife leave Oran?",
+     "o": [
+      "She was afraid of the rats",
+      "She went to a sanatorium in the mountains because she was ill",
+      "She went to visit her mother in Paris",
+      "She was a journalist"
+     ],
+     "a": 1,
+     "why_uz": "Xotini bir yildan beri kasal edi va tog'dagi sanatoriyga davolanishga ketdi. Bu ajralish keyin romanning muhim mavzusiga aylanadi."
+    },
+    {
+     "q": "What is Joseph Grand doing in his spare time?",
+     "o": [
+      "Painting",
+      "Writing a book but is not satisfied with the first sentence",
+      "Learning Spanish",
+      "Collecting stamps"
+     ],
+     "a": 1,
+     "why_uz": "Gran bo'sh vaqtida kitob yozmoqda, lekin hali birinchi jumlasini mukammal qila olmayapti."
+    }
+   ],
+   "recap_uz": "Oran — Jazoirdagi oddiy, savdo bilan band shahar. Aprelda doktor Riyo zinada o'lik kalamush topadi, keyin minglab kalamushlar ko'chalarda o'la boshlaydi. Riyoning kasal xotini tog'dagi sanatoriyga jo'naydi. Qorovul Mishel yuqori isitma va shishlar bilan vafot etadi. Asosiy qahramonlar tanishtiriladi: jurnalist Rambert, kuzatuvchi Taru, kamtar xodim Gran va o'z joniga qasd qilmoqchi bo'lgan Kotar. Kambag'al mahallalarda o'lim ko'payadi, Riyo esa xayolidagi so'zni hali aytolmaydi.",
+   "note_uz": "Kamyu romanni sokin, deyarli rasmiy xronika ohangida boshlaydi: hikoyachi o'zini oshkor qilmaydi, faqat «guvoh» sifatida gapiradi. Oranning zerikarli odatlari bejiz batafsil tasvirlanmagan: fojia aynan o'ylamay yashayotgan odamlarga keladi. Kalamushlar — birinchi ogohlantirish, lekin hech kim, hatto shifokor ham, uni darhol tan olishni istamaydi."
+  },
+  {
+   "part": "1",
+   "title": "The Word",
+   "title_uz": "O'sha so'z",
+   "paras": [
+    {
+     "en": "It was old Dr Castel, a colleague of Rieux and much more experienced than he, who said the word first. He came to Rieux's surgery one afternoon, sat down heavily and asked him if he knew what the cases were. Rieux said he was waiting for the laboratory results. Castel smiled. He had worked in China and in Paris years ago, and he did not need a laboratory. It is plague, he said simply. Rieux looked out of the window for a long moment. He had known it himself, but hearing the word aloud made it real.",
+     "uz": "Bu so'zni birinchi bo'lib Riyoning hamkasbi, undan ancha tajribali keksa doktor Kastel aytdi. U bir kuni tushdan keyin Riyoning qabulxonasiga keldi, og'ir o'tirdi va undan bu qanday kasallik ekanini bilasanmi, deb so'radi. Riyo laboratoriya natijalarini kutayotganini aytdi. Kastel jilmaydi. U yillar oldin Xitoyda va Parijda ishlagan, unga laboratoriya kerak emas edi. Bu vabo, dedi u oddiygina. Riyo uzoq vaqt derazadan tashqariga qarab turdi. U buni o'zi ham bilardi, lekin so'zni baland ovozda eshitish uni haqiqatga aylantirdi."
+    },
+    {
+     "en": "The word itself seemed absurd in this ordinary town, on this ordinary afternoon, with trams passing and people buying bread. Plague belonged to history books, to pictures of the Middle Ages, to Athens and Constantinople and Marseilles, to piles of bodies and to doctors in masks. It did not belong to a modern town with telephones and newspapers. And yet, Rieux thought, there have been as many plagues as wars in history, and each time people refused to believe it until it was too late. People think disasters are unreal, a bad dream that will pass. But it is people who pass.",
+     "uz": "Bu so'zning o'zi bu oddiy shaharda, bu oddiy tushdan keyingi paytda, tramvaylar o'tib, odamlar non sotib olayotgan bir paytda bema'nidek tuyulardi. Vabo tarix kitoblariga, O'rta asrlar rasmlariga, Afina, Konstantinopol va Marselga, jasadlar uyumiga va niqobli shifokorlarga tegishli edi. U telefonlari va gazetalari bor zamonaviy shaharga tegishli emas edi. Shunga qaramay, deb o'yladi Riyo, tarixda vabolar urushlar qancha bo'lsa, shuncha bo'lgan va har safar odamlar kech bo'lmaguncha unga ishonishni istamagan. Odamlar falokatni haqiqiy emas, o'tib ketadigan yomon tush deb o'ylaydi. Lekin o'tib ketadigani odamlarning o'zi."
+    },
+    {
+     "en": "Rieux asked the prefect to call a meeting of the town's doctors. It took place in the prefecture, in a room with large windows. Dr Richard, the president of the medical association, did not want to use the word. If they declared plague and it turned out to be something else, he said, they would be ridiculed; besides, the measures would be very expensive. Others agreed with him. They spoke of a special fever, of an infection that was not yet identified. Rieux listened, and then he said that the name did not matter. What mattered was that half the town could die.",
+     "uz": "Riyo prefektdan shahar shifokorlarining yig'ilishini chaqirishni so'radi. U prefekturada, katta derazali xonada bo'lib o'tdi. Tibbiyot jamiyatining raisi doktor Rishar bu so'zni ishlatishni istamadi. Agar vabo deb e'lon qilsak va u boshqa narsa bo'lib chiqsa, ustimizdan kulishadi, dedi u; buning ustiga, choralar juda qimmatga tushadi. Boshqalar unga qo'shildi. Ular alohida isitma, hali aniqlanmagan infeksiya haqida gapirdi. Riyo tingladi, keyin nom muhim emasligini aytdi. Muhimi shuki, shaharning yarmi o'lib ketishi mumkin."
+    },
+    {
+     "en": "In the end they agreed on a compromise that satisfied no one. The disease would not officially be called plague, but they would act as if it were plague. Small white notices appeared in discreet corners of the town. They advised the population to keep clean, to kill fleas, to report cases of fever. Nobody paid much attention to them; they looked like the notices about lost dogs or new taxes. Meanwhile serum was ordered from Paris, and a pavilion of the hospital was emptied for the sick. Rieux knew it would not be enough.",
+     "uz": "Oxir-oqibat ular hech kimni qoniqtirmagan murosaga kelishdi. Kasallik rasman vabo deb atalmaydi, lekin unga xuddi vabodek munosabatda bo'linadi. Shaharning ko'zga tashlanmaydigan burchaklarida kichik oq e'lonlar paydo bo'ldi. Ular aholiga ozoda bo'lishni, burgalarni yo'q qilishni, isitma holatlari haqida xabar berishni maslahat berardi. Ularga hech kim unchalik e'tibor bermadi; ular yo'qolgan itlar yoki yangi soliqlar haqidagi e'lonlarga o'xshardi. Bu orada Parijdan zardob buyurtma qilindi va kasalxonaning bitta bo'limi bemorlar uchun bo'shatildi. Riyo bu yetarli bo'lmasligini bilardi."
+    },
+    {
+     "en": "During these weeks Rieux visited Cottard again. The man who had tried to die was now strangely cheerful. He read the newspapers with great interest and asked the doctor many questions about the disease. Would they close the town? Would there be police everywhere? Rieux noticed that the more the news worsened, the better Cottard seemed to feel. It was as if a general disaster made his private fear lighter. Whatever he had done in the past, the town was now too busy to think about him.",
+     "uz": "O'sha haftalarda Riyo yana Kotarning oldiga bordi. O'lishga uringan odam endi g'alati darajada quvnoq edi. U gazetalarni katta qiziqish bilan o'qir va shifokorga kasallik haqida ko'p savollar berardi. Shaharni yopisharmikan? Hamma joyda politsiya bo'larmikan? Riyo yangiliklar qanchalik yomonlashsa, Kotar shunchalik yaxshi his qilayotganini payqadi. Go'yo umumiy falokat uning shaxsiy qo'rquvini yengillashtirgandek edi. U o'tmishda nima qilgan bo'lmasin, endi shahar u haqda o'ylashga juda band edi."
+    },
+    {
+     "en": "Grand, too, came to see the doctor. He brought statistics: as a clerk at the town hall, he recorded the deaths, and he had noticed that the numbers were rising. Then, a little embarrassed, he spoke again about his book. He worked on it every evening, he said, but he was looking for perfection. He wanted the publisher, when he read the manuscript, to stand up and say to his staff: gentlemen, take off your hats. Rieux did not laugh. There was something touching in this modest man who wanted, just once, to find exactly the right words.",
+     "uz": "Gran ham shifokorning oldiga keldi. U statistika olib keldi: hokimiyat xodimi sifatida u o'limlarni qayd qilar va raqamlar o'sib borayotganini payqagan edi. Keyin biroz xijolat bo'lib, yana kitobi haqida gapirdi. Har oqshom uning ustida ishlayotganini, lekin mukammallik izlayotganini aytdi. U noshir qo'lyozmani o'qib bo'lgach, o'rnidan turib xodimlariga: «Janoblar, shlyapalaringizni yeching», deyishini istardi. Riyo kulmadi. Bir marta bo'lsa ham aynan to'g'ri so'zlarni topishni istagan bu kamtar odamda qandaydir ta'sirchan narsa bor edi."
+    },
+    {
+     "en": "The heat came early that year, and with it the deaths increased: ten a day, then twenty, then thirty. The serum from Paris arrived, but there was not enough, and it was less effective than hoped. The hospital pavilion filled up; a school was turned into an auxiliary hospital. Families tried to hide their sick to avoid separation, and the doctors needed the police to take patients away. Rieux worked from early morning until late at night. He no longer had time to think. He went from house to house, opening windows, examining swellings, signing forms.",
+     "uz": "O'sha yili issiq erta keldi, u bilan birga o'limlar ham ko'paydi: kuniga o'nta, keyin yigirmata, keyin o'ttizta. Parijdan zardob keldi, lekin yetarli emas edi va kutilgandan kamroq samara berdi. Kasalxona bo'limi to'lib ketdi, bir maktab yordamchi kasalxonaga aylantirildi. Oilalar ajralib qolmaslik uchun bemorlarini yashirishga urinardi, shifokorlarga esa bemorlarni olib ketish uchun politsiya kerak bo'lardi. Riyo erta tongdan kech tungacha ishladi. Endi o'ylashga vaqti yo'q edi. U uyma-uy yurib, derazalarni ochar, shishlarni ko'rikdan o'tkazar, hujjatlarga imzo chekardi."
+    },
+    {
+     "en": "One evening the prefect received a telegram from the government. It was short and clear: declare a state of plague and close the town. The next morning the gates of Oran were shut. Trains stopped, ships were turned away, the roads were guarded by soldiers. From that moment, the narrator writes, the plague was the business of all of us. Until then each citizen had followed his own worries and plans. Now they were all prisoners of the same wall, and they would have to learn to live together in a way they had never imagined.",
+     "uz": "Bir oqshom prefekt hukumatdan telegramma oldi. U qisqa va aniq edi: vabo holatini e'lon qiling va shaharni yoping. Ertasi ertalab Oran darvozalari yopildi. Poyezdlar to'xtadi, kemalar qaytarib yuborildi, yo'llarni askarlar qo'riqlay boshladi. Hikoyachi yozadiki, o'sha lahzadan boshlab vabo hammamizning ishimizga aylandi. Shu paytgacha har bir fuqaro o'z tashvishlari va rejalari bilan yashagan edi. Endi ularning hammasi bir devorning asirlari edi va hech qachon tasavvur qilmagan tarzda birga yashashni o'rganishlari kerak edi."
+    }
+   ],
+   "gloss": [
+    {
+     "t": "plague",
+     "uz": "vabo, o'lat",
+     "ex": "It is plague, he said simply."
+    },
+    {
+     "t": "absurd",
+     "uz": "bema'ni, aql bovar qilmas",
+     "ex": "The word itself seemed absurd in this ordinary town."
+    },
+    {
+     "t": "prefect",
+     "uz": "prefekt (viloyat hokimi Fransiyada)",
+     "ex": "Rieux asked the prefect to call a meeting of the town's doctors."
+    },
+    {
+     "t": "ridicule",
+     "uz": "masxara qilmoq",
+     "ex": "They would be ridiculed."
+    },
+    {
+     "t": "compromise",
+     "uz": "murosa, kelishuv",
+     "ex": "They agreed on a compromise that satisfied no one."
+    },
+    {
+     "t": "discreet",
+     "uz": "ko'zga tashlanmaydigan",
+     "ex": "Small white notices appeared in discreet corners of the town."
+    },
+    {
+     "t": "serum",
+     "uz": "zardob (davolash uchun)",
+     "ex": "Meanwhile serum was ordered from Paris."
+    },
+    {
+     "t": "auxiliary",
+     "uz": "yordamchi, qo'shimcha",
+     "ex": "A school was turned into an auxiliary hospital."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "Who first says the word 'plague'?",
+     "o": [
+      "Dr Richard",
+      "Old Dr Castel",
+      "The prefect",
+      "Grand"
+     ],
+     "a": 1,
+     "why_uz": "Xitoyda va Parijda ishlagan tajribali doktor Kastel laboratoriyasiz ham buni tanib, birinchi bo'lib «vabo» deydi."
+    },
+    {
+     "q": "What compromise do the doctors reach at the meeting?",
+     "o": [
+      "They close the town immediately",
+      "They do nothing",
+      "They will not call it plague but will act as if it were plague",
+      "They ask the army to leave"
+     ],
+     "a": 2,
+     "why_uz": "Rasman vabo deb e'lon qilinmaydi, lekin unga vabodek munosabatda bo'linadi. Bu hech kimni qoniqtirmagan murosa edi."
+    },
+    {
+     "q": "How does Cottard react to the bad news?",
+     "o": [
+      "He becomes more and more frightened",
+      "He leaves the town",
+      "He seems strangely cheerful",
+      "He helps the doctors"
+     ],
+     "a": 2,
+     "why_uz": "Umumiy falokat uning shaxsiy qo'rquvini (politsiyadan) yengillashtiradi: shahar endi u bilan band emas."
+    }
+   ],
+   "recap_uz": "Keksa doktor Kastel birinchi bo'lib «vabo» so'zini aytadi. Prefekturadagi yig'ilishda shifokorlar so'zni ishlatishdan qo'rqib, «vabodek» chora ko'rishga kelishadi. Kotar yomon yangiliklardan g'alati quvnoq bo'ladi, Gran esa statistika va kitobining birinchi jumlasi bilan band. O'limlar kuniga o'ttizgacha yetadi. Hukumat telegrammasi bilan vabo holati e'lon qilinadi va shahar yopiladi.",
+   "note_uz": "Bu bobning asosiy mavzusi — so'z va haqiqat. Rasmiylar «vabo» so'zidan qo'rqishadi, go'yo nomlamaslik xavfni kamaytiradigandek. Riyo esa amaliy: nom emas, odamlar muhim. Kotarning quvonchi esa ko'p narsani anglatadi: ba'zi odamlar uchun umumiy falokat shaxsiy aybdan qochish imkoni bo'ladi."
+  },
+  {
+   "part": "2",
+   "title": "Exile",
+   "title_uz": "Surgun",
+   "paras": [
+    {
+     "en": "The first effect of closing the gates was separation. Hundreds of people found themselves suddenly cut off from those they loved: a husband whose wife had gone to visit her parents, a mother whose son was studying in France, lovers who had said goodbye for a few days. They had not even had time to say goodbye properly. Letters were forbidden, for fear that paper might carry the disease. Long-distance telephone calls were soon limited to emergencies. All that remained were telegrams, and a telegram of ten words cannot carry a whole life.",
+     "uz": "Darvozalar yopilishining birinchi oqibati ajralish bo'ldi. Yuzlab odamlar to'satdan sevganlaridan uzilib qoldi: xotini ota-onasinikiga mehmonga ketgan er, o'g'li Fransiyada o'qiyotgan ona, bir necha kunga xayrlashgan oshiqlar. Ular hatto doimgidek xayrlashishga ham ulgurmagan edi. Qog'oz kasallikni yuqtirishi mumkin degan qo'rquv bilan xatlar taqiqlandi. Uzoq masofali telefon qo'ng'iroqlari tez orada faqat favqulodda holatlar bilan cheklandi. Faqat telegrammalar qoldi, o'n so'zlik telegramma esa butun bir hayotni sig'dira olmaydi."
+    },
+    {
+     "en": "So people repeated the same formulas: I am well, I think of you, love. And at the other end of the line the same formulas came back. The richest feelings were reduced to a few banal words, and lovers who had once written long letters now sent each other phrases that could have been written by anyone. Some of them wrote letters anyway, every day, knowing that the letters would never be sent. They read them again, alone at night, and the words grew empty from too much reading.",
+     "uz": "Shuning uchun odamlar bir xil iboralarni takrorlardi: «Sog'man, seni o'ylayman, sevaman». Narigi tomondan ham xuddi shu iboralar qaytib kelardi. Eng boy tuyg'ular bir nechta oddiy so'zga qisqartirildi, bir paytlar uzun xatlar yozgan oshiqlar endi bir-birlariga har kim yozishi mumkin bo'lgan jumlalarni yuborishardi. Ba'zilari baribir har kuni xat yozardi, bu xatlar hech qachon jo'natilmasligini bilgan holda. Ularni kechalari yolg'iz qayta o'qishardi va so'zlar ko'p o'qilganidan bo'shab qolardi."
+    },
+    {
+     "en": "The citizens of Oran began to experience a strange kind of exile, an exile at home. They lived in their own houses, in their own streets, and yet they felt like prisoners. They could not go forward, because the future was closed; they could not stay in the present, because the present was empty. So they lived in memory, looking back at the days before the plague with a painful longing. At first they counted the days, believing the separation would be short. Then they stopped counting, because counting hurt too much.",
+     "uz": "Oran fuqarolari g'alati bir surgunni — o'z uyida surgunni boshdan kechira boshladi. Ular o'z uylarida, o'z ko'chalarida yashardi, lekin o'zlarini mahbusdek his qilardi. Oldinga yura olmasdi, chunki kelajak yopiq edi; hozirgi kunda qola olmasdi, chunki hozirgi kun bo'm-bo'sh edi. Shuning uchun ular xotira bilan yashab, vabodan oldingi kunlarga og'riqli sog'inch bilan qarardi. Avvaliga kunlarni sanashardi, ajralish qisqa bo'ladi deb ishonishardi. Keyin sanashni to'xtatishdi, chunki sanash juda og'riqli edi."
+    },
+    {
+     "en": "Rieux too was separated from his wife, who was far away in her sanatorium. He received short telegrams from her and answered with short telegrams. He did not speak about it. His mother had come to keep house for him, a quiet old woman who sat by the window in the evenings and seemed to understand everything without asking. Between mother and son there was a tenderness that did not need words. In the long evenings of that summer, this silent presence was perhaps the only rest the doctor knew.",
+     "uz": "Riyo ham uzoqdagi sanatoriyda bo'lgan xotinidan ajralgan edi. Undan qisqa telegrammalar olar va qisqa telegrammalar bilan javob qaytarardi. Bu haqda gapirmasdi. Uy ishlarini yuritish uchun onasi kelgan edi — kechqurunlari deraza yonida o'tiradigan va hech narsa so'ramay hamma narsani tushunadiganga o'xshagan sokin kampir. Ona va o'g'il o'rtasida so'z talab qilmaydigan mehr bor edi. O'sha yozning uzun oqshomlarida bu jim hamrohlik shifokor biladigan yagona dam olish bo'lsa kerak."
+    },
+    {
+     "en": "Rambert, the journalist, refused to accept his fate. He had a woman in Paris whom he loved, and he had come to Oran only for a few days. He was not from here, he said; this was not his town and not his plague. He went from office to office asking for a special permit to leave. Everywhere he met polite officials who agreed that his case was very interesting, and who explained that they could do nothing. Rieux listened to him with sympathy, but he too refused to give him a certificate of good health. He could not be sure that Rambert was not carrying the disease.",
+     "uz": "Jurnalist Rambert taqdiriga ko'nishni istamadi. Parijda sevgan ayoli bor edi, Oranga esa bor-yo'g'i bir necha kunga kelgan edi. Men bu yerlik emasman, derdi u, bu mening shahrim ham, mening vabom ham emas. U shahardan chiqish uchun maxsus ruxsatnoma so'rab idoradan idoraga yurdi. Hamma joyda uning ishi juda qiziq ekaniga qo'shiladigan, lekin hech narsa qila olmasligini tushuntiradigan xushmuomala amaldorlarga duch keldi. Riyo unga hamdardlik bilan quloq soldi, lekin u ham sog'lomlik haqida guvohnoma berishdan bosh tortdi. U Rambert kasallikni tashimayotganiga amin bo'la olmasdi."
+    },
+    {
+     "en": "Rambert was angry. You are speaking the language of reason, he told Rieux, the language of abstraction. But I am speaking about happiness. Rieux answered that he understood, and that perhaps Rambert was right. Yet he had a job to do, and his job was not happiness but health. When the journalist left, Rieux felt very tired. He knew that the plague was abstract too, in its way: a column of numbers, a list of names. But for him it had a face, many faces, and he had to look at them every day.",
+     "uz": "Rambert g'azablandi. Siz aql tilida, mavhumlik tilida gapiryapsiz, dedi u Riyoga. Men esa baxt haqida gapiryapman. Riyo tushunishini va ehtimol Rambert haq ekanini aytdi. Lekin uning qiladigan ishi bor edi, bu ish baxt emas, sog'liq edi. Jurnalist ketgach, Riyo juda charchaganini his qildi. U vabo ham o'ziga xos tarzda mavhum ekanini bilardi: raqamlar ustuni, ismlar ro'yxati. Lekin uning uchun vaboning yuzi, ko'plab yuzlari bor edi va u har kuni ularga qarashi kerak edi."
+    },
+    {
+     "en": "At the end of the first month, the churches organised a week of prayer. On the Sunday the cathedral was full, even of people who never went to church, and rain was falling outside. Father Paneloux, a learned Jesuit with a strong voice, climbed into the pulpit. He paused, looked at the crowd, and struck the edge of the pulpit with his hand. Then he began with a sentence that the town would not forget: “Calamity has come on you, my brethren, and, my brethren, you deserved it.”",
+     "uz": "Birinchi oyning oxirida cherkovlar bir haftalik ibodat uyushtirdi. Yakshanba kuni sobor, hatto hech qachon cherkovga bormaydigan odamlar bilan ham to'lib ketdi, tashqarida esa yomg'ir yog'ardi. Kuchli ovozli bilimdon iyezuit, ota Panelu minbarga ko'tarildi. U to'xtab, olomonga qaradi va minbarning chetiga qo'li bilan urdi. Keyin shahar unutmaydigan jumla bilan boshladi: «Boshingizga falokat keldi, birodarlarim, va, birodarlarim, siz bunga loyiq edingiz»."
+    },
+    {
+     "en": "The plague, Paneloux explained, was a punishment, like the plagues of ancient Egypt. For too long the people of Oran had lived comfortably, thinking that a little religion on Sundays was enough. Now the scourge was striking at the door of every house, separating the good grain from the bad. But he also offered hope: suffering could open their eyes, and even this terrible light could show them the way to what was eternal. When the people left the cathedral, many of them were frightened. For the first time they understood that they were truly imprisoned, perhaps for a long time.",
+     "uz": "Panelu tushuntirdiki, vabo qadimgi Misrdagi balolar kabi jazodir. Oran aholisi juda uzoq vaqt farovon yashab, yakshanba kunlari ozgina dindorlik yetarli deb o'ylagan. Endi bu ofat har bir uyning eshigini qoqmoqda, yaxshi donni yomonidan ajratmoqda. Lekin u umid ham berdi: azob ko'zlarni ochishi, hatto bu dahshatli nur ham abadiy narsaga yo'l ko'rsatishi mumkin. Odamlar sobordan chiqqanda ko'plari qo'rqib ketgan edi. Ular birinchi marta haqiqatan ham, ehtimol uzoq vaqtga qamalib qolganlarini tushundilar."
+    }
+   ],
+   "gloss": [
+    {
+     "t": "separation",
+     "uz": "ajralish, ayriliq",
+     "ex": "The first effect of closing the gates was separation."
+    },
+    {
+     "t": "banal",
+     "uz": "oddiy, siyqasi chiqqan",
+     "ex": "The richest feelings were reduced to a few banal words."
+    },
+    {
+     "t": "exile",
+     "uz": "surgun, vatandan uzoqlik",
+     "ex": "A strange kind of exile, an exile at home."
+    },
+    {
+     "t": "longing",
+     "uz": "sog'inch, intiqlik",
+     "ex": "Looking back at the days before the plague with a painful longing."
+    },
+    {
+     "t": "permit",
+     "uz": "ruxsatnoma",
+     "ex": "Asking for a special permit to leave."
+    },
+    {
+     "t": "abstraction",
+     "uz": "mavhumlik",
+     "ex": "The language of reason, the language of abstraction."
+    },
+    {
+     "t": "pulpit",
+     "uz": "minbar",
+     "ex": "Father Paneloux climbed into the pulpit."
+    },
+    {
+     "t": "scourge",
+     "uz": "ofat, balo",
+     "ex": "Now the scourge was striking at the door of every house."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "Why were letters forbidden after the town was closed?",
+     "o": [
+      "The post office was closed by the war",
+      "People feared that paper might carry the disease",
+      "Nobody wanted to write",
+      "The prefect wanted to read them"
+     ],
+     "a": 1,
+     "why_uz": "Qog'oz kasallikni yuqtirishi mumkin degan qo'rquv bilan xatlar taqiqlandi, faqat qisqa telegrammalar qoldi."
+    },
+    {
+     "q": "What does Rambert say to Rieux when he is refused a certificate?",
+     "o": [
+      "That he will report him to the police",
+      "That Rieux speaks the language of reason and abstraction, while he speaks about happiness",
+      "That he wants to become a doctor",
+      "That he will stay and help"
+     ],
+     "a": 1,
+     "why_uz": "Rambert Riyoni mavhum aql tilida gapirishda ayblaydi, o'zi esa shaxsiy baxt haqida gapirayotganini aytadi."
+    },
+    {
+     "q": "What is the message of Father Paneloux's first sermon?",
+     "o": [
+      "The plague is a punishment that the people deserved",
+      "The doctors will soon find a cure",
+      "Everyone should leave the town",
+      "God does not exist"
+     ],
+     "a": 0,
+     "why_uz": "Panelu vaboni Misr balolari kabi jazo deb ataydi: «Boshingizga falokat keldi... siz bunga loyiq edingiz»."
+    }
+   ],
+   "recap_uz": "Shahar yopilgach, odamlar sevganlaridan ajralib qoladi: xatlar taqiqlanadi, faqat qisqa telegrammalar qoladi. Oran aholisi o'z uyida surgunni his qiladi. Riyo ham xotinidan ajralgan, uyida jim onasi bor. Jurnalist Rambert Parijdagi sevgilisiga qaytish uchun ruxsat so'raydi, lekin hamma rad etadi. Ota Panelu ibodat haftasi yakunida mashhur va'zini o'qiydi: vabo — shahar aholisi loyiq bo'lgan jazo.",
+   "note_uz": "Kamyu vaboni faqat kasallik sifatida emas, balki ajralish va surgun holati sifatida tasvirlaydi. Bu 1940-yillardagi fashistlar ishg'olini ham eslatadi: Kamyu romanni urush yillarida yozgan. Rambert va Riyo o'rtasidagi bahs romanning asosiy savollaridan biri: shaxsiy baxt muhimmi yoki umumiy burch? Panelu esa dindorona javobni taklif qiladi: falokatning ma'nosi bor. Keyingi boblarda bu javob sinovdan o'tadi."
+  },
+  {
+   "part": "2",
+   "title": "The Sanitary Squads",
+   "title_uz": "Sanitariya guruhlari",
+   "paras": [
+    {
+     "en": "One evening Tarrou came to Rieux's flat. He had been watching the town for weeks, filling his notebook, and now he wanted to act. The administration was weak, he said, and there were not enough people to fight the epidemic. He proposed to organise volunteer squads: teams of ordinary citizens who would help in the districts, carry the sick, disinfect houses, keep records. Rieux warned him that the work was dangerous, that one in three volunteers might die. Tarrou answered calmly that he knew. He had already thought about it, and he had decided.",
+     "uz": "Bir oqshom Taru Riyoning uyiga keldi. U haftalar davomida shaharni kuzatib, daftarini to'ldirib yurgan edi, endi esa harakat qilmoqchi edi. Ma'muriyat zaif, dedi u, epidemiyaga qarshi kurashish uchun odam yetarli emas. U ko'ngillilar guruhlarini tuzishni taklif qildi: mahallalarda yordam beradigan, bemorlarni tashiydigan, uylarni dezinfeksiya qiladigan, hisob yuritadigan oddiy fuqarolar jamoalarini. Riyo uni bu ish xavfli ekani, har uch ko'ngillidan biri o'lishi mumkinligi haqida ogohlantirdi. Taru xotirjam bilishini aytdi. U bu haqda allaqachon o'ylab, qaror qilgan edi."
+    },
+    {
+     "en": "Then Tarrou asked a question that surprised the doctor. Why did Rieux work so hard, he who did not believe in God? Rieux thought for a moment. If he believed in an all-powerful God, he said, he would stop curing people and leave it to Him. But nobody really believed in such a God, not even Paneloux, because nobody ever completely gave up. As for himself, he was fighting against the world as it was, against suffering and death. He knew it was a fight he would always lose in the end. That was no reason to stop fighting.",
+     "uz": "Keyin Taru shifokorni hayron qoldirgan bir savol berdi. Nega Xudoga ishonmaydigan Riyo shunchalik ko'p ishlaydi? Riyo bir lahza o'yladi. Agar qudratli Xudoga ishonganimda, dedi u, odamlarni davolashni to'xtatib, buni Unga qoldirgan bo'lardim. Lekin aslida hech kim, hatto Panelu ham bunday Xudoga to'liq ishonmaydi, chunki hech kim hech qachon butunlay taslim bo'lmaydi. O'ziga kelsak, u dunyoning bor holatiga qarshi, azob va o'limga qarshi kurashmoqda. U bu kurashda oxir-oqibat doim yutqazishini bilardi. Bu kurashni to'xtatish uchun sabab emas edi."
+    },
+    {
+     "en": "So the squads were formed. Tarrou organised them with quiet energy, and men and women of every kind joined: clerks, students, workers, a few priests. They did not think of themselves as heroes, and the narrator insists that they should not be praised too much. To praise them excessively would suggest that good actions are rare and extraordinary, and that indifference is the normal state of humanity. The narrator does not believe this. The people in the squads simply understood that the plague was there, and that it was necessary to fight it. It was a matter of arithmetic, not of heroism.",
+     "uz": "Shunday qilib, guruhlar tuzildi. Taru ularni sokin g'ayrat bilan tashkil qildi va har xil erkak va ayollar qo'shildi: idora xodimlari, talabalar, ishchilar, bir nechta ruhoniylar. Ular o'zlarini qahramon deb hisoblamasdi va hikoyachi ularni haddan tashqari maqtamaslik kerakligini ta'kidlaydi. Ularni ortiqcha maqtash yaxshi ishlar kamyob va g'ayrioddiy, befarqlik esa insoniyatning odatiy holati, degan ma'noni berardi. Hikoyachi bunga ishonmaydi. Guruhlardagi odamlar shunchaki vabo borligini va unga qarshi kurashish zarurligini tushunishgan edi. Bu qahramonlik emas, arifmetika masalasi edi."
+    },
+    {
+     "en": "Grand became the secretary of the squads. Every evening, after his work at the town hall, he kept the statistics, wrote reports and drew graphs, with the same patience he gave to everything. And after that, late at night, he returned to his book. One evening he read Rieux the sentence he had been working on for months: “One fine morning in the month of May,” it began, and then an elegant young woman rode a fine horse through the avenues of a Paris park. Grand had changed one word fifty times. The doctor listened seriously.",
+     "uz": "Gran guruhlarning kotibi bo'ldi. Har oqshom hokimiyatdagi ishidan keyin u statistika yuritar, hisobotlar yozar va grafiklar chizardi, har bir ishga beradigan o'sha sabr bilan. Undan keyin esa, kech tunda, kitobiga qaytardi. Bir oqshom u Riyoga oylardan beri ustida ishlayotgan jumlasini o'qib berdi: «Bir go'zal may tongida», deb boshlanardi u, keyin esa nafis yosh ayol chiroyli otda Parij bog'i xiyobonlaridan o'tib borardi. Gran bitta so'zni ellik marta o'zgartirgan edi. Shifokor jiddiy tingladi."
+    },
+    {
+     "en": "If there was a hero in this story, the narrator writes, perhaps it was Grand: an insignificant man with a little ideal in his heart, who did his work without fuss and never imagined he was doing anything special. Grand had once been married. His wife Jeanne had left him years ago, tired of their poverty and of his silence. He still thought of her, and he said that he had never found the words to keep her. Perhaps, Rieux thought, that was why he was looking so hard for the perfect sentence.",
+     "uz": "Agar bu hikoyada qahramon bo'lsa, deb yozadi hikoyachi, ehtimol u Gran bo'lgandir: yuragida kichkina orzusi bor, ishini shov-shuvsiz bajaradigan va hech qachon alohida ish qilayapman deb o'ylamagan arzimas odam. Gran bir paytlar uylangan edi. Xotini Janna qashshoqlik va uning jimligidan charchab, yillar oldin uni tashlab ketgan edi. U hamon uni o'ylardi va uni saqlab qolish uchun hech qachon to'g'ri so'zlarni topa olmaganini aytardi. Balki shuning uchun, deb o'yladi Riyo, u mukammal jumlani shunchalik qattiq izlayotgandir."
+    },
+    {
+     "en": "Old Castel, meanwhile, was working day and night to make a serum from the local bacillus, since the one from Paris was not effective enough. He worked in a small laboratory with poor equipment, and he looked older every week. The doctors no longer cured people; they diagnosed, isolated and recorded. Rieux had learned to protect himself against pity, because pity was useless when one could do nothing. He was ashamed of this new hardness, but he knew it was the only way to continue.",
+     "uz": "Bu orada keksa Kastel kechayu kunduz mahalliy batsilladan zardob tayyorlash ustida ishlardi, chunki Parijdan kelgani yetarlicha samarali emas edi. U jihozlari kam kichkina laboratoriyada ishlar va har hafta yanada qariyotganga o'xshardi. Shifokorlar endi odamlarni davolamasdi; ular tashxis qo'yar, ajratib qo'yar va qayd qilar edi. Riyo o'zini rahm-shafqatdan himoya qilishni o'rgangan edi, chunki hech narsa qila olmaganda rahm-shafqat foydasiz edi. U bu yangi qattiqqo'lligidan uyalardi, lekin davom etishning yagona yo'li shu ekanini bilardi."
+    },
+    {
+     "en": "Rambert, still determined to leave, had found another way. Through Cottard, who now did a little smuggling and knew everyone in the underworld of the town, he was introduced to men who promised to take him out secretly, for a large sum of money. There was a former footballer named Gonzales, and two young brothers who were guards at one of the gates. Meetings were arranged in cafés, then cancelled, then arranged again. Rambert waited, hoped, and despaired by turns. The plan always seemed to be ready for next week.",
+     "uz": "Hamon ketishga qat'iy ahd qilgan Rambert boshqa yo'l topdi. Endi biroz kontrabanda bilan shug'ullanadigan va shaharning yashirin dunyosidagi hammani taniydigan Kotar orqali u katta pul evaziga uni yashirincha olib chiqishga va'da bergan odamlar bilan tanishdi. Gonsales ismli sobiq futbolchi va darvozalardan birida qorovul bo'lgan ikki yosh aka-uka bor edi. Uchrashuvlar kafelarda belgilanardi, keyin bekor qilinardi, keyin yana belgilanardi. Rambert navbatma-navbat kutar, umid qilar va umidsizlanardi. Reja doim keyingi haftaga tayyor bo'ladigandek tuyulardi."
+    },
+    {
+     "en": "During this time of waiting, Rambert spoke often with Rieux. One day he accused the doctors of trying to be heroes. Rieux shook his head. There was no question of heroism in all this, he said. Then he added: “the only means of fighting a plague is—common decency.” Rambert asked what common decency meant. For me, Rieux answered, it means doing my job. The journalist was silent for a while. He had expected a grand idea, and instead he had received something very small and very solid, like a stone in the hand.",
+     "uz": "Bu kutish davrida Rambert Riyo bilan tez-tez gaplashardi. Bir kuni u shifokorlarni qahramon bo'lishga urinishda aybladi. Riyo bosh chayqadi. Bularning hammasida qahramonlik haqida gap yo'q, dedi u. Keyin qo'shimcha qildi: «vaboga qarshi kurashishning yagona yo'li — oddiy halollik». Rambert oddiy halollik nima degani ekanini so'radi. Men uchun, deb javob berdi Riyo, bu ishimni qilish demak. Jurnalist bir muddat jim qoldi. U katta g'oya kutgan edi, buning o'rniga esa qo'ldagi tosh kabi juda kichik va juda mustahkam narsa oldi."
+    }
+   ],
+   "gloss": [
+    {
+     "t": "volunteer",
+     "uz": "ko'ngilli",
+     "ex": "He proposed to organise volunteer squads."
+    },
+    {
+     "t": "disinfect",
+     "uz": "dezinfeksiya qilmoq, zararsizlantirmoq",
+     "ex": "Carry the sick, disinfect houses, keep records."
+    },
+    {
+     "t": "excessively",
+     "uz": "haddan tashqari, ortiqcha",
+     "ex": "To praise them excessively would suggest that good actions are rare."
+    },
+    {
+     "t": "indifference",
+     "uz": "befarqlik",
+     "ex": "Indifference is the normal state of humanity."
+    },
+    {
+     "t": "insignificant",
+     "uz": "arzimas, ahamiyatsiz",
+     "ex": "An insignificant man with a little ideal in his heart."
+    },
+    {
+     "t": "diagnose",
+     "uz": "tashxis qo'ymoq",
+     "ex": "They diagnosed, isolated and recorded."
+    },
+    {
+     "t": "smuggling",
+     "uz": "kontrabanda, yashirin olib o'tish",
+     "ex": "Cottard, who now did a little smuggling."
+    },
+    {
+     "t": "decency",
+     "uz": "halollik, odob, insoniylik",
+     "ex": "The only means of fighting a plague is—common decency."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "Why does the narrator refuse to praise the volunteers too much?",
+     "o": [
+      "Because they were paid",
+      "Because excessive praise suggests that good actions are rare and indifference is normal",
+      "Because they made many mistakes",
+      "Because they were all doctors"
+     ],
+     "a": 1,
+     "why_uz": "Hikoyachi yaxshilikni g'ayrioddiy deb ko'rsatishni istamaydi: ko'ngillilar shunchaki zarur ishni qilishgan, bu «arifmetika»."
+    },
+    {
+     "q": "How does Grand's sentence begin?",
+     "o": [
+      "It was a dark and stormy night",
+      "One fine morning in the month of May",
+      "In the town of Oran",
+      "Once upon a time"
+     ],
+     "a": 1,
+     "why_uz": "Granning jumlasi «Bir go'zal may tongida» deb boshlanadi va u bitta so'zni ellik marta o'zgartirgan."
+    },
+    {
+     "q": "What does 'common decency' mean for Rieux?",
+     "o": [
+      "Going to church",
+      "Being polite",
+      "Doing his job",
+      "Becoming famous"
+     ],
+     "a": 2,
+     "why_uz": "Riyo uchun oddiy halollik — o'z ishini qilish. Bu katta g'oya emas, lekin mustahkam asos."
+    }
+   ],
+   "recap_uz": "Taru ko'ngillilar sanitariya guruhlarini tuzishni taklif qiladi va Riyoga nega Xudoga ishonmasa ham kurashayotganini so'raydi. Guruhlarga har xil odamlar qo'shiladi; hikoyachi ularni ortiqcha maqtashni istamaydi. Gran guruhlar kotibiga aylanadi va kechalari mukammal birinchi jumlasini yozadi. Kastel yangi zardob ustida ishlaydi. Rambert Kotar orqali kontrabandachilar bilan qochish rejasini tuzadi. Riyo unga vaboga qarshi kurashning yagona yo'li oddiy halollik ekanini aytadi.",
+   "note_uz": "Bu bobda romanning axloqiy markazi ochiladi: qahramonlik emas, halollik. Riyo Xudoga ishonmaydi, lekin Paneludan kam bo'lmagan fidoyilik bilan ishlaydi. Gran — eng «kichik» odam, lekin hikoyachi uni qahramon deb ataydi: chunki u ishini jim bajaradi. Kamyu fashizmga qarshi Qarshilik harakatini ham shunday ko'rgan: oddiy odamlarning oddiy, lekin zarur ishi."
+  },
+  {
+   "part": "3",
+   "title": "The Summer of the Plague",
+   "title_uz": "Vabo yozi",
+   "paras": [
+    {
+     "en": "By the middle of summer, the narrator writes, there were no longer individual destinies in Oran, only a collective story: the plague and the feelings everyone shared. The heat was terrible. A strong wind blew for days, raising dust in the empty streets, and the sea air smelled of something burning. The disease changed too. Besides the form with swellings, a new form appeared that attacked the lungs and spread through the air. It killed faster. The number of deaths rose above a hundred a day.",
+     "uz": "Yoz o'rtasiga kelib, deb yozadi hikoyachi, Oranda endi alohida taqdirlar qolmagan edi, faqat umumiy hikoya bor edi: vabo va hamma baham ko'rgan tuyg'ular. Issiq dahshatli edi. Kuchli shamol kunlab esib, bo'm-bo'sh ko'chalarda chang ko'tarardi, dengiz havosidan esa nimadir yonayotgan hid kelardi. Kasallik ham o'zgardi. Shishli shakldan tashqari, o'pkaga hujum qilib, havo orqali tarqaladigan yangi shakl paydo bo'ldi. U tezroq o'ldirardi. O'limlar soni kuniga yuzdan oshdi."
+    },
+    {
+     "en": "At first the dead were buried as before, with coffins, a priest and a few relatives. Soon there were not enough coffins, and the same coffin was used again and again, the body being taken out and buried without it. Then funerals were forbidden; relatives were allowed only to the cemetery gate. Then even the cemetery was not enough. Two great pits were dug, one for men and one for women, and the bodies were thrown in with quicklime. Later, the authorities stopped separating men and women. Decency itself had become a luxury.",
+     "uz": "Avvaliga o'liklar avvalgidek, tobut, ruhoniy va bir nechta qarindosh bilan dafn qilinardi. Tez orada tobutlar yetmay qoldi va bir tobut qayta-qayta ishlatila boshladi, jasad undan olinib, tobutsiz ko'milardi. Keyin dafn marosimlari taqiqlandi, qarindoshlarga faqat qabriston darvozasigacha borishga ruxsat berildi. Keyin hatto qabriston ham yetmay qoldi. Ikki katta chuqur qazildi — biri erkaklar, biri ayollar uchun — va jasadlar so'ndirilmagan ohak bilan tashlab ko'milardi. Keyinroq hokimiyat erkak va ayollarni ajratishni ham to'xtatdi. Insoniylikning o'zi hashamatga aylangan edi."
+    },
+    {
+     "en": "Finally an old furnace outside the town was used to burn the dead. At night, old trams that no longer carried passengers ran along the coast road carrying the bodies to the furnace. People living near the road could hear them pass, and in the morning a strange, heavy smoke hung over the eastern districts. The population was told that the smoke was harmless. They believed it, or pretended to, because they no longer had the strength to protest. Fear had become tiredness, and tiredness had become habit.",
+     "uz": "Nihoyat, shahar tashqarisidagi eski pech o'liklarni kuydirish uchun ishlatila boshlandi. Kechalari yo'lovchi tashimay qo'ygan eski tramvaylar qirg'oq yo'li bo'ylab jasadlarni pechga olib borardi. Yo'l yaqinida yashovchilar ularning o'tishini eshitardi, ertalab esa sharqiy mahallalar ustida g'alati, og'ir tutun osilib turardi. Aholiga tutun zararsiz deb aytildi. Ular bunga ishonishdi yoki ishongandek ko'rinishdi, chunki endi norozilik bildirishga kuchlari qolmagan edi. Qo'rquv charchoqqa, charchoq esa odatga aylangan edi."
+    },
+    {
+     "en": "There was violence too. Some districts, the most infected, were closed off inside the closed town, and their inhabitants felt doubly imprisoned. A few people tried to escape over the walls at night, and the guards fired on them. In some streets, houses were set on fire by people who thought that fire would purify them. There was looting of shops. The authorities declared a curfew: after eleven o'clock at night, the town was silent and dark, a town of stone under the moon, where only the police and the ambulances moved.",
+     "uz": "Zo'ravonlik ham bo'ldi. Eng ko'p zararlangan ba'zi mahallalar yopiq shahar ichida yana yopib qo'yildi va ularning aholisi o'zini ikki karra mahbus his qildi. Ba'zi odamlar kechasi devorlardan oshib qochishga urindi, qorovullar esa ularga o'q uzdi. Ba'zi ko'chalarda olov ularni poklaydi deb o'ylagan odamlar uylarga o't qo'ydi. Do'konlar talandi. Hokimiyat komendantlik soati e'lon qildi: tungi soat o'n birdan keyin shahar jim va qorong'i bo'lardi, oy ostidagi tosh shahar, unda faqat politsiya va tez yordam mashinalari harakatlanardi."
+    },
+    {
+     "en": "And yet ordinary life continued in a strange, feverish way. The cafés were full, because people did not want to be alone. They drank a great deal, having heard that wine protected against infection. The cinemas showed the same old films again and again, since no new ones could enter the town, and the halls were full anyway. Couples walked along the boulevards in the evening, holding each other tightly. People spent money freely, as if there were no tomorrow, because perhaps there was none.",
+     "uz": "Shunga qaramay, oddiy hayot g'alati, isitmali tarzda davom etardi. Kafelar to'la edi, chunki odamlar yolg'iz qolishni istamasdi. Vino yuqumdan himoya qiladi, deb eshitgan odamlar ko'p ichardi. Kinoteatrlar bir xil eski filmlarni qayta-qayta ko'rsatardi, chunki shaharga yangilari kira olmasdi, lekin zallar baribir to'la bo'lardi. Juftliklar kechqurun bulvarlar bo'ylab bir-birini mahkam quchoqlab yurardi. Odamlar pulni erinmay sarflardi, go'yo ertangi kun yo'qdek, chunki balki haqiqatan ham yo'q edi."
+    },
+    {
+     "en": "Tarrou noted in his notebook that the old man who used to spit on cats was now unhappy. The cats had been shot by the authorities, who feared they carried fleas, and every day the old man came out on his balcony, tore up his paper, and looked down at the empty street in disappointment. Tarrou also noted the queues in front of food shops, the rising prices, the rich who could still buy everything and the poor who could buy less and less. The plague, he wrote, was not as fair as Paneloux had said.",
+     "uz": "Taru daftariga mushuklarga tupuradigan chol endi baxtsiz ekanini yozib qo'ydi. Mushuklarni burga tashiydi deb qo'rqqan hokimiyat ularni otib tashlagan edi va chol har kuni balkonga chiqib, qog'ozini yirtib, umidsizlik bilan bo'm-bo'sh ko'chaga qarardi. Taru oziq-ovqat do'konlari oldidagi navbatlarni, ko'tarilayotgan narxlarni, hamon hamma narsani sotib ola oladigan boylarni va tobora kamroq narsa sotib ola oladigan kambag'allarni ham qayd etdi. Vabo, deb yozdi u, Panelu aytganchalik adolatli emas edi."
+    },
+    {
+     "en": "The worst thing, the narrator says, was not fear and not even grief. It was the slow loss of memory and imagination. The separated lovers could no longer picture the faces they missed. Their love was still there, but it had become abstract, like the plague itself, a habit of suffering without a clear object. People did their work, ate, slept, and waited, without hope and without despair. They had adapted to the disaster, and this adaptation was the most terrible sign of all.",
+     "uz": "Eng yomoni, deydi hikoyachi, qo'rquv ham, hatto qayg'u ham emas edi. Bu xotira va tasavvurning asta-sekin yo'qolishi edi. Ajralgan oshiqlar endi sog'ingan yuzlarini ko'z oldiga keltira olmasdi. Sevgilari hamon bor edi, lekin u xuddi vaboning o'zi kabi mavhumlashgan, aniq obyekti yo'q azoblanish odatiga aylangan edi. Odamlar ishlarini qilar, ovqatlanar, uxlar va kutardi, umidsiz ham, tushkun ham emas. Ular falokatga moslashgan edi va bu moslashuv eng dahshatli belgi edi."
+    },
+    {
+     "en": "Through all this, the doctors and the squads continued their work. They were exhausted. Rieux noticed that he no longer felt anything when he saw a new case; he only checked the signs and gave orders. His heart had closed like a fist. He walked home at night through the dark streets, looking up at the stars, and thought that the plague had taken away even the possibility of friendship and love, leaving only the duty to go on. In September the numbers stopped rising, but they did not fall. The plague had settled down, like an official, to its daily work.",
+     "uz": "Bularning barchasida shifokorlar va guruhlar ishlarini davom ettirdi. Ular holdan toygan edi. Riyo yangi holatni ko'rganda endi hech narsa his qilmasligini payqadi; u faqat belgilarni tekshirib, buyruq berardi. Yuragi musht kabi yumilib qolgan edi. U kechalari qorong'i ko'chalar orqali uyga qaytar, yulduzlarga qarab, vabo hatto do'stlik va sevgi imkonini ham tortib olib, faqat davom etish burchini qoldirganini o'ylardi. Sentabrda raqamlar o'sishdan to'xtadi, lekin kamaymadi. Vabo xuddi amaldordek kundalik ishiga joylashib olgan edi."
+    }
+   ],
+   "gloss": [
+    {
+     "t": "destiny",
+     "uz": "taqdir",
+     "ex": "There were no longer individual destinies in Oran."
+    },
+    {
+     "t": "collective",
+     "uz": "umumiy, jamoaviy",
+     "ex": "Only a collective story."
+    },
+    {
+     "t": "quicklime",
+     "uz": "so'ndirilmagan ohak",
+     "ex": "The bodies were thrown in with quicklime."
+    },
+    {
+     "t": "furnace",
+     "uz": "pech, o'choq",
+     "ex": "An old furnace outside the town was used to burn the dead."
+    },
+    {
+     "t": "curfew",
+     "uz": "komendantlik soati",
+     "ex": "The authorities declared a curfew."
+    },
+    {
+     "t": "looting",
+     "uz": "talonchilik",
+     "ex": "There was looting of shops."
+    },
+    {
+     "t": "queue",
+     "uz": "navbat",
+     "ex": "The queues in front of food shops."
+    },
+    {
+     "t": "adapt",
+     "uz": "moslashmoq",
+     "ex": "They had adapted to the disaster."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "How did burials change during the summer?",
+     "o": [
+      "They became more expensive and grand",
+      "Coffins ran out, funerals were forbidden, and bodies were put in pits and later burned",
+      "The dead were sent to Paris",
+      "Nothing changed"
+     ],
+     "a": 1,
+     "why_uz": "Tobutlar yetmay qoldi, marosimlar taqiqlandi, jasadlar umumiy chuqurlarga ko'mildi, keyin eski pechda kuydirildi."
+    },
+    {
+     "q": "What happened to the old man who spat on cats?",
+     "o": [
+      "He died of the plague",
+      "He became unhappy because the cats had been shot",
+      "He joined the squads",
+      "He left the town"
+     ],
+     "a": 1,
+     "why_uz": "Hokimiyat burga qo'rquvidan mushuklarni otib tashladi, chol esa endi tupuradigan mushuk topa olmay xafa bo'ldi."
+    },
+    {
+     "q": "According to the narrator, what was the worst effect of the plague in summer?",
+     "o": [
+      "The heat",
+      "The loss of memory and imagination, and people's adaptation to disaster",
+      "The high prices",
+      "The curfew"
+     ],
+     "a": 1,
+     "why_uz": "Eng dahshatlisi — odamlar sevganlarining yuzini eslay olmay qolishi va falokatga ko'nikib qolishi."
+    }
+   ],
+   "recap_uz": "Yozda vabo avjiga chiqadi: o'pka shakli paydo bo'ladi, kuniga yuzdan ortiq odam o'ladi. Dafn marosimlari taqiqlanadi, jasadlar umumiy chuqurlarga ko'miladi, keyin tunda tramvaylarda pechga olib borilib kuydiriladi. Qochishga urinishlar, o't qo'yishlar, talonchilik va komendantlik soati boshlanadi. Shu bilan birga kafelar va kinoteatrlar to'la. Odamlar falokatga ko'nikib, xotira va tasavvurini yo'qotadi. Riyoning yuragi ham charchoqdan «musht kabi yumiladi».",
+   "note_uz": "Romanning uchinchi qismi eng qisqa, lekin eng og'ir: unda alohida qahramonlar deyarli yo'q, faqat olomon va shahar. Kamyu shu orqali urush va ishg'ol davridagi «jamoaviy taqdir»ni ko'rsatadi. Eng muhim fikr: falokatning eng xavfli tomoni — unga ko'nikish. Umidsizlik ham odat bo'lib qolishi mumkin."
+  },
+  {
+   "part": "4",
+   "title": "Rambert's Choice",
+   "title_uz": "Rambertning tanlovi",
+   "paras": [
+    {
+     "en": "In September and October the plague kept the town flat under its weight. The squads were exhausted, and their members had stopped listening to the news. Rieux slept four or five hours a night. Grand had grown thinner than ever. Even Tarrou, so calm, seemed to have aged. Father Paneloux had joined the volunteers; he worked in the poorest districts, and he did not speak much. As for Rambert, everything was ready at last. The guards at the gate had been paid. He was to leave in two days, at midnight.",
+     "uz": "Sentabr va oktabr oylarida vabo shaharni og'irligi ostida ezib turdi. Guruhlar holdan toygan, a'zolari yangiliklarni tinglashni to'xtatgan edi. Riyo kechasi to'rt-besh soat uxlardi. Gran har qachongidan ham ozib ketgan edi. Hatto shunchalik xotirjam Taru ham qariganga o'xshardi. Ota Panelu ko'ngillilarga qo'shilgan edi; u eng kambag'al mahallalarda ishlar va ko'p gapirmasdi. Rambertga kelsak, nihoyat hammasi tayyor edi. Darvoza qorovullariga pul to'langan edi. U ikki kundan keyin, yarim tunda ketishi kerak edi."
+    },
+    {
+     "en": "While he waited, Rambert asked Tarrou if he could help the squads for these last two days. He did not want to sit in his hotel room counting the hours. Tarrou accepted, and that evening, in the car, they talked. Tarrou mentioned, without emphasis, that Rieux too was separated from his wife, who was ill and far away, and that the doctor had never once spoken of it. Rambert had not known. He was silent for the rest of the journey.",
+     "uz": "Kutayotib Rambert Tarudan shu oxirgi ikki kun guruhlarga yordam bera olishini so'radi. U mehmonxona xonasida soatlarni sanab o'tirishni istamadi. Taru rozi bo'ldi va o'sha oqshom mashinada ular suhbatlashdi. Taru ortiqcha urg'u bermay, Riyo ham kasal va uzoqdagi xotinidan ajralganini va shifokor bu haqda bir marta ham gapirmaganini aytib o'tdi. Rambert buni bilmagan edi. U yo'lning qolgan qismida jim bo'ldi."
+    },
+    {
+     "en": "The next day he came to see Rieux at the hospital. He looked tired and strangely calm. I am not going, he said. I want to stay with you. Rieux did not answer at once. Then he asked him why, since he had a woman who loved him and was waiting for him. Rambert said that he had always thought he was a stranger here, that this plague had nothing to do with him. But now he had seen what he had seen, and he knew that he belonged here, whether he wanted it or not. This business concerned everyone.",
+     "uz": "Ertasi kuni u kasalxonaga Riyoning oldiga keldi. U charchagan va g'alati darajada xotirjam ko'rinardi. Men ketmayman, dedi u. Siz bilan qolmoqchiman. Riyo darhol javob bermadi. Keyin uni sevadigan va kutayotgan ayoli bor ekan, nega qolayotganini so'radi. Rambert doim o'zini bu yerda begona deb o'ylaganini, bu vaboning unga hech qanday aloqasi yo'qligini aytdi. Lekin endi u ko'rganlarini ko'rdi va xohlasa-xohlamasa, shu yerga tegishli ekanini bildi. Bu ish hammaga taalluqli edi."
+    },
+    {
+     "en": "Rieux reminded him that he was free to choose, and that there was nothing shameful in preferring happiness. Rambert agreed. Then he gave the answer that the doctor would remember: “But it may be shameful to be happy by oneself.” If he left now, he said, he would be ashamed, and that shame would spoil his love. Rieux turned away and said, almost roughly, that nothing in the world was worth turning away from what one loves. And yet he too was turning away from it, Rambert replied, without knowing why. Neither of them could explain it.",
+     "uz": "Riyo unga tanlash erkinligi borligini va baxtni afzal ko'rishda uyatli narsa yo'qligini eslatdi. Rambert rozi bo'ldi. Keyin u shifokor eslab qoladigan javobni berdi: «Lekin yolg'iz o'zi baxtli bo'lish uyatli bo'lishi mumkin». Agar hozir ketsam, dedi u, uyalaman va bu uyat sevgimni buzadi. Riyo yuzini o'girib, deyarli qo'pol qilib, dunyoda hech narsa sevgan narsangdan yuz o'girishga arzimasligini aytdi. Lekin siz ham undan yuz o'giryapsiz-ku, deb javob berdi Rambert, nima uchunligini bilmay. Ikkalasi ham buni tushuntira olmadi."
+    },
+    {
+     "en": "So Rambert stayed and joined the squads, and he worked as hard as the others. He did not stop loving the woman in Paris; he still sent her telegrams, still looked at her photograph at night. But he had chosen. The narrator notes that this choice did not make him a hero either. It simply made him one of them. From then on, when the members of the squads spoke of the town, they said 'we', and Rambert said it too, at first with surprise, then naturally.",
+     "uz": "Shunday qilib, Rambert qoldi va guruhlarga qo'shildi, boshqalar kabi qattiq ishladi. U Parijdagi ayolni sevishdan to'xtamadi: hamon unga telegrammalar yuborar, kechalari uning suratiga qarardi. Lekin u tanlov qilgan edi. Hikoyachi bu tanlov ham uni qahramon qilmaganini ta'kidlaydi. U shunchaki ulardan biriga aylandi. O'shandan beri guruh a'zolari shahar haqida gapirganda «biz» derdi, Rambert ham shunday derdi, avvaliga hayron bo'lib, keyin tabiiy ravishda."
+    },
+    {
+     "en": "Cottard, on the other hand, was doing very well. He sold cigarettes and alcohol on the black market and earned a great deal of money. He was friendly with everyone, generous in cafés, and he seemed younger than before the epidemic. Tarrou, who studied him with curiosity, understood the reason. Before the plague, Cottard had lived alone with his fear of being arrested for some old crime. Now everyone lived in fear. He was no longer alone; the whole town had joined him in his prison, and he felt at home there.",
+     "uz": "Kotar esa, aksincha, juda yaxshi yashayotgan edi. U qora bozorda sigaret va spirtli ichimliklar sotib, ko'p pul ishlardi. U hamma bilan do'stona, kafelarda saxiy edi va epidemiyadan oldingisidan yoshroq ko'rinardi. Uni qiziqish bilan o'rgangan Taru buning sababini tushundi. Vabodan oldin Kotar qandaydir eski jinoyati uchun hibsga olinishdan qo'rqib, yolg'iz yashagan edi. Endi hamma qo'rquvda yashardi. U endi yolg'iz emas edi: butun shahar uning qamoqxonasiga qo'shilgan, u esa u yerda o'zini uyidagidek his qilardi."
+    },
+    {
+     "en": "Tarrou wrote that Cottard's only real fear was the end of the plague. Whenever the statistics improved a little, Cottard became nervous and irritable. Whenever they got worse, he relaxed. He asked Tarrou again and again whether the epidemic might stop suddenly, and what would happen afterwards. Tarrou answered that afterwards everything would start again, the administration, the police, the files. Cottard laughed, but his laugh was not happy.",
+     "uz": "Taru yozdiki, Kotarning yagona haqiqiy qo'rquvi vaboning tugashi edi. Statistika biroz yaxshilansa, Kotar asabiylashib, jahldor bo'lib qolardi. Yomonlashsa, xotirjam tortardi. U Tarudan qayta-qayta epidemiya to'satdan to'xtashi mumkinmi, keyin nima bo'ladi, deb so'rardi. Taru keyin hammasi qaytadan boshlanishini — ma'muriyat, politsiya, hujjat papkalari — aytardi. Kotar kulardi, lekin kulgisi quvnoq emasdi."
+    },
+    {
+     "en": "One evening, Tarrou went with Cottard to the opera, where a touring company, trapped in Oran since the spring, was still performing Gluck's Orpheus every week. In the third act, the singer playing Orpheus walked to the front of the stage, stretched out his arms, and fell among the painted scenery. He had the plague. The audience rose slowly, then faster, and left in silence, then in panic. Tarrou noted that what remained on the empty seats, fans, scarves, a glove, looked like the abandoned objects of a whole world.",
+     "uz": "Bir oqshom Taru Kotar bilan birga operaga bordi, bahordan beri Oranda qamalib qolgan gastrol truppasi u yerda hamon har hafta Glyukning «Orfey» operasini ijro etardi. Uchinchi pardada Orfey rolini ijro etayotgan qo'shiqchi sahna oldiga chiqdi, qo'llarini yoydi va bo'yalgan dekoratsiyalar orasiga yiqildi. Unda vabo bor edi. Tomoshabinlar sekin, keyin tezroq o'rnidan turdi va avvaliga jimgina, keyin vahima bilan chiqib ketdi. Taru bo'sh o'rindiqlarda qolgan narsalar — yelpig'ichlar, sharflar, bir qo'lqop — butun bir dunyoning tashlab ketilgan buyumlariga o'xshashini qayd etdi."
+    }
+   ],
+   "gloss": [
+    {
+     "t": "emphasis",
+     "uz": "urg'u",
+     "ex": "Tarrou mentioned, without emphasis, that Rieux too was separated from his wife."
+    },
+    {
+     "t": "belong",
+     "uz": "tegishli bo'lmoq, mansub bo'lmoq",
+     "ex": "He knew that he belonged here, whether he wanted it or not."
+    },
+    {
+     "t": "shameful",
+     "uz": "uyatli",
+     "ex": "There was nothing shameful in preferring happiness."
+    },
+    {
+     "t": "spoil",
+     "uz": "buzmoq",
+     "ex": "That shame would spoil his love."
+    },
+    {
+     "t": "black market",
+     "uz": "qora bozor",
+     "ex": "He sold cigarettes and alcohol on the black market."
+    },
+    {
+     "t": "irritable",
+     "uz": "jahldor, tez achchiqlanadigan",
+     "ex": "Cottard became nervous and irritable."
+    },
+    {
+     "t": "scenery",
+     "uz": "sahna bezagi, dekoratsiya",
+     "ex": "He fell among the painted scenery."
+    },
+    {
+     "t": "abandoned",
+     "uz": "tashlab ketilgan",
+     "ex": "Looked like the abandoned objects of a whole world."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "What helps Rambert decide to stay?",
+     "o": [
+      "He is afraid of the guards",
+      "He learns that Rieux too is separated from his wife and has never spoken of it",
+      "He has no money",
+      "His woman in Paris has left him"
+     ],
+     "a": 1,
+     "why_uz": "Taru unga Riyo ham xotinidan ajralganini aytadi. Bu va ko'rganlari Rambertni shaharga tegishli ekaniga ishontiradi."
+    },
+    {
+     "q": "What does Rambert mean by 'it may be shameful to be happy by oneself'?",
+     "o": [
+      "He does not want to be happy",
+      "Personal happiness that ignores the suffering of others would make him ashamed",
+      "He wants to marry soon",
+      "He is ashamed of his job"
+     ],
+     "a": 1,
+     "why_uz": "Boshqalar azob chekayotganda yolg'iz o'zi baxtli bo'lish uni uyaltirardi va sevgisini buzardi."
+    },
+    {
+     "q": "Why is Cottard happy during the plague?",
+     "o": [
+      "He is a doctor",
+      "He has found love",
+      "Everyone now lives in fear, so he is no longer alone with his fear of arrest",
+      "He is going to leave the town"
+     ],
+     "a": 2,
+     "why_uz": "Butun shahar uning «qamoqxonasi»ga qo'shildi: endi hamma qo'rquvda, uning shaxsiy qo'rquvi esa unutildi."
+    }
+   ],
+   "recap_uz": "Kuz oylarida vabo shaharni ezib turadi, Panelu ham ko'ngillilarga qo'shiladi. Rambertning qochish rejasi nihoyat tayyor, lekin u Riyo ham xotinidan ajralganini bilib, qolishga qaror qiladi: «yolg'iz o'zi baxtli bo'lish uyatli bo'lishi mumkin». Kotar qora bozorda boyib, vabo davrida baxtli yashaydi va faqat epidemiya tugashidan qo'rqadi. Operada Orfey rolidagi qo'shiqchi sahnada vabodan yiqiladi.",
+   "note_uz": "Rambertning tanlovi — romanning eng yorqin axloqiy burilishi: shaxsiy baxt va jamoaviy burch o'rtasida u ikkinchisini tanlaydi, lekin birinchisidan voz kechmaydi. Kotar uning qarama-qarshisi: u uchun umumiy falokat shaxsiy najot. Operadagi voqea — kinoya: sahnadagi soxta o'lim birdan haqiqiyga aylanadi, «tomosha» tugaydi."
+  },
+  {
+   "part": "4",
+   "title": "The Death of a Child",
+   "title_uz": "Bolaning o'limi",
+   "paras": [
+    {
+     "en": "At the end of October, Castel's new serum was ready to be tested. The first patient on whom it was tried was a small boy: the son of Monsieur Othon, the stiff magistrate Rieux had met at the station in April. The boy had been brought to the hospital in a desperate state. Everyone knew that he would probably die. But the serum might slow the disease, and perhaps save him. So, early one morning, Rieux, Castel, Tarrou, Paneloux, Grand and Rambert gathered around the narrow bed to watch.",
+     "uz": "Oktabr oxirida Kastelning yangi zardobi sinovga tayyor bo'ldi. U birinchi sinab ko'rilgan bemor kichkina bola edi: Riyo aprelda vokzalda uchratgan qattiqqo'l sudya janob Otonning o'g'li. Bolani kasalxonaga og'ir ahvolda olib kelishgan edi. Hamma u katta ehtimol bilan o'lishini bilardi. Lekin zardob kasallikni sekinlashtirishi va balki uni qutqarishi mumkin edi. Shuning uchun bir kuni erta tongda Riyo, Kastel, Taru, Panelu, Gran va Rambert kuzatish uchun tor karavot atrofiga yig'ilishdi."
+    },
+    {
+     "en": "The serum did not save the boy; it only prolonged his struggle. For hours he fought the disease with all his small strength. His body grew rigid, then relaxed, then twisted again. He cried out, a long, high cry that did not sound human, and that filled the whole ward. The other patients turned their faces to the wall. Paneloux, kneeling, began to pray aloud. Castel took off his glasses and cleaned them again and again. Rieux held the boy's wrist and felt the pulse racing and weakening.",
+     "uz": "Zardob bolani qutqarmadi, u faqat uning kurashini uzaytirdi. Soatlab u kichkina kuchi bilan kasallikka qarshi kurashdi. Tanasi qotib qolar, keyin bo'shashar, keyin yana to'lg'anardi. U butun palatani to'ldirgan, insonnikiga o'xshamaydigan uzun, baland qichqiriq bilan qichqirdi. Boshqa bemorlar yuzlarini devorga o'girishdi. Tiz cho'kkan Panelu ovoz chiqarib duo qila boshladi. Kastel ko'zoynagini yechib, qayta-qayta artdi. Riyo bolaning bilagini ushlab, tomir urishining tezlashayotganini va zaiflashayotganini his qilardi."
+    },
+    {
+     "en": "Then, at noon, the cry stopped. The boy lay with his mouth open, very small in the large bed, and he was dead. Nobody spoke. Rieux walked quickly out of the ward. Paneloux followed him and found him in the courtyard, sitting on a bench in the heat. Why speak to me so angrily, the priest asked gently, since Rieux had turned on him with a hard look. Rieux answered that he was sorry, but that this child at least had been innocent, and Paneloux knew it as well as he did.",
+     "uz": "Keyin, tushda, qichqiriq to'xtadi. Bola og'zi ochiq holda, katta karavotda juda kichkina bo'lib yotardi va u o'lgan edi. Hech kim gapirmadi. Riyo tez palatadan chiqib ketdi. Panelu uning ortidan chiqib, uni hovlida, jaziramada skameykada o'tirgan holda topdi. Nega men bilan bunday jahl bilan gaplashasiz, deb muloyimlik bilan so'radi ruhoniy, chunki Riyo unga qattiq nigoh bilan o'girilgan edi. Riyo kechirim so'radi, lekin hech bo'lmasa bu bola aybsiz edi va Panelu buni u kabi yaxshi bilishini aytdi."
+    },
+    {
+     "en": "Paneloux said that this was revolting precisely because it was beyond human understanding, and that perhaps one should love what one cannot understand. Rieux shook his head. He had a different idea of love, he said, and he would refuse until his death to love a creation in which children are tortured. Then, more softly, he added that they were working together for something that united them beyond blasphemy and prayers, and that this was what mattered. Paneloux took his hand. For a moment, the doctor and the priest were simply two tired men in the sun.",
+     "uz": "Panelu bu aynan inson tushunchasidan tashqarida bo'lgani uchun dahshatli ekanini va ehtimol tushunib bo'lmaydigan narsani sevish kerakligini aytdi. Riyo bosh chayqadi. Mening sevgi haqidagi tushuncham boshqacha, dedi u, va men o'lgunimcha bolalar qiynaladigan yaratilishni sevishni rad etaman. Keyin yumshoqroq qilib, ular kufr va duolardan yuqori turgan, ularni birlashtiradigan narsa uchun birga ishlayotganlarini va muhimi shu ekanini qo'shib qo'ydi. Panelu uning qo'lini ushladi. Bir lahza shifokor va ruhoniy shunchaki quyoshdagi ikki charchagan odam edi."
+    },
+    {
+     "en": "A few weeks later, Paneloux preached a second sermon, to a smaller audience. He was changed. He no longer said 'you'; he said 'we'. He admitted that the suffering of a child could not be explained by any argument. But a Christian, he said, could not choose to believe only the easy parts of his faith. Faced with the death of an innocent child, one must either believe everything or deny everything. And he, Paneloux, chose to believe everything, even this. It was a hard faith, without comfort, and some of his listeners were troubled by it.",
+     "uz": "Bir necha haftadan keyin Panelu kamroq tinglovchilar oldida ikkinchi va'zini o'qidi. U o'zgargan edi. Endi u «siz» demas, «biz» derdi. U bolaning azobini hech qanday dalil bilan tushuntirib bo'lmasligini tan oldi. Lekin nasroniy, dedi u, o'z e'tiqodining faqat oson qismlariga ishonishni tanlay olmaydi. Aybsiz bolaning o'limi oldida odam yo hamma narsaga ishonishi, yo hamma narsani inkor etishi kerak. U, Panelu, hamma narsaga, hatto bunga ham ishonishni tanladi. Bu tasallisiz, og'ir e'tiqod edi va ba'zi tinglovchilarini bezovta qildi."
+    },
+    {
+     "en": "Soon afterwards Paneloux fell ill. He was living with an old lady who rented him a room, and he refused to call a doctor, saying that a priest should not ask for help that others could not get. When Rieux finally came, he found no clear signs of plague, only a high fever and a cough. The priest held his crucifix and looked at the doctor without expression. He was taken to hospital and died the next day, his eyes still open. On his card the doctors wrote: doubtful case.",
+     "uz": "Ko'p o'tmay Panelu kasal bo'lib qoldi. U unga xona ijaraga bergan keksa ayolnikida yashardi va ruhoniy boshqalar ololmaydigan yordamni so'ramasligi kerak, deb shifokor chaqirishdan bosh tortdi. Nihoyat Riyo kelganda, vaboning aniq belgilarini topmadi, faqat yuqori isitma va yo'tal bor edi. Ruhoniy xochini ushlab, shifokorga ifodasiz qarab turdi. Uni kasalxonaga olib ketishdi va u ertasi kuni ko'zlari ochiq holda vafot etdi. Shifokorlar uning kartasiga yozishdi: shubhali holat."
+    },
+    {
+     "en": "Monsieur Othon, the magistrate, had been placed in a quarantine camp after his son's death, as the rules required. When he came out, he did not return to his comfortable life. He asked to work in the camp as a volunteer, so that he could feel closer to his little boy. Rieux was surprised. He had thought of Othon as a dry, formal man, an owl in a black coat. Now he saw that grief had made him human. The plague, the narrator writes, revealed people to themselves.",
+     "uz": "Sudya janob Oton o'g'lining o'limidan keyin qoidaga ko'ra karantin lageriga joylashtirilgan edi. U chiqqanda farovon hayotiga qaytmadi. U kichkina o'g'liga yaqinroq bo'lishni his qilish uchun lagerda ko'ngilli bo'lib ishlashni so'radi. Riyo hayron bo'ldi. U Otonni quruq, rasmiyatchi odam, qora paltodagi boyo'g'li deb o'ylagan edi. Endi u qayg'u uni insonga aylantirganini ko'rdi. Vabo, deb yozadi hikoyachi, odamlarni o'zlariga ochib berdi."
+    },
+    {
+     "en": "That autumn was the hardest time for everyone. The serum had failed, the priest was dead, and the numbers did not fall. Yet the squads continued, and Grand continued, and Rieux continued. They did not believe in victory any more; they believed only in the next task, the next house, the next patient. Perhaps, the narrator suggests, this is what courage really is: not the hope of winning, but the refusal to stop when there is no hope.",
+     "uz": "O'sha kuz hamma uchun eng og'ir davr bo'ldi. Zardob yordam bermadi, ruhoniy vafot etdi, raqamlar esa kamaymadi. Shunga qaramay guruhlar davom etdi, Gran davom etdi, Riyo davom etdi. Ular endi g'alabaga ishonmasdi; ular faqat navbatdagi vazifaga, navbatdagi uyga, navbatdagi bemorga ishonardi. Ehtimol, deydi hikoyachi, jasorat aslida shudir: g'alaba umidi emas, umid bo'lmaganda ham to'xtamaslik."
+    }
+   ],
+   "gloss": [
+    {
+     "t": "prolong",
+     "uz": "uzaytirmoq, cho'zmoq",
+     "ex": "It only prolonged his struggle."
+    },
+    {
+     "t": "rigid",
+     "uz": "qotib qolgan, tarang",
+     "ex": "His body grew rigid, then relaxed."
+    },
+    {
+     "t": "ward",
+     "uz": "palata",
+     "ex": "A long, high cry that filled the whole ward."
+    },
+    {
+     "t": "revolting",
+     "uz": "jirkanch, dahshatli",
+     "ex": "This was revolting precisely because it was beyond human understanding."
+    },
+    {
+     "t": "blasphemy",
+     "uz": "kufr, Xudoni haqorat qilish",
+     "ex": "Beyond blasphemy and prayers."
+    },
+    {
+     "t": "sermon",
+     "uz": "va'z",
+     "ex": "Paneloux preached a second sermon."
+    },
+    {
+     "t": "crucifix",
+     "uz": "xoch (Iso tasviri bilan)",
+     "ex": "The priest held his crucifix."
+    },
+    {
+     "t": "quarantine",
+     "uz": "karantin",
+     "ex": "Othon had been placed in a quarantine camp."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "What happens when Castel's new serum is tested on Othon's son?",
+     "o": [
+      "The boy recovers quickly",
+      "It only prolongs his suffering, and he dies",
+      "The test is cancelled",
+      "The serum works on everyone else"
+     ],
+     "a": 1,
+     "why_uz": "Zardob bolani qutqarmadi, faqat uning azobini uzaytirdi. Bu sahna romanning eng og'ir lahzasi."
+    },
+    {
+     "q": "How is Paneloux's second sermon different from the first?",
+     "o": [
+      "He says 'we' instead of 'you' and admits a child's suffering cannot be explained",
+      "He says the plague is over",
+      "He blames the doctors",
+      "He leaves the church"
+     ],
+     "a": 0,
+     "why_uz": "Endi u o'zini ham boshqalar qatoriga qo'shadi va aybsizning azobini tushuntirib bo'lmasligini tan oladi: yo hamma narsaga ishonish, yo hamma narsani inkor etish."
+    },
+    {
+     "q": "What does Monsieur Othon do after his son's death?",
+     "o": [
+      "He leaves Oran",
+      "He returns to the court",
+      "He works as a volunteer in the quarantine camp",
+      "He writes a book"
+     ],
+     "a": 2,
+     "why_uz": "Qayg'u qattiqqo'l sudyani o'zgartiradi: u o'g'liga yaqinroq bo'lish uchun karantin lagerida ko'ngilli bo'lib ishlaydi."
+    }
+   ],
+   "recap_uz": "Kastelning yangi zardobi sudya Otonning kichkina o'g'lida sinaladi, lekin u faqat bolaning azobini uzaytiradi va bola vafot etadi. Riyo Paneluga bu bola aybsiz edi, deydi va bolalar qiynaladigan dunyoni sevishni rad etadi, lekin ular birga ishlashda davom etadi. Paneluning ikkinchi va'zi: aybsizning azobi oldida yo hamma narsaga ishonish, yo hamma narsani inkor etish kerak. Panelu kasal bo'lib vafot etadi, kartasiga «shubhali holat» deb yoziladi. Oton karantin lagerida ko'ngilli bo'ladi.",
+   "note_uz": "Bolaning o'limi romanning burilish nuqtasi: endi vaboni «gunohga jazo» deb tushuntirib bo'lmaydi. Kamyu Riyo va Panelu o'rtasidagi bahsni hech kimning g'alabasi bilan tugatmaydi: shifokor ham, ruhoniy ham halol, ikkalasi ham azob chekadi va birga ishlaydi. Paneluning «shubhali holat» bilan o'limi ham kinoya, ham ramz: e'tiqodning oxirgi sinovi hech kimga aniq bo'lmay qoladi."
+  },
+  {
+   "part": "4",
+   "title": "Tarrou's Story",
+   "title_uz": "Taruning hikoyasi",
+   "paras": [
+    {
+     "en": "One evening in November, after visiting the old asthmatic patient who lived near the doctor and who spent his days moving peas from one pot to another, Rieux and Tarrou climbed onto the terrace of the house. Below them the town lay silent under the curfew. Beyond the roofs they could see the dark line of the sea and, very far away, the lighthouse turning. The air was mild. It was the first time in months that they had stopped. Tarrou said that he wanted to tell the doctor who he was, since they had never had time for friendship.",
+     "uz": "Noyabrdagi bir oqshom shifokorning yaqinida yashaydigan, kunlarini no'xatni bir qozondan boshqasiga o'tkazish bilan o'tkazadigan keksa astmatik bemorni ko'rgandan keyin Riyo va Taru uyning tomiga chiqishdi. Pastda komendantlik soati ostida shahar jim yotardi. Tomlar ortida ular dengizning qora chizig'ini va juda uzoqda aylanayotgan mayoqni ko'rishardi. Havo yumshoq edi. Bu oylar davomida birinchi marta ular to'xtagan payt edi. Taru do'stlashishga hech qachon vaqtlari bo'lmagani uchun shifokorga o'zi kim ekanini aytib bermoqchi ekanini aytdi."
+    },
+    {
+     "en": "Tarrou's father had been a prosecutor, an important and respected man, kind at home and fond of railway timetables. When Tarrou was seventeen, his father invited him to the courtroom to hear him speak in an important case. The accused was a poor, frightened man with red hair, who had committed a crime. Tarrou did not listen to the arguments. He watched the accused, who looked like a terrified owl, and he understood that this was a living man. Then his father stood up in his red robe and demanded the death penalty in the name of society.",
+     "uz": "Taruning otasi prokuror, muhim va hurmatli odam bo'lgan, uyda mehribon va poyezd jadvallarini yaxshi ko'rardi. Taru o'n yetti yoshda bo'lganida otasi uni muhim bir ishda nutq so'zlashini eshitish uchun sud zaliga taklif qildi. Ayblanuvchi jinoyat qilgan, qo'rqib ketgan, sochlari qizil kambag'al odam edi. Taru dalillarni tinglamadi. U qo'rqib ketgan boyo'g'liga o'xshagan ayblanuvchiga qarab turdi va bu tirik odam ekanini tushundi. Keyin otasi qizil mantiyasida o'rnidan turib, jamiyat nomidan o'lim jazosini talab qildi."
+    },
+    {
+     "en": "From that day Tarrou could not look at his father in the same way. He learned that his father attended the executions he had demanded, early in the morning. At eighteen Tarrou left home. He became poor, he worked at many jobs, and he joined political movements that fought against the existing order, because he believed that this order was based on the death penalty. He fought in several countries. But one day, abroad, he watched an execution carried out by his own side, and he understood that he too had been on the side of those who kill.",
+     "uz": "O'sha kundan boshlab Taru otasiga avvalgidek qaray olmadi. U otasi o'zi talab qilgan qatllarda erta tongda qatnashishini bildi. O'n sakkiz yoshida Taru uydan ketdi. U kambag'al bo'ldi, ko'p ishlarda ishladi va mavjud tartibga qarshi kurashadigan siyosiy harakatlarga qo'shildi, chunki bu tartib o'lim jazosiga asoslangan deb ishonardi. U bir necha mamlakatda kurashdi. Lekin bir kuni chet elda o'z tarafdorlari amalga oshirgan qatlni ko'rdi va o'zi ham o'ldiradiganlar tomonida bo'lganini tushundi."
+    },
+    {
+     "en": "That was when he understood the plague, he told Rieux. He had had the plague long before he came to Oran, like everyone else. He said: “each of us has the plague within him,” and no one on earth is free from it. By this he meant that we all accept, in one way or another, the death of others; we justify it with good reasons, we sign papers, we look away. One must watch oneself constantly, he said, to avoid breathing in someone's face and giving him the infection. The good man is the one who infects as few people as possible.",
+     "uz": "Ana shunda u vaboni tushundi, dedi u Riyoga. U Oranga kelishidan ancha oldin, xuddi boshqalar kabi, vaboga chalingan edi. U dedi: «har birimizning ichimizda vabo bor» va yer yuzida hech kim undan xoli emas. Bu bilan u hammamiz qaysidir yo'l bilan boshqalarning o'limini qabul qilishimizni nazarda tutardi: uni yaxshi sabablar bilan oqlaymiz, qog'ozlarga imzo chekamiz, ko'zimizni olib qochamiz. Odam birovning yuziga nafas olib, unga yuqtirib qo'ymaslik uchun o'zini doim kuzatishi kerak, dedi u. Yaxshi odam — iloji boricha kam odamga yuqtiradigan odam."
+    },
+    {
+     "en": "Since then, Tarrou said, he had decided to refuse everything that, directly or indirectly, makes people die or justifies their death. He would be on the side of the victims, always, in order to limit the damage. He knew this made him a little ridiculous in a world full of systems and great causes. But it was the only peace he could hope for. Rieux asked him whether he knew the road to that peace. Yes, Tarrou said: sympathy. And then he asked the question that interested him most: “Can one be a saint without God?”",
+     "uz": "O'shandan beri, dedi Taru, u to'g'ridan-to'g'ri yoki bilvosita odamlarni o'ldiradigan yoki ularning o'limini oqlaydigan hamma narsani rad etishga qaror qilgan. U zararni cheklash uchun doim qurbonlar tomonida bo'ladi. U tizimlar va buyuk g'oyalarga to'la dunyoda bu uni biroz kulgili qilishini bilardi. Lekin bu u umid qila oladigan yagona tinchlik edi. Riyo undan bu tinchlikka yo'lni bilasanmi, deb so'radi. Ha, dedi Taru: hamdardlik. Keyin uni eng ko'p qiziqtirgan savolni berdi: «Xudosiz avliyo bo'lish mumkinmi?»"
+    },
+    {
+     "en": "Rieux answered that he felt more solidarity with the defeated than with the saints. Heroism and holiness did not attract him, he said. “What interests me is being a man.” Tarrou smiled in the darkness. Yes, he said, we are looking for the same thing, but I am less ambitious. For a while they said nothing. The lighthouse went on turning. Then Tarrou suggested that, since friendship needed a little time of its own, they should do something for it, something that had nothing to do with the plague.",
+     "uz": "Riyo avliyolardan ko'ra mag'lublar bilan ko'proq birdamlik his qilishini aytdi. Qahramonlik va avliyolik meni o'ziga tortmaydi, dedi u. «Meni inson bo'lish qiziqtiradi». Taru qorong'ida jilmaydi. Ha, dedi u, biz bir narsani izlayapmiz, lekin men kamroq shuhratparastman. Bir muddat ular hech narsa demadi. Mayoq aylanishda davom etdi. Keyin Taru do'stlik o'ziga xos ozgina vaqt talab qilgani uchun ular uning uchun nimadir, vaboga hech aloqasi yo'q bir narsa qilishlarini taklif qildi."
+    },
+    {
+     "en": "They went down to the harbour with their passes, walked past the guards, and reached a small stone jetty. The sea was dark and calm, and it smelled of salt and seaweed. They undressed and dived in. The water was cold at first, then almost warm. They swam side by side, slowly, with the same rhythm, far from the town, far from the plague, under the autumn sky full of stars. For a few minutes they were free, and happy, and alone together in the world.",
+     "uz": "Ular ruxsatnomalari bilan portga tushishdi, qorovullar yonidan o'tib, kichik tosh to'lqinqaytargichga yetib borishdi. Dengiz qorong'i va sokin edi, undan tuz va suvo'tlar hidi kelardi. Ular yechinib, suvga sho'ng'ishdi. Suv avvaliga sovuq, keyin deyarli iliq edi. Ular yonma-yon, sekin, bir maromda, shahardan uzoqda, vabodan uzoqda, yulduzlarga to'la kuz osmoni ostida suzishdi. Bir necha daqiqa davomida ular erkin, baxtli va dunyoda birgalikda yolg'iz edilar."
+    },
+    {
+     "en": "Then they dressed and walked back without speaking. They felt the same; the night had given them the same memory. When they passed the guards again, the plague was waiting for them, and they knew it. But something had changed. They had found, in the middle of the epidemic, a moment that belonged only to them, and that the plague could not take away. Rieux thought later that this swim was the happiest hour of the whole year. Tomorrow they would start again.",
+     "uz": "Keyin ular kiyinib, gapirmasdan orqaga yurishdi. Ular bir xil his qilardi; tun ularga bir xil xotira bergan edi. Qorovullar yonidan yana o'tishganda vabo ularni kutib turardi va ular buni bilishardi. Lekin nimadir o'zgargan edi. Ular epidemiya o'rtasida faqat o'zlariga tegishli va vabo tortib ololmaydigan bir lahzani topgan edilar. Riyo keyinroq bu suzish butun yilning eng baxtli soati bo'lganini o'yladi. Ertaga ular yana boshidan boshlashadi."
+    }
+   ],
+   "gloss": [
+    {
+     "t": "asthmatic",
+     "uz": "astmatik, astma bilan og'rigan",
+     "ex": "The old asthmatic patient who lived near the doctor."
+    },
+    {
+     "t": "prosecutor",
+     "uz": "prokuror, ayblovchi",
+     "ex": "Tarrou's father had been a prosecutor."
+    },
+    {
+     "t": "death penalty",
+     "uz": "o'lim jazosi",
+     "ex": "Demanded the death penalty in the name of society."
+    },
+    {
+     "t": "execution",
+     "uz": "qatl, hukmni ijro etish",
+     "ex": "He watched an execution carried out by his own side."
+    },
+    {
+     "t": "justify",
+     "uz": "oqlamoq",
+     "ex": "We justify it with good reasons."
+    },
+    {
+     "t": "sympathy",
+     "uz": "hamdardlik",
+     "ex": "Yes, Tarrou said: sympathy."
+    },
+    {
+     "t": "solidarity",
+     "uz": "birdamlik",
+     "ex": "He felt more solidarity with the defeated than with the saints."
+    },
+    {
+     "t": "jetty",
+     "uz": "to'lqinqaytargich, kichik iskala",
+     "ex": "They reached a small stone jetty."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "What experience changed Tarrou's life at seventeen?",
+     "o": [
+      "His mother's death",
+      "Hearing his father, a prosecutor, demand the death penalty for a frightened man",
+      "Catching the plague",
+      "Losing his job"
+     ],
+     "a": 1,
+     "why_uz": "Otasining qizil mantiyada qo'rqib ketgan odam uchun o'lim jazosini talab qilganini ko'rib, Taru o'ldirishni oqlaydigan har qanday tizimga qarshi chiqadi."
+    },
+    {
+     "q": "What does Tarrou mean by 'each of us has the plague within him'?",
+     "o": [
+      "Everyone is physically ill",
+      "We all accept or justify the death of others in some way",
+      "Oran is a dirty town",
+      "Doctors spread the disease"
+     ],
+     "a": 1,
+     "why_uz": "Taru uchun «vabo» — boshqalarning o'limini qabul qilish va oqlash. Yaxshi odam iloji boricha kam odamga «yuqtiradi»."
+    },
+    {
+     "q": "What do Rieux and Tarrou do 'for friendship'?",
+     "o": [
+      "They go to the opera",
+      "They swim in the sea at night",
+      "They write a book together",
+      "They leave the town"
+     ],
+     "a": 1,
+     "why_uz": "Ular tunda dengizda birga suzishadi: bu vaboga aloqasi yo'q, faqat ularga tegishli baxtli lahza."
+    }
+   ],
+   "recap_uz": "Noyabr oqshomida tomda Taru Riyoga hayotini aytib beradi: otasi prokuror bo'lgan, o'n yetti yoshida u otasining o'lim jazosini talab qilganini ko'rgan, keyin uydan ketib, siyosiy kurashga qo'shilgan, lekin o'zi ham o'ldiradiganlar tomonida ekanini tushungan. «Har birimizning ichimizda vabo bor», deydi u va Xudosiz avliyo bo'lish mumkinmi, deb so'raydi. Riyoni esa inson bo'lish qiziqtiradi. Ular do'stlik uchun tunda dengizda birga suzishadi.",
+   "note_uz": "Taruning e'tirofi romanning falsafiy cho'qqisi. Bu yerda «vabo» kasallikdan kengroq ma'no oladi: o'lim jazosi, siyosiy zo'ravonlik, «yaxshi sabablar» bilan oqlangan har qanday o'ldirish. Taru avliyolikni, Riyo esa oddiy insoniylikni izlaydi. Tungi suzish sahnasi — romandagi kamdan-kam yorug' lahza: do'stlik va tabiat absurd dunyoda ham baxt mumkinligini ko'rsatadi."
+  },
+  {
+   "part": "5",
+   "title": "The Retreat",
+   "title_uz": "Chekinish",
+   "paras": [
+    {
+     "en": "Just before Christmas, Grand fell ill. Rieux found him one evening in the street, standing in front of a shop window full of wooden toys, crying. He was thinking of Jeanne, he said, of a Christmas long ago, when they were young. That night his fever rose, and he had the symptoms of the pulmonary form, the deadliest. In his delirium he asked Rieux to burn his manuscript. The doctor threw the papers into the fire, almost all of them the same sentence, rewritten again and again, with tiny changes. Then he gave Grand Castel's serum, without much hope.",
+     "uz": "Rojdestvodan biroz oldin Gran kasal bo'lib qoldi. Riyo bir oqshom uni ko'chada, yog'och o'yinchoqlarga to'la do'kon vitrinasi oldida yig'lab turgan holda topdi. U Jannani, ular yosh bo'lgan uzoq bir Rojdestvoni o'ylayotganini aytdi. O'sha kechasi isitmasi ko'tarildi va unda eng xavfli — o'pka shaklining belgilari bor edi. Alahlab, u Riyodan qo'lyozmasini yoqib yuborishni so'radi. Shifokor qog'ozlarni olovga tashladi, ularning deyarli hammasi kichik o'zgarishlar bilan qayta-qayta yozilgan bir xil jumla edi. Keyin u Granga ko'p umid qilmay Kastelning zardobini yubordi."
+    },
+    {
+     "en": "In the morning Grand was better. His fever had fallen, and he was talking about starting his book again. Rieux could hardly believe it. A few days later, a young girl who seemed lost also recovered. Then other patients resisted the disease. Nobody dared to say it aloud yet, but something was changing. The serum seemed to work at last, or the plague was tired, or both. The narrator does not try to explain it. He only records that the disease, which had been so sure of itself, began to hesitate.",
+     "uz": "Ertalab Granning ahvoli yaxshilandi. Isitmasi tushgan edi va u kitobini qaytadan boshlash haqida gapirayotgan edi. Riyo bunga zo'rg'a ishondi. Bir necha kundan keyin umidsizdek ko'ringan yosh qiz ham tuzaldi. Keyin boshqa bemorlar ham kasallikka qarshi tura boshladi. Hech kim buni hali baland ovozda aytishga jur'at qilmasdi, lekin nimadir o'zgarayotgan edi. Zardob nihoyat ish bera boshlaganday tuyulardi, yoki vabo charchagan edi, yoki ikkalasi ham. Hikoyachi buni tushuntirishga urinmaydi. U faqat o'ziga shunchalik ishongan kasallik ikkilana boshlaganini qayd etadi."
+    },
+    {
+     "en": "Then, in January, the rats came back. They were alive. People saw them running in the cellars again, healthy and quick, and they smiled at them as if they were old friends. The statistics fell week by week. The newspapers began to talk about the end of the epidemic. People were careful, almost superstitious; they did not want to rejoice too soon. But in the streets, faces changed. Some people began to make plans again, to talk about trips and reunions, and to laugh a little louder than before.",
+     "uz": "Keyin, yanvarda, kalamushlar qaytib keldi. Ular tirik edi. Odamlar ularning yana yerto'lalarda sog'lom va chaqqon yugurayotganini ko'rib, xuddi eski do'stlariga qaraganday jilmayishdi. Statistika haftama-hafta kamaydi. Gazetalar epidemiyaning tugashi haqida yoza boshladi. Odamlar ehtiyotkor, deyarli irimchi edi; ular juda erta quvonishni istamasdi. Lekin ko'chalarda yuzlar o'zgardi. Ba'zilar yana reja tuza, sayohatlar va uchrashuvlar haqida gapira va avvalgidan biroz balandroq kula boshladi."
+    },
+    {
+     "en": "Cottard was not among them. The better the news, the worse he looked. He no longer went out with his friends; he stayed at home, nervous, and asked everyone whether the authorities would soon return to their normal work. One day two men came looking for him, and he ran away through the streets. He disappeared for several days. Tarrou noted in his notebook that Cottard was the only person in Oran for whom the end of the plague was a catastrophe. These were among the last lines Tarrou wrote.",
+     "uz": "Kotar ular orasida yo'q edi. Yangiliklar qancha yaxshi bo'lsa, u shunchalik yomon ko'rinardi. U endi do'stlari bilan tashqariga chiqmas, uyda asabiy o'tirar va hammadan hokimiyat tez orada odatdagi ishiga qaytadimi, deb so'rardi. Bir kuni uni ikki kishi qidirib keldi va u ko'chalar bo'ylab qochib ketdi. U bir necha kun g'oyib bo'ldi. Taru daftariga Kotar Oranda vaboning tugashi falokat bo'lgan yagona odam ekanini yozdi. Bular Taru yozgan oxirgi satrlar qatoriga kirdi."
+    },
+    {
+     "en": "For at that moment, when everyone was beginning to hope, Tarrou fell ill. He came to Rieux's flat one evening with a fever and said, with a strange smile, that he thought he had it. Rieux did not send him to the hospital. Against the rules, he kept him at home, and his mother prepared a bed in the room next to her own. For two days and two nights, the doctor and his mother watched over him. Tarrou fought with all his calm courage. He hardly complained. He looked at Rieux's mother, sitting by the bed, with a kind of grateful tenderness.",
+     "uz": "Chunki aynan o'sha paytda, hamma umid qila boshlaganda, Taru kasal bo'lib qoldi. U bir oqshom isitma bilan Riyoning uyiga keldi va g'alati jilmayib, menda o'sha kasallik bor, shekilli, dedi. Riyo uni kasalxonaga jo'natmadi. Qoidalarga zid ravishda uni uyida qoldirdi, onasi esa o'z xonasi yonidagi xonaga karavot tayyorladi. Ikki kecha-kunduz shifokor va onasi uning tepasida o'tirishdi. Taru butun sokin jasorati bilan kurashdi. U deyarli nolimadi. Karavot yonida o'tirgan Riyoning onasiga qandaydir minnatdor mehr bilan qarardi."
+    },
+    {
+     "en": "The disease took both forms at once. Tarrou's body was burning, and his breath became short and painful. On the second night he seemed to improve a little, and Rieux let himself hope. But at dawn the fever returned with full force. Tarrou looked at the doctor and said quietly that now he was going to lose. He tried to smile. A little later, he turned his face to the wall and died, as if he had simply decided to stop fighting at last. Outside, the town was waking up to a morning that seemed almost like peace.",
+     "uz": "Kasallik bir vaqtning o'zida ikkala shaklda keldi. Taruning tanasi yonar, nafasi qisqa va og'riqli bo'lib qoldi. Ikkinchi kechasi uning ahvoli biroz yaxshilanganday bo'ldi va Riyo o'ziga umid qilishga ruxsat berdi. Lekin tong otganda isitma butun kuchi bilan qaytdi. Taru shifokorga qaradi va endi yutqazaman, dedi sekin. U jilmayishga urindi. Birozdan keyin u yuzini devorga o'girdi va vafot etdi, go'yo nihoyat kurashni to'xtatishga qaror qilganday. Tashqarida shahar deyarli tinchlikka o'xshagan tongga uyg'onayotgan edi."
+    },
+    {
+     "en": "Rieux sat beside the body for a long time. He thought that Tarrou had lived in contradiction and had found peace only in death, and that he himself would never know whether his friend had found the peace he was looking for. He thought that they had never really had time for their friendship, except for one swim in the sea. Now there would be no more time. All that was left was the memory, and the knowledge, which is all a man can win in the game of plague and life.",
+     "uz": "Riyo jasad yonida uzoq o'tirdi. U Taru qarama-qarshiliklar ichida yashab, tinchlikni faqat o'limda topganini va o'zi do'sti izlagan tinchligini topgan-topmaganini hech qachon bilmasligini o'yladi. Ularning do'stligi uchun dengizdagi bir suzishdan boshqa hech qachon haqiqiy vaqtlari bo'lmaganini o'yladi. Endi vaqt bo'lmaydi. Faqat xotira va bilim qoldi, odam vabo va hayot o'yinida yutishi mumkin bo'lgan narsa ham faqat shu."
+    },
+    {
+     "en": "The next morning a telegram arrived for the doctor. His wife had died in the sanatorium a week earlier. Rieux read it calmly. His mother looked at him, and he told her not to cry; he had been expecting it. For days now he had felt that his suffering had become too great to grow any larger. It was not a surprise, only a confirmation. He went to the window. The sky was clear and cold. The town was waiting for its liberation, and the doctor, who had worked for it more than anyone, felt that he had nothing left to wait for.",
+     "uz": "Ertasi kuni ertalab shifokorga telegramma keldi. Xotini bir hafta oldin sanatoriyda vafot etgan edi. Riyo uni xotirjam o'qidi. Onasi unga qaradi, u esa onasiga yig'lamasligini aytdi; u buni kutayotgan edi. Bir necha kundan beri u azobi shunchalik kattalashganki, endi bundan ortiq o'sa olmasligini his qilayotgan edi. Bu kutilmagan narsa emas, faqat tasdiq edi. U deraza oldiga bordi. Osmon tiniq va sovuq edi. Shahar ozodlikni kutayotgan edi, buning uchun hammadan ko'proq ishlagan shifokor esa endi kutadigan hech narsasi qolmaganini his qildi."
+    }
+   ],
+   "gloss": [
+    {
+     "t": "pulmonary",
+     "uz": "o'pkaga oid",
+     "ex": "He had the symptoms of the pulmonary form, the deadliest."
+    },
+    {
+     "t": "delirium",
+     "uz": "alahlash, hushsiz gapirish",
+     "ex": "In his delirium he asked Rieux to burn his manuscript."
+    },
+    {
+     "t": "manuscript",
+     "uz": "qo'lyozma",
+     "ex": "He asked Rieux to burn his manuscript."
+    },
+    {
+     "t": "resist",
+     "uz": "qarshilik ko'rsatmoq",
+     "ex": "Then other patients resisted the disease."
+    },
+    {
+     "t": "superstitious",
+     "uz": "irimchi, xurofotga ishonuvchi",
+     "ex": "People were careful, almost superstitious."
+    },
+    {
+     "t": "rejoice",
+     "uz": "quvonmoq, shodlanmoq",
+     "ex": "They did not want to rejoice too soon."
+    },
+    {
+     "t": "contradiction",
+     "uz": "qarama-qarshilik",
+     "ex": "Tarrou had lived in contradiction."
+    },
+    {
+     "t": "confirmation",
+     "uz": "tasdiq",
+     "ex": "It was not a surprise, only a confirmation."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "What happens to Grand?",
+     "o": [
+      "He dies of the plague",
+      "He falls ill, asks to burn his manuscript, and recovers after the serum",
+      "He leaves Oran",
+      "He finishes his book"
+     ],
+     "a": 1,
+     "why_uz": "Gran o'pka vabosiga chalinadi, alahlab qo'lyozmasini yoqishni so'raydi, lekin Kastelning zardobidan keyin tuzaladi — bu birinchi umid belgisi."
+    },
+    {
+     "q": "What is the first clear sign that the plague is ending?",
+     "o": [
+      "The gates are opened",
+      "Living rats come back in January",
+      "The prefect makes a speech",
+      "It starts snowing"
+     ],
+     "a": 1,
+     "why_uz": "Yanvarda tirik kalamushlar qaytib keladi: kasallik kalamushlar bilan boshlangan edi, ular bilan tugay boshlaydi."
+    },
+    {
+     "q": "What news does Rieux receive the morning after Tarrou's death?",
+     "o": [
+      "That the town will open",
+      "That his wife died in the sanatorium a week earlier",
+      "That Rambert has left",
+      "That Cottard was arrested"
+     ],
+     "a": 1,
+     "why_uz": "Telegrammada xotini bir hafta oldin sanatoriyda vafot etgani aytiladi. Riyo buni xotirjam qabul qiladi: azobi endi bundan ortiq o'sa olmasdi."
+    }
+   ],
+   "recap_uz": "Rojdestvo oldidan Gran o'pka vabosiga chalinadi va qo'lyozmasini yoqishni so'raydi, lekin Kastelning zardobi bilan tuzaladi. Boshqa bemorlar ham tuzala boshlaydi, yanvarda tirik kalamushlar qaytadi, statistika pasayadi. Kotar esa vaboning tugashidan qo'rqib, yashirinadi. Hamma umid qila boshlaganda Taru kasal bo'ladi va Riyoning uyida, uning va onasining qo'lida vafot etadi. Ertasi kuni Riyo xotini sanatoriyda vafot etgani haqida telegramma oladi.",
+   "note_uz": "Romanning eng achchiq kinoyasi: vabo chekinayotganda u eng yaqin odamlarni olib ketadi. Taru «qurbonlar tomonida» bo'lishni istagan edi va o'zi oxirgi qurbonlardan biriga aylanadi. Riyoning xotiniga oid xabar hech qanday dramasiz beriladi: Kamyu katta qayg'uni ataylab sokin tasvirlaydi. Kalamushlarning qaytishi doiraning yopilishi: hammasi qayerdan boshlangan bo'lsa, o'sha yerda tugaydi."
+  },
+  {
+   "part": "5",
+   "title": "The Gates Open",
+   "title_uz": "Darvozalar ochiladi",
+   "paras": [
+    {
+     "en": "On a bright February morning the gates were finally opened. There were speeches from the prefecture, announcements on the radio, headlines in every newspaper, and crowds cheering at the barriers. Trains arrived from France full of travellers, and others left full of citizens who had waited ten months for this moment. In the evening the whole town was in the streets. Church bells rang, cannons were fired from the forts, and people danced in the squares until late at night. Strangers embraced. Couples who had been separated walked slowly, holding each other, as if afraid to lose each other again.",
+     "uz": "Fevralning yorug' bir tongida darvozalar nihoyat ochildi. Prefekturadan nutqlar so'zlandi, radioda e'lonlar berildi, har bir gazetada sarlavhalar chiqdi, to'siqlar oldida esa olomon olqishladi. Fransiyadan sayohatchilarga to'la poyezdlar keldi, boshqalari esa bu lahzani o'n oy kutgan fuqarolarga to'la holda jo'nab ketdi. Kechqurun butun shahar ko'chada edi. Cherkov qo'ng'iroqlari chalindi, qal'alardan to'plar otildi, odamlar maydonlarda kech tungacha raqs tushishdi. Notanishlar bir-birini quchoqladi. Ajralgan juftliklar yana bir-birini yo'qotib qo'yishdan qo'rqqanday, bir-birini quchoqlab sekin yurishardi."
+    },
+    {
+     "en": "Rambert was at the station when the first train came in. He had imagined this moment a thousand times, and now that it had come, he was afraid. He was afraid that he had changed, that the plague had put something cold inside him that love would not melt. Then he saw her running towards him along the platform, and he did not think any more. He held her tightly, his face in her hair, and he was crying, without knowing whether his tears were for his present happiness or for a grief that he had held back for too long.",
+     "uz": "Birinchi poyezd kelganda Rambert vokzalda edi. U bu lahzani ming marta tasavvur qilgan edi, endi esa u kelganda qo'rqib ketdi. U o'zgarib qolgan bo'lishidan, vabo ichiga sevgi erita olmaydigan sovuq bir narsa solib qo'ygan bo'lishidan qo'rqdi. Keyin u perron bo'ylab o'ziga qarab yugurib kelayotgan ayolni ko'rdi va boshqa hech narsa o'ylamadi. U uni mahkam quchoqladi, yuzini sochlariga bosdi va yig'ladi, ko'z yoshlari hozirgi baxti uchunmi yoki juda uzoq ushlab turgan qayg'usi uchunmi, bilmagan holda."
+    },
+    {
+     "en": "Rieux walked through the celebrating crowds towards the poorer districts. He was still working; there were still patients. He looked at the happy faces and understood that these people had learned something during the plague, although they would soon forget it. They now knew that there is one thing one can always desire and sometimes obtain: human tenderness. Those who had asked for nothing more than to return to the people they loved had been rewarded, at least for a time. Those who had hoped for something beyond man had received no answer.",
+     "uz": "Riyo bayram qilayotgan olomon orasidan kambag'al mahallalar tomon yurdi. U hamon ishlardi, bemorlar hamon bor edi. U baxtli yuzlarga qarab, bu odamlar vabo davrida nimanidir o'rganganini, garchi tez orada unutsalar ham, tushundi. Ular endi har doim istash va ba'zan erishish mumkin bo'lgan bir narsa borligini bilishardi: insoniy mehr. Sevganlari oldiga qaytishdan ortiq hech narsa so'ramaganlar, hech bo'lmasa bir muddat, mukofotlangan edi. Insondan yuqoridagi narsani umid qilganlar esa javob olmagan edi."
+    },
+    {
+     "en": "In the street where Grand lived, Rieux heard shots. Police had surrounded a building. From a window on the upper floor, a man was firing a revolver at the street, at random. It was Cottard. He had gone mad with fear at the return of ordinary life, of the police, of the law he had escaped for ten months. After a short fight, the police broke in and dragged him out. He was shouting and struggling, and in the street some people kicked him. Rieux turned away. He thought that it was harder to think of a guilty man than of a dead one.",
+     "uz": "Gran yashaydigan ko'chada Riyo o'q ovozlarini eshitdi. Politsiya bir binoni o'rab olgan edi. Yuqori qavatdagi derazadan bir odam ko'chaga, tasodifan, revolverdan o'q uzayotgan edi. Bu Kotar edi. U oddiy hayot, politsiya, o'n oy davomida qochib yurgan qonun qaytayotganidan qo'rquvdan aqldan ozgan edi. Qisqa to'qnashuvdan keyin politsiya ichkariga bostirib kirib, uni sudrab chiqardi. U baqirib, tipirchilardi, ko'chada esa ba'zilar uni tepdi. Riyo yuzini o'girdi. U aybdor odam haqida o'ylash o'lik haqida o'ylashdan qiyinroq ekanini o'yladi."
+    },
+    {
+     "en": "Grand, on the other hand, was well. He told Rieux that he had written to Jeanne, a simple letter, and that he felt better for it. He had also started his book again. And he had made a great decision: he had cut out all the adjectives. Rieux smiled. Then he went to see the old asthmatic patient, who was still counting his peas and who seemed delighted by the end of the epidemic. The old man said that people would build a monument to the dead, and make speeches, and then go back to their business as before. He laughed his little wheezing laugh.",
+     "uz": "Gran esa, aksincha, yaxshi edi. U Riyoga Jannaga oddiy bir xat yozganini va shundan keyin o'zini yaxshiroq his qilayotganini aytdi. U kitobini ham qaytadan boshlagan edi. Va katta bir qaror qabul qilgan edi: u barcha sifatlarni olib tashlagan edi. Riyo jilmaydi. Keyin u hamon no'xatlarini sanab o'tirgan va epidemiya tugaganidan juda xursand ko'ringan keksa astmatik bemorni ko'rgani bordi. Chol odamlar o'liklarga yodgorlik qurishini, nutqlar so'zlashini, keyin avvalgidek ishlariga qaytishini aytdi. U o'zining xirillagan kichkina kulgisi bilan kuldi."
+    },
+    {
+     "en": "It is time to reveal that the narrator of this chronicle is Dr Bernard Rieux himself. He has tried to tell the story as an honest witness, using his own memories, the notes of Tarrou, and the facts he could check. He has avoided saying more than he saw, and he has taken only one side: the side of those who suffered. Why did he write at all? Because he did not want to keep quiet. The people of Oran had been treated unjustly by a blind force, and someone had to keep a record of it, so that their pain would not disappear without a trace.",
+     "uz": "Bu xronikaning hikoyachisi doktor Bernar Riyoning o'zi ekanini oshkor qilish vaqti keldi. U o'z xotiralari, Taruning yozuvlari va tekshira olgan dalillari asosida voqeani halol guvoh sifatida aytib berishga harakat qildi. U ko'rganidan ortiq gapirmadi va faqat bitta tomonni oldi: azob chekkanlar tomonini. Nega umuman yozdi? Chunki u jim turishni istamadi. Oran aholisiga ko'r bir kuch adolatsizlik qilgan edi va kimdir buni yozib qoldirishi kerak edi, toki ularning dardi izsiz yo'qolib ketmasin."
+    },
+    {
+     "en": "He also wanted to say something very simple, which he had learned during those months: that “there are more things to admire in men than to despise.” But he did not pretend that the story had a happy ending. Nothing had been won for ever. His chronicle was only a list of the work that had been done, and that would have to be done again, every time terror returned, by ordinary people who could not be saints and would not accept disaster, and who therefore chose, as well as they could, to heal.",
+     "uz": "U yana o'sha oylarda o'rgangan juda oddiy bir narsani aytmoqchi edi: insonlarda nafratlanishga arziydigan narsalardan ko'ra hayratlanishga arziydigan narsalar ko'proq. Lekin u hikoyaning oxiri baxtli deb da'vo qilmadi. Hech narsa abadiyga yutib olinmagan edi. Uning xronikasi faqat qilingan ishlar ro'yxati edi, bu ishlarni esa dahshat har qaytganda yana qilish kerak bo'ladi — avliyo bo'la olmaydigan, falokatni qabul qilmaydigan va shuning uchun qo'lidan kelgancha davolashni tanlaydigan oddiy odamlar tomonidan."
+    },
+    {
+     "en": "That night Rieux climbed onto the terrace where he had talked with Tarrou. Rockets were rising over the harbour, and the shouts of joy reached him in waves. He listened, and he thought that this joy was fragile. He knew something the crowd did not want to know: as the medical books say, “the plague bacillus never dies or disappears for good.” It can wait, hidden and patient, in old clothes and blankets, in boxes, in dusty rooms, for years. And one day, perhaps, it will wake up again, send its rats into the streets of another happy town, and teach people once more what they have forgotten.",
+     "uz": "O'sha kechasi Riyo Taru bilan suhbatlashgan tomga chiqdi. Port ustida mushaklar otilar, shodlik qichqiriqlari unga to'lqin-to'lqin bo'lib yetib kelardi. U tinglab, bu quvonch mo'rt ekanini o'yladi. U olomon bilishni istamagan bir narsani bilardi: tibbiyot kitoblarida aytilganidek, «vabo batsillasi hech qachon o'lmaydi va butunlay yo'qolib ketmaydi». U eski kiyim va ko'rpalarda, qutilarda, changli xonalarda yillar davomida yashirinib, sabr bilan kutishi mumkin. Va ehtimol bir kun u yana uyg'onib, kalamushlarini boshqa bir baxtli shaharning ko'chalariga yuboradi va odamlarga unutgan narsalarini yana bir bor o'rgatadi."
+    }
+   ],
+   "gloss": [
+    {
+     "t": "embrace",
+     "uz": "quchoqlamoq",
+     "ex": "Strangers embraced."
+    },
+    {
+     "t": "tenderness",
+     "uz": "mehr, nazokat",
+     "ex": "Human tenderness."
+    },
+    {
+     "t": "reward",
+     "uz": "mukofotlamoq",
+     "ex": "Had been rewarded, at least for a time."
+    },
+    {
+     "t": "at random",
+     "uz": "tasodifan, mo'ljalsiz",
+     "ex": "A man was firing a revolver at the street, at random."
+    },
+    {
+     "t": "adjective",
+     "uz": "sifat (so'z turkumi)",
+     "ex": "He had cut out all the adjectives."
+    },
+    {
+     "t": "witness",
+     "uz": "guvoh",
+     "ex": "He has tried to tell the story as an honest witness."
+    },
+    {
+     "t": "despise",
+     "uz": "nafratlanmoq, mensimaslik",
+     "ex": "There are more things to admire in men than to despise."
+    },
+    {
+     "t": "bacillus",
+     "uz": "batsilla (kasallik qo'zg'atuvchi bakteriya)",
+     "ex": "The plague bacillus never dies or disappears for good."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "What does Cottard do when the town is liberated?",
+     "o": [
+      "He leaves on the first train",
+      "He fires a revolver from his window and is arrested",
+      "He joins the celebrations",
+      "He becomes a volunteer"
+     ],
+     "a": 1,
+     "why_uz": "Oddiy hayot va politsiya qaytishidan qo'rqib aqldan ozgan Kotar derazadan o'q uzadi va politsiya uni hibsga oladi."
+    },
+    {
+     "q": "Who is the narrator of the chronicle?",
+     "o": [
+      "Tarrou",
+      "Rambert",
+      "Dr Bernard Rieux",
+      "Grand"
+     ],
+     "a": 2,
+     "why_uz": "Oxirida hikoyachi doktor Riyoning o'zi ekani oshkor bo'ladi: u halol guvoh sifatida, Taruning yozuvlaridan ham foydalanib yozgan."
+    },
+    {
+     "q": "Why does Rieux think that the joy of the crowd is threatened?",
+     "o": [
+      "Because the war will start again",
+      "Because the plague bacillus never dies and can return one day",
+      "Because Cottard is still free",
+      "Because the gates will close again tomorrow"
+     ],
+     "a": 1,
+     "why_uz": "Vabo batsillasi hech qachon butunlay yo'qolmaydi: u yillar davomida uxlab yotib, bir kun yana qaytishi mumkin. Bu romanning ogohlantiruvchi yakuni."
+    }
+   ],
+   "recap_uz": "Fevralda darvozalar ochiladi, shahar bayram qiladi. Rambert vokzalda sevgilisi bilan uchrashadi. Kotar vahimada derazadan o'q uzadi va hibsga olinadi. Gran Jannaga xat yozgan va kitobidan barcha sifatlarni olib tashlagan. Hikoyachi doktor Riyoning o'zi ekani oshkor bo'ladi: u qurbonlar uchun guvohlik berish va insonlarda hayratga arziydigan narsalar ko'proq ekanini aytish uchun yozgan. Lekin u bilarki, vabo batsillasi hech qachon o'lmaydi va bir kun yana qaytishi mumkin.",
+   "note_uz": "Romanning oxiri ham umidli, ham ogohlantiruvchi. Umidli, chunki Riyo odamlardagi yaxshilikka ishonadi. Ogohlantiruvchi, chunki «vabo» — har qanday zo'ravonlik, zulm va befarqlik — hech qachon butunlay yo'qolmaydi. Kamyu 1947-yilda, fashizm mag'lubiyatidan ikki yil o'tib, o'quvchini xotirjamlikdan saqlashni istagan. Hikoyachining kim ekanini oxirida ochish ham ma'noli: Riyo qahramon emas, guvoh bo'lishni tanlagan."
+  }
+ ]
+}
