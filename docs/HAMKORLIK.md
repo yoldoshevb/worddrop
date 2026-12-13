@@ -637,3 +637,19 @@ Egasining talablari: hammasi 100% LaTeX bo'lsin, joy keng va tartibli bo'lsin, i
 - Meta: 8 ta qahramon, 6 ta mavzu, ogohlantirish (soma, bolalarga elektr toki, o'zini jazolash, onaning o'limi, yakunda o'z joniga qasd). Oxirgi bobda bu voqea usul tafsilotlarisiz beriladi.
 - Muqova: egasi yuborgan rasm, `huxley-brave-new-world.v1.jpg` / `.webp`, o'lchami 600×847.
 - Sinov: o'quvchi va iqtibos rasmi lokal sinovda xatosiz ishladi.
+
+## 2026-12-13 — Yangi asar: George Orwell, «Nineteen Eighty-Four» (to'liq matn) (egasi: «1984 distopik full asarini qo'shing»)
+- `content/adabiyot/orwell-1984.json` qo'shildi:
+  - to'liq nashr, chunki asar jamoat mulki (Oruell 1950-yilda vafot etgan), daraja B2–C1;
+  - matn Project Gutenberg Australia #0100021 nashridan olindi, jami 104 525 so'z;
+  - 26 bob: 1-qismda 8 ta, 2-qismda 11 ta, 3-qismda 6 ta, oxirida Ilova;
+  - asl 2.9-bob ikkiga bo'lindi (Goldsteyn KITOBINING ikki qismi). Manbada sarlavhasi tushib qolgan asl 10-bob («Sizlar o'liksizlar») alohida bob qilindi.
+  - qo'sh chiziqlar (`--`) tire (`—`) bilan almashtirildi.
+- **Tarjima:**
+  - 1-bobning 48 ta xatboshisi qo'lda tarjima qilindi; bu bob bepul.
+  - Qolgan boblarda `uz` hozircha bo'sh, ularni `lit-tr` o'qish paytida avtomatik tarjima qiladi va keshlaydi.
+  - Qolgan boblarni keyingi sessiyalarda qo'lda tarjima qilish rejalashtirilgan.
+  - Atamalar: Katta Og'a, Fikr politsiyasi, Yangitil, INGSOTS, ikkifikr, fikrjinoyat, Ikki daqiqalik Nafrat, Birodarlik, KITOB, «bug'latildi».
+- Har bobda lug'at, 3 ta savol, qisqacha mazmun va tahlil bor. Meta: 9 ta qahramon, 7 ta mavzu, ogohlantirish (qiynoq, 101-xona va boshqalar).
+- Muqova: egasi yuborgan rasm, `orwell-1984.v1.jpg` / `.webp`, o'lchami 600×957.
+- Sinov: o'quvchi va iqtibos rasmi lokal sinovda xatosiz ishladi, sahifa raqamlari to'g'ri.
