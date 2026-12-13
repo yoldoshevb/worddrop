@@ -36,7 +36,7 @@ Deno.serve(async (req) => {
   const work = {
     id, title: w.title, author: w.author, year: w.year ?? null, orig_lang: w.orig_lang ?? null,
     edition: w.edition === "study" ? "study" : "full", level: w.level ?? null, genres: w.genres ?? [],
-    cover: w.cover ?? {}, meta: w.meta ?? {}, toc, words: total, sort: w.sort ?? 100,
+    cover: w.cover ?? {}, meta: w.meta ?? {}, tr: w.tr ?? null, toc, words: total, sort: w.sort ?? 100,
     published: w.published !== false, updated_at: new Date().toISOString(),
   };
   const e1 = (await sb.from("wd_lit_works").upsert(work)).error;

@@ -653,3 +653,21 @@ Egasining talablari: hammasi 100% LaTeX bo'lsin, joy keng va tartibli bo'lsin, i
 - Har bobda lug'at, 3 ta savol, qisqacha mazmun va tahlil bor. Meta: 9 ta qahramon, 7 ta mavzu, ogohlantirish (qiynoq, 101-xona va boshqalar).
 - Muqova: egasi yuborgan rasm, `orwell-1984.v1.jpg` / `.webp`, o'lchami 600×957.
 - Sinov: o'quvchi va iqtibos rasmi lokal sinovda xatosiz ishladi, sahifa raqamlari to'g'ri.
+
+## 2026-12-13 — Avtomatik tarjima uchun asar qo'llanmasi (egasi: «AIga eng qiyin jumla va so'zlarni maxsus tushuntirib, vaqt va tokendan yutish mumkinmi?»)
+- Yangi ustun: `wd_lit_works.tr` (jsonb). Migratsiya: `20261213020000_lit_works_tr.sql`. Katalog so'roviga kirmaydi, ilovaga ortiqcha yuk tushmaydi.
+- Asar JSON'ida yangi `tr` maydoni bor, uning tarkibi:
+  - `v` — qo'llanma versiyasi;
+  - `style` — uslub qoidalari: «» bilan dialog, sen/siz, prollar shevasi, bosh harflar, qo'shiqlar;
+  - `terms` — `[en, uz]` atamalar;
+  - `lines` — mashhur jumlalarning qat'iy tarjimasi;
+  - `ch` — bob indeksi bo'yicha qisqa izoh.
+- `lit-sync` (v3) `tr`ni bazaga yozadi.
+- `lit-tr` (v6) qo'llanmani tizim promptiga qo'shadi. Tokenni tejash uchun faqat shu so'rovdagi xatboshilarda uchraydigan atama va jumlalar yuboriladi.
+  - Bosh harfli atamalar katta-kichik harfga qarab tekshiriladi: `Times` «three times»ga mos kelmaydi.
+- Kesh: `tr.v` hash'ga `/gN` qo'shimchasi bo'lib qo'shiladi. Qo'llanma yangilansa (v oshirilsa), o'sha asarning eski avtomatik tarjimalari qayta tarjima qilinadi. `tr`siz asarlarning keshi o'zgarmaydi.
+- «1984» uchun qo'llanma yozildi:
+  - 87 atama, 1-bobdagi qo'lda tarjimaga mos;
+  - 25 mashhur jumla;
+  - 8 bob uchun izoh: KITOB, qamoq, so'roq, Ilova va boshqalar.
+- «1984» meta'sida «Birinchi havo bazasi» «Birinchi Aerodrom» deb tuzatildi (1-bob tarjimasiga moslab).

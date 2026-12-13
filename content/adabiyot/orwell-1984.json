@@ -24,7 +24,7 @@
  "meta": {
   "title_uz": "1984",
   "orig_title": "Nineteen Eighty-Four",
-  "blurb_uz": "London, 1984-yil — Okeaniya superdavlatining «Birinchi havo bazasi». Hamma joyda Katta Og'aning yuzi va «Katta Og'a seni kuzatmoqda» yozuvi. Uylardagi teleekranlar ham ko'rsatadi, ham kuzatadi. Fikr politsiyasi hatto yuz ifodangizni ham jazolaydi. Haqiqat vazirligida o'tmishni qayta yozadigan oddiy xizmatchi Uinston Smit yashirincha kundalik yozishni boshlaydi, keyin esa Juliyani sevib qoladi. Bu dunyoda sevgi va mustaqil fikr — eng og'ir jinoyat.",
+  "blurb_uz": "London, 1984-yil — Okeaniya superdavlatining «Birinchi Aerodrom». Hamma joyda Katta Og'aning yuzi va «Katta Og'a seni kuzatmoqda» yozuvi. Uylardagi teleekranlar ham ko'rsatadi, ham kuzatadi. Fikr politsiyasi hatto yuz ifodangizni ham jazolaydi. Haqiqat vazirligida o'tmishni qayta yozadigan oddiy xizmatchi Uinston Smit yashirincha kundalik yozishni boshlaydi, keyin esa Juliyani sevib qoladi. Bu dunyoda sevgi va mustaqil fikr — eng og'ir jinoyat.",
   "why_uz": "XX asrning eng ta'sirli romanlaridan biri. «Katta Og'a», «ikkifikr», «Fikr politsiyasi», «101-xona» kabi so'zlar butun dunyo tillariga kirgan. Roman kuzatuv, tashviqot, tarixni soxtalashtirish va til orqali fikrni boshqarish haqida — bugun ham dolzarb. Asl inglizcha matn, aniq va kuchli nasr: B2–C1 o'quvchi uchun siyosiy va falsafiy lug'atni o'rganishning eng yaxshi yo'li.",
   "author_uz": "Jorj Oruell (asl ismi Erik Artur Bler, 1903–1950) — ingliz yozuvchisi va jurnalisti. Hindistonda tug'ilgan, Birmada politsiyachi bo'lib xizmat qilgan, Ispaniya fuqarolar urushida qatnashib, yaralangan. Har qanday totalitarizmning ashaddiy tanqidchisi. «1984»ni Shotlandiyadagi Yura orolida, og'ir kasallik paytida yozgan; roman 1949-yil iyunda chiqdi, Oruell esa yetti oydan keyin, 1950-yil yanvarida vafot etdi.",
   "edition_uz": "To'liq matn. Oruell 1950-yilda vafot etgan, asar jamoat mulki (O'zbekistonda muallif vafotidan 70 yil o'tgach). Inglizcha matn — Project Gutenberg Australia #0100021 nashri asosida; qo'sh chiziqlar (--) tire bilan almashtirilgan. Asl romandagi Ikkinchi qismning 9-bobi juda uzun bo'lgani uchun WordDrop uni ikki bobga (Goldsteyn kitobining ikki qismi) ajratdi; manbada sarlavhasi tushib qolgan 10-bob alohida bob sifatida berilgan, Ilova esa Uchinchi qism oxirida. Bob nomlari WordDrop'niki. 1-bobning o'zbekcha tarjimasi har bir xatboshi bo'yicha qo'lda qilingan; qolgan boblarning tarjimasi hozircha avtomatik (o'qish paytida chiqadi) — ular ham bosqichma-bosqich qo'lda tarjima qilinadi. Muqova rasmi — foydalanuvchi taqdim etgan dizayn.",
@@ -98,6 +98,492 @@
     "uz": "Haqiqat — «ikki karra ikki to'rt» deyish erkinligi"
    }
   ]
+ },
+ "tr": {
+  "v": 1,
+  "style": "- Write natural literary Uzbek (Latin), not word-for-word. Keep every sentence and detail; never summarize or skip.\n- Dialogue: English 'single quotes' become Uzbek «guillemets». Speech tags inside: «Gap, — dedi u, — davomi.»\n- Address: Winston and Julia say \"sen\" to each other. O'Brien says \"sen\" to Winston; Winston says \"siz\" to O'Brien. Strangers, officials and proles use \"siz\". Parsons, Syme: \"sen\" with Winston.\n- Proles speak broken Cockney ('ere, 'e, ain't, 'opeless): render as simple colloquial Uzbek (so'zlashuv uslubi), not standard.\n- Text in CAPITALS (slogans, diary, headlines) stays in CAPITALS in Uzbek.\n- Words in single quotes for Newspeak (e.g. 'doublethink') keep the Uzbek Newspeak term in «».\n- Song lines (\"Oranges and lemons…\", \"Under the spreading chestnut tree…\") and the Newspeak/Times telegraphic messages (\"times 17.3.84 bb speech malreported…\"): keep them in English exactly, then add the Uzbek meaning in brackets [ ... ].\n- Use dash — for dashes. Use ' for o', g' and tutuq belgisi; never Cyrillic letters.\n- Units: keep metres, kilometres, grammes as they are (metr, gramm); \"pint\" = pinta, \"litre\" = litr.",
+  "terms": [
+   [
+    "Big Brother",
+    "Katta Og'a"
+   ],
+   [
+    "Thought Police",
+    "Fikr politsiyasi"
+   ],
+   [
+    "telescreen",
+    "teleekran"
+   ],
+   [
+    "Newspeak",
+    "Yangitil"
+   ],
+   [
+    "Oldspeak",
+    "Eskitil"
+   ],
+   [
+    "Ingsoc",
+    "INGSOTS"
+   ],
+   [
+    "English Socialism",
+    "Ingliz sotsializmi"
+   ],
+   [
+    "doublethink",
+    "ikkifikr"
+   ],
+   [
+    "thoughtcrime",
+    "fikrjinoyat"
+   ],
+   [
+    "crimethink",
+    "fikrjinoyat"
+   ],
+   [
+    "facecrime",
+    "yuzjinoyat"
+   ],
+   [
+    "sexcrime",
+    "jinsjinoyat"
+   ],
+   [
+    "crimestop",
+    "jinoyatto'xtat"
+   ],
+   [
+    "blackwhite",
+    "oqqora"
+   ],
+   [
+    "duckspeak",
+    "g'oqillash (o'rdakcha gapirish)"
+   ],
+   [
+    "goodthink",
+    "yaxshifikr"
+   ],
+   [
+    "oldthink",
+    "eskifikr"
+   ],
+   [
+    "bellyfeel",
+    "qorinsezgi"
+   ],
+   [
+    "ownlife",
+    "o'zhayot"
+   ],
+   [
+    "unperson",
+    "noinson"
+   ],
+   [
+    "vaporized",
+    "bug'latildi"
+   ],
+   [
+    "vaporize",
+    "bug'latmoq"
+   ],
+   [
+    "ungood",
+    "noyaxshi"
+   ],
+   [
+    "plusgood",
+    "plyusyaxshi"
+   ],
+   [
+    "doubleplusgood",
+    "ikkiplyusyaxshi"
+   ],
+   [
+    "doubleplusungood",
+    "ikkiplyusnoyaxshi"
+   ],
+   [
+    "joycamp",
+    "quvonchlager"
+   ],
+   [
+    "Pornosec",
+    "Pornobo'lim"
+   ],
+   [
+    "Ministry of Truth",
+    "Haqiqat vazirligi"
+   ],
+   [
+    "Ministry of Love",
+    "Muhabbat vazirligi"
+   ],
+   [
+    "Ministry of Peace",
+    "Tinchlik vazirligi"
+   ],
+   [
+    "Ministry of Plenty",
+    "Mo'l-ko'llik vazirligi"
+   ],
+   [
+    "Minitrue",
+    "Minihaq"
+   ],
+   [
+    "Miniluv",
+    "Minimuh"
+   ],
+   [
+    "Minipax",
+    "Minitinch"
+   ],
+   [
+    "Miniplenty",
+    "Minimo'l"
+   ],
+   [
+    "Inner Party",
+    "Ichki Partiya"
+   ],
+   [
+    "Outer Party",
+    "Tashqi Partiya"
+   ],
+   [
+    "Party",
+    "Partiya"
+   ],
+   [
+    "proles",
+    "prollar"
+   ],
+   [
+    "prole",
+    "prol"
+   ],
+   [
+    "Oceania",
+    "Okeaniya"
+   ],
+   [
+    "Eurasia",
+    "Yevraziya"
+   ],
+   [
+    "Eastasia",
+    "Sharqiy Osiyo"
+   ],
+   [
+    "Airstrip One",
+    "Birinchi Aerodrom"
+   ],
+   [
+    "Victory Mansions",
+    "«G'alaba» uylari"
+   ],
+   [
+    "Victory Gin",
+    "«G'alaba» jini"
+   ],
+   [
+    "Victory Cigarettes",
+    "«G'alaba» sigaretlari"
+   ],
+   [
+    "Victory Coffee",
+    "«G'alaba» qahvasi"
+   ],
+   [
+    "Victory Square",
+    "G'alaba maydoni"
+   ],
+   [
+    "Two Minutes Hate",
+    "Ikki daqiqalik Nafrat"
+   ],
+   [
+    "Hate Week",
+    "Nafrat haftasi"
+   ],
+   [
+    "Hate Song",
+    "Nafrat qo'shig'i"
+   ],
+   [
+    "Records Department",
+    "Hujjatlar bo'limi"
+   ],
+   [
+    "Fiction Department",
+    "Badiiy adabiyot bo'limi"
+   ],
+   [
+    "Research Department",
+    "Tadqiqot bo'limi"
+   ],
+   [
+    "Brotherhood",
+    "Birodarlik"
+   ],
+   [
+    "THE BOOK",
+    "KITOB"
+   ],
+   [
+    "the book",
+    "kitob (Goldsteynning KITOBI)"
+   ],
+   [
+    "Spies",
+    "Josuslar"
+   ],
+   [
+    "Junior Anti-Sex League",
+    "Yoshlar Antiseks Ligasi"
+   ],
+   [
+    "Anti-Sex League",
+    "Antiseks Ligasi"
+   ],
+   [
+    "Community Centre",
+    "Jamoat markazi"
+   ],
+   [
+    "speakwrite",
+    "gapir-yozgich"
+   ],
+   [
+    "memory hole",
+    "xotira tuynugi"
+   ],
+   [
+    "Physical Jerks",
+    "Jismoniy mashqlar"
+   ],
+   [
+    "Floating Fortress",
+    "Suzuvchi Qal'a"
+   ],
+   [
+    "rocket bomb",
+    "raketa-bomba"
+   ],
+   [
+    "Golden Country",
+    "Oltin o'lka"
+   ],
+   [
+    "Chestnut Tree",
+    "Kashtan daraxti"
+   ],
+   [
+    "Room 101",
+    "101-xona"
+   ],
+   [
+    "Neo-Bolshevism",
+    "Neobolshevizm"
+   ],
+   [
+    "Death-worship",
+    "O'limga sig'inish"
+   ],
+   [
+    "Obliteration of the Self",
+    "O'zlikni yo'q qilish"
+   ],
+   [
+    "Goldstein",
+    "Goldsteyn"
+   ],
+   [
+    "O'Brien",
+    "O'Brayen"
+   ],
+   [
+    "Charrington",
+    "Charrington"
+   ],
+   [
+    "Katharine",
+    "Katarin"
+   ],
+   [
+    "Julia",
+    "Juliya"
+   ],
+   [
+    "Syme",
+    "Saym"
+   ],
+   [
+    "Parsons",
+    "Parsons"
+   ],
+   [
+    "Ampleforth",
+    "Ampleforth"
+   ],
+   [
+    "Tillotson",
+    "Tillotson"
+   ],
+   [
+    "Withers",
+    "Uizers"
+   ],
+   [
+    "Ogilvy",
+    "O'gilvi"
+   ],
+   [
+    "Rutherford",
+    "Ruterford"
+   ],
+   [
+    "Aaronson",
+    "Aaronson"
+   ],
+   [
+    "St Clement",
+    "Avliyo Klement"
+   ],
+   [
+    "St Martin",
+    "Avliyo Martin"
+   ],
+   [
+    "Times",
+    "«Tayms»"
+   ],
+   [
+    "comrade",
+    "o'rtoq"
+   ],
+   [
+    "overalls",
+    "kombinezon"
+   ],
+   [
+    "the dead",
+    "o'liklar"
+   ]
+  ],
+  "lines": [
+   [
+    "BIG BROTHER IS WATCHING YOU",
+    "KATTA OG'A SENI KUZATMOQDA"
+   ],
+   [
+    "WAR IS PEACE",
+    "URUSH — BU TINCHLIK"
+   ],
+   [
+    "FREEDOM IS SLAVERY",
+    "ERKINLIK — BU QULLIK"
+   ],
+   [
+    "IGNORANCE IS STRENGTH",
+    "JAHOLAT — BU KUCH"
+   ],
+   [
+    "Who controls the past controls the future: who controls the present controls the past",
+    "O'tmishni boshqargan kelajakni boshqaradi; hozirni boshqargan o'tmishni boshqaradi"
+   ],
+   [
+    "If there is hope, it lies in the proles",
+    "Agar umid bo'lsa, u prollardadir"
+   ],
+   [
+    "Freedom is the freedom to say that two plus two make four",
+    "Erkinlik — ikki qo'shuv ikki to'rt deyish erkinligi"
+   ],
+   [
+    "We shall meet in the place where there is no darkness",
+    "Biz qorong'ilik bo'lmagan joyda uchrashamiz"
+   ],
+   [
+    "We are the dead",
+    "Biz o'liklarmiz"
+   ],
+   [
+    "You are the dead",
+    "Sizlar o'liksizlar"
+   ],
+   [
+    "I understand HOW: I do not understand WHY",
+    "QANDAYligini tushunaman; NIMA UCHUNligini tushunmayman"
+   ],
+   [
+    "imagine a boot stamping on a human face",
+    "inson yuzini bosib turgan etikni tasavvur qil"
+   ],
+   [
+    "If you are a man, Winston, you are the last man",
+    "Agar sen inson bo'lsang, Uinston, sen so'nggi insonsan"
+   ],
+   [
+    "Do it to Julia",
+    "Buni Juliyaga qiling"
+   ],
+   [
+    "the worst thing in the world",
+    "dunyodagi eng dahshatli narsa"
+   ],
+   [
+    "Power is not a means; it is an end",
+    "Hokimiyat — vosita emas, u maqsadning o'zi"
+   ],
+   [
+    "He loved Big Brother",
+    "U Katta Og'ani sevardi"
+   ],
+   [
+    "I sold you and you sold me",
+    "Men seni sotdim, sen meni sotding"
+   ],
+   [
+    "Under the spreading chestnut tree",
+    "Yoyilgan kashtan daraxti ostida"
+   ],
+   [
+    "2 + 2 = 5",
+    "2 + 2 = 5"
+   ],
+   [
+    "TWO AND TWO MAKE FIVE",
+    "IKKI QO'SHUV IKKI — BESH"
+   ],
+   [
+    "GOD IS POWER",
+    "XUDO — BU KUCH"
+   ],
+   [
+    "DOWN WITH BIG BROTHER",
+    "YO'QOLSIN KATTA OG'A"
+   ],
+   [
+    "They got me a long time ago",
+    "Ular meni ancha oldin qo'lga olishgan"
+   ]
+  ],
+  "ch": {
+   "16": "Extracts from Goldstein's BOOK (Chapter III 'War is Peace'): formal, analytical, academic Uzbek like a political treatise; long sentences are fine. Narrative frame (Hate Week, Winston) stays literary.",
+   "17": "Goldstein's BOOK, Chapter I 'Ignorance is Strength': formal analytical style. The High = Yuqorilar, the Middle = O'rtalar, the Low = Quyilar; oligarchical collectivism = oligarxik kollektivizm.",
+   "18": "The arrest. The prole woman's song is Cockney: keep song lines in English with Uzbek meaning in brackets. The iron voice from the telescreen speaks short, cold commands.",
+   "19": "Prison cells. Telescreen orders are barked commands (e.g. 'Smith! 6079 Smith W.!'). Parsons speaks in an excited, childish, loyal tone.",
+   "20": "Interrogation. O'Brien is calm, patient, almost teacherly; uses 'sen'. Keep the exact numbers of fingers.",
+   "21": "O'Brien explains why the Party seeks power: keep his speech as a calm philosophical monologue.",
+   "24": "Final chapter. Keep the last sentences very simple and short, as in the original.",
+   "25": "Appendix: a neutral, scholarly reference text about Newspeak in the past tense. Newspeak example words: keep the English word, then the Uzbek gloss in brackets, e.g. ungood [noyaxshi]."
+  }
  },
  "chapters": [
   {

@@ -12,8 +12,25 @@ const DAY_LIMIT = 600; // yangi (keshda yo'q) tarjimalar, bitta foydalanuvchiga 
 
 function hash(s: string) { let h = 5381; for (let k = 0; k < s.length; k++) h = ((h << 5) + h + s.charCodeAt(k)) | 0; return (h >>> 0).toString(36) + ":" + s.length; }
 
-async function translate(work: string, author: string, items: { i: number; en: string }[]): Promise<Record<number, string>> {
-  const sys = `You are a literary translator from English into Uzbek (Latin script). Translate each paragraph of "${work}" by ${author} faithfully and naturally, keeping dialogue, names and tone. Use the apostrophe ' in o', g' and for tutuq belgisi. Do not add comments. Return JSON {"t":[{"i":number,"uz":string}]}.`;
+// Asar qo'llanmasi (wd_lit_works.tr): {v, style, terms:[[en,uz]], lines:[[en,uz]], ch:{idx:izoh}}.
+// Tokenni tejash uchun faqat shu xatboshilarda uchraydigan atama va jumlalar yuboriladi.
+function guide(tr: any, idx: number, items: { en: string }[]): string {
+  if (!tr) return "";
+  const raw = items.map((x) => x.en).join(" "), txt = raw.toLowerCase();
+  // Bosh harfli atama — katta-kichik harfga qarab (Times ≠ «three times»), qolgani — farqsiz.
+  const hit = (a: any) => { if (!Array.isArray(a) || !a[0]) return false; const k = String(a[0]); return /[A-Z]/.test(k) ? raw.includes(k) : txt.includes(k.toLowerCase()); };
+  const terms = (tr.terms || []).filter(hit).map((a: any) => `${a[0]} = ${a[1]}`);
+  const lines = (tr.lines || []).filter(hit).map((a: any) => `"${a[0]}" -> "${a[1]}"`);
+  const out: string[] = [];
+  if (tr.style) out.push("STYLE RULES:\n" + tr.style);
+  if (tr.ch?.[idx]) out.push("THIS CHAPTER: " + tr.ch[idx]);
+  if (terms.length) out.push("FIXED TERMS (always use exactly):\n" + terms.join("\n"));
+  if (lines.length) out.push("FIXED TRANSLATIONS of famous lines (use verbatim when the English line occurs):\n" + lines.join("\n"));
+  return out.length ? "\n\n" + out.join("\n\n") : "";
+}
+
+async function translate(work: string, author: string, items: { i: number; en: string }[], extra_sys = ""): Promise<Record<number, string>> {
+  const sys = `You are a literary translator from English into Uzbek (Latin script). Translate each paragraph of "${work}" by ${author} faithfully and naturally, keeping dialogue, names and tone. Use the apostrophe ' in o', g' and for tutuq belgisi. Do not add comments. Return JSON {"t":[{"i":number,"uz":string}]}.` + extra_sys;
   const user = JSON.stringify(items.map((x) => ({ i: x.i, en: x.en })));
   for (const model of ["openai/gpt-oss-120b", "qwen/qwen3.8-27b", "openai/gpt-oss-20b"]) {
     try {
@@ -56,6 +73,8 @@ Deno.serve(async (req) => {
   }
 
   const paras: any[] = ch.body?.paras || [];
+  const { data: w } = await sb.from("wd_lit_works").select("title, author, tr").eq("id", work).maybeSingle();
+  const gv = w?.tr?.v ? "/g" + w.tr.v : ""; // qo'llanma yangilansa, eski kesh qayta tarjima qilinadi
   const res: Record<number, string> = {};
   const need: { i: number; en: string; h: string }[] = [];
   const { data: cached } = await sb.from("wd_lit_tr").select("i, uz, h").eq("work_id", work).eq("idx", idx).in("i", want);
@@ -63,7 +82,7 @@ Deno.serve(async (req) => {
   for (const i of want) {
     const p = paras[i]; if (!p) continue;
     if (p.uz) { res[i] = p.uz; continue; }
-    const h = hash(String(p.en || "")); const c: any = cmap.get(i);
+    const h = hash(String(p.en || "")) + gv; const c: any = cmap.get(i);
     if (c && c.h === h) res[i] = c.uz; else need.push({ i, en: String(p.en || ""), h });
   }
 
@@ -72,8 +91,7 @@ Deno.serve(async (req) => {
     const day = new Date().toISOString().slice(0, 10);
     const { data: u } = await sb.from("wd_lit_tr_use").select("n").eq("user_key", key).eq("day", day).maybeSingle();
     if ((u?.n || 0) + need.length > DAY_LIMIT) return J({ t: res, limit: true });
-    const { data: w } = await sb.from("wd_lit_works").select("title, author").eq("id", work).maybeSingle();
-    const got = await translate(w?.title || work, w?.author || "", need);
+    const got = await translate(w?.title || work, w?.author || "", need, guide(w?.tr, idx, need));
     const rows = need.filter((x) => got[x.i]).map((x) => ({ work_id: work, idx, i: x.i, uz: got[x.i], h: x.h }));
     if (rows.length) {
       await sb.from("wd_lit_tr").upsert(rows);
