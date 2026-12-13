@@ -672,3 +672,7 @@ Egasining talablari: hammasi 100% LaTeX bo'lsin, joy keng va tartibli bo'lsin, i
   - 8 bob uchun izoh: KITOB, qamoq, so'roq, Ilova va boshqalar.
 - «1984» meta'sida «Birinchi havo bazasi» «Birinchi Aerodrom» deb tuzatildi (1-bob tarjimasiga moslab).
 - `lit-tr` (v8): avtomatik tarjimadagi ‘ ’ ʻ ʼ belgilari oddiy apostrofga almashtiriladi. Jonli sinovda (3.2-bob) dialoglar «» ichida chiqdi; topilgan kamchiliklar (Winston, needle) qo'llanmaning v2 versiyasida tuzatildi.
+- Qo'llanma v3 (101 atama):
+  - atamalardan qavslar olib tashlandi, chunki model ularni matnga ko'chirib qo'yayotgan edi;
+  - ter, ikki qo'shuv ikki va idiomalar qoidasi qo'shildi («How can I help it?» va boshqalar).
+- Jonli sinovda (3.2-bob, 6 ta xatboshi) atamalar, «sen/siz» murojaati, «» va apostrof to'g'ri chiqdi. Sinov paytida bob vaqtincha bepul qilingan edi, keyin yana pullik holatiga qaytarildi.
