@@ -1,5 +1,5 @@
 /* =====================================================================
-   WordDrop v123 — «Adabiyot» rejimi (v123: so'z kartasi va bob lug'ati kitob uslubida, Takrorimga qo'shilganda kartochka qutiga tushadi; bob savollari har bobga o'z to'plami — tushunish, to'g'ri/noto'g'ri, bo'shliq, juftlash, tartib, qahramon, o'z so'zingiz bilan — bitta-bitta kartada; Pushti va Ko'k o'qish ranglari; v122: kitob javoni toifalar bo'yicha rangli shisha tokchalarda, kitobga bosilganda qimirlaydi, 3 marta tez bosilganda javondan 3D shaklda chiqib ochiladi va yangi boblar sahifasiga o'tadi, orqaga qaytganda joyiga uchib tushadi; kitob tovushlari Web Audio'da yaratiladi; v121: to'plamlarda part asar nomi bo'lsa (masalan, pyesa nomi), mundarijada va bob sarlavhasida shu nom chiqadi, iqtibos rasmi ostida to'plam emas, shu asar nomi va uning ichidagi bob raqami; v120: quote.v5.js; v119: quote.v4.js; v118: iqtibos rasmida haqiqiy sahifa raqami — quote.v3.js; v117: iqtibos rasmi quote.v2.js — 3D kitob sahifasi, qo'lda chizilgan belgilar; v116: matnni belgilab iqtibos rasmi — quote.v1.js; v115: shriftlar, ko'z himoyasi, ovozli o'qish, fokus)
+   WordDrop v124 — «Adabiyot» rejimi (v124: Pushti va Ko'k faqat bob matni joyida rangli shisha bo'lib chiqadi, javon va boshqa sahifalar ilova rangida qoladi; v123: so'z kartasi va bob lug'ati kitob uslubida, Takrorimga qo'shilganda kartochka qutiga tushadi; bob savollari har bobga o'z to'plami — tushunish, to'g'ri/noto'g'ri, bo'shliq, juftlash, tartib, qahramon, o'z so'zingiz bilan — bitta-bitta kartada; Pushti va Ko'k o'qish ranglari; v122: kitob javoni toifalar bo'yicha rangli shisha tokchalarda, kitobga bosilganda qimirlaydi, 3 marta tez bosilganda javondan 3D shaklda chiqib ochiladi va yangi boblar sahifasiga o'tadi, orqaga qaytganda joyiga uchib tushadi; kitob tovushlari Web Audio'da yaratiladi; v121: to'plamlarda part asar nomi bo'lsa (masalan, pyesa nomi), mundarijada va bob sarlavhasida shu nom chiqadi, iqtibos rasmi ostida to'plam emas, shu asar nomi va uning ichidagi bob raqami; v120: quote.v5.js; v119: quote.v4.js; v118: iqtibos rasmida haqiqiy sahifa raqami — quote.v3.js; v117: iqtibos rasmi quote.v2.js — 3D kitob sahifasi, qo'lda chizilgan belgilar; v116: matnni belgilab iqtibos rasmi — quote.v1.js; v115: shriftlar, ko'z himoyasi, ovozli o'qish, fokus)
    ---------------------------------------------------------------------
    Alohida fayl: ilova uni faqat Adabiyot ochilganda yuklaydi.
    Ma'lumot: Supabase wd_lit_works (katalog + mundarija) va
@@ -621,9 +621,9 @@ async function renderRead(id,idx){
   const keys=glossKeys(body.gloss||[]);
   const prev=w.toc[idx-1], next=w.toc[idx+1];
   sc.innerHTML=`<article class="${artCls()}" style="--fs:${S.set.fs}px">
-    <header class="lr-hd"><span>${c.part?partName(c.part)+' · ':''}${idx+1}-bob</span><h1>${esc(c.title)}</h1><p>${esc(c.title_uz)} · ${mins(c.words)} daqiqa</p></header>
+    <div class="lr-pane"><header class="lr-hd"><span>${c.part?partName(c.part)+' · ':''}${idx+1}-bob</span><h1>${esc(c.title)}</h1><p>${esc(c.title_uz)} · ${mins(c.words)} daqiqa</p></header>
     ${w.edition==='study'&&idx===0?`<p class="lr-ed">O'quv nashri: asar mazmuni WordDrop qayta hikoyasida, asl matn emas.</p>`:''}
-    <div class="lr-body">${(body.paras||[]).map((pp,i)=>`<div class="lr-p${pp.uz?'':' need'}" data-i="${i}"><p class="lr-en" lang="en">${markup(pp.en||'',keys)}</p><p class="lr-uz">${pp.uz?esc(pp.uz):''}</p><button class="lr-pt" data-pt="${i}" aria-label="Tarjima">${I.tr}</button></div>`).join('')}</div>
+    <div class="lr-body">${(body.paras||[]).map((pp,i)=>`<div class="lr-p${pp.uz?'':' need'}" data-i="${i}"><p class="lr-en" lang="en">${markup(pp.en||'',keys)}</p><p class="lr-uz">${pp.uz?esc(pp.uz):''}</p><button class="lr-pt" data-pt="${i}" aria-label="Tarjima">${I.tr}</button></div>`).join('')}</div></div>
     <p class="lr-hint">So'zni bosing — tarjimasi chiqadi. Jumlani belgilang — undan iqtibos rasmi yasaysiz.</p>
     ${body.recap_uz?`<section class="lr-box"><h2>Qisqacha</h2><p>${esc(body.recap_uz)}</p></section>`:''}
     ${(body.gloss||[]).length?glossHTML(body.gloss):''}
@@ -1073,8 +1073,10 @@ function finishSheet(w){
     <p>${(p.done||[]).length}/${w.toc.length} bob o'qildi${qs.length?`, savollarda ${ok} ta to'g'ri javob`:''}. Lug'atdagi so'zlar Takrorimda sizni kutadi.</p>
     <button class="lt-cta" data-lib>Kitob javoniga qaytish</button></div>`, sh=>{ $(sh,'[data-lib]').onclick=()=>{ closeSheet(); while(S.stack.length>1){ S.stack.pop(); try{ history.back(); }catch(e){} } }; });
 }
-function applyTheme(){ if(!S.el) return; let t=S.set.theme; if(t==='auto') t=document.body.classList.contains('dark')?'night':'light';
-  S.el.classList.remove('th-light','th-paper','th-night','th-eye','th-black','th-pink','th-blue'); S.el.classList.add('th-'+t); applyFilter(); }
+function applyTheme(){ if(!S.el) return; let t=S.set.theme, tz='';
+  if(t==='pink'||t==='blue'){ tz=t; t='auto'; } // Pushti/Ko'k: faqat matn joyi rangli shisha, qolgan ekran ilova rangida
+  if(t==='auto') t=document.body.classList.contains('dark')?'night':'light';
+  S.el.classList.remove('th-light','th-paper','th-night','th-eye','th-black','th-pink','th-blue','tz-pink','tz-blue'); S.el.classList.add('th-'+t); if(tz) S.el.classList.add('tz-'+tz); applyFilter(); }
 
 /* =====================================================================
    USLUBLAR
@@ -1685,22 +1687,27 @@ body.lit-open #drop-overlay{z-index:3700}
 .lq2-again{margin-top:16px;display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 20px;border:1px solid var(--line);background:var(--bg);border-radius:999px;font-size:14.5px;font-weight:600}
 .lq2-again svg{width:17px;height:17px;color:var(--qt)}
 @media (max-width:380px){.lq2-m{grid-template-columns:1fr}.lq2-card{padding:18px 14px 16px}.lq2-hd h2,.lg2-hd h2{font-size:26px}}
-/* Pushti va Ko'k */
-.ltz.th-pink{--bg:#FF0090;--sur:#FF1F9E;--ink:#00006E;--mut:#16127F;--line:rgba(0,0,150,.26);--acc:#0000FE;--accs:rgba(0,0,254,.13);--hl:rgba(0,0,254,.22);--uzc:#0A0A78;--qt:#0000FE;--okc:#0000FE;--badc:#00006E;--ljsh:rgba(70,0,40,.45)}
-.ltz.th-blue{--bg:#0000FE;--sur:#0A0AE6;--ink:#FFB0DA;--mut:#FF8CC8;--line:rgba(255,120,200,.3);--acc:#FF0090;--accs:rgba(255,0,144,.18);--hl:rgba(255,0,144,.42);--uzc:#FF9ACF;--qt:#FF0090;--okc:#FF0090;--badc:#FFFFFF;--ljsh:rgba(0,0,60,.6)}
-.th-pink .lr-hd h1,.th-pink .lj-col .ll-hd h1,.th-pink .wk-hero h1,.th-pink .lw2-t,.th-pink .lg2-hd h2,.th-pink .lq2-hd h2,.th-pink .lq2-res h3,.th-pink .lq2-ring b{color:#0000FE}
-.th-blue .lr-hd h1,.th-blue .lj-col .ll-hd h1,.th-blue .wk-hero h1,.th-blue .lw2-t,.th-blue .lg2-hd h2,.th-blue .lq2-hd h2,.th-blue .lq2-res h3,.th-blue .lq2-ring b{color:#FF0090}
-.th-pink .lj-wk{--paper:#FF0090;--paper2:#FF1F9E;--ink2:#00006E;--mut2:#16127F;--rule:rgba(0,0,150,.26);--tint:#0000FE}
-.th-blue .lj-wk{--paper:#0000FE;--paper2:#0A0AE6;--ink2:#FFB0DA;--mut2:#FF8CC8;--rule:rgba(255,120,200,.3);--tint:#FF0090}
-.th-pink .lw2-card,.th-blue .lw2-card{background:var(--sur)}
-.th-pink .lq2-card .is-bad,.th-blue .lq2-card .is-bad{border-style:dashed!important}
-.th-pink .lq2-card .is-ok i,.th-pink .lq2-card .is-bad i,.th-pink .lq2-sum i,.th-pink .lq2-or .is-ok i,.th-pink .lq2-or .is-bad i,.th-pink .lq2-m button.done::after,.th-pink .lg2-l li.in .lg2-a{color:#FF0090}
-.th-blue .lq2-card .is-bad i,.th-blue .lq2-or .is-bad i,.th-blue .lq2-sum li.bad i{color:#0000FE}
-.th-pink .lw2-add,.th-blue .lw2-add{color:#fff!important}
-.th-pink .lr-en::selection,.th-pink .lr-en ::selection{background:rgba(255,255,255,.55)}
-.th-blue .lr-en::selection,.th-blue .lr-en ::selection{background:rgba(255,0,144,.55)}
-.th-pink .lw-free,.th-pink .wk-free{color:#00006E;background:rgba(255,255,255,.35)}
-.th-blue .lw-free,.th-blue .wk-free{color:#0000FE;background:#FFB0DA}
+/* Pushti va Ko'k: faqat bob matni turgan joy rangli shisha bo'ladi (javon tokchalari kabi), qolgan ekran o'zgarmaydi */
+.tz-pink .lr-pane,.tz-blue .lr-pane{position:relative;margin:0 -6px;padding:24px 20px 18px;border-radius:24px;color:var(--ink);isolation:isolate;
+  background:linear-gradient(160deg,rgba(255,255,255,.34),rgba(255,255,255,0) 38%),linear-gradient(180deg,var(--gl1),var(--gl2));
+  border:1px solid var(--glb);box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 -1px 0 rgba(0,0,0,.05),0 24px 48px -30px var(--gls);
+  -webkit-backdrop-filter:blur(16px) saturate(1.5);backdrop-filter:blur(16px) saturate(1.5)}
+.tz-pink .lr-pane::before,.tz-blue .lr-pane::before{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:-1;
+  background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.22) 45%,transparent 58%)}
+.tz-pink .lr-pane{--gl1:rgba(255,0,144,.17);--gl2:rgba(255,0,144,.09);--glb:rgba(255,0,144,.32);--gls:rgba(255,0,144,.55);
+  --ink:#0000C8;--mut:#4A3FA6;--uzc:#3B33A0;--acc:#0000FE;--accs:rgba(0,0,254,.09);--hl:rgba(0,0,254,.16);--line:rgba(0,0,200,.22)}
+.tz-blue .lr-pane{--gl1:rgba(0,0,254,.11);--gl2:rgba(0,0,254,.05);--glb:rgba(0,0,254,.26);--gls:rgba(0,0,254,.5);
+  --ink:#C8006F;--mut:#9C3A74;--uzc:#A3236C;--acc:#FF0090;--accs:rgba(255,0,144,.1);--hl:rgba(255,0,144,.2);--line:rgba(200,0,111,.24)}
+.tz-pink.th-night .lr-pane,.tz-pink.th-black .lr-pane{--gl1:rgba(255,0,144,.26);--gl2:rgba(255,0,144,.13);--glb:rgba(255,80,180,.38);--gls:rgba(255,0,144,.4);
+  --ink:#B9B9FF;--mut:#9C9CF0;--uzc:#A6A6F5;--acc:#8F8FFF;--accs:rgba(143,143,255,.14);--hl:rgba(143,143,255,.26);--line:rgba(170,170,255,.26)}
+.tz-blue.th-night .lr-pane,.tz-blue.th-black .lr-pane{--gl1:rgba(40,40,255,.32);--gl2:rgba(40,40,255,.16);--glb:rgba(110,110,255,.42);--gls:rgba(0,0,254,.45);
+  --ink:#FFB0DA;--mut:#F28CC4;--uzc:#FF9ACF;--acc:#FF5CB5;--accs:rgba(255,92,181,.14);--hl:rgba(255,0,144,.32);--line:rgba(255,140,200,.28)}
+.tz-pink.th-night .lr-pane,.tz-pink.th-black .lr-pane,.tz-blue.th-night .lr-pane,.tz-blue.th-black .lr-pane{box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 24px 48px -30px var(--gls);background:linear-gradient(160deg,rgba(255,255,255,.1),rgba(255,255,255,0) 38%),linear-gradient(180deg,var(--gl1),var(--gl2))}
+.tz-pink .lr-pane .lr-hd h1{color:#0000FE}.tz-blue .lr-pane .lr-hd h1{color:#FF0090}
+.tz-pink.th-night .lr-pane .lr-hd h1,.tz-pink.th-black .lr-pane .lr-hd h1{color:#A3A3FF}.tz-blue.th-night .lr-pane .lr-hd h1,.tz-blue.th-black .lr-pane .lr-hd h1{color:#FF5CB5}
+.tz-pink .lr-pane .lr-en ::selection,.tz-blue .lr-pane .lr-en ::selection{background:var(--hl)}
+@media (min-width:821px){.tz-pink .lr-pane,.tz-blue .lr-pane{padding-right:52px}}
+@media (max-width:520px){.tz-pink .lr-pane,.tz-blue .lr-pane{margin:0 -8px;padding:20px 16px 14px;border-radius:20px}}
 /* rang tanlagich */
 .ls-th{grid-template-columns:repeat(4,1fr)!important}
 .ls-th button i{width:32px;height:32px;display:grid;place-items:center;font-family:'Instrument Serif',Georgia,serif;font-style:normal;font-size:15px;line-height:1}
