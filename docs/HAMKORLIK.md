@@ -725,3 +725,12 @@ Egasining talablari: hammasi 100% LaTeX bo'lsin, joy keng va tartibli bo'lsin, i
 - Muqova: egasi yuborgan rasm, `fronted/lit-covers/kafka-the-trial.v1.jpg` / `.webp`, o'lchami 600×799.
 - 1-bob bepul, `sort` = 16. Janr: «Roman», «Klassika», «Ekzistensializm».
 - `lit-sync` orqali bazaga yozildi.
+
+## 2026-12-14 — Kitob javoni: rangli shisha tokchalar va 3D ochiladigan kitob (egasi: «Endi yangilang, worddropda»)
+- `lit.v121.js` → `lit.v122.js` (`app.html` yangilandi). Egasi namunada (claude.ai artifakt, v15) ma'qullagan javon jonli Adabiyot bo'limiga ko'chirildi; ma'lumot avvalgidek `wd_lit_works`dan olinadi, namunadagi parchalar ishlatilmadi.
+- Javon: kitoblar to'rt toifada (Ekzistensializm, Antiutopiya, Klassik nasr, Falsafa), har toifaning o'z rangidagi shisha tokchasi (vintli), gorizontal aylantiriladi, chap/o'ng tugmalari bor. Filtr chiplari endi janr emas, shu toifalar. Yangi asar ro'yxatda bo'lmasa, toifa janriga qarab tanlanadi (`catOf`).
+- Kitobga bosilganda qimirlaydi va «3 marta tez bosing» maslahati chiqadi; 3 marta tez bosilganda kitob javondan 3D shaklda chiqib, markazda ochiladi (qattiq mato muqova, sarlavha sahifasi, ikki varaq ag'dariladi, toifaga qarab mato xatcho'p lentasi tebranadi), so'ng boblar sahifasiga o'tadi. Klaviaturada Enter/Space darhol ochadi. Orqaga qaytilganda kitob javondagi joyiga uchib tushadi; javondagi aylantirish joyi saqlanadi.
+- Tovushlar (kitobga tegish, sirg'alib chiqish, muqova, varaq shitirlashi, yopilish, joyiga tushish) Web Audio'da shovqindan yasaladi, fayl yuklanmaydi; tepadagi karnay tugmasi bilan o'chiriladi (`wd_lit_snd`).
+- Boblar sahifasi namunadagi dizaynda: xira muqova foni, muallif, sarlavha, o'zbekcha nom, 4 ta ko'rsatkich (bob, o'qish vaqti, daraja, yil), asar rangidagi «O'qishni boshlash / Davom ettirish» tugmasi, «Mundarija / Asar haqida». Avvalgi imkoniyatlar saqlandi: Pro qulfi va «Bepul» belgisi, o'qilgan va joriy bob, qismlar bo'yicha guruhlash, ogohlantirish oynasi, qahramonlar, mavzular, nashr izohi. O'qish sahifasi o'zgarmadi.
+- `prefers-reduced-motion` yoqilgan bo'lsa, animatsiyasiz to'g'ridan-to'g'ri ochiladi. Kunduzgi va tungi mavzular qo'llab-quvvatlanadi.
+- `lit-sync` va baza o'zgarmadi.
