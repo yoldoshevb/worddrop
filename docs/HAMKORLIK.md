@@ -747,3 +747,9 @@ Egasining talablari: hammasi 100% LaTeX bo'lsin, joy keng va tartibli bo'lsin, i
 - `lit.v123.js` → `lit.v124.js` (`app.html` yangilandi).
 - «Pushti» yoki «Ko'k» tanlanganda ekran, javon, boblar sahifasi, lug'at va savollar endi ilovaning odatdagi (kunduzgi yoki tungi) rangida qoladi. Rang faqat o'qish sahifasidagi bob matni turgan joyda (sarlavha va xatboshilar, `.lr-pane`) chiqadi: javon tokchalari kabi shaffof rangli shisha (yarim shaffof pushti yoki ko'k, xira fon, yaltiroq chiziq), matn esa qarama-qarshi rangda (pushti shishada ko'k, ko'k shishada pushti). Tungi rejimda shisha va matn tuslari qorong'i fonga moslangan.
 - Ichkarida sozlama qiymati `pink`/`blue` o'zgarmadi; `applyTheme` asosiy mavzuni `auto` qilib, ustiga `tz-pink`/`tz-blue` sinfini qo'shadi.
+
+## 2026-12-15 — Javon shishasi ayrim Xiaomi telefonlarida rangsiz xira bo'lib qolardi (egasi: «baʼzi Xiaomi qurilmalarida faqatgina blur boʻlib qolar ekan»)
+- `lit.v124.js` → `lit.v125.js` (`app.html` yangilandi). Faqat front.
+- Sabab (taxmin, Xiaomi'da sinab ko'rilmagan): tokcha shishasining rangi CSS `color-mix()` bilan yozilgan edi. Eskiroq Chromium asosidagi brauzerlar (ayrim MIUI/HyperOS brauzeri va WebView'lar) uni tanimaydi va butun `background` qatorini tashlab yuboradi, natijada faqat `backdrop-filter` xiraligi qoladi.
+- Tuzatish: har toifa uchun shisha rangi (`--ga`), chet chizig'i (`--gb`) va soyasi (`--gs`) endi JSda tayyor `rgba`/`rgb` qilib hisoblanadi (`jGv`), `.lj-glass` `color-mix()`siz ishlaydi. Boblar sahifasi va savollardagi qolgan `color-mix()` ranglari uchun `@supports not (color:color-mix(...))` zaxira ranglari qo'shildi.
+- Zamonaviy brauzerlarda ko'rinish o'zgarmaydi.

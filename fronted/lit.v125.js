@@ -1,5 +1,5 @@
 /* =====================================================================
-   WordDrop v124 — «Adabiyot» rejimi (v124: Pushti va Ko'k faqat bob matni joyida rangli shisha bo'lib chiqadi, javon va boshqa sahifalar ilova rangida qoladi; v123: so'z kartasi va bob lug'ati kitob uslubida, Takrorimga qo'shilganda kartochka qutiga tushadi; bob savollari har bobga o'z to'plami — tushunish, to'g'ri/noto'g'ri, bo'shliq, juftlash, tartib, qahramon, o'z so'zingiz bilan — bitta-bitta kartada; Pushti va Ko'k o'qish ranglari; v122: kitob javoni toifalar bo'yicha rangli shisha tokchalarda, kitobga bosilganda qimirlaydi, 3 marta tez bosilganda javondan 3D shaklda chiqib ochiladi va yangi boblar sahifasiga o'tadi, orqaga qaytganda joyiga uchib tushadi; kitob tovushlari Web Audio'da yaratiladi; v121: to'plamlarda part asar nomi bo'lsa (masalan, pyesa nomi), mundarijada va bob sarlavhasida shu nom chiqadi, iqtibos rasmi ostida to'plam emas, shu asar nomi va uning ichidagi bob raqami; v120: quote.v5.js; v119: quote.v4.js; v118: iqtibos rasmida haqiqiy sahifa raqami — quote.v3.js; v117: iqtibos rasmi quote.v2.js — 3D kitob sahifasi, qo'lda chizilgan belgilar; v116: matnni belgilab iqtibos rasmi — quote.v1.js; v115: shriftlar, ko'z himoyasi, ovozli o'qish, fokus)
+   WordDrop v125 — «Adabiyot» rejimi (v125: javon shishasi va boblar sahifasi ranglari color-mix'siz ham chiqadi, ayrim Xiaomi brauzerlarida shisha rangsiz xira bo'lib qolmasligi uchun; v124: Pushti va Ko'k faqat bob matni joyida rangli shisha bo'lib chiqadi, javon va boshqa sahifalar ilova rangida qoladi; v123: so'z kartasi va bob lug'ati kitob uslubida, Takrorimga qo'shilganda kartochka qutiga tushadi; bob savollari har bobga o'z to'plami — tushunish, to'g'ri/noto'g'ri, bo'shliq, juftlash, tartib, qahramon, o'z so'zingiz bilan — bitta-bitta kartada; Pushti va Ko'k o'qish ranglari; v122: kitob javoni toifalar bo'yicha rangli shisha tokchalarda, kitobga bosilganda qimirlaydi, 3 marta tez bosilganda javondan 3D shaklda chiqib ochiladi va yangi boblar sahifasiga o'tadi, orqaga qaytganda joyiga uchib tushadi; kitob tovushlari Web Audio'da yaratiladi; v121: to'plamlarda part asar nomi bo'lsa (masalan, pyesa nomi), mundarijada va bob sarlavhasida shu nom chiqadi, iqtibos rasmi ostida to'plam emas, shu asar nomi va uning ichidagi bob raqami; v120: quote.v5.js; v119: quote.v4.js; v118: iqtibos rasmida haqiqiy sahifa raqami — quote.v3.js; v117: iqtibos rasmi quote.v2.js — 3D kitob sahifasi, qo'lda chizilgan belgilar; v116: matnni belgilab iqtibos rasmi — quote.v1.js; v115: shriftlar, ko'z himoyasi, ovozli o'qish, fokus)
    ---------------------------------------------------------------------
    Alohida fayl: ilova uni faqat Adabiyot ochilganda yuklaydi.
    Ma'lumot: Supabase wd_lit_works (katalog + mundarija) va
@@ -180,6 +180,10 @@ function renderLib(){
    Tovushlar kodda yaratiladi (Web Audio), fayl yuklanmaydi.
    ===================================================================== */
 const JCOL={amber:'#FF9F0A',blue:'#0A84FF',green:'#30B35A',violet:'#AF52DE'};
+/* eski brauzerlar (ayrim Xiaomi/MIUI) color-mix()ni bilmaydi: shisha ranglari JSda tayyor hisoblanadi */
+const jRgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+const jMix=(h,t,o)=>{ const a=jRgb(h),b=jRgb(o); return 'rgb('+a.map((v,i)=>Math.round(v*t+b[i]*(1-t))).join(',')+')'; };
+const jGv=h=>{ const c=jRgb(h).join(','); return `--g:${h};--ga:rgba(${c},.64);--gb:${jMix(h,.55,'#ffffff')};--gs:${jMix(h,.8,'#000000')}`; };
 const JCATS=[
   ['Ekzistensializm','amber',['the-stranger','kafka-the-trial','metamorphosis','kafka-the-castle','camus-the-fall','camus-the-plague','camus-exile-and-the-kingdom','camus-caligula-and-three-other-plays']],
   ['Antiutopiya','blue',['orwell-1984','orwell-animal-farm','huxley-brave-new-world','zamyatin-we']],
@@ -267,7 +271,7 @@ function jShelves(list){
   const by={}; list.forEach(w=>{ const n=catOf(w); (by[n]=by[n]||[]).push(w); });
   const ord=w=>JIDX[w.id]?JIDX[w.id].i:1000+(+w.sort||0);
   return JCATS.filter(c=>by[c[0]]).map(([n,k])=>{ const ws=by[n].sort((a,b)=>ord(a)-ord(b));
-    return `<section class="lj-cat" data-cat="${esc(n)}" style="--g:${JCOL[k]}"><div class="lj-cat-h"><h2>${esc(n)}</h2><span>${ws.length} ta kitob</span><button class="lt-ib" data-sc="-1" aria-label="Chapga">${I.back}</button><button class="lt-ib" data-sc="1" aria-label="O'ngga">${I.next}</button></div>
+    return `<section class="lj-cat" data-cat="${esc(n)}" style="${jGv(JCOL[k])}"><div class="lj-cat-h"><h2>${esc(n)}</h2><span>${ws.length} ta kitob</span><button class="lt-ib" data-sc="-1" aria-label="Chapga">${I.back}</button><button class="lt-ib" data-sc="1" aria-label="O'ngga">${I.next}</button></div>
     <div class="lj-shelf"><div class="lj-rail">${ws.map(jBook).join('')}</div><i class="lj-glass" aria-hidden="true"></i></div></section>`; }).join('');
 }
 function jBook(w){ const s=covSrc(w);
@@ -1403,9 +1407,9 @@ body.lit-open #drop-overlay{z-index:3700}
 .lj-bk::after{content:'';position:absolute;inset:0;border-radius:2px 5px 5px 2px;pointer-events:none;background:linear-gradient(90deg,rgba(0,0,0,.22),rgba(255,255,255,.14) 3%,rgba(0,0,0,0) 8%)}
 .lj-bk:focus-visible{outline:2px solid var(--acc);outline-offset:4px}
 .lj-glass{position:absolute;left:12px;right:12px;bottom:4px;height:calc(var(--bw)*.5);border-radius:9px;pointer-events:none;
-  background:linear-gradient(180deg,rgba(255,255,255,.38),rgba(255,255,255,.06) 22%,rgba(255,255,255,0) 60%,rgba(0,0,0,.06)),color-mix(in srgb,var(--g) 64%,transparent);
+  background:linear-gradient(180deg,rgba(255,255,255,.38),rgba(255,255,255,.06) 22%,rgba(255,255,255,0) 60%,rgba(0,0,0,.06)),var(--ga);
   -webkit-backdrop-filter:blur(2.5px) saturate(1.5);backdrop-filter:blur(2.5px) saturate(1.5);
-  border:1px solid color-mix(in srgb,var(--g) 55%,#fff);box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 -2px 0 rgba(0,0,0,.08),0 14px 26px -14px color-mix(in srgb,var(--g) 80%,#000)}
+  border:1px solid var(--gb);box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 -2px 0 rgba(0,0,0,.08),0 14px 26px -14px var(--gs)}
 .lj-glass::before,.lj-glass::after{content:'';position:absolute;top:50%;width:13px;height:13px;margin-top:-6.5px;border-radius:50%;
   background:radial-gradient(circle at 35% 30%,#fff,#C9CCD1 45%,#8B9098 100%);box-shadow:0 1px 2px rgba(0,0,0,.35),inset 0 -1px 1px rgba(0,0,0,.2)}
 .lj-glass::before{left:10px}.lj-glass::after{right:10px}
@@ -1419,6 +1423,22 @@ body.lit-open #drop-overlay{z-index:3700}
 .lj-dots i{width:22px;height:5px;border-radius:3px;background:color-mix(in srgb,var(--bg) 30%,transparent);transition:background .2s}
 .lj-dots i.on{background:#F2B33D}
 @media (min-width:700px){.lj-rail{padding-left:28px;padding-right:28px}.lj-cat-h{padding-left:28px}.lj-glass{left:16px;right:16px}}
+/* color-mix() yo'q brauzerlar uchun zaxira ranglar (ayrim Xiaomi/MIUI) */
+@supports not (color:color-mix(in srgb,red 50%,blue)){
+.ltz{--qt:var(--bc,#5B4A36)}
+.lj-dots i{background:rgba(128,128,128,.45)}
+.lj-wk{--tint:var(--bc,#444)}
+.lj-wk .lt-top{background:rgba(247,243,234,.84)}
+.lj-wk.scr .lt-top{background:rgba(247,243,234,.94)}
+.th-night .lj-wk .lt-top,.th-black .lj-wk .lt-top{background:rgba(19,18,15,.84)}
+.th-night .lj-wk.scr .lt-top,.th-black .lj-wk.scr .lt-top{background:rgba(19,18,15,.94)}
+.wk-hero::after{background:linear-gradient(180deg,rgba(247,243,234,.35),rgba(247,243,234,.7) 55%,var(--paper))}
+.th-night .wk-hero::after,.th-black .wk-hero::after{background:linear-gradient(180deg,rgba(19,18,15,.35),rgba(19,18,15,.7) 55%,var(--paper))}
+.wk-tabs{background:rgba(128,118,100,.16)}
+.wk-ch:active{background:rgba(128,118,100,.14)}
+.wk-ch.now{background:rgba(128,118,100,.08)}
+.wk-note.warn{border-color:#D9A85C}
+}
 /* 3D sahna */
 .lj-ov{position:fixed;inset:0;z-index:3650;perspective:1600px;perspective-origin:50% 42%;opacity:0;pointer-events:none;transition:opacity .5s ease;font-family:'Inter',system-ui,sans-serif}
 .lj-ov.on{opacity:1;pointer-events:auto}
