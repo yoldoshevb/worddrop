@@ -1,0 +1,969 @@
+{
+ "id": "hartwell-castle",
+ "order": 3,
+ "title": "Hartwell Castle",
+ "uz": "Xartuell qal'asi",
+ "type": "Qal'a",
+ "level": "B1–B2",
+ "voices": {
+  "narrator": "bf_emma",
+  "guide": "bm_daniel"
+ },
+ "speed": 0.94,
+ "map": {
+  "w": 800,
+  "h": 520,
+  "style": "park",
+  "title": "Hartwell Castle",
+  "water": [
+   {
+    "kind": "river",
+    "smooth": true,
+    "w": 46,
+    "pts": [
+     [
+      806,
+      110
+     ],
+     [
+      700,
+      92
+     ],
+     [
+      560,
+      70
+     ],
+     [
+      380,
+      58
+     ],
+     [
+      220,
+      78
+     ],
+     [
+      120,
+      150
+     ],
+     [
+      80,
+      260
+     ],
+     [
+      96,
+      360
+     ],
+     [
+      150,
+      430
+     ],
+     [
+      120,
+      526
+     ]
+    ]
+   }
+  ],
+  "walls": [
+   {
+    "ring": [
+     420,
+     270,
+     118,
+     16
+    ],
+    "h": 26
+   }
+  ],
+  "roads": [
+   {
+    "kind": "dashed",
+    "pts": [
+     [
+      420,
+      474
+     ],
+     [
+      420,
+      396
+     ]
+    ],
+    "w": 10
+   },
+   {
+    "kind": "dashed",
+    "smooth": true,
+    "pts": [
+     [
+      438,
+      474
+     ],
+     [
+      560,
+      450
+     ],
+     [
+      640,
+      370
+     ],
+     [
+      660,
+      250
+     ],
+     [
+      640,
+      104
+     ]
+    ],
+    "w": 10
+   },
+   {
+    "kind": "dashed",
+    "pts": [
+     [
+      640,
+      56
+     ],
+     [
+      652,
+      22
+     ]
+    ],
+    "w": 10
+   },
+   {
+    "kind": "dashed",
+    "smooth": true,
+    "pts": [
+     [
+      402,
+      474
+     ],
+     [
+      300,
+      452
+     ],
+     [
+      232,
+      432
+     ],
+     [
+      140,
+      384
+     ]
+    ],
+    "w": 10
+   },
+   {
+    "kind": "dashed",
+    "pts": [
+     [
+      84,
+      384
+     ],
+     [
+      58,
+      384
+     ]
+    ],
+    "w": 10
+   },
+   {
+    "kind": "dashed",
+    "smooth": true,
+    "pts": [
+     [
+      232,
+      432
+     ],
+     [
+      206,
+      360
+     ],
+     [
+      200,
+      270
+     ]
+    ],
+    "w": 8
+   },
+   {
+    "kind": "dashed",
+    "pts": [
+     [
+      518,
+      368
+     ],
+     [
+      575,
+      430
+     ]
+    ],
+    "w": 8
+   },
+   {
+    "kind": "dashed",
+    "pts": [
+     [
+      322,
+      368
+     ],
+     [
+      272,
+      442
+     ]
+    ],
+    "w": 8
+   }
+  ],
+  "bridges": [
+   {
+    "pts": [
+     [
+      640,
+      50
+     ],
+     [
+      640,
+      110
+     ]
+    ],
+    "w": 16
+   },
+   {
+    "pts": [
+     [
+      80,
+      384
+     ],
+     [
+      146,
+      384
+     ]
+    ],
+    "w": 16
+   }
+  ],
+  "icons": [
+   {
+    "k": "gate",
+    "x": 420,
+    "y": 388,
+    "rot": 90
+   }
+  ],
+  "buildings": [
+   {
+    "x": 360,
+    "y": 236,
+    "shape": "round",
+    "r": 44,
+    "h": 36,
+    "label": "Great\nHall",
+    "roofc": "#7A5A44"
+   },
+   {
+    "x": 503,
+    "y": 187,
+    "shape": "round",
+    "r": 26,
+    "h": 44,
+    "label": "Tower",
+    "roofc": "#5A6A7E"
+   },
+   {
+    "x": 420,
+    "y": 492,
+    "w": 150,
+    "d": 30,
+    "h": 18,
+    "label": "Main entrance"
+   }
+  ],
+  "trees": [
+   [
+    560,
+    160
+   ],
+   [
+    720,
+    200
+   ],
+   [
+    740,
+    380
+   ],
+   [
+    600,
+    480
+   ],
+   [
+    250,
+    340
+   ],
+   [
+    280,
+    150
+   ],
+   [
+    180,
+    480
+   ],
+   [
+    700,
+    470
+   ],
+   [
+    520,
+    470
+   ],
+   [
+    770,
+    260
+   ],
+   [
+    40,
+    470
+   ],
+   [
+    36,
+    200
+   ]
+  ],
+  "labels": [
+   {
+    "t": "River",
+    "x": 470,
+    "y": 72,
+    "c": "it"
+   },
+   {
+    "t": "River",
+    "x": 92,
+    "y": 300,
+    "c": "it",
+    "rot": -80
+   },
+   {
+    "t": "Walls",
+    "x": 560,
+    "y": 290,
+    "c": "sm"
+   },
+   {
+    "t": "South gate",
+    "x": 470,
+    "y": 412,
+    "c": "sm"
+   }
+  ],
+  "compass": [
+   740,
+   470
+  ],
+  "slots": {
+   "A": {
+    "x": 700,
+    "y": 28,
+    "kind": "hut",
+    "w": 40,
+    "d": 28
+   },
+   "B": {
+    "x": 420,
+    "y": 152,
+    "kind": "gate"
+   },
+   "C": {
+    "x": 503,
+    "y": 353,
+    "kind": "tower",
+    "w": 38,
+    "d": 38
+   },
+   "D": {
+    "x": 200,
+    "y": 250,
+    "kind": "garden"
+   },
+   "E": {
+    "x": 337,
+    "y": 353,
+    "kind": "tower",
+    "w": 38,
+    "d": 38
+   },
+   "F": {
+    "x": 712,
+    "y": 300,
+    "kind": "kiosk",
+    "w": 40,
+    "d": 30
+   },
+   "G": {
+    "x": 34,
+    "y": 384,
+    "kind": "hut",
+    "w": 34,
+    "d": 26
+   },
+   "H": {
+    "x": 372,
+    "y": 432,
+    "kind": "shop",
+    "w": 52,
+    "d": 34
+   }
+  },
+  "points": {
+   "entrance": [
+    420,
+    480
+   ],
+   "sgate": [
+    420,
+    392
+   ],
+   "hall": [
+    360,
+    236
+   ],
+   "castle": [
+    420,
+    270,
+    420
+   ],
+   "nebridge": [
+    640,
+    80
+   ],
+   "wbridge": [
+    112,
+    384
+   ]
+  },
+  "routes": {
+   "in": [
+    [
+     420,
+     474
+    ],
+    [
+     420,
+     398
+    ]
+   ],
+   "east": [
+    [
+     438,
+     474
+    ],
+    [
+     560,
+     450
+    ],
+    [
+     640,
+     370
+    ],
+    [
+     660,
+     250
+    ],
+    [
+     640,
+     104
+    ],
+    [
+     640,
+     56
+    ]
+   ],
+   "west": [
+    [
+     402,
+     474
+    ],
+    [
+     300,
+     452
+    ],
+    [
+     232,
+     432
+    ]
+   ],
+   "herb": [
+    [
+     232,
+     432
+    ],
+    [
+     206,
+     360
+    ],
+    [
+     200,
+     272
+    ]
+   ]
+  },
+  "tags": {
+   "entrance": {
+    "p": [
+     420,
+     492
+    ],
+    "h": 26,
+    "t": "Main entrance"
+   },
+   "hall": {
+    "p": [
+     360,
+     236
+    ],
+    "h": 74,
+    "t": "Great Hall"
+   },
+   "river": {
+    "p": [
+     300,
+     64
+    ],
+    "h": 4,
+    "t": "River"
+   },
+   "sgate": {
+    "p": [
+     420,
+     392
+    ],
+    "h": 34,
+    "t": "South gate"
+   },
+   "armoury": {
+    "p": [
+     337,
+     353
+    ],
+    "h": 84,
+    "t": "Armoury — zindon emas",
+    "c": "warn"
+   },
+   "closed": {
+    "p": [
+     420,
+     152
+    ],
+    "h": 48,
+    "t": "North gate — yopiq",
+    "c": "warn"
+   },
+   "staff": {
+    "p": [
+     34,
+     384
+    ],
+    "h": 40,
+    "t": "Staff car park",
+    "c": "warn"
+   }
+  },
+  "fixed": [
+   "entrance",
+   "hall",
+   "river"
+  ]
+ },
+ "questions": [
+  {
+   "n": 19,
+   "t": "Gift shop",
+   "uz": "Sovg'alar do'koni",
+   "a": "H",
+   "k": [
+    "m2",
+    "m3"
+   ],
+   "key": "just before you go through the south gate… on your left",
+   "why": "Kirishdan janubiy darvoza tomon (shimolga) yurganda chap — g'arb. Darvozadan sal oldin, chapda — H."
+  },
+  {
+   "n": 20,
+   "t": "Dungeon",
+   "uz": "Zindon",
+   "a": "C",
+   "k": [
+    "m5",
+    "m6"
+   ],
+   "key": "inside the tower at the south-east corner of the walls",
+   "why": "Devorning janubi-sharqiy burchagidagi minora — C. Janubi-g'arbdagi E — qurol-aslaha ombori (tuzoq)."
+  },
+  {
+   "n": 21,
+   "t": "Herb garden",
+   "uz": "Dorivor o'tlar bog'i",
+   "a": "D",
+   "k": [
+    "m9",
+    "m10"
+   ],
+   "key": "western path… a smaller path branches off to the right… at the end",
+   "why": "G'arbiy yo'lakda g'arbga yurganda o'ng — shimol. Shimolga ketgan kichik yo'lak oxirida D."
+  },
+  {
+   "n": 22,
+   "t": "Falconry display",
+   "uz": "Lochin namoyishi",
+   "a": "F",
+   "k": [
+    "m11",
+    "m12"
+   ],
+   "key": "about halfway along the eastern path, on your right",
+   "why": "Sharqiy yo'lak shimolga burilgach, o'ng tomon — sharq. Yo'lakning yarmida, o'ngda F."
+  },
+  {
+   "n": 23,
+   "t": "Picnic area",
+   "uz": "Piknik joyi",
+   "a": "A",
+   "k": [
+    "m13",
+    "m14"
+   ],
+   "key": "cross that bridge… the other side of the river, to your right",
+   "why": "Shimoli-sharqiy ko'prikdan shimolga o'tganda o'ng — sharq: A. G'arbiy ko'prik ortidagi G — xodimlar avtoturargohi."
+  }
+ ],
+ "script": [
+  {
+   "id": "i0",
+   "sec": "intro",
+   "v": "narrator",
+   "t": "Part four.",
+   "uz": "To'rtinchi qism.",
+   "on": "shot overview"
+  },
+  {
+   "id": "i1",
+   "sec": "intro",
+   "v": "narrator",
+   "t": "You will hear a guide talking to a group of visitors at a castle.",
+   "uz": "Siz qal'ada bir guruh tashrif buyuruvchilar bilan gaplashayotgan gidni eshitasiz."
+  },
+  {
+   "id": "i2",
+   "sec": "intro",
+   "v": "narrator",
+   "t": "Look at the map. Find the main entrance, the Great Hall and the river.",
+   "uz": "Xaritaga qarang: asosiy kirish, Katta zal va daryoni toping.",
+   "c": [
+    [
+     "main entrance",
+     "shot entrance; tag entrance"
+    ],
+    [
+     "Great Hall",
+     "shot hall; tag hall"
+    ],
+    [
+     "river",
+     "shot overview; tag river"
+    ]
+   ]
+  },
+  {
+   "id": "i3",
+   "sec": "intro",
+   "v": "narrator",
+   "t": "For questions nineteen to twenty-three, label the map with the correct letter, A to H.",
+   "uz": "19–23 savollar uchun xaritadagi to'g'ri harfni (A–H) tanlang.",
+   "c": [
+    [
+     "questions",
+     "panel"
+    ],
+    [
+     "label",
+     "shot overview"
+    ],
+    [
+     "letter",
+     "pins"
+    ]
+   ]
+  },
+  {
+   "id": "i4",
+   "sec": "intro",
+   "v": "narrator",
+   "t": "There are three letters that you do not need.",
+   "uz": "3 ta harf ortiqcha — ular chalg'itish uchun qo'yilgan."
+  },
+  {
+   "id": "i5",
+   "sec": "intro",
+   "v": "narrator",
+   "t": "Listen carefully for direction words, such as north, south, on your left and on your right.",
+   "uz": "Yo'nalish so'zlariga quloq soling: north — shimol, south — janub, on your left — chap tomoningizda, on your right — o'ng tomoningizda.",
+   "c": [
+    [
+     "direction",
+     "compass"
+    ]
+   ]
+  },
+  {
+   "id": "i6",
+   "sec": "intro",
+   "v": "narrator",
+   "t": "You now have thirty seconds to look at the map.",
+   "uz": "Endi xaritani ko'rib chiqish uchun 30 soniya vaqtingiz bor.",
+   "on": "shot entrance"
+  },
+  {
+   "id": "m0",
+   "sec": "main",
+   "v": "guide",
+   "t": "Good afternoon, and welcome to Hartwell Castle.",
+   "uz": "Xayrli kun, Xartuell qal'asiga xush kelibsiz.",
+   "on": "shot overview"
+  },
+  {
+   "id": "m1",
+   "sec": "main",
+   "v": "guide",
+   "t": "Parts of the castle are more than eight hundred years old, so please stay on the marked paths.",
+   "uz": "Qal'aning ba'zi qismlari sakkiz yuz yildan oshiq, shuning uchun belgilangan yo'laklardan chiqmang."
+  },
+  {
+   "id": "m2",
+   "sec": "main",
+   "v": "guide",
+   "t": "We're at the main entrance now, and straight ahead of us is the south gate in the castle walls.",
+   "uz": "Hozir asosiy kirishdamiz, to'g'rimizda qal'a devoridagi janubiy darvoza.",
+   "c": [
+    [
+     "main entrance",
+     "shot entrance"
+    ],
+    [
+     "south gate",
+     "route in; tag sgate"
+    ]
+   ]
+  },
+  {
+   "id": "m3",
+   "sec": "main",
+   "v": "guide",
+   "t": "Just before you go through the south gate, you'll see the gift shop on your left.",
+   "uz": "Janubiy darvozadan o'tishdan sal oldin chap tomonda sovg'alar do'konini ko'rasiz.",
+   "c": [
+    [
+     "gift shop",
+     "focus 19; g:shot H; g:pulse H"
+    ],
+    [
+     "on your left",
+     "g:reveal 19"
+    ]
+   ]
+  },
+  {
+   "id": "m4",
+   "sec": "main",
+   "v": "guide",
+   "t": "Inside the walls, the biggest building is the Great Hall, on the western side.",
+   "uz": "Devor ichidagi eng katta bino — g'arbiy tomondagi Katta zal.",
+   "c": [
+    [
+     "Great Hall",
+     "shot hall; tag hall"
+    ]
+   ]
+  },
+  {
+   "id": "m5",
+   "sec": "main",
+   "v": "guide",
+   "t": "Most visitors want to see the dungeon, and that's inside the tower at the south-east corner of the walls.",
+   "uz": "Ko'pchilik zindonni ko'rmoqchi — u devorning janubi-sharqiy burchagidagi minorada.",
+   "c": [
+    [
+     "dungeon",
+     "focus 20"
+    ],
+    [
+     "south-east corner",
+     "g:shot C; g:pulse C"
+    ],
+    [
+     "walls",
+     "g:reveal 20"
+    ]
+   ]
+  },
+  {
+   "id": "m6",
+   "sec": "main",
+   "v": "guide",
+   "t": "The tower on the opposite side, in the south-west, was the armoury, where the weapons were kept.",
+   "uz": "Qarama-qarshi tomondagi, janubi-g'arbdagi minora qurol-aslaha ombori bo'lgan.",
+   "c": [
+    [
+     "south-west",
+     "g:shot E; g:pulse E"
+    ],
+    [
+     "armoury",
+     "g:cross E armoury"
+    ]
+   ]
+  },
+  {
+   "id": "m7",
+   "sec": "main",
+   "v": "guide",
+   "t": "You'll notice the north gate too, but I'm afraid it's closed to the public at the moment.",
+   "uz": "Shimoliy darvozani ham ko'rasiz, lekin afsuski u hozir yopiq.",
+   "c": [
+    [
+     "north gate",
+     "g:shot B; g:pulse B"
+    ],
+    [
+     "closed",
+     "g:cross B closed"
+    ]
+   ]
+  },
+  {
+   "id": "m8",
+   "sec": "main",
+   "v": "guide",
+   "t": "Outside the walls, there are two paths that go round the castle, one on each side.",
+   "uz": "Devor tashqarisida qal'ani aylanib o'tadigan ikki yo'lak bor — har tomonda bittadan.",
+   "on": "shot castle"
+  },
+  {
+   "id": "m9",
+   "sec": "main",
+   "v": "guide",
+   "t": "If you take the western path, after a short distance a smaller path branches off to the right.",
+   "uz": "G'arbiy yo'lakdan yursangiz, biroz o'tib o'ngga kichikroq yo'lak ajraladi.",
+   "c": [
+    [
+     "western path",
+     "route west"
+    ],
+    [
+     "branches off",
+     "route herb"
+    ]
+   ]
+  },
+  {
+   "id": "m10",
+   "sec": "main",
+   "v": "guide",
+   "t": "Follow it to the end, and you'll come to the herb garden, which is full of plants used in medieval cooking.",
+   "uz": "Uning oxirigacha borsangiz, o'rta asrlar oshxonasida ishlatilgan o'simliklar bog'iga chiqasiz.",
+   "c": [
+    [
+     "herb garden",
+     "focus 21; g:shot D"
+    ],
+    [
+     "medieval",
+     "g:reveal 21"
+    ]
+   ]
+  },
+  {
+   "id": "m11",
+   "sec": "main",
+   "v": "guide",
+   "t": "The eastern path goes all the way up to the bridge in the north-east.",
+   "uz": "Sharqiy yo'lak shimoli-sharqdagi ko'prikkacha boradi.",
+   "c": [
+    [
+     "eastern path",
+     "route east"
+    ]
+   ]
+  },
+  {
+   "id": "m12",
+   "sec": "main",
+   "v": "guide",
+   "t": "About halfway along it, on your right, there's the falconry display, where you can watch the birds fly.",
+   "uz": "Uning taxminan yarmida, o'ng tomonda lochin namoyishi bor — qushlarning uchishini tomosha qilasiz.",
+   "c": [
+    [
+     "halfway",
+     "g:shot F; g:pulse F"
+    ],
+    [
+     "falconry display",
+     "focus 22"
+    ],
+    [
+     "birds fly",
+     "g:reveal 22"
+    ]
+   ]
+  },
+  {
+   "id": "m13",
+   "sec": "main",
+   "v": "guide",
+   "t": "And if you cross that bridge, the picnic area is just on the other side of the river, to your right.",
+   "uz": "O'sha ko'prikdan o'tsangiz, piknik joyi daryoning narigi tomonida, o'ng qo'lingizda.",
+   "c": [
+    [
+     "cross that bridge",
+     "shot nebridge"
+    ],
+    [
+     "picnic area",
+     "focus 23"
+    ],
+    [
+     "to your right",
+     "g:shot A; g:reveal 23"
+    ]
+   ]
+  },
+  {
+   "id": "m14",
+   "sec": "main",
+   "v": "guide",
+   "t": "There's another bridge on the western side, but it only leads to the staff car park.",
+   "uz": "G'arbda yana bir ko'prik bor, lekin u faqat xodimlar avtoturargohiga olib boradi.",
+   "c": [
+    [
+     "western side",
+     "g:shot wbridge"
+    ],
+    [
+     "staff car park",
+     "g:shot G; g:cross G staff"
+    ]
+   ]
+  },
+  {
+   "id": "m15",
+   "sec": "main",
+   "v": "guide",
+   "t": "Right, let's head through the south gate.",
+   "uz": "Qani, janubiy darvozadan o'tamiz.",
+   "on": "shot sgate"
+  }
+ ],
+ "v": 1,
+ "part": "Listening · Part 4",
+ "qs": "19–23"
+}

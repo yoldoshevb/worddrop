@@ -1,0 +1,886 @@
+{
+ "id": "greenvale-wildlife-park",
+ "order": 7,
+ "title": "Greenvale Wildlife Park",
+ "uz": "Grinveyl yovvoyi tabiat bog'i",
+ "type": "Hayvonot bog'i",
+ "level": "B1",
+ "voices": {
+  "narrator": "bm_george",
+  "guide": "bf_lily"
+ },
+ "speed": 0.95,
+ "map": {
+  "w": 800,
+  "h": 520,
+  "style": "park",
+  "title": "Greenvale Wildlife Park",
+  "areas": [
+   {
+    "kind": "woods",
+    "poly": [
+     [
+      520,
+      6
+     ],
+     [
+      796,
+      6
+     ],
+     [
+      796,
+      200
+     ],
+     [
+      660,
+      196
+     ],
+     [
+      580,
+      150
+     ],
+     [
+      520,
+      80
+     ]
+    ]
+   },
+   {
+    "kind": "field",
+    "rect": [
+     520,
+     384,
+     276,
+     130
+    ]
+   },
+   {
+    "kind": "water",
+    "ellipse": [
+     400,
+     262,
+     128,
+     74
+    ]
+   }
+  ],
+  "roads": [
+   {
+    "kind": "path",
+    "w": 16,
+    "pts": [
+     [
+      -6,
+      262
+     ],
+     [
+      232,
+      262
+     ]
+    ]
+   },
+   {
+    "kind": "path",
+    "w": 14,
+    "smooth": true,
+    "closed": true,
+    "pts": [
+     [
+      568.0,
+      262.0
+     ],
+     [
+      562.3,
+      291.0
+     ],
+     [
+      545.5,
+      318.0
+     ],
+     [
+      518.8,
+      341.2
+     ],
+     [
+      484.0,
+      359.0
+     ],
+     [
+      443.5,
+      370.2
+     ],
+     [
+      400.0,
+      374.0
+     ],
+     [
+      356.5,
+      370.2
+     ],
+     [
+      316.0,
+      359.0
+     ],
+     [
+      281.2,
+      341.2
+     ],
+     [
+      254.5,
+      318.0
+     ],
+     [
+      237.7,
+      291.0
+     ],
+     [
+      232.0,
+      262.0
+     ],
+     [
+      237.7,
+      233.0
+     ],
+     [
+      254.5,
+      206.0
+     ],
+     [
+      281.2,
+      182.8
+     ],
+     [
+      316.0,
+      165.0
+     ],
+     [
+      356.5,
+      153.8
+     ],
+     [
+      400.0,
+      150.0
+     ],
+     [
+      443.5,
+      153.8
+     ],
+     [
+      484.0,
+      165.0
+     ],
+     [
+      518.8,
+      182.8
+     ],
+     [
+      545.5,
+      206.0
+     ],
+     [
+      562.3,
+      233.0
+     ]
+    ]
+   },
+   {
+    "kind": "pier",
+    "w": 14,
+    "pts": [
+     [
+      400,
+      150
+     ],
+     [
+      400,
+      374
+     ]
+    ]
+   },
+   {
+    "kind": "path",
+    "w": 12,
+    "pts": [
+     [
+      568,
+      262
+     ],
+     [
+      700,
+      262
+     ]
+    ]
+   },
+   {
+    "kind": "path",
+    "w": 8,
+    "pts": [
+     [
+      528,
+      188
+     ],
+     [
+      580,
+      140
+     ]
+    ]
+   }
+  ],
+  "icons": [
+   {
+    "k": "gate",
+    "x": 6,
+    "y": 262
+   }
+  ],
+  "buildings": [
+   {
+    "x": 52,
+    "y": 222,
+    "w": 74,
+    "d": 34,
+    "h": 22,
+    "label": "Entrance"
+   }
+  ],
+  "trees": [
+   [
+    120,
+    120
+   ],
+   [
+    60,
+    400
+   ],
+   [
+    140,
+    470
+   ],
+   [
+    300,
+    470
+   ],
+   [
+    470,
+    470
+   ],
+   [
+    720,
+    330
+   ],
+   [
+    140,
+    330
+   ],
+   [
+    250,
+    60
+   ],
+   [
+    450,
+    40
+   ],
+   [
+    330,
+    30
+   ]
+  ],
+  "labels": [
+   {
+    "t": "Lake",
+    "x": 330,
+    "y": 268,
+    "c": "it"
+   },
+   {
+    "t": "Woods",
+    "x": 720,
+    "y": 100,
+    "c": "it"
+   },
+   {
+    "t": "Boardwalk",
+    "x": 414,
+    "y": 330,
+    "c": "sm",
+    "a": "start"
+   },
+   {
+    "t": "Meadow",
+    "x": 680,
+    "y": 500,
+    "c": "sm"
+   }
+  ],
+  "compass": [
+   46,
+   470
+  ],
+  "slots": {
+   "A": {
+    "x": 250,
+    "y": 136,
+    "kind": "house",
+    "w": 56,
+    "d": 40
+   },
+   "B": {
+    "x": 400,
+    "y": 100,
+    "kind": "gallery",
+    "w": 76,
+    "d": 44
+   },
+   "C": {
+    "x": 612,
+    "y": 100,
+    "kind": "garden"
+   },
+   "D": {
+    "x": 600,
+    "y": 430,
+    "kind": "shed",
+    "w": 64,
+    "d": 42
+   },
+   "E": {
+    "x": 400,
+    "y": 424,
+    "kind": "kiosk",
+    "w": 40,
+    "d": 28
+   },
+   "F": {
+    "x": 200,
+    "y": 378,
+    "kind": "hall",
+    "w": 70,
+    "d": 46
+   },
+   "G": {
+    "x": 736,
+    "y": 262,
+    "kind": "stall",
+    "w": 44,
+    "d": 30
+   },
+   "H": {
+    "x": 400,
+    "y": 262,
+    "kind": "tower",
+    "w": 26,
+    "d": 26
+   }
+  },
+  "points": {
+   "entrance": [
+    60,
+    262
+   ],
+   "west": [
+    232,
+    262
+   ],
+   "lake": [
+    400,
+    262,
+    420
+   ],
+   "north": [
+    400,
+    150
+   ],
+   "woods": [
+    640,
+    110,
+    380
+   ],
+   "east": [
+    700,
+    262
+   ]
+  },
+  "routes": {
+   "in": [
+    [
+     0,
+     262
+    ],
+    [
+     232,
+     262
+    ]
+   ],
+   "sw": [
+    [
+     232,
+     262
+    ],
+    [
+     244,
+     318
+    ],
+    [
+     290,
+     358
+    ],
+    [
+     350,
+     372
+    ]
+   ],
+   "board": [
+    [
+     400,
+     150
+    ],
+    [
+     400,
+     374
+    ]
+   ],
+   "east": [
+    [
+     568,
+     262
+    ],
+    [
+     710,
+     262
+    ]
+   ]
+  },
+  "tags": {
+   "entrance": {
+    "p": [
+     52,
+     222
+    ],
+    "h": 28,
+    "t": "Entrance"
+   },
+   "lake": {
+    "p": [
+     330,
+     262
+    ],
+    "h": 4,
+    "t": "Lake"
+   },
+   "woods": {
+    "p": [
+     720,
+     80
+    ],
+    "h": 40,
+    "t": "Woods"
+   },
+   "board": {
+    "p": [
+     400,
+     200
+    ],
+    "h": 8,
+    "t": "Boardwalk"
+   },
+   "aviary": {
+    "p": [
+     250,
+     136
+    ],
+    "h": 50,
+    "t": "Aviary — qayta qurilmoqda",
+    "c": "warn"
+   },
+   "ice": {
+    "p": [
+     400,
+     424
+    ],
+    "h": 34,
+    "t": "Ice-cream kiosk",
+    "c": "warn"
+   },
+   "barn": {
+    "p": [
+     600,
+     430
+    ],
+    "h": 50,
+    "t": "Barn — faqat xodimlar",
+    "c": "warn"
+   }
+  },
+  "fixed": [
+   "entrance",
+   "lake",
+   "woods"
+  ]
+ },
+ "questions": [
+  {
+   "n": 19,
+   "t": "Penguin pool",
+   "uz": "Pingvinlar hovuzi",
+   "a": "F",
+   "k": [
+    "m2",
+    "m3"
+   ],
+   "key": "turn right… the first enclosure you come to, on your right",
+   "why": "Ko'lga yetib o'ngga burilsangiz janubga yurasiz; o'ng — g'arb. Birinchi qo'ra — F."
+  },
+  {
+   "n": 20,
+   "t": "Viewing platform",
+   "uz": "Kuzatuv maydonchasi",
+   "a": "H",
+   "k": [
+    "m5",
+    "m6"
+   ],
+   "key": "halfway along the boardwalk",
+   "why": "Ko'lni kesib o'tuvchi yog'och yo'lakning o'rtasi — H."
+  },
+  {
+   "n": 21,
+   "t": "Reptile house",
+   "uz": "Sudralib yuruvchilar uyi",
+   "a": "B",
+   "k": [
+    "m7",
+    "m8"
+   ],
+   "key": "at the northern end of the boardwalk",
+   "why": "Yog'och yo'lakning shimoliy uchida — B. Undan g'arbdagi A — qayta qurilayotgan qushxona."
+  },
+  {
+   "n": 22,
+   "t": "Butterfly garden",
+   "uz": "Kapalaklar bog'i",
+   "a": "C",
+   "k": [
+    "m9",
+    "m10"
+   ],
+   "key": "in the north-east, on the edge of the woods",
+   "why": "Shimoli-sharq, o'rmon chekkasi — C."
+  },
+  {
+   "n": 23,
+   "t": "Picnic area",
+   "uz": "Piknik joyi",
+   "a": "G",
+   "k": [
+    "m11",
+    "m12"
+   ],
+   "key": "at the far eastern end of the park, beyond the lake path",
+   "why": "Ko'l atrofidagi yo'lakdan o'tib, eng sharqiy chekkada — G. Janubi-sharqdagi D — xodimlar ombori."
+  }
+ ],
+ "script": [
+  {
+   "id": "i0",
+   "sec": "intro",
+   "v": "narrator",
+   "t": "Part four.",
+   "uz": "To'rtinchi qism.",
+   "on": "shot overview"
+  },
+  {
+   "id": "i1",
+   "sec": "intro",
+   "v": "narrator",
+   "t": "You will hear a guide talking to visitors at a wildlife park.",
+   "uz": "Siz yovvoyi tabiat bog'ida tashrif buyuruvchilar bilan gaplashayotgan gidni eshitasiz."
+  },
+  {
+   "id": "i2",
+   "sec": "intro",
+   "v": "narrator",
+   "t": "Look at the map. Find the entrance, the lake and the woods.",
+   "uz": "Xaritaga qarang: kirish, ko'l va o'rmonni toping.",
+   "c": [
+    [
+     "entrance",
+     "shot entrance; tag entrance"
+    ],
+    [
+     "lake",
+     "shot lake; tag lake"
+    ],
+    [
+     "woods",
+     "shot woods; tag woods"
+    ]
+   ]
+  },
+  {
+   "id": "i3",
+   "sec": "intro",
+   "v": "narrator",
+   "t": "For questions nineteen to twenty-three, label the map with the correct letter, A to H.",
+   "uz": "19–23 savollar uchun xaritadagi to'g'ri harfni (A–H) tanlang.",
+   "c": [
+    [
+     "questions",
+     "panel"
+    ],
+    [
+     "label",
+     "shot overview"
+    ],
+    [
+     "letter",
+     "pins"
+    ]
+   ]
+  },
+  {
+   "id": "i4",
+   "sec": "intro",
+   "v": "narrator",
+   "t": "There are three letters that you do not need.",
+   "uz": "3 ta harf ortiqcha — ular chalg'itish uchun qo'yilgan."
+  },
+  {
+   "id": "i5",
+   "sec": "intro",
+   "v": "narrator",
+   "t": "Listen carefully for direction words, such as north, south, on your left and on your right.",
+   "uz": "Yo'nalish so'zlariga quloq soling: north — shimol, south — janub, on your left — chap tomoningizda, on your right — o'ng tomoningizda.",
+   "c": [
+    [
+     "direction",
+     "compass"
+    ]
+   ]
+  },
+  {
+   "id": "i6",
+   "sec": "intro",
+   "v": "narrator",
+   "t": "You now have thirty seconds to look at the map.",
+   "uz": "Endi xaritani ko'rib chiqish uchun 30 soniya vaqtingiz bor.",
+   "on": "shot entrance"
+  },
+  {
+   "id": "m0",
+   "sec": "main",
+   "v": "guide",
+   "t": "Hello, and welcome to Greenvale Wildlife Park.",
+   "uz": "Salom, Grinveyl yovvoyi tabiat bog'iga xush kelibsiz.",
+   "on": "shot overview"
+  },
+  {
+   "id": "m1",
+   "sec": "main",
+   "v": "guide",
+   "t": "The park is built around a large lake, and a path goes all the way round it.",
+   "uz": "Bog' katta ko'l atrofida qurilgan va yo'lak uni butunlay aylanib o'tadi.",
+   "c": [
+    [
+     "lake",
+     "shot lake; tag lake"
+    ]
+   ]
+  },
+  {
+   "id": "m2",
+   "sec": "main",
+   "v": "guide",
+   "t": "From the entrance, follow the main path east until you reach the lake.",
+   "uz": "Kirishdan asosiy yo'lak bo'ylab sharqqa, ko'lga yetguncha yuring.",
+   "c": [
+    [
+     "entrance",
+     "shot entrance"
+    ],
+    [
+     "main path",
+     "route in"
+    ]
+   ]
+  },
+  {
+   "id": "m3",
+   "sec": "main",
+   "v": "guide",
+   "t": "Then turn right, and the penguin pool is the first enclosure you come to, on your right.",
+   "uz": "Keyin o'ngga buriling — pingvinlar hovuzi yo'lingizdagi birinchi qo'ra, o'ng tomonda.",
+   "c": [
+    [
+     "turn right",
+     "route sw"
+    ],
+    [
+     "penguin pool",
+     "focus 19"
+    ],
+    [
+     "on your right",
+     "g:shot F; g:pulse F; g:reveal 19"
+    ]
+   ]
+  },
+  {
+   "id": "m4",
+   "sec": "main",
+   "v": "guide",
+   "t": "Further round, on the south side of the lake, there's an ice-cream kiosk, which is very popular in summer.",
+   "uz": "Yana biroz yurgach, ko'lning janubida muzqaymoq kioski bor — yozda juda mashhur.",
+   "c": [
+    [
+     "ice-cream kiosk",
+     "g:shot E; g:pulse E"
+    ],
+    [
+     "summer",
+     "g:cross E ice"
+    ]
+   ]
+  },
+  {
+   "id": "m5",
+   "sec": "main",
+   "v": "guide",
+   "t": "A wooden boardwalk crosses the middle of the lake, from north to south.",
+   "uz": "Ko'lning o'rtasidan shimoldan janubga yog'och yo'lak o'tgan.",
+   "c": [
+    [
+     "boardwalk",
+     "route board; tag board"
+    ]
+   ]
+  },
+  {
+   "id": "m6",
+   "sec": "main",
+   "v": "guide",
+   "t": "Halfway along it, there's a viewing platform, where you can watch the water birds.",
+   "uz": "Uning yarmida kuzatuv maydonchasi bor — suv qushlarini tomosha qilasiz.",
+   "c": [
+    [
+     "Halfway",
+     "g:shot H; g:pulse H"
+    ],
+    [
+     "viewing platform",
+     "focus 20"
+    ],
+    [
+     "water birds",
+     "g:reveal 20"
+    ]
+   ]
+  },
+  {
+   "id": "m7",
+   "sec": "main",
+   "v": "guide",
+   "t": "At the northern end of the boardwalk, just off the lake path, you'll find the reptile house.",
+   "uz": "Yog'och yo'lakning shimoliy uchida, ko'l yo'lagi yonida sudralib yuruvchilar uyi.",
+   "c": [
+    [
+     "northern end",
+     "shot north"
+    ],
+    [
+     "reptile house",
+     "focus 21; g:shot B; g:reveal 21"
+    ]
+   ]
+  },
+  {
+   "id": "m8",
+   "sec": "main",
+   "v": "guide",
+   "t": "The building to the west of it used to be our aviary, but it's being rebuilt at the moment.",
+   "uz": "Undan g'arbdagi bino ilgari qushxonamiz edi, hozir qayta qurilmoqda.",
+   "c": [
+    [
+     "used to be",
+     "g:shot A; g:pulse A"
+    ],
+    [
+     "rebuilt",
+     "g:cross A aviary"
+    ]
+   ]
+  },
+  {
+   "id": "m9",
+   "sec": "main",
+   "v": "guide",
+   "t": "In the north-east, on the edge of the woods, there's the butterfly garden.",
+   "uz": "Shimoli-sharqda, o'rmon chekkasida kapalaklar bog'i bor.",
+   "c": [
+    [
+     "north-east",
+     "shot woods"
+    ],
+    [
+     "butterfly garden",
+     "focus 22; g:shot C; g:reveal 22"
+    ]
+   ]
+  },
+  {
+   "id": "m10",
+   "sec": "main",
+   "v": "guide",
+   "t": "It's warm inside, so you might want to take your coats off.",
+   "uz": "Ichkari issiq, shuning uchun ustki kiyimni yechishingiz mumkin."
+  },
+  {
+   "id": "m11",
+   "sec": "main",
+   "v": "guide",
+   "t": "If you'd like to eat outside, the picnic area is at the far eastern end of the park, beyond the lake path.",
+   "uz": "Ochiq havoda ovqatlanmoqchi bo'lsangiz, piknik joyi bog'ning eng sharqiy chekkasida, ko'l yo'lagidan narida.",
+   "c": [
+    [
+     "picnic area",
+     "focus 23"
+    ],
+    [
+     "far eastern end",
+     "route east"
+    ],
+    [
+     "beyond",
+     "g:shot G; g:reveal 23"
+    ]
+   ]
+  },
+  {
+   "id": "m12",
+   "sec": "main",
+   "v": "guide",
+   "t": "Please don't go into the barn in the south-east, as that's only for staff.",
+   "uz": "Janubi-sharqdagi omborga kirmang — u faqat xodimlar uchun.",
+   "c": [
+    [
+     "barn",
+     "g:shot D; g:pulse D"
+    ],
+    [
+     "staff",
+     "g:cross D barn"
+    ]
+   ]
+  },
+  {
+   "id": "m13",
+   "sec": "main",
+   "v": "guide",
+   "t": "Enjoy your visit!",
+   "uz": "Tashrifingiz yoqimli o'tsin!",
+   "on": "shot overview"
+  }
+ ],
+ "v": 1,
+ "part": "Listening · Part 4",
+ "qs": "19–23"
+}

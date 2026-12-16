@@ -1,0 +1,832 @@
+{
+ "id": "brookside-nature-reserve",
+ "order": 9,
+ "title": "Brookside Nature Reserve",
+ "uz": "Bruksayd qo'riqxonasi",
+ "type": "Qo'riqxona",
+ "level": "B2",
+ "voices": {
+  "narrator": "bf_emma",
+  "guide": "am_michael"
+ },
+ "speed": 0.95,
+ "map": {
+  "w": 800,
+  "h": 520,
+  "style": "park",
+  "title": "Brookside Nature Reserve",
+  "water": [
+   {
+    "kind": "stream",
+    "smooth": true,
+    "w": 24,
+    "pts": [
+     [
+      -6,
+      110
+     ],
+     [
+      200,
+      160
+     ],
+     [
+      380,
+      232
+     ],
+     [
+      560,
+      292
+     ],
+     [
+      806,
+      322
+     ]
+    ]
+   }
+  ],
+  "areas": [
+   {
+    "kind": "woods",
+    "poly": [
+     [
+      520,
+      6
+     ],
+     [
+      796,
+      6
+     ],
+     [
+      796,
+      250
+     ],
+     [
+      720,
+      262
+     ],
+     [
+      600,
+      200
+     ],
+     [
+      520,
+      120
+     ]
+    ]
+   },
+   {
+    "kind": "field",
+    "poly": [
+     [
+      300,
+      40
+     ],
+     [
+      500,
+      40
+     ],
+     [
+      500,
+      226
+     ],
+     [
+      380,
+      196
+     ],
+     [
+      300,
+      150
+     ]
+    ]
+   },
+   {
+    "kind": "marsh",
+    "poly": [
+     [
+      40,
+      330
+     ],
+     [
+      300,
+      320
+     ],
+     [
+      320,
+      380
+     ],
+     [
+      300,
+      470
+     ],
+     [
+      40,
+      480
+     ]
+    ]
+   },
+   {
+    "kind": "water",
+    "ellipse": [
+     180,
+     410,
+     118,
+     62
+    ]
+   },
+   {
+    "kind": "car",
+    "rect": [
+     700,
+     440,
+     96,
+     72
+    ]
+   }
+  ],
+  "roads": [
+   {
+    "kind": "path",
+    "w": 10,
+    "pts": [
+     [
+      640,
+      458
+     ],
+     [
+      650,
+      330
+     ],
+     [
+      650,
+      150
+     ],
+     [
+      646,
+      62
+     ]
+    ]
+   },
+   {
+    "kind": "path",
+    "w": 10,
+    "smooth": true,
+    "pts": [
+     [
+      600,
+      470
+     ],
+     [
+      520,
+      404
+     ],
+     [
+      420,
+      390
+     ],
+     [
+      308,
+      402
+     ]
+    ]
+   }
+  ],
+  "bridges": [
+   {
+    "pts": [
+     [
+      650,
+      284
+     ],
+     [
+      650,
+      336
+     ]
+    ],
+    "w": 14
+   }
+  ],
+  "buildings": [
+   {
+    "x": 610,
+    "y": 484,
+    "w": 110,
+    "d": 38,
+    "h": 22,
+    "label": "Visitor centre"
+   }
+  ],
+  "trees": [
+   [
+    40,
+    40
+   ],
+   [
+    120,
+    40
+   ],
+   [
+    200,
+    70
+   ],
+   [
+    60,
+    220
+   ],
+   [
+    180,
+    250
+   ],
+   [
+    250,
+    290
+   ],
+   [
+    470,
+    470
+   ],
+   [
+    380,
+    470
+   ],
+   [
+    560,
+    230
+   ],
+   [
+    460,
+    300
+   ]
+  ],
+  "labels": [
+   {
+    "t": "Lake",
+    "x": 176,
+    "y": 414,
+    "c": "it"
+   },
+   {
+    "t": "Stream",
+    "x": 470,
+    "y": 250,
+    "c": "it",
+    "rot": 20
+   },
+   {
+    "t": "Woods",
+    "x": 740,
+    "y": 80,
+    "c": "it"
+   },
+   {
+    "t": "Meadow",
+    "x": 400,
+    "y": 70,
+    "c": "sm"
+   },
+   {
+    "t": "Car park",
+    "x": 748,
+    "y": 434,
+    "c": "sm"
+   }
+  ],
+  "compass": [
+   46,
+   220
+  ],
+  "slots": {
+   "A": {
+    "x": 300,
+    "y": 300,
+    "kind": "hide",
+    "w": 44,
+    "d": 28
+   },
+   "B": {
+    "x": 110,
+    "y": 330,
+    "kind": "hide",
+    "w": 44,
+    "d": 28
+   },
+   "C": {
+    "x": 180,
+    "y": 497,
+    "kind": "hut",
+    "w": 46,
+    "d": 28
+   },
+   "D": {
+    "x": 440,
+    "y": 150,
+    "kind": "hut",
+    "w": 44,
+    "d": 32
+   },
+   "E": {
+    "x": 646,
+    "y": 36,
+    "kind": "tower",
+    "w": 34,
+    "d": 34
+   },
+   "F": {
+    "x": 730,
+    "y": 168,
+    "kind": "hut",
+    "w": 46,
+    "d": 32
+   },
+   "G": {
+    "x": 520,
+    "y": 440,
+    "kind": "kiosk",
+    "w": 44,
+    "d": 30
+   },
+   "H": {
+    "x": 760,
+    "y": 384,
+    "kind": "hall",
+    "w": 60,
+    "d": 40
+   }
+  },
+  "points": {
+   "visitor": [
+    610,
+    470
+   ],
+   "lake": [
+    180,
+    410,
+    380
+   ],
+   "stream": [
+    440,
+    250
+   ],
+   "bridge": [
+    650,
+    310
+   ],
+   "woods": [
+    660,
+    120,
+    380
+   ]
+  },
+  "routes": {
+   "west": [
+    [
+     600,
+     470
+    ],
+    [
+     520,
+     404
+    ],
+    [
+     420,
+     390
+    ],
+    [
+     308,
+     402
+    ]
+   ],
+   "north": [
+    [
+     640,
+     458
+    ],
+    [
+     650,
+     330
+    ],
+    [
+     650,
+     150
+    ],
+    [
+     646,
+     62
+    ]
+   ]
+  },
+  "tags": {
+   "visitor": {
+    "p": [
+     610,
+     484
+    ],
+    "h": 28,
+    "t": "Visitor centre"
+   },
+   "lake": {
+    "p": [
+     180,
+     410
+    ],
+    "h": 4,
+    "t": "Lake"
+   },
+   "stream": {
+    "p": [
+     440,
+     252
+    ],
+    "h": 4,
+    "t": "Stream"
+   },
+   "bridge": {
+    "p": [
+     650,
+     310
+    ],
+    "h": 12,
+    "t": "Bridge"
+   },
+   "woods": {
+    "p": [
+     740,
+     70
+    ],
+    "h": 40,
+    "t": "Woods"
+   },
+   "nest": {
+    "p": [
+     300,
+     300
+    ],
+    "h": 36,
+    "t": "Yopiq — qushlar uya qurgan",
+    "c": "warn"
+   },
+   "ranger": {
+    "p": [
+     730,
+     168
+    ],
+    "h": 36,
+    "t": "Ranger's hut — faqat xodimlar",
+    "c": "warn"
+   }
+  },
+  "fixed": [
+   "visitor",
+   "lake",
+   "stream",
+   "woods"
+  ]
+ },
+ "questions": [
+  {
+   "n": 19,
+   "t": "Picnic shelter",
+   "uz": "Piknik soyaboni",
+   "a": "G",
+   "k": [
+    "m3",
+    "m4"
+   ],
+   "key": "on the path that goes west… a few minutes from here, on your left",
+   "why": "G'arbga yurganda chap — janub. Yo'lak boshida, chapda G."
+  },
+  {
+   "n": 20,
+   "t": "Bird hide",
+   "uz": "Qushlarni kuzatish joyi",
+   "a": "B",
+   "k": [
+    "m5",
+    "m6"
+   ],
+   "key": "on the northern shore, at the western end",
+   "why": "Ko'lning shimoliy qirg'og'i, g'arbiy uchi — B. Ko'l va soy orasidagi A — yopiq (qushlar uya qurgan)."
+  },
+  {
+   "n": 21,
+   "t": "Pond-dipping platform",
+   "uz": "Suv hayvonlarini o'rganish maydonchasi",
+   "a": "C",
+   "k": [
+    "m7"
+   ],
+   "key": "on the south shore of the lake",
+   "why": "Ko'lning janubiy qirg'og'idagi joy — C."
+  },
+  {
+   "n": 22,
+   "t": "Wildflower information point",
+   "uz": "Yovvoyi gullar ma'lumot nuqtasi",
+   "a": "D",
+   "k": [
+    "m8",
+    "m9"
+   ],
+   "key": "on the north bank of the stream, halfway between the bridge and the lake",
+   "why": "Soyning shimoliy qirg'og'ida, ko'prik bilan ko'l o'rtasida — D."
+  },
+  {
+   "n": 23,
+   "t": "Tree-top walkway",
+   "uz": "Daraxtlar ustidagi yo'lak",
+   "a": "E",
+   "k": [
+    "m10",
+    "m11"
+   ],
+   "key": "right at the end of the path, deep in the woods",
+   "why": "Shimolga ketgan yo'lakning eng oxiri, o'rmon ichi — E. Yo'lda o'ngdagi F — qo'riqchilar kulbasi."
+  }
+ ],
+ "script": [
+  {
+   "id": "i0",
+   "sec": "intro",
+   "v": "narrator",
+   "t": "Part four.",
+   "uz": "To'rtinchi qism.",
+   "on": "shot overview"
+  },
+  {
+   "id": "i1",
+   "sec": "intro",
+   "v": "narrator",
+   "t": "You will hear a ranger giving information to visitors at a nature reserve.",
+   "uz": "Siz qo'riqxonada mehmonlarga ma'lumot berayotgan qo'riqchini eshitasiz."
+  },
+  {
+   "id": "i2",
+   "sec": "intro",
+   "v": "narrator",
+   "t": "Look at the map. Find the visitor centre, the lake and the stream.",
+   "uz": "Xaritaga qarang: tashrif markazi, ko'l va soyni toping.",
+   "c": [
+    [
+     "visitor centre",
+     "shot visitor; tag visitor"
+    ],
+    [
+     "lake",
+     "shot lake; tag lake"
+    ],
+    [
+     "stream",
+     "shot stream; tag stream"
+    ]
+   ]
+  },
+  {
+   "id": "i3",
+   "sec": "intro",
+   "v": "narrator",
+   "t": "For questions nineteen to twenty-three, label the map with the correct letter, A to H.",
+   "uz": "19–23 savollar uchun xaritadagi to'g'ri harfni (A–H) tanlang.",
+   "c": [
+    [
+     "questions",
+     "panel"
+    ],
+    [
+     "label",
+     "shot overview"
+    ],
+    [
+     "letter",
+     "pins"
+    ]
+   ]
+  },
+  {
+   "id": "i4",
+   "sec": "intro",
+   "v": "narrator",
+   "t": "There are three letters that you do not need.",
+   "uz": "3 ta harf ortiqcha — ular chalg'itish uchun qo'yilgan."
+  },
+  {
+   "id": "i5",
+   "sec": "intro",
+   "v": "narrator",
+   "t": "Listen carefully for direction words and phrases, such as between, beside and just before.",
+   "uz": "Joylashuv iboralariga quloq soling: between — orasida, beside — yonida, just before — sal oldin.",
+   "c": [
+    [
+     "direction",
+     "compass"
+    ]
+   ]
+  },
+  {
+   "id": "i6",
+   "sec": "intro",
+   "v": "narrator",
+   "t": "You now have thirty seconds to look at the map.",
+   "uz": "Endi xaritani ko'rib chiqish uchun 30 soniya vaqtingiz bor.",
+   "on": "shot visitor"
+  },
+  {
+   "id": "m0",
+   "sec": "main",
+   "v": "guide",
+   "t": "Hello everyone, I'm one of the rangers here at Brookside Nature Reserve.",
+   "uz": "Hammaga salom, men Bruksayd qo'riqxonasining qo'riqchilaridanman.",
+   "on": "shot overview"
+  },
+  {
+   "id": "m1",
+   "sec": "main",
+   "v": "guide",
+   "t": "Let me explain where to find the main places before you set off.",
+   "uz": "Yo'lga chiqishingizdan oldin asosiy joylarni tushuntirib beray."
+  },
+  {
+   "id": "m2",
+   "sec": "main",
+   "v": "guide",
+   "t": "We're outside the visitor centre, in the south-east of the reserve.",
+   "uz": "Biz qo'riqxonaning janubi-sharqidagi tashrif markazi oldidamiz.",
+   "c": [
+    [
+     "visitor centre",
+     "shot visitor; tag visitor"
+    ]
+   ]
+  },
+  {
+   "id": "m3",
+   "sec": "main",
+   "v": "guide",
+   "t": "If you're planning to have lunch, there's a picnic shelter on the path that goes west towards the lake.",
+   "uz": "Tushlik qilmoqchi bo'lsangiz, ko'l tomon g'arbga ketgan yo'lakda piknik soyaboni bor.",
+   "c": [
+    [
+     "picnic shelter",
+     "focus 19"
+    ],
+    [
+     "goes west",
+     "route west"
+    ]
+   ]
+  },
+  {
+   "id": "m4",
+   "sec": "main",
+   "v": "guide",
+   "t": "It's only a few minutes from here, on your left.",
+   "uz": "U bu yerdan bir necha daqiqalik yo'lda, chap tomonda.",
+   "c": [
+    [
+     "on your left",
+     "g:shot G; g:pulse G; g:reveal 19"
+    ]
+   ]
+  },
+  {
+   "id": "m5",
+   "sec": "main",
+   "v": "guide",
+   "t": "When you reach the lake, the best place to watch birds is the hide on the northern shore, at the western end.",
+   "uz": "Ko'lga yetganingizda qushlarni kuzatish uchun eng yaxshi joy — shimoliy qirg'oqning g'arbiy uchidagi kuzatuv kulbasi.",
+   "c": [
+    [
+     "reach the lake",
+     "shot lake; tag lake"
+    ],
+    [
+     "watch birds",
+     "focus 20"
+    ],
+    [
+     "northern shore",
+     "g:shot B; g:pulse B"
+    ],
+    [
+     "western end",
+     "g:reveal 20"
+    ]
+   ]
+  },
+  {
+   "id": "m6",
+   "sec": "main",
+   "v": "guide",
+   "t": "There's an older hide between the lake and the stream, but it's closed at the moment because birds are nesting there.",
+   "uz": "Ko'l va soy orasida eskiroq kulba ham bor, lekin u yerda qushlar uya qurgani uchun hozir yopiq.",
+   "c": [
+    [
+     "older hide",
+     "g:shot A; g:pulse A"
+    ],
+    [
+     "nesting",
+     "g:cross A nest"
+    ]
+   ]
+  },
+  {
+   "id": "m7",
+   "sec": "main",
+   "v": "guide",
+   "t": "Children love the pond-dipping platform, which is on the south shore of the lake.",
+   "uz": "Bolalar ko'lning janubiy qirg'og'idagi suv hayvonlarini o'rganish maydonchasini yaxshi ko'rishadi.",
+   "c": [
+    [
+     "pond-dipping",
+     "focus 21"
+    ],
+    [
+     "south shore",
+     "g:shot C; g:pulse C; g:reveal 21"
+    ]
+   ]
+  },
+  {
+   "id": "m8",
+   "sec": "main",
+   "v": "guide",
+   "t": "To get to the woods, take the path north from the visitor centre and cross the stream by the little bridge.",
+   "uz": "O'rmonga borish uchun tashrif markazidan shimolga ketgan yo'lakdan yuring va soydan kichik ko'prik orqali o'ting.",
+   "c": [
+    [
+     "path north",
+     "route north"
+    ],
+    [
+     "little bridge",
+     "tag bridge; tag stream"
+    ]
+   ]
+  },
+  {
+   "id": "m9",
+   "sec": "main",
+   "v": "guide",
+   "t": "On the north bank of the stream, about halfway between the bridge and the lake, there's a wildflower information point.",
+   "uz": "Soyning shimoliy qirg'og'ida, ko'prik bilan ko'lning taxminan o'rtasida yovvoyi gullar ma'lumot nuqtasi bor.",
+   "c": [
+    [
+     "north bank",
+     "shot stream"
+    ],
+    [
+     "wildflower",
+     "focus 22; g:shot D; g:pulse D"
+    ],
+    [
+     "information point",
+     "g:reveal 22"
+    ]
+   ]
+  },
+  {
+   "id": "m10",
+   "sec": "main",
+   "v": "guide",
+   "t": "Keep going north, and right at the end of the path, deep in the woods, you'll reach the start of the tree-top walkway.",
+   "uz": "Shimolga davom eting — yo'lakning eng oxirida, o'rmon ichkarisida daraxtlar ustidagi yo'lakning boshiga yetasiz.",
+   "c": [
+    [
+     "deep in the woods",
+     "tag woods"
+    ],
+    [
+     "tree-top walkway",
+     "focus 23; g:shot E; g:reveal 23"
+    ]
+   ]
+  },
+  {
+   "id": "m11",
+   "sec": "main",
+   "v": "guide",
+   "t": "The hut you pass on the right before that belongs to the rangers, so it isn't open to visitors.",
+   "uz": "Undan oldin o'ng tomonda o'tadigan kulba qo'riqchilarniki, mehmonlar uchun ochiq emas.",
+   "c": [
+    [
+     "belongs to the rangers",
+     "g:shot F; g:pulse F"
+    ],
+    [
+     "open to visitors",
+     "g:cross F ranger"
+    ]
+   ]
+  },
+  {
+   "id": "m12",
+   "sec": "main",
+   "v": "guide",
+   "t": "Have a lovely walk!",
+   "uz": "Sayringiz yoqimli o'tsin!",
+   "on": "shot overview"
+  }
+ ],
+ "v": 1,
+ "part": "Listening · Part 4",
+ "qs": "19–23"
+}

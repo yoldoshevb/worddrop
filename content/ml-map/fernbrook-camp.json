@@ -1,0 +1,936 @@
+{
+ "id": "fernbrook-camp",
+ "order": 4,
+ "title": "Fernbrook Activity Camp",
+ "uz": "Fernbruk faol dam olish lageri",
+ "type": "Lager",
+ "level": "B1",
+ "voices": {
+  "narrator": "bm_george",
+  "guide": "bf_alice"
+ },
+ "speed": 0.95,
+ "map": {
+  "w": 800,
+  "h": 520,
+  "style": "park",
+  "title": "Fernbrook Activity Camp",
+  "water": [
+   {
+    "kind": "river",
+    "smooth": true,
+    "w": 52,
+    "pts": [
+     [
+      700,
+      -6
+     ],
+     [
+      688,
+      110
+     ],
+     [
+      718,
+      240
+     ],
+     [
+      712,
+      300
+     ],
+     [
+      700,
+      380
+     ],
+     [
+      736,
+      526
+     ]
+    ]
+   }
+  ],
+  "areas": [
+   {
+    "kind": "tents",
+    "rect": [
+     470,
+     146,
+     160,
+     84
+    ]
+   },
+   {
+    "kind": "tents",
+    "rect": [
+     470,
+     336,
+     100,
+     92
+    ]
+   },
+   {
+    "kind": "car",
+    "rect": [
+     168,
+     462,
+     112,
+     52
+    ]
+   },
+   {
+    "kind": "paved",
+    "rect": [
+     358,
+     168,
+     84,
+     88
+    ]
+   }
+  ],
+  "roads": [
+   {
+    "kind": "road",
+    "smooth": true,
+    "w": 18,
+    "pts": [
+     [
+      -6,
+      160
+     ],
+     [
+      150,
+      122
+     ],
+     [
+      330,
+      100
+     ],
+     [
+      520,
+      104
+     ],
+     [
+      662,
+      92
+     ]
+    ]
+   },
+   {
+    "kind": "road",
+    "w": 18,
+    "pts": [
+     [
+      330,
+      526
+     ],
+     [
+      330,
+      100
+     ]
+    ]
+   },
+   {
+    "kind": "road",
+    "w": 16,
+    "pts": [
+     [
+      330,
+      300
+     ],
+     [
+      678,
+      300
+     ]
+    ]
+   },
+   {
+    "kind": "road",
+    "smooth": true,
+    "w": 14,
+    "pts": [
+     [
+      150,
+      122
+     ],
+     [
+      96,
+      230
+     ],
+     [
+      110,
+      360
+     ],
+     [
+      200,
+      430
+     ],
+     [
+      330,
+      452
+     ]
+    ]
+   },
+   {
+    "kind": "path",
+    "w": 8,
+    "pts": [
+     [
+      662,
+      92
+     ],
+     [
+      654,
+      72
+     ]
+    ]
+   },
+   {
+    "kind": "path",
+    "w": 8,
+    "smooth": true,
+    "pts": [
+     [
+      580,
+      308
+     ],
+     [
+      610,
+      400
+     ],
+     [
+      684,
+      450
+     ]
+    ]
+   }
+  ],
+  "bridges": [
+   {
+    "pts": [
+     [
+      648,
+      70
+     ],
+     [
+      734,
+      70
+     ]
+    ],
+    "w": 14
+   },
+   {
+    "pts": [
+     [
+      676,
+      300
+     ],
+     [
+      752,
+      300
+     ]
+    ],
+    "w": 16
+   },
+   {
+    "pts": [
+     [
+      680,
+      450
+     ],
+     [
+      758,
+      450
+     ]
+    ],
+    "w": 14
+   }
+  ],
+  "buildings": [
+   {
+    "x": 392,
+    "y": 478,
+    "w": 84,
+    "d": 34,
+    "h": 20,
+    "label": "Reception"
+   },
+   {
+    "x": 200,
+    "y": 252,
+    "w": 84,
+    "d": 72,
+    "h": 30,
+    "label": "Main\nhall",
+    "roof": "gable"
+   },
+   {
+    "x": 330,
+    "y": 50,
+    "w": 80,
+    "d": 36,
+    "h": 22,
+    "label": "Kitchen"
+   }
+  ],
+  "trees": [
+   [
+    40,
+    70
+   ],
+   [
+    120,
+    60
+   ],
+   [
+    560,
+    40
+   ],
+   [
+    600,
+    200
+   ],
+   [
+    420,
+    400
+   ],
+   [
+    470,
+    470
+   ],
+   [
+    560,
+    470
+   ],
+   [
+    250,
+    330
+   ],
+   [
+    40,
+    470
+   ],
+   [
+    150,
+    330
+   ],
+   [
+    620,
+    250
+   ],
+   [
+    780,
+    180
+   ],
+   [
+    780,
+    400
+   ]
+  ],
+  "labels": [
+   {
+    "t": "Forest Road",
+    "x": 236,
+    "y": 98,
+    "rot": -8
+   },
+   {
+    "t": "Camp Road",
+    "x": 318,
+    "y": 400,
+    "rot": -90
+   },
+   {
+    "t": "River Road",
+    "x": 470,
+    "y": 292
+   },
+   {
+    "t": "Barbecue area",
+    "x": 400,
+    "y": 216,
+    "c": "sm"
+   },
+   {
+    "t": "Tents",
+    "x": 550,
+    "y": 244,
+    "c": "sm"
+   },
+   {
+    "t": "Entrance",
+    "x": 330,
+    "y": 512,
+    "a": "start"
+   },
+   {
+    "t": "River",
+    "x": 714,
+    "y": 180,
+    "c": "it",
+    "rot": 80
+   },
+   {
+    "t": "Car park",
+    "x": 224,
+    "y": 456,
+    "c": "sm"
+   }
+  ],
+  "compass": [
+   236,
+   44
+  ],
+  "slots": {
+   "A": {
+    "x": 462,
+    "y": 56,
+    "kind": "shed",
+    "w": 56,
+    "d": 38
+   },
+   "B": {
+    "x": 772,
+    "y": 72,
+    "kind": "hut",
+    "w": 40,
+    "d": 30
+   },
+   "C": {
+    "x": 36,
+    "y": 250,
+    "kind": "hall",
+    "w": 44,
+    "d": 70
+   },
+   "D": {
+    "x": 196,
+    "y": 168,
+    "kind": "shop",
+    "w": 50,
+    "d": 34
+   },
+   "E": {
+    "x": 424,
+    "y": 336,
+    "kind": "office",
+    "w": 64,
+    "d": 42
+   },
+   "F": {
+    "x": 772,
+    "y": 300,
+    "kind": "boat",
+    "w": 44,
+    "d": 36
+   },
+   "G": {
+    "x": 70,
+    "y": 450,
+    "kind": "shed",
+    "w": 56,
+    "d": 40
+   },
+   "H": {
+    "x": 560,
+    "y": 264,
+    "kind": "wc",
+    "w": 54,
+    "d": 34
+   }
+  },
+  "points": {
+   "entrance": [
+    330,
+    500
+   ],
+   "riverrd": [
+    500,
+    300
+   ],
+   "midbridge": [
+    712,
+    300
+   ],
+   "hall": [
+    200,
+    252
+   ],
+   "kitchen": [
+    380,
+    70
+   ]
+  },
+  "routes": {
+   "camp": [
+    [
+     330,
+     505
+    ],
+    [
+     330,
+     300
+    ]
+   ],
+   "river": [
+    [
+     330,
+     300
+    ],
+    [
+     520,
+     300
+    ],
+    [
+     676,
+     300
+    ]
+   ],
+   "across": [
+    [
+     676,
+     300
+    ],
+    [
+     752,
+     300
+    ]
+   ]
+  },
+  "tags": {
+   "entrance": {
+    "p": [
+     330,
+     505
+    ],
+    "h": 10,
+    "t": "Entrance"
+   },
+   "reception": {
+    "p": [
+     392,
+     478
+    ],
+    "h": 26,
+    "t": "Reception"
+   },
+   "hall": {
+    "p": [
+     200,
+     252
+    ],
+    "h": 56,
+    "t": "Main hall"
+   },
+   "kitchen": {
+    "p": [
+     330,
+     50
+    ],
+    "h": 28,
+    "t": "Kitchen"
+   },
+   "river": {
+    "p": [
+     700,
+     180
+    ],
+    "h": 4,
+    "t": "River"
+   },
+   "permits": {
+    "p": [
+     772,
+     72
+    ],
+    "h": 40,
+    "t": "Fishing permits — kayak emas",
+    "c": "warn"
+   },
+   "shop": {
+    "p": [
+     196,
+     168
+    ],
+    "h": 46,
+    "t": "Camp shop — ombor emas",
+    "c": "warn"
+   }
+  },
+  "fixed": [
+   "entrance",
+   "reception",
+   "hall",
+   "kitchen",
+   "river"
+  ]
+ },
+ "questions": [
+  {
+   "n": 19,
+   "t": "First-aid room",
+   "uz": "Birinchi yordam xonasi",
+   "a": "E",
+   "k": [
+    "m3",
+    "m4"
+   ],
+   "key": "first turning on the right, River Road… straight away on your right",
+   "why": "Camp Road'dan o'ngga (sharqqa) burilasiz; sharqqa yurganda o'ng — janub. Burilishdagi birinchi bino — E."
+  },
+  {
+   "n": 20,
+   "t": "Shower block",
+   "uz": "Dush binosi",
+   "a": "H",
+   "k": [
+    "m5"
+   ],
+   "key": "between the two camping areas… on your left",
+   "why": "River Road bo'ylab sharqqa yurganda chap — shimol. Ikki chodir maydoni orasida, chapda H."
+  },
+  {
+   "n": 21,
+   "t": "Kayak hire",
+   "uz": "Kayak ijarasi",
+   "a": "F",
+   "k": [
+    "m6",
+    "m8"
+   ],
+   "key": "the middle footbridge… right in front of you, on the far bank",
+   "why": "River Road o'rta ko'prikka olib boradi; narigi qirg'oqda, ro'parada F. Shimoliy ko'prik yonidagi B — baliq ovi ruxsatnomalari."
+  },
+  {
+   "n": 22,
+   "t": "Climbing wall",
+   "uz": "Toqqa chiqish devori",
+   "a": "C",
+   "k": [
+    "m9",
+    "m10"
+   ],
+   "key": "opposite the main hall, outside the loop road",
+   "why": "Asosiy zalning ro'parasi, halqa yo'lning tashqarisi — g'arbiy chekkadagi C."
+  },
+  {
+   "n": 23,
+   "t": "Equipment store",
+   "uz": "Jihozlar ombori",
+   "a": "A",
+   "k": [
+    "m11",
+    "m13"
+   ],
+   "key": "north of Forest Road, right next to the kitchen, on its eastern side",
+   "why": "Forest Road'dan shimolda, oshxonaning sharqiy yonida — A. Halqa yo'l ichidagi D — lager do'koni (tuzoq)."
+  }
+ ],
+ "script": [
+  {
+   "id": "i0",
+   "sec": "intro",
+   "v": "narrator",
+   "t": "Part four.",
+   "uz": "To'rtinchi qism.",
+   "on": "shot overview"
+  },
+  {
+   "id": "i1",
+   "sec": "intro",
+   "v": "narrator",
+   "t": "You will hear a camp leader talking to a group of young people who have just arrived at a camp.",
+   "uz": "Siz lagerga endigina kelgan yoshlar bilan gaplashayotgan lager rahbarini eshitasiz."
+  },
+  {
+   "id": "i2",
+   "sec": "intro",
+   "v": "narrator",
+   "t": "Look at the map. Find the entrance, the main hall and the river.",
+   "uz": "Xaritaga qarang: kirish, asosiy zal va daryoni toping.",
+   "c": [
+    [
+     "entrance",
+     "shot entrance; tag entrance"
+    ],
+    [
+     "main hall",
+     "shot hall; tag hall"
+    ],
+    [
+     "river",
+     "shot midbridge; tag river"
+    ]
+   ]
+  },
+  {
+   "id": "i3",
+   "sec": "intro",
+   "v": "narrator",
+   "t": "For questions nineteen to twenty-three, label the map with the correct letter, A to H.",
+   "uz": "19–23 savollar uchun xaritadagi to'g'ri harfni (A–H) tanlang.",
+   "c": [
+    [
+     "questions",
+     "panel"
+    ],
+    [
+     "label",
+     "shot overview"
+    ],
+    [
+     "letter",
+     "pins"
+    ]
+   ]
+  },
+  {
+   "id": "i4",
+   "sec": "intro",
+   "v": "narrator",
+   "t": "There are three letters that you do not need.",
+   "uz": "3 ta harf ortiqcha — ular chalg'itish uchun qo'yilgan."
+  },
+  {
+   "id": "i5",
+   "sec": "intro",
+   "v": "narrator",
+   "t": "Listen carefully for direction words, such as north, south, on your left and on your right.",
+   "uz": "Yo'nalish so'zlariga quloq soling: north — shimol, south — janub, on your left — chap tomoningizda, on your right — o'ng tomoningizda.",
+   "c": [
+    [
+     "direction",
+     "compass"
+    ]
+   ]
+  },
+  {
+   "id": "i6",
+   "sec": "intro",
+   "v": "narrator",
+   "t": "You now have thirty seconds to look at the map.",
+   "uz": "Endi xaritani ko'rib chiqish uchun 30 soniya vaqtingiz bor.",
+   "on": "shot entrance"
+  },
+  {
+   "id": "m0",
+   "sec": "main",
+   "v": "guide",
+   "t": "Hi everyone, and welcome to Fernbrook Activity Camp.",
+   "uz": "Hammaga salom, Fernbruk lageriga xush kelibsiz.",
+   "on": "shot overview"
+  },
+  {
+   "id": "m1",
+   "sec": "main",
+   "v": "guide",
+   "t": "I'm going to explain where everything is, so you can find your way around this week.",
+   "uz": "Bu hafta yo'lingizni topishingiz uchun hamma narsa qayerdaligini tushuntiraman."
+  },
+  {
+   "id": "m2",
+   "sec": "main",
+   "v": "guide",
+   "t": "We're at the entrance now, and the road going north from here is called Camp Road.",
+   "uz": "Hozir kirishdamiz; bu yerdan shimolga ketgan yo'l Camp Road deb ataladi.",
+   "c": [
+    [
+     "entrance",
+     "shot entrance"
+    ],
+    [
+     "Camp Road",
+     "route camp"
+    ]
+   ]
+  },
+  {
+   "id": "m3",
+   "sec": "main",
+   "v": "guide",
+   "t": "Walk up Camp Road and take the first turning on the right, which is River Road.",
+   "uz": "Camp Road bo'ylab yuring va birinchi burilishdan o'ngga — River Road'ga buriling.",
+   "c": [
+    [
+     "River Road",
+     "route river"
+    ]
+   ]
+  },
+  {
+   "id": "m4",
+   "sec": "main",
+   "v": "guide",
+   "t": "If anyone gets hurt, the first-aid room is straight away on your right as you turn into River Road.",
+   "uz": "Kimdir jarohat olsa, River Road'ga burilishingiz bilan o'ng tomonda birinchi yordam xonasi bor.",
+   "c": [
+    [
+     "first-aid room",
+     "focus 19"
+    ],
+    [
+     "on your right",
+     "g:shot E; g:pulse E"
+    ],
+    [
+     "turn into",
+     "g:reveal 19"
+    ]
+   ]
+  },
+  {
+   "id": "m5",
+   "sec": "main",
+   "v": "guide",
+   "t": "Further along River Road, between the two camping areas, you'll find the shower block, on your left.",
+   "uz": "River Road bo'ylab davom etsangiz, ikki chodir maydoni orasida, chap tomonda dush binosi.",
+   "c": [
+    [
+     "between",
+     "shot riverrd"
+    ],
+    [
+     "shower block",
+     "focus 20"
+    ],
+    [
+     "on your left",
+     "g:shot H; g:pulse H; g:reveal 20"
+    ]
+   ]
+  },
+  {
+   "id": "m6",
+   "sec": "main",
+   "v": "guide",
+   "t": "At the end, River Road takes you straight to the middle footbridge.",
+   "uz": "Oxirida River Road sizni to'g'ri o'rtadagi piyodalar ko'prigiga olib boradi.",
+   "c": [
+    [
+     "middle footbridge",
+     "route across"
+    ]
+   ]
+  },
+  {
+   "id": "m7",
+   "sec": "main",
+   "v": "guide",
+   "t": "Cross it, and the kayak hire is right in front of you, on the far bank.",
+   "uz": "Undan o'tsangiz, kayak ijarasi ro'parangizda, narigi qirg'oqda.",
+   "c": [
+    [
+     "kayak hire",
+     "focus 21"
+    ],
+    [
+     "far bank",
+     "g:shot F; g:reveal 21"
+    ]
+   ]
+  },
+  {
+   "id": "m8",
+   "sec": "main",
+   "v": "guide",
+   "t": "The hut by the northern bridge only sells fishing permits, so don't go there for kayaks.",
+   "uz": "Shimoliy ko'prik yonidagi kulba faqat baliq ovi ruxsatnomasini sotadi — kayak uchun u yerga bormang.",
+   "c": [
+    [
+     "northern bridge",
+     "g:shot B; g:pulse B"
+    ],
+    [
+     "fishing permits",
+     "g:cross B permits"
+    ]
+   ]
+  },
+  {
+   "id": "m9",
+   "sec": "main",
+   "v": "guide",
+   "t": "On the west side of the site, there's the main hall, where we'll have our meals and evening events.",
+   "uz": "Hududning g'arbiy qismida asosiy zal bor — ovqat va kechki tadbirlar o'sha yerda.",
+   "c": [
+    [
+     "main hall",
+     "shot hall; tag hall"
+    ]
+   ]
+  },
+  {
+   "id": "m10",
+   "sec": "main",
+   "v": "guide",
+   "t": "Opposite the main hall, outside the loop road, is the climbing wall.",
+   "uz": "Asosiy zalning ro'parasida, halqa yo'l tashqarisida toqqa chiqish devori.",
+   "c": [
+    [
+     "Opposite",
+     "g:shot C; g:pulse C"
+    ],
+    [
+     "climbing wall",
+     "focus 22; g:reveal 22"
+    ]
+   ]
+  },
+  {
+   "id": "m11",
+   "sec": "main",
+   "v": "guide",
+   "t": "And if you need a helmet or a life jacket, go to the equipment store.",
+   "uz": "Dubulg'a yoki qutqaruv kamzuli kerak bo'lsa, jihozlar omboriga boring.",
+   "c": [
+    [
+     "equipment store",
+     "focus 23"
+    ]
+   ]
+  },
+  {
+   "id": "m12",
+   "sec": "main",
+   "v": "guide",
+   "t": "It's north of Forest Road, right next to the kitchen, on its eastern side.",
+   "uz": "U Forest Road'dan shimolda, oshxonaning yonida, sharqiy tomonida.",
+   "c": [
+    [
+     "Forest Road",
+     "shot kitchen; tag kitchen"
+    ],
+    [
+     "eastern side",
+     "g:shot A; g:reveal 23"
+    ]
+   ]
+  },
+  {
+   "id": "m13",
+   "sec": "main",
+   "v": "guide",
+   "t": "Please don't confuse it with the camp shop inside the loop road, which sells snacks and drinks.",
+   "uz": "Uni halqa yo'l ichidagi gazak va ichimlik sotadigan lager do'koni bilan adashtirmang.",
+   "c": [
+    [
+     "camp shop",
+     "g:shot D; g:pulse D"
+    ],
+    [
+     "snacks",
+     "g:cross D shop"
+    ]
+   ]
+  },
+  {
+   "id": "m14",
+   "sec": "main",
+   "v": "guide",
+   "t": "OK, let's take your bags to the tents.",
+   "uz": "Yaxshi, sumkalaringizni chodirlarga olib boramiz.",
+   "on": "shot overview"
+  }
+ ],
+ "v": 1,
+ "part": "Listening · Part 4",
+ "qs": "19–23"
+}

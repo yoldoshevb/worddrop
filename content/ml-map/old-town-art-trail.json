@@ -1,0 +1,824 @@
+{
+ "id": "old-town-art-trail",
+ "order": 5,
+ "title": "Old Town Art Trail",
+ "uz": "Eski shahar san'at yo'li",
+ "type": "Shahar",
+ "level": "B2",
+ "voices": {
+  "narrator": "bf_emma",
+  "guide": "bm_george"
+ },
+ "speed": 0.95,
+ "map": {
+  "w": 800,
+  "h": 520,
+  "style": "town",
+  "title": "Old Town Art Trail",
+  "areas": [
+   {
+    "kind": "paved",
+    "rect": [
+     240,
+     350,
+     130,
+     90
+    ]
+   },
+   {
+    "kind": "garden",
+    "rect": [
+     460,
+     200,
+     200,
+     220
+    ]
+   }
+  ],
+  "roads": [
+   {
+    "kind": "road",
+    "w": 18,
+    "pts": [
+     [
+      80,
+      120
+     ],
+     [
+      710,
+      120
+     ]
+    ]
+   },
+   {
+    "kind": "road",
+    "w": 18,
+    "pts": [
+     [
+      700,
+      20
+     ],
+     [
+      700,
+      506
+     ]
+    ]
+   },
+   {
+    "kind": "road",
+    "w": 18,
+    "pts": [
+     [
+      80,
+      460
+     ],
+     [
+      710,
+      460
+     ]
+    ]
+   },
+   {
+    "kind": "road",
+    "w": 16,
+    "pts": [
+     [
+      200,
+      120
+     ],
+     [
+      200,
+      460
+     ]
+    ]
+   },
+   {
+    "kind": "road",
+    "w": 14,
+    "pts": [
+     [
+      200,
+      330
+     ],
+     [
+      420,
+      120
+     ]
+    ]
+   },
+   {
+    "kind": "path",
+    "smooth": true,
+    "w": 10,
+    "pts": [
+     [
+      600,
+      120
+     ],
+     [
+      616,
+      86
+     ],
+     [
+      650,
+      82
+     ],
+     [
+      668,
+      40
+     ]
+    ]
+   }
+  ],
+  "buildings": [
+   {
+    "x": 130,
+    "y": 82,
+    "w": 64,
+    "d": 36,
+    "h": 24,
+    "label": "Bank"
+   },
+   {
+    "x": 410,
+    "y": 62,
+    "w": 96,
+    "d": 42,
+    "h": 30,
+    "label": "Town Hall",
+    "roof": "gable"
+   },
+   {
+    "x": 120,
+    "y": 300,
+    "w": 60,
+    "d": 80,
+    "h": 22
+   },
+   {
+    "x": 120,
+    "y": 400,
+    "w": 60,
+    "d": 60,
+    "h": 22
+   },
+   {
+    "x": 760,
+    "y": 140,
+    "w": 50,
+    "d": 60,
+    "h": 26
+   },
+   {
+    "x": 760,
+    "y": 420,
+    "w": 50,
+    "d": 70,
+    "h": 26
+   },
+   {
+    "x": 300,
+    "y": 500,
+    "w": 90,
+    "d": 26,
+    "h": 20
+   },
+   {
+    "x": 520,
+    "y": 500,
+    "w": 120,
+    "d": 26,
+    "h": 20
+   }
+  ],
+  "trees": [
+   [
+    480,
+    220
+   ],
+   [
+    640,
+    220
+   ],
+   [
+    520,
+    300
+   ],
+   [
+    610,
+    330
+   ],
+   [
+    560,
+    240
+   ],
+   [
+    620,
+    270
+   ]
+  ],
+  "labels": [
+   {
+    "t": "Hill Road",
+    "x": 520,
+    "y": 112
+   },
+   {
+    "t": "City Road",
+    "x": 714,
+    "y": 320,
+    "rot": 90
+   },
+   {
+    "t": "Market Street",
+    "x": 470,
+    "y": 476
+   },
+   {
+    "t": "Church Lane",
+    "x": 188,
+    "y": 410,
+    "rot": -90
+   },
+   {
+    "t": "Station Road",
+    "x": 336,
+    "y": 222,
+    "rot": -44
+   },
+   {
+    "t": "Market Square",
+    "x": 305,
+    "y": 400,
+    "c": "sm"
+   },
+   {
+    "t": "Public Gardens",
+    "x": 560,
+    "y": 312
+   }
+  ],
+  "compass": [
+   46,
+   200
+  ],
+  "slots": {
+   "A": {
+    "x": 300,
+    "y": 90,
+    "kind": "shop",
+    "w": 50,
+    "d": 34
+   },
+   "B": {
+    "x": 560,
+    "y": 60,
+    "kind": "gallery",
+    "w": 60,
+    "d": 40
+   },
+   "C": {
+    "x": 160,
+    "y": 200,
+    "kind": "shop",
+    "w": 48,
+    "d": 40
+   },
+   "D": {
+    "x": 236,
+    "y": 208,
+    "kind": "shop",
+    "w": 40,
+    "d": 34
+   },
+   "E": {
+    "x": 668,
+    "y": 152,
+    "kind": "tower",
+    "w": 32,
+    "d": 32
+   },
+   "F": {
+    "x": 752,
+    "y": 290,
+    "kind": "gallery",
+    "w": 52,
+    "d": 70
+   },
+   "G": {
+    "x": 398,
+    "y": 395,
+    "kind": "shop",
+    "w": 44,
+    "d": 60
+   },
+   "H": {
+    "x": 492,
+    "y": 392,
+    "kind": "statue"
+   },
+   "I": {
+    "x": 630,
+    "y": 392,
+    "kind": "garden"
+   }
+  },
+  "points": {
+   "square": [
+    305,
+    400
+   ],
+   "church": [
+    200,
+    200
+   ],
+   "gardens": [
+    560,
+    310,
+    380
+   ],
+   "corner": [
+    690,
+    130
+   ],
+   "city": [
+    700,
+    300
+   ]
+  },
+  "routes": {
+   "church": [
+    [
+     200,
+     128
+    ],
+    [
+     200,
+     262
+    ]
+   ],
+   "city": [
+    [
+     700,
+     132
+    ],
+    [
+     700,
+     300
+    ]
+   ]
+  },
+  "tags": {
+   "square": {
+    "p": [
+     305,
+     395
+    ],
+    "h": 6,
+    "t": "Market Square"
+   },
+   "gardens": {
+    "p": [
+     560,
+     300
+    ],
+    "h": 6,
+    "t": "Public Gardens"
+   },
+   "bank": {
+    "p": [
+     130,
+     82
+    ],
+    "h": 30,
+    "t": "Bank"
+   },
+   "townhall": {
+    "p": [
+     410,
+     62
+    ],
+    "h": 50,
+    "t": "Town Hall"
+   },
+   "toy": {
+    "p": [
+     160,
+     200
+    ],
+    "h": 50,
+    "t": "Toy shop — kitob do'koni emas",
+    "c": "warn"
+   },
+   "moved": {
+    "p": [
+     630,
+     392
+    ],
+    "h": 30,
+    "t": "Haykal bu yerdan ko'chirilgan",
+    "c": "warn"
+   },
+   "weekend": {
+    "p": [
+     560,
+     60
+    ],
+    "h": 66,
+    "t": "Faqat dam olish kunlari",
+    "c": "warn"
+   }
+  },
+  "fixed": [
+   "square",
+   "gardens",
+   "bank",
+   "townhall"
+  ]
+ },
+ "questions": [
+  {
+   "n": 19,
+   "t": "Craft studio",
+   "uz": "Hunarmandchilik studiyasi",
+   "a": "G",
+   "k": [
+    "m1",
+    "m2"
+   ],
+   "key": "faces the square from its eastern side",
+   "why": "Maydonga sharq tomondan qaragan bino — G."
+  },
+  {
+   "n": 20,
+   "t": "Bookshop",
+   "uz": "Kitob do'koni",
+   "a": "D",
+   "k": [
+    "m3",
+    "m5"
+   ],
+   "key": "walk down Church Lane… on your left, just before Station Road",
+   "why": "Church Lane bo'ylab janubga yurganda chap — sharq. Station Road'dan sal oldin, chapda D. Ro'paradagi C — o'yinchoq do'koni."
+  },
+  {
+   "n": 21,
+   "t": "Bronze sculpture",
+   "uz": "Bronza haykal",
+   "a": "H",
+   "k": [
+    "m7",
+    "m8"
+   ],
+   "key": "it was moved… it now stands in the south-west corner",
+   "why": "Haykal janubi-sharqiy burchakda (I) edi, lekin ko'chirilgan — hozir janubi-g'arbiy burchakda: H."
+  },
+  {
+   "n": 22,
+   "t": "Clock tower",
+   "uz": "Soat minorasi",
+   "a": "E",
+   "k": [
+    "m9",
+    "m10"
+   ],
+   "key": "the corner where Hill Road meets City Road… on the gardens side",
+   "why": "Hill Road va City Road kesishgan burchak, bog' tomonidagisi — E."
+  },
+  {
+   "n": 23,
+   "t": "Photography gallery",
+   "uz": "Fotogalereya",
+   "a": "F",
+   "k": [
+    "m11",
+    "m13"
+   ],
+   "key": "across the road from the gardens, on the eastern side",
+   "why": "City Road bo'ylab janubga yurasiz; bog'ning ro'parasida, yo'lning sharqiy tomonida F. Shimoli-sharqdagi B — faqat dam olish kunlari ochiq."
+  }
+ ],
+ "script": [
+  {
+   "id": "i0",
+   "sec": "intro",
+   "v": "narrator",
+   "t": "Part four.",
+   "uz": "To'rtinchi qism.",
+   "on": "shot overview"
+  },
+  {
+   "id": "i1",
+   "sec": "intro",
+   "v": "narrator",
+   "t": "You will hear a guide describing a walking trail around the old part of a town.",
+   "uz": "Siz shaharning eski qismi bo'ylab piyoda yo'lni tasvirlayotgan gidni eshitasiz."
+  },
+  {
+   "id": "i2",
+   "sec": "intro",
+   "v": "narrator",
+   "t": "Look at the map. Find Market Square, the Public Gardens and City Road.",
+   "uz": "Xaritaga qarang: Market Square, Public Gardens va City Road'ni toping.",
+   "c": [
+    [
+     "Market Square",
+     "shot square; tag square"
+    ],
+    [
+     "Public Gardens",
+     "shot gardens; tag gardens"
+    ],
+    [
+     "City Road",
+     "shot city"
+    ]
+   ]
+  },
+  {
+   "id": "i3",
+   "sec": "intro",
+   "v": "narrator",
+   "t": "For questions nineteen to twenty-three, label the map with the correct letter, A to I.",
+   "uz": "19–23 savollar uchun xaritadagi to'g'ri harfni (A–I) tanlang.",
+   "c": [
+    [
+     "questions",
+     "panel"
+    ],
+    [
+     "label",
+     "shot overview"
+    ],
+    [
+     "letter",
+     "pins"
+    ]
+   ]
+  },
+  {
+   "id": "i4",
+   "sec": "intro",
+   "v": "narrator",
+   "t": "There are four letters that you do not need.",
+   "uz": "4 ta harf ortiqcha — ular chalg'itish uchun qo'yilgan."
+  },
+  {
+   "id": "i5",
+   "sec": "intro",
+   "v": "narrator",
+   "t": "Listen carefully for direction words and phrases, such as opposite, next to and at the end of.",
+   "uz": "Joylashuv iboralariga quloq soling: opposite — qarshisida, next to — yonida, at the end of — oxirida.",
+   "c": [
+    [
+     "direction",
+     "compass"
+    ]
+   ]
+  },
+  {
+   "id": "i6",
+   "sec": "intro",
+   "v": "narrator",
+   "t": "You now have thirty seconds to look at the map.",
+   "uz": "Endi xaritani ko'rib chiqish uchun 30 soniya vaqtingiz bor.",
+   "on": "shot square"
+  },
+  {
+   "id": "m0",
+   "sec": "main",
+   "v": "guide",
+   "t": "Welcome to the Old Town Art Trail.",
+   "uz": "Eski shahar san'at yo'liga xush kelibsiz.",
+   "on": "shot overview"
+  },
+  {
+   "id": "m1",
+   "sec": "main",
+   "v": "guide",
+   "t": "The trail takes about two hours, and it starts right here in Market Square.",
+   "uz": "Yo'l taxminan ikki soat davom etadi va aynan shu yerda — Market Square'da boshlanadi.",
+   "c": [
+    [
+     "Market Square",
+     "shot square; tag square"
+    ]
+   ]
+  },
+  {
+   "id": "m2",
+   "sec": "main",
+   "v": "guide",
+   "t": "Our first stop is the craft studio, which faces the square from its eastern side.",
+   "uz": "Birinchi bekat — hunarmandchilik studiyasi: u maydonga sharq tomondan qaragan.",
+   "c": [
+    [
+     "craft studio",
+     "focus 19"
+    ],
+    [
+     "eastern side",
+     "g:shot G; g:pulse G; g:reveal 19"
+    ]
+   ]
+  },
+  {
+   "id": "m3",
+   "sec": "main",
+   "v": "guide",
+   "t": "From there, walk up to Hill Road, and then turn into Church Lane.",
+   "uz": "U yerdan Hill Road'ga chiqing, keyin Church Lane'ga buriling.",
+   "c": [
+    [
+     "Church Lane",
+     "shot church"
+    ]
+   ]
+  },
+  {
+   "id": "m4",
+   "sec": "main",
+   "v": "guide",
+   "t": "As you walk down Church Lane, the bookshop is on your left, just before Station Road.",
+   "uz": "Church Lane bo'ylab pastga yurganingizda kitob do'koni chap tomonda, Station Road'dan sal oldin.",
+   "c": [
+    [
+     "walk down",
+     "route church"
+    ],
+    [
+     "bookshop",
+     "focus 20"
+    ],
+    [
+     "on your left",
+     "g:shot D; g:pulse D"
+    ],
+    [
+     "just before",
+     "g:reveal 20"
+    ]
+   ]
+  },
+  {
+   "id": "m5",
+   "sec": "main",
+   "v": "guide",
+   "t": "The shop on the other side of the lane sells toys, not books.",
+   "uz": "Ko'chaning narigi tomonidagi do'kon kitob emas, o'yinchoq sotadi.",
+   "c": [
+    [
+     "other side",
+     "g:shot C; g:pulse C"
+    ],
+    [
+     "toys",
+     "g:cross C toy"
+    ]
+   ]
+  },
+  {
+   "id": "m6",
+   "sec": "main",
+   "v": "guide",
+   "t": "Next, make your way to the Public Gardens.",
+   "uz": "Keyin Public Gardens'ga boring.",
+   "c": [
+    [
+     "Public Gardens",
+     "shot gardens; tag gardens"
+    ]
+   ]
+  },
+  {
+   "id": "m7",
+   "sec": "main",
+   "v": "guide",
+   "t": "Many people look for the bronze sculpture in the south-east corner, near the flower beds, but it was moved last year.",
+   "uz": "Ko'pchilik bronza haykalni janubi-sharqiy burchakda, gulzorlar yonida qidiradi, lekin u o'tgan yili ko'chirilgan.",
+   "c": [
+    [
+     "bronze sculpture",
+     "focus 21"
+    ],
+    [
+     "south-east corner",
+     "g:shot I; g:pulse I"
+    ],
+    [
+     "moved",
+     "g:cross I moved"
+    ]
+   ]
+  },
+  {
+   "id": "m8",
+   "sec": "main",
+   "v": "guide",
+   "t": "It now stands in the south-west corner of the gardens.",
+   "uz": "Endi u bog'ning janubi-g'arbiy burchagida turibdi.",
+   "c": [
+    [
+     "south-west corner",
+     "g:shot H; g:pulse H"
+    ],
+    [
+     "gardens",
+     "g:reveal 21"
+    ]
+   ]
+  },
+  {
+   "id": "m9",
+   "sec": "main",
+   "v": "guide",
+   "t": "Then go to the corner where Hill Road meets City Road.",
+   "uz": "Keyin Hill Road City Road bilan kesishgan burchakka boring.",
+   "c": [
+    [
+     "City Road",
+     "shot corner"
+    ]
+   ]
+  },
+  {
+   "id": "m10",
+   "sec": "main",
+   "v": "guide",
+   "t": "The old clock tower stands right on that corner, on the gardens side of the junction.",
+   "uz": "Eski soat minorasi aynan o'sha burchakda, chorrahaning bog' tomonida.",
+   "c": [
+    [
+     "clock tower",
+     "focus 22"
+    ],
+    [
+     "gardens side",
+     "g:shot E; g:reveal 22"
+    ]
+   ]
+  },
+  {
+   "id": "m11",
+   "sec": "main",
+   "v": "guide",
+   "t": "Our final stop is the photography gallery.",
+   "uz": "Oxirgi bekatimiz — fotogalereya.",
+   "c": [
+    [
+     "photography gallery",
+     "focus 23"
+    ]
+   ]
+  },
+  {
+   "id": "m12",
+   "sec": "main",
+   "v": "guide",
+   "t": "Walk south along City Road, and you'll see it across the road from the gardens, on the eastern side.",
+   "uz": "City Road bo'ylab janubga yuring — u bog'ning ro'parasida, yo'lning sharqiy tomonida.",
+   "c": [
+    [
+     "City Road",
+     "route city"
+    ],
+    [
+     "across the road",
+     "g:shot F; g:pulse F"
+    ],
+    [
+     "eastern side",
+     "g:reveal 23"
+    ]
+   ]
+  },
+  {
+   "id": "m13",
+   "sec": "main",
+   "v": "guide",
+   "t": "There's also a small gallery up the hill in the north-east, but it's only open at weekends.",
+   "uz": "Shimoli-sharqdagi tepalikda kichik galereya ham bor, lekin u faqat dam olish kunlari ochiq.",
+   "c": [
+    [
+     "north-east",
+     "g:shot B; g:pulse B"
+    ],
+    [
+     "weekends",
+     "g:cross B weekend"
+    ]
+   ]
+  },
+  {
+   "id": "m14",
+   "sec": "main",
+   "v": "guide",
+   "t": "Enjoy the trail!",
+   "uz": "Yo'ldan zavqlaning!",
+   "on": "shot overview"
+  }
+ ],
+ "v": 1,
+ "part": "Listening · Part 4",
+ "qs": "19–23"
+}

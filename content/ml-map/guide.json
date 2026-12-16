@@ -1,0 +1,1228 @@
+{
+ "id": "guide",
+ "v": 1,
+ "voices": {
+  "term": "bm_george",
+  "ex": "bf_emma",
+  "drill": "bm_lewis"
+ },
+ "speed": 0.92,
+ "sections": [
+  {
+   "id": "compass",
+   "t": "Compass & areas",
+   "uz": "Kompas va hududlar",
+   "intro": "Imtihon xaritasida shimol deyarli har doim tepada bo'ladi. Avval kompasni toping: gid «north-east», «in the south-west corner» desa, darhol xaritaning o'sha qismiga qarang.",
+   "items": [
+    {
+     "en": "north",
+     "uz": "shimol",
+     "ex": "The library is in the north of the campus.",
+     "exuz": "Kutubxona kampusning shimolida.",
+     "ic": "dir:N",
+     "lv": ""
+    },
+    {
+     "en": "south",
+     "uz": "janub",
+     "ex": "The car park is to the south of the hotel.",
+     "exuz": "Avtoturargoh mehmonxonadan janubda.",
+     "ic": "dir:S",
+     "lv": ""
+    },
+    {
+     "en": "east",
+     "uz": "sharq",
+     "ex": "Walk east along the river bank.",
+     "exuz": "Daryo qirg'og'i bo'ylab sharqqa yuring.",
+     "ic": "dir:E",
+     "lv": ""
+    },
+    {
+     "en": "west",
+     "uz": "g'arb",
+     "ex": "The entrance is on the west side of the park.",
+     "exuz": "Kirish bog'ning g'arbiy tomonida.",
+     "ic": "dir:W",
+     "lv": ""
+    },
+    {
+     "en": "north-east",
+     "uz": "shimoli-sharq",
+     "ex": "The café is in the north-east corner.",
+     "exuz": "Kafe shimoli-sharqiy burchakda.",
+     "ic": "dir:NE",
+     "lv": ""
+    },
+    {
+     "en": "north-west",
+     "uz": "shimoli-g'arb",
+     "ex": "There's a small gate in the north-west.",
+     "exuz": "Shimoli-g'arbda kichik darvoza bor.",
+     "ic": "dir:NW",
+     "lv": ""
+    },
+    {
+     "en": "south-east",
+     "uz": "janubi-sharq",
+     "ex": "The tents are in the south-east of the site.",
+     "exuz": "Chodirlar hududning janubi-sharqida.",
+     "ic": "dir:SE",
+     "lv": ""
+    },
+    {
+     "en": "south-west",
+     "uz": "janubi-g'arb",
+     "ex": "The hide is in the south-western corner, by the reeds.",
+     "exuz": "Kuzatuv kulbasi janubi-g'arbiy burchakda, qamishlar yonida.",
+     "ic": "dir:SW",
+     "lv": ""
+    },
+    {
+     "en": "in the centre",
+     "uz": "markazda",
+     "ex": "The fountain is right in the centre of the square.",
+     "exuz": "Favvora maydonning aynan markazida.",
+     "ic": "area:C",
+     "lv": ""
+    },
+    {
+     "en": "on the northern side",
+     "uz": "shimoliy tomonida",
+     "ex": "The shop is on the northern side of the road.",
+     "exuz": "Do'kon yo'lning shimoliy tomonida.",
+     "ic": "area:Nside",
+     "lv": ""
+    },
+    {
+     "en": "in the top left-hand corner",
+     "uz": "yuqori chap burchakda",
+     "ex": "In the top left-hand corner of the map, you can see the farm.",
+     "exuz": "Xaritaning yuqori chap burchagida fermani ko'rasiz.",
+     "ic": "area:NWc",
+     "lv": ""
+    },
+    {
+     "en": "at the bottom of the map",
+     "uz": "xaritaning pastida",
+     "ex": "The ticket office is at the bottom of the map.",
+     "exuz": "Chipta kassasi xaritaning pastida.",
+     "ic": "area:S",
+     "lv": ""
+    },
+    {
+     "en": "to the north of",
+     "uz": "...dan shimolda",
+     "ex": "The visitor centre is just to the north of the entrance.",
+     "exuz": "Tashrif markazi kirishdan sal shimolda.",
+     "ic": "rel:northof",
+     "lv": ""
+    },
+    {
+     "en": "faces / facing",
+     "uz": "...ga qaragan",
+     "ex": "The restaurant faces the sea.",
+     "exuz": "Restoran dengizga qaragan.",
+     "ic": "rel:facing",
+     "lv": ""
+    }
+   ]
+  },
+  {
+   "id": "place",
+   "t": "Prepositions of place",
+   "uz": "Joylashuv iboralari",
+   "intro": "Javob ko'pincha bitta iborada: «opposite», «between», «at the end of». Har biri xaritada aniq joyni bildiradi — rasmdagi ko'k bino javob, kulrang bino esa mo'ljal.",
+   "items": [
+    {
+     "en": "next to",
+     "uz": "yonida",
+     "ex": "The gift shop is next to the café.",
+     "exuz": "Sovg'alar do'koni kafe yonida.",
+     "ic": "rel:next",
+     "lv": ""
+    },
+    {
+     "en": "beside",
+     "uz": "yonida, biqinida",
+     "ex": "There's a bench beside the pond.",
+     "exuz": "Hovuz yonida o'rindiq bor.",
+     "ic": "rel:beside",
+     "lv": ""
+    },
+    {
+     "en": "opposite",
+     "uz": "qarshisida (yo'lning narigi tomonida)",
+     "ex": "The bank is opposite the post office.",
+     "exuz": "Bank pochtaning qarshisida.",
+     "ic": "rel:opposite",
+     "lv": ""
+    },
+    {
+     "en": "across the road from",
+     "uz": "yo'lning narigi tomonida",
+     "ex": "The gallery is across the road from the gardens.",
+     "exuz": "Galereya bog'ning ro'parasida, yo'lning narigi tomonida.",
+     "ic": "rel:across",
+     "lv": ""
+    },
+    {
+     "en": "between",
+     "uz": "orasida",
+     "ex": "The toilets are between the café and the shop.",
+     "exuz": "Hojatxona kafe va do'kon orasida.",
+     "ic": "rel:between",
+     "lv": ""
+    },
+    {
+     "en": "behind",
+     "uz": "orqasida",
+     "ex": "The car park is behind the hotel.",
+     "exuz": "Avtoturargoh mehmonxonaning orqasida.",
+     "ic": "rel:behind",
+     "lv": ""
+    },
+    {
+     "en": "in front of",
+     "uz": "oldida",
+     "ex": "There's a statue in front of the museum.",
+     "exuz": "Muzey oldida haykal bor.",
+     "ic": "rel:front",
+     "lv": ""
+    },
+    {
+     "en": "on the corner of",
+     "uz": "...ning burchagida",
+     "ex": "The bakery is on the corner of King Street and Bridge Road.",
+     "exuz": "Novvoyxona King Street va Bridge Road burchagida.",
+     "ic": "rel:corner",
+     "lv": ""
+    },
+    {
+     "en": "at the end of",
+     "uz": "...ning oxirida",
+     "ex": "The sports centre is at the end of the road.",
+     "exuz": "Sport markazi yo'lning oxirida.",
+     "ic": "rel:end",
+     "lv": ""
+    },
+    {
+     "en": "at the junction",
+     "uz": "chorrahada",
+     "ex": "There's a toll house at the junction.",
+     "exuz": "Chorrahada yo'l haqi uyi bor.",
+     "ic": "rel:junction",
+     "lv": ""
+    },
+    {
+     "en": "along",
+     "uz": "bo'ylab",
+     "ex": "There are shops all along the high street.",
+     "exuz": "Asosiy ko'cha bo'ylab do'konlar bor.",
+     "ic": "rel:along",
+     "lv": ""
+    },
+    {
+     "en": "halfway along",
+     "uz": "yarmida",
+     "ex": "About halfway along the path, there's a bridge.",
+     "exuz": "Yo'lakning taxminan yarmida ko'prik bor.",
+     "ic": "rel:halfway",
+     "lv": ""
+    },
+    {
+     "en": "just past",
+     "uz": "...dan sal o'tib",
+     "ex": "The museum is just past the church.",
+     "exuz": "Muzey cherkovdan sal o'tib.",
+     "ic": "rel:past",
+     "lv": ""
+    },
+    {
+     "en": "just before",
+     "uz": "...dan sal oldin",
+     "ex": "The gift shop is just before the gate.",
+     "exuz": "Sovg'alar do'koni darvozadan sal oldin.",
+     "ic": "rel:before",
+     "lv": ""
+    },
+    {
+     "en": "beyond",
+     "uz": "...ning narigi tomonida, undan narida",
+     "ex": "The picnic area is beyond the lake.",
+     "exuz": "Piknik joyi ko'ldan narida.",
+     "ic": "rel:beyond",
+     "lv": ""
+    },
+    {
+     "en": "on the far side of",
+     "uz": "narigi tomonida",
+     "ex": "The kayak hut is on the far side of the river.",
+     "exuz": "Kayak kulbasi daryoning narigi tomonida.",
+     "ic": "rel:farside",
+     "lv": ""
+    },
+    {
+     "en": "inside",
+     "uz": "ichida",
+     "ex": "The dungeon is inside the tower.",
+     "exuz": "Zindon minora ichida.",
+     "ic": "rel:inside",
+     "lv": ""
+    },
+    {
+     "en": "outside",
+     "uz": "tashqarisida",
+     "ex": "The climbing wall is outside the loop road.",
+     "exuz": "Toqqa chiqish devori halqa yo'lning tashqarisida.",
+     "ic": "rel:outside",
+     "lv": ""
+    },
+    {
+     "en": "surrounding / around",
+     "uz": "atrofida",
+     "ex": "A path goes all the way around the lake.",
+     "exuz": "Yo'lak ko'lni butunlay aylanib o'tadi.",
+     "ic": "rel:around",
+     "lv": ""
+    },
+    {
+     "en": "overlooking",
+     "uz": "...ga qaragan (yuqoridan)",
+     "ex": "The café overlooks the river.",
+     "exuz": "Kafe daryoga qaragan.",
+     "ic": "rel:overlook",
+     "lv": ""
+    },
+    {
+     "en": "in the middle of",
+     "uz": "o'rtasida",
+     "ex": "There's a platform in the middle of the boardwalk.",
+     "exuz": "Yog'och yo'lakning o'rtasida maydoncha bor.",
+     "ic": "rel:middle",
+     "lv": ""
+    },
+    {
+     "en": "on your left",
+     "uz": "chap tomoningizda",
+     "ex": "Take the first turning, and it's on your left.",
+     "exuz": "Birinchi burilishga buriling — u chap tomoningizda.",
+     "ic": "rel:left",
+     "lv": ""
+    },
+    {
+     "en": "on your right",
+     "uz": "o'ng tomoningizda",
+     "ex": "Walk up the avenue, and it's the first building on your right.",
+     "exuz": "Xiyobon bo'ylab yuring — o'ngdagi birinchi bino.",
+     "ic": "rel:right",
+     "lv": ""
+    },
+    {
+     "en": "near / close to",
+     "uz": "yaqinida",
+     "ex": "The bus stop is close to the station.",
+     "exuz": "Avtobus bekati vokzal yaqinida.",
+     "ic": "rel:near",
+     "lv": ""
+    }
+   ]
+  },
+  {
+   "id": "move",
+   "t": "Directions & movement",
+   "uz": "Yo'l ko'rsatish fe'llari",
+   "intro": "Gid sizni xarita bo'ylab «yurgizadi». Barmog'ingizni xaritada gid bilan birga yuriting: har bir fe'l — bitta qadam.",
+   "items": [
+    {
+     "en": "go straight on",
+     "uz": "to'g'ri yuring",
+     "ex": "Go straight on until you reach the bridge.",
+     "exuz": "Ko'prikka yetguncha to'g'ri yuring.",
+     "ic": "mv:straight",
+     "lv": ""
+    },
+    {
+     "en": "turn left",
+     "uz": "chapga buriling",
+     "ex": "At the end of the road, turn left.",
+     "exuz": "Yo'l oxirida chapga buriling.",
+     "ic": "mv:left",
+     "lv": ""
+    },
+    {
+     "en": "turn right",
+     "uz": "o'ngga buriling",
+     "ex": "Turn right into Mill Lane.",
+     "exuz": "O'ngga, Mill Lane'ga buriling.",
+     "ic": "mv:right",
+     "lv": ""
+    },
+    {
+     "en": "take the first turning on the left",
+     "uz": "birinchi burilishdan chapga",
+     "ex": "Take the first turning on the left, which is River Road.",
+     "exuz": "Birinchi burilishdan chapga — River Road'ga buriling.",
+     "ic": "mv:first",
+     "lv": ""
+    },
+    {
+     "en": "take the second right",
+     "uz": "ikkinchi burilishdan o'ngga",
+     "ex": "Take the second right, and the hotel is in front of you.",
+     "exuz": "Ikkinchi burilishdan o'ngga buriling — mehmonxona ro'parangizda.",
+     "ic": "mv:second",
+     "lv": ""
+    },
+    {
+     "en": "go past",
+     "uz": "yonidan o'tib keting",
+     "ex": "Go past the church and keep walking.",
+     "exuz": "Cherkov yonidan o'tib, yurishda davom eting.",
+     "ic": "mv:past",
+     "lv": ""
+    },
+    {
+     "en": "follow the path",
+     "uz": "yo'lakdan yuring",
+     "ex": "Follow the path that winds round the hill.",
+     "exuz": "Tepalikni aylanib o'tuvchi yo'lakdan yuring.",
+     "ic": "mv:follow",
+     "lv": ""
+    },
+    {
+     "en": "go along",
+     "uz": "bo'ylab yuring",
+     "ex": "Go along the river bank for about five minutes.",
+     "exuz": "Daryo qirg'og'i bo'ylab taxminan besh daqiqa yuring.",
+     "ic": "mv:along",
+     "lv": ""
+    },
+    {
+     "en": "cross the road",
+     "uz": "yo'lni kesib o'ting",
+     "ex": "Cross the road at the traffic lights.",
+     "exuz": "Yo'lni svetofordan kesib o'ting.",
+     "ic": "mv:cross",
+     "lv": ""
+    },
+    {
+     "en": "cross the bridge",
+     "uz": "ko'prikdan o'ting",
+     "ex": "Cross the bridge, and it's on the other side.",
+     "exuz": "Ko'prikdan o'ting — u narigi tomonda.",
+     "ic": "mv:bridge",
+     "lv": ""
+    },
+    {
+     "en": "go round the roundabout",
+     "uz": "aylanma yo'lni aylanib o'ting",
+     "ex": "Go round the roundabout and head north.",
+     "exuz": "Aylanma yo'lni aylanib, shimolga yo'l oling.",
+     "ic": "mv:round",
+     "lv": ""
+    },
+    {
+     "en": "take the third exit",
+     "uz": "uchinchi chiqishdan chiqing",
+     "ex": "At the roundabout, take the third exit.",
+     "exuz": "Aylanma yo'lda uchinchi chiqishdan chiqing.",
+     "ic": "mv:exit3",
+     "lv": ""
+    },
+    {
+     "en": "carry on until you reach",
+     "uz": "...ga yetguncha davom eting",
+     "ex": "Carry on until you reach the end of the road.",
+     "exuz": "Yo'l oxiriga yetguncha davom eting.",
+     "ic": "mv:until",
+     "lv": ""
+    },
+    {
+     "en": "head towards",
+     "uz": "...tomon yo'l oling",
+     "ex": "Head towards the lighthouse.",
+     "exuz": "Mayoq tomon yo'l oling.",
+     "ic": "mv:towards",
+     "lv": ""
+    },
+    {
+     "en": "go through the gate",
+     "uz": "darvozadan o'ting",
+     "ex": "Go through the south gate into the castle.",
+     "exuz": "Janubiy darvozadan qal'aga kiring.",
+     "ic": "mv:gate",
+     "lv": ""
+    },
+    {
+     "en": "go back",
+     "uz": "orqaga qayting",
+     "ex": "Go back to the junction and turn right.",
+     "exuz": "Chorrahaga qaytib, o'ngga buriling.",
+     "ic": "mv:back",
+     "lv": ""
+    },
+    {
+     "en": "go up / go down",
+     "uz": "yuqoriga / pastga yuring",
+     "ex": "Go up the hill, and the windmill is at the top.",
+     "exuz": "Tepalikka chiqing — tegirmon eng tepada.",
+     "ic": "mv:up",
+     "lv": ""
+    },
+    {
+     "en": "walk all the way to the end",
+     "uz": "oxirigacha yuring",
+     "ex": "Walk all the way to the end of the pier.",
+     "exuz": "Pristanning oxirigacha yuring.",
+     "ic": "mv:end",
+     "lv": ""
+    }
+   ]
+  },
+  {
+   "id": "roads",
+   "t": "Roads & junctions",
+   "uz": "Yo'llar va chorrahalar",
+   "intro": "Xaritadagi chiziqlar — har xil yo'llar. Ularning nomini bilsangiz, gid «take the slip road» yoki «at the T-junction» deganda adashmaysiz.",
+   "items": [
+    {
+     "en": "main road",
+     "uz": "katta yo'l",
+     "ex": "The hotel is on the main road into town.",
+     "exuz": "Mehmonxona shaharga kiradigan katta yo'lda.",
+     "ic": "rd:main",
+     "lv": "Oson"
+    },
+    {
+     "en": "side road",
+     "uz": "ichki yo'l",
+     "ex": "Turn into the side road next to the bank.",
+     "exuz": "Bank yonidagi ichki yo'lga buriling.",
+     "ic": "rd:side",
+     "lv": "Oson"
+    },
+    {
+     "en": "footpath / path",
+     "uz": "piyodalar yo'lagi",
+     "ex": "A footpath runs through the woods.",
+     "exuz": "O'rmon orqali piyodalar yo'lagi o'tadi.",
+     "ic": "rd:path",
+     "lv": "Oson"
+    },
+    {
+     "en": "pavement",
+     "uz": "trotuar",
+     "ex": "Please stay on the pavement.",
+     "exuz": "Iltimos, trotuardan yuring.",
+     "ic": "rd:pavement",
+     "lv": "Oson"
+    },
+    {
+     "en": "crossroads",
+     "uz": "to'rt yo'l chorrahasi",
+     "ex": "Go straight over the crossroads.",
+     "exuz": "Chorrahadan to'g'ri o'ting.",
+     "ic": "rd:cross",
+     "lv": "Oson"
+    },
+    {
+     "en": "T-junction",
+     "uz": "T shaklidagi chorraha",
+     "ex": "At the T-junction, turn left.",
+     "exuz": "T-chorrahada chapga buriling.",
+     "ic": "rd:tj",
+     "lv": "Oson"
+    },
+    {
+     "en": "bend",
+     "uz": "burilish (egri joy)",
+     "ex": "The café is just after the bend in the road.",
+     "exuz": "Kafe yo'l burilishidan sal keyin.",
+     "ic": "rd:bend",
+     "lv": "Oson"
+    },
+    {
+     "en": "roundabout",
+     "uz": "aylanma yo'l",
+     "ex": "There's a statue in the middle of the roundabout.",
+     "exuz": "Aylanma yo'lning o'rtasida haykal bor.",
+     "ic": "rd:round",
+     "lv": "Oson"
+    },
+    {
+     "en": "traffic lights",
+     "uz": "svetofor",
+     "ex": "Turn right at the traffic lights.",
+     "exuz": "Svetofordan o'ngga buriling.",
+     "ic": "rd:lights",
+     "lv": "Oson"
+    },
+    {
+     "en": "bridge",
+     "uz": "ko'prik",
+     "ex": "The bridge crosses the river near the mill.",
+     "exuz": "Ko'prik tegirmon yaqinida daryoni kesib o'tadi.",
+     "ic": "rd:bridge",
+     "lv": "Oson"
+    },
+    {
+     "en": "car park",
+     "uz": "avtoturargoh",
+     "ex": "The car park is behind the supermarket.",
+     "exuz": "Avtoturargoh supermarket orqasida.",
+     "ic": "rd:car",
+     "lv": "Oson"
+    },
+    {
+     "en": "bus stop",
+     "uz": "avtobus bekati",
+     "ex": "The bus stop is opposite the school.",
+     "exuz": "Avtobus bekati maktab qarshisida.",
+     "ic": "rd:bus",
+     "lv": "Oson"
+    },
+    {
+     "en": "zebra crossing",
+     "uz": "piyodalar o'tish joyi («zebra»)",
+     "ex": "It's right beside the zebra crossing.",
+     "exuz": "U piyodalar o'tish joyining yonida.",
+     "ic": "rd:zebra",
+     "lv": "O'rta"
+    },
+    {
+     "en": "junction",
+     "uz": "chorraha, kesishma",
+     "ex": "The shop is at the junction of Hill Road and City Road.",
+     "exuz": "Do'kon Hill Road va City Road kesishmasida.",
+     "ic": "rd:junction",
+     "lv": "O'rta"
+    },
+    {
+     "en": "Y-junction",
+     "uz": "Y shaklidagi ayrilish",
+     "ex": "Take the left fork at the Y-junction.",
+     "exuz": "Y-ayrilishda chap tarmoqqa o'ting.",
+     "ic": "rd:yj",
+     "lv": "O'rta"
+    },
+    {
+     "en": "lane",
+     "uz": "tor ko'cha",
+     "ex": "The cottage is at the top of a narrow lane.",
+     "exuz": "Uy tor ko'chaning tepasida.",
+     "ic": "rd:lane",
+     "lv": "O'rta"
+    },
+    {
+     "en": "avenue",
+     "uz": "xiyobon",
+     "ex": "Walk up the avenue towards the library.",
+     "exuz": "Xiyobon bo'ylab kutubxona tomon yuring.",
+     "ic": "rd:avenue",
+     "lv": "O'rta"
+    },
+    {
+     "en": "dead end",
+     "uz": "berk ko'cha",
+     "ex": "Don't turn there — it's a dead end.",
+     "exuz": "U yerga burilmang — berk ko'cha.",
+     "ic": "rd:dead",
+     "lv": "O'rta"
+    },
+    {
+     "en": "one-way street",
+     "uz": "bir tomonlama ko'cha",
+     "ex": "Cars can't come this way — it's a one-way street.",
+     "exuz": "Mashinalar bu tomondan kela olmaydi — bir tomonlama ko'cha.",
+     "ic": "rd:oneway",
+     "lv": "O'rta"
+    },
+    {
+     "en": "level crossing",
+     "uz": "temir yo'l kesishmasi",
+     "ex": "The police station is just before the level crossing.",
+     "exuz": "Politsiya temir yo'l kesishmasidan sal oldin.",
+     "ic": "rd:level",
+     "lv": "O'rta"
+    },
+    {
+     "en": "railway line",
+     "uz": "temir yo'l",
+     "ex": "The railway line runs along the south of the town.",
+     "exuz": "Temir yo'l shaharning janubi bo'ylab o'tadi.",
+     "ic": "rd:rail",
+     "lv": "O'rta"
+    },
+    {
+     "en": "footbridge",
+     "uz": "piyodalar ko'prigi",
+     "ex": "Cross the canal by the footbridge.",
+     "exuz": "Kanaldan piyodalar ko'prigi orqali o'ting.",
+     "ic": "rd:footbridge",
+     "lv": "O'rta"
+    },
+    {
+     "en": "dual carriageway",
+     "uz": "ikki tomonlama ajratilgan yo'l",
+     "ex": "The factory is next to the dual carriageway.",
+     "exuz": "Zavod ajratilgan katta yo'l yonida.",
+     "ic": "rd:dual",
+     "lv": "Qiyin"
+    },
+    {
+     "en": "slip road",
+     "uz": "katta yo'lga kirish/chiqish yo'li",
+     "ex": "Take the slip road off the motorway.",
+     "exuz": "Avtomagistraldan chiqish yo'liga o'ting.",
+     "ic": "rd:slip",
+     "lv": "Qiyin"
+    },
+    {
+     "en": "underpass",
+     "uz": "yer osti o'tish joyi",
+     "ex": "Use the underpass to get to the other side.",
+     "exuz": "Narigi tomonga yer osti o'tish joyidan o'ting.",
+     "ic": "rd:under",
+     "lv": "Qiyin"
+    },
+    {
+     "en": "flyover",
+     "uz": "estakada (yo'l ustidagi ko'prik)",
+     "ex": "The new flyover goes over the railway.",
+     "exuz": "Yangi estakada temir yo'l ustidan o'tadi.",
+     "ic": "rd:fly",
+     "lv": "Qiyin"
+    },
+    {
+     "en": "cul-de-sac",
+     "uz": "oxiri aylanma berk ko'cha",
+     "ex": "The houses are built around a quiet cul-de-sac.",
+     "exuz": "Uylar sokin berk ko'cha atrofida qurilgan.",
+     "ic": "rd:culdesac",
+     "lv": "Qiyin"
+    },
+    {
+     "en": "lay-by",
+     "uz": "yo'l chetidagi to'xtash joyi",
+     "ex": "There's a lay-by where you can stop for a photo.",
+     "exuz": "Rasmga tushish uchun to'xtaydigan yo'l cheti bor.",
+     "ic": "rd:layby",
+     "lv": "Qiyin"
+    },
+    {
+     "en": "toll booth",
+     "uz": "yo'l haqi to'lash punkti",
+     "ex": "You pay at the toll booth before the bridge.",
+     "exuz": "Ko'prikdan oldingi punktda yo'l haqi to'laysiz.",
+     "ic": "rd:toll",
+     "lv": "Qiyin"
+    },
+    {
+     "en": "track",
+     "uz": "tuproq yo'l",
+     "ex": "A farm track leads up to the barn.",
+     "exuz": "Ferma yo'li omborga olib boradi.",
+     "ic": "rd:track",
+     "lv": "Qiyin"
+    }
+   ]
+  },
+  {
+   "id": "places",
+   "t": "Places & buildings",
+   "uz": "Joylar va binolar",
+   "intro": "Savol varag'idagi so'z (masalan «café») audioda boshqacha aytilishi mumkin («somewhere to get a coffee»). Joy nomlarini va ularning sinonimlarini biling.",
+   "items": [
+    {
+     "en": "entrance",
+     "uz": "kirish",
+     "ex": "Meet me at the main entrance.",
+     "exuz": "Meni asosiy kirishda kuting.",
+     "ic": "pl:entrance",
+     "lv": ""
+    },
+    {
+     "en": "exit",
+     "uz": "chiqish",
+     "ex": "The exit is next to the gift shop.",
+     "exuz": "Chiqish sovg'alar do'koni yonida.",
+     "ic": "pl:exit",
+     "lv": ""
+    },
+    {
+     "en": "gate",
+     "uz": "darvoza",
+     "ex": "Go through the north gate.",
+     "exuz": "Shimoliy darvozadan o'ting.",
+     "ic": "pl:gate",
+     "lv": ""
+    },
+    {
+     "en": "reception",
+     "uz": "qabulxona",
+     "ex": "Collect your keys from reception.",
+     "exuz": "Kalitlarni qabulxonadan oling.",
+     "ic": "pl:reception",
+     "lv": ""
+    },
+    {
+     "en": "ticket office",
+     "uz": "chipta kassasi",
+     "ex": "Buy your tickets at the ticket office.",
+     "exuz": "Chiptani kassadan oling.",
+     "ic": "pl:ticket",
+     "lv": ""
+    },
+    {
+     "en": "information desk",
+     "uz": "ma'lumot stoli",
+     "ex": "Ask at the information desk for a map.",
+     "exuz": "Xaritani ma'lumot stolidan so'rang.",
+     "ic": "pl:info",
+     "lv": ""
+    },
+    {
+     "en": "gift shop",
+     "uz": "sovg'alar do'koni",
+     "ex": "The gift shop sells postcards.",
+     "exuz": "Sovg'alar do'koni otkritka sotadi.",
+     "ic": "pl:gift",
+     "lv": ""
+    },
+    {
+     "en": "café",
+     "uz": "kafe",
+     "ex": "Let's have a coffee in the café.",
+     "exuz": "Kafeda qahva ichamiz.",
+     "ic": "pl:cafe",
+     "lv": ""
+    },
+    {
+     "en": "toilets",
+     "uz": "hojatxona",
+     "ex": "The toilets are at the end of the corridor.",
+     "exuz": "Hojatxona yo'lak oxirida.",
+     "ic": "pl:wc",
+     "lv": ""
+    },
+    {
+     "en": "first-aid room",
+     "uz": "birinchi yordam xonasi",
+     "ex": "If anyone gets hurt, go to the first-aid room.",
+     "exuz": "Kimdir jarohat olsa, birinchi yordam xonasiga boring.",
+     "ic": "pl:firstaid",
+     "lv": ""
+    },
+    {
+     "en": "fountain",
+     "uz": "favvora",
+     "ex": "We'll meet by the fountain.",
+     "exuz": "Favvora yonida uchrashamiz.",
+     "ic": "pl:fountain",
+     "lv": ""
+    },
+    {
+     "en": "statue",
+     "uz": "haykal",
+     "ex": "There's a bronze statue in the square.",
+     "exuz": "Maydonda bronza haykal bor.",
+     "ic": "pl:statue",
+     "lv": ""
+    },
+    {
+     "en": "bench",
+     "uz": "o'rindiq",
+     "ex": "Sit on the bench under the trees.",
+     "exuz": "Daraxtlar ostidagi o'rindiqqa o'tiring.",
+     "ic": "pl:bench",
+     "lv": ""
+    },
+    {
+     "en": "playground",
+     "uz": "o'yin maydonchasi",
+     "ex": "The playground is next to the pond.",
+     "exuz": "O'yin maydonchasi hovuz yonida.",
+     "ic": "pl:play",
+     "lv": ""
+    },
+    {
+     "en": "picnic area",
+     "uz": "piknik joyi",
+     "ex": "The picnic area has tables and benches.",
+     "exuz": "Piknik joyida stol va o'rindiqlar bor.",
+     "ic": "pl:picnic",
+     "lv": ""
+    },
+    {
+     "en": "bandstand",
+     "uz": "orkestr ayvoni",
+     "ex": "There are concerts in the bandstand on Sundays.",
+     "exuz": "Yakshanba kunlari ayvonda konsertlar bo'ladi.",
+     "ic": "pl:bandstand",
+     "lv": ""
+    },
+    {
+     "en": "greenhouse",
+     "uz": "issiqxona",
+     "ex": "Tropical plants grow in the greenhouse.",
+     "exuz": "Issiqxonada tropik o'simliklar o'sadi.",
+     "ic": "pl:greenhouse",
+     "lv": ""
+    },
+    {
+     "en": "pond",
+     "uz": "hovuz",
+     "ex": "Children can feed the ducks at the pond.",
+     "exuz": "Bolalar hovuzdagi o'rdaklarni boqishi mumkin.",
+     "ic": "pl:pond",
+     "lv": ""
+    },
+    {
+     "en": "lake",
+     "uz": "ko'l",
+     "ex": "A path goes all the way around the lake.",
+     "exuz": "Yo'lak ko'lni butunlay aylanib o'tadi.",
+     "ic": "pl:lake",
+     "lv": ""
+    },
+    {
+     "en": "stream",
+     "uz": "soy",
+     "ex": "Cross the stream by the little bridge.",
+     "exuz": "Soydan kichik ko'prik orqali o'ting.",
+     "ic": "pl:stream",
+     "lv": ""
+    },
+    {
+     "en": "river",
+     "uz": "daryo",
+     "ex": "The castle stands beside the river.",
+     "exuz": "Qal'a daryo bo'yida turibdi.",
+     "ic": "pl:river",
+     "lv": ""
+    },
+    {
+     "en": "canal",
+     "uz": "kanal",
+     "ex": "Boats used to carry coal along the canal.",
+     "exuz": "Kanal bo'ylab qayiqlar ko'mir tashigan.",
+     "ic": "pl:canal",
+     "lv": ""
+    },
+    {
+     "en": "lock",
+     "uz": "shlyuz",
+     "ex": "The lock-keeper's cottage is next to the lock.",
+     "exuz": "Shlyuz qorovulining uyi shlyuz yonida.",
+     "ic": "pl:lock",
+     "lv": ""
+    },
+    {
+     "en": "dock",
+     "uz": "dok, qayiq bandargohi",
+     "ex": "The boatyard is on the left side of the dock.",
+     "exuz": "Qayiqsozlik dokning chap tomonida.",
+     "ic": "pl:dock",
+     "lv": ""
+    },
+    {
+     "en": "jetty",
+     "uz": "kichik iskala",
+     "ex": "Boats leave from the wooden jetty.",
+     "exuz": "Qayiqlar yog'och iskaladan jo'naydi.",
+     "ic": "pl:jetty",
+     "lv": ""
+    },
+    {
+     "en": "pier",
+     "uz": "pristan (dengizga cho'zilgan iskala)",
+     "ex": "The ticket kiosk is halfway along the pier.",
+     "exuz": "Chipta kioski pristanning yarmida.",
+     "ic": "pl:pier",
+     "lv": ""
+    },
+    {
+     "en": "harbour",
+     "uz": "bandargoh",
+     "ex": "The fishing boats come back to the harbour at night.",
+     "exuz": "Baliqchi qayiqlar kechqurun bandargohga qaytadi.",
+     "ic": "pl:harbour",
+     "lv": ""
+    },
+    {
+     "en": "lighthouse",
+     "uz": "mayoq",
+     "ex": "The lighthouse is at the end of the harbour wall.",
+     "exuz": "Mayoq bandargoh devorining uchida.",
+     "ic": "pl:lighthouse",
+     "lv": ""
+    },
+    {
+     "en": "beach",
+     "uz": "plyaj",
+     "ex": "The lifeguard station is in the middle of the beach.",
+     "exuz": "Qutqaruvchilar posti plyajning o'rtasida.",
+     "ic": "pl:beach",
+     "lv": ""
+    },
+    {
+     "en": "cliff",
+     "uz": "qoya, jarlik",
+     "ex": "Don't walk too close to the edge of the cliff.",
+     "exuz": "Qoya chetiga juda yaqin bormang.",
+     "ic": "pl:cliff",
+     "lv": ""
+    },
+    {
+     "en": "hill",
+     "uz": "tepalik",
+     "ex": "The windmill stands at the top of the hill.",
+     "exuz": "Tegirmon tepalik cho'qqisida.",
+     "ic": "pl:hill",
+     "lv": ""
+    },
+    {
+     "en": "woods",
+     "uz": "o'rmon",
+     "ex": "The tree-top walkway is deep in the woods.",
+     "exuz": "Daraxt ustidagi yo'lak o'rmon ichkarisida.",
+     "ic": "pl:woods",
+     "lv": ""
+    },
+    {
+     "en": "meadow / field",
+     "uz": "o'tloq / dala",
+     "ex": "Cows graze in the field next to the farm.",
+     "exuz": "Sigirlar ferma yonidagi dalada o'tlaydi.",
+     "ic": "pl:field",
+     "lv": ""
+    },
+    {
+     "en": "orchard",
+     "uz": "mevali bog'",
+     "ex": "There's an apple orchard behind the house.",
+     "exuz": "Uy orqasida olma bog'i bor.",
+     "ic": "pl:orchard",
+     "lv": ""
+    },
+    {
+     "en": "hedge",
+     "uz": "to'siq buta",
+     "ex": "The garden is surrounded by a tall hedge.",
+     "exuz": "Bog' baland buta to'siq bilan o'ralgan.",
+     "ic": "pl:hedge",
+     "lv": ""
+    },
+    {
+     "en": "fence",
+     "uz": "panjara, devor-to'siq",
+     "ex": "Follow the fence until you reach the gate.",
+     "exuz": "Darvozaga yetguncha panjara bo'ylab yuring.",
+     "ic": "pl:fence",
+     "lv": ""
+    },
+    {
+     "en": "wall",
+     "uz": "devor",
+     "ex": "The old town is surrounded by a stone wall.",
+     "exuz": "Eski shahar tosh devor bilan o'ralgan.",
+     "ic": "pl:wall",
+     "lv": ""
+    },
+    {
+     "en": "tower",
+     "uz": "minora",
+     "ex": "The dungeon is inside the south-east tower.",
+     "exuz": "Zindon janubi-sharqiy minora ichida.",
+     "ic": "pl:tower",
+     "lv": ""
+    },
+    {
+     "en": "hall",
+     "uz": "zal",
+     "ex": "We'll have dinner in the main hall.",
+     "exuz": "Kechki ovqat asosiy zalda bo'ladi.",
+     "ic": "pl:hall",
+     "lv": ""
+    },
+    {
+     "en": "gallery",
+     "uz": "galereya",
+     "ex": "The photography gallery is on City Road.",
+     "exuz": "Fotogalereya City Road'da.",
+     "ic": "pl:gallery",
+     "lv": ""
+    },
+    {
+     "en": "library",
+     "uz": "kutubxona",
+     "ex": "The library is at the top of the avenue.",
+     "exuz": "Kutubxona xiyobonning tepasida.",
+     "ic": "pl:library",
+     "lv": ""
+    },
+    {
+     "en": "museum",
+     "uz": "muzey",
+     "ex": "The maritime museum is near the harbour.",
+     "exuz": "Dengizchilik muzeyi bandargoh yaqinida.",
+     "ic": "pl:museum",
+     "lv": ""
+    },
+    {
+     "en": "stables",
+     "uz": "otxona",
+     "ex": "The horses are kept in the stables.",
+     "exuz": "Otlar otxonada saqlanadi.",
+     "ic": "pl:stables",
+     "lv": ""
+    },
+    {
+     "en": "barn",
+     "uz": "ombor (ferma)",
+     "ex": "The old barn is used for parties.",
+     "exuz": "Eski ombor bazmlar uchun ishlatiladi.",
+     "ic": "pl:barn",
+     "lv": ""
+    },
+    {
+     "en": "campsite / tents",
+     "uz": "lager / chodirlar",
+     "ex": "The tents are between the river and the road.",
+     "exuz": "Chodirlar daryo va yo'l orasida.",
+     "ic": "pl:tents",
+     "lv": ""
+    },
+    {
+     "en": "viewing platform",
+     "uz": "kuzatuv maydonchasi",
+     "ex": "You get the best view from the viewing platform.",
+     "exuz": "Eng yaxshi manzara kuzatuv maydonchasidan.",
+     "ic": "pl:platform",
+     "lv": ""
+    },
+    {
+     "en": "bird hide",
+     "uz": "qush kuzatish kulbasi",
+     "ex": "Be quiet in the bird hide.",
+     "exuz": "Qush kuzatish kulbasida jim turing.",
+     "ic": "pl:hide",
+     "lv": ""
+    },
+    {
+     "en": "boardwalk",
+     "uz": "yog'och yo'lak",
+     "ex": "A boardwalk crosses the marsh.",
+     "exuz": "Botqoqlik ustidan yog'och yo'lak o'tadi.",
+     "ic": "pl:boardwalk",
+     "lv": ""
+    }
+   ]
+  }
+ ],
+ "traps": [
+  {
+   "t": "Chap yoki o'ng — kimning chapi?",
+   "d": "«On your left» gid qaysi tomonga qarab yurganiga bog'liq. Sharqqa yurganda chap = shimol, shimolga yurganda chap = g'arb, janubga yurganda chap = sharq. Barmog'ingizni xaritada gid bilan yurgizing va o'sha tomonga «qarang».",
+   "ex": "Walk east along the road, and the shop is on your left.",
+   "exuz": "Yo'l bo'ylab sharqqa yuring — do'kon chap tomonda (ya'ni shimolda).",
+   "ic": "trap:left"
+  },
+  {
+   "t": "«But», «actually», «in fact» — tuzatish",
+   "d": "Gid avval noto'g'ri joyni aytadi, keyin tuzatadi. Javob doim «but / actually / in fact» dan KEYINGI qismda.",
+   "ex": "Some people think it's next to the café, but it's actually behind the library.",
+   "exuz": "Ba'zilar uni kafe yonida deb o'ylashadi, lekin u aslida kutubxona orqasida.",
+   "ic": "trap:but"
+  },
+  {
+   "t": "«Used to be» — eski joy",
+   "d": "«It used to be…», «it was moved», «the old…» — bu eski joy, javob emas. Yangi joyni kuting: «it's now…».",
+   "ex": "The post office used to be next to the station, but it's now on the corner.",
+   "exuz": "Pochta ilgari vokzal yonida edi, endi esa burchakda.",
+   "ic": "trap:moved"
+  },
+  {
+   "t": "Inkor: «not», «don't confuse»",
+   "d": "«It isn't the building by the gate», «don't confuse it with…» — bu bino javob emas. Uni xaritada chizib qo'ying.",
+   "ex": "Don't confuse it with the warehouse on the other side, which is now a gallery.",
+   "exuz": "Uni narigi tomondagi ombor bilan adashtirmang — u endi galereya.",
+   "ic": "trap:not"
+  },
+  {
+   "t": "Opposite ≠ next to",
+   "d": "«Opposite» — yo'lning narigi tomonida, yuzma-yuz. «Next to» — xuddi shu tomonda, yonma-yon. Bu ikkisini adashtirish eng ko'p uchraydigan xato.",
+   "ex": "The bank is opposite the post office, across the road.",
+   "exuz": "Bank pochtaning qarshisida, yo'lning narigi tomonida.",
+   "ic": "rel:opposite"
+  },
+  {
+   "t": "Savollar tartibi = yozuv tartibi",
+   "d": "19–23 savollar gid gapirish tartibida keladi. «First… Next… After that… Finally…» so'zlari keyingi savolga o'tganingizni bildiradi. Bitta savolda qolib ketsangiz — keyingisiga o'ting.",
+   "ex": "First, the toll house. Next, the printing workshop. Finally, the windmill.",
+   "exuz": "Avval yo'l haqi uyi. Keyin bosmaxona. Va nihoyat, tegirmon.",
+   "ic": "trap:order"
+  },
+  {
+   "t": "30 soniyada nimaga qarash kerak",
+   "d": "1) Boshlang'ich nuqta (entrance, «you are here»). 2) Kompas. 3) Nomli joylar — ular gidning «mo'ljal»lari. 4) Harflar qayerda turibdi: yo'l bo'yidami, burchakdami, suv yonidami. 5) Savollardagi so'zlarning sinonimini o'ylab qo'ying.",
+   "ex": "We're standing at the main entrance, on the west side of the park.",
+   "exuz": "Biz bog'ning g'arbiy tomonidagi asosiy kirishda turibmiz.",
+   "ic": "trap:look"
+  },
+  {
+   "t": "Sinonim va parafraz",
+   "d": "Savolda «Café» yozilgan bo'lsa, gid «somewhere to get a coffee» yoki «if you need a break» deyishi mumkin. Savol so'zining o'zini emas, ma'nosini tinglang.",
+   "ex": "If you need a break, there's somewhere to get a coffee right by the fountain.",
+   "exuz": "Dam olmoqchi bo'lsangiz, favvora yonida qahva ichadigan joy bor.",
+   "ic": "trap:syn"
+  },
+  {
+   "t": "«Just before / just past / halfway»",
+   "d": "Bu iboralar yo'ldagi aniq nuqtani beradi: «just before the bridge» — ko'prikka yetmasdan, «just past the church» — cherkovdan o'tib, «halfway along» — yo'lning o'rtasida.",
+   "ex": "The gift shop is just before the gate, and the café is just past it.",
+   "exuz": "Sovg'alar do'koni darvozadan sal oldin, kafe esa undan sal o'tib.",
+   "ic": "rel:before"
+  },
+  {
+   "t": "Multilevel Part 4 formati",
+   "d": "Listening 4-qism: savollar 19–23 (5 ta), xaritada 8–9 harf (A–H yoki A–I), ya'ni 3–4 harf ortiqcha. Avval xaritaga qarash uchun vaqt beriladi, yozuv ikki marta eshittiriladi. Har bir harf faqat bir marta ishlatiladi.",
+   "ex": "Questions nineteen to twenty-three. Label the map. Write the correct letter, A to H.",
+   "exuz": "19–23 savollar. Xaritani belgilang. To'g'ri harfni yozing, A–H.",
+   "ic": "trap:format"
+  }
+ ],
+ "drill": [
+  {
+   "t": "You're at the station. Go straight on along Park Road, and take the second turning on the right. It's the first building on your left.",
+   "uz": "Vokzaldasiz. Park Road bo'ylab to'g'ri yuring, ikkinchi burilishdan o'ngga buriling. Chapdagi birinchi bino.",
+   "a": "B"
+  },
+  {
+   "t": "From the station, go straight on to the roundabout and take the second exit. The building is on your left, opposite the park.",
+   "uz": "Vokzaldan aylanma yo'lgacha to'g'ri yuring va ikkinchi chiqishdan chiqing. Bino chap tomonda, bog' qarshisida.",
+   "a": "F"
+  },
+  {
+   "t": "Start at the station. Turn right into Mill Street, and walk all the way to the end. It's right at the end of the street.",
+   "uz": "Vokzaldan boshlang. O'ngga, Mill Street'ga buriling va oxirigacha yuring. U ko'chaning eng oxirida.",
+   "a": "H"
+  },
+  {
+   "t": "From the station, walk to the roundabout and take the first exit. Go past the church, and it's the next building on the same side.",
+   "uz": "Vokzaldan aylanma yo'lga boring va birinchi chiqishdan chiqing. Cherkov yonidan o'tib keting — xuddi shu tomondagi keyingi bino.",
+   "a": "D"
+  },
+  {
+   "t": "Go straight on from the station, and take the first turning on the left. It's on your right, just before the bridge.",
+   "uz": "Vokzaldan to'g'ri yuring va birinchi burilishdan chapga buriling. U o'ng tomonda, ko'prikdan sal oldin.",
+   "a": "A"
+  },
+  {
+   "t": "From the station, go to the roundabout and take the third exit. Cross the bridge, and it's on your left.",
+   "uz": "Vokzaldan aylanma yo'lga boring va uchinchi chiqishdan chiqing. Ko'prikdan o'ting — u chap tomonda.",
+   "a": "G"
+  }
+ ]
+}

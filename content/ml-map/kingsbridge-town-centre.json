@@ -1,0 +1,819 @@
+{
+ "id": "kingsbridge-town-centre",
+ "order": 8,
+ "title": "Kingsbridge Town Centre",
+ "uz": "Kingsbrij shahar markazi",
+ "type": "Shahar",
+ "level": "B1–B2",
+ "voices": {
+  "narrator": "bf_emma",
+  "guide": "bm_fable"
+ },
+ "speed": 0.95,
+ "map": {
+  "w": 800,
+  "h": 520,
+  "style": "town",
+  "title": "Kingsbridge Town Centre",
+  "areas": [
+   {
+    "kind": "car",
+    "rect": [
+     660,
+     60,
+     124,
+     120
+    ]
+   },
+   {
+    "kind": "grass",
+    "rect": [
+     40,
+     40,
+     120,
+     150
+    ]
+   }
+  ],
+  "roads": [
+   {
+    "kind": "road",
+    "w": 18,
+    "pts": [
+     [
+      400,
+      220
+     ],
+     [
+      400,
+      -6
+     ]
+    ]
+   },
+   {
+    "kind": "road",
+    "w": 18,
+    "pts": [
+     [
+      400,
+      300
+     ],
+     [
+      400,
+      526
+     ]
+    ]
+   },
+   {
+    "kind": "road",
+    "w": 18,
+    "pts": [
+     [
+      360,
+      260
+     ],
+     [
+      -6,
+      260
+     ]
+    ]
+   },
+   {
+    "kind": "road",
+    "w": 18,
+    "pts": [
+     [
+      440,
+      260
+     ],
+     [
+      806,
+      260
+     ]
+    ]
+   },
+   {
+    "kind": "road",
+    "w": 14,
+    "pts": [
+     [
+      600,
+      260
+     ],
+     [
+      600,
+      30
+     ]
+    ]
+   },
+   {
+    "kind": "rail",
+    "w": 8,
+    "pts": [
+     [
+      -6,
+      490
+     ],
+     [
+      806,
+      470
+     ]
+    ]
+   }
+  ],
+  "icons": [
+   {
+    "k": "roundabout",
+    "x": 400,
+    "y": 260,
+    "r": 42
+   },
+   {
+    "k": "zebra",
+    "x": 250,
+    "y": 260,
+    "h": 11
+   },
+   {
+    "k": "lights",
+    "x": 424,
+    "y": 470
+   },
+   {
+    "k": "bus",
+    "x": 560,
+    "y": 288
+   }
+  ],
+  "buildings": [
+   {
+    "x": 260,
+    "y": 160,
+    "w": 110,
+    "d": 64,
+    "h": 32,
+    "label": "Town Hall",
+    "roof": "gable"
+   },
+   {
+    "x": 540,
+    "y": 382,
+    "w": 110,
+    "d": 56,
+    "h": 22,
+    "label": "Bus\nstation"
+   },
+   {
+    "x": 700,
+    "y": 360,
+    "w": 80,
+    "d": 70,
+    "h": 26
+   },
+   {
+    "x": 250,
+    "y": 420,
+    "w": 60,
+    "d": 50,
+    "h": 24
+   },
+   {
+    "x": 120,
+    "y": 420,
+    "w": 70,
+    "d": 50,
+    "h": 24
+   }
+  ],
+  "trees": [
+   [
+    70,
+    80
+   ],
+   [
+    120,
+    140
+   ],
+   [
+    90,
+    170
+   ],
+   [
+    140,
+    60
+   ],
+   [
+    760,
+    220
+   ],
+   [
+    730,
+    420
+   ]
+  ],
+  "labels": [
+   {
+    "t": "North Road",
+    "x": 386,
+    "y": 110,
+    "rot": -90
+   },
+   {
+    "t": "South Road",
+    "x": 386,
+    "y": 380,
+    "rot": -90
+   },
+   {
+    "t": "West Street",
+    "x": 120,
+    "y": 250
+   },
+   {
+    "t": "East Street",
+    "x": 720,
+    "y": 250
+   },
+   {
+    "t": "Mill Lane",
+    "x": 588,
+    "y": 110,
+    "rot": -90
+   },
+   {
+    "t": "Railway",
+    "x": 700,
+    "y": 494,
+    "c": "sm"
+   },
+   {
+    "t": "Level crossing",
+    "x": 436,
+    "y": 448,
+    "c": "sm",
+    "a": "start"
+   },
+   {
+    "t": "Park",
+    "x": 100,
+    "y": 120,
+    "c": "sm"
+   }
+  ],
+  "compass": [
+   46,
+   470
+  ],
+  "slots": {
+   "A": {
+    "x": 340,
+    "y": 200,
+    "kind": "shop",
+    "w": 46,
+    "d": 34
+   },
+   "B": {
+    "x": 470,
+    "y": 196,
+    "kind": "office",
+    "w": 58,
+    "d": 46
+   },
+   "C": {
+    "x": 650,
+    "y": 216,
+    "kind": "gallery",
+    "w": 70,
+    "d": 40
+   },
+   "D": {
+    "x": 550,
+    "y": 160,
+    "kind": "cafe",
+    "w": 64,
+    "d": 40
+   },
+   "E": {
+    "x": 130,
+    "y": 310,
+    "kind": "shop",
+    "w": 70,
+    "d": 40
+   },
+   "F": {
+    "x": 250,
+    "y": 300,
+    "kind": "kiosk",
+    "w": 40,
+    "d": 30
+   },
+   "G": {
+    "x": 480,
+    "y": 312,
+    "kind": "shop",
+    "w": 54,
+    "d": 34
+   },
+   "H": {
+    "x": 330,
+    "y": 436,
+    "kind": "office",
+    "w": 60,
+    "d": 44
+   }
+  },
+  "points": {
+   "round": [
+    400,
+    260
+   ],
+   "mill": [
+    600,
+    150
+   ],
+   "west": [
+    250,
+    260
+   ],
+   "south": [
+    400,
+    420
+   ],
+   "farwest": [
+    120,
+    260
+   ]
+  },
+  "routes": {
+   "east1": [
+    [
+     438,
+     260
+    ],
+    [
+     600,
+     260
+    ],
+    [
+     600,
+     110
+    ]
+   ],
+   "west": [
+    [
+     362,
+     260
+    ],
+    [
+     250,
+     260
+    ]
+   ],
+   "west2": [
+    [
+     250,
+     260
+    ],
+    [
+     100,
+     260
+    ]
+   ],
+   "south": [
+    [
+     400,
+     298
+    ],
+    [
+     400,
+     462
+    ]
+   ]
+  },
+  "tags": {
+   "round": {
+    "p": [
+     400,
+     260
+    ],
+    "h": 24,
+    "t": "Roundabout"
+   },
+   "townhall": {
+    "p": [
+     260,
+     160
+    ],
+    "h": 50,
+    "t": "Town Hall"
+   },
+   "bus": {
+    "p": [
+     540,
+     382
+    ],
+    "h": 30,
+    "t": "Bus station"
+   },
+   "zebra": {
+    "p": [
+     250,
+     260
+    ],
+    "h": 6,
+    "t": "Zebra crossing"
+   },
+   "level": {
+    "p": [
+     400,
+     482
+    ],
+    "h": 8,
+    "t": "Level crossing"
+   },
+   "oldpo": {
+    "p": [
+     480,
+     312
+    ],
+    "h": 44,
+    "t": "Eski pochta — ko'chgan",
+    "c": "warn"
+   },
+   "cafe": {
+    "p": [
+     550,
+     160
+    ],
+    "h": 50,
+    "t": "Café — kino emas",
+    "c": "warn"
+   }
+  },
+  "fixed": [
+   "round",
+   "townhall",
+   "bus"
+  ]
+ },
+ "questions": [
+  {
+   "n": 19,
+   "t": "Post office",
+   "uz": "Pochta",
+   "a": "B",
+   "k": [
+    "m3",
+    "m5"
+   ],
+   "key": "it moved… on the north-east corner of the roundabout",
+   "why": "Avval avtovokzal yonida (G) edi, ko'chgan. Endi aylanma yo'lning shimoli-sharqiy burchagida, North Road va East Street orasida — B."
+  },
+  {
+   "n": 20,
+   "t": "Cinema",
+   "uz": "Kinoteatr",
+   "a": "C",
+   "k": [
+    "m6",
+    "m8"
+   ],
+   "key": "first turning on the left, Mill Lane… on your right",
+   "why": "East Street'dan chapga (shimolga) burilasiz; shimolga yurganda o'ng — sharq: C. Chapdagi D — kafe."
+  },
+  {
+   "n": 21,
+   "t": "Tourist information",
+   "uz": "Turistik ma'lumot markazi",
+   "a": "F",
+   "k": [
+    "m9",
+    "m10"
+   ],
+   "key": "right beside the zebra crossing, on the south side",
+   "why": "West Street'dagi piyodalar o'tish joyi yonida, janubiy tomonda — F."
+  },
+  {
+   "n": 22,
+   "t": "Police station",
+   "uz": "Politsiya bo'limi",
+   "a": "H",
+   "k": [
+    "m11"
+   ],
+   "key": "South Road, just before the level crossing, on the right-hand side",
+   "why": "South Road bo'ylab janubga yurganda o'ng — g'arb. Temir yo'l kesishmasidan sal oldin, o'ngda H."
+  },
+  {
+   "n": 23,
+   "t": "Library",
+   "uz": "Kutubxona",
+   "a": "E",
+   "k": [
+    "m12"
+   ],
+   "key": "at the far end of West Street, on the left",
+   "why": "G'arbga yurganda chap — janub. West Street'ning oxirida, chapda E."
+  }
+ ],
+ "script": [
+  {
+   "id": "i0",
+   "sec": "intro",
+   "v": "narrator",
+   "t": "Part four.",
+   "uz": "To'rtinchi qism.",
+   "on": "shot overview"
+  },
+  {
+   "id": "i1",
+   "sec": "intro",
+   "v": "narrator",
+   "t": "You will hear a guide telling a group of visitors about places in a town centre.",
+   "uz": "Siz shahar markazidagi joylar haqida bir guruh mehmonlarga gapirayotgan gidni eshitasiz."
+  },
+  {
+   "id": "i2",
+   "sec": "intro",
+   "v": "narrator",
+   "t": "Look at the map. Find the roundabout, the Town Hall and the bus station.",
+   "uz": "Xaritaga qarang: aylanma yo'l, shahar hokimiyati va avtovokzalni toping.",
+   "c": [
+    [
+     "roundabout",
+     "shot round; tag round"
+    ],
+    [
+     "Town Hall",
+     "shot townhall; tag townhall"
+    ],
+    [
+     "bus station",
+     "shot overview; tag bus"
+    ]
+   ]
+  },
+  {
+   "id": "i3",
+   "sec": "intro",
+   "v": "narrator",
+   "t": "For questions nineteen to twenty-three, label the map with the correct letter, A to H.",
+   "uz": "19–23 savollar uchun xaritadagi to'g'ri harfni (A–H) tanlang.",
+   "c": [
+    [
+     "questions",
+     "panel"
+    ],
+    [
+     "label",
+     "shot overview"
+    ],
+    [
+     "letter",
+     "pins"
+    ]
+   ]
+  },
+  {
+   "id": "i4",
+   "sec": "intro",
+   "v": "narrator",
+   "t": "There are three letters that you do not need.",
+   "uz": "3 ta harf ortiqcha — ular chalg'itish uchun qo'yilgan."
+  },
+  {
+   "id": "i5",
+   "sec": "intro",
+   "v": "narrator",
+   "t": "Listen carefully for direction words, such as north, south, on your left and on your right.",
+   "uz": "Yo'nalish so'zlariga quloq soling: north — shimol, south — janub, on your left — chap tomoningizda, on your right — o'ng tomoningizda.",
+   "c": [
+    [
+     "direction",
+     "compass"
+    ]
+   ]
+  },
+  {
+   "id": "i6",
+   "sec": "intro",
+   "v": "narrator",
+   "t": "You now have thirty seconds to look at the map.",
+   "uz": "Endi xaritani ko'rib chiqish uchun 30 soniya vaqtingiz bor.",
+   "on": "shot round"
+  },
+  {
+   "id": "m0",
+   "sec": "main",
+   "v": "guide",
+   "t": "Good morning, and welcome to Kingsbridge.",
+   "uz": "Xayrli tong, Kingsbrijga xush kelibsiz.",
+   "on": "shot overview"
+  },
+  {
+   "id": "m1",
+   "sec": "main",
+   "v": "guide",
+   "t": "I'm going to tell you about some useful places in the town centre.",
+   "uz": "Shahar markazidagi foydali joylar haqida gapirib beraman."
+  },
+  {
+   "id": "m2",
+   "sec": "main",
+   "v": "guide",
+   "t": "We're standing next to the roundabout, which is right in the middle of town.",
+   "uz": "Biz shahar o'rtasidagi aylanma yo'l yonida turibmiz.",
+   "c": [
+    [
+     "roundabout",
+     "shot round; tag round"
+    ]
+   ]
+  },
+  {
+   "id": "m3",
+   "sec": "main",
+   "v": "guide",
+   "t": "First, the post office, which you'll need for sending parcels home.",
+   "uz": "Avval pochta — uyga posilka jo'natish uchun kerak bo'ladi.",
+   "c": [
+    [
+     "post office",
+     "focus 19"
+    ]
+   ]
+  },
+  {
+   "id": "m4",
+   "sec": "main",
+   "v": "guide",
+   "t": "It used to be next to the bus station, but it moved last year.",
+   "uz": "U ilgari avtovokzal yonida edi, lekin o'tgan yili ko'chdi.",
+   "c": [
+    [
+     "bus station",
+     "tag bus; g:shot G; g:pulse G"
+    ],
+    [
+     "moved",
+     "g:cross G oldpo"
+    ]
+   ]
+  },
+  {
+   "id": "m5",
+   "sec": "main",
+   "v": "guide",
+   "t": "It's now on the north-east corner of the roundabout, between North Road and East Street.",
+   "uz": "Endi u aylanma yo'lning shimoli-sharqiy burchagida, North Road va East Street orasida.",
+   "c": [
+    [
+     "north-east corner",
+     "g:shot B; g:pulse B"
+    ],
+    [
+     "East Street",
+     "g:reveal 19"
+    ]
+   ]
+  },
+  {
+   "id": "m6",
+   "sec": "main",
+   "v": "guide",
+   "t": "To get to the cinema, go along East Street and take the first turning on the left, which is Mill Lane.",
+   "uz": "Kinoteatrga borish uchun East Street bo'ylab yuring va birinchi burilishdan chapga — Mill Lane'ga buriling.",
+   "c": [
+    [
+     "cinema",
+     "focus 20"
+    ],
+    [
+     "East Street",
+     "route east1"
+    ]
+   ]
+  },
+  {
+   "id": "m7",
+   "sec": "main",
+   "v": "guide",
+   "t": "The cinema is about halfway up Mill Lane, on your right.",
+   "uz": "Kinoteatr Mill Lane'ning taxminan yarmida, o'ng tomonda.",
+   "c": [
+    [
+     "on your right",
+     "g:shot C; g:pulse C; g:reveal 20"
+    ]
+   ]
+  },
+  {
+   "id": "m8",
+   "sec": "main",
+   "v": "guide",
+   "t": "Don't go into the café on the other side, unless you want a very good coffee!",
+   "uz": "Narigi tomondagi kafega kirmang — agar juda yaxshi qahva istamasangiz!",
+   "c": [
+    [
+     "café",
+     "g:shot D; g:pulse D"
+    ],
+    [
+     "coffee",
+     "g:cross D cafe"
+    ]
+   ]
+  },
+  {
+   "id": "m9",
+   "sec": "main",
+   "v": "guide",
+   "t": "If you need maps or leaflets, the tourist information centre is on West Street.",
+   "uz": "Xarita yoki bukletlar kerak bo'lsa, turistik ma'lumot markazi West Street'da.",
+   "c": [
+    [
+     "tourist information",
+     "focus 21"
+    ],
+    [
+     "West Street",
+     "route west"
+    ]
+   ]
+  },
+  {
+   "id": "m10",
+   "sec": "main",
+   "v": "guide",
+   "t": "Walk along until you reach the zebra crossing, and it's right beside it, on the south side of the street.",
+   "uz": "Piyodalar o'tish joyiga yetguncha yuring — u aynan uning yonida, ko'chaning janubiy tomonida.",
+   "c": [
+    [
+     "zebra crossing",
+     "tag zebra"
+    ],
+    [
+     "south side",
+     "g:shot F; g:pulse F; g:reveal 21"
+    ]
+   ]
+  },
+  {
+   "id": "m11",
+   "sec": "main",
+   "v": "guide",
+   "t": "The police station is on South Road, just before the level crossing, on the right-hand side.",
+   "uz": "Politsiya bo'limi South Road'da, temir yo'l kesishmasidan sal oldin, o'ng tomonda.",
+   "c": [
+    [
+     "police station",
+     "focus 22"
+    ],
+    [
+     "South Road",
+     "route south"
+    ],
+    [
+     "level crossing",
+     "tag level"
+    ],
+    [
+     "right-hand side",
+     "g:shot H; g:pulse H; g:reveal 22"
+    ]
+   ]
+  },
+  {
+   "id": "m12",
+   "sec": "main",
+   "v": "guide",
+   "t": "And finally, the library is at the far end of West Street, on the left.",
+   "uz": "Va nihoyat, kutubxona West Street'ning eng oxirida, chap tomonda.",
+   "c": [
+    [
+     "library",
+     "focus 23"
+    ],
+    [
+     "far end",
+     "route west2"
+    ],
+    [
+     "on the left",
+     "g:shot E; g:pulse E; g:reveal 23"
+    ]
+   ]
+  },
+  {
+   "id": "m13",
+   "sec": "main",
+   "v": "guide",
+   "t": "That's all for now, so enjoy exploring the town.",
+   "uz": "Hozircha shu, shaharni maroqli kashf eting.",
+   "on": "shot overview"
+  }
+ ],
+ "v": 1,
+ "part": "Listening · Part 4",
+ "qs": "19–23"
+}

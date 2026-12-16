@@ -1,0 +1,926 @@
+{
+ "id": "seaview-harbour",
+ "order": 10,
+ "title": "Seaview Harbour",
+ "uz": "Siviyu bandargohi",
+ "type": "Bandargoh",
+ "level": "B1–B2",
+ "voices": {
+  "narrator": "bm_george",
+  "guide": "af_heart"
+ },
+ "speed": 0.95,
+ "map": {
+  "w": 800,
+  "h": 520,
+  "style": "park",
+  "title": "Seaview Harbour",
+  "areas": [
+   {
+    "kind": "sand",
+    "poly": [
+     [
+      -6,
+      336
+     ],
+     [
+      150,
+      326
+     ],
+     [
+      262,
+      338
+     ],
+     [
+      280,
+      392
+     ],
+     [
+      150,
+      390
+     ],
+     [
+      -6,
+      400
+     ]
+    ]
+   },
+   {
+    "kind": "hill",
+    "ellipse": [
+     190,
+     150,
+     120,
+     84
+    ],
+    "h": 54
+   },
+   {
+    "kind": "car",
+    "rect": [
+     480,
+     30,
+     120,
+     70
+    ]
+   },
+   {
+    "kind": "water",
+    "edge": true,
+    "poly": [
+     [
+      -6,
+      400
+     ],
+     [
+      150,
+      390
+     ],
+     [
+      280,
+      392
+     ],
+     [
+      420,
+      426
+     ],
+     [
+      520,
+      404
+     ],
+     [
+      600,
+      372
+     ],
+     [
+      700,
+      330
+     ],
+     [
+      806,
+      300
+     ],
+     [
+      806,
+      526
+     ],
+     [
+      -6,
+      526
+     ]
+    ]
+   }
+  ],
+  "roads": [
+   {
+    "kind": "path",
+    "w": 14,
+    "smooth": true,
+    "pts": [
+     [
+      -6,
+      330
+     ],
+     [
+      150,
+      320
+     ],
+     [
+      270,
+      334
+     ],
+     [
+      420,
+      368
+     ],
+     [
+      600,
+      318
+     ],
+     [
+      806,
+      254
+     ]
+    ]
+   },
+   {
+    "kind": "road",
+    "w": 18,
+    "pts": [
+     [
+      420,
+      362
+     ],
+     [
+      420,
+      -6
+     ]
+    ]
+   },
+   {
+    "kind": "path",
+    "w": 10,
+    "smooth": true,
+    "pts": [
+     [
+      420,
+      120
+     ],
+     [
+      330,
+      96
+     ],
+     [
+      262,
+      128
+     ],
+     [
+      210,
+      152
+     ]
+    ]
+   },
+   {
+    "kind": "pier",
+    "w": 20,
+    "pts": [
+     [
+      300,
+      344
+     ],
+     [
+      300,
+      500
+     ]
+    ]
+   },
+   {
+    "kind": "pier",
+    "w": 14,
+    "smooth": true,
+    "pts": [
+     [
+      600,
+      330
+     ],
+     [
+      650,
+      398
+     ],
+     [
+      720,
+      438
+     ],
+     [
+      776,
+      446
+     ]
+    ]
+   }
+  ],
+  "icons": [
+   {
+    "k": "lighthouse",
+    "x": 780,
+    "y": 446
+   },
+   {
+    "k": "boat",
+    "x": 520,
+    "y": 460
+   },
+   {
+    "k": "boat",
+    "x": 640,
+    "y": 470,
+    "c": "#2F6FED"
+   },
+   {
+    "k": "boat",
+    "x": 380,
+    "y": 480
+   }
+  ],
+  "buildings": [
+   {
+    "x": 620,
+    "y": 166,
+    "w": 92,
+    "d": 52,
+    "h": 34,
+    "label": "Hotel"
+   },
+   {
+    "x": 330,
+    "y": 210,
+    "w": 60,
+    "d": 50,
+    "h": 26
+   },
+   {
+    "x": 520,
+    "y": 230,
+    "w": 60,
+    "d": 40,
+    "h": 24
+   },
+   {
+    "x": 740,
+    "y": 150,
+    "w": 70,
+    "d": 60,
+    "h": 28
+   }
+  ],
+  "trees": [
+   [
+    150,
+    110
+   ],
+   [
+    230,
+    190
+   ],
+   [
+    120,
+    200
+   ],
+   [
+    700,
+    60
+   ],
+   [
+    760,
+    60
+   ],
+   [
+    80,
+    60
+   ]
+  ],
+  "labels": [
+   {
+    "t": "Promenade",
+    "x": 520,
+    "y": 330,
+    "rot": -14
+   },
+   {
+    "t": "Harbour Street",
+    "x": 406,
+    "y": 250,
+    "rot": -90
+   },
+   {
+    "t": "Beach",
+    "x": 70,
+    "y": 372,
+    "c": "sm"
+   },
+   {
+    "t": "Pier",
+    "x": 314,
+    "y": 486,
+    "c": "sm",
+    "a": "start"
+   },
+   {
+    "t": "Lighthouse",
+    "x": 760,
+    "y": 486,
+    "c": "sm"
+   },
+   {
+    "t": "Sea",
+    "x": 180,
+    "y": 470,
+    "c": "it"
+   },
+   {
+    "t": "Castle Hill",
+    "x": 150,
+    "y": 236,
+    "c": "sm"
+   }
+  ],
+  "compass": [
+   46,
+   470
+  ],
+  "slots": {
+   "A": {
+    "x": 300,
+    "y": 428,
+    "kind": "kiosk",
+    "w": 30,
+    "d": 26
+   },
+   "B": {
+    "x": 110,
+    "y": 362,
+    "kind": "hut",
+    "w": 40,
+    "d": 26
+   },
+   "C": {
+    "x": 372,
+    "y": 300,
+    "kind": "shop",
+    "w": 52,
+    "d": 40
+   },
+   "D": {
+    "x": 482,
+    "y": 306,
+    "kind": "cafe",
+    "w": 64,
+    "d": 38
+   },
+   "E": {
+    "x": 480,
+    "y": 140,
+    "kind": "gallery",
+    "w": 70,
+    "d": 56
+   },
+   "F": {
+    "x": 700,
+    "y": 412,
+    "kind": "hut",
+    "w": 38,
+    "d": 26
+   },
+   "G": {
+    "x": 650,
+    "y": 252,
+    "kind": "boat",
+    "w": 60,
+    "d": 34
+   },
+   "H": {
+    "x": 196,
+    "y": 150,
+    "kind": "tower",
+    "w": 36,
+    "d": 36
+   }
+  },
+  "points": {
+   "corner": [
+    420,
+    360
+   ],
+   "pier": [
+    300,
+    430
+   ],
+   "beach": [
+    120,
+    360
+   ],
+   "harbour": [
+    690,
+    400,
+    380
+   ],
+   "museum": [
+    470,
+    150
+   ],
+   "hill": [
+    196,
+    150,
+    380
+   ]
+  },
+  "routes": {
+   "promw": [
+    [
+     420,
+     368
+    ],
+    [
+     300,
+     340
+    ]
+   ],
+   "pier": [
+    [
+     300,
+     344
+    ],
+    [
+     300,
+     470
+    ]
+   ],
+   "prome": [
+    [
+     420,
+     368
+    ],
+    [
+     600,
+     318
+    ],
+    [
+     700,
+     288
+    ]
+   ],
+   "street": [
+    [
+     420,
+     352
+    ],
+    [
+     420,
+     140
+    ]
+   ]
+  },
+  "tags": {
+   "prom": {
+    "p": [
+     540,
+     340
+    ],
+    "h": 6,
+    "t": "Promenade"
+   },
+   "pier": {
+    "p": [
+     300,
+     488
+    ],
+    "h": 8,
+    "t": "Pier"
+   },
+   "beach": {
+    "p": [
+     60,
+     362
+    ],
+    "h": 4,
+    "t": "Beach"
+   },
+   "lighthouse": {
+    "p": [
+     780,
+     446
+    ],
+    "h": 76,
+    "t": "Lighthouse"
+   },
+   "gift": {
+    "p": [
+     372,
+     300
+    ],
+    "h": 44,
+    "t": "Gift shop — restoran emas",
+    "c": "warn"
+   },
+   "hm": {
+    "p": [
+     700,
+     412
+    ],
+    "h": 34,
+    "t": "Harbour master — xodimlar uchun",
+    "c": "warn"
+   },
+   "tower": {
+    "p": [
+     196,
+     150
+    ],
+    "h": 130,
+    "t": "Watchtower — xaroba",
+    "c": "warn"
+   }
+  },
+  "fixed": [
+   "prom",
+   "pier",
+   "beach",
+   "lighthouse"
+  ]
+ },
+ "questions": [
+  {
+   "n": 19,
+   "t": "Fish restaurant",
+   "uz": "Baliq restorani",
+   "a": "D",
+   "k": [
+    "m3",
+    "m4"
+   ],
+   "key": "on the corner, on the eastern side of Harbour Street, looking out to sea",
+   "why": "Harbour Street va sohil yo'li burchagi, sharqiy tomoni, dengizga qaragan — D. Ro'paradagi C — sovg'alar do'koni."
+  },
+  {
+   "n": 20,
+   "t": "Boat trip kiosk",
+   "uz": "Qayiq sayohati kassasi",
+   "a": "A",
+   "k": [
+    "m5",
+    "m6"
+   ],
+   "key": "the little kiosk about halfway along the pier",
+   "why": "Pristan (pier) o'rtasidagi kichik kiosk — A."
+  },
+  {
+   "n": 21,
+   "t": "Lifeguard station",
+   "uz": "Qutqaruvchilar posti",
+   "a": "B",
+   "k": [
+    "m7"
+   ],
+   "key": "right in the middle of the beach",
+   "why": "Qumli plyajning o'rtasida — B."
+  },
+  {
+   "n": 22,
+   "t": "Sailing club",
+   "uz": "Yelkanli qayiq klubi",
+   "a": "G",
+   "k": [
+    "m8"
+   ],
+   "key": "east along the promenade… on the left-hand side",
+   "why": "Sohil yo'li bo'ylab sharqqa yurganda chap — shimol. Chapdagi bino — G."
+  },
+  {
+   "n": 23,
+   "t": "Maritime museum",
+   "uz": "Dengizchilik muzeyi",
+   "a": "E",
+   "k": [
+    "m11",
+    "m12"
+   ],
+   "key": "near the top of Harbour Street, on your right as you walk up from the sea",
+   "why": "Dengizdan shimolga yurganda o'ng — sharq. Harbour Street tepasida, o'ngda E. Tepalikdagi H — xaroba minora."
+  }
+ ],
+ "script": [
+  {
+   "id": "i0",
+   "sec": "intro",
+   "v": "narrator",
+   "t": "Part four.",
+   "uz": "To'rtinchi qism.",
+   "on": "shot overview"
+  },
+  {
+   "id": "i1",
+   "sec": "intro",
+   "v": "narrator",
+   "t": "You will hear a guide talking to tourists about places to visit in a seaside town.",
+   "uz": "Siz dengiz bo'yidagi shaharchada borish mumkin bo'lgan joylar haqida sayyohlarga gapirayotgan gidni eshitasiz."
+  },
+  {
+   "id": "i2",
+   "sec": "intro",
+   "v": "narrator",
+   "t": "Look at the map. Find the promenade, the pier and the lighthouse.",
+   "uz": "Xaritaga qarang: sohil yo'li, pristan va mayoqni toping.",
+   "c": [
+    [
+     "promenade",
+     "shot corner; tag prom"
+    ],
+    [
+     "pier",
+     "shot pier; tag pier"
+    ],
+    [
+     "lighthouse",
+     "shot harbour; tag lighthouse"
+    ]
+   ]
+  },
+  {
+   "id": "i3",
+   "sec": "intro",
+   "v": "narrator",
+   "t": "For questions nineteen to twenty-three, label the map with the correct letter, A to H.",
+   "uz": "19–23 savollar uchun xaritadagi to'g'ri harfni (A–H) tanlang.",
+   "c": [
+    [
+     "questions",
+     "panel"
+    ],
+    [
+     "label",
+     "shot overview"
+    ],
+    [
+     "letter",
+     "pins"
+    ]
+   ]
+  },
+  {
+   "id": "i4",
+   "sec": "intro",
+   "v": "narrator",
+   "t": "There are three letters that you do not need.",
+   "uz": "3 ta harf ortiqcha — ular chalg'itish uchun qo'yilgan."
+  },
+  {
+   "id": "i5",
+   "sec": "intro",
+   "v": "narrator",
+   "t": "Listen carefully for direction words and phrases, such as opposite, next to and at the end of.",
+   "uz": "Joylashuv iboralariga quloq soling: opposite — qarshisida, next to — yonida, at the end of — oxirida.",
+   "c": [
+    [
+     "direction",
+     "compass"
+    ]
+   ]
+  },
+  {
+   "id": "i6",
+   "sec": "intro",
+   "v": "narrator",
+   "t": "You now have thirty seconds to look at the map.",
+   "uz": "Endi xaritani ko'rib chiqish uchun 30 soniya vaqtingiz bor.",
+   "on": "shot corner"
+  },
+  {
+   "id": "m0",
+   "sec": "main",
+   "v": "guide",
+   "t": "Hi there, and welcome to Seaview Harbour.",
+   "uz": "Salom, Siviyu bandargohiga xush kelibsiz.",
+   "on": "shot overview"
+  },
+  {
+   "id": "m1",
+   "sec": "main",
+   "v": "guide",
+   "t": "I'm going to point out a few places you might like to visit during your stay.",
+   "uz": "Bu yerda bo'lganingizda borishingiz mumkin bo'lgan bir nechta joyni ko'rsataman."
+  },
+  {
+   "id": "m2",
+   "sec": "main",
+   "v": "guide",
+   "t": "We're standing on the promenade, at the bottom of Harbour Street.",
+   "uz": "Biz Harbour Street'ning pastidagi sohil yo'lida turibmiz.",
+   "c": [
+    [
+     "promenade",
+     "tag prom"
+    ],
+    [
+     "Harbour Street",
+     "shot corner"
+    ]
+   ]
+  },
+  {
+   "id": "m3",
+   "sec": "main",
+   "v": "guide",
+   "t": "If you like seafood, the fish restaurant is right here on the corner, on the eastern side of Harbour Street, looking out to sea.",
+   "uz": "Dengiz mahsulotlarini yoqtirsangiz, baliq restorani shu burchakda, Harbour Street'ning sharqiy tomonida, dengizga qaragan.",
+   "c": [
+    [
+     "fish restaurant",
+     "focus 19"
+    ],
+    [
+     "eastern side",
+     "g:shot D; g:pulse D"
+    ],
+    [
+     "looking out to sea",
+     "g:reveal 19"
+    ]
+   ]
+  },
+  {
+   "id": "m4",
+   "sec": "main",
+   "v": "guide",
+   "t": "The shop on the opposite corner sells gifts and postcards.",
+   "uz": "Qarama-qarshi burchakdagi do'kon sovg'a va otkritkalar sotadi.",
+   "c": [
+    [
+     "opposite corner",
+     "g:shot C; g:pulse C"
+    ],
+    [
+     "postcards",
+     "g:cross C gift"
+    ]
+   ]
+  },
+  {
+   "id": "m5",
+   "sec": "main",
+   "v": "guide",
+   "t": "Boat trips round the bay leave from the pier, which is just a short walk west along the promenade.",
+   "uz": "Ko'rfaz bo'ylab qayiq sayohatlari pristandan jo'naydi — u sohil yo'li bo'ylab g'arbga qisqa yo'l.",
+   "c": [
+    [
+     "Boat trips",
+     "focus 20"
+    ],
+    [
+     "west along",
+     "route promw"
+    ]
+   ]
+  },
+  {
+   "id": "m6",
+   "sec": "main",
+   "v": "guide",
+   "t": "You buy your tickets at the little kiosk about halfway along the pier.",
+   "uz": "Chiptani pristanning taxminan o'rtasidagi kichik kioskdan olasiz.",
+   "c": [
+    [
+     "kiosk",
+     "route pier"
+    ],
+    [
+     "halfway along the pier",
+     "g:shot A; g:pulse A; g:reveal 20"
+    ]
+   ]
+  },
+  {
+   "id": "m7",
+   "sec": "main",
+   "v": "guide",
+   "t": "Further west, there's a lovely sandy beach, and the lifeguard station is right in the middle of it.",
+   "uz": "G'arbroqda chiroyli qumli plyaj bor, qutqaruvchilar posti aynan uning o'rtasida.",
+   "c": [
+    [
+     "sandy beach",
+     "shot beach; tag beach"
+    ],
+    [
+     "lifeguard station",
+     "focus 21"
+    ],
+    [
+     "middle of it",
+     "g:shot B; g:pulse B; g:reveal 21"
+    ]
+   ]
+  },
+  {
+   "id": "m8",
+   "sec": "main",
+   "v": "guide",
+   "t": "If you go east along the promenade instead, you'll come to the sailing club, on the left-hand side.",
+   "uz": "Sohil yo'li bo'ylab sharqqa yursangiz, chap tomonda yelkanli qayiq klubiga chiqasiz.",
+   "c": [
+    [
+     "go east",
+     "route prome"
+    ],
+    [
+     "sailing club",
+     "focus 22"
+    ],
+    [
+     "left-hand side",
+     "g:shot G; g:pulse G; g:reveal 22"
+    ]
+   ]
+  },
+  {
+   "id": "m9",
+   "sec": "main",
+   "v": "guide",
+   "t": "Past that is the harbour wall, with the lighthouse at the end.",
+   "uz": "Undan keyin bandargoh devori, uning uchida mayoq.",
+   "c": [
+    [
+     "harbour wall",
+     "shot harbour"
+    ],
+    [
+     "lighthouse",
+     "tag lighthouse"
+    ]
+   ]
+  },
+  {
+   "id": "m10",
+   "sec": "main",
+   "v": "guide",
+   "t": "The small building on the harbour wall is the harbour master's office, so that isn't open to the public.",
+   "uz": "Devordagi kichik bino — bandargoh boshlig'i idorasi, u odamlar uchun ochiq emas.",
+   "c": [
+    [
+     "harbour master's",
+     "g:shot F; g:pulse F"
+    ],
+    [
+     "public",
+     "g:cross F hm"
+    ]
+   ]
+  },
+  {
+   "id": "m11",
+   "sec": "main",
+   "v": "guide",
+   "t": "Finally, the maritime museum is near the top of Harbour Street, on your right as you walk up from the sea.",
+   "uz": "Va nihoyat, dengizchilik muzeyi Harbour Street'ning tepasiga yaqin, dengizdan yuqoriga yurganingizda o'ng tomonda.",
+   "c": [
+    [
+     "maritime museum",
+     "focus 23"
+    ],
+    [
+     "top of Harbour Street",
+     "route street"
+    ],
+    [
+     "on your right",
+     "g:shot E; g:pulse E; g:reveal 23"
+    ]
+   ]
+  },
+  {
+   "id": "m12",
+   "sec": "main",
+   "v": "guide",
+   "t": "You can also see the old watchtower on the hill, but it's just ruins now, so there's nothing inside.",
+   "uz": "Tepalikdagi eski kuzatuv minorasini ham ko'rasiz, lekin u endi xaroba, ichida hech narsa yo'q.",
+   "c": [
+    [
+     "watchtower",
+     "g:shot H; g:pulse H"
+    ],
+    [
+     "ruins",
+     "g:cross H tower"
+    ]
+   ]
+  },
+  {
+   "id": "m13",
+   "sec": "main",
+   "v": "guide",
+   "t": "Enjoy your stay!",
+   "uz": "Dam olishingiz yoqimli o'tsin!",
+   "on": "shot overview"
+  }
+ ],
+ "v": 1,
+ "part": "Listening · Part 4",
+ "qs": "19–23"
+}

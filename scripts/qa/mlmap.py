@@ -1,6 +1,6 @@
-"""Part 4 xarita mashqi (mlmap.v2.js): 2D tinglash → topshirish → 3D tushuntirish.
+"""Part 4 xarita mashqlari (mlmap.v3.js) va darslik (mlguide.v1.js): 2D tinglash → topshirish → 3D tushuntirish.
 Javoblar SICHQONCHA/BARMOQ bilan kiritiladi (A–H tugmalari va xaritadagi harflar) — klaviatura bilan emas.
-Ishga tushirish:
+Ishga tushirish (argumentlar: pc ph dk guide all — all = 10 ta xaritaning 2D/3D rasmlari):
   cp scripts/qa/_t_mlmap.html fronted/ && (cd fronted && python3 -m http.server 8765 &) && python3 scripts/qa/mlmap.py [pc ph dk]
 Brauzer: CHROME=/usr/bin/google-chrome (bo'lmasa Playwright chromium). CDN yopiq bo'lsa: THREE_DIR=…/three@0.160.0/package
 Rasmlar: /tmp/mm_*.png. Oxirida JS xatolari ro'yxati (bo'sh bo'lishi kerak).
@@ -76,10 +76,57 @@ async def run(w, h, tag, dark=False, touch=False):
         print(tag, 'imtihon javob', await pg.evaluate("(document.querySelector('.mq[data-n=\"19\"] .mq-c .on')||{}).textContent"))
         await b.close()
 
+async def run_guide(w, h, tag, touch=False):
+    async with async_playwright() as p:
+        b = await p.chromium.launch(executable_path=os.environ.get('CHROME') or None,
+                                    args=['--autoplay-policy=no-user-gesture-required'])
+        pg = await page(b, w, h, False, touch)
+        await pg.evaluate("WDMLMap.open()"); await pg.wait_for_timeout(1500)
+        await tap(pg, '#mmGuide', touch); await pg.wait_for_selector('.mg-card', timeout=20000); await pg.wait_for_timeout(500)
+        await pg.screenshot(path=f'/tmp/mg_{tag}_compass.png')
+        for t in ['place', 'move', 'roads', 'places']:
+            await tap(pg, f'.mg-tab[data-t="{t}"]', touch); await pg.wait_for_timeout(300)
+            await pg.screenshot(path=f'/tmp/mg_{tag}_{t}.png', full_page=False)
+        await tap(pg, '.mg-card[data-i="3"]', touch); await pg.wait_for_timeout(900)
+        await pg.screenshot(path=f'/tmp/mg_{tag}_detail.png')
+        await tap(pg, '.mg-sheet [data-x]', touch); await pg.wait_for_timeout(300)
+        await tap(pg, '#mgQuiz', touch); await pg.wait_for_timeout(500)
+        for i in range(3):
+            await tap(pg, '.mg-opt', touch); await pg.wait_for_timeout(2900)
+        await pg.screenshot(path=f'/tmp/mg_{tag}_quiz.png')
+        await tap(pg, '.mg-tab[data-t="traps"]', touch); await pg.wait_for_timeout(300)
+        await pg.screenshot(path=f'/tmp/mg_{tag}_traps.png')
+        await tap(pg, '.mg-tab[data-t="practice"]', touch); await pg.wait_for_timeout(400)
+        await tap(pg, '[data-a="L"]', touch); await pg.wait_for_timeout(300)
+        await tap(pg, '.mg-L[data-l="B"]', touch); await pg.wait_for_timeout(300)
+        await pg.screenshot(path=f'/tmp/mg_{tag}_practice.png', full_page=True)
+        print(tag, 'darslik', await pg.evaluate("localStorage.getItem('wd_mlguide_v1')"))
+        await b.close()
+
+async def shots_all():
+    async with async_playwright() as p:
+        b = await p.chromium.launch(executable_path=os.environ.get('CHROME') or None,
+                                    args=['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--autoplay-policy=no-user-gesture-required'])
+        pg = await page(b, 1300, 820)
+        ix = await pg.evaluate("fetch('ml-map/index.v1.json').then(r=>r.json())")
+        for t in ix['tests']:
+            await pg.evaluate(f"WDMLMap.close(true); WDMLMap.open({{id:'{t['id']}'}})"); await pg.wait_for_timeout(900)
+            await pg.click('#mmGo'); await pg.wait_for_selector('#mmStart', timeout=30000)
+            await pg.evaluate("document.querySelector('.mt>.mm-modal').hidden=true")
+            el = await pg.query_selector('.mt-card'); await el.screenshot(path=f"/tmp/mm_all_{t['id']}_2d.png")
+            await pg.click('.mt-sub'); await pg.wait_for_timeout(200); await pg.click('#mmY'); await pg.wait_for_timeout(200); await pg.click('#mmX')
+            await pg.wait_for_selector('.mx-card', timeout=30000); await pg.wait_for_timeout(2000)
+            await pg.screenshot(path=f"/tmp/mm_all_{t['id']}_3d.png")
+            print('ok', t['id'])
+        await b.close()
+
 async def main():
     want = sys.argv[1:] or ['pc', 'ph', 'dk']
     if 'pc' in want: await run(1440, 900, 'pc')
     if 'ph' in want: await run(390, 844, 'ph', touch=True)
     if 'dk' in want: await run(1440, 900, 'dk', dark=True)
+    if 'guide' in want:
+        await run_guide(1440, 900, 'pc'); await run_guide(390, 844, 'ph', touch=True)
+    if 'all' in want: await shots_all()
     print('XATOLAR:', ERR or "yo'q")
 asyncio.run(main())

@@ -1,0 +1,854 @@
+{
+ "id": "northfield-college",
+ "order": 6,
+ "title": "Northfield College",
+ "uz": "Nortfild kolleji",
+ "type": "Kampus",
+ "level": "B1–B2",
+ "voices": {
+  "narrator": "bm_george",
+  "guide": "af_heart"
+ },
+ "speed": 0.95,
+ "map": {
+  "w": 800,
+  "h": 520,
+  "style": "town",
+  "title": "Northfield College",
+  "areas": [
+   {
+    "kind": "field",
+    "rect": [
+     56,
+     84,
+     236,
+     176
+    ]
+   },
+   {
+    "kind": "water",
+    "ellipse": [
+     640,
+     150,
+     92,
+     56
+    ],
+    "smooth": false
+   },
+   {
+    "kind": "car",
+    "rect": [
+     560,
+     392,
+     172,
+     100
+    ]
+   }
+  ],
+  "roads": [
+   {
+    "kind": "road",
+    "w": 22,
+    "pts": [
+     [
+      400,
+      526
+     ],
+     [
+      400,
+      128
+     ]
+    ]
+   },
+   {
+    "kind": "road",
+    "w": 18,
+    "pts": [
+     [
+      36,
+      320
+     ],
+     [
+      770,
+      320
+     ]
+    ]
+   },
+   {
+    "kind": "path",
+    "w": 8,
+    "smooth": true,
+    "closed": true,
+    "pts": [
+     [
+      746.0,
+      150.0
+     ],
+     [
+      740.8,
+      171.6
+     ],
+     [
+      725.8,
+      191.1
+     ],
+     [
+      702.3,
+      206.6
+     ],
+     [
+      672.8,
+      216.6
+     ],
+     [
+      640.0,
+      220.0
+     ],
+     [
+      607.2,
+      216.6
+     ],
+     [
+      577.7,
+      206.6
+     ],
+     [
+      554.2,
+      191.1
+     ],
+     [
+      539.2,
+      171.6
+     ],
+     [
+      534.0,
+      150.0
+     ],
+     [
+      539.2,
+      128.4
+     ],
+     [
+      554.2,
+      108.9
+     ],
+     [
+      577.7,
+      93.4
+     ],
+     [
+      607.2,
+      83.4
+     ],
+     [
+      640.0,
+      80.0
+     ],
+     [
+      672.8,
+      83.4
+     ],
+     [
+      702.3,
+      93.4
+     ],
+     [
+      725.8,
+      108.9
+     ],
+     [
+      740.8,
+      128.4
+     ]
+    ]
+   }
+  ],
+  "icons": [
+   {
+    "k": "roundabout",
+    "x": 400,
+    "y": 320,
+    "r": 40
+   },
+   {
+    "k": "gate",
+    "x": 400,
+    "y": 512,
+    "rot": 90
+   }
+  ],
+  "buildings": [
+   {
+    "x": 400,
+    "y": 90,
+    "w": 150,
+    "d": 62,
+    "h": 34,
+    "label": "Library"
+   }
+  ],
+  "trees": [
+   [
+    300,
+    470
+   ],
+   [
+    500,
+    480
+   ],
+   [
+    80,
+    420
+   ],
+   [
+    250,
+    470
+   ],
+   [
+    760,
+    260
+   ],
+   [
+    540,
+    260
+   ],
+   [
+    130,
+    40
+   ],
+   [
+    700,
+    40
+   ],
+   [
+    40,
+    270
+   ]
+  ],
+  "labels": [
+   {
+    "t": "Central Avenue",
+    "x": 386,
+    "y": 452,
+    "rot": -90
+   },
+   {
+    "t": "Park Drive",
+    "x": 620,
+    "y": 340
+   },
+   {
+    "t": "Park Drive",
+    "x": 230,
+    "y": 340
+   },
+   {
+    "t": "Sports field",
+    "x": 174,
+    "y": 176
+   },
+   {
+    "t": "Lake",
+    "x": 640,
+    "y": 152,
+    "c": "it"
+   },
+   {
+    "t": "Main gate",
+    "x": 412,
+    "y": 508,
+    "a": "start",
+    "c": "sm"
+   }
+  ],
+  "compass": [
+   48,
+   470
+  ],
+  "slots": {
+   "A": {
+    "x": 320,
+    "y": 220,
+    "kind": "hall",
+    "w": 82,
+    "d": 50
+   },
+   "B": {
+    "x": 480,
+    "y": 220,
+    "kind": "office",
+    "w": 76,
+    "d": 46
+   },
+   "C": {
+    "x": 640,
+    "y": 262,
+    "kind": "cafe",
+    "w": 64,
+    "d": 34
+   },
+   "D": {
+    "x": 768,
+    "y": 150,
+    "kind": "hall",
+    "w": 48,
+    "d": 72
+   },
+   "E": {
+    "x": 210,
+    "y": 380,
+    "kind": "gallery",
+    "w": 90,
+    "d": 54
+   },
+   "F": {
+    "x": 480,
+    "y": 424,
+    "kind": "office",
+    "w": 70,
+    "d": 50
+   },
+   "G": {
+    "x": 320,
+    "y": 424,
+    "kind": "shop",
+    "w": 70,
+    "d": 50
+   },
+   "H": {
+    "x": 110,
+    "y": 286,
+    "kind": "hall",
+    "w": 70,
+    "d": 34
+   }
+  },
+  "points": {
+   "gate": [
+    400,
+    500
+   ],
+   "roundabout": [
+    400,
+    320
+   ],
+   "library": [
+    400,
+    100
+   ],
+   "lake": [
+    640,
+    160,
+    380
+   ],
+   "west": [
+    150,
+    320
+   ]
+  },
+  "routes": {
+   "avenue1": [
+    [
+     400,
+     505
+    ],
+    [
+     400,
+     362
+    ]
+   ],
+   "avenue2": [
+    [
+     400,
+     280
+    ],
+    [
+     400,
+     140
+    ]
+   ],
+   "east": [
+    [
+     440,
+     320
+    ],
+    [
+     640,
+     320
+    ]
+   ],
+   "west": [
+    [
+     360,
+     320
+    ],
+    [
+     70,
+     320
+    ]
+   ]
+  },
+  "tags": {
+   "gate": {
+    "p": [
+     400,
+     505
+    ],
+    "h": 30,
+    "t": "Main gate"
+   },
+   "library": {
+    "p": [
+     400,
+     90
+    ],
+    "h": 44,
+    "t": "Library"
+   },
+   "lake": {
+    "p": [
+     640,
+     150
+    ],
+    "h": 4,
+    "t": "Lake"
+   },
+   "field": {
+    "p": [
+     174,
+     176
+    ],
+    "h": 4,
+    "t": "Sports field"
+   },
+   "round": {
+    "p": [
+     400,
+     320
+    ],
+    "h": 24,
+    "t": "Roundabout"
+   },
+   "bookshop": {
+    "p": [
+     320,
+     424
+    ],
+    "h": 50,
+    "t": "Bookshop",
+    "c": "warn"
+   },
+   "arts": {
+    "p": [
+     320,
+     220
+    ],
+    "h": 70,
+    "t": "Arts building",
+    "c": "warn"
+   },
+   "theatre": {
+    "p": [
+     210,
+     380
+    ],
+    "h": 70,
+    "t": "Theatre",
+    "c": "warn"
+   }
+  },
+  "fixed": [
+   "gate",
+   "library",
+   "lake",
+   "field"
+  ]
+ },
+ "questions": [
+  {
+   "n": 19,
+   "t": "Student Services",
+   "uz": "Talabalar xizmati",
+   "a": "F",
+   "k": [
+    "m3",
+    "m4"
+   ],
+   "key": "the first building you'll come to, on your right",
+   "why": "Darvozadan shimolga yurganda o'ng — sharq. Birinchi bino o'ngda — F. Chapdagi G — kitob do'koni."
+  },
+  {
+   "n": 20,
+   "t": "Science building",
+   "uz": "Tabiiy fanlar binosi",
+   "a": "B",
+   "k": [
+    "m6",
+    "m7"
+   ],
+   "key": "go straight over the roundabout… the next one on your right",
+   "why": "Aylanma yo'ldan to'g'ri o'tib, shimolga yurganda o'ngda B. Ro'paradagi A — san'at binosi."
+  },
+  {
+   "n": 21,
+   "t": "Café",
+   "uz": "Kafe",
+   "a": "C",
+   "k": [
+    "m8",
+    "m9"
+   ],
+   "key": "turn left into Park Drive… on your left, on the southern shore of the lake",
+   "why": "Janubga qaytib, aylanma yo'lda chapga burilsangiz — sharqqa yurasiz; chap — shimol. Ko'lning janubiy qirg'og'ida C."
+  },
+  {
+   "n": 22,
+   "t": "Accommodation office",
+   "uz": "Yotoqxona bo'limi",
+   "a": "D",
+   "k": [
+    "m10"
+   ],
+   "key": "next to the lake, on its eastern side",
+   "why": "Ko'lning sharqiy tomonidagi bino — D."
+  },
+  {
+   "n": 23,
+   "t": "Sports centre",
+   "uz": "Sport markazi",
+   "a": "H",
+   "k": [
+    "m11",
+    "m14"
+   ],
+   "key": "Park Drive west… right to the end… on your right, next to the sports field",
+   "why": "G'arbga yurganda o'ng — shimol. Yo'l oxirida, sport maydoni yonida H. Ro'paradagi E — teatr."
+  }
+ ],
+ "script": [
+  {
+   "id": "i0",
+   "sec": "intro",
+   "v": "narrator",
+   "t": "Part four.",
+   "uz": "To'rtinchi qism.",
+   "on": "shot overview"
+  },
+  {
+   "id": "i1",
+   "sec": "intro",
+   "v": "narrator",
+   "t": "You will hear a member of staff showing new students around a college campus.",
+   "uz": "Siz yangi talabalarga kollej hududini ko'rsatayotgan xodimni eshitasiz."
+  },
+  {
+   "id": "i2",
+   "sec": "intro",
+   "v": "narrator",
+   "t": "Look at the map. Find the main gate, the library and the lake.",
+   "uz": "Xaritaga qarang: asosiy darvoza, kutubxona va ko'lni toping.",
+   "c": [
+    [
+     "main gate",
+     "shot gate; tag gate"
+    ],
+    [
+     "library",
+     "shot library; tag library"
+    ],
+    [
+     "lake",
+     "shot lake; tag lake"
+    ]
+   ]
+  },
+  {
+   "id": "i3",
+   "sec": "intro",
+   "v": "narrator",
+   "t": "For questions nineteen to twenty-three, label the map with the correct letter, A to H.",
+   "uz": "19–23 savollar uchun xaritadagi to'g'ri harfni (A–H) tanlang.",
+   "c": [
+    [
+     "questions",
+     "panel"
+    ],
+    [
+     "label",
+     "shot overview"
+    ],
+    [
+     "letter",
+     "pins"
+    ]
+   ]
+  },
+  {
+   "id": "i4",
+   "sec": "intro",
+   "v": "narrator",
+   "t": "There are three letters that you do not need.",
+   "uz": "3 ta harf ortiqcha — ular chalg'itish uchun qo'yilgan."
+  },
+  {
+   "id": "i5",
+   "sec": "intro",
+   "v": "narrator",
+   "t": "Listen carefully for direction words, such as north, south, on your left and on your right.",
+   "uz": "Yo'nalish so'zlariga quloq soling: north — shimol, south — janub, on your left — chap tomoningizda, on your right — o'ng tomoningizda.",
+   "c": [
+    [
+     "direction",
+     "compass"
+    ]
+   ]
+  },
+  {
+   "id": "i6",
+   "sec": "intro",
+   "v": "narrator",
+   "t": "You now have thirty seconds to look at the map.",
+   "uz": "Endi xaritani ko'rib chiqish uchun 30 soniya vaqtingiz bor.",
+   "on": "shot gate"
+  },
+  {
+   "id": "m0",
+   "sec": "main",
+   "v": "guide",
+   "t": "Welcome to Northfield College, everyone.",
+   "uz": "Nortfild kollejiga xush kelibsizlar.",
+   "on": "shot overview"
+  },
+  {
+   "id": "m1",
+   "sec": "main",
+   "v": "guide",
+   "t": "Before you start your courses, let me show you where the most important buildings are.",
+   "uz": "Darslar boshlanishidan oldin eng muhim binolar qayerdaligini ko'rsatib qo'yay."
+  },
+  {
+   "id": "m2",
+   "sec": "main",
+   "v": "guide",
+   "t": "We're standing at the main gate, at the southern end of Central Avenue.",
+   "uz": "Biz Central Avenue'ning janubiy uchidagi asosiy darvozada turibmiz.",
+   "c": [
+    [
+     "main gate",
+     "shot gate; tag gate"
+    ]
+   ]
+  },
+  {
+   "id": "m3",
+   "sec": "main",
+   "v": "guide",
+   "t": "As you walk up Central Avenue, Student Services is the first building you'll come to, on your right.",
+   "uz": "Central Avenue bo'ylab yurganingizda talabalar xizmati yo'lingizdagi birinchi bino, o'ng tomonda.",
+   "c": [
+    [
+     "walk up",
+     "route avenue1"
+    ],
+    [
+     "Student Services",
+     "focus 19"
+    ],
+    [
+     "on your right",
+     "g:shot F; g:pulse F; g:reveal 19"
+    ]
+   ]
+  },
+  {
+   "id": "m4",
+   "sec": "main",
+   "v": "guide",
+   "t": "The building opposite, on the left, is the college bookshop.",
+   "uz": "Ro'paradagi, chapdagi bino — kollej kitob do'koni.",
+   "c": [
+    [
+     "opposite",
+     "g:shot G; g:pulse G"
+    ],
+    [
+     "bookshop",
+     "g:cross G bookshop"
+    ]
+   ]
+  },
+  {
+   "id": "m5",
+   "sec": "main",
+   "v": "guide",
+   "t": "Keep going until you reach the roundabout.",
+   "uz": "Aylanma yo'lga yetguncha davom eting.",
+   "c": [
+    [
+     "roundabout",
+     "shot roundabout; tag round"
+    ]
+   ]
+  },
+  {
+   "id": "m6",
+   "sec": "main",
+   "v": "guide",
+   "t": "Go straight over it, and the Science building is the next one on your right.",
+   "uz": "Undan to'g'ri o'ting — tabiiy fanlar binosi keyingi bino, o'ng tomonda.",
+   "c": [
+    [
+     "straight over",
+     "route avenue2"
+    ],
+    [
+     "Science building",
+     "focus 20"
+    ],
+    [
+     "on your right",
+     "g:shot B; g:pulse B; g:reveal 20"
+    ]
+   ]
+  },
+  {
+   "id": "m7",
+   "sec": "main",
+   "v": "guide",
+   "t": "It's opposite the Arts building, so don't mix them up.",
+   "uz": "U san'at binosining ro'parasida, shuning uchun adashtirmang.",
+   "c": [
+    [
+     "Arts building",
+     "g:shot A; g:pulse A"
+    ],
+    [
+     "mix them up",
+     "g:cross A arts"
+    ]
+   ]
+  },
+  {
+   "id": "m8",
+   "sec": "main",
+   "v": "guide",
+   "t": "If you need a coffee, go back to the roundabout and turn left into Park Drive.",
+   "uz": "Qahva kerak bo'lsa, aylanma yo'lga qaytib, chapga — Park Drive'ga buriling.",
+   "c": [
+    [
+     "roundabout",
+     "shot roundabout"
+    ],
+    [
+     "Park Drive",
+     "route east"
+    ]
+   ]
+  },
+  {
+   "id": "m9",
+   "sec": "main",
+   "v": "guide",
+   "t": "The café is on your left, on the southern shore of the lake.",
+   "uz": "Kafe chap tomonda, ko'lning janubiy qirg'og'ida.",
+   "c": [
+    [
+     "café",
+     "focus 21"
+    ],
+    [
+     "southern shore",
+     "g:shot C; g:reveal 21"
+    ]
+   ]
+  },
+  {
+   "id": "m10",
+   "sec": "main",
+   "v": "guide",
+   "t": "The accommodation office is also next to the lake, on its eastern side.",
+   "uz": "Yotoqxona bo'limi ham ko'l yonida, uning sharqiy tomonida.",
+   "c": [
+    [
+     "accommodation office",
+     "focus 22"
+    ],
+    [
+     "eastern side",
+     "g:shot D; g:pulse D; g:reveal 22"
+    ]
+   ]
+  },
+  {
+   "id": "m11",
+   "sec": "main",
+   "v": "guide",
+   "t": "Finally, the sports centre.",
+   "uz": "Va nihoyat, sport markazi.",
+   "c": [
+    [
+     "sports centre",
+     "focus 23"
+    ]
+   ]
+  },
+  {
+   "id": "m12",
+   "sec": "main",
+   "v": "guide",
+   "t": "Take Park Drive west from the roundabout, and go right to the end.",
+   "uz": "Aylanma yo'ldan Park Drive bo'ylab g'arbga yuring va oxirigacha boring.",
+   "c": [
+    [
+     "west",
+     "route west"
+    ]
+   ]
+  },
+  {
+   "id": "m13",
+   "sec": "main",
+   "v": "guide",
+   "t": "The sports centre is on your right, next to the sports field.",
+   "uz": "Sport markazi o'ng tomonda, sport maydoni yonida.",
+   "c": [
+    [
+     "on your right",
+     "g:shot H; g:pulse H"
+    ],
+    [
+     "sports field",
+     "tag field; g:reveal 23"
+    ]
+   ]
+  },
+  {
+   "id": "m14",
+   "sec": "main",
+   "v": "guide",
+   "t": "The building on the other side of Park Drive is the theatre.",
+   "uz": "Park Drive'ning narigi tomonidagi bino — teatr.",
+   "c": [
+    [
+     "other side",
+     "g:shot E; g:pulse E"
+    ],
+    [
+     "theatre",
+     "g:cross E theatre"
+    ]
+   ]
+  },
+  {
+   "id": "m15",
+   "sec": "main",
+   "v": "guide",
+   "t": "Right, let's go and get your student cards.",
+   "uz": "Xo'sh, talabalik guvohnomalaringizni olishga boramiz.",
+   "on": "shot overview"
+  }
+ ],
+ "v": 1,
+ "part": "Listening · Part 4",
+ "qs": "19–23"
+}

@@ -1,115 +1,1176 @@
 {
-  "id": "riverside-park",
-  "v": 1,
+ "id": "riverside-park",
+ "v": 1,
+ "title": "Riverside Park",
+ "uz": "Riverside bog'i",
+ "level": "B1–B2",
+ "part": "Listening · Part 4",
+ "qs": "19–23",
+ "voices": {
+  "narrator": "bm_george",
+  "guide": "bf_emma"
+ },
+ "speed": 0.94,
+ "map": {
+  "w": 800,
+  "h": 520,
+  "style": "park",
   "title": "Riverside Park",
-  "uz": "Riverside bog'i",
-  "level": "B1–B2",
-  "part": "Listening · Part 4",
-  "qs": "19–23",
-  "voices": { "narrator": "bm_george", "guide": "bf_emma" },
-  "speed": 0.94,
-  "map": {
-    "w": 800,
-    "h": 520,
-    "river": "M0 455 C 180 395, 320 505, 520 452 S 740 425, 800 462",
-    "slots": {
-      "A": { "x": 250, "y": 180, "top": 22, "kind": "play" },
-      "B": { "x": 250, "y": 340, "top": 36, "kind": "shed" },
-      "C": { "x": 490, "y": 330, "top": 32, "kind": "cafe" },
-      "D": { "x": 490, "y": 180, "top": 46, "kind": "office" },
-      "E": { "x": 330, "y": 70, "top": 32, "kind": "wc" },
-      "F": { "x": 660, "y": 170, "top": 54, "kind": "hall" },
-      "G": { "x": 630, "y": 395, "top": 30, "kind": "boat" },
-      "H": { "x": 120, "y": 400, "top": 24, "kind": "hide" }
-    },
-    "trees": [[60,60],[180,40],[225,95],[470,60],[560,95],[600,42],[735,70],[765,135],[725,320],[585,300],[330,335],[180,290],[60,345],[300,215],[545,240],[705,225],[165,215],[455,118],[40,140],[760,330],[330,140],[610,250],[95,300],[520,100]],
-    "shots": {
-      "overview": { "p": [400, 280], "d": 820, "pol": 50, "az": 0 },
-      "plan": { "p": [400, 270], "d": 860, "pol": 8, "az": 0 },
-      "entrance": { "p": [70, 255], "d": 330, "pol": 55, "az": -40 },
-      "visitor": { "p": [115, 180], "d": 300, "pol": 52, "az": -25 },
-      "fountain": { "p": [420, 270], "d": 340, "pol": 50, "az": 12 },
-      "river": { "p": [420, 440], "d": 520, "pol": 60, "az": 8 },
-      "half": { "p": [250, 235], "d": 320, "pol": 50, "az": -15 },
-      "north": { "p": [370, 90], "d": 320, "pol": 52, "az": -22 },
-      "sw": { "p": [120, 385], "d": 300, "pol": 55, "az": -35 },
-      "jetty": { "p": [680, 410], "d": 320, "pol": 56, "az": 30 }
-    },
-    "routes": {
-      "main": [[20,260],[150,260],[250,260],[372,260]],
-      "north": [[400,234],[400,150],[400,46]],
-      "river": [[495,358],[560,376],[640,388],[706,400]],
-      "hide": [[34,290],[60,330],[90,368],[112,384]]
-    },
-    "tags": {
-      "here": { "p": [22, 260], "h": 30, "t": "You are here · Main entrance", "c": "here" },
-      "entrance": { "p": [22, 260], "h": 30, "t": "Main entrance", "c": "here" },
-      "visitor": { "p": [120, 152], "h": 34, "t": "Visitor centre" },
-      "fountain": { "p": [400, 260], "h": 28, "t": "Fountain" },
-      "river": { "p": [330, 478], "h": 4, "t": "River" },
-      "half": { "p": [250, 260], "h": 6, "t": "Halfway" },
-      "jetty": { "p": [719, 424], "h": 8, "t": "Wooden jetty" },
-      "reeds": { "p": [78, 428], "h": 10, "t": "Reeds" },
-      "staff": { "p": [490, 180], "h": 78, "t": "Staff office — kafe emas", "c": "warn" }
-    },
-    "fixed": ["entrance", "fountain", "visitor", "river"]
-  },
-  "questions": [
-    { "n": 19, "t": "Children's playground", "uz": "Bolalar o'yin maydonchasi", "a": "A", "k": ["m4", "m5"],
-      "key": "halfway along… on your left, on the north side",
-      "why": "Sharqqa yurganda chap tomon — shimol. Yo'lning yarmida, shimol tomonda faqat A bor." },
-    { "n": 20, "t": "Café", "uz": "Kafe", "a": "C", "k": ["m6", "m8"],
-      "key": "not the north-east… the south-east, over the river",
-      "why": "Favvora yonida ikki bino bor. D (shimoli-sharq) — xodimlar ofisi, bu tuzoq. Kafe janubi-sharqda, daryoga qaragan — C." },
-    { "n": 21, "t": "Toilets", "uz": "Hojatxona", "a": "E", "k": ["m9", "m10"],
-      "key": "north from the fountain… the end… on your left",
-      "why": "Shimolga yurganda chap tomon — g'arb. Yo'l oxirida, g'arb tomonda E turibdi; F sharqda va ancha uzoqda." },
-    { "n": 22, "t": "Boat hire", "uz": "Qayiq ijarasi", "a": "G", "k": ["m11", "m12"],
-      "key": "east along the river bank… beside the wooden jetty",
-      "why": "Kafedan sharqqa, qirg'oq bo'ylab yuriladi. Yog'och iskala yonidagi bino — G." },
-    { "n": 23, "t": "Bird-watching hide", "uz": "Qushlarni kuzatish joyi", "a": "H", "k": ["m13", "m14"],
-      "key": "among the reeds… the south-western corner",
-      "why": "Janubi-g'arbiy burchak, qamishlar orasida, kirishdan janubda — H. B ham janubda, lekin daryo bo'yida emas va qamish yo'q." }
+  "areas": [
+   {
+    "kind": "water",
+    "edge": true,
+    "poly": [
+     [
+      -6.0,
+      455.0
+     ],
+     [
+      17.0,
+      448.4
+     ],
+     [
+      39.6,
+      443.3
+     ],
+     [
+      61.8,
+      439.8
+     ],
+     [
+      83.7,
+      437.6
+     ],
+     [
+      105.2,
+      436.6
+     ],
+     [
+      126.5,
+      436.7
+     ],
+     [
+      147.6,
+      437.6
+     ],
+     [
+      168.6,
+      439.3
+     ],
+     [
+      189.4,
+      441.7
+     ],
+     [
+      210.2,
+      444.5
+     ],
+     [
+      231.0,
+      447.6
+     ],
+     [
+      251.8,
+      450.9
+     ],
+     [
+      272.6,
+      454.2
+     ],
+     [
+      293.6,
+      457.4
+     ],
+     [
+      314.7,
+      460.4
+     ],
+     [
+      336.1,
+      463.0
+     ],
+     [
+      357.7,
+      465.0
+     ],
+     [
+      379.6,
+      466.4
+     ],
+     [
+      401.9,
+      466.9
+     ],
+     [
+      424.5,
+      466.5
+     ],
+     [
+      447.6,
+      464.9
+     ],
+     [
+      471.2,
+      462.0
+     ],
+     [
+      495.3,
+      457.8
+     ],
+     [
+      520.0,
+      452.0
+     ],
+     [
+      544.1,
+      445.8
+     ],
+     [
+      566.4,
+      440.4
+     ],
+     [
+      587.0,
+      435.7
+     ],
+     [
+      606.0,
+      431.8
+     ],
+     [
+      623.6,
+      428.5
+     ],
+     [
+      639.8,
+      426.0
+     ],
+     [
+      654.7,
+      424.1
+     ],
+     [
+      668.4,
+      422.8
+     ],
+     [
+      681.0,
+      422.1
+     ],
+     [
+      692.6,
+      422.0
+     ],
+     [
+      703.3,
+      422.4
+     ],
+     [
+      713.2,
+      423.2
+     ],
+     [
+      722.5,
+      424.6
+     ],
+     [
+      731.1,
+      426.4
+     ],
+     [
+      739.2,
+      428.6
+     ],
+     [
+      747.0,
+      431.2
+     ],
+     [
+      754.4,
+      434.1
+     ],
+     [
+      761.6,
+      437.4
+     ],
+     [
+      768.7,
+      440.9
+     ],
+     [
+      775.8,
+      444.7
+     ],
+     [
+      783.0,
+      448.8
+     ],
+     [
+      790.3,
+      453.0
+     ],
+     [
+      798.0,
+      457.4
+     ],
+     [
+      806.0,
+      462.0
+     ],
+     [
+      806,
+      530
+     ],
+     [
+      -6,
+      530
+     ]
+    ]
+   },
+   {
+    "kind": "paved",
+    "circle": [
+     400,
+     260,
+     40
+    ]
+   }
   ],
-  "script": [
-    { "id": "i0", "sec": "intro", "v": "narrator", "t": "Part four.", "uz": "To'rtinchi qism.", "on": "shot overview" },
-    { "id": "i1", "sec": "intro", "v": "narrator", "t": "You will hear a guide talking to a group of visitors at Riverside Park.", "uz": "Siz Riverside bog'ida tashrif buyuruvchilar bilan gaplashayotgan gidni eshitasiz." },
-    { "id": "i2", "sec": "intro", "v": "narrator", "t": "Look at the map. Find the main entrance, the fountain and the river.", "uz": "Xaritaga qarang: asosiy kirish, favvora va daryoni toping.",
-      "c": [["main entrance", "shot entrance; tag entrance"], ["fountain", "shot fountain; tag fountain"], ["river", "shot river; tag river"]] },
-    { "id": "i3", "sec": "intro", "v": "narrator", "t": "For questions nineteen to twenty-three, label the map with the correct letter, A to H.", "uz": "19–23 savollar uchun xaritadagi to'g'ri harfni (A–H) tanlang.",
-      "c": [["questions", "panel"], ["label", "shot overview"], ["letter", "pins"]] },
-    { "id": "i4", "sec": "intro", "v": "narrator", "t": "There are three letters that you do not need.", "uz": "Uchta harf ortiqcha — ular chalg'itish uchun qo'yilgan." },
-    { "id": "i5", "sec": "intro", "v": "narrator", "t": "Listen carefully for direction words, such as north, south, on your left and on your right.", "uz": "Yo'nalish so'zlariga quloq soling: north — shimol, south — janub, on your left — chap tomoningizda, on your right — o'ng tomoningizda.",
-      "c": [["direction", "compass"]] },
-    { "id": "i6", "sec": "intro", "v": "narrator", "t": "You now have thirty seconds to look at the map.", "uz": "Endi xaritani ko'rib chiqish uchun 30 soniya vaqtingiz bor.", "on": "shot entrance" },
-
-    { "id": "m0", "sec": "main", "v": "guide", "t": "Good morning, everyone, and welcome to Riverside Park.", "uz": "Hammaga xayrli tong, Riverside bog'iga xush kelibsiz.", "on": "shot overview" },
-    { "id": "m1", "sec": "main", "v": "guide", "t": "My name's Sarah, and I'll be showing you around today.", "uz": "Ismim Sara, bugun sizlarga bog'ni ko'rsataman." },
-    { "id": "m2", "sec": "main", "v": "guide", "t": "Right now we're standing at the main entrance, on the west side of the park, and the visitor centre is just to the north of us.", "uz": "Biz bog'ning g'arbiy tomonidagi asosiy kirishdamiz. Tashrif markazi bizdan shimolda.",
-      "c": [["main entrance", "shot entrance; tag here"], ["west side", "compass"], ["visitor centre", "shot visitor; tag visitor"]] },
-    { "id": "m3", "sec": "main", "v": "guide", "t": "Let me tell you where to find a few places.", "uz": "Bir nechta joyni qayerdan topishni aytib beraman.", "on": "shot overview" },
-    { "id": "m4", "sec": "main", "v": "guide", "t": "First, if you've got young children with you, you'll want the playground.", "uz": "Birinchisi — bolalar maydonchasi (19-savol). Endi uning joyi aytiladi.",
-      "c": [["playground", "focus 19"]] },
-    { "id": "m5", "sec": "main", "v": "guide", "t": "Follow the main path east towards the fountain. About halfway along, you'll see the playground on your left, on the north side of the path.", "uz": "Asosiy yo'l bo'ylab sharqqa, favvora tomon yuring. Yo'lning yarmida maydoncha chap tomonda, ya'ni yo'lning shimolida.",
-      "c": [["main path", "route main"], ["halfway", "tag half"], ["on your left", "shot half; g:pulse A"], ["north side", "g:shot A; g:reveal 19"]] },
-    { "id": "m6", "sec": "main", "v": "guide", "t": "If you need a break, the café is right next to the fountain, in the middle of the park.", "uz": "Dam olmoqchi bo'lsangiz, kafe bog' o'rtasidagi favvoraning yonida (20-savol).",
-      "c": [["café", "focus 20"], ["fountain", "shot fountain"]] },
-    { "id": "m7", "sec": "main", "v": "guide", "t": "Now, people often go to the building to the north-east of the fountain, but that's actually the staff office.", "uz": "Odamlar ko'pincha favvoradan shimoli-sharqdagi binoga borishadi, lekin u — xodimlar ofisi.",
-      "c": [["north-east", "g:shot D; g:pulse D"], ["staff office", "g:cross D"]] },
-    { "id": "m8", "sec": "main", "v": "guide", "t": "The café is the one to the south-east, looking out over the river.", "uz": "Kafe — janubi-sharqdagi, daryoga qaragan bino.",
-      "c": [["south-east", "g:shot C; g:pulse C"], ["river", "g:reveal 20"]] },
-    { "id": "m9", "sec": "main", "v": "guide", "t": "The toilets are easy to find.", "uz": "Hojatxonani topish oson (21-savol).",
-      "c": [["toilets", "focus 21"]] },
-    { "id": "m10", "sec": "main", "v": "guide", "t": "Take the path that goes north from the fountain, walk right to the end, and they're on your left.", "uz": "Favvoradan shimolga ketgan yo'lni oling, oxirigacha yuring — hojatxona chap tomoningizda.",
-      "c": [["north from", "route north"], ["the end", "shot north"], ["they're", "g:shot E; g:pulse E"], ["on your left", "g:reveal 21"]] },
-    { "id": "m11", "sec": "main", "v": "guide", "t": "Lots of visitors enjoy a trip on the water, so you might want to visit boat hire.", "uz": "Ko'pchilik suvda sayr qilishni yoqtiradi, shuning uchun qayiq ijarasiga borishingiz mumkin (22-savol).",
-      "c": [["water", "shot river"], ["boat hire", "focus 22"]] },
-    { "id": "m12", "sec": "main", "v": "guide", "t": "From the café, walk east along the river bank, and you'll find it beside the little wooden jetty.", "uz": "Kafedan daryo qirg'og'i bo'ylab sharqqa yuring — u kichik yog'och iskala yonida.",
-      "c": [["east along", "route river"], ["jetty", "tag jetty; g:shot G; g:reveal 22"]] },
-    { "id": "m13", "sec": "main", "v": "guide", "t": "Finally, for bird lovers, there's a bird-watching hide.", "uz": "Va nihoyat, qushlarni sevuvchilar uchun kuzatish joyi bor (23-savol).",
-      "c": [["bird-watching", "focus 23"]] },
-    { "id": "m14", "sec": "main", "v": "guide", "t": "It's tucked away among the reeds in the south-western corner, where the river bends, so it's actually just south of where we're standing now.", "uz": "U janubi-g'arbiy burchakda, daryo burilgan joyda, qamishlar orasida — ya'ni hozir turgan joyimizdan biroz janubda.",
-      "c": [["reeds", "tag reeds"], ["south-western", "shot sw"], ["river bends", "route hide"], ["standing now", "g:shot H; g:reveal 23"]] },
-    { "id": "m15", "sec": "main", "v": "guide", "t": "Right, that's everything. Enjoy your day in the park!", "uz": "Mana, hammasi shu. Bog'da yaxshi dam oling!", "on": "shot overview" }
+  "roads": [
+   {
+    "kind": "path",
+    "pts": [
+     [
+      -6,
+      260
+     ],
+     [
+      806,
+      260
+     ]
+    ],
+    "w": 20
+   },
+   {
+    "kind": "path",
+    "pts": [
+     [
+      400,
+      260
+     ],
+     [
+      400,
+      36
+     ]
+    ],
+    "w": 16
+   },
+   {
+    "kind": "path",
+    "smooth": true,
+    "pts": [
+     [
+      492,
+      356
+     ],
+     [
+      560,
+      376
+     ],
+     [
+      640,
+      388
+     ],
+     [
+      706,
+      400
+     ]
+    ],
+    "w": 9
+   },
+   {
+    "kind": "pier",
+    "pts": [
+     [
+      719,
+      397
+     ],
+     [
+      719,
+      453
+     ]
+    ],
+    "w": 22
+   }
+  ],
+  "icons": [
+   {
+    "k": "fountain",
+    "x": 400,
+    "y": 260,
+    "r": 22
+   },
+   {
+    "k": "gate",
+    "x": 0,
+    "y": 260
+   },
+   {
+    "k": "gate",
+    "x": 800,
+    "y": 260
+   },
+   {
+    "k": "boat",
+    "x": 662,
+    "y": 456
+   },
+   {
+    "k": "boat",
+    "x": 694,
+    "y": 470,
+    "c": "#2F6FED"
+   },
+   {
+    "k": "reeds",
+    "x": 110,
+    "y": 428,
+    "n": 14
+   }
+  ],
+  "buildings": [
+   {
+    "x": 120,
+    "y": 152,
+    "w": 84,
+    "d": 54,
+    "h": 26,
+    "label": "Visitor\ncentre"
+   }
+  ],
+  "trees": [
+   [
+    60,
+    60
+   ],
+   [
+    180,
+    40
+   ],
+   [
+    225,
+    95
+   ],
+   [
+    470,
+    60
+   ],
+   [
+    560,
+    95
+   ],
+   [
+    600,
+    42
+   ],
+   [
+    735,
+    70
+   ],
+   [
+    765,
+    135
+   ],
+   [
+    725,
+    320
+   ],
+   [
+    585,
+    300
+   ],
+   [
+    330,
+    335
+   ],
+   [
+    180,
+    290
+   ],
+   [
+    60,
+    345
+   ],
+   [
+    300,
+    215
+   ],
+   [
+    545,
+    240
+   ],
+   [
+    705,
+    225
+   ],
+   [
+    165,
+    215
+   ],
+   [
+    455,
+    118
+   ],
+   [
+    40,
+    140
+   ],
+   [
+    760,
+    330
+   ],
+   [
+    330,
+    140
+   ],
+   [
+    610,
+    250
+   ],
+   [
+    95,
+    300
+   ],
+   [
+    520,
+    100
+   ]
+  ],
+  "labels": [
+   {
+    "t": "Main entrance",
+    "x": 14,
+    "y": 236,
+    "a": "start"
+   },
+   {
+    "t": "East gate",
+    "x": 788,
+    "y": 236,
+    "a": "end"
+   },
+   {
+    "t": "Fountain",
+    "x": 400,
+    "y": 312
+   },
+   {
+    "t": "River",
+    "x": 300,
+    "y": 498,
+    "c": "it"
+   },
+   {
+    "t": "Jetty",
+    "x": 741,
+    "y": 432,
+    "c": "sm",
+    "a": "start"
+   }
+  ],
+  "compass": [
+   766,
+   34
+  ],
+  "slots": {
+   "A": {
+    "x": 250,
+    "y": 180,
+    "kind": "play"
+   },
+   "B": {
+    "x": 250,
+    "y": 340,
+    "kind": "shed"
+   },
+   "C": {
+    "x": 490,
+    "y": 330,
+    "kind": "cafe"
+   },
+   "D": {
+    "x": 490,
+    "y": 180,
+    "kind": "office"
+   },
+   "E": {
+    "x": 330,
+    "y": 70,
+    "kind": "wc"
+   },
+   "F": {
+    "x": 660,
+    "y": 170,
+    "kind": "hall"
+   },
+   "G": {
+    "x": 630,
+    "y": 395,
+    "kind": "boat"
+   },
+   "H": {
+    "x": 120,
+    "y": 400,
+    "kind": "hide"
+   }
+  },
+  "shots": {
+   "overview": {
+    "p": [
+     400,
+     280
+    ],
+    "d": 820,
+    "pol": 50,
+    "az": 0
+   },
+   "plan": {
+    "p": [
+     400,
+     270
+    ],
+    "d": 860,
+    "pol": 8,
+    "az": 0
+   },
+   "entrance": {
+    "p": [
+     70,
+     255
+    ],
+    "d": 330,
+    "pol": 55,
+    "az": -40
+   },
+   "visitor": {
+    "p": [
+     115,
+     180
+    ],
+    "d": 300,
+    "pol": 52,
+    "az": -25
+   },
+   "fountain": {
+    "p": [
+     420,
+     270
+    ],
+    "d": 340,
+    "pol": 50,
+    "az": 12
+   },
+   "river": {
+    "p": [
+     420,
+     440
+    ],
+    "d": 520,
+    "pol": 60,
+    "az": 8
+   },
+   "half": {
+    "p": [
+     250,
+     235
+    ],
+    "d": 320,
+    "pol": 50,
+    "az": -15
+   },
+   "north": {
+    "p": [
+     370,
+     90
+    ],
+    "d": 320,
+    "pol": 52,
+    "az": -22
+   },
+   "sw": {
+    "p": [
+     120,
+     385
+    ],
+    "d": 300,
+    "pol": 55,
+    "az": -35
+   },
+   "jetty": {
+    "p": [
+     680,
+     410
+    ],
+    "d": 320,
+    "pol": 56,
+    "az": 30
+   }
+  },
+  "routes": {
+   "main": [
+    [
+     20,
+     260
+    ],
+    [
+     150,
+     260
+    ],
+    [
+     250,
+     260
+    ],
+    [
+     372,
+     260
+    ]
+   ],
+   "north": [
+    [
+     400,
+     234
+    ],
+    [
+     400,
+     150
+    ],
+    [
+     400,
+     46
+    ]
+   ],
+   "river": [
+    [
+     495,
+     358
+    ],
+    [
+     560,
+     376
+    ],
+    [
+     640,
+     388
+    ],
+    [
+     706,
+     400
+    ]
+   ],
+   "hide": [
+    [
+     34,
+     290
+    ],
+    [
+     60,
+     330
+    ],
+    [
+     90,
+     368
+    ],
+    [
+     112,
+     384
+    ]
+   ]
+  },
+  "tags": {
+   "here": {
+    "p": [
+     22,
+     260
+    ],
+    "h": 30,
+    "t": "You are here · Main entrance",
+    "c": "here",
+    "hides": "entrance"
+   },
+   "entrance": {
+    "p": [
+     22,
+     260
+    ],
+    "h": 30,
+    "t": "Main entrance",
+    "c": "here"
+   },
+   "visitor": {
+    "p": [
+     120,
+     152
+    ],
+    "h": 34,
+    "t": "Visitor centre"
+   },
+   "fountain": {
+    "p": [
+     400,
+     260
+    ],
+    "h": 28,
+    "t": "Fountain"
+   },
+   "river": {
+    "p": [
+     330,
+     478
+    ],
+    "h": 4,
+    "t": "River"
+   },
+   "half": {
+    "p": [
+     250,
+     260
+    ],
+    "h": 6,
+    "t": "Halfway"
+   },
+   "jetty": {
+    "p": [
+     719,
+     424
+    ],
+    "h": 8,
+    "t": "Wooden jetty"
+   },
+   "reeds": {
+    "p": [
+     78,
+     428
+    ],
+    "h": 10,
+    "t": "Reeds"
+   },
+   "staff": {
+    "p": [
+     490,
+     180
+    ],
+    "h": 78,
+    "t": "Staff office — kafe emas",
+    "c": "warn"
+   }
+  },
+  "fixed": [
+   "entrance",
+   "fountain",
+   "visitor",
+   "river"
   ]
+ },
+ "questions": [
+  {
+   "n": 19,
+   "t": "Children's playground",
+   "uz": "Bolalar o'yin maydonchasi",
+   "a": "A",
+   "k": [
+    "m4",
+    "m5"
+   ],
+   "key": "halfway along… on your left, on the north side",
+   "why": "Sharqqa yurganda chap tomon — shimol. Yo'lning yarmida, shimol tomonda faqat A bor."
+  },
+  {
+   "n": 20,
+   "t": "Café",
+   "uz": "Kafe",
+   "a": "C",
+   "k": [
+    "m6",
+    "m8"
+   ],
+   "key": "not the north-east… the south-east, over the river",
+   "why": "Favvora yonida ikki bino bor. D (shimoli-sharq) — xodimlar ofisi, bu tuzoq. Kafe janubi-sharqda, daryoga qaragan — C."
+  },
+  {
+   "n": 21,
+   "t": "Toilets",
+   "uz": "Hojatxona",
+   "a": "E",
+   "k": [
+    "m9",
+    "m10"
+   ],
+   "key": "north from the fountain… the end… on your left",
+   "why": "Shimolga yurganda chap tomon — g'arb. Yo'l oxirida, g'arb tomonda E turibdi; F sharqda va ancha uzoqda."
+  },
+  {
+   "n": 22,
+   "t": "Boat hire",
+   "uz": "Qayiq ijarasi",
+   "a": "G",
+   "k": [
+    "m11",
+    "m12"
+   ],
+   "key": "east along the river bank… beside the wooden jetty",
+   "why": "Kafedan sharqqa, qirg'oq bo'ylab yuriladi. Yog'och iskala yonidagi bino — G."
+  },
+  {
+   "n": 23,
+   "t": "Bird-watching hide",
+   "uz": "Qushlarni kuzatish joyi",
+   "a": "H",
+   "k": [
+    "m13",
+    "m14"
+   ],
+   "key": "among the reeds… the south-western corner",
+   "why": "Janubi-g'arbiy burchak, qamishlar orasida, kirishdan janubda — H. B ham janubda, lekin daryo bo'yida emas va qamish yo'q."
+  }
+ ],
+ "script": [
+  {
+   "id": "i0",
+   "sec": "intro",
+   "v": "narrator",
+   "t": "Part four.",
+   "uz": "To'rtinchi qism.",
+   "on": "shot overview"
+  },
+  {
+   "id": "i1",
+   "sec": "intro",
+   "v": "narrator",
+   "t": "You will hear a guide talking to a group of visitors at Riverside Park.",
+   "uz": "Siz Riverside bog'ida tashrif buyuruvchilar bilan gaplashayotgan gidni eshitasiz."
+  },
+  {
+   "id": "i2",
+   "sec": "intro",
+   "v": "narrator",
+   "t": "Look at the map. Find the main entrance, the fountain and the river.",
+   "uz": "Xaritaga qarang: asosiy kirish, favvora va daryoni toping.",
+   "c": [
+    [
+     "main entrance",
+     "shot entrance; tag entrance"
+    ],
+    [
+     "fountain",
+     "shot fountain; tag fountain"
+    ],
+    [
+     "river",
+     "shot river; tag river"
+    ]
+   ]
+  },
+  {
+   "id": "i3",
+   "sec": "intro",
+   "v": "narrator",
+   "t": "For questions nineteen to twenty-three, label the map with the correct letter, A to H.",
+   "uz": "19–23 savollar uchun xaritadagi to'g'ri harfni (A–H) tanlang.",
+   "c": [
+    [
+     "questions",
+     "panel"
+    ],
+    [
+     "label",
+     "shot overview"
+    ],
+    [
+     "letter",
+     "pins"
+    ]
+   ]
+  },
+  {
+   "id": "i4",
+   "sec": "intro",
+   "v": "narrator",
+   "t": "There are three letters that you do not need.",
+   "uz": "Uchta harf ortiqcha — ular chalg'itish uchun qo'yilgan."
+  },
+  {
+   "id": "i5",
+   "sec": "intro",
+   "v": "narrator",
+   "t": "Listen carefully for direction words, such as north, south, on your left and on your right.",
+   "uz": "Yo'nalish so'zlariga quloq soling: north — shimol, south — janub, on your left — chap tomoningizda, on your right — o'ng tomoningizda.",
+   "c": [
+    [
+     "direction",
+     "compass"
+    ]
+   ]
+  },
+  {
+   "id": "i6",
+   "sec": "intro",
+   "v": "narrator",
+   "t": "You now have thirty seconds to look at the map.",
+   "uz": "Endi xaritani ko'rib chiqish uchun 30 soniya vaqtingiz bor.",
+   "on": "shot entrance"
+  },
+  {
+   "id": "m0",
+   "sec": "main",
+   "v": "guide",
+   "t": "Good morning, everyone, and welcome to Riverside Park.",
+   "uz": "Hammaga xayrli tong, Riverside bog'iga xush kelibsiz.",
+   "on": "shot overview"
+  },
+  {
+   "id": "m1",
+   "sec": "main",
+   "v": "guide",
+   "t": "My name's Sarah, and I'll be showing you around today.",
+   "uz": "Ismim Sara, bugun sizlarga bog'ni ko'rsataman."
+  },
+  {
+   "id": "m2",
+   "sec": "main",
+   "v": "guide",
+   "t": "Right now we're standing at the main entrance, on the west side of the park, and the visitor centre is just to the north of us.",
+   "uz": "Biz bog'ning g'arbiy tomonidagi asosiy kirishdamiz. Tashrif markazi bizdan shimolda.",
+   "c": [
+    [
+     "main entrance",
+     "shot entrance; tag here"
+    ],
+    [
+     "west side",
+     "compass"
+    ],
+    [
+     "visitor centre",
+     "shot visitor; tag visitor"
+    ]
+   ]
+  },
+  {
+   "id": "m3",
+   "sec": "main",
+   "v": "guide",
+   "t": "Let me tell you where to find a few places.",
+   "uz": "Bir nechta joyni qayerdan topishni aytib beraman.",
+   "on": "shot overview"
+  },
+  {
+   "id": "m4",
+   "sec": "main",
+   "v": "guide",
+   "t": "First, if you've got young children with you, you'll want the playground.",
+   "uz": "Birinchisi — bolalar maydonchasi (19-savol). Endi uning joyi aytiladi.",
+   "c": [
+    [
+     "playground",
+     "focus 19"
+    ]
+   ]
+  },
+  {
+   "id": "m5",
+   "sec": "main",
+   "v": "guide",
+   "t": "Follow the main path east towards the fountain. About halfway along, you'll see the playground on your left, on the north side of the path.",
+   "uz": "Asosiy yo'l bo'ylab sharqqa, favvora tomon yuring. Yo'lning yarmida maydoncha chap tomonda, ya'ni yo'lning shimolida.",
+   "c": [
+    [
+     "main path",
+     "route main"
+    ],
+    [
+     "halfway",
+     "tag half"
+    ],
+    [
+     "on your left",
+     "shot half; g:pulse A"
+    ],
+    [
+     "north side",
+     "g:shot A; g:reveal 19"
+    ]
+   ]
+  },
+  {
+   "id": "m6",
+   "sec": "main",
+   "v": "guide",
+   "t": "If you need a break, the café is right next to the fountain, in the middle of the park.",
+   "uz": "Dam olmoqchi bo'lsangiz, kafe bog' o'rtasidagi favvoraning yonida (20-savol).",
+   "c": [
+    [
+     "café",
+     "focus 20"
+    ],
+    [
+     "fountain",
+     "shot fountain"
+    ]
+   ]
+  },
+  {
+   "id": "m7",
+   "sec": "main",
+   "v": "guide",
+   "t": "Now, people often go to the building to the north-east of the fountain, but that's actually the staff office.",
+   "uz": "Odamlar ko'pincha favvoradan shimoli-sharqdagi binoga borishadi, lekin u — xodimlar ofisi.",
+   "c": [
+    [
+     "north-east",
+     "g:shot D; g:pulse D"
+    ],
+    [
+     "staff office",
+     "g:cross D staff"
+    ]
+   ]
+  },
+  {
+   "id": "m8",
+   "sec": "main",
+   "v": "guide",
+   "t": "The café is the one to the south-east, looking out over the river.",
+   "uz": "Kafe — janubi-sharqdagi, daryoga qaragan bino.",
+   "c": [
+    [
+     "south-east",
+     "g:shot C; g:pulse C"
+    ],
+    [
+     "river",
+     "g:reveal 20"
+    ]
+   ]
+  },
+  {
+   "id": "m9",
+   "sec": "main",
+   "v": "guide",
+   "t": "The toilets are easy to find.",
+   "uz": "Hojatxonani topish oson (21-savol).",
+   "c": [
+    [
+     "toilets",
+     "focus 21"
+    ]
+   ]
+  },
+  {
+   "id": "m10",
+   "sec": "main",
+   "v": "guide",
+   "t": "Take the path that goes north from the fountain, walk right to the end, and they're on your left.",
+   "uz": "Favvoradan shimolga ketgan yo'lni oling, oxirigacha yuring — hojatxona chap tomoningizda.",
+   "c": [
+    [
+     "north from",
+     "route north"
+    ],
+    [
+     "the end",
+     "shot north"
+    ],
+    [
+     "they're",
+     "g:shot E; g:pulse E"
+    ],
+    [
+     "on your left",
+     "g:reveal 21"
+    ]
+   ]
+  },
+  {
+   "id": "m11",
+   "sec": "main",
+   "v": "guide",
+   "t": "Lots of visitors enjoy a trip on the water, so you might want to visit boat hire.",
+   "uz": "Ko'pchilik suvda sayr qilishni yoqtiradi, shuning uchun qayiq ijarasiga borishingiz mumkin (22-savol).",
+   "c": [
+    [
+     "water",
+     "shot river"
+    ],
+    [
+     "boat hire",
+     "focus 22"
+    ]
+   ]
+  },
+  {
+   "id": "m12",
+   "sec": "main",
+   "v": "guide",
+   "t": "From the café, walk east along the river bank, and you'll find it beside the little wooden jetty.",
+   "uz": "Kafedan daryo qirg'og'i bo'ylab sharqqa yuring — u kichik yog'och iskala yonida.",
+   "c": [
+    [
+     "east along",
+     "route river"
+    ],
+    [
+     "jetty",
+     "tag jetty; g:shot G; g:reveal 22"
+    ]
+   ]
+  },
+  {
+   "id": "m13",
+   "sec": "main",
+   "v": "guide",
+   "t": "Finally, for bird lovers, there's a bird-watching hide.",
+   "uz": "Va nihoyat, qushlarni sevuvchilar uchun kuzatish joyi bor (23-savol).",
+   "c": [
+    [
+     "bird-watching",
+     "focus 23"
+    ]
+   ]
+  },
+  {
+   "id": "m14",
+   "sec": "main",
+   "v": "guide",
+   "t": "It's tucked away among the reeds in the south-western corner, where the river bends, so it's actually just south of where we're standing now.",
+   "uz": "U janubi-g'arbiy burchakda, daryo burilgan joyda, qamishlar orasida — ya'ni hozir turgan joyimizdan biroz janubda.",
+   "c": [
+    [
+     "reeds",
+     "tag reeds"
+    ],
+    [
+     "south-western",
+     "shot sw"
+    ],
+    [
+     "river bends",
+     "route hide"
+    ],
+    [
+     "standing now",
+     "g:shot H; g:reveal 23"
+    ]
+   ]
+  },
+  {
+   "id": "m15",
+   "sec": "main",
+   "v": "guide",
+   "t": "Right, that's everything. Enjoy your day in the park!",
+   "uz": "Mana, hammasi shu. Bog'da yaxshi dam oling!",
+   "on": "shot overview"
+  }
+ ],
+ "order": 1,
+ "type": "Bog'"
 }
