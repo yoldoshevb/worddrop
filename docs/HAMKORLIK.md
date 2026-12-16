@@ -766,3 +766,12 @@ Egasining talablari: hammasi 100% LaTeX bo'lsin, joy keng va tartibli bo'lsin, i
 - Sinov: `scripts/qa/mlmap.py` (+ `_t_mlmap.html`) — uch rejim, 1440 va 390 px, tungi mavzu; JS xatosi yo'q. Haqiqiy telefonda ovoz bilan sinash egasida qoldi.
 - O'rnatish eslatmasi (Python 3.13): `spacy` manbadan yig'ilmaydi — `pip install --only-binary=:all: spacy`, so'ng `pip install --no-deps kokoro misaki` (to'liq tartib `tools/mlmap_audio.py` boshida).
 
+## 2026-12-16 — Xarita mashqi v2: imtihondagidek 2D xarita, javob tugmalari, topshirgach 3D tushuntirish (egasi: «xaritani birinchi imtihondagidek sifatli qilib, 2D uslubda, keyin esa javoblar kiritilgach … 3D holatida ko'rinarli va kattaroq … tushuntirilsin»; «variantlarni kiritib bo'lmaydigan qilib qo'yibsiz»)
+- Xato: v1 da standart rejim «Tushuntirish» edi va unda javob kiritilmasdi; savol kartalaridagi «—» maydoni bosilganda hech narsa bo'lmasdi; javobni faqat 3D dagi kichik harfga bosib yoki klaviaturada kiritish mumkin edi. QA ham faqat klaviaturada sinagan — shuning uchun o'tkazib yuborilgan.
+- `mlmap.v1.js` → `mlmap.v2.js`, `ml.v106.js` → `ml.v107.js` (kartadagi matn), `app.html` yangilandi.
+- Tinglash: imtihon varag'idagidek 2D SVG xarita (yo'llar, favvora, daryo, iskala, qamish, kompas, nomli joylar; harfli binolar turi oshkor qilinmaydi), kattalashtirish/surish. Har savol ostida A–H tugmalari (bitta harf — bitta savol, band harflar belgilanadi) + xaritadagi harfni bosish. Telefonda xarita harflari va yozuvlari kattalashadi.
+- Rejimlar: Mashq (pauza, 5 s orqaga, tezlik, «Matn» — so'zma-so'z yonadigan matn) va Imtihon sharoiti (ko'rsatma → 30 s, yozuv 2 marta, to'xtatilmaydi). 30 s / 2-marta xabari endi xaritani to'smaydi (ovoz panelida).
+- Topshirish: javobsiz savol bo'lsa ogohlantirish; natija oynasi (har savol ✓ yoki «D → C»), XP.
+- 3D tushuntirish (`Explain`): ekran to'liq 3D; tepada savollar (✓/✗), pastda katta karta: savol, «Siz / To'g'ri», kalit gaplar so'zma-so'z yonadi (+ o'zbekcha), kamera aytilgan joyga uchadi, yo'l chiziladi, tuzoq bino chizib tashlanadi, javob harfi kattalashib yashil bo'ladi, sabab kartasi ochiladi. Oldingi / ijro / qayta / «Avto» (keyingisiga o'zi o'tadi) / keyingi. «To'liq matn» oynasi: barcha gaplar, javob gaplari belgilangan, bosilsa eshittiriladi. Harflar 56 px, yorliqlar 14.5 px.
+- QA: `scripts/qa/mlmap.py` endi javoblarni sichqoncha/barmoq (touch) bilan kiritadi: tugmalar va xaritadagi harf; 1440 px, 390 px (touch), tungi mavzu — JS xatosi yo'q.
+

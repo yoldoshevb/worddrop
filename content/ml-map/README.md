@@ -43,4 +43,4 @@ Matn yoki xarita o'zgarsa, `v` ni oshiring (fayl nomi o'zgaradi, eski kesh xalaq
 | `cross <L>` | tuzoq: harf chizib tashlanadi, `staff` yorlig'i |
 | `compass`, `panel` | kompas yoki savollar paneli yonib o'chadi |
 
-Imtihon sharoitida faqat `pins` bajariladi (kamera qimirlamaydi, matn ko'rsatilmaydi).
+v2 (`mlmap.v2.js`) da tinglash 2D xaritada, buyruqlarsiz o'tadi. Buyruqlar faqat topshirgandan keyingi 3D tushuntirishda, har savolning `k` gaplari ijro etilganda bajariladi (`g:` ham). `reveal` aynan shu savol uchun bo'lsa — javob va `why` kartada ochiladi.
