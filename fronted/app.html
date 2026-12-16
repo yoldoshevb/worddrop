@@ -2755,11 +2755,19 @@ try{
 <script>
 /* v101: Multilevel imtihoni alohida faylda — faqat ochilganda yuklanadi */
 (function(){
-  const SRC='ml.v105c.js'; let p=null;
+  const SRC='ml.v106.js'; let p=null;
   function load(){ if(window.WDML) return Promise.resolve(); if(p) return p;
     p=new Promise((res,rej)=>{ const s=document.createElement('script'); s.src=SRC; s.async=true; s.onload=()=>res(); s.onerror=()=>{ p=null; rej(); }; document.head.appendChild(s); }); return p; }
   window.__wdOpenML=async function(){ try{ await load(); window.WDML.open(); }catch(e){ try{ showToast("Imtihon moduli yuklanmadi. Internetni tekshiring.",IC.info); }catch(_){} } };
   window.addEventListener('load',()=>{ if(location.hash==='#ml') setTimeout(()=>window.__wdOpenML(),1200); });
+})();
+/* Multilevel Listening Part 4 — 3D xarita mashqi (mlmap.v1.js), faqat ochilganda yuklanadi */
+(function(){
+  let p=null;
+  function load(){ if(window.WDMLMap) return Promise.resolve(); if(p) return p;
+    p=new Promise((res,rej)=>{ const s=document.createElement('script'); s.src='mlmap.v1.js'; s.async=true; s.onload=()=>res(); s.onerror=()=>{ p=null; rej(); }; document.head.appendChild(s); }); return p; }
+  window.__wdOpenMLMap=async function(o){ try{ await load(); window.WDMLMap.open(o||{}); }catch(e){ try{ showToast("Xarita mashqi yuklanmadi. Internetni tekshiring.",IC.info); }catch(_){} } };
+  window.addEventListener('load',()=>{ if(location.hash==='#mlmap') setTimeout(()=>window.__wdOpenMLMap(),1200); });
 })();
 /* v116: SAT tayyorgarlik — alohida fayl, faqat ochilganda yuklanadi */
 (function(){

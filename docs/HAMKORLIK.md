@@ -753,3 +753,16 @@ Egasining talablari: hammasi 100% LaTeX bo'lsin, joy keng va tartibli bo'lsin, i
 - Sabab (taxmin, Xiaomi'da sinab ko'rilmagan): tokcha shishasining rangi CSS `color-mix()` bilan yozilgan edi. Eskiroq Chromium asosidagi brauzerlar (ayrim MIUI/HyperOS brauzeri va WebView'lar) uni tanimaydi va butun `background` qatorini tashlab yuboradi, natijada faqat `backdrop-filter` xiraligi qoladi.
 - Tuzatish: har toifa uchun shisha rangi (`--ga`), chet chizig'i (`--gb`) va soyasi (`--gs`) endi JSda tayyor `rgba`/`rgb` qilib hisoblanadi (`jGv`), `.lj-glass` `color-mix()`siz ishlaydi. Boblar sahifasi va savollardagi qolgan `color-mix()` ranglari uchun `@supports not (color:color-mix(...))` zaxira ranglari qo'shildi.
 - Zamonaviy brauzerlarda ko'rinish o'zgarmaydi.
+
+## 2026-12-16 — Multilevel Listening Part 4: 3D xarita mashqi (egasi: «biroz professionalroq va tizimli qilib, WordDrop tizimiga qo'shing, ovozni o'zingiz kokoro orqali qiling»)
+- Yangi modul `fronted/mlmap.v1.js` (`window.WDMLMap`), faqat ochilganda yuklanadi: `app.html` → `window.__wdOpenMLMap()`, `#mlmap` havolasi. 3D — `app.html` importmap'idagi three@0.160 va OrbitControls.
+- Kirish: Multilevel lobbisidagi «Part 4 · Xarita mashqi (3D)» kartasi. `ml.v105c.js` → `ml.v106.js` (`app.html` yangilandi): karta qo'shildi; `onPop` endi `#ml` ga qaytishda va xarita mashqi ochiq turganda lobbini yopmaydi. Mashq hammaga bepul (hisobsiz ham).
+- Uch rejim: **Tushuntirish** (kamera aytilgan joyga uchadi, yo'l chiziladi, javob «kalit ibora + o'zbekcha izoh» bilan ochiladi, tuzoq bino chizib tashlanadi), **Mashq** (kamera gid yo'lidan yuradi, javobni o'quvchi belgilaydi, pauza/qayta eshitish/tezlik), **Imtihon sharoiti** (ko'rsatma → 30 s xaritaga qarash → yozuv 2 marta, to'xtatib bo'lmaydi, matnsiz, xarita tepadan).
+- Ovoz: `tools/mlmap_audio.py` — Kokoro-82M (hexgrad, PyTorch) har token uchun `start_ts/end_ts` beradi; har so'zning aniq vaqti JSON'ga yoziladi. Matndagi so'z yonishi va kamera buyruqlari audio vaqtiga bog'langan (taxmin emas). Ovozlar: ko'rsatma `bm_george`, gid `bf_emma`, tezlik 0.94, `loudnorm -17 LUFS`, 64 kbit/s.
+- Ma'lumot tizimi: manba `content/ml-map/<id>.json` (format va buyruqlar — `content/ml-map/README.md`) → `fronted/ml-map/<id>.v<N>.json` + `.mp3` + `index.v1.json` (ro'yxat). Yangi mashq qo'shish = bitta JSON + bitta buyruq. Birinchi mashq: «Riverside Park» (B1–B2, 1:47, savollar 19–23, 3 ta ortiqcha harf, «staff office» tuzog'i).
+- Audio blob qilib to'liq yuklanadi — istalgan joyga aniq o'tish (Range'siz serverda ham) va sekin internetda uzilishsiz ijro.
+- Natija: ball, har savol uchun kalit ibora, xato sababi, «Shu qismni qayta eshitish» (kamera javob joyiga uchadi, faqat o'sha gaplar ijro etiladi). `localStorage: wd_mlmap_v1` — eng yaxshi natija; XP (`addXP`) har rejimda kuniga bir marta: to'g'ri javob × 4 (imtihon × 6).
+- `_headers`: `ml-map/index.v1.json` — no-cache, `ml-map/*.json` — 1 yil (nomida versiya).
+- Sinov: `scripts/qa/mlmap.py` (+ `_t_mlmap.html`) — uch rejim, 1440 va 390 px, tungi mavzu; JS xatosi yo'q. Haqiqiy telefonda ovoz bilan sinash egasida qoldi.
+- O'rnatish eslatmasi (Python 3.13): `spacy` manbadan yig'ilmaydi — `pip install --only-binary=:all: spacy`, so'ng `pip install --no-deps kokoro misaki` (to'liq tartib `tools/mlmap_audio.py` boshida).
+

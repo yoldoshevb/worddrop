@@ -1,0 +1,14 @@
+{
+ "tests": [
+  {
+   "id": "riverside-park",
+   "v": 1,
+   "title": "Riverside Park",
+   "uz": "Riverside bog'i",
+   "level": "B1–B2",
+   "qs": "19–23",
+   "dur": 106.64,
+   "file": "ml-map/riverside-park.v1.json"
+  }
+ ]
+}

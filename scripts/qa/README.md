@@ -11,6 +11,7 @@ Natija rasmlari `/tmp/` ga yoziladi.
 | `czai.py` | Chizma + Mentor UI (sat-api soxta): «Matndan chizma», «Chizmadan masala», AI'ga ketadigan chizma tavsifi | 8790 |
 | `czfig.py` | Chizma: AI «fig» javobi (konus), «Shakllar» menyusi (kub), tablar, «Chizmadan masala» tavsifi; har holatda audit o'lchovlari | 8790 |
 | `czedit.py` | Chizma: tanlash, surish, kattalashtirish (qayta qurish), orqaga/qaytarish, yozuv tahriri, Esc, Delete | 8790 |
+| `mlmap.py` | Part 4 xarita mashqi: Tushuntirish (ko'rsatma, yo'l, javob ochilishi, tuzoq), Mashq (javob, tekshirish, qayta eshitish, XP), Imtihon (tepadan xarita, 30 s oynasi); 1440/390 px, tungi mavzu. `CHROME=…`, CDN yopiq bo'lsa `THREE_DIR=…` | `fronted/` → 8765, `_t_mlmap.html` ni `fronted/` ga nusxalang |
 | `e2e3.py` | WordDrop SAT (Math darsi, qoralama: shakl tanish, kalkulyator) | `fronted/` → 8765, `_t_sat.html` ni `fronted/` ga nusxalang |
 
 Ishga tushirish:
