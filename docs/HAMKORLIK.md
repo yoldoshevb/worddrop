@@ -800,3 +800,11 @@ Egasining talablari: hammasi 100% LaTeX bo'lsin, joy keng va tartibli bo'lsin, i
 - Amaliyot: «Chap yoki o'ng?» va «Ko'rsatma bo'yicha yuring» xaritalari xarita uslubida qayta chizildi (tomlar, soyalar, daraxtlar, suv, yo'l chekkalari).
 - Xato tuzatildi: batafsil oyna `body` ga qo'shilgani uchun `--mb` o'zgaruvchisi yo'q edi va «Keyingi ›» tugmasi ko'rinmasdi (oq fonda oq yozuv). Endi `.mg-sheet` o'z ranglarini belgilaydi.
 - QA: `scripts/qa/mlmap.py guide` (1440 va 390 px, touch) — JS xatosi yo'q (faqat favicon 404).
+
+## 2026-12-17 — Map labelling darsligi v3: izometrik 3D illyustratsiyalar (egasi: «haliyam ko'pchiligining sifati haqiqiy illustrationlar kabi aniq emas. 4/10»)
+- `mlguide.v2.js` → `mlguide.v3.js`, yuklovchi `mlmap.v5.js` → `mlmap.v6.js`, `app.html` yangilandi.
+- Ikonka dvigateli: sahna funksiyalari avvalgidek 48×48 tepadan-ko'rinish koordinatalarida yoziladi; ISO rejimida yer qatlami (yo'l, suv, strelka, so'qmoq) matritsa bilan izometrik plitaga yotqiziladi, binolar/daraxtlar/odam/yozuvlar esa 3D obyekt sifatida chuqurlik bo'yicha chiziladi (`ISO` ro'yxati, `objDraw`). Plita — o't qatlami, tuproq yon tomonlari, soya.
+- 3D obyektlar: bino (`objBox`: devorlar, derazalar, eshik, hip/gable/tekis tom, soyabon, peshlavha yozuvi devor tekisligida, g'isht/taxta/qatlam/ramka teksturasi, minora tishlari), nishon bino (ko'k + yerdagi halqa + suzib turgan belgi), silindr/konus (mayoq, favvora, bandstand, ustunlar, pichan), tepalik, chodir, qayiq, mashina, skameyka, stol, soyabon, chiroq, ustun, odam.
+- Tekis (oldidan ko'rinish) ikonkalarning hammasi izometrik sahna bilan almashtirildi (`J`): kirish/chiqish, darvoza, qabulxona, kassa, ma'lumot, sovg'alar, kafe, WC, tibbiy xona, favvora, haykal, skameyka, o'yin maydonchasi, piknik, bandstand, issiqxona, mayoq, minora, zal, galereya, kutubxona, muzey, otxona, ombor, chodirlar, to'siq, devor, svetofor, avtoturargoh, avtobus bekati, ko'prik, yer osti o'tish, piyodalar ko'prigi, pullik yo'l, cho'ntak to'xtash joyi, tepalik, jarlik, plyaj, qushxona, kuzatish maydonchasi, port, iskala, bog', dala, tor ko'cha, «overlooking», «go up», «head towards».
+- Tekis qolganlar: kompas, hudud kvadratlari va 5 ta tuzoq sxemasi (abstrakt tushunchalar).
+- QA: `/tmp` dagi ikonka varaqlari (144 ta) ko'rib chiqildi; `scripts/qa/mlmap.py guide` — JS xatosi yo'q (faqat favicon 404).
