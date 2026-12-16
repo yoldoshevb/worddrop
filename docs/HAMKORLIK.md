@@ -791,3 +791,12 @@ Egasining talablari: hammasi 100% LaTeX bo'lsin, joy keng va tartibli bo'lsin, i
 - Harfli binolar hammasi bir xil neytral tomda (turi oshkor qilinmaydi), kichik joylar ham kamida 46×38 — harf doirasi bino ichida turadi. Nomli binolarga turli tom ranglari.
 - Filtr ishlatilmagan (soya — siljitilgan shaffof nusxa), telefonda surish/kattalashtirish silliq qoladi. Har chizilgan SVG o'z `id` prefiksiga ega (lobbidagi 10 ta ko'rinish to'qnashmaydi).
 - QA: `scripts/qa/mlmap.py pc ph dk` — JS xatosi yo'q; 10 xaritaning 2D rasmlari ko'rib chiqildi.
+
+## 2026-12-17 — Map labelling darsligi v2: ko'rinish va kontrast (egasi: «darslik o'sha turibdi, sifatsiz, ko'rinishlar aniq emas, rang kontrastlari to'g'ri emas»)
+- `mlguide.v1.js` → `mlguide.v2.js`; uni yuklovchi `mlmap.v4.js` → `mlmap.v5.js` (faqat yuklash manzili o'zgardi; JS fayllar `immutable` keshda, shuning uchun nom almashtirildi). `app.html` yangilandi.
+- Ikonkalar (134 ibora + 10 tuzoq) yangi xarita uslubida: har ikonkaning o'z foni (sahnalar — o't rangidagi yer, buyumlar — qog'oz); binolar tom ko'rinishida (ko'k tom + yorug' hoshiya = javob, kulrang tom = mo'ljal); yo'llar to'q chekkali; strelka to'q sariq, oq hoshiyali; «siz turgan joy» belgisi; daraxt va suv kontrastliroq. Kompas yangidan (tanlangan yo'nalish ko'k), hudud kvadratlari aniqroq. «reception» ikonkasi qayta chizildi.
+- Kartochkalar: ikonka 56 px → kartochka eni (≈132 px); «ko'rilgan» belgisi ✓; daraja yorlig'i rasm ustida. Batafsil oynada 260 px, testda 200 px, ovozli variantlarda 84 px.
+- «Joylashuv» va «Yo'l ko'rsatish» bo'limlarida ranglar izohi (ko'k bino — javob, kulrang — mo'ljal, strelka, siz turgan joy).
+- Amaliyot: «Chap yoki o'ng?» va «Ko'rsatma bo'yicha yuring» xaritalari xarita uslubida qayta chizildi (tomlar, soyalar, daraxtlar, suv, yo'l chekkalari).
+- Xato tuzatildi: batafsil oyna `body` ga qo'shilgani uchun `--mb` o'zgaruvchisi yo'q edi va «Keyingi ›» tugmasi ko'rinmasdi (oq fonda oq yozuv). Endi `.mg-sheet` o'z ranglarini belgilaydi.
+- QA: `scripts/qa/mlmap.py guide` (1440 va 390 px, touch) — JS xatosi yo'q (faqat favicon 404).

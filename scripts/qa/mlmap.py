@@ -1,4 +1,4 @@
-"""Part 4 xarita mashqlari (mlmap.v4.js) va darslik (mlguide.v1.js): 2D tinglash → topshirish → 3D tushuntirish.
+"""Part 4 xarita mashqlari (mlmap.v5.js) va darslik (mlguide.v2.js): 2D tinglash → topshirish → 3D tushuntirish.
 Javoblar SICHQONCHA/BARMOQ bilan kiritiladi (A–H tugmalari va xaritadagi harflar) — klaviatura bilan emas.
 Ishga tushirish (argumentlar: pc ph dk guide all — all = 10 ta xaritaning 2D/3D rasmlari):
   cp scripts/qa/_t_mlmap.html fronted/ && (cd fronted && python3 -m http.server 8765 &) && python3 scripts/qa/mlmap.py [pc ph dk]
