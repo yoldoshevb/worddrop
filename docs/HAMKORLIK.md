@@ -817,3 +817,14 @@ Egasining talablari: hammasi 100% LaTeX bo'lsin, joy keng va tartibli bo'lsin, i
 - Darslik: strategiya (6 qadam + misollar), parafraza 30 (matn ovozdan keyin ochiladi), his-tuyg'u 28 (sinonimlar, atama + misol ovozi), signal so'zlar 16, tuzoq turlari 8 (misol ovozi bilan), parafraza testi 10 savol. Tuzoq mashqlari: 24 klip, «Mos keladi» / «Tuzoq», tuzoq turi va sababi, oxirida xatolar ro'yxati.
 - Ovoz: `tools/mlsp_audio.py` (Kokoro, `mlmap_audio` funksiyalari), to'plamlar ~2 daqiqa, darslik sprite 134 klip (~7 daqiqa). `_headers`: `ml-sp/index.v1.json` no-cache, qolgan json immutable. `.gitignore`: `!fronted/ml-sp/*.mp3`.
 - QA: `scripts/qa/mlsp.py pc ph dk` — lobbi, mashq (sichqoncha va touch), natija, imtihon boshlanishi, darslik bo'limlari, test, 24 ta tuzoq mashqi — JS xatosi yo'q. Ovozlar quloq bilan tinglanmagan.
+
+## 2026-12-17 — Yangi asar: Osamu Dazai, «No Longer Human» / «Inson sifatida yaroqsiz» (to'liq matn) (egasi: «Kitob qoʻshish kerak, No Longer Human», keyin «Toʻliq tarjima»)
+- `content/adabiyot/dazai-no-longer-human.json` qo'shildi:
+  - to'liq matn (`edition: full`), daraja B2–C1; Dazai 1948-yilda vafot etgan, yaponcha asl matn («人間失格») jamoat mulki;
+  - Donald Kin va boshqa inglizcha tarjimalar mualliflik huquqi bilan himoyalangan va ishlatilmagan. Inglizcha matn — WordDrop'ning yaponcha asl nusxadan yangi tarjimasi, o'zbekcha parallel tarjima ham WordDrop'niki;
+  - yaponcha manba: Aozora Bunko matni (asos: Shinchō bunko, 1952), GitHub'dagi `aozorahack/aozorabunko_text` arxividan (`cards/000035/files/301_ruby_5915`); ruby izohlari olib tashlangan;
+  - kitob tuzilishi saqlangan: `part` = «Preface», «The First Notebook», «The Second Notebook», «The Third Notebook», «Afterword». 10 bob (Uchinchi daftar 4 bobga bo'lingan), 761 xatboshi, taxminan 33 400 so'z EN + to'liq UZ; matn qisqartirilmagan. Yaponcha so'z o'yinlari (tora/kome, tsumi/mitsu, Henomotin) qavs ichida izohlangan; she'r satrlari « / » bilan bir xatboshida;
+  - har bobda 8 ta lug'at so'zi, 3 ta savol (faqat syujet, mavzu va til haqida), qisqacha mazmun va izoh; meta: tavsif, muallif, nashr izohi, manba, 8 qahramon, 5 mavzu, ogohlantirish (tushkunlik, ichkilik va giyohvandlik, zo'ravonlik, o'z joniga qasd qilishga urinishlar).
+- Muqova: WordDrop'ning o'z dizayni (so'zboshidagi uchta suratga ishora: uchta fotosurat, kulgan, sun'iy jilmaygan va bo'sh yuz). Egasi yuborgan nashr muqovasi ishlatilmadi. `fronted/lit-covers/dazai-no-longer-human.v1.jpg` / `.webp`, 600×799.
+- 1-bob bepul, `sort` = 17. Janr: «Roman», «Klassika» → javonda «Klassik nasr» (`catOf`), `cover.accent` mato rangi. `lit.v125.js` o'zgarmadi.
+- `lit-sync` orqali bazaga yoziladi.
