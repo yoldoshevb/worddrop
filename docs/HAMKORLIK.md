@@ -840,3 +840,8 @@ Egasining talablari: hammasi 100% LaTeX bo'lsin, joy keng va tartibli bo'lsin, i
 - Sabab: `stopAllUnits()` ovozlarni Promise orqali (mikrotopshiriqda) to'xtatardi — `sayC` yangi klipni boshlagandan keyin shu to'xtatish ishlab, ijroni darhol uzib qo'yardi (`AbortError`). Endi to'xtatish sinxron (`S.uready`).
 - Qo'shimcha: dars boshlanishidan oldin unga kerakli bo'lim ovozlari yuklanib, tayyor bo'lishi kutiladi («Ovoz yuklanmoqda…»), shuning uchun ▶ bosilganda ijro darhol, foydalanuvchi bosishi ichida boshlanadi (telefon brauzerlari uchun muhim); avto-ijro `setTimeout` siz; brauzer bloklasa — «▶ ni bosing» xabari.
 - `mlsp.v2.js` → `mlsp.v3.js` (immutable kesh), `app.html` yangilandi. QA: `--autoplay-policy=document-user-activation-required` bilan `HTMLMediaElement.play` natijalari tekshirildi (ok); `scripts/qa/mlsp_course.py pc`, `scripts/qa/mlsp.py pc` — xato yo'q.
+
+## 2026-12-17 — Dizayn xatolari: Part 3 kurs kartasi va bosh sahifadagi SAT kartasi (egasi skrinshot bilan: «mana bu ikkita dizayn jihatdan bugni tuzating»)
+- Part 3 lobbisi: «Part 3 kursi» kartasida matn ko'rinmasdi — `.spz button{color:inherit}` `.sp-mc` rangini bosib, qora fonda qora matn qilgan. Endi `.spz .sp-mc` aniq ranglar bilan (to'q ko'k gradient, oq matn, oq ikonka). `mlsp.v3.js` → `mlsp.v4.js`.
+- Bosh sahifa: SAT kartasi (`.ielts-banner.sat-banner`) SAT bo'limi bir marta ochilgandan keyin to'q ko'k gradientga o'tib, matni o'qilmay qolardi — `sat.v8.js` ichidagi global `.sat-banner` CSS'i bosh sahifadagi shu nomli klassga ham tegardi. `sat.v9.js`: bu qoidalar `.satx .sat-banner` ga cheklandi (style id `satCss9`). `app.html` yangilandi.
+- Tekshiruv: SAT ochilib-yopilgandan keyin bosh sahifa kartalari, Part 3 lobbisi (390 px) skrinshotlari.
