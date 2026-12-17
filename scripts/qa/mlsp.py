@@ -46,20 +46,9 @@ async def run(w, h, tag, dark=False, touch=False):
         await pg.wait_for_selector('#stBan'); await pg.wait_for_timeout(2500)
         await pg.screenshot(path=f'/tmp/sp_{tag}_exam.png')
         await pg.evaluate("history.length"); await tap(pg, '[data-back]', touch); await pg.wait_for_timeout(500)
-        # darslik
-        await tap(pg, '#spGuide', touch); await pg.wait_for_selector('.gd-step', timeout=40000); await pg.wait_for_timeout(300)
-        await pg.screenshot(path=f'/tmp/sp_{tag}_g_how.png', full_page=True)
-        for t in ['para', 'feel', 'signal', 'trap']:
-            await tap(pg, f'.gd-tab[data-tab="{t}"]', touch); await pg.wait_for_timeout(400)
-            if t == 'para': await tap(pg, '.pp-c [data-pp]', touch); await pg.wait_for_timeout(1200)
-            if t == 'trap': await tap(pg, '.tp-ex .pb', touch); await pg.wait_for_timeout(800)
-            await pg.screenshot(path=f'/tmp/sp_{tag}_g_{t}.png')
-        await tap(pg, '.gd-tab[data-tab="quiz"]', touch); await pg.wait_for_selector('.qz-o')
-        for _ in range(10):
-            await tap(pg, '.qz-o', touch); await pg.wait_for_selector('#qzN'); await tap(pg, '#qzN', touch); await pg.wait_for_timeout(150)
-        await pg.screenshot(path=f'/tmp/sp_{tag}_g_quiz.png')
+        # kurs: scripts/qa/mlsp_course.py tekshiradi
         # tuzoq mashqlari
-        await tap(pg, '[data-back]', touch); await pg.wait_for_selector('#spDrill'); await tap(pg, '#spDrill', touch)
+        await pg.wait_for_selector('#spDrill'); await tap(pg, '#spDrill', touch)
         await pg.wait_for_selector('.qz-b'); await pg.wait_for_timeout(2500)
         await tap(pg, '.qz-b.n', touch); await pg.wait_for_selector('#drN'); await pg.wait_for_timeout(200)
         await pg.screenshot(path=f'/tmp/sp_{tag}_drill.png')
