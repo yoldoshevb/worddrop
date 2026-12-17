@@ -849,3 +849,5 @@ Egasining talablari: hammasi 100% LaTeX bo'lsin, joy keng va tartibli bo'lsin, i
 ## 2026-12-17 — Part 3 lobbisi: «O'rganish» kartalari qayta chizildi (egasi: «Dizayni xunukda baribir» — «Satni emas»)
 - SAT kartasiga tegilmadi (boshlangan o'zgarish bekor qilindi).
 - `mlsp.v4.js` → `mlsp.v5.js`: «Part 3 kursi» — oq katta karta, chap chetida bosqich ranglari chizig'i, «KURS · 3 bosqich · 18 bo'lim · 79 dars», sarlavha, qisqa tavsif, o'ngda (telefonda tepada) «Asoslar → Ko'nikmalar → Mavzular» yo'l illyustratsiyasi; boshlangan bo'lsa progress chizig'i (x/79), takrorlash soni va «Davom etish», aks holda «Boshlash». «Tuzoq mashqlari» — ixcham karta, to'q sariq ikonka, strelka.
+
+- 2026-12-17 · Part 3 kursi bosh sahifasi: generic qismlar mazmunli qilindi (mlsp.v6.js) — «Keyingi dars» kartasi (aniq maqsad + darsdan eshitiladigan misol), nol statistikalar yashirildi, takrorlash faqat kerak bo'lganda, bo'lim kartalarida aniq mazmun, Asoslar uchun ma'noli ikonka.
