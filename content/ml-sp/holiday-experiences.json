@@ -1,0 +1,118 @@
+{
+ "id": "holiday-experiences",
+ "v": 1,
+ "order": 2,
+ "title": "A memorable holiday",
+ "title_uz": "Esda qolarli ta'til",
+ "topic": "a memorable holiday",
+ "speed": 0.95,
+ "narr": "bf_isabella",
+ "intro": "Part 3. You will hear four people talking about a memorable holiday. For questions 15 to 18, choose from the list A to F what each speaker says. Use each letter only once. There are two extra letters which you do not need to use. You now have thirty seconds to read the statements.",
+ "opts": [
+  "The weather spoiled part of the trip.",
+  "I found the local people extremely welcoming.",
+  "The accommodation was better than I had expected.",
+  "I would not go back to the same place.",
+  "I spent more money than I had planned.",
+  "Getting there was the most difficult part."
+ ],
+ "opts_uz": [
+  "Ob-havo safarning bir qismini buzdi.",
+  "Mahalliy aholi juda mehmondo'st ekan.",
+  "Turar joy kutganimdan yaxshiroq bo'ldi.",
+  "O'sha joyga qaytib bormayman.",
+  "Rejalashtirganimdan ko'proq pul sarfladim.",
+  "U yerga yetib borish eng qiyin qismi bo'ldi."
+ ],
+ "extra": {
+  "A": "A hech kimga mos emas: 1-speakerda yomg'ir bo'lgan, lekin «didn't bother us»; 4-speakerda dengiz sovuq, lekin safar ajoyib.",
+  "D": "D hech kimga mos emas: 1-speaker «I'd happily stay there again», 2-speaker «Would I go again? Definitely» deydi."
+ },
+ "speakers": [
+  {
+   "n": 1,
+   "v": "af_heart",
+   "t": "We booked the cheapest guesthouse we could find on the coast, and to be honest, I was expecting a tiny room with a broken shower. When we arrived, the owner showed us to a room with a balcony looking straight out to sea, and breakfast was included every morning. It rained on our last two days, but even that didn't bother us much. We just sat on the balcony and watched the storms roll in. I'd happily stay there again.",
+   "uz": "Sohildagi eng arzon mehmonxonani band qildik va rostini aytsam, siniq dushli kichkina xona kutayotgan edim. Yetib kelganimizda egasi bizni to'g'ridan-to'g'ri dengizga qaragan balkonli xonaga olib bordi, har kuni nonushta ham kiritilgan edi. Oxirgi ikki kun yomg'ir yog'di, lekin hatto bu ham bizni unchalik bezovta qilmadi. Shunchaki balkonda o'tirib, bo'ronni tomosha qildik. U yerda yana mamnuniyat bilan qolardim.",
+   "a": 2,
+   "key": [
+    "I was expecting a tiny room with a broken shower",
+    "a room with a balcony looking straight out to sea"
+   ],
+   "why": "Kutgani: «siniq dushli kichkina xona». Bo'lgani: «dengizga qaragan balkonli xona, nonushta bilan». Kutish < haqiqat → better than expected (C).",
+   "traps": [
+    {
+     "p": "It rained on our last two days, but even that didn't bother us much",
+     "o": 0,
+     "why": "Yomg'ir bo'lgan, lekin «bizni bezovta qilmadi» — demak, safarni buzmagan. A tuzoq."
+    },
+    {
+     "p": "I'd happily stay there again",
+     "o": 3,
+     "why": "«Yana mamnuniyat bilan qolardim» — D ning teskarisi."
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "v": "bm_fable",
+   "t": "Once we were actually in the mountains, everything was perfect: the hiking, the food, the views. But reaching the village was a real ordeal. Our first flight was cancelled, the replacement landed at a different airport, and then we had a six-hour bus ride on roads that made half the passengers feel sick. By the time we arrived, I'd almost forgotten why we'd come. Would I go again? Definitely. Though next time, I'll take the train.",
+   "uz": "Tog'larga yetib olganimizdan keyin hammasi a'lo edi: piyoda sayr, ovqat, manzaralar. Lekin qishloqqa yetib borish chinakam azob bo'ldi. Birinchi reysimiz bekor qilindi, o'rniga berilgani boshqa aeroportga qo'ndi, keyin yo'lovchilarning yarmini ko'ngli aynigan yo'llarda olti soat avtobusda yurdik. Yetib kelganimizda nega kelganimizni ham unutay degan edim. Yana borarmidim? Albatta. Faqat keyingi safar poyezdda boraman.",
+   "a": 5,
+   "key": [
+    "reaching the village was a real ordeal"
+   ],
+   "why": "«Reaching the village» = getting there, «a real ordeal» = juda qiyin. Qolgan hammasi «perfect» — demak, eng qiyini yo'l (F).",
+   "traps": [
+    {
+     "p": "Would I go again? Definitely.",
+     "o": 3,
+     "why": "O'zi savol berib, «Albatta» deb javob beradi — D ning teskarisi."
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "v": "bf_lily",
+   "t": "I'd saved for months and worked out a careful budget for my week in Rome. What I hadn't counted on was how irresistible everything would be: the little restaurants, the leather shops, the museum tickets I kept buying on impulse. By day four, I'd already gone through what I'd set aside for the whole week, and I had to borrow from my sister. The people were polite enough, though I didn't really get to know anyone.",
+   "uz": "Oylar davomida pul yig'ib, Rimdagi bir haftam uchun puxta byudjet tuzgan edim. Hisobga olmaganim — hamma narsa qanchalik qarshi tura olmaydigan darajada jozibali bo'lishi edi: kichik restoranlar, charm do'konlari, o'ylamay sotib olaverganim muzey chiptalari. To'rtinchi kunga kelib butun hafta uchun ajratganimni sarflab bo'lgan edim va singlimdan qarz olishga majbur bo'ldim. Odamlar yetarlicha xushmuomala edi, lekin hech kim bilan yaqindan tanishmadim.",
+   "a": 4,
+   "key": [
+    "By day four, I'd already gone through what I'd set aside for the whole week"
+   ],
+   "why": "«Butun hafta uchun ajratganimni 4-kunda sarflab bo'ldim» + «qarz oldim» = rejalashtirganidan ko'p sarflagan (E). «Budget», «set aside» — pul so'zlari.",
+   "traps": [
+    {
+     "p": "The people were polite enough, though I didn't really get to know anyone",
+     "o": 1,
+     "why": "«Yetarlicha xushmuomala», «hech kim bilan tanishmadim» — «extremely welcoming» emas. B tuzoq."
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "v": "bm_lewis",
+   "t": "I'll be honest, the hotel was nothing special, and the sea was too cold to swim in. What made the trip was the people. On our second day, we got lost looking for a bus stop, and an elderly man not only walked us there, but invited us to his family's home for dinner. After that, it seemed like everyone in the town knew us and would wave as we passed. I've travelled a lot, but I've never felt so at home anywhere.",
+   "uz": "Rostini aytsam, mehmonxona oddiy edi, dengiz esa cho'milish uchun juda sovuq edi. Safarni ajoyib qilgan narsa — odamlar. Ikkinchi kuni avtobus bekatini qidirib adashib qoldik, bir keksa kishi bizni u yerga kuzatib qo'yibgina qolmay, oilasinikiga kechki ovqatga taklif qildi. Shundan keyin go'yo shahardagi hamma bizni tanirdi va o'tganimizda qo'l silkitardi. Ko'p sayohat qilganman, lekin hech qayerda o'zimni bunchalik uydagidek his qilmaganman.",
+   "a": 1,
+   "key": [
+    "What made the trip was the people",
+    "invited us to his family's home for dinner",
+    "I've never felt so at home anywhere"
+   ],
+   "why": "«Safarni ajoyib qilgan narsa — odamlar», kechki ovqatga taklif, «o'zimni uydagidek his qildim» = local people extremely welcoming (B).",
+   "traps": [
+    {
+     "p": "the hotel was nothing special",
+     "o": 2,
+     "why": "Mehmonxona «oddiy» — kutganidan yaxshi emas. C tuzoq."
+    },
+    {
+     "p": "the sea was too cold to swim in",
+     "o": 0,
+     "why": "Dengiz sovuq — bu ob-havo safarni buzgani emas, u yerda ham baribir yaxshi o'tgan. A tuzoq."
+    }
+   ]
+  }
+ ]
+}

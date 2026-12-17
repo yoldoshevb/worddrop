@@ -47,6 +47,11 @@
   Cache-Control: no-cache, must-revalidate
 /ml-map/*.json
   Cache-Control: public, max-age=31536000, immutable
+# Part 3 speakerlar mashqi: ro'yxat har doim yangi, qolganlari versiyali
+/ml-sp/index.v1.json
+  Cache-Control: no-cache, must-revalidate
+/ml-sp/*.json
+  Cache-Control: public, max-age=31536000, immutable
 
 /manifest.json
   Cache-Control: no-cache, no-store, must-revalidate

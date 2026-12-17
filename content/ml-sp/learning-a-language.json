@@ -1,0 +1,113 @@
+{
+ "id": "learning-a-language",
+ "v": 1,
+ "order": 1,
+ "title": "Learning a new language",
+ "title_uz": "Yangi til o'rganish",
+ "topic": "learning a new language",
+ "speed": 0.95,
+ "narr": "bm_george",
+ "intro": "Part 3. You will hear four people talking about learning a new language. For questions 15 to 18, choose from the list A to F what each speaker says. Use each letter only once. There are two extra letters which you do not need to use. You now have thirty seconds to read the statements.",
+ "opts": [
+  "I was surprised by how quickly I made progress.",
+  "I regret not starting earlier.",
+  "I found a teacher's advice especially useful.",
+  "I started learning mainly for work reasons.",
+  "I nearly gave up at one point.",
+  "I prefer learning on my own to studying in a group."
+ ],
+ "opts_uz": [
+  "Qanchalik tez o'sganimdan hayron qoldim.",
+  "Ertaroq boshlamaganimdan afsusdaman.",
+  "O'qituvchining maslahati ayniqsa foydali bo'ldi.",
+  "Asosan ish sababli o'rgana boshladim.",
+  "Bir paytda tashlab yuborishimga oz qoldi.",
+  "Guruhda emas, mustaqil o'rganishni afzal ko'raman."
+ ],
+ "extra": {
+  "A": "A hech kimga mos emas: 1-speaker «oson» degan, 2-speaker «sekin» degan, 4-speaker «barqaror, ajoyib emas» degan — hammasi tuzoq.",
+  "D": "D hech kimga mos emas: 3-speaker ishni tilga oladi, lekin «it had nothing to do with my job» deb rad etadi."
+ },
+ "speakers": [
+  {
+   "n": 1,
+   "v": "bf_emma",
+   "t": "I started Spanish after a holiday in Valencia. Everyone told me it would be easy for an English speaker, and to be fair, the first few weeks were. But around month three the grammar turned into a nightmare, and honestly, I was ready to throw my textbooks in the bin and forget the whole thing. What kept me going was a friend who said, just do ten minutes a day. It sounds silly, but it worked, and now I'm reading novels.",
+   "uz": "Ispan tilini Valensiyadagi ta'tildan keyin boshladim. Hamma ingliz tilida gapiradigan odamga oson bo'ladi, dedi va rostini aytsam, birinchi haftalar oson ham bo'ldi. Lekin uchinchi oy atrofida grammatika dahshatga aylandi va ochig'i, darsliklarimni axlat qutisiga tashlab, hammasini unutishga tayyor edim. Meni davom ettirgan narsa — bir do'stimning «kuniga atigi o'n daqiqa qil» degan gapi bo'ldi. Kulgili eshitiladi, lekin ish berdi, hozir roman o'qiyapman.",
+   "a": 4,
+   "key": [
+    "I was ready to throw my textbooks in the bin and forget the whole thing"
+   ],
+   "why": "«Darsliklarni axlatga tashlab, hammasini unutishga tayyor edim» — bu «tashlab yuborishimga oz qoldi» (nearly gave up) degani. Gapdagi so'zlar aytilmaydi, ma'nosi parafraza qilinadi.",
+   "traps": [
+    {
+     "p": "Everyone told me it would be easy",
+     "o": 0,
+     "why": "«Oson bo'ladi» deyishgan — lekin u tez o'sganidan hayron qolmagan, aksincha 3-oyda qiynalgan. A emas."
+    },
+    {
+     "p": "a friend who said, just do ten minutes a day",
+     "o": 2,
+     "why": "Maslahat foydali bo'lgan, lekin uni o'qituvchi emas, DO'ST bergan. C da «teacher» deyilgan — tuzoq."
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "v": "am_michael",
+   "t": "I'd been studying Japanese for years with apps, and frankly my progress was painfully slow, certainly nothing like what the adverts promised. Then I joined an evening class, and the tutor there suggested something very simple: stop translating in your head and learn whole phrases instead. That single tip changed everything for me. I still use the apps now and then, but I owe most of what I can say to that one piece of guidance.",
+   "uz": "Yillar davomida yapon tilini ilovalar orqali o'rgandim va ochig'i, o'sishim juda sekin edi — reklamada va'da qilinganidek emas. Keyin kechki kursga yozildim va u yerdagi ustoz juda oddiy narsani maslahat berdi: boshingda tarjima qilishni to'xtat, uning o'rniga butun iboralarni o'rgan. O'sha bitta maslahat men uchun hammasini o'zgartirdi. Ilovalardan hali ham ba'zan foydalanaman, lekin bilganlarimning ko'pi o'sha bitta yo'l-yo'riq tufayli.",
+   "a": 2,
+   "key": [
+    "the tutor there suggested something very simple",
+    "That single tip changed everything for me"
+   ],
+   "why": "«Tutor» = teacher, «suggested / tip / piece of guidance» = advice, «changed everything» = especially useful. Bu C.",
+   "traps": [
+    {
+     "p": "my progress was painfully slow",
+     "o": 0,
+     "why": "O'sish «juda sekin» bo'lgan — tez emas. «Progress» so'zi A da ham bor, lekin ma'nosi teskari."
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "v": "bf_alice",
+   "t": "My company sends people to our office in Germany, so you might assume that's why I took up German. Actually, it had nothing to do with my job. My grandmother was from Hamburg, and I wanted to read her old letters. My only real complaint is with myself. If I'd begun when I was at school, when picking things up came naturally, I'd be fluent by now. Instead, I'm forty-five and still struggling with word endings.",
+   "uz": "Kompaniyam xodimlarni Germaniyadagi ofisimizga yuboradi, shuning uchun nemis tilini shu sabab o'rgangan deb o'ylashingiz mumkin. Aslida buning ishimga hech aloqasi yo'q. Buvim Gamburgdan edi va men uning eski xatlarini o'qimoqchi edim. Yagona haqiqiy e'tirozim — o'zimga. Agar maktabda, narsalarni oson o'zlashtirgan paytimda boshlaganimda, hozir erkin gapirardim. Buning o'rniga qirq besh yoshdaman va so'z qo'shimchalari bilan hali ham qiynalyapman.",
+   "a": 1,
+   "key": [
+    "If I'd begun when I was at school",
+    "I'd be fluent by now"
+   ],
+   "why": "«If I'd begun when I was at school…» — o'tgan zamon shart gapi = afsus. Ya'ni «ertaroq boshlaganimda edi» → regret not starting earlier (B).",
+   "traps": [
+    {
+     "p": "My company sends people to our office in Germany",
+     "o": 3,
+     "why": "Ish haqida gapiradi, lekin darhol «Actually, it had nothing to do with my job» deydi. D — klassik tuzoq: aytilib, keyin rad etiladi."
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "v": "bm_daniel",
+   "t": "A lot of my friends swear by conversation clubs, and I did try one for a couple of months. Everyone was very friendly, but I spent most of the time waiting for my turn to speak. These days I set my own pace. I watch Italian films with subtitles, keep a vocabulary notebook, and talk to myself while I'm cooking. I get far more out of that than sitting in a room with ten other learners. Progress has been steady rather than spectacular, which is fine by me.",
+   "uz": "Ko'p do'stlarim suhbat klublarini maqtashadi, men ham bir-ikki oy qatnab ko'rdim. Hamma juda samimiy edi, lekin vaqtimning ko'pi navbatim kelishini kutish bilan o'tdi. Hozir o'z sur'atimda o'rganaman: italyan filmlarini subtitr bilan ko'raman, so'z daftarcha tutaman, ovqat pishirayotib o'zim bilan gaplashaman. Bu menga o'n kishilik xonada o'tirishdan ancha ko'p foyda beradi. O'sish ajoyib emas, lekin barqaror — bu menga ma'qul.",
+   "a": 5,
+   "key": [
+    "These days I set my own pace",
+    "I get far more out of that than sitting in a room with ten other learners"
+   ],
+   "why": "«O'z sur'atimda», «o'n kishilik xonada o'tirishdan ko'ra ko'proq foyda» — guruhdan ko'ra mustaqil o'rganishni afzal ko'radi (F).",
+   "traps": [
+    {
+     "p": "Progress has been steady rather than spectacular",
+     "o": 0,
+     "why": "«Ajoyib emas, barqaror» — demak, tez o'sishdan hayron qolmagan. A emas."
+    }
+   ]
+  }
+ ]
+}

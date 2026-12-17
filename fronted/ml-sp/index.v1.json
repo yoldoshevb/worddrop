@@ -1,0 +1,49 @@
+{
+ "tests": [
+  {
+   "id": "learning-a-language",
+   "v": 1,
+   "order": 1,
+   "title": "Learning a new language",
+   "uz": "Yangi til o'rganish",
+   "dur": 126.17,
+   "file": "ml-sp/learning-a-language.v1.json"
+  },
+  {
+   "id": "holiday-experiences",
+   "v": 1,
+   "order": 2,
+   "title": "A memorable holiday",
+   "uz": "Esda qolarli ta'til",
+   "dur": 122.33,
+   "file": "ml-sp/holiday-experiences.v1.json"
+  },
+  {
+   "id": "working-from-home",
+   "v": 1,
+   "order": 3,
+   "title": "Working from home",
+   "uz": "Uydan ishlash",
+   "dur": 118.29,
+   "file": "ml-sp/working-from-home.v1.json"
+  },
+  {
+   "id": "taking-up-a-sport",
+   "v": 1,
+   "order": 4,
+   "title": "Taking up a new sport",
+   "uz": "Yangi sport bilan shug'ullanish",
+   "dur": 116.65,
+   "file": "ml-sp/taking-up-a-sport.v1.json"
+  },
+  {
+   "id": "moving-to-a-city",
+   "v": 1,
+   "order": 5,
+   "title": "Moving to a big city",
+   "uz": "Katta shaharga ko'chish",
+   "dur": 119.81,
+   "file": "ml-sp/moving-to-a-city.v1.json"
+  }
+ ]
+}

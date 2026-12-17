@@ -1,0 +1,125 @@
+{
+ "id": "taking-up-a-sport",
+ "v": 1,
+ "order": 4,
+ "title": "Taking up a new sport",
+ "title_uz": "Yangi sport bilan shug'ullanish",
+ "topic": "taking up a new sport",
+ "speed": 0.95,
+ "narr": "bf_isabella",
+ "intro": "Part 3. You will hear four people talking about taking up a new sport. For questions 15 to 18, choose from the list A to F what each speaker says. Use each letter only once. There are two extra letters which you do not need to use. You now have thirty seconds to read the statements.",
+ "opts": [
+  "I was persuaded by someone else to start.",
+  "I was disappointed with my results at first.",
+  "It has helped me cope with stress.",
+  "I enjoy the social side more than the sport itself.",
+  "An injury made me change sports.",
+  "The cost nearly stopped me from continuing."
+ ],
+ "opts_uz": [
+  "Boshlashga boshqa birov ko'ndirdi.",
+  "Avvaliga natijalarimdan hafsalam pir bo'ldi.",
+  "Stressni yengishimga yordam berdi.",
+  "Sportning o'zidan ko'ra muloqot tomoni ko'proq yoqadi.",
+  "Jarohat sabab sport turini o'zgartirdim.",
+  "Narxi tufayli davom ettirmasligimga oz qoldi."
+ ],
+ "extra": {
+  "A": "A hech kimga mos emas: 1-speakerni akasi qistagan, lekin «it was the knee that decided it»; 3-speaker o'zi yozilgan.",
+  "F": "F hech kimga mos emas: 2-speaker «I'd happily pay double», 4-speaker «worth every penny» deydi."
+ },
+ "speakers": [
+  {
+   "n": 1,
+   "v": "am_michael",
+   "t": "For fifteen years, football was my life. I played every single weekend. Then I damaged my knee badly in a tackle, and the doctor told me that if I kept twisting and turning on it, I'd end up needing an operation. So I took up swimming. My brother had been nagging me to try it for years, but really, it was the knee that decided it. Now I swim four mornings a week, and I can't imagine going back.",
+   "uz": "O'n besh yil futbol mening hayotim edi. Har dam olish kunida o'ynardim. Keyin to'qnashuvda tizzamni qattiq shikastladim va shifokor, agar tizzani burab-aylantirishda davom etsam, oxiri operatsiya kerak bo'lishini aytdi. Shuning uchun suzishni boshladim. Akam yillar davomida «sinab ko'r» deb qistardi, lekin aslida hal qilgan narsa tizzam bo'ldi. Hozir haftada to'rt ertalab suzaman va qaytishni tasavvur ham qila olmayman.",
+   "a": 4,
+   "key": [
+    "I damaged my knee badly in a tackle",
+    "So I took up swimming",
+    "it was the knee that decided it"
+   ],
+   "why": "Futbol → tizza jarohati → «So I took up swimming». Injury made me change sports (E).",
+   "traps": [
+    {
+     "p": "My brother had been nagging me to try it for years",
+     "o": 0,
+     "why": "Akasi qistagan, lekin «really, it was the knee that decided it» — hal qilgan narsa jarohat. A tuzoq."
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "v": "bf_lily",
+   "t": "I joined a cycling club last spring. Honestly, I'm not a great cyclist, and I'm usually the last one up the hills. But I don't mind at all, because what I really go for is the café stop halfway round, and the people. I've made more friends in that club than in ten years at my job. The membership fee is quite high, but I'd happily pay double.",
+   "uz": "O'tgan bahorda velosiped klubiga a'zo bo'ldim. Rostini aytsam, men zo'r velosipedchi emasman va odatda tepalikka eng oxirgi chiqaman. Lekin bu meni umuman bezovta qilmaydi, chunki asl borishimning sababi — yo'l o'rtasidagi kafeda to'xtash va odamlar. O'sha klubda ishxonamdagi o'n yildagidan ko'proq do'st orttirdim. A'zolik to'lovi ancha baland, lekin ikki baravarini ham mamnuniyat bilan to'lardim.",
+   "a": 3,
+   "key": [
+    "what I really go for is the café stop halfway round, and the people",
+    "I've made more friends in that club than in ten years at my job"
+   ],
+   "why": "Velosipedda yaxshi emas, lekin «asl sabab — kafe va odamlar», «ko'p do'st orttirdim» = social side more than the sport (D).",
+   "traps": [
+    {
+     "p": "The membership fee is quite high, but I'd happily pay double",
+     "o": 5,
+     "why": "Narx baland, lekin «ikki baravarini ham to'lardim» — to'xtatish fikri yo'q. F tuzoq."
+    },
+    {
+     "p": "I'm usually the last one up the hills",
+     "o": 1,
+     "why": "Oxirgi keladi, lekin «I don't mind at all» — hafsalasi pir bo'lmagan. B emas."
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "v": "bf_alice",
+   "t": "My job at the hospital can be really intense, and a couple of years ago, I wasn't sleeping well and felt on edge all the time. I signed up for a beginners' climbing course, mainly because the wall was near my flat. Something about concentrating on the next hold means everything else just disappears for an hour. I come home calm, and I sleep like a baby. I climb alone mostly. I'm not there to make friends.",
+   "uz": "Shifoxonadagi ishim juda tarang bo'lishi mumkin, bir-ikki yil oldin yaxshi uxlay olmasdim va doim asabim tarang edi. Boshlang'ichlar uchun toqqa chiqish kursiga yozildim, asosan devor uyimga yaqin bo'lgani uchun. Keyingi tutqichga diqqat qilishda shunday narsa borki, bir soatga qolgan hamma narsa shunchaki yo'qoladi. Uyga xotirjam qaytaman va go'dakdek uxlayman. Asosan yolg'iz chiqaman. U yerga do'st orttirish uchun bormayman.",
+   "a": 2,
+   "key": [
+    "everything else just disappears for an hour",
+    "I come home calm, and I sleep like a baby"
+   ],
+   "why": "Avval: «on edge», uyqusiz (stress). Endi: «hamma narsa yo'qoladi», «xotirjam qaytaman» = helped me cope with stress (C). «Stress» so'zi umuman aytilmaydi!",
+   "traps": [
+    {
+     "p": "I'm not there to make friends",
+     "o": 3,
+     "why": "Muloqot uchun emasligini aniq aytadi — D ning teskarisi."
+    },
+    {
+     "p": "mainly because the wall was near my flat",
+     "o": 0,
+     "why": "O'zi yozilgan — sabab joy yaqinligi, hech kim ko'ndirmagan. A emas."
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "v": "bm_fable",
+   "t": "I'd always been fairly fit, so when I started tennis, I assumed I'd be winning matches within a month. That's not quite how it went. In my first tournament, I lost every single game, and I remember feeling really let down. I'd trained so hard. My coach told me that was completely normal, and now, a year later, I'm finally starting to win. Lessons aren't cheap, but they're worth every penny.",
+   "uz": "Doim ancha baquvvat edim, shuning uchun tennisni boshlaganimda bir oy ichida o'yinlarda yuta boshlayman deb o'ylagandim. Hammasi unday bo'lmadi. Birinchi turnirimda har bir o'yinni yutqazdim va o'zimni juda xafa his qilganimni eslayman. Shuncha qattiq mashq qilgan edim. Murabbiyim bu mutlaqo normal ekanini aytdi va hozir, bir yildan so'ng, nihoyat yuta boshladim. Darslar arzon emas, lekin har bir tiyiniga arziydi.",
+   "a": 1,
+   "key": [
+    "In my first tournament, I lost every single game",
+    "I remember feeling really let down"
+   ],
+   "why": "«Let down» = disappointed, «first tournament, lost every game» = results at first. B.",
+   "traps": [
+    {
+     "p": "Lessons aren't cheap, but they're worth every penny",
+     "o": 5,
+     "why": "Qimmat, lekin «har tiyiniga arziydi» — to'xtatmoqchi bo'lmagan. F tuzoq."
+    },
+    {
+     "p": "My coach told me that was completely normal",
+     "o": null,
+     "why": "Murabbiy tasalli bergan — boshlashga ko'ndirgani emas (A emas)."
+    }
+   ]
+  }
+ ]
+}

@@ -259,6 +259,8 @@ datasets/
 !fronted/listening-fr/audio/*.mp3
 # Part 4 xarita mashqi yozuvlari (tools/mlmap_audio.py)
 !fronted/ml-map/*.mp3
+# Part 3 speakerlar mashqi yozuvlari (tools/mlsp_audio.py)
+!fronted/ml-sp/*.mp3
 *.wav
 *.flac
 *.aac

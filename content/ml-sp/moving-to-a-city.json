@@ -1,0 +1,119 @@
+{
+ "id": "moving-to-a-city",
+ "v": 1,
+ "order": 5,
+ "title": "Moving to a big city",
+ "title_uz": "Katta shaharga ko'chish",
+ "topic": "moving to a big city",
+ "speed": 0.95,
+ "narr": "bm_lewis",
+ "intro": "Part 3. You will hear four people talking about moving to a big city. For questions 15 to 18, choose from the list A to F what each speaker says. Use each letter only once. There are two extra letters which you do not need to use. You now have thirty seconds to read the statements.",
+ "opts": [
+  "I found it difficult to make new friends.",
+  "Housing was more expensive than I had expected.",
+  "I moved mainly to be near my family.",
+  "I have started to enjoy things I never used to.",
+  "Getting around the city was confusing at first.",
+  "I sometimes think about moving back."
+ ],
+ "opts_uz": [
+  "Yangi do'st orttirish qiyin bo'ldi.",
+  "Uy-joy kutganimdan qimmatroq ekan.",
+  "Asosan oilamga yaqin bo'lish uchun ko'chdim.",
+  "Avval yoqmagan narsalar endi yoqa boshladi.",
+  "Avvaliga shaharda yurish chalkash edi.",
+  "Ba'zan qaytib ketish haqida o'ylayman."
+ ],
+ "extra": {
+  "C": "C hech kimga mos emas: 1-speaker ish uchun, 2-speaker o'qish uchun keldi («that wasn't why I came»).",
+  "F": "F hech kimga mos emas: 1-speaker «no intention of leaving», 3-speaker «never crossed my mind», 4-speaker «Not for a second»."
+ },
+ "speakers": [
+  {
+   "n": 1,
+   "v": "bm_daniel",
+   "t": "I moved to the capital for a job, and the salary seemed fantastic, at least on paper. I'd looked at a few flats online before I came, but those prices must have been out of date, because when I started viewing places, even a tiny studio cost nearly half my income. I ended up sharing with two other people, which I'd never planned to do. Still, I've no intention of leaving. The work is too good.",
+   "uz": "Poytaxtga ish uchun ko'chdim, maosh ajoyibdek tuyulgandi — hech bo'lmasa qog'ozda. Kelishdan oldin internetda bir nechta kvartiraga qaragan edim, lekin o'sha narxlar eskirgan bo'lsa kerak, chunki uylarni ko'ra boshlaganimda hatto kichkina studiya ham daromadimning deyarli yarmiga teng edi. Oxiri yana ikki kishi bilan birga yashashga majbur bo'ldim, buni hech rejalashtirmagan edim. Shunday bo'lsa-da, ketish niyatim yo'q. Ish juda yaxshi.",
+   "a": 1,
+   "key": [
+    "those prices must have been out of date",
+    "even a tiny studio cost nearly half my income"
+   ],
+   "why": "Internetdagi narxlar «eskirgan» ekan, haqiqatda «kichkina studiya — daromadning yarmi» = housing more expensive than expected (B).",
+   "traps": [
+    {
+     "p": "I moved to the capital for a job",
+     "o": 2,
+     "why": "Ish uchun ko'chgan — oila uchun emas. C tuzoq."
+    },
+    {
+     "p": "I've no intention of leaving",
+     "o": 5,
+     "why": "Ketish niyati yo'q — F ning teskarisi."
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "v": "bf_lily",
+   "t": "My sister lives here too, but honestly, that wasn't why I came. I got a place at the university. I grew up in a small village where the most exciting event was the summer fair, and I used to think art galleries and the theatre were for other people, a bit boring, really. But there's a little theatre round the corner from my flat, and now I go almost every week. I'd never have guessed I'd become that kind of person.",
+   "uz": "Opam ham shu yerda yashaydi, lekin rostini aytsam, men shu sabab kelmadim. Universitetga o'qishga kirdim. Eng qiziqarli voqea yozgi yarmarka bo'lgan kichik qishloqda o'sganman va san'at galereyalari va teatr boshqa odamlar uchun, biroz zerikarli deb o'ylardim. Lekin uyim burchagida kichik teatr bor va hozir deyarli har hafta boraman. Shunday odamga aylanaman deb hech o'ylamagan edim.",
+   "a": 3,
+   "key": [
+    "I used to think art galleries and the theatre were for other people",
+    "now I go almost every week"
+   ],
+   "why": "«I used to think… boring» → «now I go almost every week». Used to + now = avval yoqmagan narsa endi yoqadi (D).",
+   "traps": [
+    {
+     "p": "My sister lives here too, but honestly, that wasn't why I came",
+     "o": 2,
+     "why": "Oilasi (opasi) shu yerda, lekin «that wasn't why I came» — darhol rad etadi. C tuzoq."
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "v": "af_heart",
+   "t": "Everyone says big cities are lonely, and I used to laugh at that. I'd always made friends easily. But six months in, I could count the people I knew on one hand, and they were all from work. People here are polite, but they're busy, and they keep to themselves. I've joined a choir now, which is helping a little. I don't regret coming, though. Going back home has never really crossed my mind.",
+   "uz": "Hamma katta shaharlar yolg'izlatadi deydi, men bunga kulardim. Doim oson do'st orttirardim. Lekin olti oydan keyin taniganlarimni bir qo'l barmoqlari bilan sanasa bo'lardi, ularning hammasi ishdan edi. Bu yerdagi odamlar xushmuomala, lekin band va o'zlari bilan o'zlari. Hozir xorga qo'shildim, bu biroz yordam beryapti. Lekin kelganimdan afsuslanmayman. Uyga qaytish xayolimga ham kelmagan.",
+   "a": 0,
+   "key": [
+    "I could count the people I knew on one hand",
+    "they keep to themselves"
+   ],
+   "why": "«Taniganlarimni bir qo'lda sanasa bo'lardi», «odamlar o'zlari bilan o'zlari» = difficult to make new friends (A). «I'd always made friends easily» — bu o'tmish, tuzoqqa tushmang.",
+   "traps": [
+    {
+     "p": "I'd always made friends easily",
+     "o": null,
+     "why": "Bu o'tmishdagi holat (ko'chishdan oldin). Keyin «But six months in…» — hozirgi holat teskari."
+    },
+    {
+     "p": "Going back home has never really crossed my mind",
+     "o": 5,
+     "why": "Qaytish xayoliga ham kelmagan — F ning teskarisi."
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "v": "am_michael",
+   "t": "The first few weeks were chaos. I'd come from a town where you could walk everywhere, and suddenly I was faced with a metro map that looked like a bowl of spaghetti. I got on the wrong line at least twice a day, and once I ended up at the airport by mistake. Now I could do it with my eyes closed. People ask if I miss home and think about going back. Not for a second.",
+   "uz": "Birinchi haftalar to'polon edi. Hamma joyga piyoda borsa bo'ladigan shaharchadan kelgandim, birdan bir tovoq spagettiga o'xshagan metro xaritasiga duch keldim. Kuniga kamida ikki marta noto'g'ri liniyaga chiqardim, bir marta adashib aeroportga borib qoldim. Hozir buni ko'zimni yumib ham qila olaman. Odamlar uyni sog'inasanmi, qaytishni o'ylaysanmi deb so'rashadi. Bir soniya ham.",
+   "a": 4,
+   "key": [
+    "a metro map that looked like a bowl of spaghetti",
+    "I got on the wrong line at least twice a day"
+   ],
+   "why": "«Spagettiga o'xshagan metro xaritasi», «kuniga ikki marta noto'g'ri liniya» — avvaliga shaharda yurish chalkash (E). «Now I could do it with my eyes closed» — «at first» ni tasdiqlaydi.",
+   "traps": [
+    {
+     "p": "People ask if I miss home and think about going back. Not for a second.",
+     "o": 5,
+     "why": "«Qaytishni o'ylaysanmi?» — «Not for a second». Savoldagi so'zlar F ga o'xshaydi, javob esa teskari."
+    }
+   ]
+  }
+ ]
+}

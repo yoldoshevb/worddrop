@@ -1,0 +1,123 @@
+{
+ "id": "working-from-home",
+ "v": 1,
+ "order": 3,
+ "title": "Working from home",
+ "title_uz": "Uydan ishlash",
+ "topic": "working from home",
+ "speed": 0.95,
+ "narr": "bm_george",
+ "intro": "Part 3. You will hear four people talking about working from home. For questions 15 to 18, choose from the list A to F what each speaker says. Use each letter only once. There are two extra letters which you do not need to use. You now have thirty seconds to read the statements.",
+ "opts": [
+  "I miss chatting with my colleagues.",
+  "My productivity has improved.",
+  "I find it hard to switch off from work.",
+  "I had to buy new equipment.",
+  "My family situation makes it difficult.",
+  "I would rather go back to the office full-time."
+ ],
+ "opts_uz": [
+  "Hamkasblarim bilan gaplashishni sog'inaman.",
+  "Samaradorligim oshdi.",
+  "Ishdan uzilish (dam olish) men uchun qiyin.",
+  "Yangi jihozlar sotib olishga majbur bo'ldim.",
+  "Oilaviy sharoitim buni qiyinlashtiradi.",
+  "Ofisga to'liq qaytishni afzal ko'rardim."
+ ],
+ "extra": {
+  "D": "D hech kimga mos emas: 1-speakerga jihozni kompaniya to'lagan, 4-speakerga singlisi berib turgan.",
+  "F": "F hech kimga mos emas: 2-speaker «no wish to go back», 3-speaker «wouldn't want to be there every day» deydi."
+ },
+ "speakers": [
+  {
+   "n": 1,
+   "v": "bf_alice",
+   "t": "People imagine that working from home means finishing at five and putting your feet up. For me, it's the opposite. My laptop is on the kitchen table, so it's always there, and I find myself answering emails at ten at night or checking messages over breakfast. My company did pay for a proper desk and chair, which helped my back, but I still can't seem to draw a line between my job and the rest of my life.",
+   "uz": "Odamlar uydan ishlash — soat beshda tugatib, oyoqni uzatib dam olish deb o'ylashadi. Men uchun buning teskarisi. Noutbukim oshxona stolida turadi, shuning uchun u doim ko'z oldimda, va kechasi soat o'nda xatlarga javob berayotganimni yoki nonushta paytida xabarlarni tekshirayotganimni sezib qolaman. Kompaniyam haqiqiy stol va stul uchun pul to'ladi, bu belimga yordam berdi, lekin baribir ishim bilan hayotimning qolgan qismi orasida chegara qo'ya olmayapman.",
+   "a": 2,
+   "key": [
+    "I find myself answering emails at ten at night",
+    "I still can't seem to draw a line between my job and the rest of my life"
+   ],
+   "why": "Kechasi xat, nonushtada xabar, «ish va hayot orasida chegara qo'ya olmayman» = hard to switch off from work (C).",
+   "traps": [
+    {
+     "p": "My company did pay for a proper desk and chair",
+     "o": 3,
+     "why": "Jihoz haqida gap bor, lekin uni KOMPANIYA to'lagan — u o'zi sotib olmagan. D tuzoq."
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "v": "bm_daniel",
+   "t": "In terms of getting work done, nothing much has changed. I'm about as efficient as I ever was. And I've got no wish to go back to commuting every day. The thing I hadn't expected was how much I'd miss the little conversations: the gossip by the coffee machine, someone asking how my weekend went. Video calls are all business. Nobody just chats any more.",
+   "uz": "Ishni bajarish jihatidan deyarli hech narsa o'zgarmadi. Avvalgidek samaraliman. Har kuni qatnashga qaytishni ham umuman xohlamayman. Kutmagan narsam — kichik suhbatlarni qanchalik sog'inishim bo'ldi: kofe apparati yonidagi g'iybatlar, kimdir dam olish kunlaring qanday o'tdi deb so'rashi. Video qo'ng'iroqlar faqat ish haqida. Endi hech kim shunchaki gaplashmaydi.",
+   "a": 0,
+   "key": [
+    "how much I'd miss the little conversations",
+    "Nobody just chats any more"
+   ],
+   "why": "«Kichik suhbatlarni sog'inaman», «kofe apparati yonidagi g'iybat» = miss chatting with colleagues (A).",
+   "traps": [
+    {
+     "p": "I'm about as efficient as I ever was",
+     "o": 1,
+     "why": "«Avvalgidek samaraliman» — oshmagan, o'zgarmagan. B tuzoq."
+    },
+    {
+     "p": "I've got no wish to go back to commuting every day",
+     "o": 5,
+     "why": "Har kuni ofisga qaytishni xohlamaydi — F ning teskarisi."
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "v": "af_heart",
+   "t": "When we were first sent home, I was sure I'd be distracted by the TV or the fridge. In fact, the reverse happened. Without people dropping by my desk every five minutes, I can actually concentrate, and I'm finishing reports in half the time they used to take. My manager has noticed, too. I do pop into the office once a week, mainly to stay in touch, but I wouldn't want to be there every day.",
+   "uz": "Bizni ilk bor uyga jo'natishganda, televizor yoki muzlatgich chalg'itadi deb ishongan edim. Aslida buning teskarisi bo'ldi. Har besh daqiqada stolimga kimdir kelmagani uchun haqiqatan diqqatni jamlay olaman va hisobotlarni avvalgidan ikki baravar tez tugatyapman. Rahbarim ham buni payqadi. Haftada bir marta ofisga kirib turaman, asosan aloqani uzmaslik uchun, lekin u yerda har kuni bo'lishni xohlamasdim.",
+   "a": 1,
+   "key": [
+    "I'm finishing reports in half the time they used to take"
+   ],
+   "why": "«In fact, the reverse happened» — signal so'z! Keyin: «hisobotlarni ikki baravar tez tugataman» = productivity has improved (B).",
+   "traps": [
+    {
+     "p": "I was sure I'd be distracted by the TV or the fridge",
+     "o": null,
+     "why": "Bu uning KUTGANI edi, keyin «In fact, the reverse happened» deydi. Kutish va haqiqatni farqlang."
+    },
+    {
+     "p": "I wouldn't want to be there every day",
+     "o": 5,
+     "why": "Har kuni ofisda bo'lishni xohlamaydi — F ning teskarisi."
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "v": "bf_emma",
+   "t": "I have three children under eight, and my husband works shifts at the hospital. So working from home in our house means trying to write emails while someone's asking for a snack and someone else is crying because they've lost a sock. My sister lent me some noise-cancelling headphones, which have been a lifesaver. The job itself I love, and I don't really miss the office, but at home it's a constant juggling act.",
+   "uz": "Sakkiz yoshgacha bo'lgan uchta farzandim bor, erim esa shifoxonada smenada ishlaydi. Shuning uchun bizning uyda uydan ishlash — kimdir gazak so'rayotganda, boshqasi paypog'ini yo'qotib yig'layotganda xat yozishga urinish degani. Singlim shovqinni o'chiradigan quloqchinlarini berib turdi, ular meni qutqardi. Ishimning o'zini yaxshi ko'raman, ofisni unchalik sog'inmayman, lekin uyda doimiy ravishda bir nechta ishni bir vaqtda eplashga to'g'ri keladi.",
+   "a": 4,
+   "key": [
+    "I have three children under eight",
+    "at home it's a constant juggling act"
+   ],
+   "why": "Uch bola, eri smenada, «doimiy juggling act» (bir vaqtda ko'p ishni eplash) = family situation makes it difficult (E).",
+   "traps": [
+    {
+     "p": "My sister lent me some noise-cancelling headphones",
+     "o": 3,
+     "why": "Yangi jihoz bor, lekin u SOTIB OLMAGAN — singlisi berib turgan. D tuzoq."
+    },
+    {
+     "p": "I don't really miss the office",
+     "o": 0,
+     "why": "Ofisni sog'inmaydi — A ga to'g'ri kelmaydi."
+    }
+   ]
+  }
+ ]
+}
