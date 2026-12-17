@@ -135,9 +135,70 @@ def guide():
     json.dump(G, open(os.path.join(OUT, base + '.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
     print('TAYYOR:', base, f'{t:.0f} s,', len(pos), 'klip')
 
+def course():
+    """Kurs: har bo'lim uchun alohida sprite (fronted/ml-sp/c1/<id>.mp3) + course.v1.json (mazmun + klip vaqtlari)."""
+    C = json.load(open(os.path.join(SRC, 'course.json'), encoding='utf-8'))
+    sp, outd = 0.93, os.path.join(OUT, 'c1')
+    os.makedirs(outd, exist_ok=True)
+    n = 0
+    def voice():
+        nonlocal n
+        n += 1
+        return VOX[n % len(VOX)]
+    units = dict(C['skills']); units.update({u['id']: u for u in C['topics']})
+    for uid, U in units.items():
+        clips = []
+        if uid == 'para':
+            clips = [(f'p{i}', it['h'], voice()) for i, it in enumerate(U['items'])]
+        elif uid == 'feel':
+            for i, it in enumerate(U['items']):
+                clips += [(f'f{i}t', it['en'], 'bm_george'), (f'f{i}', it['ex'], voice())]
+        elif uid == 'signal':
+            clips = [(f's{i}', it['ex'], voice()) for i, it in enumerate(U['items'])]
+        elif uid == 'gram':
+            clips = [(f'g{i}', it['ex'], voice()) for i, it in enumerate(U['items'])]
+        elif uid == 'trap':
+            clips = [(f'y{i}', it['ex'], voice()) for i, it in enumerate(U['items'])] + [(f'd{i}', it['ex'], voice()) for i, it in enumerate(U['drills'])]
+        elif 'vocab' in U:
+            clips = [(f'v{i}', it['en'].replace('–', ' '), 'bm_george') for i, it in enumerate(U['vocab'])]
+            clips += [(f'p{i}', it['h'], voice()) for i, it in enumerate(U['pairs'])]
+            clips += [(f't{i}', it['ex'], voice()) for i, it in enumerate(U['traps'])]
+            mv = ['bf_emma', 'am_michael', 'bf_lily', 'bm_daniel', 'af_heart', 'bm_fable']
+            k = sum(map(ord, uid)) % 6
+            clips += [(f'm{i}', s['t'], mv[(k + i * 2) % 6]) for i, s in enumerate(U['match']['sp'])]
+        if not clips:
+            continue
+        mp = os.path.join(outd, f'{uid}.mp3')
+        if os.path.exists(mp) and '--force' not in sys.argv and os.path.exists(mp + '.pos'):
+            U['clips'] = json.load(open(mp + '.pos'))
+            print(uid, 'tayyor (qayta ishlatildi)'); continue
+        parts, t, pos = [np.zeros(int(SR * .15), np.float32)], .15, {}
+        for cid, text, v in clips:
+            audio, _ = clip(text, v, sp)
+            d = len(audio) / SR
+            pos[cid] = [round(t, 3), round(t + d, 3)]
+            parts += [audio, np.zeros(int(SR * .35), np.float32)]; t += d + .35
+        pcm = np.concatenate(parts) * 1.0
+        pcm = pcm * (0.89 / (float(np.max(np.abs(pcm))) or 1.0))
+        wav = mp[:-4] + '.wav'
+        sf.write(wav, pcm, SR)
+        subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', wav, '-af', 'loudnorm=I=-17:TP=-1.5:LRA=9',
+                        '-ac', '1', '-ar', '24000', '-b:a', '56k', mp], check=True)
+        os.remove(wav)
+        json.dump(pos, open(mp + '.pos', 'w'))
+        U['clips'] = pos
+        print(uid, f'{t:.0f} s,', len(pos), 'klip', flush=True)
+    for uid, U in units.items():
+        if uid in C['skills']: C['skills'][uid] = U
+    C['audio'] = 'ml-sp/c1/'
+    json.dump(C, open(os.path.join(OUT, f"course.v{C['v']}.json"), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+    print('TAYYOR: course.v1.json')
+
 if __name__ == '__main__':
     if '--guide' in sys.argv:
         guide(); sys.exit()
+    if '--course' in sys.argv:
+        course(); sys.exit()
     files = [a for a in sys.argv[1:] if not a.startswith('--')] or sorted(glob.glob(os.path.join(SRC, '*.json')))
     for f in files:
         if os.path.basename(f) == 'guide.json':
