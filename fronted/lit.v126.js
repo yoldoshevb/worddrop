@@ -698,8 +698,9 @@ async function quoteOpen(){ const q=quoteSel(); if(!q){ toast("Avval matnni belg
   const other=q.paras.filter((x,i)=>i<q.p0-1||i>q.p1+1).join(' ')||q.paras.join(' ');
   try{ getSelection().removeAllRanges(); }catch(e){} if(qPill) qPill.classList.remove('in');
   try{ await loadQuote(); }catch(e){ toast("Yuklanmadi. Internetni tekshiring."); return; }
-  // to'plamda part asar nomi bo'lsa (pyesalar), iqtibos ostida to'plam emas, shu asar nomi va uning ichidagi bob raqami
-  const own=namedPart(c.part), title=own?String(c.part):w.title, n=own?w.toc.slice(0,idx+1).filter(t=>t.part===c.part).length:idx+1;
+  // to'plamda part asar nomi bo'lsa (pyesalar), iqtibos ostida to'plam emas, shu asar nomi va uning ichidagi bob raqami;
+  // meta.parts_are_sections bo'lsa (masalan, Karamazovlardagi «Book V»), part — kitob bo'limi, iqtibosda roman nomi qoladi
+  const own=namedPart(c.part)&&!(w.meta&&w.meta.parts_are_sections), title=own?String(c.part):w.title, n=own?w.toc.slice(0,idx+1).filter(t=>t.part===c.part).length:idx+1;
   window.WDQuote.open({...q,author:w.author,title,retold:w.edition==='study',chap:{n,title:c.title},wBefore,prevWords,bleed:other.slice(0,2400)}); }
 function sentenceOf(span){ const t=span.closest('.lr-en'); if(!t) return ''; const all=t.textContent, w=span.textContent;
   const parts=all.split(/(?<=[.!?])\s+/); return parts.find(s=>s.includes(w))||''; }
