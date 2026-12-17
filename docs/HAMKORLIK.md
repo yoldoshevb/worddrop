@@ -845,3 +845,7 @@ Egasining talablari: hammasi 100% LaTeX bo'lsin, joy keng va tartibli bo'lsin, i
 - Part 3 lobbisi: «Part 3 kursi» kartasida matn ko'rinmasdi — `.spz button{color:inherit}` `.sp-mc` rangini bosib, qora fonda qora matn qilgan. Endi `.spz .sp-mc` aniq ranglar bilan (to'q ko'k gradient, oq matn, oq ikonka). `mlsp.v3.js` → `mlsp.v4.js`.
 - Bosh sahifa: SAT kartasi (`.ielts-banner.sat-banner`) SAT bo'limi bir marta ochilgandan keyin to'q ko'k gradientga o'tib, matni o'qilmay qolardi — `sat.v8.js` ichidagi global `.sat-banner` CSS'i bosh sahifadagi shu nomli klassga ham tegardi. `sat.v9.js`: bu qoidalar `.satx .sat-banner` ga cheklandi (style id `satCss9`). `app.html` yangilandi.
 - Tekshiruv: SAT ochilib-yopilgandan keyin bosh sahifa kartalari, Part 3 lobbisi (390 px) skrinshotlari.
+
+## 2026-12-17 — Part 3 lobbisi: «O'rganish» kartalari qayta chizildi (egasi: «Dizayni xunukda baribir» — «Satni emas»)
+- SAT kartasiga tegilmadi (boshlangan o'zgarish bekor qilindi).
+- `mlsp.v4.js` → `mlsp.v5.js`: «Part 3 kursi» — oq katta karta, chap chetida bosqich ranglari chizig'i, «KURS · 3 bosqich · 18 bo'lim · 79 dars», sarlavha, qisqa tavsif, o'ngda (telefonda tepada) «Asoslar → Ko'nikmalar → Mavzular» yo'l illyustratsiyasi; boshlangan bo'lsa progress chizig'i (x/79), takrorlash soni va «Davom etish», aks holda «Boshlash». «Tuzoq mashqlari» — ixcham karta, to'q sariq ikonka, strelka.
