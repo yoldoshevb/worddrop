@@ -1,5 +1,5 @@
 # Supabase Edge Function'larini avtomatik deploy qiladi: Telegram bot (tg-bot) va AI funksiyalari
-# (drop-pro, check-sentence, lit-tr, wd-lesson, sat-api — SATScholar) va tg-v101 (Telegram webhook'i shu yerga keladi). Faqat kodi o'zgargan funksiyalar chiqariladi;
+# (drop-pro, check-sentence, lit-tr, wd-lesson, sat-api — SATScholar, ml-wr — Writing mashqi AI imtihonchisi) va tg-v101 (Telegram webhook'i shu yerga keladi). Faqat kodi o'zgargan funksiyalar chiqariladi;
 # _shared o'zgarsa — hammasi. tg-bot ml-exam fayllarini ham o'z ichiga oladi.
 # ml-exam funksiyasining o'zi bu yerda deploy QILINMAYDI: u ilovaning imtihon funksiyasi va alohida chiqariladi.
 # Ishga tushadi: main'ga shu funksiyalar kodi o'zgarib yuklanganda, yoki Actions sahifasidan qo'lda (hammasi).
@@ -19,6 +19,7 @@ on:
       - "backend/supabase/functions/wd-lesson/**"
       - "backend/supabase/functions/sat-api/**"
       - "backend/supabase/functions/tg-v101/**"
+      - "backend/supabase/functions/ml-wr/**"
   workflow_dispatch:
     inputs:
       only:
@@ -59,7 +60,7 @@ jobs:
           EVENT: ${{ github.event_name }}
           ONLY: ${{ github.event.inputs.only }}
         run: |
-          ALL="tg-bot tg-v101 drop-pro check-sentence lit-tr wd-lesson sat-api"
+          ALL="tg-bot tg-v101 drop-pro check-sentence lit-tr wd-lesson sat-api ml-wr"
           F=backend/supabase/functions
           if [ "$EVENT" = "workflow_dispatch" ] && [ -n "$ONLY" ]; then
             LIST=""; for fn in $ONLY; do echo " $ALL " | grep -q " $fn " && LIST="$LIST $fn"; done

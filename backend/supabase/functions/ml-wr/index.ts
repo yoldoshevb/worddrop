@@ -1,0 +1,93 @@
+// Supabase Edge Function: ml-wr — Multilevel Writing mashqi uchun AI imtihonchi (ilovadagi mlwr.v3.js).
+// Rasmiy yangi format (UZBMB «Yozma ish yangi format namuna», 2025-yil oktabr): har topshiriqqa bitta umumiy ball 0–5,
+// o'z darajasiga nisbatan (1.1 — B1, 1.2 — B2, Part 2 — C1). Qo'shimcha: 4 diagnostik mezon (0–5), har savol qamrovi,
+// pozitsiya aniqligi, tuzatishlar, yaxshilangan versiya va keyingi mashq yo'nalishi (ilovadagi xato turlari bilan bir xil).
+// Ruxsat: faqat Pro yoki admin (wd_ml_access). Imtihon funksiyasi (ml-exam) va bepul urinishlarga tegmaydi.
+// Rejimlar: wr_access, wr_score.
+import { createClient } from "npm:@supabase/supabase-js@2";
+import { groqJson } from "../ml-exam/examiner.ts";
+
+const cors = { "Access-Control-Allow-Origin": "*", "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type", "Access-Control-Allow-Methods": "POST, OPTIONS" };
+const json = (b: unknown, s = 200) => new Response(JSON.stringify(b), { status: s, headers: { ...cors, "Content-Type": "application/json" } });
+const clip = (v: unknown, n: number) => String(v ?? "").replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, "").slice(0, n).trim();
+const words = (s: unknown) => (String(s ?? "").match(/[A-Za-z0-9'’-]+/g) || []).length;
+const arr = (v: unknown) => (Array.isArray(v) ? v : []);
+const c5 = (v: unknown) => Math.max(0, Math.min(5, Math.round(Number(v) || 0)));
+const SB = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!, { auth: { persistSession: false } });
+const MODELS = [
+  { id: "openai/gpt-oss-120b", extra: { include_reasoning: false, reasoning_effort: "medium" } },
+  { id: "qwen/qwen3.8-27b", extra: { reasoning_effort: "none", reasoning_format: "hidden" } },
+];
+const FOCUS = ["pts", "formal", "greet", "sign", "feel", "sugg", "stance", "example", "conc", "concl", "paras", "links", "rep", "long", "err", "len_low", "len_high"];
+const TASK = {
+  "1.1": { lvl: "B1", kind: "informal letter/email to a friend, about 50 words", need: "react to the news, give feelings, say what should be done; informal register (contractions natural); greeting and friendly sign-off" },
+  "1.2": { lvl: "B2", kind: "formal letter/email to the sender of the input message, 120-150 words", need: "answer EVERY question in the input message in its own paragraph, give feelings/attitude politely, consistent formal register (no contractions or slang), correct greeting/sign-off pair (Dear Mr X → Yours sincerely; Dear Sir or Madam → Yours faithfully)" },
+  "2": { lvl: "C1", kind: "online discussion forum post, 180-200 words", need: "a clear stance stated at the start and kept throughout, two developed reasons with concrete examples, a concession with a rebuttal, a conclusion; semi-formal register, may address readers" },
+} as Record<string, { lvl: string; kind: string; need: string }>;
+
+const SYS = `You are a trained examiner for the Uzbekistan national Multilevel (CEFR) English exam, Writing section, new format (from October 2025).
+Each task receives ONE holistic mark 0-5, judged against the task's own target level:
+ 5 = beyond the target level: all parts fully addressed, register consistently appropriate, a range of complex structures, accurate vocabulary, errors rare and never affecting meaning, natural cohesion.
+ 4 = at the target level: on topic, register appropriate, some grammar/word-choice errors that do not cause misunderstanding, cohesive devices used (Part 2: stance may be slightly unclear).
+ 3 = partly achieved: on topic but some questions not fully addressed or weak organisation; vocabulary sufficient; errors in complex sentences.
+ 2 = below target: on topic but register not consistently appropriate OR stance not clear; errors sometimes cause misunderstanding; only simple cohesive devices.
+ 1 = very weak: far too short, largely off-topic, or errors obscure meaning.
+ 0 = no answer, irrelevant, or memorised text.
+Calibration from the official sample: a short friendly email with simple errors and simple linking scored 4 for Task 1.1; a formal reply that was on topic but mixed register and had meaning-affecting errors scored 2 for Task 1.2; a formal reply with appropriate register and complex structures that did not fully address the questions scored 3; a forum post that was relevant but had no clear stance scored 2-4 depending on language range.
+Be fair: do not cap strong answers, do not inflate weak ones. Penalise missed questions, wrong register, unclear stance, word count far outside the range, copied input text.
+Also give four diagnostic sub-scores 0-5 (task = task achievement & register, org = organisation & cohesion, lex = vocabulary, gram = grammar & accuracy incl. spelling/punctuation) — they explain the holistic mark, they are NOT averaged into it.
+Write all feedback in standard literary Uzbek (Latin script with o' g'), concrete, kind and short. Corrections: only real mistakes copied exactly from the candidate's text (max 6).
+"better": rewrite the candidate's own text at the target level, keeping their ideas, structure and length range — so they can compare.
+"focus": the single most useful area to practise next, one id from: ${FOCUS.join(", ")} (pts=missed questions, formal=informal language in a formal letter, greet/sign=greeting or sign-off, feel=no feelings, sugg=no suggestion, stance=unclear position, example=no examples, conc=no counter-argument, concl=no conclusion, paras=paragraphing, links=cohesion, rep=repetition, long=over-long sentences, err=grammar errors, len_low/len_high=length).
+Return JSON only:
+{"mark":0-5,"task":0-5,"org":0-5,"lex":0-5,"gram":0-5,"points":[{"q":"question from the input (1.2 only)","ok":true|false,"uz":"short note"}],"stance":"clear"|"unclear"|"n/a","good_uz":"...","fix_uz":"the most important improvement","corr":[{"wrong":"...","right":"...","uz":"why"}],"better":"...","focus":"id","summary_uz":"one sentence"}`;
+
+const lim = new Map<string, number[]>();
+function throttle(uid: string) { const now = Date.now(), L = (lim.get(uid) || []).filter((t) => now - t < 3600_000); if (L.length >= 12) return false; L.push(now); lim.set(uid, L); return true; }
+
+async function who(req: Request) {
+  const tok = (req.headers.get("authorization") || "").replace(/^Bearer\s+/i, "");
+  if (!tok || tok.startsWith("sb_")) return null;
+  const { data } = await SB.auth.getUser(tok); const u = data?.user; if (!u) return null;
+  const { data: acc } = await SB.rpc("wd_ml_access", { uid: u.id });
+  return { id: u.id, admin: !!acc?.admin, pro: !!acc?.pro || !!acc?.admin };
+}
+
+Deno.serve(async (req) => {
+  if (req.method === "OPTIONS") return new Response(null, { headers: cors });
+  try {
+    const body = await req.json().catch(() => ({}));
+    const mode = String(body.mode || "");
+    const u = await who(req);
+    if (mode === "wr_access") return json(u ? { signed: true, pro: u.pro, admin: u.admin } : { signed: false, pro: false, admin: false });
+    if (mode !== "wr_score") return json({ error: "Noma'lum rejim" }, 400);
+    if (!u) return json({ error: "Avval WordDrop hisobingizga kiring", signed: false }, 401);
+    if (!u.pro) return json({ error: "AI tekshiruv — WordDrop Pro'da", pro: false }, 403);
+    if (!u.admin && !throttle(u.id)) return json({ error: "Bir soatda 12 ta tekshiruv chegarasi. Birozdan keyin urinib ko'ring." }, 429);
+    const apiKey = Deno.env.get("GROQ_API_KEY"); if (!apiKey) return json({ error: "Server xatosi" }, 500);
+    const t = String(body.task || ""); const T = TASK[t]; if (!T) return json({ error: "task?" }, 400);
+    const s = body.set ?? {}; const text = clip(body.text, 5000);
+    if (words(text) < 10) return json({ error: "Matn juda qisqa" }, 400);
+    const input = t === "2"
+      ? `Online discussion question: "${clip(s.q, 300)}"`
+      : `Input message from ${clip(s.from, 120)} (${clip(s.ctx, 300)}):\n"""${clip(s.msg, 1500)}"""\nInstruction: ${clip(t === "1.1" ? s.t11 : s.t12, 400)}`;
+    const user = `TASK ${t} — ${T.kind}. Target level ${T.lvl}. Requirements: ${T.need}.
+${input}
+${body.plan ? `Candidate's own plan notes (may be in Uzbek, for context only): ${clip(body.plan, 600)}\n` : ""}Candidate's answer (${words(text)} words):
+"""${text}"""`;
+    const r = await groqJson(apiKey, MODELS, [{ role: "system", content: SYS }, { role: "user", content: user }], 5000, 0.2, Date.now() + 110_000);
+    if (r instanceof Response) return new Response(r.body, { status: r.status, headers: { ...cors, "Content-Type": "application/json" } });
+    const out = {
+      mark: c5(r.mark), task: c5(r.task), org: c5(r.org), lex: c5(r.lex), gram: c5(r.gram), words: words(text),
+      points: t === "1.2" ? arr(r.points).slice(0, 4).map((p: any) => ({ q: clip(p?.q, 200), ok: !!p?.ok, uz: clip(p?.uz, 200) })) : [],
+      stance: t === "2" ? (r.stance === "clear" ? "clear" : "unclear") : "n/a",
+      good_uz: clip(r.good_uz, 400), fix_uz: clip(r.fix_uz, 400),
+      corr: arr(r.corr).slice(0, 6).map((y: any) => ({ wrong: clip(y?.wrong, 200), right: clip(y?.right, 200), uz: clip(y?.uz, 200) })).filter((y: any) => y.wrong && y.right && text.includes(y.wrong)),
+      better: clip(r.better, 2400), focus: FOCUS.includes(String(r.focus)) ? String(r.focus) : "", summary_uz: clip(r.summary_uz, 300),
+    };
+    return json(out);
+  } catch (e) {
+    console.error("[ml-wr]", e);
+    return json({ error: "Ichki xato" }, 500);
+  }
+});
