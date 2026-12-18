@@ -44,7 +44,7 @@ async def run(w, h, tag, dark=False, touch=False):
         pg.on('console', lambda m: ERR.append(f'{tag}: {m.text}') if m.type == 'error' and 'favicon' not in m.text and '404' not in m.text else None)
         await pg.goto(URL + ('#dark' if dark else '')); await pg.evaluate("localStorage.clear()")
         await pg.evaluate("WDMLSp.open()"); await pg.wait_for_selector('#spGuide'); await pg.click('#spGuide')
-        await pg.wait_for_selector('.cp-u'); await pg.wait_for_timeout(300)
+        await pg.wait_for_selector('.k7-r'); await pg.wait_for_timeout(300)
         await pg.screenshot(path=f'/tmp/spc_{tag}_home.png', full_page=True)
         seen = set()
         await pg.click('#cNext'); await pg.wait_for_selector('.ls-w'); ok = await auto(pg, tag, seen, wrong_first=True)
@@ -52,7 +52,7 @@ async def run(w, h, tag, dark=False, touch=False):
         for uid, n in [('para', 1), ('feel', 1), ('signal', 1), ('gram', 1), ('trap', 1), ('edu', 5)]:
             for i in range(n):
                 await pg.evaluate("WDMLSp.close()"); await pg.evaluate("WDMLSp.open()"); await pg.wait_for_selector('#spGuide'); await pg.click('#spGuide')
-                await pg.wait_for_selector(f'.cp-u[data-u="{uid}"]'); await pg.click(f'.cp-u[data-u="{uid}"]'); await pg.wait_for_selector('.cu-l')
+                await pg.wait_for_selector(f'.k7-r[data-u="{uid}"]'); await pg.click(f'.k7-r[data-u="{uid}"]'); await pg.wait_for_selector('.cu-l')
                 if i == 0: await pg.screenshot(path=f'/tmp/spc_{tag}_unit_{uid}.png', full_page=True)
                 await pg.click(f'.cu-l[data-i="{i}"]'); await pg.wait_for_selector('.ls-w')
                 ok = await auto(pg, tag, seen, wrong_first=(i % 2 == 1)); print(tag, uid, i, ok)

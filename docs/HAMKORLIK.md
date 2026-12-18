@@ -859,3 +859,5 @@ Egasining talablari: hammasi 100% LaTeX bo'lsin, joy keng va tartibli bo'lsin, i
 - 1-bob bepul, `sort` = 18, daraja C1. Janr «Roman», «Klassika», «Falsafa» → javonda «Klassik nasr» (`catOf`), `cover.accent` #22332a mato rangi.
 - `lit.v125.js` → `lit.v126.js` (`app.html` yangilandi): iqtibos rasmida `part` asar nomi o'rniga ishlatilmaydi, agar `meta.parts_are_sections` bo'lsa — Karamazovlarda iqtibos ostida «The Brothers Karamazov» va umumiy bob raqami qoladi. Boshqa asarlar o'zgarmadi.
 - `lit-sync` orqali bazaga yoziladi.
+
+- 2026-12-18 · Part 3 kursi: bosh sahifa soddalashtirildi (bitta «Davom etish» tugmasi + oddiy bo'lim ro'yxati); ovoz Web Audio ga o'tkazildi — Telegram/WebView ichida ham chiqadi (mlsp.v7.js).

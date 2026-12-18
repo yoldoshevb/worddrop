@@ -2769,11 +2769,11 @@ try{
   window.__wdOpenMLMap=async function(o){ try{ await load(); window.WDMLMap.open(o||{}); }catch(e){ try{ showToast("Xarita mashqi yuklanmadi. Internetni tekshiring.",IC.info); }catch(_){} } };
   window.addEventListener('load',()=>{ if(location.hash==='#mlmap') setTimeout(()=>window.__wdOpenMLMap(),1200); });
 })();
-/* Multilevel Listening Part 3 — speakerlar: 5 to'plam, tushuntirish, darslik, tuzoq mashqlari (mlsp.v6.js — kurs bilan), faqat ochilganda yuklanadi */
+/* Multilevel Listening Part 3 — speakerlar: 5 to'plam, tushuntirish, darslik, tuzoq mashqlari (mlsp.v7.js — kurs bilan), faqat ochilganda yuklanadi */
 (function(){
   let p=null;
   function load(){ if(window.WDMLSp) return Promise.resolve(); if(p) return p;
-    p=new Promise((res,rej)=>{ const s=document.createElement('script'); s.src='mlsp.v6.js'; s.async=true; s.onload=()=>res(); s.onerror=()=>{ p=null; rej(); }; document.head.appendChild(s); }); return p; }
+    p=new Promise((res,rej)=>{ const s=document.createElement('script'); s.src='mlsp.v7.js'; s.async=true; s.onload=()=>res(); s.onerror=()=>{ p=null; rej(); }; document.head.appendChild(s); }); return p; }
   window.__wdOpenMLSp=async function(o){ try{ await load(); window.WDMLSp.open(o||{}); }catch(e){ try{ showToast("Part 3 mashqi yuklanmadi. Internetni tekshiring.",IC.info); }catch(_){} } };
   window.addEventListener('load',()=>{ if(location.hash==='#mlsp') setTimeout(()=>window.__wdOpenMLSp(),1200); });
 })();
