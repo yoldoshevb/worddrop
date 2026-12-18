@@ -54,6 +54,9 @@
   Cache-Control: public, max-age=31536000, immutable
 /ml-sp/c1/*
   Cache-Control: public, max-age=31536000, immutable
+# Writing moduli ma'lumoti (versiyali)
+/ml-wr/*.json
+  Cache-Control: public, max-age=31536000, immutable
 
 /manifest.json
   Cache-Control: no-cache, no-store, must-revalidate

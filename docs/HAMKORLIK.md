@@ -867,3 +867,5 @@ Egasining talablari: hammasi 100% LaTeX bo'lsin, joy keng va tartibli bo'lsin, i
 - 2026-12-19 · Part 3: chegaralar soyali yuzalarga almashtirildi, taktil tugmalar, pushti aksent (~15%), bezak (qo'shtirnoq, aylana chiziqlar, gradient to'lqin) — mlsp.v9.js.
 
 - 2026-12-19 · Tuzoq mashqlari: tungi akvarel uslubi (pushti/ko'k ~30%+30%), qo'lda chizilgan yulduzlar, siljigan rangli soyalar — mlsp.v10.js, ml-sp/dz-wc.v1.webp.
+
+- 2026-12-19 · Multilevel Writing moduli (mlwr.v1.js, ml-wr/data.v1.json, tools/mlwr_content.py): imtihon varag'i xaritasi, 1.1/1.2/Part 2 ustaxonalari (skelet, rangli namuna anatomiyasi, 1.2 savollarni topish, iboralar), yozish stoli (jonli tekshiruv, iboralarni qo'yish, namuna, o'zini baholash 0–5, AI tekshiruv Pro/admin — ml-exam ml_score_writing), 60 daqiqalik to'liq mashq, 5 xil mashq (xatolar klinikasi 30 ta). Format: UZBMB yangi namuna (2025-yil oktabr). ml.v111.js: Writing kartasi + window.__wdMLApi; app.html: __wdOpenMLWr, __wdLoadML. QA: scripts/qa/mlwr.py.
