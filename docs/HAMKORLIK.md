@@ -861,3 +861,5 @@ Egasining talablari: hammasi 100% LaTeX bo'lsin, joy keng va tartibli bo'lsin, i
 - `lit-sync` orqali bazaga yoziladi.
 
 - 2026-12-18 · Part 3 kursi: bosh sahifa soddalashtirildi (bitta «Davom etish» tugmasi + oddiy bo'lim ro'yxati); ovoz Web Audio ga o'tkazildi — Telegram/WebView ichida ham chiqadi (mlsp.v7.js).
+
+- 2026-12-18 · Part 3 lobby: kurs kartasi soddalashtirildi (rangli chiziq va yo'l rasmi olib tashlandi), tuzoq mashqlari kartasi va o'yini qayta qurildi: 24 ta natija chizig'i, ovoz to'lqini, ketma-ketlik, rekord (mlsp.v8.js).

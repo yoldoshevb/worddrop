@@ -49,11 +49,11 @@ async def run(w, h, tag, dark=False, touch=False):
         # kurs: scripts/qa/mlsp_course.py tekshiradi
         # tuzoq mashqlari
         await pg.wait_for_selector('#spDrill'); await tap(pg, '#spDrill', touch)
-        await pg.wait_for_selector('.qz-b'); await pg.wait_for_timeout(2500)
-        await tap(pg, '.qz-b.n', touch); await pg.wait_for_selector('#drN'); await pg.wait_for_timeout(200)
+        await pg.wait_for_selector('.dz-bt'); await pg.wait_for_timeout(2500)
+        await tap(pg, '.dz-bt .n', touch); await pg.wait_for_selector('#drN'); await pg.wait_for_timeout(200)
         await pg.screenshot(path=f'/tmp/sp_{tag}_drill.png')
         for _ in range(23):
-            await tap(pg, '#drN', touch); await pg.wait_for_selector('.qz-b:not([disabled])'); await tap(pg, '.qz-b.y', touch); await pg.wait_for_selector('#drN')
+            await tap(pg, '#drN', touch); await pg.wait_for_selector('.dz-bt button:not([disabled])'); await tap(pg, '.dz-bt .y', touch); await pg.wait_for_selector('#drN')
         await tap(pg, '#drN', touch); await pg.wait_for_timeout(300)
         await pg.screenshot(path=f'/tmp/sp_{tag}_drill_end.png', full_page=True)
         await b.close()
