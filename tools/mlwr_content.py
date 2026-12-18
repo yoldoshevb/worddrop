@@ -5,6 +5,8 @@
 # Barcha topshiriq va namunalar original (real imtihon savollari ko'chirilmagan).
 # Ishga tushirish: python3 tools/mlwr_content.py  → fronted/ml-wr/data.v1.json
 import json, re, os, sys
+sys.path.insert(0, os.path.dirname(__file__))
+from mlwr_sets2 import SETS2
 
 ROLES = {
  "1.1": {"g": ["Salomlashish", "«Hi/Hey + ism,» — do'stga «Dear» shart emas."],
@@ -233,7 +235,7 @@ def plain(paras): return "\n".join(" ".join(t for _, t in p) for p in paras)
 def wc(s): return len(re.findall(r"[A-Za-z0-9'’-]+", s))
 
 out_sets = []
-for S in SETS:
+for S in SETS + SETS2:
     m11, m12, m2 = parse(S["m11"]), parse(S["m12"]), parse(S["m2"])
     w = (wc(plain(m11)), wc(plain(m12)), wc(plain(m2)))
     ok = 40 <= w[0] <= 62 and 120 <= w[1] <= 155 and 180 <= w[2] <= 200
@@ -351,9 +353,71 @@ RUBRIC = [
  [0, "Baholanmaydi", "Javob yo'q, mavzuga aloqasi yo'q yoki yodlangan matn."],
 ]
 
-data = {"v": 1, "roles": ROLES, "sets": out_sets, "ph": PH, "reg": REG, "regx": REGX, "stance": STANCE, "link": LINK, "clinic": CLINIC, "rubric": RUBRIC,
+
+METHOD = {
+ "1.1": [
+  ["Yangilikni toping", "Kiruvchi xatda bitta asosiy yangilik bor: yopilish, narx, jadval o'zgarishi. Do'stingizga aynan shu haqda yozasiz — qolgan tafsilotlar 1.2 uchun.",
+   ["Qaysi gap — asosiy yangilik?", ["The lift in our building is old and will be replaced from 3 March.", "We are also planning to improve the courtyard after the work.", "Best regards, Sardor Aliev"], 0, "Yangilik — lift almashtirilishi. Hovli haqidagi gap — qo'shimcha savol."]],
+  ["His-tuyg'u + sabab", "Topshiriq «write about your feelings» deydi. Bitta aniq his-tuyg'u va qisqa sabab yetarli: I'm annoyed, because…",
+   ["Qaysi gap his-tuyg'u talabini to'liq bajaradi?", ["I'm really annoyed, because I live on the ninth floor!", "I have feelings about this.", "It is bad."], 0, "His-tuyg'u aniq (annoyed) va sababi bor."]],
+  ["Aniq taklif", "«What should be done» — 1–2 ta aniq taklif. «They should do something» degan umumiy gap ball bermaydi.",
+   ["Qaysi taklif aniq?", ["They should do something about it.", "They should deliver heavy shopping for older neighbours.", "Things must change."], 1, "Kim, nima, kimga — hammasi aniq."]],
+  ["Do'stona til", "Qisqartmalar, undovlar, savollar tabiiy: Guess what? / Can you believe it? Rasmiy iboralar do'stga xatni sun'iy qiladi.",
+   ["Do'stga qaysi boshlanish mos?", ["I am writing to inform you about the lift.", "Did you get the note about the lift?", "Dear Sir, regarding the lift…"], 1, "Savol bilan jonli boshlanish — 1.1 uslubi."]],
+  ["~50 so'z", "Taxminan 50 so'z: salomlashish, 3–4 gap, yakun. 30 so'z — vazifa to'liq emas; 90 so'z — vaqt 1.2 va Part 2 dan ketadi.",
+   ["1.1 uchun qaysi hajm to'g'ri?", ["~25 so'z: faqat yangilik", "~50 so'z: yangilik, his-tuyg'u, taklif, savol", "~110 so'z: hamma narsa batafsil"], 1, "To'rt qism va ~50 so'z — topshiriq talabi."]],
+ ],
+ "1.2": [
+  ["Savollarni sanang", "Kiruvchi xatda odatda 2–3 savol bor. Har biri — alohida paragraf. Bittasini o'tkazib yuborish — eng ko'p uchraydigan ball yo'qotish sababi.",
+   ["Lift haqidagi xatda javob talab qiladigan nechta savol bor?", ["1", "2", "3"], 2, "Yordam, velosipedlar va hovli — uchta savol."]],
+  ["Murojaat va imzo juftligi", "Ism ma'lum → Dear Mr Aliev … Yours sincerely. Ism noma'lum → Dear Sir or Madam … Yours faithfully. Kind regards — ikkalasida ham bo'ladi.",
+   ["«Dear Sir or Madam» bilan qaysi yakun?", ["Yours sincerely,", "Yours faithfully,", "Cheers,"], 1, "Noma'lum odamga — Yours faithfully."]],
+  ["Birinchi paragraf: maqsad + munosabat", "Thank you for your email about… + While I understand…, I am concerned… Bu ikki gap his-tuyg'u talabini ham bajaradi.",
+   ["Qaysi boshlanish eng yaxshi?", ["Hello, I got your email.", "Thank you for your email about the lift. While I understand it needs replacing, I am concerned about elderly residents.", "I want to say many things about the lift."], 1, "Maqsad + tushunish + xavotir — bitta paragrafda."]],
+  ["Javob + sabab + tafsilot", "Har savolga: javob → nega → aniq tafsilot. Yangi savolga «As for… / Regarding…» bilan o'ting.",
+   ["Qaysi javob to'liqroq?", ["The ground floor.", "As for bicycles, the empty room on the ground floor could be used, provided it can be locked.", "I don't know where."], 1, "Javob, joy va shart — to'liq javob."]],
+  ["Uslubni tekshiring", "Qisqartmasiz (I am, do not), og'zaki so'zsiz (gonna, stuff), buyruqsiz (Fix it!) — o'rniga I would suggest…",
+   ["Qaysi gap rasmiy xatga mos EMAS?", ["I would be grateful if you could reply.", "You gotta fix the lift fast.", "I look forward to hearing from you."], 1, "«gotta» va buyruq — og'zaki uslub."]],
+ ],
+ "2": [
+  ["Pozitsiyani tanlang", "Avval tomonni tanlang: ha, yo'q yoki shartli ha (… provided that …). Ikkala tomonni teng yozish — «stance is not clear» xavfi.",
+   ["«Should cars be banned from city centres?» — qaysi kirish aniq?", ["Cars have advantages and disadvantages.", "I strongly believe cars should be banned from city centres, provided that public transport improves.", "Many people drive cars."], 1, "Aniq tomon va shart."]],
+  ["Ikki sabab — ikki paragraf", "Har paragraf: sabab gapi → tushuntirish → misol. Ikki kuchli sabab uchta zaif sababdan yaxshi.",
+   ["Qaysi gap paragrafni boshlaydigan sabab gapi?", ["The main reason is that traffic pollutes the air in the centre.", "For example, my street.", "In conclusion, yes."], 0, "Sabab gapi paragraf nima haqida ekanini aytadi."]],
+  ["Aniq misol", "Misol — real yoki shaxsiy: shahar, raqam, tanish odam. «For example, many people think so» — misol emas.",
+   ["Qaysi biri haqiqiy misol?", ["For example, many people think so.", "For instance, when the street near our bazaar was closed to cars, it became busier with shoppers.", "For example, it is good."], 1, "Aniq joy va natija bor."]],
+  ["E'tiroz va javob", "Qarshi fikrni tan oling va javob bering: Admittedly, … However, … Bu C1 darajasining belgisi.",
+   ["Qaysi biri yaxshi e'tiroz?", ["Some people disagree, but they are wrong.", "Admittedly, a ban may be hard for delivery drivers. However, they could receive special permits.", "There are other opinions too."], 1, "Qarshi fikr hurmat bilan tan olinib, javob berilgan."]],
+  ["Xulosa va forum ohangi", "Pozitsiyani boshqa so'zlar bilan takrorlang. Bu forum posti, shuning uchun oxirida o'quvchilarga savol berish tabiiy.",
+   ["Qaysi xulosa eng yaxshi?", ["In conclusion, that is all.", "To sum up, a car-free centre would make our cities healthier. Would it work where you live?", "Thank you for reading my essay about cars and other things."], 1, "Pozitsiya + forumga savol."]],
+ ],
+}
+UPG = [
+ ["I didn't know about the change. I was surprised.", ["Not knowing about the change, I was surprised.", "I didn't know about the change, so I was surprised.", "I was surprised because I didn't knew."], "Sifatdosh oborot — ikki gapni ixcham bog'laydi."],
+ ["If the club told us earlier, we would plan.", ["Had the club told us earlier, we would have planned our holidays.", "If the club would tell us, we will plan.", "If the club told us earlier, we plan."], "Inversiyali shart (Had …) — C1 tuzilmasi."],
+ ["People rarely talk about this problem.", ["Rarely do people talk about this problem.", "Rarely people talk about this problem.", "People talk rarely about this problem."], "Rarely / Seldom / Never bilan inversiya."],
+ ["The most important thing is time.", ["What matters most is time.", "The most important thing it is time.", "Time is important thing."], "What-cleft — urg'u beradi."],
+ ["The coach left. Everyone liked him.", ["The coach, whom everyone liked, has left.", "The coach which everyone liked him left.", "The coach left, everyone liked."], "Ajratilgan aniqlovchi ergash gap."],
+ ["They will build a car park next year.", ["A car park is to be built next year.", "A car park will built next year.", "They will be build a car park."], "is to be + V3 — rasmiy reja (passiv)."],
+ ["It is possible that the price will go up.", ["The price may well go up.", "The price can goes up.", "Possible the price will up."], "may well — ehtimollik, C1 lug'ati."],
+ ["I think this is a good idea, but it is expensive.", ["Although it is undoubtedly a good idea, it would be costly.", "I think good idea but expensive.", "It is good idea, but expensive, I think."], "Although + kuchaytiruvchi ravish."],
+ ["Many students work. So they cannot come in the morning.", ["Since many students work, morning classes would be impossible for them.", "Many students work, so they can't come morning.", "Because many students working, they cannot come."], "Since + sabab — bitta murakkab gap."],
+ ["Online lessons are cheap. They are also flexible.", ["Not only are online lessons cheaper, but they are also more flexible.", "Online lessons are cheap and also flexible too.", "Not only online lessons are cheap, but flexible."], "Not only … but also — inversiya bilan."],
+]
+VOCAB = [
+ ["Ta'lim", [["acquire practical skills", "amaliy ko'nikma egallash"], ["rote learning", "mexanik yodlash"], ["a well-rounded education", "har tomonlama ta'lim"], ["academic pressure", "o'qish bosimi"], ["assess students fairly", "o'quvchilarni adolatli baholash"], ["lifelong learning", "umrbod o'rganish"]]],
+ ["Ish", [["work-life balance", "ish va hayot muvozanati"], ["job security", "ish barqarorligi"], ["career prospects", "martaba istiqboli"], ["a long commute", "ishga uzoq yo'l"], ["flexible working hours", "moslashuvchan ish vaqti"], ["boost productivity", "samaradorlikni oshirish"]]],
+ ["Texnologiya", [["screen time", "ekran oldida o'tkaziladigan vaqt"], ["rely heavily on", "… ga qattiq tayanish"], ["access information instantly", "ma'lumotni darhol olish"], ["the digital divide", "raqamli tengsizlik"], ["online privacy", "onlayn shaxsiy daxlsizlik"], ["be addicted to", "… ga qaram bo'lish"]]],
+ ["Atrof-muhit", [["reduce carbon emissions", "uglerod chiqindisini kamaytirish"], ["single-use plastic", "bir martalik plastik"], ["raise public awareness", "jamoatchilik xabardorligini oshirish"], ["a sustainable lifestyle", "barqaror turmush tarzi"], ["take drastic measures", "keskin choralar ko'rish"], ["air quality", "havo sifati"]]],
+ ["Shahar va transport", [["traffic congestion", "tirbandlik"], ["the public transport network", "jamoat transporti tarmog'i"], ["a pedestrian zone", "piyodalar hududi"], ["affordable housing", "arzon uy-joy"], ["the historic centre", "tarixiy markaz"], ["urban sprawl", "shaharning tartibsiz kengayishi"]]],
+ ["Sog'liq", [["a sedentary lifestyle", "kam harakat turmush tarzi"], ["mental well-being", "ruhiy salomatlik"], ["processed food", "qayta ishlangan oziq-ovqat"], ["regular physical activity", "muntazam jismoniy faollik"], ["access to healthcare", "tibbiy xizmatdan foydalanish imkoni"], ["a balanced diet", "muvozanatli ovqatlanish"]]],
+ ["Madaniyat", [["preserve traditions", "an'analarni saqlash"], ["cultural heritage", "madaniy meros"], ["public funding", "davlat moliyalashtiruvi"], ["broaden your horizons", "dunyoqarashni kengaytirish"], ["local craftsmanship", "mahalliy hunarmandchilik"], ["a sense of identity", "o'zlik hissi"]]],
+ ["Jamiyat", [["low-income families", "kam ta'minlangan oilalar"], ["equal opportunities", "teng imkoniyatlar"], ["community spirit", "jamoa ruhi"], ["the younger generation", "yosh avlod"], ["social inequality", "ijtimoiy tengsizlik"], ["have a positive impact on", "… ga ijobiy ta'sir ko'rsatish"]]],
+]
+
+data = {"v": 2, "method": METHOD, "upg": UPG, "vocab": VOCAB, "roles": ROLES, "sets": out_sets, "ph": PH, "reg": REG, "regx": REGX, "stance": STANCE, "link": LINK, "clinic": CLINIC, "rubric": RUBRIC,
         "src": "UZBMB, «Yozma ish yangi format namuna» (2025-yil oktabr)"}
 for c in CLINIC: assert c[1] in c[0], c
 os.makedirs("fronted/ml-wr", exist_ok=True)
-json.dump(data, open("fronted/ml-wr/data.v1.json", "w"), ensure_ascii=False, separators=(",", ":"))
-print("ok", os.path.getsize("fronted/ml-wr/data.v1.json"), file=sys.stderr)
+json.dump(data, open("fronted/ml-wr/data.v2.json", "w"), ensure_ascii=False, separators=(",", ":"))
+print("ok", os.path.getsize("fronted/ml-wr/data.v2.json"), file=sys.stderr)
