@@ -865,3 +865,5 @@ Egasining talablari: hammasi 100% LaTeX bo'lsin, joy keng va tartibli bo'lsin, i
 - 2026-12-18 · Part 3 lobby: kurs kartasi soddalashtirildi (rangli chiziq va yo'l rasmi olib tashlandi), tuzoq mashqlari kartasi va o'yini qayta qurildi: 24 ta natija chizig'i, ovoz to'lqini, ketma-ketlik, rekord (mlsp.v8.js).
 
 - 2026-12-19 · Part 3: chegaralar soyali yuzalarga almashtirildi, taktil tugmalar, pushti aksent (~15%), bezak (qo'shtirnoq, aylana chiziqlar, gradient to'lqin) — mlsp.v9.js.
+
+- 2026-12-19 · Tuzoq mashqlari: tungi akvarel uslubi (pushti/ko'k ~30%+30%), qo'lda chizilgan yulduzlar, siljigan rangli soyalar — mlsp.v10.js, ml-sp/dz-wc.v1.webp.
