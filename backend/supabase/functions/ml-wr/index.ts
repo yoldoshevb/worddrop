@@ -2,7 +2,8 @@
 // Rasmiy yangi format (UZBMB «Yozma ish yangi format namuna», 2025-yil oktabr): har topshiriqqa bitta umumiy ball 0–5,
 // o'z darajasiga nisbatan (1.1 — B1, 1.2 — B2, Part 2 — C1). Qo'shimcha: 4 diagnostik mezon (0–5), har savol qamrovi,
 // pozitsiya aniqligi, tuzatishlar, yaxshilangan versiya va keyingi mashq yo'nalishi (ilovadagi xato turlari bilan bir xil).
-// Ruxsat: faqat Pro yoki admin (wd_ml_access). Imtihon funksiyasi (ml-exam) va bepul urinishlarga tegmaydi.
+// Ruxsat: hisobga kirgan har kim — kunlik limit: bepul 3, Pro 40, admin cheksiz (hisob wd_tg_kv "wr_day:YYYY-MM-DD").
+// Imtihon funksiyasi (ml-exam) va uning bepul urinishlariga tegmaydi.
 // Rejimlar: wr_access, wr_score.
 import { createClient } from "npm:@supabase/supabase-js@2";
 import { groqJson } from "../ml-exam/examiner.ts";
@@ -18,7 +19,7 @@ const MODELS = [
   { id: "openai/gpt-oss-120b", extra: { include_reasoning: false, reasoning_effort: "medium" } },
   { id: "qwen/qwen3.8-27b", extra: { reasoning_effort: "none", reasoning_format: "hidden" } },
 ];
-const FOCUS = ["pts", "formal", "greet", "sign", "feel", "sugg", "stance", "example", "conc", "concl", "paras", "links", "rep", "long", "err", "len_low", "len_high"];
+const FOCUS = ["prep", "pts", "formal", "greet", "sign", "feel", "sugg", "stance", "example", "conc", "concl", "paras", "links", "rep", "long", "err", "len_low", "len_high"];
 const TASK = {
   "1.1": { lvl: "B1", kind: "informal letter/email to a friend, about 50 words", need: "react to the news, give feelings, say what should be done; informal register (contractions natural); greeting and friendly sign-off" },
   "1.2": { lvl: "B2", kind: "formal letter/email to the sender of the input message, 120-150 words", need: "answer EVERY question in the input message in its own paragraph, give feelings/attitude politely, consistent formal register (no contractions or slang), correct greeting/sign-off pair (Dear Mr X → Yours sincerely; Dear Sir or Madam → Yours faithfully)" },
@@ -36,14 +37,19 @@ Each task receives ONE holistic mark 0-5, judged against the task's own target l
 Calibration from the official sample: a short friendly email with simple errors and simple linking scored 4 for Task 1.1; a formal reply that was on topic but mixed register and had meaning-affecting errors scored 2 for Task 1.2; a formal reply with appropriate register and complex structures that did not fully address the questions scored 3; a forum post that was relevant but had no clear stance scored 2-4 depending on language range.
 Be fair: do not cap strong answers, do not inflate weak ones. Penalise missed questions, wrong register, unclear stance, word count far outside the range, copied input text.
 Also give four diagnostic sub-scores 0-5 (task = task achievement & register, org = organisation & cohesion, lex = vocabulary, gram = grammar & accuracy incl. spelling/punctuation) — they explain the holistic mark, they are NOT averaged into it.
+Prepositions are the most frequent error of Uzbek learners: check EVERY preposition (dependent prepositions after verbs/adjectives/nouns, time and place prepositions, prepositions used where English needs none, e.g. "discuss about", "contact with"). List each preposition mistake in "corr" first, and if there are two or more, set "focus" to "prep".
 Write all feedback in standard literary Uzbek (Latin script with o' g'), concrete, kind and short. Corrections: only real mistakes copied exactly from the candidate's text (max 6).
 "better": rewrite the candidate's own text at the target level, keeping their ideas, structure and length range — so they can compare.
-"focus": the single most useful area to practise next, one id from: ${FOCUS.join(", ")} (pts=missed questions, formal=informal language in a formal letter, greet/sign=greeting or sign-off, feel=no feelings, sugg=no suggestion, stance=unclear position, example=no examples, conc=no counter-argument, concl=no conclusion, paras=paragraphing, links=cohesion, rep=repetition, long=over-long sentences, err=grammar errors, len_low/len_high=length).
+"focus": the single most useful area to practise next, one id from: ${FOCUS.join(", ")} (prep=wrong or missing prepositions, pts=missed questions, formal=informal language in a formal letter, greet/sign=greeting or sign-off, feel=no feelings, sugg=no suggestion, stance=unclear position, example=no examples, conc=no counter-argument, concl=no conclusion, paras=paragraphing, links=cohesion, rep=repetition, long=over-long sentences, err=grammar errors, len_low/len_high=length).
 Return JSON only:
 {"mark":0-5,"task":0-5,"org":0-5,"lex":0-5,"gram":0-5,"points":[{"q":"question from the input (1.2 only)","ok":true|false,"uz":"short note"}],"stance":"clear"|"unclear"|"n/a","good_uz":"...","fix_uz":"the most important improvement","corr":[{"wrong":"...","right":"...","uz":"why"}],"better":"...","focus":"id","summary_uz":"one sentence"}`;
 
-const lim = new Map<string, number[]>();
-function throttle(uid: string) { const now = Date.now(), L = (lim.get(uid) || []).filter((t) => now - t < 3600_000); if (L.length >= 12) return false; L.push(now); lim.set(uid, L); return true; }
+const LIMIT = { free: 3, pro: 40 };
+const dayKey = () => "wr_day:" + new Date(Date.now() + 5 * 3600_000).toISOString().slice(0, 10); // Toshkent kuni
+async function used(uid: string) { const { data } = await SB.from("wd_tg_kv").select("val").eq("key", dayKey()).maybeSingle(); return Number((data?.val as any)?.[uid] || 0); }
+async function bump(uid: string) { const k = dayKey(); const { data } = await SB.from("wd_tg_kv").select("val").eq("key", k).maybeSingle(); const v = (data?.val as any) || {}; v[uid] = Number(v[uid] || 0) + 1;
+  await SB.from("wd_tg_kv").upsert({ key: k, val: v, updated_at: new Date().toISOString() }); return v[uid]; }
+const cap = (u: { admin: boolean; pro: boolean }) => (u.admin ? 9999 : u.pro ? LIMIT.pro : LIMIT.free);
 
 async function who(req: Request) {
   const tok = (req.headers.get("authorization") || "").replace(/^Bearer\s+/i, "");
@@ -59,11 +65,11 @@ Deno.serve(async (req) => {
     const body = await req.json().catch(() => ({}));
     const mode = String(body.mode || "");
     const u = await who(req);
-    if (mode === "wr_access") return json(u ? { signed: true, pro: u.pro, admin: u.admin } : { signed: false, pro: false, admin: false });
+    if (mode === "wr_access") { if (!u) return json({ signed: false, pro: false, admin: false, left: 0 }); const n = await used(u.id); return json({ signed: true, pro: u.pro, admin: u.admin, left: Math.max(0, cap(u) - n), limit: cap(u) }); }
     if (mode !== "wr_score") return json({ error: "Noma'lum rejim" }, 400);
     if (!u) return json({ error: "Avval WordDrop hisobingizga kiring", signed: false }, 401);
-    if (!u.pro) return json({ error: "AI tekshiruv — WordDrop Pro'da", pro: false }, 403);
-    if (!u.admin && !throttle(u.id)) return json({ error: "Bir soatda 12 ta tekshiruv chegarasi. Birozdan keyin urinib ko'ring." }, 429);
+    const n0 = await used(u.id);
+    if (n0 >= cap(u)) return json({ error: u.pro ? "Bugungi AI tekshiruvlar tugadi. Ertaga yana." : `Bugungi ${LIMIT.free} ta bepul AI tekshiruv tugadi. Pro'da kuniga ${LIMIT.pro} ta.`, pro: u.pro, quota: true, left: 0 }, 429);
     const apiKey = Deno.env.get("GROQ_API_KEY"); if (!apiKey) return json({ error: "Server xatosi" }, 500);
     const t = String(body.task || ""); const T = TASK[t]; if (!T) return json({ error: "task?" }, 400);
     const s = body.set ?? {}; const text = clip(body.text, 5000);
@@ -85,7 +91,8 @@ ${body.plan ? `Candidate's own plan notes (may be in Uzbek, for context only): $
       corr: arr(r.corr).slice(0, 6).map((y: any) => ({ wrong: clip(y?.wrong, 200), right: clip(y?.right, 200), uz: clip(y?.uz, 200) })).filter((y: any) => y.wrong && y.right && text.includes(y.wrong)),
       better: clip(r.better, 2400), focus: FOCUS.includes(String(r.focus)) ? String(r.focus) : "", summary_uz: clip(r.summary_uz, 300),
     };
-    return json(out);
+    const n1 = await bump(u.id).catch(() => n0 + 1);
+    return json({ ...out, left: Math.max(0, cap(u) - n1) });
   } catch (e) {
     console.error("[ml-wr]", e);
     return json({ error: "Ichki xato" }, 500);

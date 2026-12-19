@@ -9,7 +9,7 @@ OUT='/tmp/wr'; os.makedirs(OUT,exist_ok=True)
 L12="""Dear Mrs Karimova,
 Thank you for your email about the timetable. While I understand the reason, I was disappointed, as I work on Saturdays.
 I would suggest starting the classes at 2 p.m. in the afternoon.
-As for online lessons, I would be very interested in them.
+As for online lessons, I would be very interested on them, and we discussed about it.
 Finally, it would be helpful if you could record the lessons and share materials.
 I look forward to hearing from you.
 Yours sincerely,
@@ -51,12 +51,26 @@ async def main(mode):
     await pg.click('[data-tab="yz"]'); await pg.click('[data-s="centre"]'); await pg.wait_for_selector('.inmail.find')
     for i in [3,4,5]: await pg.click(f'.inmail.find .s[data-i="{i}"]')
     await pg.click('#aGo'); await pg.click('#pGo'); await pg.click('#eSk'); await pg.fill('#eTa',"Hi Mrs Karimova,\nI'm writing because I am agree that it's bad.\nYours sincerely,\nAziz"); await pg.dispatch_event('#eTa','input'); await pg.click('#eGo'); await sh('s4_12')
-    await pg.click('#cB'); await pg.fill('#eTa',L12); await pg.dispatch_event('#eTa','input'); await pg.click('#eGo'); await pg.click('#cGo'); await pg.click('.mk[data-v="4"]'); await pg.click('#rSave'); await pg.click('#nH')
+    await pg.click('#cB'); await pg.fill('#eTa',L12); await pg.dispatch_event('#eTa','input'); await pg.click('#eGo'); await pg.wait_for_selector('#cAI .ai .aim'); await sh('s4_12ai'); await pg.click('#cGo'); await pg.click('.mk[data-v="4"]'); await pg.click('#rSave'); await pg.click('#nH')
     # Part 2
     await pg.click('.tile[data-t="2"]'); await pg.click('[data-tab="yz"]'); await pg.click('[data-s="bus"]'); await pg.click('[data-c="cond"]'); await pg.click('#aGo')
     await pg.fill('.fld textarea[data-k="st"]','ha, agar transport yaxshi bo\'lsa'); await sh('s2_2'); await pg.click('#pGo')
     await pg.fill('#eTa',"In my view, cars should be banned.\nFor instance, my street.\nAdmittedly it is hard; however, permits help.\nTo sum up, yes."); await pg.dispatch_event('#eTa','input'); await pg.click('#eGo'); await pg.click('#cGo'); await pg.click('.mk[data-v="2"]'); await pg.click('#rSave'); await pg.click('#nH')
     await sh('home2')
+    async def run_session():
+      n=0
+      while not await pg.query_selector('.tr-end') and n<80:
+        n+=1
+        if await pg.query_selector('.tr-o:not([disabled])'): await pg.click('.tr-o')
+        elif await pg.query_selector('#sIn:not([disabled])'):
+          await pg.fill('#sIn','in'); await pg.click('#sC')
+        if n==3: await sh('tr_card',False)
+        await pg.click('#sN')
+      await sh('tr_end')
+    await pg.click('[data-tr="prep"]'); await pg.wait_for_selector('.tr-hero'); await sh('tr_home')
+    await pg.click('#tGo'); await run_session(); await pg.click('#sB')
+    await pg.click('[data-u="verb"]'); await sh('tr_unit'); await pg.click('#uGo'); await run_session(); await pg.click('#sB'); await pg.click('[data-back]'); await pg.click('[data-back]')
+    await sh('before_lex'); await pg.click('[data-tr="lex"]', timeout=5000); await pg.click('#tGo', timeout=5000); await run_session(); await pg.click('#sB'); await pg.click('[data-back]')
     for k in ['clinic','reg','regx','stance','link','upg']:
       await pg.click(f'[data-d="{k}"]'); await pg.wait_for_selector('.dc',timeout=5000)
       while not await pg.query_selector('.dend'):
@@ -69,7 +83,7 @@ async def main(mode):
     for t in ['1.1','1.2','2']: await pg.click(f'[data-rt="{t}"]'); await pg.click(f'#mx{t.replace(".","")} .mk[data-v="3"]')
     await pg.click('#mAI'); await pg.wait_for_selector('#mOut .ai .aim'); await pg.click('#mOut [data-bv="p"]'); await sh('mockres'); await pg.click('[data-back]'); await pg.click('[data-back]')
     if await pg.query_selector('#hAll'): await pg.click('#hAll'); await sh('portfolio'); await pg.click('[data-back]')
-    for b_ in ['#wFmt','#wRub','#wVoc','#wPh']: await pg.click(b_); await pg.click('[data-back]')
+    for b_ in ['#wFmt','#wRub']: await pg.click(b_); await pg.click('[data-back]')
     await sh('home3')
     st=await pg.evaluate("JSON.parse(localStorage.getItem('wd_mlwr_v1'))")
     print('works:',len(st['works']),'method:',st.get('method'),'mock:',list(st.get('mock',{}).keys()))
