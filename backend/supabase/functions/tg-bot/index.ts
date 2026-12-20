@@ -7,7 +7,7 @@ import { scoreSpeaking } from "../ml-exam/ml.ts";
 import { groqJson } from "../ml-exam/examiner.ts";
 import { readCompletion, tutorMessage, translationTerm } from "./rich.ts";
 import { routes as llmRoutes, body as llmBody, call as llmCall, check as llmCheck, GROQ_CHAIN, GEMINI_REVIEW } from "../_shared/llm.ts";
-import { TOPICS, lessonPrompt, wordPrompt, reviewPrompt, checkLesson, checkWord, lessonRich, lessonPlain, wordRich, wordPlain, type Practice } from "./channel.ts";
+import { CATEGORIES, topicState, pickTopic, markUsed, allTopics, topicPrompt, checkTopic, contextFor, mix, lessonPrompt, wordPrompt, reviewPrompt, checkLesson, checkWord, lessonRich, lessonPlain, wordRich, wordPlain, type Practice } from "./channel.ts";
 // Supabase Edge Function: tg-bot  (WordDrop v99)
 // @WordDropUzBot — foydalanuvchilar bilan suhbat, kanal postlari va eslatmalar.
 //
@@ -1655,14 +1655,60 @@ async function postToChannel(channel: string, rich: string, plain: string, pract
   }
   return r;
 }
-async function channelMini(channel:string, day:string, slot:number){
-  const serial=Math.floor(Date.parse(day+"T00:00:00Z")/86400000);
-  const [kind,topic,point]=TOPICS[(serial*4+slot)%TOPICS.length];
-  const contexts=["at a train station","in a university library","during a job interview","in a café","at a family dinner","on a trip abroad","at a market","in an online meeting","at the doctor's"];
-  const context=contexts[(serial+slot)%contexts.length];
-  const lesson=await draftReviewed(lessonPrompt(kind,topic,point,context),checkLesson);
-  if(!lesson) return { ok:false, description:"lesson generation failed" };
-  return postToChannel(channel,lessonRich(kind,lesson),lessonPlain(kind,lesson),lesson.practice);
+/* Kanal mini-darsi: mavzu 365 kun ichida qaytmaydi, turkumlar navbat bilan (channel.ts).
+   Turkumdagi mavzular tugasa — AI yangi mavzu yozadi; yangisi ham bo'lmasa, takror chiqarmasdan dars o'tkazib yuboriladi. */
+const TOPIC_KEY = "channel-topics";
+async function newTopic(kind: string, st: ReturnType<typeof topicState>) {
+  const about = CATEGORIES.find((c) => c[0] === kind)?.[1] ?? kind;
+  const pool = allTopics(st);
+  for (let i = 0; i < 2; i++) {
+    const p = topicPrompt(kind, about, pool.filter((t) => t[0] === kind).map((t) => t[1]));
+    const t = checkTopic(await groq(p.system, p.user, 400, 0.9), kind, pool);
+    if (t) return t;
+  }
+  return null;
+}
+async function channelMini(channel: string, day: string, slot: number) {
+  const st = topicState(await kv(TOPIC_KEY), day);
+  const skip = new Set<string>();
+  let pick: { topic: [string, string, string]; cat: number } | null = null;
+  for (let n = 0; n < CATEGORIES.length && !pick; n++) {
+    const r = pickTopic(st, day, slot, skip);
+    if (!r) break;
+    if ("topic" in r) { pick = r; break; }
+    const t = await newTopic(r.exhausted, st);
+    if (t) { st.extra.push(t); pick = { topic: t, cat: r.cat }; }
+    else skip.add(r.exhausted);
+  }
+  if (!pick) { console.warn("[channel] no fresh topic, lesson skipped"); return { ok: true, skipped: true }; }
+  const [kind, topic, point] = pick.topic;
+  const lesson = await draftReviewed(lessonPrompt(kind, topic, point, contextFor(day, slot)), checkLesson);
+  if (!lesson) return { ok: false, description: "lesson generation failed" };
+  const r = await postToChannel(channel, lessonRich(kind, lesson), lessonPlain(kind, lesson), lesson.practice);
+  if (r.ok) {
+    // Cron har 5 daqiqada: tarixni qayta o'qib yozamiz, toki parallel yozuv yo'qolmasin.
+    const cur = topicState(await kv(TOPIC_KEY), day);
+    for (const t of st.extra) if (!cur.extra.some((x) => x[1] === t[1] && x[0] === t[0])) cur.extra.push(t);
+    await kvSet(TOPIC_KEY, markUsed(cur, pick, day));
+  }
+  return r;
+}
+/* Kechki viktorina so'zi: 365 kun ichida takrorlanmaydi */
+const QUIZ_KEY = "channel-quiz-words";
+async function quizWord(day: string): Promise<Word | null> {
+  const used: Record<string, string> = (await kv(QUIZ_KEY)) ?? {};
+  const cut = new Date(Date.parse(day + "T00:00:00Z") - 365 * 86400_000).toISOString().slice(0, 10);
+  for (const [k, d] of Object.entries(used)) if (d < cut) delete used[k];
+  let w: Word | null = null;
+  for (let i = 0; i < 12; i++) {
+    const x = await randomWord(mix(`quiz|${day}|${i}`));
+    if (!x) break;
+    w ??= x;
+    if (!used[x.id]) { w = x; break; }
+  }
+  if (w && used[w.id]) return null;   // 12 urinishda ham yangi so'z topilmadi — takror chiqarmaymiz
+  if (w) { used[w.id] = day; await kvSet(QUIZ_KEY, used); }
+  return w;
 }
 
 /* ───────── Cron (har 5 daqiqa) ───────── */
@@ -1683,7 +1729,7 @@ async function cron() {
     apDone.word = t.day; await kvSet("autopilot_done", apDone); log.ap_word = 1;
   }
   if (ap.quiz && t.hour === Number(ap.quiz_hour ?? 18) && apDone.quiz !== t.day) {
-    const w = await randomWord(Math.floor(Math.random() * 1e9));
+    const w = await quizWord(t.day);
     if (w) { const opts = [...(await distractors(w)), w.uz].sort(() => Math.random() - .5);
       await tg("sendPoll", { chat_id: await kv("channel"), question: `"${w.en}" so'zining tarjimasi qaysi?`, options: opts, type: "quiz", correct_option_id: opts.indexOf(w.uz), explanation: w.ex ? clip(w.ex, 200) : undefined }); }
     apDone.quiz = t.day; await kvSet("autopilot_done", apDone); log.ap_quiz = 1;
