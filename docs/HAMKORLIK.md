@@ -909,3 +909,5 @@ Egasining talablari: hammasi 100% LaTeX bo'lsin, joy keng va tartibli bo'lsin, i
 - Imtihon: 1 daq tayyorlanish halqasi + «Tayyorman», 2 daq yozuv; Part 2/3 avtomatik tekshiruvi; ml-wr sp_score part 2/3 (120 s, mavzu va bandlar AI ga).
 - To%liq imtihon: 1.1 + 1.2 + (2) + 3. Part 2 UI tayyor, rasmlar kelgach tools/mlsk_p2.py bilan ulanadi.
 - ml.v114.js lobbi matni.
+
+- 2026-12-20 · ChatGPT · GitHub main · Multilevel Speaking Part 2 v1 (Bexruz so‘rovi). `fronted/ml-speaking/p2/v1/` papkasiga 12 ta WebP (1024 × 768), 36 ta inglizcha savol va 60/120 soniyalik vaqtlar (`p2.json`), rasmli katalog va ulash tartibi (`README.md`) qo‘shildi. `tools/mlsk_p2.py` bilan mahalliy sinovda 12 ta karta o‘qildi (test namunalari bilan). Namuna javoblar va ilovaga ulash alohida bajariladi.

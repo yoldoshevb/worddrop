@@ -1,0 +1,194 @@
+[
+  {
+    "id": "01-public-speaking",
+    "topic": "Speaking in public",
+    "topicUz": "Omma oldida gapirish",
+    "pic": {
+      "url": "images/01-public-speaking.webp",
+      "desc": "A young woman holds a microphone and a card as she speaks to an audience."
+    },
+    "qs": [
+      "Describe a time when you spoke in front of a group of people.",
+      "How did that experience affect your confidence in speaking to others?",
+      "What can schools do to help students feel more comfortable speaking in public?"
+    ],
+    "prepSeconds": 60,
+    "speakSeconds": 120
+  },
+  {
+    "id": "02-challenge",
+    "topic": "Facing a challenge",
+    "topicUz": "Qiyinchilikni yengish",
+    "pic": {
+      "url": "images/02-challenge.webp",
+      "desc": "Two hikers with backpacks stop to look at the mountains from a rocky viewpoint."
+    },
+    "qs": [
+      "Tell me about a time when you did something you thought would be difficult.",
+      "What did you learn about yourself from that experience?",
+      "Why do some people enjoy taking on challenges while others avoid them?"
+    ],
+    "prepSeconds": 60,
+    "speakSeconds": 120
+  },
+  {
+    "id": "03-mentor",
+    "topic": "Learning from someone",
+    "topicUz": "Ustozdan o‘rganish",
+    "pic": {
+      "url": "images/03-mentor.webp",
+      "desc": "An older craftsman watches a young man paint a blue pattern inside a ceramic bowl."
+    },
+    "qs": [
+      "Describe a skill that someone taught you.",
+      "How did the way that person taught you affect your progress?",
+      "What makes a good teacher of a practical skill?"
+    ],
+    "prepSeconds": 60,
+    "speakSeconds": 120
+  },
+  {
+    "id": "04-changing-plans",
+    "topic": "A change of plan",
+    "topicUz": "Rejaning o‘zgarishi",
+    "pic": {
+      "url": "images/04-changing-plans.webp",
+      "desc": "A group of friends share a picnic under a shelter while it rains outside."
+    },
+    "qs": [
+      "Tell me about a time when you had to change your plans unexpectedly.",
+      "How did you feel about the change at first, and how did you feel afterwards?",
+      "When is it better to make a new plan than to stick to the original one?"
+    ],
+    "prepSeconds": 60,
+    "speakSeconds": 120
+  },
+  {
+    "id": "05-new-place",
+    "topic": "Adjusting to a new place",
+    "topicUz": "Yangi joyga moslashish",
+    "pic": {
+      "url": "images/05-new-place.webp",
+      "desc": "A man stands near a window with a potted plant and moving boxes around him."
+    },
+    "qs": [
+      "Describe a time when you found yourself in a new place or situation.",
+      "What helped you feel more at home there?",
+      "How can a community make newcomers feel welcome?"
+    ],
+    "prepSeconds": 60,
+    "speakSeconds": 120
+  },
+  {
+    "id": "06-teamwork",
+    "topic": "Working as a team",
+    "topicUz": "Jamoada ishlash",
+    "pic": {
+      "url": "images/06-teamwork.webp",
+      "desc": "Three students work on a model neighbourhood with small houses and trees."
+    },
+    "qs": [
+      "Tell me about a project or task you worked on with other people.",
+      "How did working together affect the final result?",
+      "How should a team handle disagreements about a task?"
+    ],
+    "prepSeconds": 60,
+    "speakSeconds": 120
+  },
+  {
+    "id": "07-helping",
+    "topic": "Helping someone",
+    "topicUz": "Birovga yordam berish",
+    "pic": {
+      "url": "images/07-helping.webp",
+      "desc": "A young woman helps an older woman with a suitcase on the steps at a railway station."
+    },
+    "qs": [
+      "Describe a time when you helped someone who was having a problem.",
+      "What difference did your help make to that person?",
+      "Why might people hesitate to offer help to a stranger?"
+    ],
+    "prepSeconds": 60,
+    "speakSeconds": 120
+  },
+  {
+    "id": "08-focus",
+    "topic": "Staying focused",
+    "topicUz": "Diqqatni jamlash",
+    "pic": {
+      "url": "images/08-focus.webp",
+      "desc": "A young man writes in a notebook at a desk with a lamp, books and a phone nearby."
+    },
+    "qs": [
+      "Tell me about a time when you had to concentrate on an important task.",
+      "How did your surroundings affect your ability to focus?",
+      "What can people do to manage digital distractions in everyday life?"
+    ],
+    "prepSeconds": 60,
+    "speakSeconds": 120
+  },
+  {
+    "id": "09-achievement",
+    "topic": "Reaching a goal",
+    "topicUz": "Maqsadga erishish",
+    "pic": {
+      "url": "images/09-achievement.webp",
+      "desc": "A runner crosses the finish line as spectators clap."
+    },
+    "qs": [
+      "Describe a personal goal that you worked hard to achieve.",
+      "How did reaching that goal influence what you wanted to do next?",
+      "Which matters more for long-term success, natural ability or regular practice? Why?"
+    ],
+    "prepSeconds": 60,
+    "speakSeconds": 120
+  },
+  {
+    "id": "10-reunion",
+    "topic": "Meeting again",
+    "topicUz": "Qayta uchrashuv",
+    "pic": {
+      "url": "images/10-reunion.webp",
+      "desc": "Two men hug on a railway platform next to a passenger train."
+    },
+    "qs": [
+      "Tell me about a time when you met a friend or relative after a long time apart.",
+      "What did the meeting make you realise about your relationship?",
+      "How has technology changed the way people maintain close relationships over a distance?"
+    ],
+    "prepSeconds": 60,
+    "speakSeconds": 120
+  },
+  {
+    "id": "11-problem-solving",
+    "topic": "Solving a practical problem",
+    "topicUz": "Amaliy muammoni hal qilish",
+    "pic": {
+      "url": "images/11-problem-solving.webp",
+      "desc": "A woman adjusts a bicycle chain while a man holds the wheel steady in a workshop."
+    },
+    "qs": [
+      "Describe a time when something you needed stopped working.",
+      "How did you deal with the problem, and what was the result?",
+      "What should people consider when deciding whether to repair something or replace it?"
+    ],
+    "prepSeconds": 60,
+    "speakSeconds": 120
+  },
+  {
+    "id": "12-traditions",
+    "topic": "Celebrating traditions",
+    "topicUz": "An’analar va bayramlar",
+    "pic": {
+      "url": "images/12-traditions.webp",
+      "desc": "A woman in a colourful dress dances to the sound of a frame drum at an outdoor celebration."
+    },
+    "qs": [
+      "Tell me about a celebration or tradition that you have taken part in.",
+      "What made that experience meaningful to you?",
+      "How can young people keep traditions alive while adapting them to modern life?"
+    ],
+    "prepSeconds": 60,
+    "speakSeconds": 120
+  }
+]
