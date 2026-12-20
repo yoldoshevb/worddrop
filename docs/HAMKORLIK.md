@@ -897,3 +897,6 @@ Egasining talablari: hammasi 100% LaTeX bo'lsin, joy keng va tartibli bo'lsin, i
 - ml.v113.js lobbi matni; app.html mlsk.v2.js.
 
 - 2026-12-20 · «Aka-uka Karamazovlar» muqovasi egasi yuborgan rasmga almashtirildi (egasi: «Men yuborgan muqovani qo'shing»): `fronted/lit-covers/dostoevsky-brothers-karamazov.v2.jpg` / `.webp` (735×1129 dan 600×922 ga kichraytirildi, nisbati saqlandi), `cover.img` → v2, `cover.bg`/`ink`/`accent` rasmning pastki to'q ko'k qismiga moslandi. v1 fayllari qoldirildi. `lit-sync` orqali bazaga yozildi.
+## 2026-12-20 — Speaking v3: sahifa cho%zilmaydi
+- mlsk.v3.js: har ekran bitta oynaga sig%adi (360x640 da ham, QA tekshiradi). Bosh sahifa: imtihon vaqt chizig%i (1.1/1.2/2/3) + tanlangan qism paneli + mikrofon. Savollar: bitta karta, mavzu/savol almashtirgich va surish. 1.2: juftlik almashtirgich, savol namunasi pastki varaqda. Usul: sahifalab. Natija: savol bo%yicha tablar + AI tab. Klass nomlari k- prefiksli (ilova CSS bilan to%qnashmasin).
+- QA: scripts/qa/mlsk.py [sm|ph|dk] toshib chiqishni tekshiradi.
