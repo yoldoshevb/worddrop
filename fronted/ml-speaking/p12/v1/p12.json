@@ -1,0 +1,482 @@
+[
+  {
+    "id": "01-swimming",
+    "topic": "Places to swim",
+    "pics": [
+      {
+        "url": "images/01-swimming-a.webp",
+        "desc": "A swimmer in a yellow cap rests at the edge of an indoor pool."
+      },
+      {
+        "url": "images/01-swimming-b.webp",
+        "desc": "Two friends laugh in the sea near a beach."
+      }
+    ],
+    "qs": [
+      "Describe and compare the two pictures.",
+      "Why might someone choose an indoor pool for regular swimming practice?",
+      "Which place would you prefer for a day with friends, and why?"
+    ],
+    "seconds": [
+      45,
+      30,
+      30
+    ]
+  },
+  {
+    "id": "02-bread",
+    "topic": "Making and buying bread",
+    "pics": [
+      {
+        "url": "images/02-bread-a.webp",
+        "desc": "A young woman presses a pattern into bread dough at home while an older woman watches."
+      },
+      {
+        "url": "images/02-bread-b.webp",
+        "desc": "A baker hands a customer a round loaf of bread at an outdoor market."
+      }
+    ],
+    "qs": [
+      "Describe and compare the two pictures.",
+      "Why do some people enjoy making bread at home?",
+      "If you had guests coming for dinner, would you make bread or buy it? Why?"
+    ],
+    "seconds": [
+      45,
+      30,
+      30
+    ]
+  },
+  {
+    "id": "03-photography",
+    "topic": "Taking photos",
+    "pics": [
+      {
+        "url": "images/03-photography-a.webp",
+        "desc": "A woman uses a camera on a tripod to photograph the mountains."
+      },
+      {
+        "url": "images/03-photography-b.webp",
+        "desc": "Three friends take a selfie with a phone in a city square."
+      }
+    ],
+    "qs": [
+      "Describe and compare the two pictures.",
+      "Why do many people use their phones to take photos when they travel?",
+      "When you visit a new place, do you prefer taking photos of the scenery or of the people you are with? Why?"
+    ],
+    "seconds": [
+      45,
+      30,
+      30
+    ]
+  },
+  {
+    "id": "04-films",
+    "topic": "Watching films",
+    "pics": [
+      {
+        "url": "images/04-films-a.webp",
+        "desc": "Two friends watch a film in a busy cinema with a tub of popcorn."
+      },
+      {
+        "url": "images/04-films-b.webp",
+        "desc": "An adult and a child sit on a sofa watching a giraffe on television."
+      }
+    ],
+    "qs": [
+      "Describe and compare the two pictures.",
+      "How can watching a film with a large audience change the experience?",
+      "What kind of film would you prefer to watch at home, and why?"
+    ],
+    "seconds": [
+      45,
+      30,
+      30
+    ]
+  },
+  {
+    "id": "05-commuting",
+    "topic": "Getting around the city",
+    "pics": [
+      {
+        "url": "images/05-commuting-a.webp",
+        "desc": "A cyclist with a helmet and a backpack rides along a tree-lined cycle lane."
+      },
+      {
+        "url": "images/05-commuting-b.webp",
+        "desc": "A woman stands in a crowded train carriage and looks out of the window."
+      }
+    ],
+    "qs": [
+      "Describe and compare the two pictures.",
+      "What are the advantages of taking the train during rush hour?",
+      "What would make it easier for people in your area to cycle to work?"
+    ],
+    "seconds": [
+      45,
+      30,
+      30
+    ]
+  },
+  {
+    "id": "06-gardening",
+    "topic": "Growing vegetables",
+    "pics": [
+      {
+        "url": "images/06-gardening-a.webp",
+        "desc": "A man picks tomatoes in a garden beside a basket of ripe tomatoes."
+      },
+      {
+        "url": "images/06-gardening-b.webp",
+        "desc": "A woman waters tomato plants in pots on an apartment balcony."
+      }
+    ],
+    "qs": [
+      "Describe and compare the two pictures.",
+      "What problems might people have when they grow vegetables on a balcony?",
+      "What would you like to grow at home, and why?"
+    ],
+    "seconds": [
+      45,
+      30,
+      30
+    ]
+  },
+  {
+    "id": "07-running",
+    "topic": "Going for a run",
+    "pics": [
+      {
+        "url": "images/07-running-a.webp",
+        "desc": "A man runs on a treadmill in a gym."
+      },
+      {
+        "url": "images/07-running-b.webp",
+        "desc": "Two men jog together along a path in a park by the water."
+      }
+    ],
+    "qs": [
+      "Describe and compare the two pictures.",
+      "Why might someone choose to run in a gym instead of a park?",
+      "Would you find it easier to exercise regularly alone or with a friend? Why?"
+    ],
+    "seconds": [
+      45,
+      30,
+      30
+    ]
+  },
+  {
+    "id": "08-science",
+    "topic": "Learning about bridges",
+    "pics": [
+      {
+        "url": "images/08-science-a.webp",
+        "desc": "Two students work together on a wooden model bridge."
+      },
+      {
+        "url": "images/08-science-b.webp",
+        "desc": "A teacher points to a drawing of a bridge on the board as students watch."
+      }
+    ],
+    "qs": [
+      "Describe and compare the two pictures.",
+      "What can students learn from building a model themselves?",
+      "If you were learning about bridges, which activity would you like to do first? Why?"
+    ],
+    "seconds": [
+      45,
+      30,
+      30
+    ]
+  },
+  {
+    "id": "09-meals",
+    "topic": "Making time for lunch",
+    "pics": [
+      {
+        "url": "images/09-meals-a.webp",
+        "desc": "A family chats around a table with plov, bread and tea."
+      },
+      {
+        "url": "images/09-meals-b.webp",
+        "desc": "A man eats a sandwich at his desk while looking at his laptop."
+      }
+    ],
+    "qs": [
+      "Describe and compare the two pictures.",
+      "Why do some people eat lunch while they work?",
+      "How important is it for families to eat together? Why?"
+    ],
+    "seconds": [
+      45,
+      30,
+      30
+    ]
+  },
+  {
+    "id": "10-dogs",
+    "topic": "Looking after dogs",
+    "pics": [
+      {
+        "url": "images/10-dogs-a.webp",
+        "desc": "A woman plays with a dog carrying a tennis ball in a park."
+      },
+      {
+        "url": "images/10-dogs-b.webp",
+        "desc": "A man sets down a bowl of food for a dog at an animal shelter."
+      }
+    ],
+    "qs": [
+      "Describe and compare the two pictures.",
+      "What responsibilities come with having a dog at home?",
+      "Would you enjoy helping at an animal shelter? Why or why not?"
+    ],
+    "seconds": [
+      45,
+      30,
+      30
+    ]
+  },
+  {
+    "id": "11-live-music",
+    "topic": "Live music",
+    "pics": [
+      {
+        "url": "images/11-live-music-a.webp",
+        "desc": "A violinist plays with other musicians in a concert hall."
+      },
+      {
+        "url": "images/11-live-music-b.webp",
+        "desc": "A guitarist sings in a public square as people stop to listen."
+      }
+    ],
+    "qs": [
+      "Describe and compare the two pictures.",
+      "What challenges might a musician face when playing in the street?",
+      "Where would you prefer to hear live music, and why?"
+    ],
+    "seconds": [
+      45,
+      30,
+      30
+    ]
+  },
+  {
+    "id": "12-payment",
+    "topic": "Paying for purchases",
+    "pics": [
+      {
+        "url": "images/12-payment-a.webp",
+        "desc": "A customer hands coins to a cashier at a bakery."
+      },
+      {
+        "url": "images/12-payment-b.webp",
+        "desc": "A customer holds a phone over a card reader in a café."
+      }
+    ],
+    "qs": [
+      "Describe and compare the two pictures.",
+      "Why do some shoppers prefer to pay with their phones?",
+      "When might it be useful to carry cash? Give an example."
+    ],
+    "seconds": [
+      45,
+      30,
+      30
+    ]
+  },
+  {
+    "id": "13-holidays",
+    "topic": "Family holidays",
+    "pics": [
+      {
+        "url": "images/13-holidays-a.webp",
+        "desc": "A family builds a snowman together in the mountains."
+      },
+      {
+        "url": "images/13-holidays-b.webp",
+        "desc": "A family builds a sandcastle on a sunny beach."
+      }
+    ],
+    "qs": [
+      "Describe and compare the two pictures.",
+      "How would a family prepare differently for these two trips?",
+      "Would you rather take a holiday in winter or in summer? Why?"
+    ],
+    "seconds": [
+      45,
+      30,
+      30
+    ]
+  },
+  {
+    "id": "14-directions",
+    "topic": "Finding your way",
+    "pics": [
+      {
+        "url": "images/14-directions-a.webp",
+        "desc": "A shopkeeper points down the street as a visitor with a map looks on."
+      },
+      {
+        "url": "images/14-directions-b.webp",
+        "desc": "A traveller checks a route on her phone in a city street."
+      }
+    ],
+    "qs": [
+      "Describe and compare the two pictures.",
+      "What can a local person tell you that a map might not show?",
+      "If you got lost in a new city, what would you do first? Why?"
+    ],
+    "seconds": [
+      45,
+      30,
+      30
+    ]
+  },
+  {
+    "id": "15-games",
+    "topic": "Playing games",
+    "pics": [
+      {
+        "url": "images/15-games-a.webp",
+        "desc": "Two people concentrate on a game of chess at an outdoor table."
+      },
+      {
+        "url": "images/15-games-b.webp",
+        "desc": "Two friends use controllers to play a racing game at home."
+      }
+    ],
+    "qs": [
+      "Describe and compare the two pictures.",
+      "What skills can people develop by playing chess?",
+      "Which game would you choose for an evening with a friend, and why?"
+    ],
+    "seconds": [
+      45,
+      30,
+      30
+    ]
+  },
+  {
+    "id": "16-work",
+    "topic": "Different workplaces",
+    "pics": [
+      {
+        "url": "images/16-work-a.webp",
+        "desc": "A woman carries a tray of flowers in a greenhouse."
+      },
+      {
+        "url": "images/16-work-b.webp",
+        "desc": "A man studies a bar chart on a computer screen in an office."
+      }
+    ],
+    "qs": [
+      "Describe and compare the two pictures.",
+      "What might be difficult about working in each of these places?",
+      "Would you prefer a job where you move around or a desk job? Why?"
+    ],
+    "seconds": [
+      45,
+      30,
+      30
+    ]
+  },
+  {
+    "id": "17-volunteering",
+    "topic": "Helping the community",
+    "pics": [
+      {
+        "url": "images/17-volunteering-a.webp",
+        "desc": "Two volunteers plant a young tree in a park."
+      },
+      {
+        "url": "images/17-volunteering-b.webp",
+        "desc": "Two volunteers pack food into boxes for distribution."
+      }
+    ],
+    "qs": [
+      "Describe and compare the two pictures.",
+      "How could planting trees make a neighbourhood a better place to live?",
+      "Which of these projects would you volunteer for, and why?"
+    ],
+    "seconds": [
+      45,
+      30,
+      30
+    ]
+  },
+  {
+    "id": "18-accommodation",
+    "topic": "Places to stay",
+    "pics": [
+      {
+        "url": "images/18-accommodation-a.webp",
+        "desc": "A traveller packs a backpack in a shared room with bunk beds."
+      },
+      {
+        "url": "images/18-accommodation-b.webp",
+        "desc": "A woman opens the curtains in a private hotel room overlooking a city."
+      }
+    ],
+    "qs": [
+      "Describe and compare the two pictures.",
+      "What are the advantages of staying in a hostel?",
+      "What matters most to you when choosing a place to stay on holiday? Why?"
+    ],
+    "seconds": [
+      45,
+      30,
+      30
+    ]
+  },
+  {
+    "id": "19-news",
+    "topic": "Following the news",
+    "pics": [
+      {
+        "url": "images/19-news-a.webp",
+        "desc": "A man reads a newspaper at the kitchen table."
+      },
+      {
+        "url": "images/19-news-b.webp",
+        "desc": "A woman watches a news presenter on television."
+      }
+    ],
+    "qs": [
+      "Describe and compare the two pictures.",
+      "Why might some people prefer watching the news to reading it?",
+      "How do you usually find out what is happening in your area? Why do you use that method?"
+    ],
+    "seconds": [
+      45,
+      30,
+      30
+    ]
+  },
+  {
+    "id": "20-cooking",
+    "topic": "Learning to cook",
+    "pics": [
+      {
+        "url": "images/20-cooking-a.webp",
+        "desc": "A chef shows a group of students how to roll out pasta dough."
+      },
+      {
+        "url": "images/20-cooking-b.webp",
+        "desc": "A man rolls out dough at home while watching a video on a tablet."
+      }
+    ],
+    "qs": [
+      "Describe and compare the two pictures.",
+      "How could a cooking teacher help a beginner who makes a mistake?",
+      "What dish would you like to learn to make, and how would you learn?"
+    ],
+    "seconds": [
+      45,
+      30,
+      30
+    ]
+  }
+]
