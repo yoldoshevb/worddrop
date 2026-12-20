@@ -4,7 +4,7 @@
 // pozitsiya aniqligi, tuzatishlar, yaxshilangan versiya va keyingi mashq yo'nalishi (ilovadagi xato turlari bilan bir xil).
 // Ruxsat: hisobga kirgan har kim — kunlik limit: bepul 3, Pro 40, admin cheksiz (hisob wd_tg_kv "wr_day:YYYY-MM-DD").
 // Imtihon funksiyasi (ml-exam) va uning bepul urinishlariga tegmaydi.
-// Rejimlar: wr_access, wr_score.
+// Rejimlar: wr_access, wr_score (Writing), sp_score (Speaking Part 1.1 — 3 javob transkripti bilan).
 import { createClient } from "npm:@supabase/supabase-js@2";
 import { groqJson } from "../ml-exam/examiner.ts";
 
@@ -66,11 +66,32 @@ Deno.serve(async (req) => {
     const mode = String(body.mode || "");
     const u = await who(req);
     if (mode === "wr_access") { if (!u) return json({ signed: false, pro: false, admin: false, left: 0 }); const n = await used(u.id); return json({ signed: true, pro: u.pro, admin: u.admin, left: Math.max(0, cap(u) - n), limit: cap(u) }); }
-    if (mode !== "wr_score") return json({ error: "Noma'lum rejim" }, 400);
+    if (mode !== "wr_score" && mode !== "sp_score") return json({ error: "Noma'lum rejim" }, 400);
     if (!u) return json({ error: "Avval WordDrop hisobingizga kiring", signed: false }, 401);
     const n0 = await used(u.id);
     if (n0 >= cap(u)) return json({ error: u.pro ? "Bugungi AI tekshiruvlar tugadi. Ertaga yana." : `Bugungi ${LIMIT.free} ta bepul AI tekshiruv tugadi. Pro'da kuniga ${LIMIT.pro} ta.`, pro: u.pro, quota: true, left: 0 }, 429);
     const apiKey = Deno.env.get("GROQ_API_KEY"); if (!apiKey) return json({ error: "Server xatosi" }, 500);
+    if (mode === "sp_score") {
+      const items = arr(body.items).slice(0, 3).map((x: any) => ({ q: clip(x?.q, 200), text: clip(x?.text, 1500), sec: Math.max(0, Math.min(60, Number(x?.sec) || 0)), voiced: Math.max(0, Math.min(60, Number(x?.voiced) || 0)), pauses: Math.max(0, Math.min(30, Math.round(Number(x?.pauses) || 0))) }));
+      if (!items.length || items.every((x: any) => words(x.text) < 3)) return json({ error: "Javob eshitilmadi" }, 400);
+      const sys = `You are a trained examiner for the Uzbekistan national Multilevel (CEFR) English exam, Speaking Part 1.1: three short questions about the candidate, 30 seconds each, no preparation time.
+You receive automatic speech-to-text transcripts with timing (seconds used, seconds of voice, long pauses). Pronunciation cannot be judged from text: never penalise it.
+For EACH answer give integers 0-5: rel (answers the question directly), dev (extends with reason/detail/example — a one-sentence answer is weak), flu (uses timing: about 55-75 words in 30 s with few long pauses is strong; under 30 words or many pauses is weak), lex (range and accuracy of vocabulary), gram (accuracy, incl. tense matching the question). Then "mark" 0-5 holistic for that answer.
+Corrections: only real mistakes copied exactly from the transcript (max 4 per answer); ignore transcription noise and fillers.
+"better": a natural spoken answer of 50-70 words that keeps the candidate's ideas (follow: direct answer → reason → example → short wrap-up).
+"level": overall CEFR estimate for Part 1.1: "A2","B1","B2" or "C1".
+All feedback in standard literary Uzbek (Latin script with o' g'), concrete and kind.
+Return JSON only: {"level":"B1","summary_uz":"...","items":[{"mark":0-5,"rel":0-5,"dev":0-5,"flu":0-5,"lex":0-5,"gram":0-5,"good_uz":"...","fix_uz":"...","corr":[{"wrong":"...","right":"...","uz":"..."}],"better":"..."}]}`;
+      const user = items.map((x: any, i: number) => `Q${i + 1}: ${x.q}\nTranscript (${words(x.text)} words; ${x.sec}s used, ${x.voiced}s voiced, ${x.pauses} long pauses): """${x.text || "(silence)"}"""`).join("\n\n");
+      const r = await groqJson(apiKey, MODELS, [{ role: "system", content: sys }, { role: "user", content: user }], 4000, 0.2, Date.now() + 100_000);
+      if (r instanceof Response) return new Response(r.body, { status: r.status, headers: { ...cors, "Content-Type": "application/json" } });
+      const out = { level: ["A2", "B1", "B2", "C1"].includes(String(r.level)) ? String(r.level) : "B1", summary_uz: clip(r.summary_uz, 400),
+        items: items.map((x: any, i: number) => { const y = arr(r.items)[i] ?? {}; return { mark: c5(y.mark), rel: c5(y.rel), dev: c5(y.dev), flu: c5(y.flu), lex: c5(y.lex), gram: c5(y.gram), words: words(x.text),
+          good_uz: clip(y.good_uz, 300), fix_uz: clip(y.fix_uz, 300), better: clip(y.better, 700),
+          corr: arr(y.corr).slice(0, 4).map((z: any) => ({ wrong: clip(z?.wrong, 150), right: clip(z?.right, 150), uz: clip(z?.uz, 200) })).filter((z: any) => z.wrong && z.right && x.text.toLowerCase().includes(z.wrong.toLowerCase())) }; }) };
+      const n1 = await bump(u.id).catch(() => n0 + 1);
+      return json({ ...out, left: Math.max(0, cap(u) - n1) });
+    }
     const t = String(body.task || ""); const T = TASK[t]; if (!T) return json({ error: "task?" }, 400);
     const s = body.set ?? {}; const text = clip(body.text, 5000);
     if (words(text) < 10) return json({ error: "Matn juda qisqa" }, 400);

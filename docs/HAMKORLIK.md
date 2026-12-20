@@ -883,3 +883,9 @@ Egasining talablari: hammasi 100% LaTeX bo'lsin, joy keng va tartibli bo'lsin, i
 - 2026-12-20 · Writing v7 (mlwr.v7.js, ml-wr/data.v3.json, ml-wr/lang.v2.json): Part 2 — 34 savol (14 ta yangi: oila, media, pul, sayohat, fan, ovqat, hayvonlar…; tools/mlwr_p2.py), 6 savol turi (fikr, ikki variant, afzallik/kamchilik, muammo-yechim, sabab-yechim, bashorat) — tahlil va reja turga moslashadi; 14 mavzuli g'oya banki (rejaga bir bosishda qo'shiladi); uchinchi mashg'ulot treki «Artikl va grammatika» — 96 ta, 9 bo'lim (tools/mlwr_gram.py); mavzu birikmalari 160 ta (16 mavzu). Grammatik xatolar endi shu trekka yo'naltiriladi.
 
 - 2026-12-20 · ChatGPT · GitHub main · Multilevel Speaking Part 1.2 v1 (Bexruz so‘rovi). `fronted/ml-speaking/p12/v1/` papkasiga 20 juftlik (40 ta WebP, 1024 × 768), 60 ta savol va vaqtlar (`p12.json`), rasmli katalog va ulash namunasi (`README.md`) qo‘shildi. Imtihon kodi o‘zgarmadi. Ilovaga ulashni Bexruz va Claude keyin bajaradi.
+## 2026-12-20 — Speaking Part 1.1 (mlsk.v1)
+- fronted/mlsk.v1.js: Speaking bosh sahifa (Part 1.1 faol, 1.2/2/3 keyin), Usul (formula, 6 savol turi, 5 qadam), Savollar banki (16 mavzu x 5, Kokoro ovoz + so%z yonishi), imtihon rejimi (3 savol, signal, 30 s yozuv, ovozli vaqt/pauza), natija (STT, avtomatik tekshiruv, AI sp_score), mashqlar (qurish, kengaytirish, zamon), natijalar tarixi.
+- ml-sk/p11.v1.json (tools/mlsk_content.py), ml-sk/p11.audio.v1.json + a1/*.v1.mp3 (tools/mlsk_audio.py).
+- ml-wr: sp_score rejimi (Writing bilan umumiy kunlik limit).
+- ml.v112.js: lobbida Speaking tugmasi; app.html __wdOpenMLSk + #mlsk.
+- QA: scripts/qa/mlsk.py (fake mic, STT/AI stub).
