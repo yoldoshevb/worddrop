@@ -102,7 +102,35 @@ async def main(mode):
     await pg.wait_for_selector('#xRdy',timeout=20000); await sh('ex3_prep'); await pg.wait_for_selector('.k-ring.rec',timeout=20000); await pg.wait_for_timeout(600); await sh('ex3_rec')
     await pg.wait_for_selector('.air',timeout=60000); await sh('ex3_ai'); await pg.click('#rT [data-t="0"]'); await pg.wait_for_selector('.rp .iss'); await sh('ex3_res')
     await pg.click('#rB'); await pg.wait_for_selector('#tM'); await pg.click('[data-back]'); await pg.wait_for_selector('#hEx')
-    await pg.click('#hEx'); await pg.wait_for_selector('#xGo',timeout=15000); await pg.click('#xGo'); await pg.wait_for_selector('.air',timeout=160000); await sh('full_ai')
+    # ---- Part 2
+    T2=json.load(open(os.path.join(FR,'ml-sk','p2.v1.json')))
+    await pg.click('.k-tl [data-p="2"]'); await sh('home_2b'); await pg.click('#hGo'); await pg.wait_for_selector('.pic1 img'); await pg.wait_for_timeout(600); await sh('p2')
+    await pg.click('#pS'); await pg.wait_for_selector('.sht'); await sh('p2_model'); await pg.click('.sht',position={'x':10,'y':10})
+    await pg.click('[data-pic1]'); await sh('p2_view'); await pg.click('.skv')
+    await pg.click('[data-tab="u"]')
+    n=len(T2['method'])+2
+    for i in range(n):
+      await pg.wait_for_selector('.pgr')
+      if await pg.query_selector('.pgr .k-opt'): await pg.click('.pgr .k-opt >> nth=0')
+      await sh(f'u2_{i}')
+      if i<n-1: await pg.click('[data-n="1"]')
+    await pg.click('[data-tab="d"]'); await sh('d2')
+    for k in ['past2','effect','gen','build2']:
+      await pg.click(f'[data-d="{k}"]'); await pg.wait_for_selector('.k-dc .k-bx')
+      for i in range(12):
+        if await pg.query_selector('.dend'): break
+        if k=='build2':
+          cnt=await pg.locator('.pool button').count()
+          for j in range(cnt): await pg.click(f'.pool button[data-j="{j}"]')
+        else: await pg.click('.k-opt >> nth=0')
+        if i==0: await sh('dr_'+k)
+        await pg.click('#dN')
+      await pg.click('#dH')
+    await pg.click('[data-tab="p"]'); await pg.click('#pM'); await pg.wait_for_selector('#xGo',timeout=15000); await pg.click('#xGo')
+    await pg.wait_for_selector('#xRdy',timeout=30000); await sh('ex2_prep'); await pg.wait_for_selector('.k-ring.rec',timeout=20000); await pg.wait_for_timeout(600); await sh('ex2_rec')
+    await pg.wait_for_selector('.air',timeout=60000); await sh('ex2_ai'); await pg.click('#rT [data-t="0"]'); await pg.wait_for_selector('.rp .iss'); await sh('ex2_res')
+    await pg.click('#rB'); await pg.wait_for_selector('#pM'); await pg.click('[data-back]'); await pg.wait_for_selector('#hEx')
+    await pg.click('#hEx'); await pg.wait_for_selector('#xGo',timeout=15000); await pg.click('#xGo'); await pg.wait_for_selector('.air',timeout=260000); await sh('full_ai')
     await pg.click('#rB'); await pg.wait_for_selector('#hHi'); await pg.click('#hHi'); await sh('hist'); await pg.click('[data-back]')
     await pg.goto('http://localhost:8767/_t_mlsk.html?anon'); await pg.evaluate("WDMLSk.open()"); await pg.wait_for_selector('#hGo'); await pg.click('.k-tl [data-p="1.1"]'); await pg.click('#hGo'); await pg.click('#qM')
     await pg.wait_for_selector('#xStop',timeout=20000); await pg.click('#xStop'); await pg.wait_for_selector('.k-tr.none'); await sh('anon')

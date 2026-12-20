@@ -72,11 +72,12 @@ Deno.serve(async (req) => {
     if (n0 >= cap(u)) return json({ error: u.pro ? "Bugungi AI tekshiruvlar tugadi. Ertaga yana." : `Bugungi ${LIMIT.free} ta bepul AI tekshiruv tugadi. Pro'da kuniga ${LIMIT.pro} ta.`, pro: u.pro, quota: true, left: 0 }, 429);
     const apiKey = Deno.env.get("GROQ_API_KEY"); if (!apiKey) return json({ error: "Server xatosi" }, 500);
     if (mode === "sp_score") {
-      const part = ["1.2", "2", "3"].includes(String(body.part)) ? String(body.part) : "1.1";
-      const extra = clip(body.extra, 800);
-      const pics = arr(body.pics).slice(0, 2).map((x: any) => clip(x, 200));
-      const items = arr(body.items).slice(0, 3).map((x: any) => ({ q: clip(x?.q, 200), text: clip(x?.text, 3000), sec: Math.max(0, Math.min(130, Number(x?.sec) || 0)), limit: [30, 45, 120].includes(Number(x?.limit)) ? Number(x?.limit) : 30, voiced: Math.max(0, Math.min(130, Number(x?.voiced) || 0)), pauses: Math.max(0, Math.min(60, Math.round(Number(x?.pauses) || 0))) }));
-      if (!items.length || items.every((x: any) => words(x.text) < 3)) return json({ error: "Javob eshitilmadi" }, 400);
+      const scorePart = async (b: any): Promise<any> => {
+      const part = ["1.2", "2", "3"].includes(String(b.part)) ? String(b.part) : "1.1";
+      const extra = clip(b.extra, 800);
+      const pics = arr(b.pics).slice(0, 2).map((x: any) => clip(x, 200));
+      const items = arr(b.items).slice(0, 3).map((x: any) => ({ q: clip(x?.q, 400), text: clip(x?.text, 3000), sec: Math.max(0, Math.min(130, Number(x?.sec) || 0)), limit: [30, 45, 120].includes(Number(x?.limit)) ? Number(x?.limit) : 30, voiced: Math.max(0, Math.min(130, Number(x?.voiced) || 0)), pauses: Math.max(0, Math.min(60, Math.round(Number(x?.pauses) || 0))) }));
+      if (!items.length || items.every((x: any) => words(x.text) < 3)) return { __err: "Javob eshitilmadi", status: 400 };
       const intro = part === "2"
         ? `You are a trained examiner for the Uzbekistan national Multilevel (CEFR) English exam, Speaking Part 2 (B2 target): the candidate looks at a photograph and answers three questions in one 2-minute turn after 1 minute of preparation; they should not describe the photo. A strong answer covers all three questions in order (personal experience told as a story with past tenses, its effect on them, then general factors with reasons), uses linking and a range of vocabulary; about 200-260 words is strong, under 110 is weak. Treat the whole turn as ONE answer item.
 Photo: ${pics[0] || "?"}. ${extra}`
@@ -98,11 +99,25 @@ All feedback in standard literary Uzbek (Latin script with o' g'), concrete and 
 Return JSON only: {"level":"B1","summary_uz":"...","items":[{"mark":0-5,"rel":0-5,"dev":0-5,"flu":0-5,"lex":0-5,"gram":0-5,"good_uz":"...","fix_uz":"...","corr":[{"wrong":"...","right":"...","uz":"..."}],"better":"..."}]}`;
       const user = items.map((x: any, i: number) => `Q${i + 1}: ${x.q}\nTranscript (${words(x.text)} words; time limit ${x.limit}s; ${x.sec}s used, ${x.voiced}s voiced, ${x.pauses} long pauses): """${x.text || "(silence)"}"""`).join("\n\n");
       const r = await groqJson(apiKey, MODELS, [{ role: "system", content: sys }, { role: "user", content: user }], 4000, 0.2, Date.now() + 100_000);
-      if (r instanceof Response) return new Response(r.body, { status: r.status, headers: { ...cors, "Content-Type": "application/json" } });
+      if (r instanceof Response) return { __resp: r };
       const out = { level: ["A2", "B1", "B2", "C1"].includes(String(r.level)) ? String(r.level) : "B1", summary_uz: clip(r.summary_uz, 400),
         items: items.map((x: any, i: number) => { const y = arr(r.items)[i] ?? {}; return { mark: c5(y.mark), rel: c5(y.rel), dev: c5(y.dev), flu: c5(y.flu), lex: c5(y.lex), gram: c5(y.gram), words: words(x.text),
           good_uz: clip(y.good_uz, 300), fix_uz: clip(y.fix_uz, 300), better: clip(y.better, 700),
           corr: arr(y.corr).slice(0, 4).map((z: any) => ({ wrong: clip(z?.wrong, 150), right: clip(z?.right, 150), uz: clip(z?.uz, 200) })).filter((z: any) => z.wrong && z.right && x.text.toLowerCase().includes(z.wrong.toLowerCase())) }; }) };
+      return out;
+      };
+      const fail = (o: any) => o?.__resp ? new Response(o.__resp.body, { status: o.__resp.status, headers: { ...cors, "Content-Type": "application/json" } }) : json({ error: o.__err }, o.status || 400);
+      if (Array.isArray(body.parts)) {
+        // To'liq imtihon: barcha qismlar bitta so'rovda, limitdan bitta hisoblanadi
+        const ps = body.parts.slice(0, 4);
+        const res = await Promise.all(ps.map((b: any) => scorePart(b)));
+        const ok = res.filter((o: any) => !o?.__resp && !o?.__err);
+        if (!ok.length) return fail(res[0]);
+        const n1 = await bump(u.id).catch(() => n0 + 1);
+        return json({ parts: res.map((o: any) => (o?.__resp || o?.__err) ? { error: o.__err || "AI javob bermadi" } : o), left: Math.max(0, cap(u) - n1) });
+      }
+      const out = await scorePart(body);
+      if (out?.__resp || out?.__err) return fail(out);
       const n1 = await bump(u.id).catch(() => n0 + 1);
       return json({ ...out, left: Math.max(0, cap(u) - n1) });
     }
