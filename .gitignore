@@ -262,6 +262,7 @@ datasets/
 # Part 3 speakerlar mashqi yozuvlari (tools/mlsp_audio.py)
 !fronted/ml-sp/*.mp3
 !fronted/ml-sp/c1/*.mp3
+!fronted/ml-sk/a1/*.mp3
 fronted/ml-sp/c1/*.pos
 *.wav
 *.flac
