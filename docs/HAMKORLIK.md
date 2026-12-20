@@ -895,3 +895,5 @@ Egasining talablari: hammasi 100% LaTeX bo'lsin, joy keng va tartibli bo'lsin, i
 - ml-sk/p12.v1.json (tools/mlsk_p12.py; rasmlar ml-speaking/p12/v1), ovoz a2/*.v1.mp3 + p12.audio.v1.json (tools/mlsk_p12_audio.py).
 - ml-wr sp_score: part 1.2 (rasm tavsiflari, 45 s limit).
 - ml.v113.js lobbi matni; app.html mlsk.v2.js.
+
+- 2026-12-20 · «Aka-uka Karamazovlar» muqovasi egasi yuborgan rasmga almashtirildi (egasi: «Men yuborgan muqovani qo'shing»): `fronted/lit-covers/dostoevsky-brothers-karamazov.v2.jpg` / `.webp` (735×1129 dan 600×922 ga kichraytirildi, nisbati saqlandi), `cover.img` → v2, `cover.bg`/`ink`/`accent` rasmning pastki to'q ko'k qismiga moslandi. v1 fayllari qoldirildi. `lit-sync` orqali bazaga yozildi.
