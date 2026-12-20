@@ -7,6 +7,7 @@
 import json, re, os, sys
 sys.path.insert(0, os.path.dirname(__file__))
 from mlwr_sets2 import SETS2
+from mlwr_p2 import QTYPES, TAGS, P2, IDEAS
 
 ROLES = {
  "1.1": {"g": ["Salomlashish", "«Hi/Hey + ism,» — do'stga «Dear» shart emas."],
@@ -248,7 +249,15 @@ for S in SETS + SETS2:
         "t2": {"intro": "You are participating in an online discussion for language learners.", "q": S["q"],
                "ask": "Post your response, giving reasons and examples. Write 180–200 words."},
         "m": {"1.1": m11, "1.2": m12, "2": m2}, "w": {"1.1": w[0], "1.2": w[1], "2": w[2]},
+        "qt": TAGS[S["id"]][0], "tp": TAGS[S["id"]][1],
     })
+out_p2 = []
+for Q in P2:
+    m2 = parse(Q["m2"]); n2 = wc(plain(m2)); print(f"{Q['id']:12} 2={n2:3} {'OK' if 180 <= n2 <= 200 else '!!'}", file=sys.stderr)
+    assert Q["qt"] in QTYPES and Q["tp"] in IDEAS
+    out_p2.append({"id": Q["id"], "p2": 1, "t": Q["q"], "qt": Q["qt"], "tp": Q["tp"],
+        "t2": {"intro": "You are participating in an online discussion for language learners.", "q": Q["q"], "ask": "Post your response, giving reasons and examples. Write 180–200 words."},
+        "m": {"2": m2}, "w": {"2": n2}})
 
 PH = {
  "1.1": [
@@ -415,9 +424,9 @@ VOCAB = [
  ["Jamiyat", [["low-income families", "kam ta'minlangan oilalar"], ["equal opportunities", "teng imkoniyatlar"], ["community spirit", "jamoa ruhi"], ["the younger generation", "yosh avlod"], ["social inequality", "ijtimoiy tengsizlik"], ["have a positive impact on", "… ga ijobiy ta'sir ko'rsatish"]]],
 ]
 
-data = {"v": 2, "method": METHOD, "upg": UPG, "vocab": VOCAB, "roles": ROLES, "sets": out_sets, "ph": PH, "reg": REG, "regx": REGX, "stance": STANCE, "link": LINK, "clinic": CLINIC, "rubric": RUBRIC,
+data = {"v": 3, "p2": out_p2, "qtypes": QTYPES, "ideas": IDEAS, "method": METHOD, "upg": UPG, "vocab": VOCAB, "roles": ROLES, "sets": out_sets, "ph": PH, "reg": REG, "regx": REGX, "stance": STANCE, "link": LINK, "clinic": CLINIC, "rubric": RUBRIC,
         "src": "UZBMB, «Yozma ish yangi format namuna» (2025-yil oktabr)"}
 for c in CLINIC: assert c[1] in c[0], c
 os.makedirs("fronted/ml-wr", exist_ok=True)
-json.dump(data, open("fronted/ml-wr/data.v2.json", "w"), ensure_ascii=False, separators=(",", ":"))
-print("ok", os.path.getsize("fronted/ml-wr/data.v2.json"), file=sys.stderr)
+json.dump(data, open("fronted/ml-wr/data.v3.json", "w"), ensure_ascii=False, separators=(",", ":"))
+print("ok", os.path.getsize("fronted/ml-wr/data.v3.json"), file=sys.stderr)

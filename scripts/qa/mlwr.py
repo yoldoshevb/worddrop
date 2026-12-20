@@ -4,7 +4,7 @@ from playwright.async_api import async_playwright
 ROOT=os.path.join(os.path.dirname(__file__),'..','..'); FR=os.path.join(ROOT,'fronted')
 shutil.copy(os.path.join(os.path.dirname(__file__),'_t_mlwr.html'),os.path.join(FR,'_t_mlwr.html'))
 srv=subprocess.Popen([sys.executable,'-m','http.server','8766'],cwd=FR,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL); time.sleep(1)
-D=json.load(open(os.path.join(FR,'ml-wr','data.v2.json')))
+D=json.load(open(os.path.join(FR,'ml-wr','data.v3.json')))
 OUT='/tmp/wr'; os.makedirs(OUT,exist_ok=True)
 L12="""Dear Mrs Karimova,
 Thank you for your email about the timetable. While I understand the reason, I was disappointed, as I work on Saturdays.
@@ -67,6 +67,12 @@ async def main(mode):
         if n==3: await sh('tr_card',False)
         await pg.click('#sN')
       await sh('tr_end')
+    # Part 2: qo'shimcha savol (muammo-yechim) + g'oya banki
+    await pg.click('.tile[data-t="2"]'); await sh('hub2us'); await pg.click('[data-tab="yz"]'); await sh('hub2yz'); await pg.click('[data-s="q_social"]')
+    await pg.click('.ideas summary'); await sh('p2_an'); await pg.click('#aGo')
+    await pg.click('.ideas summary'); await pg.click('.fld textarea[data-k="r1"]'); await pg.click('[data-idea]'); await sh('p2_plan'); await pg.click('#pGo')
+    await pg.fill('#eTa',"In my opinion, schools should teach digital literacy.\nFor instance, my school had a workshop.\nAdmittedly, rules are hard; however, they help.\nTo sum up, education helps."); await pg.dispatch_event('#eTa','input'); await pg.click('#eGo'); await pg.click('#cGo'); await pg.click('.mk[data-v="3"]'); await pg.click('#rSave'); await pg.click('#nH')
+    await pg.click('[data-tr="gram"]'); await pg.wait_for_selector('.tr-hero'); await sh('gr_home'); await pg.click('#tGo'); await run_session(); await pg.click('#sB'); await pg.click('[data-u="verb"]'); await sh('gr_unit'); await pg.click('[data-back]'); await pg.click('[data-back]')
     await pg.click('[data-tr="prep"]'); await pg.wait_for_selector('.tr-hero'); await sh('tr_home')
     await pg.click('#tGo'); await run_session(); await pg.click('#sB')
     await pg.click('[data-u="verb"]'); await sh('tr_unit'); await pg.click('#uGo'); await run_session(); await pg.click('#sB'); await pg.click('[data-back]'); await pg.click('[data-back]')

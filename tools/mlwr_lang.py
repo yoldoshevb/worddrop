@@ -2,6 +2,8 @@
 # Har element oraliq takrorlash (SRS) orqali o'rganiladi; yozuvdagi predlog xatolari shu ro'yxatdan aniqlanadi.
 # Ishga tushirish: python3 tools/mlwr_lang.py → fronted/ml-wr/lang.v1.json
 import json, os, re, sys
+sys.path.insert(0, os.path.dirname(__file__))
+from mlwr_gram import GUNITS, GRAM, COL2
 
 # ---------------- PREDLOGLAR ----------------
 # [id, gap ('___' bo'sh joy), to'g'ri javob ('' = predlog kerak emas), xato variantlar, qoida (uz), {alt:[...], nd:1 (yozuvda aniqlanmaydi)}]
@@ -546,11 +548,17 @@ for i, g, s, uz in PHR:
     out_ph.append({"id": i, "g": g, "s": s, "k": m.group(1), "uz": uz})
 out_col = []
 n = 0
-for g, L in COL:
+for g, L in COL + COL2:
     for en, uz, ex in L:
         n += 1; m = re.search(r"\[([^\]]+)\]", ex); assert m, ex
         out_col.append({"id": f"c{n:02d}", "g": g, "en": en, "uz": uz, "s": ex, "k": m.group(1)})
-data = {"v": 1, "units": [{"id": a, "t": b, "sub": c, "rule": d} for a, b, c, d in UNITS], "prep": out_p, "phr": out_ph, "col": out_col}
+out_g = []
+for it in GRAM:
+    i, u, s, p, w, uz = it[:6]; o = it[6] if len(it) > 6 else {}
+    assert s.count("___") == 1, i
+    out_g.append({"id": i, "u": u, "s": s, "p": p, "w": [x for x in w if x != p], "uz": uz, **o})
+assert len({x["id"] for x in out_g}) == len(out_g)
+data = {"v": 2, "gunits": [{"id": a, "t": b, "sub": c, "rule": d} for a, b, c, d in GUNITS], "gram": out_g, "units": [{"id": a, "t": b, "sub": c, "rule": d} for a, b, c, d in UNITS], "prep": out_p, "phr": out_ph, "col": out_col}
 os.makedirs("fronted/ml-wr", exist_ok=True)
-json.dump(data, open("fronted/ml-wr/lang.v1.json", "w"), ensure_ascii=False, separators=(",", ":"))
-print("prep", len(out_p), "phr", len(out_ph), "col", len(out_col), os.path.getsize("fronted/ml-wr/lang.v1.json"), file=sys.stderr)
+json.dump(data, open("fronted/ml-wr/lang.v2.json", "w"), ensure_ascii=False, separators=(",", ":"))
+print("gram", len(out_g), "prep", len(out_p), "phr", len(out_ph), "col", len(out_col), os.path.getsize("fronted/ml-wr/lang.v2.json"), file=sys.stderr)
