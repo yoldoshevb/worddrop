@@ -889,3 +889,9 @@ Egasining talablari: hammasi 100% LaTeX bo'lsin, joy keng va tartibli bo'lsin, i
 - ml-wr: sp_score rejimi (Writing bilan umumiy kunlik limit).
 - ml.v112.js: lobbida Speaking tugmasi; app.html __wdOpenMLSk + #mlsk.
 - QA: scripts/qa/mlsk.py (fake mic, STT/AI stub).
+
+## 2026-12-20 — Speaking Part 1.2 (mlsk.v2)
+- mlsk.v2.js: Part 1.2 hub (imtihon rejimi 45/30/30 s, rasmlar uchala savolda ko%rinadi), usul (5 qismli taqqoslash tuzilmasi, iboralar, 5 qadam), 20 juftlik sahifasi (rasm kattalashtirish, rasmdagi so%zlar, 3 savol namunasi ovoz bilan), 4 mashq (taqqoslash so%zlari, Present Continuous, taxmin, tartiblash), to%liq Part 1 imtihoni (1.1 + 1.2), 1.2 uchun avtomatik tekshiruv.
+- ml-sk/p12.v1.json (tools/mlsk_p12.py; rasmlar ml-speaking/p12/v1), ovoz a2/*.v1.mp3 + p12.audio.v1.json (tools/mlsk_p12_audio.py).
+- ml-wr sp_score: part 1.2 (rasm tavsiflari, 45 s limit).
+- ml.v113.js lobbi matni; app.html mlsk.v2.js.

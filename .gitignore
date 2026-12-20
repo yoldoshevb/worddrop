@@ -263,6 +263,7 @@ datasets/
 !fronted/ml-sp/*.mp3
 !fronted/ml-sp/c1/*.mp3
 !fronted/ml-sk/a1/*.mp3
+!fronted/ml-sk/a2/*.mp3
 fronted/ml-sp/c1/*.pos
 *.wav
 *.flac

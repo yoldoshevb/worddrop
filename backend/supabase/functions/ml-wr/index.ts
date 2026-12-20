@@ -72,17 +72,24 @@ Deno.serve(async (req) => {
     if (n0 >= cap(u)) return json({ error: u.pro ? "Bugungi AI tekshiruvlar tugadi. Ertaga yana." : `Bugungi ${LIMIT.free} ta bepul AI tekshiruv tugadi. Pro'da kuniga ${LIMIT.pro} ta.`, pro: u.pro, quota: true, left: 0 }, 429);
     const apiKey = Deno.env.get("GROQ_API_KEY"); if (!apiKey) return json({ error: "Server xatosi" }, 500);
     if (mode === "sp_score") {
-      const items = arr(body.items).slice(0, 3).map((x: any) => ({ q: clip(x?.q, 200), text: clip(x?.text, 1500), sec: Math.max(0, Math.min(60, Number(x?.sec) || 0)), voiced: Math.max(0, Math.min(60, Number(x?.voiced) || 0)), pauses: Math.max(0, Math.min(30, Math.round(Number(x?.pauses) || 0))) }));
+      const part = body.part === "1.2" ? "1.2" : "1.1";
+      const pics = arr(body.pics).slice(0, 2).map((x: any) => clip(x, 200));
+      const items = arr(body.items).slice(0, 3).map((x: any) => ({ q: clip(x?.q, 200), text: clip(x?.text, 1500), sec: Math.max(0, Math.min(60, Number(x?.sec) || 0)), limit: [30, 45].includes(Number(x?.limit)) ? Number(x?.limit) : 30, voiced: Math.max(0, Math.min(60, Number(x?.voiced) || 0)), pauses: Math.max(0, Math.min(30, Math.round(Number(x?.pauses) || 0))) }));
       if (!items.length || items.every((x: any) => words(x.text) < 3)) return json({ error: "Javob eshitilmadi" }, 400);
-      const sys = `You are a trained examiner for the Uzbekistan national Multilevel (CEFR) English exam, Speaking Part 1.1: three short questions about the candidate, 30 seconds each, no preparation time.
+      const intro = part === "1.2"
+        ? `You are a trained examiner for the Uzbekistan national Multilevel (CEFR) English exam, Speaking Part 1.2: the candidate sees two pictures. Question 1 (45 seconds): describe and compare the pictures — a strong answer gives an overview, describes each picture with present continuous, states the main difference/similarity with comparison language (whereas, while, both, unlike) and adds speculation (seems, probably, might); about 85-110 words is strong, under 50 is weak. Questions 2 and 3 (30 seconds each): opinion questions related to the pictures — direct answer, reason, example; about 55-75 words.
+Pictures: A) ${pics[0] || "?"} B) ${pics[1] || "?"}
+For question 1 judge accuracy against these pictures under "rel".`
+        : `You are a trained examiner for the Uzbekistan national Multilevel (CEFR) English exam, Speaking Part 1.1: three short questions about the candidate, 30 seconds each, no preparation time.`;
+      const sys = `${intro}
 You receive automatic speech-to-text transcripts with timing (seconds used, seconds of voice, long pauses). Pronunciation cannot be judged from text: never penalise it.
-For EACH answer give integers 0-5: rel (answers the question directly), dev (extends with reason/detail/example — a one-sentence answer is weak), flu (uses timing: about 55-75 words in 30 s with few long pauses is strong; under 30 words or many pauses is weak), lex (range and accuracy of vocabulary), gram (accuracy, incl. tense matching the question). Then "mark" 0-5 holistic for that answer.
+For EACH answer give integers 0-5: rel (answers the question directly), dev (extends with reason/detail/example — a one-sentence answer is weak), flu (uses the time limit given with each answer: about 2-2.4 words per second with few long pauses is strong; under 1 word per second or many pauses is weak), lex (range and accuracy of vocabulary), gram (accuracy, incl. tense matching the question). Then "mark" 0-5 holistic for that answer.
 Corrections: only real mistakes copied exactly from the transcript (max 4 per answer); ignore transcription noise and fillers.
-"better": a natural spoken answer of 50-70 words that keeps the candidate's ideas (follow: direct answer → reason → example → short wrap-up).
-"level": overall CEFR estimate for Part 1.1: "A2","B1","B2" or "C1".
+"better": a natural spoken answer that keeps the candidate's ideas and fits the time limit (30 s ≈ 55-70 words: direct answer → reason → example → wrap-up; 45 s picture comparison ≈ 90-100 words: overview → picture A → picture B → main difference with whereas → short opinion).
+"level": overall CEFR estimate for this part: "A2","B1","B2" or "C1".
 All feedback in standard literary Uzbek (Latin script with o' g'), concrete and kind.
 Return JSON only: {"level":"B1","summary_uz":"...","items":[{"mark":0-5,"rel":0-5,"dev":0-5,"flu":0-5,"lex":0-5,"gram":0-5,"good_uz":"...","fix_uz":"...","corr":[{"wrong":"...","right":"...","uz":"..."}],"better":"..."}]}`;
-      const user = items.map((x: any, i: number) => `Q${i + 1}: ${x.q}\nTranscript (${words(x.text)} words; ${x.sec}s used, ${x.voiced}s voiced, ${x.pauses} long pauses): """${x.text || "(silence)"}"""`).join("\n\n");
+      const user = items.map((x: any, i: number) => `Q${i + 1}: ${x.q}\nTranscript (${words(x.text)} words; time limit ${x.limit}s; ${x.sec}s used, ${x.voiced}s voiced, ${x.pauses} long pauses): """${x.text || "(silence)"}"""`).join("\n\n");
       const r = await groqJson(apiKey, MODELS, [{ role: "system", content: sys }, { role: "user", content: user }], 4000, 0.2, Date.now() + 100_000);
       if (r instanceof Response) return new Response(r.body, { status: r.status, headers: { ...cors, "Content-Type": "application/json" } });
       const out = { level: ["A2", "B1", "B2", "C1"].includes(String(r.level)) ? String(r.level) : "B1", summary_uz: clip(r.summary_uz, 400),
