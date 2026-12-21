@@ -2794,7 +2794,7 @@ try{
 })();
 /* Multilevel Listening Part 5 (mlp5.v1.js), faqat ochilganda yuklanadi */
 (function(){ let p=null; function load(){ if(window.WDMLP5) return Promise.resolve(); if(p) return p;
-    p=new Promise((res,rej)=>{ const s=document.createElement('script'); s.src='mlp5.v1.js'; s.async=true; s.onload=()=>res(); s.onerror=()=>{ p=null; rej(); }; document.head.appendChild(s); }); return p; }
+    p=new Promise((res,rej)=>{ const s=document.createElement('script'); s.src='mlp5.v2.js'; s.async=true; s.onload=()=>res(); s.onerror=()=>{ p=null; rej(); }; document.head.appendChild(s); }); return p; }
   window.__wdOpenMLP5=async function(){ try{ await load(); window.WDMLP5.open(); }catch(e){ try{ showToast("Part 5 moduli yuklanmadi. Internetni tekshiring.",IC.info); }catch(_){} } };
   window.addEventListener('load',()=>{ if(location.hash==='#mlp5') setTimeout(()=>window.__wdOpenMLP5(),1200); });
 })();
