@@ -919,3 +919,6 @@ Egasining talablari: hammasi 100% LaTeX bo'lsin, joy keng va tartibli bo'lsin, i
 ## 2026-12-20 — Speaking Part 2 (mlsk.v5)
 - Part 2: 12 rasm (ml-speaking/p2/v1, ChatGPT qo%shgan), har biriga 2 daqiqalik namuna (tools/mlsk_p2_models.py + tools/mlsk_p2.py → ml-sk/p2.v1.json), Kokoro ovoz a4/*.mp3 + p2.audio.v1.json, usul (7 sahifa), 4 mashq (o%tgan zamonlar, ta%sir, umumlashtirish, tartiblash).
 - To%liq imtihon endi 1.1 + 1.2 + 2 + 3; AI bitta so%rovda (ml-wr sp_score parts[]), kunlik limitdan 1 ta hisoblanadi.
+
+## 2026-12-21 — Speaking v6: imtihonga tayyorgarlik
+- Bosh sahifada «Imtihonga tayyorgarlik» (8 qadamli bir kechalik reja, bajarilganlar belgilanadi): javob qoliplari (5 sahifa), soya mashqi (namuna gapini tinglab takrorlash, yozib solishtirish), har qism imtihoni, to%liq sinov, imtihon kuni eslatmalari.

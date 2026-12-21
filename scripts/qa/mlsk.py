@@ -24,6 +24,22 @@ async def main(mode):
       if f!='ok': over.append((n,f)); print('FIT',n,f)
       await pg.screenshot(path=f'{OUT}/{mode}_{n}.png')
     await sh('home')
+    # ---- imtihon oldi reja
+    await pg.click('#hPl'); await pg.wait_for_selector('.tml'); await sh('plan')
+    await pg.click('#plGo'); await pg.wait_for_selector('.tpl'); await sh('tpl0')
+    for i in range(5):
+      await sh(f'tpl{i}'); await pg.click('[data-n="1"]')
+    await pg.wait_for_selector('.tml'); await sh('plan1')
+    await pg.click('[data-k="sh"]'); await pg.wait_for_selector('.shx'); await sh('sh0')
+    await pg.click('#sM'); await pg.wait_for_selector('#sY:not([disabled])',timeout=30000); await sh('sh1'); await pg.click('#sY')
+    for i in range(9):
+      if await pg.query_selector('.dend'): break
+      await pg.click('#sN')
+    await sh('sh_end'); await pg.click('#sN'); await pg.wait_for_selector('.tml')
+    await pg.click('[data-k="tips"]'); await pg.wait_for_selector('.tpb'); await sh('tips0')
+    for i in range(7): await pg.click('[data-n="1"]')
+    await pg.wait_for_selector('.tml'); await pg.click('[data-k="p3"]'); await pg.wait_for_selector('#xGo',timeout=15000); await pg.click('#xGo'); await pg.wait_for_selector('.air',timeout=60000)
+    await pg.click('#rB'); await pg.wait_for_selector('.tml'); await sh('plan2'); await pg.click('[data-back]'); await pg.wait_for_selector('#hPl')
     for x in ['1.2','2','3']: await pg.click(f'.k-tl [data-p="{x}"]'); await sh('home_'+x)
     await pg.click('.k-tl [data-p="1.1"]'); await pg.click('#hGo'); await pg.wait_for_selector('#qC .qtx'); await sh('q11')
     await pg.click('#qT'); await pg.click('[data-pm]'); await pg.wait_for_timeout(1800); await sh('q11_model')
