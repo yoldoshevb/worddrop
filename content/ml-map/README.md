@@ -1,10 +1,18 @@
-# Multilevel Listening Part 4 — xarita mashqlari va darslik (manba)
+[WordDrop](../../README.uz.md)  /  [Multilevel](https://worddrop.uz/app.html#ml)  /  **Listening Part 4**
 
-Bu papkadagi har bir `<id>.json` — bitta xarita mashqi, `guide.json` — Map labelling darsligi.
-Frontend (`fronted/mlmap.v3.js`, `fronted/mlguide.v1.js`) bu fayllarni to'g'ridan-to'g'ri o'qimaydi:
-ovoz va so'z vaqtlari qo'shilgan nusxasi `fronted/ml-map/` ga yoziladi.
+# Xarita bo‘yicha yo‘l topish
 
-```
+[![O‘nta xarita va Map labelling darsligi](../../docs/screenshots/listening.jpg)](https://worddrop.uz/app.html#mlmap)
+
+[10 ta mashq](../../fronted/ml-map/index.v1.json) · [Darslik](guide.json) · [Xarita namunasi](hartwell-castle.json) · [Sinovlar](../../scripts/qa/)
+
+O‘quvchi 19–23-savollar uchun 2D xaritaga belgilar qo‘yadi. Javob topshirilgach, 3D ko‘rinish gidning yo‘li, kalit ibora va chalg‘ituvchi nuqtalarni ko‘rsatadi.
+
+## Manbadan ilovagacha
+
+Bu papkada har bir xarita alohida JSON faylida. [Generator](../../tools/mlmap_audio.py) ovoz va so‘z vaqtlarini qo‘shib, [brauzer nusxalarini](../../fronted/ml-map/) yozadi. Joriy modul [app.html](../../fronted/app.html) ichida #mlmap bo‘yicha topiladi. Kokoro va FFmpeg o‘rnatilgach, kerakli buyruqni ildizdan bajaring.
+
+```bash
 python3 tools/mlmap_audio.py                 # barcha mashqlar (matni o'zgarmaganining ovozi qayta ishlatiladi)
 python3 tools/mlmap_audio.py content/ml-map/hartwell-castle.json --force
 python3 tools/mlmap_audio.py --index         # faqat fronted/ml-map/index.v1.json
@@ -50,7 +58,7 @@ Koordinatalar 800 × 520 (x → sharq, y → janub, shimol — tepada). Hammasi 
 
 ## Buyruqlar (`on`, `c`)
 
-`c: [["ibora", "buyruq; buyruq"]]` — buyruq gapdagi «ibora» birinchi so'zi talaffuz qilingan paytda bajariladi
+`c: [["ibora", "buyruq; buyruq"]]` — buyruq gapdagi «ibora» birinchi so‘zi talaffuz qilingan paytda bajariladi
 (vaqt Kokoro token vaqtlaridan olinadi). Tinglash 2D da buyruqsiz o'tadi; buyruqlar topshirgandan keyingi
 3D tushuntirishda, har savolning `k` gaplari ijro etilganda bajariladi (`g:` belgisi — tarixiy, endi farqi yo'q).
 
@@ -68,4 +76,4 @@ Koordinatalar 800 × 520 (x → sharq, y → janub, shimol — tepada). Hammasi 
 
 `sections[]` (`id`, `t`, `uz`, `intro`, `items[]`: `en`, `uz`, `ex`, `exuz`, `ic` — ikonka kaliti, `lv` — Oson/O'rta/Qiyin),
 `traps[]` (tuzoq kartalari) va `drill[]` («Ko'rsatma bo'yicha yuring» — kichik shahar xaritasidagi to'g'ri harf `a`).
-Ikonkalar `fronted/mlguide.v1.js` dagi `I` jadvalida chiziladi (`dir:`, `area:`, `rel:`, `mv:`, `rd:`, `pl:`, `trap:`).
+Ikonkalar `fronted/mlguide.v3.js` dagi `I` jadvalida chiziladi (`dir:`, `area:`, `rel:`, `mv:`, `rd:`, `pl:`, `trap:`).

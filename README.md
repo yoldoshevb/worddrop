@@ -1,134 +1,86 @@
+![WordDrop and SATScholar](docs/assets/worddrop-satscholar.svg)
+
 <div align="center">
 
-<img src="docs/assets/logo.svg" alt="WordDrop logo" width="72">
-
-# WordDrop
-
-**English practice for Uzbek speakers.**
-
-Vocabulary, pronunciation, exam practice, and reading in one Uzbek-language web app.
-
-[Live site](https://worddrop.uz/) · [Screenshots](#screenshots) · [Quick start](#quick-start) · [Telegram](https://t.me/worddrop_uz)
+**[WordDrop](https://worddrop.uz/)  ·  [SATScholar](https://sat.worddrop.uz/)  ·  [O‘zbekcha](README.uz.md)  ·  [Gallery](docs/screenshots/)  ·  [Quick start](#quick-start)**
 
 </div>
 
-[![WordDrop landing page with mockups of vocabulary, pronunciation, and the learning roadmap](docs/screenshots/portfolio/home.jpg)](https://worddrop.uz/)
+# WordDrop & SATScholar
 
-## Overview
+Two learning apps with instructions and feedback in Uzbek. **WordDrop** connects daily language practice with Multilevel and IELTS preparation. **SATScholar** pairs Digital SAT lessons with timed questions, a graphing calculator and a math notebook.
 
-WordDrop is built around a daily practice loop. Learners review vocabulary, use it in context, and follow a 120-level A1–C2 roadmap. The interface is in Uzbek so learners can focus on practice while getting instructions and feedback in a familiar language.
-
-| Area | What learners can do |
+| Start with a question | Open the exercise |
 | --- | --- |
-| **Learning roadmap** | Follow a level-based path and see what to practice next. |
-| **Vocabulary and grammar** | Review vocabulary, collect words in a personal dictionary, and get feedback on written sentences. |
-| **Listening and pronunciation** | Complete listening exercises and view pronunciation feedback in Uzbek. |
-| **IELTS practice** | Practice Reading, Listening, Writing, and Speaking in timed mock-test sections. |
-| **Duels and progress** | Play 1v1 vocabulary challenges and track daily activity through streaks and XP. |
-| **Literature** | Read English works with Uzbek translations and vocabulary support. Some study modes are available through WordDrop Pro. |
+| Where should I start learning English? | [Take the 16-question placement test](https://worddrop.uz/app.html#placement) |
+| Can I explain why two pictures differ? | [Try Multilevel Speaking](https://worddrop.uz/app.html#mlsk) |
+| How can I spot a wrong turn in a listening task? | [Follow the route on a map](https://worddrop.uz/app.html#mlmap) |
+| Which SAT skills should I review? | [Try ten questions](https://sat.worddrop.uz/practice/?n=10&auto=1) and [review your results](https://sat.worddrop.uz/progress/) |
 
 ## Screenshots
 
-The gallery includes **eight captures from the live site**. The image above shows the home page. The five phone screens below are the examples shown on the [public demo page](https://worddrop.uz/#how). Click an image to open it at its original size.
+### WordDrop / From comparison to debate
 
 <table>
 <tr>
-<td width="33%" align="center" valign="top">
-<a href="docs/screenshots/portfolio/roadmap.jpg"><img src="docs/screenshots/portfolio/roadmap.jpg" alt="Learning roadmap" width="210"></a><br>
-<strong>Learning roadmap</strong><br>
-<sub>The current level and the next checkpoint.</sub>
-</td>
-<td width="33%" align="center" valign="top">
-<a href="docs/screenshots/portfolio/duel.jpg"><img src="docs/screenshots/portfolio/duel.jpg" alt="Vocabulary duel" width="210"></a><br>
-<strong>Vocabulary duel</strong><br>
-<sub>A timed multiple-choice challenge.</sub>
-</td>
-<td width="33%" align="center" valign="top">
-<a href="docs/screenshots/portfolio/pronunciation.jpg"><img src="docs/screenshots/portfolio/pronunciation.jpg" alt="Pronunciation" width="210"></a><br>
-<strong>Pronunciation</strong><br>
-<sub>Example feedback on a single word.</sub>
-</td>
-</tr>
-<tr>
-<td width="33%" align="center" valign="top">
-<a href="docs/screenshots/portfolio/ielts-reading.jpg"><img src="docs/screenshots/portfolio/ielts-reading.jpg" alt="IELTS Reading" width="210"></a><br>
-<strong>IELTS Reading</strong><br>
-<sub>A timed reading question with answer choices.</sub>
-</td>
-<td width="33%" align="center" valign="top">
-<a href="docs/screenshots/portfolio/streak.jpg"><img src="docs/screenshots/portfolio/streak.jpg" alt="Daily progress" width="210"></a><br>
-<strong>Daily progress</strong><br>
-<sub>A weekly streak, XP, and activity summary.</sub>
-</td>
-<td width="33%" align="center" valign="top">
-<a href="docs/screenshots/portfolio/onboarding.jpg"><img src="docs/screenshots/portfolio/onboarding.jpg" alt="WordDrop onboarding welcome screen" width="210"></a><br>
-<strong>Onboarding</strong><br>
-<sub>The welcome screen in the live web app.</sub>
-</td>
+<td width="33%" valign="top"><a href="docs/screenshots/compare.jpg"><img src="docs/screenshots/compare.jpg" alt="An indoor pool and the sea, with three comparison questions"></a><br><b>1.2 · Compare</b><br>Describe two scenes in 45 seconds. Give two short opinions.</td>
+<td width="33%" valign="top"><a href="docs/screenshots/talk.jpg"><img src="docs/screenshots/talk.jpg" alt="A public speaking prompt with three related questions"></a><br><b>2 · Tell a story</b><br>Plan for one minute. Connect three questions in a two-minute answer.</td>
+<td width="33%" valign="top"><a href="docs/screenshots/debate.jpg"><img src="docs/screenshots/debate.jpg" alt="Arguments for and against school uniforms"></a><br><b>3 · Make a case</b><br>Choose arguments on both sides and explain your conclusion.</td>
 </tr>
 </table>
 
-### IELTS mock exam overview
+The [Speaking bank](fronted/ml-sk/) starts with 80 personal questions and includes [20 picture pairs](fronted/ml-speaking/p12/v1/), [12 speaking cards](fronted/ml-speaking/p2/v1/) and 16 debate topics. Each practice set has model audio.
 
-[![WordDrop’s public overview of the four IELTS mock exam components](docs/screenshots/portfolio/ielts-overview.jpg)](https://worddrop.uz/#ielts)
+- **Daily study** follows 120 stages from A1 to C2. Review words at intervals, write sentences, listen and practice pronunciation. French has a separate [A1 listening collection](fronted/listening-fr/).
+- **Exam practice** includes a [four-section Multilevel mock](https://worddrop.uz/app.html#ml), [speaker matching](https://worddrop.uz/app.html#mlsp), [Writing](https://worddrop.uz/app.html#mlwr) and a shorter IELTS simulation. Some attempts and detailed feedback require a signed-in account or Pro.
+- **Reading and revision** bring together a [bilingual bookshelf](https://worddrop.uz/app.html#adabiyot), vocabulary booklets, Drop AI, duels and [typing practice](https://worddrop.uz/typing.html). The [Telegram bot](https://t.me/WordDropUzBot) also offers lessons and voice practice.
 
-## Architecture
+### SATScholar / From a diagram to a solution
 
-The web frontend is served by Cloudflare Pages. The browser uses Supabase for authentication and data, and calls Edge Functions for server-side workflows.
+[![SATScholar Chizma with a 6-by-8 right triangle and a multiple-choice question](docs/screenshots/geometry.jpg)](https://sat.worddrop.uz/draw/)
 
-```mermaid
-flowchart LR
-    Pages["Cloudflare Pages"] -->|Static files| Web["Browser"]
-    Web -->|Auth and API requests| Supabase["Supabase"]
-    Supabase --> DB["PostgreSQL"]
-    Supabase --> Functions["Edge Functions"]
-```
+Open [Chizma](https://sat.worddrop.uz/draw/), choose **Pifagor**, then open **Masala**. The two legs measure 6 and 8. The learner can check the missing side, change the answer choices and share a new question.
 
-| Layer | Implementation |
-| --- | --- |
-| **Web UI** | HTML, CSS, and vanilla JavaScript. The app includes a web manifest and service worker. |
-| **Data and identity** | Supabase Auth and PostgreSQL, with versioned SQL migrations. |
-| **Server-side workflows** | Supabase Edge Functions for selected learning and integration workflows. |
-| **Hosting** | Cloudflare Pages serves the frontend from `fronted/`. |
+| Learn | Practice | Investigate |
+| --- | --- | --- |
+| [40 Math lessons](https://sat.worddrop.uz/learn/) and [21 Reading and Writing lessons](https://sat.worddrop.uz/learn/?t=rw) | [Practice mode](https://sat.worddrop.uz/practice/) gives immediate feedback. [Exam mode](https://sat.worddrop.uz/practice/?mode=exam) defers feedback until the end. | [Daftar](https://sat.worddrop.uz/daftar/) combines formulas, notes and 2D/3D graphs. [Scan](https://sat.worddrop.uz/scan/) offers help with a photographed problem. |
+
+Timed modules are available. The [full SAT mock](https://sat.worddrop.uz/mock/) is still in development. All score estimates are for practice. SATScholar is independent of College Board.
+
+**[Browse all 16 screenshots](docs/screenshots/)  ·  [Explore SATScholar](satscholar/)  ·  [See recent changes](CHANGELOG.md)**
 
 ## Quick start
 
-### 1. Preview the frontend
-
-With Git and Python 3 installed, run:
+Clone once. Run each server in its own terminal from the repository root.
 
 ```bash
 git clone https://github.com/yoldoshevb/worddrop.git
 cd worddrop
-python3 -m http.server 8000 --directory fronted
+python3 -m http.server 8000 --bind 127.0.0.1 --directory fronted
 ```
 
-| Local page | What to open |
+Open [the landing page](http://127.0.0.1:8000/) or [the app](http://127.0.0.1:8000/app.html). The directory is spelled `fronted`. The static server does not emulate Cloudflare redirects.
+
+For SATScholar, use Node.js 22.23.4 or newer and npm 9.6.5 or newer.
+
+```bash
+cd satscholar
+npm ci
+npm run dev
+```
+
+Open the URL printed by Astro. The dev script rebuilds [the shared SAT core](sat-core/) and the notebook export viewer. Check `git status` after running it.
+
+> [!IMPORTANT]
+> Both clients can contact the configured hosted backend. Serving files locally does not isolate database writes, login, AI calls or uploads. Use a separate Supabase project for integration tests. See [architecture and configuration](docs/architecture.md).
+
+## Repository guide
+
+| Area | Source and verification |
 | --- | --- |
-| Public landing page | [http://localhost:8000/](http://localhost:8000/) |
-| App entry point | [http://localhost:8000/app.html](http://localhost:8000/app.html) |
+| Web apps | [WordDrop](fronted/) · [SATScholar](satscholar/) · [Shared SAT source](sat-core/) |
+| Learning material | [Listening maps](content/ml-map/) · [Speaker matching](content/ml-sp/) · [Literature](content/adabiyot/) · [Generators](tools/) |
+| Services | [Supabase functions](backend/supabase/functions/) · [Migrations](backend/supabase/migrations/) · [MCP connector](backend/connector/) |
+| Maintenance | [Architecture](docs/architecture.md) · [Domains](docs/DOMEN.md) · [Test guide](scripts/qa/) · [Changelog](CHANGELOG.md) |
 
-### 2. Review backend prerequisites
-
-The commands above start a static frontend server. An independent full-stack deployment requires a configured Supabase project, the base database schema, the applicable [migrations](backend/supabase/migrations/), and the [Edge Functions](backend/supabase/functions/) used by the features you want to run. Use [`.env.example`](.env.example) to review the expected configuration. The Python server serves the files as-is.
-
-## Repository map
-
-| Path | What belongs there |
-| --- | --- |
-| [`fronted/`](fronted/) | Landing page, web app, static assets, and Pages configuration. |
-| [`backend/supabase/`](backend/supabase/) | Supabase migrations, functions, and data files. |
-| [`backend/connector/`](backend/connector/) | WordDrop integration connector. |
-| [`content/`](content/) | Source learning material. |
-| [`docs/`](docs/) | Project documentation and screenshots. |
-| [`tools/`](tools/) | Scripts for working with frontend files and audio assets. |
-
-## Contributing
-
-- **Report a bug.** Share the page, browser, reproduction steps, and expected behavior in [GitHub Issues](https://github.com/yoldoshevb/worddrop/issues).
-- **Suggest an improvement.** Open an issue and describe the learner or developer problem it would solve.
-- **Submit a change.** Open a pull request, summarize the change, and describe how you verified it.
-
-## License
-
-The repository ships with the [MIT license](LICENSE).
+[Report a bug or suggest a feature](https://github.com/yoldoshevb/worddrop/issues/new/choose) · [Private security reports](SECURITY.md) · [Code of conduct](CODE_OF_CONDUCT.md) · [MIT license](LICENSE) · [Telegram channel](https://t.me/worddrop_uz)

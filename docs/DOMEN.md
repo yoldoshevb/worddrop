@@ -1,58 +1,33 @@
-# worddrop.uz ga ko'chish (2026-12-05)
+[Hujjatlar](README.md)  /  **Domenlar**
 
-Asosiy manzil: **https://worddrop.uz** (SAT: **https://sat.worddrop.uz**). Eski `worddrop-app.uz` kamida 1 yil (sertifikatlardagi QR uchun — imkon qadar doimiy) saqlanadi va yangi domenga yo'naltiradi.
+# WordDrop va SATScholar manzillari
 
-## Kodda qilingan
-- Barcha havolalar, og:url, og:image, sitemap, robots, bot tugmalari, sertifikat/verify havolalari → worddrop.uz.
-- Har indekslanadigan sahifada `<link rel="canonical" href="https://worddrop.uz/...">` (to'rt host bir xil sahifani ko'rsatsa ham Google bittasini hisoblaydi).
-- `fronted/domain.v1.js` — brauzer ma'lumotlari ko'prigi (har sahifada birinchi skript):
-  - eski hostda (worddrop-app.uz, www.worddrop-app.uz, www.worddrop.uz) localStorage (progress, kirish sessiyasi) `#wdmove=` bilan yangi domenga o'tadi, yo'l va so'rov saqlanadi;
-  - yangi domendagi app.html birinchi ochilganda bir marta eski domendan so'raydi (www → apex → qaytish), 2027 yil oxirigacha;
-  - Telegram Mini App ichida, iframe'da va botlar (Googlebot va h.k.) uchun hech narsa qilmaydi.
-- `sw.js` eski hostlarda o'zini o'chiradi va keshni tozalaydi.
-- `og-image.png` (1200×630) — avval umuman yo'q edi.
-- O'zgarmagan (ataylab): `tg<ID>@tg.worddrop-app.uz` — Telegram hisoblarining ichki identifikatori (o'zgartirilsa hisoblar ulanishi buziladi); `hello@worddrop-app.uz`, `noreply@worddrop-app.uz` pochta manzillari (worddrop.uz da pochta ochilsa almashtiriladi).
+| Xizmat | Asosiy manzil | Sozlama |
+| --- | --- | --- |
+| WordDrop | [worddrop.uz](https://worddrop.uz/) | [Pages yo‘naltirishlari](../fronted/_redirects) va [sarlavhalar](../fronted/_headers) |
+| SATScholar | [sat.worddrop.uz](https://sat.worddrop.uz/) | [Worker custom domain](../satscholar/wrangler.jsonc) va [Astro site](../satscholar/astro.config.mjs) |
+| Telegram | [@WordDropUzBot](https://t.me/WordDropUzBot) | Ilova tugmasi uchun [app.html](https://worddrop.uz/app.html) |
 
-## Egasi qilishi kerak (tartib bilan)
+Yangi havolalarda jadvaldagi manzillardan foydalaning. SATScholar uchun alohida subdomen 2026-yil 5-dekabrda ulangan. Uni umumiy www yo‘naltirish qoidasiga qo‘shmang.
 
-### 1. Cloudflare → worddrop-app.uz zonasi → Rules → Redirect Rules → Create rule
-- Nomi: `worddrop.uz ga ko'chish`
-- «Custom filter expression» → Edit expression:
-  ```
-  (http.host in {"worddrop-app.uz" "www.worddrop-app.uz"} and not http.request.uri.path in {"/app.html" "/sw.js"} and not http.request.uri.path.extension in {"js" "mjs" "css" "png" "jpg" "jpeg" "webp" "gif" "svg" "ico" "woff" "woff2" "ttf" "mp3" "wav" "json" "webmanifest"})
-  ```
-- Then: **Dynamic**, expression: `concat("https://worddrop.uz", http.request.uri.path)`, status **301**, **Preserve query string** — yoqilgan.
-- Nega istisnolar: `/app.html` — ko'prik foydalanuvchi ma'lumotini olib o'tishi uchun (JS o'zi yo'naltiradi); `/sw.js` — eski service worker o'zini o'chirishi uchun; fayllar (js, css, rasm, audio) — Telegram'dagi eski havola va bazadagi audio manzillari ishlashi uchun. Qidiruv uchun muhim hamma sahifalar (`/`, `/about.html`, `/faq.html`, `/privacy.html`, `/terms.html`, `/verify/...`, `/robots.txt`, `/sitemap.xml`) 301 bo'ladi.
+## Eski manzillar nima uchun saqlangan?
 
-### 2. Cloudflare → worddrop.uz zonasi → Redirect Rules (www → apex)
-```
-(http.host eq "www.worddrop.uz" and not http.request.uri.path in {"/app.html" "/sw.js"} and not http.request.uri.path.extension in {"js" "mjs" "css" "png" "jpg" "jpeg" "webp" "gif" "svg" "ico" "woff" "woff2" "ttf" "mp3" "wav" "json" "webmanifest"})
-```
-→ Dynamic `concat("https://worddrop.uz", http.request.uri.path)`, 301, query saqlansin.
+Eski QR sertifikatlari, audio manzillari va brauzerda saqlangan progress hali eski hostga tayanishi mumkin. 2026-yil 5-dekabrdagi ko‘chirish rejasida eski domenni kamida bir yil, sertifikatlar uchun imkon qadar uzoq saqlash ko‘zda tutilgan.
 
-### 3. Google Search Console (indeksdan tushib qolmaslik uchun)
-1. **Domain property** `worddrop.uz` qo'shish (DNS TXT — Cloudflare'da avtomatik tasdiqlash tugmasi bor). Bu `sat.worddrop.uz` ni ham qamraydi.
-2. Sitemaps: `https://worddrop.uz/sitemap.xml` va `https://sat.worddrop.uz/sitemap.xml`.
-3. Eski property (`worddrop-app.uz`) → Settings → **Change of address** → `worddrop.uz`. Bu 1-qadamdagi 301 ishlagandan keyin bo'ladi (Google bosh sahifa 301 ni tekshiradi).
-4. Eski domen va 301 qoidasini **kamida 180 kun, yaxshisi doimiy** saqlang. Eski sitemap'ni o'chirmang.
-5. Bir necha hafta «Pages» hisobotida yangi domen URL'lari ko'payishini kuzating.
+- [domain.v1.js](../fronted/domain.v1.js) eski hostlardan asosiy domenga o‘tishda yo‘l va so‘rovni saqlaydi. U yangi brauzer xotirasidagi mavjud kalitlarni almashtirmaydi. Telegram Mini App, iframe va botlar uchun istisnolar bor.
+- Yangi domendagi /app yoki /app.html birinchi marta bo‘sh xotira bilan ochilsa, kod 2027-yil 31-dekabr 00:00 UTC gacha eski domendan ma’lumot olishga urinadi. Shu sababli serverdagi yo‘naltirish ilovaning o‘zidan oldin ishlamasligi kerak.
+- [Service worker](../fronted/sw.js) eski hostda keshini tozalab, ro‘yxatdan chiqadi. /sw.js manziliga ham istisno kerak.
+- Telegram hisoblarining ichki identifikatorlari va xizmat pochtalarida eski domen uchrashi mumkin. Ularni sayt havolalari bilan birga ommaviy almashtirmang.
 
-### 4. Telegram — @BotFather
-`/mybots` → WordDropUzBot → Bot Settings → **Menu Button** (va **Configure Mini App**, agar bor bo'lsa) → URL: `https://worddrop.uz/app.html`. Botdagi tugmalar kodda allaqachon yangi domenda.
+> [!CAUTION]
+> Ko‘chirish vaqtida URL fragmentida sessiya ma’lumoti bo‘lishi mumkin. Hisobotga faqat host va yo‘lni kiriting. To‘liq manzil, brauzer xotirasi va tokenlarni ulashmang.
 
-### 5. Supabase → Authentication → URL Configuration
-- Site URL: `https://worddrop.uz`
-- Redirect URLs (eskilarini o'chirmang): `https://worddrop.uz/**`, `https://sat.worddrop.uz/**`, `https://satscholar.yoldoshev.workers.dev/**`
+## Tekshirish tartibi
 
-### 6. Google Cloud → OAuth consent screen (Google orqali kirish)
-Authorized domains ga `worddrop.uz`; Application home page / Privacy / Terms havolalarini `https://worddrop.uz/...` ga.
+1. **Ochiq sahifalar.** Eski hostlar worddrop-app.uz, www.worddrop-app.uz va www.worddrop.uz uchun oddiy sahifalar asosiy manzilga o‘tishini, yo‘l va so‘rov saqlanishini tekshiring. Statik fayllar, ko‘chirish sahifasi va service worker alohida tekshiriladi.
+2. **Ilova.** Alohida sinov profilida eski progress bilan qayta kirishni, yangi foydalanuvchini va bevosita [Multilevel havolasini](https://worddrop.uz/app.html#ml) sinang. QR uchun /verify/ va guruh taklifi uchun /g/ yo‘llari asl manzilni saqlashi kerak.
+3. **Hisob.** Supabase Auth va Google OAuth qaytish manzillarini ikkala sayt bilan solishtiring. Eski callback yoki Workers preview manzilini o‘chirishdan avval undan foydalanadigan oqimni aniqlang.
+4. **Qidiruv.** [WordDrop sitemap](https://worddrop.uz/sitemap.xml) va [SATScholar sitemap](https://sat.worddrop.uz/sitemap.xml) ichidagi canonical domenlarni tekshiring.
+5. **Integratsiyalar.** Telegram menyusi, [bot funksiyalari](../backend/supabase/functions/) va [MCP Worker](../backend/connector/worker.js) havolalarini alohida tekshiring. Funksiya chiqarilganini [Actions tarixi](https://github.com/yoldoshevb/worddrop/actions) orqali aniqlang.
 
-### 7. SATScholar domeni — bajarildi
-`sat.worddrop.uz` Worker'ga ulandi (wrangler.jsonc `routes`, custom domain). Muhim: domen konfiguratsiyada turishi kerak — olib tashlansa Workers Builds xato beradi (2026-12-05 da sinalgan).
-
-### 7a. Telegram webhook funksiyasi (tg-v101)
-Kodda bot tugmalari yangi domenga o'tkazilgan, lekin `tg-v101` hali qayta joylanmagan (avtomatik oqimga endi qo'shildi). GitHub → Actions → «Deploy Supabase functions» → Run workflow → only: `tg-v101`. Joylanmaguncha tugmalar eski domenni ochadi — bu ishlaydi (eski app.html yo'naltirish qoidasidan chiqarilgan).
-
-### 8. Ixtiyoriy
-- ChatGPT konnektori (`backend/connector/worker.js`) ishlatilsa — qayta deploy (yangi domen ruxsat etilgan).
-- worddrop.uz da pochta ochilsa — `hello@`, `noreply@` manzillarini almashtirish.
+Bu ro‘yxat qayta tekshirish uchun. DNS, OAuth va yo‘naltirish sozlamalarining jonli holati repozitoriydan to‘liq ko‘rinmaydi.

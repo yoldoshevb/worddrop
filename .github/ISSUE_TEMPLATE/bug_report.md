@@ -1,35 +1,28 @@
 ---
-name: Bug report
-about: Create a report to help us improve WordDrop
-title: '[BUG] '
+name: Xato haqida xabar / Bug report
+about: WordDrop, SATScholar yoki Telegram botdagi muammoni qayd eting.
+title: '[Bug] '
 labels: bug
-assignees: ''
 ---
 
-## Bug Description
-A clear and concise description of what the bug is.
+<!-- Maxfiy muammolarni SECURITY.md orqali yuboring. Parol, token, ID, ovozli xabar yoki shaxsiy yozishmalarni joylamang. -->
 
-## Steps to Reproduce
-Steps to reproduce the behavior:
-1. Go to '...'
-2. Click on '....'
-3. Scroll down to '....'
-4. See error
+## Qayerda yuz berdi?
 
-## Expected Behavior
-A clear and concise description of what you expected to happen.
+- Mahsulot va bo‘lim (masalan, WordDrop → Multilevel → Speaking 1.2)
+- Qurilma va brauzer versiyasi
+- Mehmon yoki hisob bilan
 
-## Actual Behavior
-What actually happened instead (include error messages if any).
+## Qanday takrorlash mumkin?
 
-## Screenshots
-If applicable, add screenshots to help explain your problem.
+1.
+2.
+3.
 
-## Environment
-**Desktop/Phone (please complete the following information):**
-- OS: [e.g., Windows 11, macOS, iOS, Android]
-- Browser: [e.g., Chrome, Safari, Firefox]
-- Version: [e.g., 120.0.1]
+**Kutilgan natija**
 
-## Additional Context
-Add any other context about the problem here.
+**Amalda nima bo‘ldi?**
+
+## Qo‘shimcha dalil
+
+<!-- Ixtiyoriy. Savol raqami yoki shaxsiy ma’lumotlari berkitilgan skrinshot. -->

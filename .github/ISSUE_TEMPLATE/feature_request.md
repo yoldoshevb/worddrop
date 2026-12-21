@@ -1,19 +1,18 @@
 ---
-name: Feature request
-about: Suggest an idea for WordDrop
-title: '[FEATURE] '
+name: Taklif / Feature request
+about: O‘quvchi yoki dasturchi uchun foydali o‘zgarishni taklif qiling.
+title: '[Idea] '
 labels: enhancement
-assignees: ''
 ---
 
-## Is your feature request related to a problem? Please describe.
-A clear and concise description of what the problem is. Ex. I'm always frustrated when [...]
+## Qaysi ishni osonlashtirish kerak?
 
-## Describe the solution you'd like
-A clear and concise description of what you want to happen.
+<!-- Mahsulot, bo‘lim va bitta aniq vaziyatni ko‘rsating. -->
 
-## Describe alternatives you've considered
-A clear and concise description of any alternative solutions or features you've considered.
+## Hozir qanday bajarasiz?
 
-## Additional Context
-Add any other context or screenshots about the feature request here.
+## Nimani o‘zgartirishni taklif qilasiz?
+
+## Yaxshilanganini qanday bilamiz?
+
+<!-- Masalan, o‘quvchi xato qilgan savoldan tegishli darsga o‘ta oladi. -->

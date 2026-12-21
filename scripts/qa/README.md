@@ -1,21 +1,69 @@
-# QA skriptlari (Playwright, Python)
+[Hujjatlar](../../docs/)  /  **QA**
 
-O'rnatish: `pip install playwright --break-system-packages && python -m playwright install chromium`.
-Natija rasmlari `/tmp/` ga yoziladi.
+# WordDrop va SATScholar sinovlari
 
-| Skript | Nimani tekshiradi | Server |
-|---|---|---|
-| `audit.py` | SATScholar 11 sahifa × 4 o'lcham: bosish maydoni <44px, matn <12px, kontrast, gorizontal toshish, JS xato. `/s` uchun RPC soxtalashtiriladi. Maqsad: `JAMI` hammasi 0 | `satscholar/dist` → 8790 |
-| `audit2.py` | Ilova sahifalari (`/app`, `/progress`) — ma'lumot bor holatda | 8790 |
-| `cz.py` | Chizma: namuna, matn vositasi, PNG karta, jonli havola, `/s` da javob va yechim (RPC soxta) | 8790 |
-| `czai.py` | Chizma + Mentor UI (sat-api soxta): «Matndan chizma», «Chizmadan masala», AI'ga ketadigan chizma tavsifi | 8790 |
-| `czfig.py` | Chizma: AI «fig» javobi (konus), «Shakllar» menyusi (kub), tablar, «Chizmadan masala» tavsifi; har holatda audit o'lchovlari | 8790 |
-| `czedit.py` | Chizma: tanlash, surish, kattalashtirish (qayta qurish), orqaga/qaytarish, yozuv tahriri, Esc, Delete | 8790 |
-| `mlmap.py` | Part 4 xarita mashqi: Tushuntirish (ko'rsatma, yo'l, javob ochilishi, tuzoq), Mashq (javob, tekshirish, qayta eshitish, XP), Imtihon (tepadan xarita, 30 s oynasi); 1440/390 px, tungi mavzu. `CHROME=…`, CDN yopiq bo'lsa `THREE_DIR=…` | `fronted/` → 8765, `_t_mlmap.html` ni `fronted/` ga nusxalang |
-| `e2e3.py` | WordDrop SAT (Math darsi, qoralama: shakl tanish, kalkulyator) | `fronted/` → 8765, `_t_sat.html` ni `fronted/` ga nusxalang |
+Buyruqlar repozitoriy ildizidan bajariladi. UI sinovlari vaqtinchalik Chromium profili va sinov ma’lumotlaridan foydalanadi. Ayrim oqimlarda API javobi oldindan beriladi. Bunday sinov haqiqiy AI yoki hisob sinxronlashini tekshirmaydi.
 
-Ishga tushirish:
+## Brauzersiz tekshiruv
+
+```bash
+node scripts/qa/solve_test.mjs
+python3 scripts/qa/check_docs.py
 ```
-cd satscholar && npm run build && (cd dist && python3 -m http.server 8790 &) && python3 ../scripts/qa/audit.py
-cp scripts/qa/_t_sat.html fronted/ && (cd fronted && python3 -m http.server 8765 &) && python3 scripts/qa/e2e3.py
+
+[Yechuvchi](solve_test.mjs) uchun `SEED=12345 N=400` boshlang‘ich qiymatlar. [Hujjat tekshiruvi](check_docs.py) mahalliy havolalar, galereya va ikkita Speaking bankini solishtiradi.
+
+## Brauzer muhiti
+
+```bash
+python3 -m venv .venv
+. .venv/bin/activate
+python3 -m pip install playwright
+python3 -m playwright install chromium
 ```
+
+### SATScholar
+
+[O‘rnatish talablari](../../satscholar/)ni tekshiring. Birinchi terminalda serverni oching.
+
+```bash
+npm ci --prefix satscholar
+node scripts/build-sat.mjs --check
+npm run build --prefix satscholar
+python3 -m http.server 8790 --bind 127.0.0.1 --directory satscholar/dist
+```
+
+Ikkinchi terminalda virtual muhitni faollashtiring va tegishli skriptni `python3 scripts/qa/audit.py` kabi ishga tushiring.
+
+| Skript | Nimani tekshiradi |
+| --- | --- |
+| [audit.py](audit.py) · [audit2.py](audit2.py) | Ekrandan chiqish, matn, kontrast, bosish maydoni, JS xatolari va progressli holat |
+| [cz.py](cz.py) · [czedit.py](czedit.py) | Chizma yaratish, tahrir, bekor qilish, PNG va ulashilgan masala |
+| [czai.py](czai.py) · [czfig.py](czfig.py) | Mentor javobidan shakl chizish, figura menyusi va chizmadan masala tuzish |
+
+### WordDrop
+
+Birinchi terminalda faqat lokal sinov uchun HTML sahifalarini nusxalang. Ular ilova bilan birga tarqatilmasin.
+
+```bash
+cp scripts/qa/_t_sat.html scripts/qa/_t_mlmap.html scripts/qa/_t_mlsp.html fronted/
+python3 -m http.server 8765 --bind 127.0.0.1 --directory fronted
+```
+
+| Ikkinchi terminaldagi buyruq | Oqim |
+| --- | --- |
+| `python3 scripts/qa/e2e3.py` | WordDrop SAT darsi, qoralama va kalkulyator |
+| `python3 scripts/qa/mlmap.py pc ph dk` | Listening Part 4, 2D belgilash va 3D tushuntirish. CDN bo‘lmasa THREE_DIR orqali Three.js papkasini ko‘rsating. |
+| `python3 scripts/qa/mlsp.py pc ph dk` | Listening Part 3, to‘plam, audio va izoh |
+| `python3 scripts/qa/mlsp_course.py pc ph dk` | Kurs, takrorlash va konspekt |
+| `python3 scripts/qa/mlwr.py ph` | Writing. Skript o‘zi 8766 portini ochadi. Rejimlar ph, pc, dk. |
+| `python3 scripts/qa/mlsk.py ph` | Speaking. Skript o‘zi 8767 portini ochadi. Rejimlar ph, sm, pc, dk. |
+
+[mlsk.py](mlsk.py) va [mlwr.py](mlwr.py) hozir /usr/bin/google-chrome manzilini kutadi. Ular test sahifasini o‘zlari nusxalaydi. Boshqa skriptlar uchun brauzer yo‘lini o‘sha fayldan tekshiring. Vaqtinchalik uchta HTML faylini testdan so‘ng olib tashlang.
+
+## Galereya
+
+1. Ikkala saytni mehmon sifatida oching. Shaxsiy hisob, ism, yozishma, token yoki sessiya havolasi ko‘rinmasin.
+2. Rasmlar va shriftlar yuklangach kadr oling. Bo‘sh grafik, yuklash belgisi yoki xato oynasi tushgan kadrni ishlatmang.
+3. [Galereya](../../docs/screenshots/)dagi rasm, tavsif va havolani birga yangilang. Asosiy README va profilga bog‘langan fayl nomlarini tekshiring.
+4. Yangi fayllarni Git indeksiga qo‘shing, `python3 scripts/qa/check_docs.py` va `git diff --cached --check` ni bajaring.

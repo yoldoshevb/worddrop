@@ -292,3 +292,9 @@ fronted/ml-sp/c1/*.pos
 !docs/
 !docs/**
 satscholar/public/export/
+
+# Local Python and browser QA artifacts
+__pycache__/
+*.py[cod]
+.venv/
+/fronted/_t_*.html

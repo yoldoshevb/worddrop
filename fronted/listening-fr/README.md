@@ -1,51 +1,36 @@
-# Fransuz tili: tinglash darslari
+[WordDrop](../../README.uz.md)  /  **Français A1**  /  [Audio](audio/)
 
-Bu papka WordDrop'dagi fransuzcha tinglash darslari uchun. Hozir 6 ta A1 darsi bor (2026-12-09).
-Darslar `tools/fr_listen_src.json` da yoziladi va `python3 tools/fr_listen_build.py <Kokoro papkasi>` bilan
-`lessons.json` hamda `audio/<id>.mp3` ga aylantiriladi: ovoz Kokoro (ayol) va Piper (erkak, `FR_MALE`),
-har qatorning boshlanish vaqti `t` avtomatik hisoblanadi. Qo'lda `lessons.json` ni tahrirlamang.
-Ilova `lessons.json` faylini o'zi o'qiydi. Fayl bo'sh bo'lsa, xaritadagi tinglash nuqtalari «tez orada» bo'lib ko'rinadi.
-Dars qo'shilsa, nuqta o'zi ochiladi: birinchisi 1-bosqichdan keyin, qolganlari har 10 bosqichda bittadan.
+# Fransuzcha tinglash darslari
 
-## Tuzilma
+[Manba](../../tools/fr_listen_src.json) · [Generator](../../tools/fr_listen_build.py) · [Ilova o‘qiydigan katalog](lessons.json)
 
+| Tartib | Dars | Mashq mavzusi |
+| --- | --- | --- |
+| 01 | Se présenter | Tanishish |
+| 02 | Au café | Kafeda buyurtma berish |
+| 03 | Ma famille | Oilani tanishtirish |
+| 04 | À la gare | Vokzalda suhbat |
+| 05 | Dans la ville | Shaharda yo‘l topish |
+| 06 | Mon week-end | Dam olish kunlari |
+
+## Yangi dars tayyorlash
+
+1. Manba JSON ichida noyob ID, sarlavha va rollarni belgilang. Darslar xaritada katalog tartibida ko‘rinadi.
+2. [fr_tts.py](../../tools/fr_tts.py) bo‘yicha Kokoro va Piper modellarini sozlang. FR_PIPER_DIR Piper modellarini ko‘rsatadi. FR_MALE=ff_siwis varianti barcha rollarni bitta ovozga o‘tkazadi.
+3. Repozitoriy ildizidan generatorni ishga tushiring. Model papkasini o‘zingizdagi haqiqiy yo‘lga almashtiring.
+
+```bash
+python3 tools/fr_listen_build.py /path/to/kokoro
 ```
-listening-fr/
-  lessons.json   darslar ro'yxati (tartib = xaritadagi tartib)
-  audio/         mp3 fayllar (yoki Supabase Storage: audio/fr/...)
-  README.md
-```
 
-## Bitta dars formati
+Generator MP3 fayllari va lessons.json ro‘yxatini yangilaydi. Tayyor faylni qo‘lda tahrirlasangiz, keyingi yig‘ishda o‘zgarish yo‘qoladi.
 
-Format inglizcha darslar bilan bir xil (`app.listening-tinglash.*.js` dagi `LISTEN_LESSON`).
+## Natijani tekshirish
+
+[fr01](audio/fr01.mp3) darsini katalogdagi birinchi obyekt bilan solishtiring. Har bir qatorda `sp` so‘zlovchini, `t` boshlanish soniyasini, `toks` esa matn va topshiriqlarni bildiradi.
 
 ```json
-{
-  "title": "Se présenter",
-  "subtitle": "A1 · Dialog",
-  "audioUrl": "listening-fr/audio/01_se_presenter.mp3",
-  "startAt": 0,
-  "maxTime": 45,
-  "lines": [
-    { "sp": "MARIE", "t": 0.5, "toks": ["Bonjour ! Je m'appelle Marie."] },
-    { "sp": "ALI",   "t": 3.2, "toks": ["Bonjour Marie, je", { "a": "suis", "o": ["suis", "es", "est"] }, "Ali."] }
-  ]
-}
+{ "a": "suis", "o": ["suis", "es", "est"] }
 ```
 
-- `t` — qator boshlanadigan soniya (audio bo'yicha o'lchanadi).
-- `toks` — matn bo'laklari. Bo'sh joy: `{ "a": "to'g'ri javob", "o": [variantlar] }`. Variantlar ichida to'g'ri javob ham bo'lsin.
-- `maxTime` — audio shu soniyada to'xtaydi.
-- `audioUrl` bo'lmasa, dars audiosiz (vaqt bo'yicha) o'tadi.
-
-## Tavsiya etilgan A1 rejasi (keyin birga yasaymiz)
-
-1. Se présenter (tanishuv)
-2. Au café (buyurtma berish)
-3. La famille (oila haqida)
-4. Les nombres et l'heure (raqamlar, vaqt)
-5. Dans la ville (yo'l so'rash)
-6. Faire les courses (do'konda)
-7. Le week-end (passé composé bilan hikoya)
-8. Au téléphone (qo'ng'iroq)
+To‘g‘ri javob variantlar ichida bo‘lishi kerak. Vaqtlar o‘sib borishini, oxirgi gap maxTime chegarasidan chiqmasligini va audioUrl yangi faylga mosligini tekshiring.

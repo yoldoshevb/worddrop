@@ -1,30 +1,24 @@
-# Security Policy
+[WordDrop & SATScholar](README.md)  /  **Security policy**
 
-## Supported Versions
+# Reporting a security issue
 
-We take security seriously at WordDrop. Currently, the following versions are supported with security updates:
+**Please report vulnerabilities privately** to [the project maintainer](mailto:bexruzyoldoshev@yahoo.com). Avoid public issues, comments and pull requests for sensitive reports.
 
-| Version | Supported          |
-| ------- | ------------------ |
-| 1.0.x   | :white_check_mark: |
-| < 1.0   | :x:                |
+This covers the current WordDrop and SATScholar sites, shared SAT code, Telegram integration, connector and Supabase services. Include the affected host and observation date. A commit or asset filename helps identify a cached version.
 
-## Reporting a Vulnerability
+## What to include
 
-**Please do not report security vulnerabilities through public GitHub issues.**
+- The affected feature and a brief description of the impact.
+- Minimal steps that demonstrate the problem using your own test data.
+- Browser, device and whether the session was a guest or signed-in session.
+- A redacted screenshot or log if needed. Remove cookies, keys, authorization headers, login links, URL fragments, identity details and learner recordings.
 
-If you discover a security vulnerability, please send an email to **bexruzyoldoshev@yahoo.com**.
+## Response
 
-Please include the following details in your report:
-- The type of vulnerability (e.g., XSS, SQL Injection, Auth Bypass).
-- A detailed description of the issue and the steps to reproduce it.
-- Any potential impact or exploit scenario.
-- (Optional) Suggestions for fixing the vulnerability.
+| Stage | What to expect |
+| --- | --- |
+| Receipt | Acknowledgment within 48 hours |
+| Review | Initial assessment within five business days |
+| Resolution | Updates on confirmed issues and credit unless you prefer anonymity |
 
-### What to expect
-
-- **Acknowledgment:** We will acknowledge receipt of your vulnerability report within **48 hours**.
-- **Investigation:** We will investigate and provide an initial assessment within **5 business days**.
-- **Resolution:** If the vulnerability is confirmed, we will work on a fix and keep you updated on our progress. We will credit you for the discovery (unless you prefer to remain anonymous).
-
-We ask that you do not publicly disclose the vulnerability until we have had a chance to address it. Thank you for helping keep WordDrop and its users safe!
+Please allow time for investigation and a fix before public disclosure. For ordinary usability problems, use [the bug report form](https://github.com/yoldoshevb/worddrop/issues/new?template=bug_report.md).

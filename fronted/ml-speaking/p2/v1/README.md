@@ -1,6 +1,8 @@
+[Multilevel](https://worddrop.uz/app.html#ml)  /  [Speaking](https://worddrop.uz/app.html#mlsk)  /  [Galereya](../../../../docs/screenshots/#speaking)
+
 # Multilevel Speaking · Part 2
 
-[12 ta topshiriq](p2.json) · [12 ta rasm](images/) · [Ulash tartibi](#ulash-tartibi)
+[12 ta topshiriq](p2.json) · [12 ta rasm](images/) · [Ma’lumotlar oqimi](#jarayon)
 
 Har bir kartada bitta rasm va uchta inglizcha savol bor. O‘quvchi avval o‘z tajribasi haqida gapiradi, keyin uning ta’sirini tushuntiradi va mavzu bo‘yicha fikrini asoslaydi. Rasm mavzuni eslatadi. O‘quvchi o‘z hayotidan boshqa misol keltirishi mumkin.
 
@@ -23,38 +25,18 @@ Har bir kartada bitta rasm va uchta inglizcha savol bor. O‘quvchi avval o‘z 
 | [<img src="images/11-problem-solving.webp" width="270" alt="A woman adjusts a bicycle chain while a man holds the wheel steady in a workshop.">](images/11-problem-solving.webp) | **11 · Solving a practical problem** · Amaliy muammoni hal qilish<br><br>1. Describe a time when something you needed stopped working.<br>2. How did you deal with the problem, and what was the result?<br>3. What should people consider when deciding whether to repair something or replace it? |
 | [<img src="images/12-traditions.webp" width="270" alt="A woman in a colourful dress dances to the sound of a frame drum at an outdoor celebration.">](images/12-traditions.webp) | **12 · Celebrating traditions** · An’analar va bayramlar<br><br>1. Tell me about a celebration or tradition that you have taken part in.<br>2. What made that experience meaningful to you?<br>3. How can young people keep traditions alive while adapting them to modern life? |
 
-## Ulash tartibi
+## Jarayon
 
-Manba fayli `fronted/ml-speaking/p2/v1/p2.json`. Har bir obyektning `id` qiymati o‘zgarmas kalit. `topic` va `topicUz` mavzu nomlari, `pic.desc` rasmning inglizcha muqobil matni. `pic.url` manzili JSON fayliga nisbatan berilgan.
+Bu bank [Speaking mashqi](https://worddrop.uz/app.html#mlsk)ga ulangan. [p2.json](p2.json) dagi ID savollarni rasmlar, javob namunalari va audio bilan bog‘laydi. Manbadagi rasm yo‘li shu papkaga nisbatan yoziladi. [Generator](../../../../tools/mlsk_p2.py) unga ilova uchun kerakli prefiksni qo‘shadi.
 
-### Mashqlar uchun
+Har bir ID uchun [namuna fayli](../../../../tools/mlsk_p2_models.py) ichidagi M lug‘atiga uch bo‘lakli javob, lug‘at va iboralar kiriting. Namuna yetishmasa generator o‘sha kartani tashlab ketadi.
 
-Mavjud `tools/mlsk_p2.py` ushbu fayldan `id`, `topic`, `pic` va `qs` maydonlarini o‘qiydi. Skript rasm manziliga `ml-speaking/p2/v1/` qismini o‘zi qo‘shadi. `prepSeconds` va `speakSeconds` butun kartaga tegishli.
+Repozitoriy ildizida birinchi buyruq ma’lumotni qayta yig‘adi. Ikkinchisi ovoz va vaqt belgilarini yangilaydi. Ovoz uchun [Kokoro muhiti](../../../../tools/mlmap_audio.py) va FFmpeg kerak.
 
-1. Har bir `id` uchun `tools/mlsk_p2_models.py` ichidagi `M` lug‘atiga uchta javob qismini, lug‘at va iboralarni qo‘shing. Skript namunasi yo‘q kartalarni o‘tkazib yuboradi.
-2. Repozitoriy ildizida `python3 tools/mlsk_p2.py` buyrug‘ini bajaring.
-3. `fronted/ml-sk/p2.v1.json` ichidagi `pics` ro‘yxatida 12 ta karta borligini va har birida manbadagi savollar saqlanganini tekshiring.
-
-### Sinov imtihoni uchun
-
-JSON brauzerda bevosita yuklansa, rasm manzilini quyidagicha hisoblash mumkin.
-
-```js
-async function loadSpeakingPart2(id) {
-  const response = await fetch('/ml-speaking/p2/v1/p2.json')
-  if (!response.ok) throw new Error('Speaking Part 2 HTTP ' + response.status)
-  const bank = await response.json()
-  const card = bank.find(item => item.id === id)
-  if (!card) throw new Error('Topshiriq topilmadi: ' + id)
-  return {
-    ...card,
-    pic: { ...card.pic, url: new URL(card.pic.url, response.url).href }
-  }
-}
+```bash
+python3 tools/mlsk_p2.py
+python3 tools/mlsk_p2_audio.py
+python3 scripts/qa/check_docs.py
 ```
 
-- Masalan, `await loadSpeakingPart2('03-mentor')` ustoz va shogird haqidagi kartani oladi.
-- Savollar ovozga aylantirilishidan oldin kartani tanlang. Tayyor `pic.url` bo‘lsa, `photo(S2.p2.pic.q)` orqali qayta rasm qidirmang.
-- Rasm va savollarni birga ko‘rsating. Savollar o‘qilgach tayyorgarlikni boshlang, so‘ng bitta javobni yozib oling. Baholashda shu kartaning savollarini ishlating.
-
-Bu papkada mashq materiallari saqlanadi. Ilovaga ulash alohida bajariladi.
+[Ilova ma’lumoti](../../../ml-sk/p2.v1.json) ichidagi `pics` ro‘yxati, [audio indeksi](../../../ml-sk/p2.audio.v1.json) va [MP3 fayllari](../../../ml-sk/a4/) bir xil IDlardan foydalanadi. [QA yo‘riqnomasi](../../../../scripts/qa/) bo‘yicha rasm ochilishi, savollar tartibi va vaqtni tekshiring.

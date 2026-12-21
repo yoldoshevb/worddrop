@@ -1,15 +1,38 @@
-# Changelog
+[Overview](README.md)  /  [Galereya](docs/screenshots/)  /  **Changelog**
 
-All notable changes to **WordDrop** will be documented in this file.
+# WordDrop & SATScholar updates
 
-The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
-and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+December entries group changes by date. The earlier version numbers below are preserved from the original release log.
 
----
+## 2026-12-21 · Documentation
 
-## <span style="color: #6200EE; font-weight: bold;">[1.1.0]</span> — 2026-11-27
+- Added an [Uzbek overview](README.uz.md), a [16-screen gallery](docs/screenshots/) and guides to [SATScholar](satscholar/) and [the shared build](sat-core/).
+- Documented the live Speaking data flow. Added a [check](scripts/qa/check_docs.py) for local documentation links, screenshots and practice material.
+- Retired the earlier screenshot set and removed tracked Python bytecode.
 
-### <span style="color: #00C853; font-weight: bold;">Added</span>
+## 2026-12-20 · Speaking and literature
+
+- Speaking now covers personal questions, [picture comparison](fronted/ml-speaking/p12/v1/), [a two-minute response](fronted/ml-speaking/p2/v1/) and arguments for both sides of a motion. The picture exercises use 52 WebP images, with model answers and audio.
+- The [bookshelf](https://worddrop.uz/app.html#adabiyot) expanded with works including *The Secret Garden*, *The Sorrows of Young Werther* and *Beyond Good and Evil*.
+
+## 2026-12-16 to 2026-12-20 · Multilevel
+
+- [Listening Part 4](content/ml-map/) combines map marking with narrated route explanations. [Part 3](content/ml-sp/) includes five sets, a course and review exercises.
+- [Writing](https://worddrop.uz/app.html#mlwr) includes Task 1.1, Task 1.2 and Part 2, sample analysis, grammar practice and timed work.
+
+## Early December 2026 · Two sites
+
+- [WordDrop](https://worddrop.uz/) moved to its current domain. [SATScholar](https://sat.worddrop.uz/) gained a dedicated subdomain on 5 December. The [migration guide](docs/DOMEN.md) explains the compatibility paths.
+- SATScholar added lesson tracks, timed modules, drawing and sharing, step-by-step solving, photo assistance and a notebook with a graph lab.
+- [French A1 listening](fronted/listening-fr/) now has six dialogues. Literature gained shareable quote cards.
+
+## Earlier releases
+
+The entries below describe the product at the time of each release. For current availability see the [overview](README.md).
+
+## 1.1.0 — 2026-11-27
+
+### Added
 - **Literature shelf:** New 3D bookshelf view and reading warnings. Full English text with Uzbek translations for Kafka's *The Castle*, Tolstoy's *The Death of Ivan Ilyich*, Shelley's *Frankenstein*, Dostoevsky's *Notes from Underground*, Camus's *The Myth of Sisyphus*, Orwell's *Animal Farm*, Nietzsche's *The Joyful Wisdom* and a study edition of Hofstadter's *Gödel, Escher, Bach*.
 - **Speaking practice:** 39 Speaking scenes with four-part practice, Multilevel scoring and PNG reports; score explanations backed by transcript evidence; replayable Whisper word gaps; replay of timed feedback from original Telegram voice notes; paired arguments for Part 3 motions.
 - **Telegram:** Streaming tutor replies, native thinking previews, interactive Speaking and vocabulary cards, a shared navigation panel and expanded channel lessons.
@@ -17,20 +40,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Access control:** Owner-managed access by verified account ID or email, Telegram access restrictions, and an owner-only paginated user directory with activity history in analytics.
 - **Onboarding:** A responsive onboarding flow with a personalized first lesson.
 
-### <span style="color: #FFAB00; font-weight: bold;">Changed</span>
+### Changed
 - **Access settings:** Opens as a full-window profile page with a neutral account access notice.
 - **Speaking sessions:** Voice sessions are gated, and incomplete reports are recovered with transcript feedback preserved.
 
-### <span style="color: #D50000; font-weight: bold;">Removed</span>
+### Removed
 - **Audio Dialog and Masquerade:** Removed from WordDrop.
 - **Stale assets:** Deleted unreferenced old versions of `access-control`, `stats`, the Book Studio bundle and an outdated Telegram channel image.
 - **Service worker:** Dropped precache entries for files that do not exist (`favicon.svg`, `apple-touch-icon.png`).
 
 ---
 
-## <span style="color: #6200EE; font-weight: bold;">[1.0.0]</span> — 2026-10-31
+## 1.0.0 — 2026-10-31
 
-### <span style="color: #00C853; font-weight: bold;">Added</span>
+### Added
 - **Core Learning Engine:** 120 structured levels from A1 to C2, with spaced repetition and contextual word usage.
 - **Grammar Templates:** 60+ advanced grammar patterns with full explanations and AI-checked sentence generation.
 - **AI Integration:** Real-time grammar checking, pronunciation coaching (phoneme-level in Uzbek), and IELTS band estimation.
@@ -40,71 +63,52 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Authentication:** Secure login via email/password and Google OAuth 2.0.
 - **Gamification:** WordCoin economy, daily streaks, level system, and 12 unlockable achievements.
 - **Localization:** Fully native Uzbek interface.
-- **Initial Public Release:** Launched at [worddrop-app.uz](https://www.worddrop-app.uz).
+- **Initial Public Release:** Launched at the original WordDrop domain.
 
-### <span style="color: #FFAB00; font-weight: bold;">Changed</span>
+### Changed
 - **UI/UX:** Complete redesign of the onboarding flow, dashboard, and profile screens.
 - **Performance:** Optimized 3D rendering and reduced initial page load time by 40%.
 - **Security:** Enhanced Row-Level Security (RLS) policies for all database tables.
 
-### <span style="color: #D50000; font-weight: bold;">Fixed</span>
+### Fixed
 - Resolved an issue where the pronunciation feedback failed to load on Safari browsers.
 - Fixed a rare bug causing duels to disconnect if a player refreshed the page.
 - Corrected the streak calculation logic during daylight saving time transitions.
 
 ---
 
-## <span style="color: #6200EE; font-weight: bold;">[0.9.0]</span> — 2026-08-15
+## 0.9.0 — 2026-08-15
 
-### <span style="color: #00C853; font-weight: bold;">Added</span>
+### Added
 - **Duel Mode Beta:** Introduced real-time 1v1 battles with the first two modes (vocabulary and grammar).
 - **AI Grammar Checker:** Integrated AI-powered sentence analysis and feedback.
 - **WordCoin System:** Implemented the virtual currency for the 3D room store.
 - **Profile & Settings:** Added user profiles, dark mode toggle, and notification settings.
 
-### <span style="color: #FFAB00; font-weight: bold;">Changed</span>
+### Changed
 - **Design System:** Migrated to a new color palette and typography (Bricolage Grotesque and Plus Jakarta Sans).
 - **Audio Engine:** Switched to a more reliable audio playback system for listening exercises.
 
-### <span style="color: #D50000; font-weight: bold;">Fixed</span>
+### Fixed
 - Fixed the memory leak in the 3D room rendering loop.
 - Fixed an issue where the progress bar did not update after completing a level.
 
 ---
 
-## <span style="color: #6200EE; font-weight: bold;">[0.5.0]</span> — 2026-05-10
+## 0.5.0 — 2026-05-10
 
-### <span style="color: #00C853; font-weight: bold;">Added</span>
+### Added
 - **Initial Prototype:** Basic vocabulary learning with 20 levels.
 - **Landing Page:** Public landing page with feature overview and FAQ.
 - **Authentication:** Basic email/password login and registration.
 
-### <span style="color: #D50000; font-weight: bold;">Fixed</span>
+### Fixed
 - Various minor bugs and stability improvements.
 
 ---
 
-## <span style="color: #6200EE; font-weight: bold;">[0.1.0]</span> — 2026-02-01
+## 0.1.0 — 2026-02-01
 
-### <span style="color: #00C853; font-weight: bold;">Added</span>
+### Added
 - **Project Kickoff:** Initial commit and repository setup.
 - **Concept Design:** Basic architecture, branding, and idea validation.
-
----
-
-## <span style="color: #6200EE; font-weight: bold;">[Unreleased]</span> — Coming Soon
-
-### <span style="color: #00C853; font-weight: bold;">Planned</span>
-- **Mobile App:** Native iOS and Android applications.
-- **Offline Mode:** Downloadable lessons for offline practice.
-- **Speech Analysis:** Sentence-level pronunciation analysis.
-- **Clubs & Groups:** Private groups for friends and study circles.
-- **Localization:** Russian and Karakalpak language support.
-- **Teacher Dashboard:** Tools for educators to track student progress.
-- **Public API:** Open API for third-party integrations.
-
----
-
-<div align="center">
-  <b>WordDrop Changelog</b> · <i>From a single drop, an ocean begins.</i>
-</div>
