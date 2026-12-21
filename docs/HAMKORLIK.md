@@ -922,3 +922,7 @@ Egasining talablari: hammasi 100% LaTeX bo'lsin, joy keng va tartibli bo'lsin, i
 
 ## 2026-12-21 — Speaking v6: imtihonga tayyorgarlik
 - Bosh sahifada «Imtihonga tayyorgarlik» (8 qadamli bir kechalik reja, bajarilganlar belgilanadi): javob qoliplari (5 sahifa), soya mashqi (namuna gapini tinglab takrorlash, yozib solishtirish), har qism imtihoni, to%liq sinov, imtihon kuni eslatmalari.
+
+## 2026-12-21 — Listening Part 5 (mlp5.v1) va Part 3 yangi to%plamlar
+- mlp5.v1.js: 6 test (18 extract, 36 savol), imtihon (15 s o%qish, 2x, to%xtamaydi) va mashq (pauza, -5 s, darhol tekshirish) rejimlari; har savolga dalil (matnda sariq + «Dalilni eshitish»), har noto%g%ri variant uchun tuzoq turi va izoh; «Tuzoqlarim» — shaxsiy tuzoq profili; Usul (6 sahifa). Ma%lumot: tools/mlp5_content.py + tools/mlp5_audio.py → ml-p5/tests.v1.json + t1..t6.v1.mp3. Lobbi: ml.v115.js, app.html __wdOpenMLP5 (#mlp5).
+- Part 3: 4 yangi to%plam (tools/mlsp_sets2.py) — jami 9; index.v1.json yangilandi; mlsp_audio index() course.* ni o%tkazib yuboradi.

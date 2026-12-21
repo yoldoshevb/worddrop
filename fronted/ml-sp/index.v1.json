@@ -44,6 +44,42 @@
    "uz": "Katta shaharga ko'chish",
    "dur": 119.81,
    "file": "ml-sp/moving-to-a-city.v1.json"
+  },
+  {
+   "id": "a-memorable-teacher",
+   "v": 1,
+   "order": 6,
+   "title": "A teacher I remember",
+   "uz": "Esimda qolgan o'qituvchi",
+   "dur": 125.76,
+   "file": "ml-sp/a-memorable-teacher.v1.json"
+  },
+  {
+   "id": "social-media",
+   "v": 1,
+   "order": 7,
+   "title": "Social media and me",
+   "uz": "Ijtimoiy tarmoqlar va men",
+   "dur": 109.94,
+   "file": "ml-sp/social-media.v1.json"
+  },
+  {
+   "id": "city-life",
+   "v": 1,
+   "order": 8,
+   "title": "Living in a big city",
+   "uz": "Katta shaharda yashash",
+   "dur": 111.45,
+   "file": "ml-sp/city-life.v1.json"
+  },
+  {
+   "id": "job-interview",
+   "v": 1,
+   "order": 9,
+   "title": "A job interview",
+   "uz": "Ishga suhbat",
+   "dur": 112.46,
+   "file": "ml-sp/job-interview.v1.json"
   }
  ]
 }

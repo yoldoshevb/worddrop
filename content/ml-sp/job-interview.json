@@ -1,0 +1,128 @@
+{
+ "id": "job-interview",
+ "v": 1,
+ "order": 9,
+ "title": "A job interview",
+ "title_uz": "Ishga suhbat",
+ "topic": "a job interview",
+ "speed": 0.95,
+ "narr": "bf_isabella",
+ "intro": "Part 3. You will hear four people talking about a job interview. For questions 15 to 18, choose from the list A to F what each speaker says. Use each letter only once. There are two extra letters which you do not need to use. You now have thirty seconds to read the statements.",
+ "opts": [
+  "I was asked a question I hadn't prepared for.",
+  "I arrived late for the interview.",
+  "The interviewer made me feel relaxed.",
+  "I didn't get the job but learned a lot.",
+  "I realised the job wasn't right for me.",
+  "My preparation paid off."
+ ],
+ "opts_uz": [
+  "Tayyorlanmagan savolim berildi.",
+  "Suhbatga kechikib bordim.",
+  "Suhbat oluvchi meni xotirjam qildi.",
+  "Ishga olinmadim, lekin ko'p narsa o'rgandim.",
+  "Bu ish menga to'g'ri kelmasligini tushundim.",
+  "Tayyorgarligim o'zini oqladi."
+ ],
+ "extra": {
+  "B": "B hech kimga mos emas: 2-speaker «I got there an hour early» — erta kelgan.",
+  "C": "C hech kimga mos emas: 1-speaker suhbat oluvchini «very serious» deydi."
+ },
+ "speakers": [
+  {
+   "n": 1,
+   "v": "bf_emma",
+   "t": "I'd practised answers about my experience and my strengths for days. The interviewer was very serious and hardly smiled. Then, out of nowhere, she asked me to describe a time I had failed. My mind went completely blank. I said something about a school project, but it was a mess. Surprisingly, they still offered me the job.",
+   "uz": "Tajribam va kuchli tomonlarim haqidagi javoblarni kunlab mashq qilgandim. Suhbat oluvchi juda jiddiy edi va deyarli kulmasdi. Keyin kutilmaganda mendan muvaffaqiyatsizlikka uchragan vaqtimni tasvirlashni so'radi. Miyam butunlay bo'shab qoldi. Maktab loyihasi haqida nimadir dedim, lekin chalkash chiqdi. Ajablanarlisi, baribir meni ishga olishdi.",
+   "a": 0,
+   "key": [
+    "out of nowhere, she asked me to describe a time I had failed. My mind went completely blank"
+   ],
+   "why": "Kutilmagan savol, miyasi bo'shab qolgan — tayyorlanmagan savol (A).",
+   "traps": [
+    {
+     "p": "The interviewer was very serious and hardly smiled",
+     "o": 2,
+     "why": "Jiddiy — xotirjam qilmagan. C ning teskarisi."
+    },
+    {
+     "p": "I'd practised answers about my experience and my strengths for days",
+     "o": 5,
+     "why": "Tayyorlangan, lekin aynan shu savolga emas — tayyorgarlik yordam bermagan."
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "v": "am_michael",
+   "t": "I was so nervous about being late that I got there an hour early and sat in a café. The interview itself went fine. But as they described the job, I realised I'd be sitting alone at a computer all day, checking numbers. I'm a people person. When they called to offer me the position, I thanked them and said no.",
+   "uz": "Kechikib qolishdan shunchalik qo'rqardimki, bir soat erta borib kafeda o'tirdim. Suhbatning o'zi yaxshi o'tdi. Lekin ular ishni tasvirlaganda, kun bo'yi kompyuter oldida yolg'iz raqam tekshirib o'tirishimni tushundim. Men odamlar bilan ishlashni yoqtiraman. Lavozimni taklif qilib qo'ng'iroq qilishganda, rahmat aytib, rad etdim.",
+   "a": 4,
+   "key": [
+    "I realised I'd be sitting alone at a computer all day",
+    "I thanked them and said no"
+   ],
+   "why": "Ish unga to'g'ri kelmasligini tushunib, taklifni rad etgan (E).",
+   "traps": [
+    {
+     "p": "I was so nervous about being late that I got there an hour early",
+     "o": 1,
+     "why": "Kechikmagan — bir soat ERTA kelgan. B tuzoq."
+    },
+    {
+     "p": "When they called to offer me the position",
+     "o": 3,
+     "why": "Ishga olingan — «olinmadim» emas. D emas."
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "v": "bm_george",
+   "t": "It was my first interview after university, for a marketing agency. I thought it went well, but a week later I got an email saying they'd chosen someone else. I asked for feedback, and they told me my answers were too general. That was really useful. In my next interview I gave specific examples, numbers, results, and it made a huge difference.",
+   "uz": "Bu universitetdan keyingi birinchi suhbatim edi, marketing agentligiga. Yaxshi o'tdi deb o'yladim, lekin bir haftadan keyin boshqa nomzodni tanlashgani haqida xat oldim. Fikr-mulohaza so'radim va javoblarim juda umumiy ekanini aytishdi. Bu juda foydali bo'ldi. Keyingi suhbatda aniq misollar, raqamlar, natijalar keltirdim va bu katta farq qildi.",
+   "a": 3,
+   "key": [
+    "they'd chosen someone else",
+    "That was really useful"
+   ],
+   "why": "Ishga olinmagan, lekin fikr-mulohazadan ko'p narsa o'rgangan (D).",
+   "traps": [
+    {
+     "p": "In my next interview I gave specific examples",
+     "o": 5,
+     "why": "Keyingi suhbatda yordam bergan bu — tayyorgarlik emas, o'rgangan saboq. Shu suhbatda tayyorgarlik o'zini oqlamagan."
+    },
+    {
+     "p": "I thought it went well",
+     "o": 2,
+     "why": "Yaxshi o'tdi deb o'ylagan, lekin suhbat oluvchi uni xotirjam qilgani aytilmagan."
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "v": "af_bella",
+   "t": "I'd read everything about the company: their history, their latest projects, even the director's interviews. When they asked why I wanted to work there, I could talk about a project they'd launched just the month before. The director looked genuinely impressed. I started the following Monday, and she later told me that answer was what made the difference.",
+   "uz": "Kompaniya haqida hamma narsani o'qib chiqqandim: tarixi, so'nggi loyihalari, hatto direktorning intervyulari. Nega bu yerda ishlamoqchisan deb so'rashganda, ular bir oy oldin boshlagan loyiha haqida gapira oldim. Direktor chindan ham ta'sirlangandek ko'rindi. Keyingi dushanba ishni boshladim va u keyinroq aynan shu javob farq qilganini aytdi.",
+   "a": 5,
+   "key": [
+    "I'd read everything about the company",
+    "that answer was what made the difference"
+   ],
+   "why": "Kompaniyani o'rgangan, shu javob ishga olinishiga sabab bo'lgan — tayyorgarlik o'zini oqlagan (F).",
+   "traps": [
+    {
+     "p": "The director looked genuinely impressed",
+     "o": 2,
+     "why": "Direktor ta'sirlangan — speakerni xotirjam qilgani emas. C emas."
+    },
+    {
+     "p": "a project they'd launched just the month before",
+     "o": 0,
+     "why": "Bu savolga u TAYYOR edi — A ning teskarisi."
+    }
+   ]
+  }
+ ]
+}

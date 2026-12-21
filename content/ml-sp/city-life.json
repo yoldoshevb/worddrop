@@ -1,0 +1,125 @@
+{
+ "id": "city-life",
+ "v": 1,
+ "order": 8,
+ "title": "Living in a big city",
+ "title_uz": "Katta shaharda yashash",
+ "topic": "living in a big city",
+ "speed": 0.95,
+ "narr": "bm_george",
+ "intro": "Part 3. You will hear four people talking about living in a big city. For questions 15 to 18, choose from the list A to F what each speaker says. Use each letter only once. There are two extra letters which you do not need to use. You now have thirty seconds to read the statements.",
+ "opts": [
+  "The cost of living was a shock.",
+  "I miss the quiet of my hometown.",
+  "Public transport makes life easier.",
+  "I found it hard to make friends at first.",
+  "I plan to move away soon.",
+  "There's always something new to do."
+ ],
+ "opts_uz": [
+  "Yashash narxi meni hayratga soldi.",
+  "Tug'ilgan shahrimning sokinligini sog'inaman.",
+  "Jamoat transporti hayotni osonlashtiradi.",
+  "Avvaliga do'st orttirish qiyin bo'ldi.",
+  "Yaqinda ko'chib ketishni rejalashtiryapman.",
+  "Doim qilishga yangi narsa bor."
+ ],
+ "extra": {
+  "B": "B hech kimga mos emas: 3-speaker sokinlikni eslaydi, lekin «I don't miss it at all» deydi.",
+  "E": "E hech kimga mos emas: 4-speaker «I'm staying here for good» deydi."
+ },
+ "speakers": [
+  {
+   "n": 1,
+   "v": "af_heart",
+   "t": "I knew the city would be more expensive, but I wasn't prepared for how much. My rent takes almost half my salary, and a coffee costs three times what it did at home. In the first month I actually had to call my parents and ask for money, which was embarrassing at twenty-five. I've learned to cook at home and walk everywhere now.",
+   "uz": "Shahar qimmatroq bo'lishini bilardim, lekin bunchalik ekaniga tayyor emasdim. Ijara maoshimning deyarli yarmini oladi, bir kofe esa uydagidan uch baravar qimmat. Birinchi oyda hatto ota-onamga qo'ng'iroq qilib pul so'rashga to'g'ri keldi, yigirma besh yoshda bu uyatli edi. Endi uyda ovqat pishirish va hamma joyga piyoda yurishni o'rgandim.",
+   "a": 0,
+   "key": [
+    "I wasn't prepared for how much"
+   ],
+   "why": "«Bunchalik qimmatligiga tayyor emasdim» — narx zarba bo'lgan (A).",
+   "traps": [
+    {
+     "p": "walk everywhere now",
+     "o": 2,
+     "why": "Piyoda yuradi — transport haqida emas. C emas."
+    },
+    {
+     "p": "call my parents",
+     "o": 1,
+     "why": "Ota-onaga qo'ng'iroq — uyni sog'inish emas, pul uchun. B emas."
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "v": "am_michael",
+   "t": "Everyone imagines a big city is full of people to meet, and it is, but everyone's in a hurry. For about six months, I didn't really know anyone apart from my colleagues, and we never met outside work. Things only changed when I joined a running club. Now I've got a great group of friends, and we run along the river every Saturday.",
+   "uz": "Hamma katta shaharni tanishadigan odamlarga to'la deb tasavvur qiladi, va shunday, lekin hamma shoshilgan. Olti oycha hamkasblarimdan boshqa hech kimni tanimasdim, ular bilan esa ishdan tashqarida hech uchrashmasdik. Faqat yugurish klubiga qo'shilganimdan keyin hammasi o'zgardi. Endi zo'r do'stlar davram bor va har shanba daryo bo'ylab yuguramiz.",
+   "a": 3,
+   "key": [
+    "For about six months, I didn't really know anyone apart from my colleagues"
+   ],
+   "why": "Olti oy hech kimni tanimagan — avvaliga do'st orttirish qiyin (D).",
+   "traps": [
+    {
+     "p": "we run along the river every Saturday",
+     "o": 5,
+     "why": "Muntazam bir xil mashg'ulot — «doim yangi narsa» emas. F emas."
+    },
+    {
+     "p": "Everyone imagines a big city is full of people to meet",
+     "o": 5,
+     "why": "Umumiy tasavvur, uning tajribasi emas."
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "v": "bf_isabella",
+   "t": "I grew up in a tiny village where the most exciting event was the weekly market. People ask if I miss the peace and quiet, and honestly, I don't miss it at all. Here, every weekend there's a new exhibition, a concert or a food festival somewhere. I've lived here four years and I still haven't run out of places to explore.",
+   "uz": "Eng qiziq voqea haftalik bozor bo'lgan kichkina qishloqda o'sganman. Odamlar sokinlikni sog'inasanmi deb so'rashadi, rostini aytsam, umuman sog'inmayman. Bu yerda har dam olish kuni qayerdadir yangi ko'rgazma, konsert yoki taomlar festivali bor. To'rt yildan beri shu yerda yashayman va haligacha o'rganadigan joylar tugamadi.",
+   "a": 5,
+   "key": [
+    "every weekend there's a new exhibition, a concert or a food festival somewhere"
+   ],
+   "why": "Har hafta yangi ko'rgazma, konsert, festival — doim yangi narsa (F).",
+   "traps": [
+    {
+     "p": "I don't miss it at all",
+     "o": 1,
+     "why": "Sokinlikni SOG'INMAYDI — B ning teskarisi."
+    },
+    {
+     "p": "I've lived here four years",
+     "o": 4,
+     "why": "Ko'chib ketish rejasi aytilmagan. E emas."
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "v": "bm_george",
+   "t": "I don't own a car, and I don't need one. The metro gets me to work in fifteen minutes, buses run until midnight, and I can get a bike from any street corner. My brother lives in a small town and spends a fortune on petrol. The city has its problems, noise mainly, but I'm staying here for good.",
+   "uz": "Mashinam yo'q va menga kerak ham emas. Metro meni ishga o'n besh daqiqada olib boradi, avtobuslar yarim tungacha qatnaydi, velosipedni esa istalgan ko'cha burchagidan olsa bo'ladi. Akam kichik shaharda yashaydi va benzinga juda ko'p pul sarflaydi. Shaharning muammolari bor, asosan shovqin, lekin men bu yerda butunlay qolaman.",
+   "a": 2,
+   "key": [
+    "The metro gets me to work in fifteen minutes, buses run until midnight"
+   ],
+   "why": "Metro, avtobus, velosiped — mashina kerak emas. Transport hayotni osonlashtiradi (C).",
+   "traps": [
+    {
+     "p": "I'm staying here for good",
+     "o": 4,
+     "why": "Butunlay qoladi — E ning teskarisi."
+    },
+    {
+     "p": "spends a fortune on petrol",
+     "o": 0,
+     "why": "Qimmatchilik AKASIGA tegishli va kichik shaharda. A emas."
+    }
+   ]
+  }
+ ]
+}

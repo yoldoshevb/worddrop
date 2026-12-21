@@ -90,7 +90,7 @@ def reuse(T):
 def index():
     idx = []
     for f in sorted(glob.glob(os.path.join(OUT, '*.v*.json'))):
-        if os.path.basename(f).startswith(('index.', 'guide.')):
+        if os.path.basename(f).startswith(('index.', 'guide.', 'course.')):
             continue
         d = json.load(open(f, encoding='utf-8'))
         idx.append({'id': d['id'], 'v': d['v'], 'order': d['order'], 'title': d['title'], 'uz': d['title_uz'],

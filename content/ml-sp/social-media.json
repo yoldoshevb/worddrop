@@ -1,0 +1,126 @@
+{
+ "id": "social-media",
+ "v": 1,
+ "order": 7,
+ "title": "Social media and me",
+ "title_uz": "Ijtimoiy tarmoqlar va men",
+ "topic": "using social media",
+ "speed": 0.95,
+ "narr": "bf_isabella",
+ "intro": "Part 3. You will hear four people talking about using social media. For questions 15 to 18, choose from the list A to F what each speaker says. Use each letter only once. There are two extra letters which you do not need to use. You now have thirty seconds to read the statements.",
+ "opts": [
+  "I use it mainly for my work.",
+  "I've reduced the time I spend on it.",
+  "It helped me find old friends.",
+  "I worry about my privacy.",
+  "I've never really enjoyed it.",
+  "I learn new skills from it."
+ ],
+ "opts_uz": [
+  "Asosan ishim uchun ishlataman.",
+  "Unga sarflaydigan vaqtimni kamaytirdim.",
+  "U eski do'stlarimni topishimga yordam berdi.",
+  "Shaxsiy ma'lumotlarim xavfsizligidan xavotirdaman.",
+  "Undan hech qachon zavq olmaganman.",
+  "Undan yangi ko'nikmalar o'rganaman."
+ ],
+ "extra": {
+  "C": "C hech kimga mos emas: 3-speaker sinfdoshlari haqida gapiradi, lekin ular bilan «we never lost touch» — topishga hojat bo'lmagan.",
+  "E": "E hech kimga mos emas: 1-speaker «I used to love it» — avval yoqqan."
+ },
+ "speakers": [
+  {
+   "n": 1,
+   "v": "am_michael",
+   "t": "I used to love it. I'd scroll for hours every evening and then wonder where my night had gone. Last spring I deleted the apps from my phone and only check on my laptop now, once a day, maybe twenty minutes. I was worried I'd miss important news, but honestly, nothing bad has happened, and I've read six books since then.",
+   "uz": "Avval juda yoqtirardim. Har kecha soatlab varaqlab, keyin kecham qayoqqa ketdi deb hayron bo'lardim. O'tgan bahor ilovalarni telefonimdan o'chirdim va endi faqat noutbukda, kuniga bir marta, yigirma daqiqacha qarayman. Muhim yangilikni o'tkazib yuboraman deb xavotirdaman, lekin rostini aytsam, hech yomon narsa bo'lmadi va o'shandan beri oltita kitob o'qidim.",
+   "a": 1,
+   "key": [
+    "I deleted the apps from my phone and only check on my laptop now, once a day, maybe twenty minutes"
+   ],
+   "why": "Soatlab → kuniga 20 daqiqa. Vaqtni kamaytirgan (B).",
+   "traps": [
+    {
+     "p": "I used to love it",
+     "o": 4,
+     "why": "Avval yoqtirgan — «hech qachon yoqmagan» emas. E tuzoq."
+    },
+    {
+     "p": "I was worried I'd miss important news",
+     "o": 3,
+     "why": "Xavotir yangiliklar haqida, maxfiylik haqida emas — D emas."
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "v": "bf_emma",
+   "t": "I'm a bit of a video addict, I'll admit. But it's not just entertainment. Last year I taught myself to edit photos, and this year I'm learning to play the guitar, all from short videos by other people. My boyfriend laughs at me, but I'm getting better every week. I don't post much myself, I mostly watch.",
+   "uz": "Tan olaman, videolarga ancha mukkasidan ketganman. Lekin bu shunchaki ko'ngilochar emas. O'tgan yili rasmlarni tahrirlashni o'zim o'rgandim, bu yil esa gitara chalishni o'rganyapman — hammasi boshqalarning qisqa videolaridan. Yigitim ustimdan kuladi, lekin har hafta yaxshilanyapman. O'zim kam joylayman, asosan tomosha qilaman.",
+   "a": 5,
+   "key": [
+    "Last year I taught myself to edit photos, and this year I'm learning to play the guitar"
+   ],
+   "why": "Rasm tahrirlash, gitara — videolardan yangi ko'nikmalar (F).",
+   "traps": [
+    {
+     "p": "I don't post much myself",
+     "o": 0,
+     "why": "Joylamasligi ish bilan bog'liq emas. A emas."
+    },
+    {
+     "p": "I'm a bit of a video addict",
+     "o": 1,
+     "why": "Ko'p vaqt sarflaydi — kamaytirmagan. B emas."
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "v": "bm_george",
+   "t": "For me it's a tool, not a hobby. I run a small bakery, and nearly all our new customers find us through photos we post. I spend about an hour each morning answering messages and taking orders. My old school friends are on there too, but to be honest we never lost touch anyway, so it hasn't changed much in that sense.",
+   "uz": "Men uchun bu vosita, sevimli mashg'ulot emas. Kichik novvoyxonam bor va deyarli barcha yangi mijozlar bizni joylagan rasmlarimiz orqali topishadi. Har tongda bir soatcha xabarlarga javob berib, buyurtma qabul qilaman. Eski sinfdoshlarim ham u yerda, lekin rostini aytsam, biz baribir aloqani hech qachon uzmaganmiz, shuning uchun bu jihatdan ko'p narsa o'zgarmadi.",
+   "a": 0,
+   "key": [
+    "For me it's a tool, not a hobby. I run a small bakery"
+   ],
+   "why": "Novvoyxona uchun mijoz va buyurtmalar — asosan ish uchun (A).",
+   "traps": [
+    {
+     "p": "we never lost touch anyway",
+     "o": 2,
+     "why": "Do'stlarini topishga hojat bo'lmagan — C tuzoq."
+    },
+    {
+     "p": "I spend about an hour each morning",
+     "o": 1,
+     "why": "Vaqtini kamaytirgani aytilmagan. B emas."
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "v": "af_bella",
+   "t": "I keep my accounts private and I never share where I am. A friend of mine had her photos copied by a stranger who pretended to be her, and that really frightened me. I know the companies collect a lot of information about us, and nobody reads the terms and conditions. I still use it to chat with my cousins, but I'm careful.",
+   "uz": "Akkauntlarimni yopiq saqlayman va qayerdaligimni hech qachon ulashmayman. Bir dugonamning rasmlarini notanish odam ko'chirib olib, o'zini u qilib ko'rsatgan va bu meni juda qo'rqitdi. Kompaniyalar biz haqimizda juda ko'p ma'lumot to'plashini bilaman, shartlarni esa hech kim o'qimaydi. Hali ham amakivachchalarim bilan yozishish uchun ishlataman, lekin ehtiyotkorman.",
+   "a": 3,
+   "key": [
+    "I keep my accounts private and I never share where I am",
+    "that really frightened me"
+   ],
+   "why": "Akkauntni yopiq tutadi, joylashuvni ulashmaydi, ma'lumot to'planishidan qo'rqadi — maxfiylik xavotiri (D).",
+   "traps": [
+    {
+     "p": "I still use it to chat with my cousins",
+     "o": 2,
+     "why": "Qarindoshlar bilan yozishadi — eski do'stlarni topgani emas. C emas."
+    },
+    {
+     "p": "nobody reads the terms and conditions",
+     "o": 4,
+     "why": "Bu zavq olmaslik emas, umumiy kuzatuv. E emas."
+    }
+   ]
+  }
+ ]
+}

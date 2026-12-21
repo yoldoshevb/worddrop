@@ -2755,7 +2755,7 @@ try{
 <script>
 /* v101: Multilevel imtihoni alohida faylda — faqat ochilganda yuklanadi */
 (function(){
-  const SRC='ml.v114.js'; let p=null;
+  const SRC='ml.v115.js'; let p=null;
   function load(){ if(window.WDML) return Promise.resolve(); if(p) return p;
     p=new Promise((res,rej)=>{ const s=document.createElement('script'); s.src=SRC; s.async=true; s.onload=()=>res(); s.onerror=()=>{ p=null; rej(); }; document.head.appendChild(s); }); return p; }
   window.__wdLoadML=load;
@@ -2791,6 +2791,12 @@ try{
     p=new Promise((res,rej)=>{ const s=document.createElement('script'); s.src='mlsk.v6.js'; s.async=true; s.onload=()=>res(); s.onerror=()=>{ p=null; rej(); }; document.head.appendChild(s); }); return p; }
   window.__wdOpenMLSk=async function(){ try{ await load(); window.WDMLSk.open(); }catch(e){ try{ showToast("Speaking moduli yuklanmadi. Internetni tekshiring.",IC.info); }catch(_){} } };
   window.addEventListener('load',()=>{ if(location.hash==='#mlsk') setTimeout(()=>window.__wdOpenMLSk(),1200); });
+})();
+/* Multilevel Listening Part 5 (mlp5.v1.js), faqat ochilganda yuklanadi */
+(function(){ let p=null; function load(){ if(window.WDMLP5) return Promise.resolve(); if(p) return p;
+    p=new Promise((res,rej)=>{ const s=document.createElement('script'); s.src='mlp5.v1.js'; s.async=true; s.onload=()=>res(); s.onerror=()=>{ p=null; rej(); }; document.head.appendChild(s); }); return p; }
+  window.__wdOpenMLP5=async function(){ try{ await load(); window.WDMLP5.open(); }catch(e){ try{ showToast("Part 5 moduli yuklanmadi. Internetni tekshiring.",IC.info); }catch(_){} } };
+  window.addEventListener('load',()=>{ if(location.hash==='#mlp5') setTimeout(()=>window.__wdOpenMLP5(),1200); });
 })();
 /* v116: SAT tayyorgarlik — alohida fayl, faqat ochilganda yuklanadi */
 (function(){

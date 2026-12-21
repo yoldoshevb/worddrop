@@ -243,6 +243,13 @@ dict(id='moving-to-a-city', order=5, topic='moving to a big city', title='Moving
         5:"F hech kimga mos emas: 1-speaker «no intention of leaving», 3-speaker «never crossed my mind», 4-speaker «Not for a second»."}),
 ]
 
+try:
+    import sys as _s; _s.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    from mlsp_sets2 import SETS2
+    SETS += SETS2
+except ImportError:
+    pass
+
 def check(S):
     keys = [s['a'] for s in S['sp']]
     assert len(set(keys)) == 4, S['id']

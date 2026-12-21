@@ -1,0 +1,128 @@
+{
+ "id": "a-memorable-teacher",
+ "v": 1,
+ "order": 6,
+ "title": "A teacher I remember",
+ "title_uz": "Esimda qolgan o'qituvchi",
+ "topic": "a teacher they remember",
+ "speed": 0.95,
+ "narr": "bm_george",
+ "intro": "Part 3. You will hear four people talking about a teacher they remember. For questions 15 to 18, choose from the list A to F what each speaker says. Use each letter only once. There are two extra letters which you do not need to use. You now have thirty seconds to read the statements.",
+ "opts": [
+  "The teacher made a difficult subject enjoyable.",
+  "I didn't appreciate the teacher until much later.",
+  "The teacher helped me choose my career.",
+  "I was afraid of the teacher at first.",
+  "The teacher gave me extra lessons for free.",
+  "I still keep in touch with the teacher."
+ ],
+ "opts_uz": [
+  "O'qituvchi qiyin fanni qiziqarli qildi.",
+  "O'qituvchining qadriga ancha keyin yetdim.",
+  "O'qituvchi kasbimni tanlashga yordam berdi.",
+  "Avvaliga o'qituvchidan qo'rqardim.",
+  "O'qituvchi menga tekin qo'shimcha dars berdi.",
+  "Haligacha o'qituvchi bilan aloqadaman."
+ ],
+ "extra": {
+  "E": "E hech kimga mos emas: 4-speaker qo'shimcha darslar haqida gapiradi, lekin ularni o'zi ota-onasi pul to'lab olgan — «my parents paid for».",
+  "F": "F hech kimga mos emas: 1-speaker «I haven't seen her since I left school» deydi — aloqa yo'q."
+ },
+ "speakers": [
+  {
+   "n": 1,
+   "v": "bf_emma",
+   "t": "Chemistry was my worst subject until Mrs Karimova arrived. Before her, it was just formulas on the board. She'd bring in strange objects, set small fires in a safe way, and turn every lesson into a kind of mystery we had to solve. Suddenly I was looking forward to Tuesdays. I haven't seen her since I left school, but I still think of her whenever I cook, because cooking is really just chemistry.",
+   "uz": "Karimova opa kelguncha kimyo eng yomon fanim edi. Undan oldin bu doskadagi formulalar edi xolos. U g'alati narsalar olib kelar, xavfsiz tarzda kichik olov yoqar va har darsni biz yechishimiz kerak bo'lgan sirga aylantirar edi. Birdan seshanbalarni intiq kutadigan bo'ldim. Maktabni bitirgandan beri uni ko'rmadim, lekin ovqat pishirganimda uni eslayman, chunki pishirish ham aslida kimyo.",
+   "a": 0,
+   "key": [
+    "turn every lesson into a kind of mystery",
+    "Suddenly I was looking forward to Tuesdays"
+   ],
+   "why": "Eng yomon fan → seshanbalarni intiq kutish. Qiyin fan qiziqarli bo'lgan (A).",
+   "traps": [
+    {
+     "p": "I haven't seen her since I left school",
+     "o": 5,
+     "why": "Aloqa YO'Q — F ning teskarisi."
+    },
+    {
+     "p": "I still think of her whenever I cook",
+     "o": 2,
+     "why": "Pishirishda eslaydi, lekin kasbini tanlashga yordam bergani aytilmagan — C emas."
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "v": "am_michael",
+   "t": "Our maths teacher, Mr Rustamov, had a reputation. Older students warned us that he shouted and gave impossible tests, so on the first day my hands were literally shaking. And yes, he was strict. But within a month I realised he was strict because he believed we could do better. He's the reason I didn't give up on maths, though in the end I became a musician, which has nothing to do with numbers.",
+   "uz": "Matematika o'qituvchimiz Rustamov akaning «obro'si» bor edi. Katta o'quvchilar u baqiradi va imkonsiz testlar beradi, deb ogohlantirishgan, shuning uchun birinchi kuni qo'llarim rostdan qaltirardi. Ha, u qattiqqo'l edi. Lekin bir oy ichida u bizdan yaxshiroq natija kutgani uchun qattiqqo'l ekanini tushundim. Matematikani tashlab ketmaganimning sababi u, garchi oxir-oqibat raqamlarga aloqasi yo'q musiqachi bo'lgan bo'lsam ham.",
+   "a": 3,
+   "key": [
+    "on the first day my hands were literally shaking"
+   ],
+   "why": "«Birinchi kuni qo'llarim qaltirardi» — avvaliga qo'rqqan (D).",
+   "traps": [
+    {
+     "p": "I became a musician, which has nothing to do with numbers",
+     "o": 2,
+     "why": "Kasbi o'qituvchi faniga aloqasiz — C emas."
+    },
+    {
+     "p": "within a month I realised",
+     "o": 1,
+     "why": "Bir oy ichida tushungan — «ancha keyin» emas, B emas."
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "v": "af_heart",
+   "t": "My literature teacher made us read a book every two weeks, and write about it. I hated her for it, honestly. I thought she was wasting my time when I could be playing football. It was only years later, when I started working as a journalist and had to write every single day, that I understood what she'd given me. I wish I could tell her, but I've no idea where she lives now.",
+   "uz": "Adabiyot o'qituvchim har ikki haftada bitta kitob o'qitib, u haqida yozdirardi. Rostini aytsam, shuning uchun uni yomon ko'rardim. Futbol o'ynashim mumkin bo'lgan vaqtimni behuda sarflayapti deb o'ylardim. Faqat yillar o'tib, jurnalist bo'lib har kuni yozishga to'g'ri kelganda, u menga nima berganini tushundim. Unga aytishni xohlardim, lekin hozir qayerda yashashini bilmayman.",
+   "a": 1,
+   "key": [
+    "It was only years later",
+    "that I understood what she'd given me"
+   ],
+   "why": "Avval yomon ko'rgan, faqat yillar o'tib qadriga yetgan (B).",
+   "traps": [
+    {
+     "p": "when I started working as a journalist",
+     "o": 2,
+     "why": "Jurnalist bo'lgan, lekin o'qituvchi kasb tanlashga yordam bermagan — u buni keyin tushungan. C tuzoq."
+    },
+    {
+     "p": "I've no idea where she lives now",
+     "o": 5,
+     "why": "Aloqa yo'q — F emas."
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "v": "bm_george",
+   "t": "I was never sure what I wanted to do. In my last year, my biology teacher noticed I was always asking questions about animals, and she suggested I spend a week helping at a vet's clinic her friend ran. My parents paid for some extra biology lessons that summer, and the next year I applied to study veterinary science. I'm a vet now, and I owe that to her.",
+   "uz": "Nima qilishni hech qachon aniq bilmasdim. Oxirgi yilda biologiya o'qituvchim doim hayvonlar haqida savol berishimni payqab, do'sti boshqaradigan veterinariya klinikasida bir hafta yordam berishni taklif qildi. O'sha yozi ota-onam qo'shimcha biologiya darslariga pul to'lashdi va keyingi yili veterinariyaga hujjat topshirdim. Hozir veterinarman va buni unga qarzdorman.",
+   "a": 2,
+   "key": [
+    "she suggested I spend a week helping at a vet's clinic",
+    "I'm a vet now, and I owe that to her"
+   ],
+   "why": "O'qituvchi klinikani taklif qilgan → hozir veterinar. Kasb tanlashga yordam bergan (C).",
+   "traps": [
+    {
+     "p": "My parents paid for some extra biology lessons",
+     "o": 4,
+     "why": "Qo'shimcha darslar PULLIK bo'lgan va ota-onasi to'lagan — E «tekin» deydi."
+    },
+    {
+     "p": "I was never sure what I wanted to do",
+     "o": 3,
+     "why": "Noaniqlik — qo'rquv emas. D emas."
+    }
+   ]
+  }
+ ]
+}
