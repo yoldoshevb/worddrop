@@ -84,7 +84,8 @@
     "t": "The world and the individual",
     "uz": "Jamiyat va shaxs — Yozo «jamiyat» aslida alohida odamlardan iborat ekanini anglaydi."
    }
-  ]
+  ],
+  "verse_lines": true
  },
  "chapters": [
   {
@@ -2357,8 +2358,8 @@
      "uz": "Qo'shiq aytib, Sizukoga kiyimlarimni yechdirib, peshonamni uning ko'ksiga bosib uxlab qolish — bu mening kundalik hayotim edi."
     },
     {
-     "en": "And the next day you repeat the same thing, / You need only follow the custom, no different from yesterday's. / That is, if only you avoid wild, great joys, / Great sorrows too will naturally not come. / The stone that blocks the way ahead, / The toad goes round it.",
-     "uz": "Ertasiga ham o'sha narsani takrorlab, / Kechagidan farqi yo'q odatga ergashsang bas. / Ya'ni, faqat qo'pol, katta shodlikdan qochsang, / Katta qayg'u ham o'z-o'zidan kelmaydi. / Yo'lni to'sgan halaqit beruvchi toshni / Qurbaqa aylanib o'tib ketadi."
+     "en": "And the next day you repeat the same thing,\nYou need only follow the custom, no different from yesterday's.\nThat is, if only you avoid wild, great joys,\nGreat sorrows too will naturally not come.\nThe stone that blocks the way ahead,\nThe toad goes round it.",
+     "uz": "Ertasiga ham o'sha narsani takrorlab,\nKechagidan farqi yo'q odatga ergashsang bas.\nYa'ni, faqat qo'pol, katta shodlikdan qochsang,\nKatta qayg'u ham o'z-o'zidan kelmaydi.\nYo'lni to'sgan halaqit beruvchi toshni\nQurbaqa aylanib o'tib ketadi."
     },
     {
      "en": "When I came across these lines by someone called Guy-Charles Cros, in Ueda Bin's translation, I blushed by myself until my face was burning.",
@@ -2469,48 +2470,48 @@
      "uz": "Kyobashiga kelib, bunday arzimas hayotni deyarli bir yildan beri davom ettirayotgan edim; mening karikaturalarim ham faqat bolalar jurnallarida emas, bekatlarda sotiladigan sifatsiz, behayo jurnallarda ham chiqadigan bo'ldi; men Joshi Ikita (o'yin so'z bo'lib, «Birga o'lishga urinib, tirik qolgan» ma'nosini beradi) degan butunlay masxaraomuz taxallus bilan iflos yalang'och rasmlar chizar va ularga odatda «Ruboiyot»dan satrlar qo'shardim."
     },
     {
-     "en": "Stop your useless prayers, I say, / Throw off whatever makes you weep, / Come, let's have a drink, and think only of good things, / Forget all your needless cares.",
-     "uz": "Befoyda duolaringni bas qil, deyapman, / Ko'z yoshga sabab bo'ladigan narsani uloqtirib tashla, / Qani, bir qadah ichaylik, faqat yaxshi narsalarni eslab, / Ortiqcha tashvishlarni unutib yubor."
+     "en": "Stop your useless prayers, I say,\nThrow off whatever makes you weep,\nCome, let's have a drink, and think only of good things,\nForget all your needless cares.",
+     "uz": "Befoyda duolaringni bas qil, deyapman,\nKo'z yoshga sabab bo'ladigan narsani uloqtirib tashla,\nQani, bir qadah ichaylik, faqat yaxshi narsalarni eslab,\nOrtiqcha tashvishlarni unutib yubor."
     },
     {
-     "en": "Those who threaten others with anxiety and fear / Tremble at the monstrous sins they themselves have made, / And, to be ready for the vengeance of the dead, / Are forever scheming in their heads.",
-     "uz": "Xavotir va qo'rquv bilan odamlarni qo'rqitadiganlar / O'zlari qilgan dahshatli gunohlardan titraydi, / O'lganlarning o'chiga tayyor turish uchun / Boshlarida tinmay hiyla tuzadi."
+     "en": "Those who threaten others with anxiety and fear\nTremble at the monstrous sins they themselves have made,\nAnd, to be ready for the vengeance of the dead,\nAre forever scheming in their heads.",
+     "uz": "Xavotir va qo'rquv bilan odamlarni qo'rqitadiganlar\nO'zlari qilgan dahshatli gunohlardan titraydi,\nO'lganlarning o'chiga tayyor turish uchun\nBoshlarida tinmay hiyla tuzadi."
     },
     {
-     "en": "Last night, my heart was full of joy, filled with wine; / This morning, waking, only desolation. / How strange that in a single night / The mood should change like this.",
-     "uz": "Kecha kechqurun may to'lib, yuragim shodlikka to'lgan edi, / Bugun ertalab uyg'onsam, faqat huvillagan bo'shliq. / Ajab, bir kecha ichida / Kayfiyat shunchalik o'zgarib ketdi-ya."
+     "en": "Last night, my heart was full of joy, filled with wine;\nThis morning, waking, only desolation.\nHow strange that in a single night\nThe mood should change like this.",
+     "uz": "Kecha kechqurun may to'lib, yuragim shodlikka to'lgan edi,\nBugun ertalab uyg'onsam, faqat huvillagan bo'shliq.\nAjab, bir kecha ichida\nKayfiyat shunchalik o'zgarib ketdi-ya."
     },
     {
-     "en": "Please stop thinking about curses. / Like a drum that echoes from far away, / Somehow that thing is unsettling. / If every fart were counted as a sin, there'd be no hope for us.",
-     "uz": "La'nat haqida o'ylashni to'xtat, iltimos. / Uzoqdan eshitilgan nog'ora sadosi kabi / Negadir u bezovta qiladi. / Har bir yel chiqarganimizni gunohga sanashsa, najot yo'q bizga."
+     "en": "Please stop thinking about curses.\nLike a drum that echoes from far away,\nSomehow that thing is unsettling.\nIf every fart were counted as a sin, there'd be no hope for us.",
+     "uz": "La'nat haqida o'ylashni to'xtat, iltimos.\nUzoqdan eshitilgan nog'ora sadosi kabi\nNegadir u bezovta qiladi.\nHar bir yel chiqarganimizni gunohga sanashsa, najot yo'q bizga."
     },
     {
-     "en": "Is justice, they say, the compass of life? / Then on the battlefield smeared with blood, / On the point of the assassin's blade, / What justice dwells?",
-     "uz": "Adolat hayotning kompasi emish-mi? / Unda qonga belangan jang maydonida, / Qotilning tig'i uchida / Qanday adolat yashaydi?"
+     "en": "Is justice, they say, the compass of life?\nThen on the battlefield smeared with blood,\nOn the point of the assassin's blade,\nWhat justice dwells?",
+     "uz": "Adolat hayotning kompasi emish-mi?\nUnda qonga belangan jang maydonida,\nQotilning tig'i uchida\nQanday adolat yashaydi?"
     },
     {
-     "en": "Where is there a guiding principle? / What light of wisdom is there? / Beautiful and terrible is this fleeting world; / The frail children of men are made to bear loads they cannot carry.",
-     "uz": "Qayerda yo'l ko'rsatuvchi tamoyil bor? / Qanday donolik nuri bor? / Bu o'tkinchi dunyo ham go'zal, ham dahshatli, / Zaif inson bolalariga ko'tara olmaydigan yuk yuklangan."
+     "en": "Where is there a guiding principle?\nWhat light of wisdom is there?\nBeautiful and terrible is this fleeting world;\nThe frail children of men are made to bear loads they cannot carry.",
+     "uz": "Qayerda yo'l ko'rsatuvchi tamoyil bor?\nQanday donolik nuri bor?\nBu o'tkinchi dunyo ham go'zal, ham dahshatli,\nZaif inson bolalariga ko'tara olmaydigan yuk yuklangan."
     },
     {
-     "en": "Only because the seeds of passions they cannot help were planted in them, / They are cursed with nothing but good and evil, sin and punishment. / They can do nothing but flounder about, / Only because they were given neither the strength nor the will to crush them.",
-     "uz": "Faqat ichlariga hech narsa qila olmaydigan ehtiros urug'i ekilgani uchun / Ular yaxshilik, yomonlik, gunoh, jazo, deb faqat la'natlanadi. / Hech narsa qila olmay, faqat dovdirab qoladi, / Chunki uni bosib, ezib tashlaydigan kuch ham, iroda ham berilmagan."
+     "en": "Only because the seeds of passions they cannot help were planted in them,\nThey are cursed with nothing but good and evil, sin and punishment.\nThey can do nothing but flounder about,\nOnly because they were given neither the strength nor the will to crush them.",
+     "uz": "Faqat ichlariga hech narsa qila olmaydigan ehtiros urug'i ekilgani uchun\nUlar yaxshilik, yomonlik, gunoh, jazo, deb faqat la'natlanadi.\nHech narsa qila olmay, faqat dovdirab qoladi,\nChunki uni bosib, ezib tashlaydigan kuch ham, iroda ham berilmagan."
     },
     {
-     "en": "Where on earth have you been wandering? / What, criticism, examination, reappraisal? / Huh, empty dreams, illusions that do not exist, / Heh, you forgot the wine, so it's all foolish brooding.",
-     "uz": "Qayerlarda sang'ib yurding o'zi? / Nima, tanqid, tahlil, qayta anglash? / He, puch orzular, yo'q sarob, / Ehe, mayni unutding, shuning uchun hammasi bema'ni o'ylar."
+     "en": "Where on earth have you been wandering?\nWhat, criticism, examination, reappraisal?\nHuh, empty dreams, illusions that do not exist,\nHeh, you forgot the wine, so it's all foolish brooding.",
+     "uz": "Qayerlarda sang'ib yurding o'zi?\nNima, tanqid, tahlil, qayta anglash?\nHe, puch orzular, yo'q sarob,\nEhe, mayni unutding, shuning uchun hammasi bema'ni o'ylar."
     },
     {
-     "en": "Well then, look at this boundless sky. / In it we are a tiny dot afloat. / Who knows why this earth turns on its axis? / Rotation, revolution, reversal, let it do as it likes.",
-     "uz": "Qani, mana bu cheksiz osmonga qara. / Biz uning ichida suzib yurgan zarracha nuqtamiz. / Bu yer nega o'z o'qi atrofida aylanishini kim biladi? / Aylansin, quyosh atrofida yursin, teskari burilsin, o'z ixtiyori."
+     "en": "Well then, look at this boundless sky.\nIn it we are a tiny dot afloat.\nWho knows why this earth turns on its axis?\nRotation, revolution, reversal, let it do as it likes.",
+     "uz": "Qani, mana bu cheksiz osmonga qara.\nBiz uning ichida suzib yurgan zarracha nuqtamiz.\nBu yer nega o'z o'qi atrofida aylanishini kim biladi?\nAylansin, quyosh atrofida yursin, teskari burilsin, o'z ixtiyori."
     },
     {
-     "en": "Everywhere I feel a supreme power, / In every land, in every people, / I discover the same human nature. / They say I am a heretic.",
-     "uz": "Hamma joyda men oliy kuchni his qilaman, / Har bir yurtda, har bir xalqda / Bir xil insoniy tabiatni topaman. / Meni bid'atchi deyishar emish."
+     "en": "Everywhere I feel a supreme power,\nIn every land, in every people,\nI discover the same human nature.\nThey say I am a heretic.",
+     "uz": "Hamma joyda men oliy kuchni his qilaman,\nHar bir yurtda, har bir xalqda\nBir xil insoniy tabiatni topaman.\nMeni bid'atchi deyishar emish."
     },
     {
-     "en": "They've all misread the holy scriptures, / Or else they have neither common sense nor wisdom. / Forbidding the joys of the flesh, stopping wine... / All right, Mustafa, I hate all that.",
-     "uz": "Hammasi muqaddas kitoblarni noto'g'ri o'qishgan, / Bo'lmasa, ularda na sog'lom aql, na donolik bor. / Tana shodliklarini taqiqlash, mayni man qilish... / Mayli, Mustafo, men bunaqasini juda yomon ko'raman."
+     "en": "They've all misread the holy scriptures,\nOr else they have neither common sense nor wisdom.\nForbidding the joys of the flesh, stopping wine...\nAll right, Mustafa, I hate all that.",
+     "uz": "Hammasi muqaddas kitoblarni noto'g'ri o'qishgan,\nBo'lmasa, ularda na sog'lom aql, na donolik bor.\nTana shodliklarini taqiqlash, mayni man qilish...\nMayli, Mustafo, men bunaqasini juda yomon ko'raman."
     },
     {
      "en": "But at that time there was a virgin who urged me to stop drinking.",
@@ -2665,7 +2666,7 @@
     {
      "t": "toad",
      "uz": "qurbaqa",
-     "ex": "…/ The stone that blocks the way ahead, / The toad goes round it."
+     "ex": "…The stone that blocks the way ahead, The toad goes round it."
     },
     {
      "t": "ruffian",
@@ -2690,7 +2691,7 @@
     {
      "t": "heretic",
      "uz": "bid'atchi",
-     "ex": "…the same human nature. / They say I am a heretic."
+     "ex": "…the same human nature. They say I am a heretic."
     },
     {
      "t": "probability",

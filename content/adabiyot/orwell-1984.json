@@ -97,7 +97,8 @@
     "t": "Truth and reality",
     "uz": "Haqiqat — «ikki karra ikki to'rt» deyish erkinligi"
    }
-  ]
+  ],
+  "verse_lines": true
  },
  "tr": {
   "v": 3,
@@ -7665,7 +7666,7 @@
       "The Internationale"
      ],
      "a": 1,
-     "why_uz": "«Under the spreading chestnut tree / I sold you and you sold me» — xiyonat haqidagi qo'shiq."
+     "why_uz": "«Under the spreading chestnut tree\nI sold you and you sold me» — xiyonat haqidagi qo'shiq."
     },
     {
      "q": "What is the last line of the novel about?",

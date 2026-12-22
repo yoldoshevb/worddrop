@@ -56,7 +56,8 @@
     "t": "What is noble?",
     "uz": "Olijanoblik — masofa pafosi, o'ziga hurmat va o'z qadriyatlarini o'zi yaratish (IX qism)."
    }
-  ]
+  ],
+  "verse_lines": true
  },
  "chapters": [
   {
@@ -333,8 +334,8 @@
      "uz": "Tyubingen ilohiyot maskanining barcha yosh ilohiyotchilari darhol bog'-rog'larga yo'l oldilar — hammasi «qobiliyatlar» qidirib. Nemis ruhining o'sha begunoh, boy va hali yosh davrida — romantizm degan yovuz pari unga nay chalib, qo'shiq aytib turgan, odam hali «topish» bilan «o'ylab chiqarish»ni farqlay olmagan paytda — ular nimalarni topmadilar! Eng avvalo «transsendental»ga qobiliyat topdilar; Shelling uni intellektual intuitsiya deb atadi va shu bilan tabiatan taqvodorlikka moyil nemislarning eng jiddiy orzularini qondirdi. Bu butun jo'shqin va g'alati harakatga (u garchi o'zini oqargan, keksa tushunchalar libosiga shu qadar dadil o'ragan bo'lsa-da, aslida yoshlik edi) uni jiddiy qabul qilishdan yoki hatto unga axloqiy g'azab bilan munosabatda bo'lishdan kattaroq nohaqlik qilib bo'lmaydi. Ammo yetar — dunyo qaridi, tush esa tarqab ketdi. Odamlar peshonalarini ishqalaydigan vaqt keldi, ular bugun ham peshonalarini ishqalab turibdilar. Odamlar tush ko'rgan edilar, eng avvalo — keksa Kant. «Vosita vositasida (qobiliyat orqali)» — degan edi u, yoki hech bo'lmasa shuni aytmoqchi edi. Ammo bu — javobmi? Tushuntirishmi? Yoki bu shunchaki savolning takrori emasmi? Afyun qanday qilib uyqu keltiradi? «Vosita vositasida (qobiliyat orqali)», ya'ni uxlatuvchi kuch tufayli, deb javob beradi Molyerning shifokori:"
     },
     {
-     "en": "Quia est in eo virtus dormitiva, / Cujus est natura sensus assoupire.",
-     "uz": "Chunki unda uxlatuvchi kuch bor, / Uning tabiati esa sezgilarni mudratishdir."
+     "en": "Quia est in eo virtus dormitiva,\nCujus est natura sensus assoupire.",
+     "uz": "Chunki unda uxlatuvchi kuch bor,\nUning tabiati esa sezgilarni mudratishdir."
     },
     {
      "en": "But such replies belong to the realm of comedy, and it is high time to replace the Kantian question, \"How are synthetic judgments a priori possible?\" by another question, \"Why is belief in such judgments necessary?\"—in effect, it is high time that we should understand that such judgments must be believed to be true, for the sake of the preservation of creatures like ourselves; though they still might naturally be false judgments! Or, more plainly spoken, and roughly and readily—synthetic judgments a priori should not \"be possible\" at all; we have no right to them; in our mouths they are nothing but false judgments. Only, of course, the belief in their truth is necessary, as plausible belief and ocular evidence belonging to the perspective view of life. And finally, to call to mind the enormous influence which \"German philosophy\"—I hope you understand its right to inverted commas (goosefeet)?—has exercised throughout the whole of Europe, there is no doubt that a certain virtus dormitiva had a share in it; thanks to German philosophy, it was a delight to the noble idlers, the virtuous, the mystics, the artiste, the three-fourths Christians, and the political obscurantists of all nations, to find an antidote to the still overwhelming sensualism which overflowed from the last century into this, in short—\"sensus assoupire.\"...",
@@ -2807,12 +2808,12 @@
      "uz": "Ular har qanday yo'l bilan o'zlarini shunga ishontirishni istashadiki, ingliz baxtiga, ya'ni qulaylik va modaga (va eng yuqori darajada — parlamentdagi o'ringa) intilish ayni paytda fazilatning haqiqiy yo'lidir; aslida, dunyoda hozirgacha qancha fazilat bo'lgan bo'lsa, u aynan shunday intilishdan iborat bo'lgan. Bu og'ir, vijdon azobiga giriftor poda hayvonlaridan (ular xudbinlikni umumiy farovonlikka xizmat qiluvchi narsa sifatida himoya qilishni o'z zimmalariga olishadi) birortasi ham quyidagi faktlarni bilishni yoki ulardan xabardor bo'lishni istamaydi: «umumiy farovonlik» ideal ham, maqsad ham, umuman anglab bo'ladigan tushuncha ham emas, balki shunchaki bir soxta dori,— birovga adolatli bo'lgan narsa boshqasiga aslo adolatli bo'lmasligi mumkin, hamma uchun bitta axloq talabi aslida yuksak insonlarga zarar, qisqasi, inson bilan inson o'rtasida, binobarin, axloq bilan axloq o'rtasida ham martaba farqi bor. Ular kamtar va tubdan o'rtamiyona odamlar toifasi, bu utilitarchi inglizlar; va yuqorida aytilganidek, ular zerikarli ekanlar, ularning foydaliligini qanchalik yuqori baholasa ham kamlik qiladi. Hatto ularni rag'batlantirish ham kerak, buni quyidagi qofiyalarda qisman urinib ko'rilganidek:—"
     },
     {
-     "en": "Hail, ye worthies, barrow-wheeling, / \"Longer—better,\" aye revealing,",
-     "uz": "Salom sizga, aravakash fozillar, / «Uzunroq — yaxshiroq», deb doim so'zlar,"
+     "en": "Hail, ye worthies, barrow-wheeling,\n\"Longer—better,\" aye revealing,",
+     "uz": "Salom sizga, aravakash fozillar,\n«Uzunroq — yaxshiroq», deb doim so'zlar,"
     },
     {
-     "en": "Stiffer aye in head and knee; / Unenraptured, never jesting, / Mediocre everlasting,",
-     "uz": "Bosh-u tizzangiz tobora qotgan; / Zavqsiz, hazil nimaligin bilmagan, / Abadiy o'rtamiyona qolgan,"
+     "en": "Stiffer aye in head and knee;\nUnenraptured, never jesting,\nMediocre everlasting,",
+     "uz": "Bosh-u tizzangiz tobora qotgan;\nZavqsiz, hazil nimaligin bilmagan,\nAbadiy o'rtamiyona qolgan,"
     },
     {
      "en": "Sans genie et sans esprit!",
@@ -2965,32 +2966,32 @@
      "uz": "237. Ayollar uchun yetti hikmat"
     },
     {
-     "en": "How the longest ennui flees, / When a man comes to our knees!",
-     "uz": "Eng uzoq zerikish ham tarqar, / Erkak oldimizda tiz cho'ksa agar!"
+     "en": "How the longest ennui flees,\nWhen a man comes to our knees!",
+     "uz": "Eng uzoq zerikish ham tarqar,\nErkak oldimizda tiz cho'ksa agar!"
     },
     {
-     "en": "Age, alas! and science staid, / Furnish even weak virtue aid.",
-     "uz": "Afsus, yosh-u jiddiy ilm-fan / Zaif fazilatga ham berar madad."
+     "en": "Age, alas! and science staid,\nFurnish even weak virtue aid.",
+     "uz": "Afsus, yosh-u jiddiy ilm-fan\nZaif fazilatga ham berar madad."
     },
     {
-     "en": "Sombre garb and silence meet: / Dress for every dame—discreet.",
-     "uz": "Qora libos, sukut — yarashiq: / Har xonimga kiyim — odobli, tiyiq."
+     "en": "Sombre garb and silence meet:\nDress for every dame—discreet.",
+     "uz": "Qora libos, sukut — yarashiq:\nHar xonimga kiyim — odobli, tiyiq."
     },
     {
-     "en": "Whom I thank when in my bliss? / God!—and my good tailoress!",
-     "uz": "Baxtimda kimga shukr aytay? / Xudoga! — va yaxshi tikuvchimga!"
+     "en": "Whom I thank when in my bliss?\nGod!—and my good tailoress!",
+     "uz": "Baxtimda kimga shukr aytay?\nXudoga! — va yaxshi tikuvchimga!"
     },
     {
-     "en": "Young, a flower-decked cavern home; / Old, a dragon thence doth roam.",
-     "uz": "Yoshlikda — gulga burkangan g'or uy; / Qariganda — undan ajdar chiqar."
+     "en": "Young, a flower-decked cavern home;\nOld, a dragon thence doth roam.",
+     "uz": "Yoshlikda — gulga burkangan g'or uy;\nQariganda — undan ajdar chiqar."
     },
     {
-     "en": "Noble title, leg that's fine, / Man as well: Oh, were he mine!",
-     "uz": "Zodagon unvon, oyoq chiroyli, / Erkak ham: Oh, u meniki bo'lsa edi!"
+     "en": "Noble title, leg that's fine,\nMan as well: Oh, were he mine!",
+     "uz": "Zodagon unvon, oyoq chiroyli,\nErkak ham: Oh, u meniki bo'lsa edi!"
     },
     {
-     "en": "Speech in brief and sense in mass— / Slippery for the jenny-ass!",
-     "uz": "Qisqa so'z, ma'no esa mo'l — / Urg'ochi eshak uchun sirpanchiq yo'l!"
+     "en": "Speech in brief and sense in mass—\nSlippery for the jenny-ass!",
+     "uz": "Qisqa so'z, ma'no esa mo'l —\nUrg'ochi eshak uchun sirpanchiq yo'l!"
     },
     {
      "en": "237A. Woman has hitherto been treated by men like birds, which, losing their way, have come down among them from an elevation: as something delicate, fragile, wild, strange, sweet, and animating—but as something also which must be cooped up to prevent it flying away.",
@@ -4129,106 +4130,106 @@
    "title_uz": "Cho'qqilardan",
    "paras": [
     {
-     "en": "1. Midday of Life! Oh, season of delight! / My summer's park! / Uneaseful joy to look, to lurk, to hark— / I peer for friends, am ready day and night,— / Where linger ye, my friends? The time is right!",
-     "uz": "1. Hayotning tush chog'i! Ey, zavq fasli! / Yozgi bog'im mening! / Behalovat shodlik — boqmoq, poylamoq, tinglamoq — / Do'stlarni ko'z tikib kutaman, tunu kun shayman, — / Qayda qoldingiz, do'stlarim? Vaqt yetdi-ku, ayni!"
+     "en": "1. Midday of Life! Oh, season of delight!\nMy summer's park!\nUneaseful joy to look, to lurk, to hark—\nI peer for friends, am ready day and night,—\nWhere linger ye, my friends? The time is right!",
+     "uz": "1. Hayotning tush chog'i! Ey, zavq fasli!\nYozgi bog'im mening!\nBehalovat shodlik — boqmoq, poylamoq, tinglamoq —\nDo'stlarni ko'z tikib kutaman, tunu kun shayman, —\nQayda qoldingiz, do'stlarim? Vaqt yetdi-ku, ayni!"
     },
     {
-     "en": "2. Is not the glacier's grey today for you / Rose-garlanded? / The brooklet seeks you, wind, cloud, with longing thread / And thrust themselves yet higher to the blue, / To spy for you from farthest eagle's view.",
-     "uz": "2. Bugun muzlikning kulrangi siz uchun / Atirgullarga burkanmadimi? / Irmoq sizni izlaydi, shamol, bulut ham sog'inch ipi-la / Ko'm-ko'k osmonga yana-da yuksak intilar, / Burgutning eng olis nigohidan sizni poylash uchun."
+     "en": "2. Is not the glacier's grey today for you\nRose-garlanded?\nThe brooklet seeks you, wind, cloud, with longing thread\nAnd thrust themselves yet higher to the blue,\nTo spy for you from farthest eagle's view.",
+     "uz": "2. Bugun muzlikning kulrangi siz uchun\nAtirgullarga burkanmadimi?\nIrmoq sizni izlaydi, shamol, bulut ham sog'inch ipi-la\nKo'm-ko'k osmonga yana-da yuksak intilar,\nBurgutning eng olis nigohidan sizni poylash uchun."
     },
     {
-     "en": "3. My table was spread out for you on high— / Who dwelleth so / Star-near, so near the grisly pit below?— / My realm—what realm hath wider boundary? / My honey—who hath sipped its fragrancy?",
-     "uz": "3. Dasturxonim yuksakda siz uchun yozilgan edi — / Kim yashar ekan / Yulduzlarga shu qadar yaqin, pastdagi dahshatli jarga shu qadar yaqin? — / Mening saltanatim — qaysi saltanatning chegarasi kengroq? / Mening asalim — kim uning xushbo'yini totib ko'rgan?"
+     "en": "3. My table was spread out for you on high—\nWho dwelleth so\nStar-near, so near the grisly pit below?—\nMy realm—what realm hath wider boundary?\nMy honey—who hath sipped its fragrancy?",
+     "uz": "3. Dasturxonim yuksakda siz uchun yozilgan edi —\nKim yashar ekan\nYulduzlarga shu qadar yaqin, pastdagi dahshatli jarga shu qadar yaqin? —\nMening saltanatim — qaysi saltanatning chegarasi kengroq?\nMening asalim — kim uning xushbo'yini totib ko'rgan?"
     },
     {
-     "en": "4. Friends, ye are there! Woe me,—yet I am not / He whom ye seek? / Ye stare and stop—better your wrath could speak! / I am not I? Hand, gait, face, changed? And what / I am, to you my friends, now am I not?",
-     "uz": "4. Do'stlar, keldingiz! Voy menga, — nahot men / Siz izlagan odam emasman? / Tikilib, to'xtab qoldingiz — yaxshisi g'azabingiz so'zlasa edi! / Men men emasmanmi? Qo'l, qadam, yuz o'zgardimi? Va kim / Bo'lsam men siz uchun, do'stlarim, endi o'sha emasmanmi?"
+     "en": "4. Friends, ye are there! Woe me,—yet I am not\nHe whom ye seek?\nYe stare and stop—better your wrath could speak!\nI am not I? Hand, gait, face, changed? And what\nI am, to you my friends, now am I not?",
+     "uz": "4. Do'stlar, keldingiz! Voy menga, — nahot men\nSiz izlagan odam emasman?\nTikilib, to'xtab qoldingiz — yaxshisi g'azabingiz so'zlasa edi!\nMen men emasmanmi? Qo'l, qadam, yuz o'zgardimi? Va kim\nBo'lsam men siz uchun, do'stlarim, endi o'sha emasmanmi?"
     },
     {
-     "en": "5. Am I an other? Strange am I to Me? / Yet from Me sprung? / A wrestler, by himself too oft self-wrung? / Hindering too oft my own self's potency, / Wounded and hampered by self-victory?",
-     "uz": "5. Men boshqa odammanmi? O'zimga o'zim begonamanmi? / Holbuki o'zimdan unib chiqqanman? / Bir kurashchimanki, o'zini o'zi juda ko'p bukkan? / O'z qudratimga o'zim ko'p bor to'siq bo'lib, / O'zim ustidan qozongan g'alabadan yaralanib, kishanlanganmanmi?"
+     "en": "5. Am I an other? Strange am I to Me?\nYet from Me sprung?\nA wrestler, by himself too oft self-wrung?\nHindering too oft my own self's potency,\nWounded and hampered by self-victory?",
+     "uz": "5. Men boshqa odammanmi? O'zimga o'zim begonamanmi?\nHolbuki o'zimdan unib chiqqanman?\nBir kurashchimanki, o'zini o'zi juda ko'p bukkan?\nO'z qudratimga o'zim ko'p bor to'siq bo'lib,\nO'zim ustidan qozongan g'alabadan yaralanib, kishanlanganmanmi?"
     },
     {
-     "en": "6. I sought where-so the wind blows keenest. There / I learned to dwell / Where no man dwells, on lonesome ice-lorn fell, / And unlearned Man and God and curse and prayer? / Became a ghost haunting the glaciers bare?",
-     "uz": "6. Shamol eng o'tkir esgan joyni izladim. O'sha yerda / Yashashni o'rgandim / Hech kim yashamaydigan, yolg'iz, muz qoplagan qoyada, / Va Insonni, Xudoni, la'nat va duoni unutdimmi? / Yalang'och muzliklar uzra kezuvchi arvohga aylandimmi?"
+     "en": "6. I sought where-so the wind blows keenest. There\nI learned to dwell\nWhere no man dwells, on lonesome ice-lorn fell,\nAnd unlearned Man and God and curse and prayer?\nBecame a ghost haunting the glaciers bare?",
+     "uz": "6. Shamol eng o'tkir esgan joyni izladim. O'sha yerda\nYashashni o'rgandim\nHech kim yashamaydigan, yolg'iz, muz qoplagan qoyada,\nVa Insonni, Xudoni, la'nat va duoni unutdimmi?\nYalang'och muzliklar uzra kezuvchi arvohga aylandimmi?"
     },
     {
-     "en": "7. Ye, my old friends! Look! Ye turn pale, filled o'er / With love and fear! / Go! Yet not in wrath. Ye could ne'er live here. / Here in the farthest realm of ice and scaur, / A huntsman must one be, like chamois soar.",
-     "uz": "7. Ey, eski do'stlarim! Qarang! Rangingiz oqardi, / Sevgi va qo'rquvga to'lib! / Boring! Ammo g'azab bilan emas. Bu yerda siz hech qachon yashay olmas edingiz. / Bu yerda, muz va qoyalarning eng olis saltanatida, / Ovchi bo'lmoq kerak, tog' echkisidek sakramoq kerak."
+     "en": "7. Ye, my old friends! Look! Ye turn pale, filled o'er\nWith love and fear!\nGo! Yet not in wrath. Ye could ne'er live here.\nHere in the farthest realm of ice and scaur,\nA huntsman must one be, like chamois soar.",
+     "uz": "7. Ey, eski do'stlarim! Qarang! Rangingiz oqardi,\nSevgi va qo'rquvga to'lib!\nBoring! Ammo g'azab bilan emas. Bu yerda siz hech qachon yashay olmas edingiz.\nBu yerda, muz va qoyalarning eng olis saltanatida,\nOvchi bo'lmoq kerak, tog' echkisidek sakramoq kerak."
     },
     {
-     "en": "8. An evil huntsman was I? See how taut / My bow was bent! / Strongest was he by whom such bolt were sent— / Woe now! That arrow is with peril fraught, / Perilous as none.—Have yon safe home ye sought!",
-     "uz": "8. Men yovuz ovchimidim? Qarang, qanchalik tarang / Tortilgan edi kamonim! / Bunday o'q uzgan kishi eng kuchli edi — / Endi voy! U o'q xavfga to'la, / Hech narsa bunchalik xavfli emas. — Boring, xavfsiz uyingizni izlang!"
+     "en": "8. An evil huntsman was I? See how taut\nMy bow was bent!\nStrongest was he by whom such bolt were sent—\nWoe now! That arrow is with peril fraught,\nPerilous as none.—Have yon safe home ye sought!",
+     "uz": "8. Men yovuz ovchimidim? Qarang, qanchalik tarang\nTortilgan edi kamonim!\nBunday o'q uzgan kishi eng kuchli edi —\nEndi voy! U o'q xavfga to'la,\nHech narsa bunchalik xavfli emas. — Boring, xavfsiz uyingizni izlang!"
     },
     {
-     "en": "9. Ye go! Thou didst endure enough, oh, heart;— / Strong was thy hope; / Unto new friends thy portals widely ope, / Let old ones be. Bid memory depart! / Wast thou young then, now—better young thou art!",
-     "uz": "9. Ketyapsiz! Ey yurak, sen yetarlicha chidading; — / Kuchli edi umiding; / Yangi do'stlarga eshiklaringni keng och, / Eskilarini qo'yib yubor. Xotirani ket deb ayt! / O'shanda yosh edingmi, endi — yana-da yoshroqsan!"
+     "en": "9. Ye go! Thou didst endure enough, oh, heart;—\nStrong was thy hope;\nUnto new friends thy portals widely ope,\nLet old ones be. Bid memory depart!\nWast thou young then, now—better young thou art!",
+     "uz": "9. Ketyapsiz! Ey yurak, sen yetarlicha chidading; —\nKuchli edi umiding;\nYangi do'stlarga eshiklaringni keng och,\nEskilarini qo'yib yubor. Xotirani ket deb ayt!\nO'shanda yosh edingmi, endi — yana-da yoshroqsan!"
     },
     {
-     "en": "10. What linked us once together, one hope's tie— / (Who now doth con / Those lines, now fading, Love once wrote thereon?)— / Is like a parchment, which the hand is shy / To touch—like crackling leaves, all seared, all dry.",
-     "uz": "10. Bir paytlar bizni bog'lagan narsa, bir umid rishtasi — / (Kim endi o'qiydi / Sevgi bir zamon unga bitgan, endi o'chayotgan satrlarni?) — / Bir pergamentga o'xshaydi, qo'l unga tegishga / Iymanadi — qurib qolgan, qarsillagan barglar kabi."
+     "en": "10. What linked us once together, one hope's tie—\n(Who now doth con\nThose lines, now fading, Love once wrote thereon?)—\nIs like a parchment, which the hand is shy\nTo touch—like crackling leaves, all seared, all dry.",
+     "uz": "10. Bir paytlar bizni bog'lagan narsa, bir umid rishtasi —\n(Kim endi o'qiydi\nSevgi bir zamon unga bitgan, endi o'chayotgan satrlarni?) —\nBir pergamentga o'xshaydi, qo'l unga tegishga\nIymanadi — qurib qolgan, qarsillagan barglar kabi."
     },
     {
-     "en": "11. Oh! Friends no more! They are—what name for those?— / Friends' phantom-flight / Knocking at my heart's window-pane at night, / Gazing on me, that speaks \"We were\" and goes,— / Oh, withered words, once fragrant as the rose!",
-     "uz": "11. Oh! Endi do'st emaslar! Ular — ularni qanday atay? — / Do'stlar sharpasining parvozi, / Tunda yuragim derazasini taqillatadi, / Menga tikiladi, «Biz edik» deydi-yu ketadi, — / Oh, bir zamon atirgulday xushbo'y bo'lgan so'lgan so'zlar!"
+     "en": "11. Oh! Friends no more! They are—what name for those?—\nFriends' phantom-flight\nKnocking at my heart's window-pane at night,\nGazing on me, that speaks \"We were\" and goes,—\nOh, withered words, once fragrant as the rose!",
+     "uz": "11. Oh! Endi do'st emaslar! Ular — ularni qanday atay? —\nDo'stlar sharpasining parvozi,\nTunda yuragim derazasini taqillatadi,\nMenga tikiladi, «Biz edik» deydi-yu ketadi, —\nOh, bir zamon atirgulday xushbo'y bo'lgan so'lgan so'zlar!"
     },
     {
-     "en": "12. Pinings of youth that might not understand! / For which I pined, / Which I deemed changed with me, kin of my kind: / But they grew old, and thus were doomed and banned: / None but new kith are native of my land!",
-     "uz": "12. Tushuna olmagan yoshlik intiqliklari! / Men ularni sog'inardim, / Ularni men bilan birga o'zgargan, mening jinsdoshim deb o'ylardim: / Ammo ular qaridi va shu tariqa mahkum va quvg'in bo'ldi: / Mening yurtimda faqat yangi qarindoshlargina mahalliydir!"
+     "en": "12. Pinings of youth that might not understand!\nFor which I pined,\nWhich I deemed changed with me, kin of my kind:\nBut they grew old, and thus were doomed and banned:\nNone but new kith are native of my land!",
+     "uz": "12. Tushuna olmagan yoshlik intiqliklari!\nMen ularni sog'inardim,\nUlarni men bilan birga o'zgargan, mening jinsdoshim deb o'ylardim:\nAmmo ular qaridi va shu tariqa mahkum va quvg'in bo'ldi:\nMening yurtimda faqat yangi qarindoshlargina mahalliydir!"
     },
     {
-     "en": "13. Midday of life! My second youth's delight! / My summer's park! / Unrestful joy to long, to lurk, to hark! / I peer for friends!—am ready day and night, / For my new friends. Come! Come! The time is right!",
-     "uz": "13. Hayotning tush chog'i! Ikkinchi yoshligimning zavqi! / Yozgi bog'im mening! / Beorom shodlik — intiqlik, poylash, tinglash! / Do'stlarni ko'z tikib kutaman! — tunu kun shayman, / Yangi do'stlarim uchun. Keling! Keling! Vaqt yetdi-ku, ayni!"
+     "en": "13. Midday of life! My second youth's delight!\nMy summer's park!\nUnrestful joy to long, to lurk, to hark!\nI peer for friends!—am ready day and night,\nFor my new friends. Come! Come! The time is right!",
+     "uz": "13. Hayotning tush chog'i! Ikkinchi yoshligimning zavqi!\nYozgi bog'im mening!\nBeorom shodlik — intiqlik, poylash, tinglash!\nDo'stlarni ko'z tikib kutaman! — tunu kun shayman,\nYangi do'stlarim uchun. Keling! Keling! Vaqt yetdi-ku, ayni!"
     },
     {
-     "en": "14. This song is done,—the sweet sad cry of rue / Sang out its end; / A wizard wrought it, he the timely friend, / The midday-friend,—no, do not ask me who; / At midday 'twas, when one became as two.",
-     "uz": "14. Bu qo'shiq tugadi, — pushaymonning shirin, g'amgin faryodi / O'z so'nggini kuyladi; / Uni bir sehrgar yaratdi, o'z vaqtida kelgan do'st, / Tush chog'i do'sti, — yo'q, kimligini mendan so'ramang; / Tush chog'i edi, bir ikkiga aylangan payt."
+     "en": "14. This song is done,—the sweet sad cry of rue\nSang out its end;\nA wizard wrought it, he the timely friend,\nThe midday-friend,—no, do not ask me who;\nAt midday 'twas, when one became as two.",
+     "uz": "14. Bu qo'shiq tugadi, — pushaymonning shirin, g'amgin faryodi\nO'z so'nggini kuyladi;\nUni bir sehrgar yaratdi, o'z vaqtida kelgan do'st,\nTush chog'i do'sti, — yo'q, kimligini mendan so'ramang;\nTush chog'i edi, bir ikkiga aylangan payt."
     },
     {
-     "en": "15. We keep our Feast of Feasts, sure of our bourne, / Our aims self-same: / The Guest of Guests, friend Zarathustra, came! / The world now laughs, the grisly veil was torn, / And Light and Dark were one that wedding-morn.",
-     "uz": "15. Biz bayramlar bayramini nishonlaymiz, manzilimizga ishonib, / Maqsadlarimiz bir bo'lib: / Mehmonlar mehmoni, do'st Zardusht keldi! / Dunyo endi kuladi, dahshatli parda yirtildi, / Va o'sha to'y tongida Yorug'lik bilan Zulmat bir bo'ldi."
+     "en": "15. We keep our Feast of Feasts, sure of our bourne,\nOur aims self-same:\nThe Guest of Guests, friend Zarathustra, came!\nThe world now laughs, the grisly veil was torn,\nAnd Light and Dark were one that wedding-morn.",
+     "uz": "15. Biz bayramlar bayramini nishonlaymiz, manzilimizga ishonib,\nMaqsadlarimiz bir bo'lib:\nMehmonlar mehmoni, do'st Zardusht keldi!\nDunyo endi kuladi, dahshatli parda yirtildi,\nVa o'sha to'y tongida Yorug'lik bilan Zulmat bir bo'ldi."
     }
    ],
    "gloss": [
     {
      "t": "glacier",
      "uz": "muzlik",
-     "ex": "2. Is not the glacier's grey today for you / Rose-garlanded? / The brooklet seeks you, wind, cloud, with longing thread / And thrust…"
+     "ex": "2. Is not the glacier's grey today for you Rose-garlanded? The brooklet seeks you, wind, cloud, with longing thread And thrust…"
     },
     {
      "t": "longing",
      "uz": "sog'inch, intiqlik",
-     "ex": "…/ The brooklet seeks you, wind, cloud, with longing thread / And thrust themselves yet higher to the blue, / To spy for you…"
+     "ex": "…The brooklet seeks you, wind, cloud, with longing thread And thrust themselves yet higher to the blue, To spy for you…"
     },
     {
      "t": "hampered",
      "uz": "to'sqinlik qilingan, kishanlangan",
-     "ex": "…/ Hindering too oft my own self's potency, / Wounded and hampered by self-victory?"
+     "ex": "…Hindering too oft my own self's potency, Wounded and hampered by self-victory?"
     },
     {
      "t": "haunting",
      "uz": "arvohdek kezib yuruvchi",
-     "ex": "…Man and God and curse and prayer? / Became a ghost haunting the glaciers bare?"
+     "ex": "…Man and God and curse and prayer? Became a ghost haunting the glaciers bare?"
     },
     {
      "t": "huntsman",
      "uz": "ovchi",
-     "ex": "…here. / Here in the farthest realm of ice and scaur, / A huntsman must one be, like chamois soar."
+     "ex": "…here. Here in the farthest realm of ice and scaur, A huntsman must one be, like chamois soar."
     },
     {
      "t": "fraught",
      "uz": "to'la (xavf va hokazo bilan)",
-     "ex": "…such bolt were sent— / Woe now! That arrow is with peril fraught, / Perilous as none.—Have yon safe home ye sought!"
+     "ex": "…such bolt were sent— Woe now! That arrow is with peril fraught, Perilous as none.—Have yon safe home ye sought!"
     },
     {
      "t": "parchment",
      "uz": "pergament, teri qog'oz",
-     "ex": "…lines, now fading, Love once wrote thereon?)— / Is like a parchment, which the hand is shy / To touch—like crackling leaves, all seared,…"
+     "ex": "…lines, now fading, Love once wrote thereon?)— Is like a parchment, which the hand is shy To touch—like crackling leaves, all seared,…"
     },
     {
      "t": "withered",
      "uz": "so'lgan, qurigan",
-     "ex": "…/ Gazing on me, that speaks \"We were\" and goes,— / Oh, withered words, once fragrant as the rose!"
+     "ex": "…Gazing on me, that speaks \"We were\" and goes,— Oh, withered words, once fragrant as the rose!"
     }
    ],
    "quiz": [

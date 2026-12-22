@@ -56,7 +56,8 @@
     "t": "Noise and thought",
     "uz": "Shovqin fikrlaydigan odamning dushmani: qamchi ovozi fikrni bo'lib tashlaydi (13-bob)."
    }
-  ]
+  ],
+  "verse_lines": true
  },
  "chapters": [
   {
@@ -1113,8 +1114,8 @@
      "uz": "Boshimda doimiy bir muxolifat partiyasi bor; va men har gal biror qadam qo'yganimda yoki biror qarorga kelganimda — garchi masalani puxta o'ylab chiqqan bo'lsam ham — u keyinroq qilgan ishimga hujum qiladi, biroq har safar albatta haq bo'lavermaydi. Menimcha, bu shunchaki tekshiruvchi ruhning tuzatish shakli xolos; lekin u ko'pincha meni men loyiq bo'lmagan paytda ham koyiydi. Shubhasiz, xuddi shu narsa boshqa ko'p odamlarda ham bo'ladi; chunki puxta o'ylab qilgan ishi haqida, oxir-oqibat, uni qilmagan ma'qul edi, deb o'ylamay qola oladigan odam qani:"
     },
     {
-     "en": "Quid tam dextro pede concipis ut te / Conatus non poeniteat votique peracti?",
-     "uz": "«Nimani shunday o'ng oyoq bilan boshlaysanki, toki / Urinishingdan ham, ushalgan tilagingdan ham pushaymon bo'lmasang?»"
+     "en": "Quid tam dextro pede concipis ut te\nConatus non poeniteat votique peracti?",
+     "uz": "«Nimani shunday o'ng oyoq bilan boshlaysanki, toki\nUrinishingdan ham, ushalgan tilagingdan ham pushaymon bo'lmasang?»"
     },
     {
      "en": "Why is it that common is an expression of contempt? and that uncommon, extraordinary, distinguished, denote approbation? Why is everything that is common contemptible?",
@@ -1291,8 +1292,8 @@
      "uz": "Keyingi satrlar ularga emas, balki faqat olijanobroq va yuksakroq iqtidorli tabiatlarga — dunyoda chindan ham fikrlaydigan va atrofga ko'z tashlaydigan, insoniyatning istisno namunalarini tashkil etadigan odamlarga — taalluqlidir:"
     },
     {
-     "en": "Os homini sublime dedit coelumque tueri / Jussit et erectos ad sidera tollere vultus.",
-     "uz": "«Insonga esa yuksak chehra berdi, osmonga boqishni / Va tik ko'tarilgan yuzini yulduzlarga qaratishni buyurdi.»"
+     "en": "Os homini sublime dedit coelumque tueri\nJussit et erectos ad sidera tollere vultus.",
+     "uz": "«Insonga esa yuksak chehra berdi, osmonga boqishni\nVa tik ko'tarilgan yuzini yulduzlarga qaratishni buyurdi.»"
     },
     {
      "en": "No one knows what capacities for doing and suffering he has in himself, until something comes to rouse them to activity: just as in a pond of still water, lying there like a mirror, there is no sign of the roar and thunder with which it can leap from the precipice, and yet remain what it is; or again, rise high in the air as a fountain. When water is as cold as ice, you can have no idea of the latent warmth contained in it.",
@@ -1825,8 +1826,8 @@
      "uz": "Shillerning ayollar sharafiga yozilgan «Ayollarning qadr-qimmati» she'ri chuqur o'ylab yozilgan asar bo'lib, o'quvchini o'zining antitezalarga boy uslubi va qarama-qarshiliklardan foydalanishi bilan o'ziga tortadi; ammo ularga berilishi lozim bo'lgan haqiqiy maqtovning ifodasi sifatida, menimcha, u Juining mana bu bir necha so'zidan pastroq turadi: «Ayollarsiz hayotimizning boshi ojiz, o'rtasi lazzatsiz, oxiri esa tasallisiz bo'lardi». Xuddi shu narsani Bayron «Sardanapal»da yanada ta'sirliroq ifodalaydi:"
     },
     {
-     "en": "The very first / Of human life must spring from woman's breast, / Your first small words are taught you from her lips, / Your first tears quench'd by her, and your last sighs / Too often breathed out in a woman's hearing, / When men have shrunk from the ignoble care / Of watching the last hour of him who led them. (Act I Scene 2.)",
-     "uz": "Inson hayotining eng ilk / Nafasi ayol ko'ksidan unib chiqadi, / Ilk kichik so'zlaringni uning lablaridan o'rganasan, / Ilk ko'z yoshlaringni u quritadi, so'nggi xo'rsinishlaring esa / Juda tez-tez ayol qulog'i ostida chiqadi, / Erkaklar o'zlarini boshqargan kishining so'nggi soatini / Kuzatishdek past ishdan o'zlarini tortganlarida. (I parda, 2-ko'rinish.)"
+     "en": "The very first\nOf human life must spring from woman's breast,\nYour first small words are taught you from her lips,\nYour first tears quench'd by her, and your last sighs\nToo often breathed out in a woman's hearing,\nWhen men have shrunk from the ignoble care\nOf watching the last hour of him who led them. (Act I Scene 2.)",
+     "uz": "Inson hayotining eng ilk\nNafasi ayol ko'ksidan unib chiqadi,\nIlk kichik so'zlaringni uning lablaridan o'rganasan,\nIlk ko'z yoshlaringni u quritadi, so'nggi xo'rsinishlaring esa\nJuda tez-tez ayol qulog'i ostida chiqadi,\nErkaklar o'zlarini boshqargan kishining so'nggi soatini\nKuzatishdek past ishdan o'zlarini tortganlarida. (I parda, 2-ko'rinish.)"
     },
     {
      "en": "These two passages indicate the right standpoint for the appreciation of women.",

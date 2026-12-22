@@ -637,7 +637,7 @@ async function renderRead(id,idx){
   sc.innerHTML=`<article class="${artCls()}" style="--fs:${S.set.fs}px">
     <div class="lr-pane"><header class="lr-hd"><span>${c.part?partName(c.part)+' · ':''}${bobN(w,idx)}-bob</span><h1>${esc(c.title)}</h1><p>${esc(c.title_uz)} · ${mins(c.words)} daqiqa</p></header>
     ${w.edition==='study'&&idx===0?`<p class="lr-ed">O'quv nashri: asar mazmuni WordDrop qayta hikoyasida, asl matn emas.</p>`:''}
-    <div class="lr-body">${(body.paras||[]).map((pp,i)=>{ const v=vsW&&String(pp.en||'').includes('\n'); return `<div class="lr-p${pp.uz?'':' need'}${v?' lr-vs':''}" data-i="${i}"><p class="lr-en" lang="en">${v?vLines(pp.en,l=>markup(l,keys)):markup(pp.en||'',keys)}</p><p class="lr-uz">${pp.uz?(v?vLines(pp.uz,esc):esc(pp.uz)):''}</p><button class="lr-pt" data-pt="${i}" aria-label="Tarjima">${I.tr}</button></div>`; }).join('')}</div></div>
+    <div class="lr-body">${(body.paras||[]).map((pp,i)=>{ const vE=vsW&&String(pp.en||'').includes('\n'), vU=vsW&&String(pp.uz||'').includes('\n'); return `<div class="lr-p${pp.uz?'':' need'}${vE||vU?' lr-vs':''}" data-i="${i}"><p class="lr-en" lang="en">${vE?vLines(pp.en,l=>markup(l,keys)):markup(pp.en||'',keys)}</p><p class="lr-uz">${pp.uz?(vU?vLines(pp.uz,esc):esc(pp.uz)):''}</p><button class="lr-pt" data-pt="${i}" aria-label="Tarjima">${I.tr}</button></div>`; }).join('')}</div></div>
     <p class="lr-hint">So'zni bosing — tarjimasi chiqadi. Jumlani belgilang — undan iqtibos rasmi yasaysiz.</p>
     ${body.recap_uz?`<section class="lr-box"><h2>Qisqacha</h2><p>${esc(body.recap_uz)}</p></section>`:''}
     ${(body.gloss||[]).length?glossHTML(body.gloss):''}
@@ -923,7 +923,7 @@ function quizMount(box,w,body,idx){
     const fb=$(box,'.lq2-fb'); fb.innerHTML=html; fb.hidden=false; const nx=$(box,'[data-next]'); if(nx){ nx.hidden=false; nx.onclick=next; }
     vib(ok?10:[18,40,18]); const d=$$(box,'.lq2-dots i')[st.i]; if(d) d.className=ok?'ok':'bad';
     requestAnimationFrame(()=>{ const sc=$(S.el,'#ltSc'), r=(nx||fb).getBoundingClientRect(), sr=sc&&sc.getBoundingClientRect(); if(sc&&r.bottom>sr.bottom-12) sc.scrollBy({top:r.bottom-sr.bottom+24,behavior:RM.matches?'auto':'smooth'}); }); }
-  const why=(ok,extra,w2)=>`<b>${ok?"To'g'ri.":"Unday emas."}</b> ${extra?extra+' ':''}${esc(w2||'')}`;
+  const why=(ok,extra,w2)=>`<b>${ok?"To'g'ri.":"Unday emas."}</b> ${extra?extra+' ':''}${esc(w2||'').replace(/\n/g,'<br>')}`;
   function next(){ const c=$(box,'.lq2-card'); SND.page(0); if(c&&!RM.matches){ c.classList.add('out'); setTimeout(()=>{ st.i++; draw(); },300); } else { st.i++; draw(); } }
   function bind(it){
     const c=$(box,'.lq2-card');

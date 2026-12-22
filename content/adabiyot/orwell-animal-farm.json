@@ -92,7 +92,8 @@
 }
 ],
 "edition_uz": "To'liq matn — George Orwell, «Animal Farm: A Fairy Story» (1945). Muallif 1950-yilda vafot etgan, asar O'zbekistonda jamoat mulki. Matn ikki mustaqil elektron nashrdan solishtirib tiklandi va skanerlash xatolari tuzatildi. O'zbekcha tarjima — WordDrop'ning to'liq qo'lda tarjimasi. Muallifning so'zboshisi («The Freedom of the Press») va ukraincha nashrga so'zboshi kiritilmagan.",
-"source_uz": "Asl matn: George Orwell, Animal Farm (Secker & Warburg, London, 1945)."
+"source_uz": "Asl matn: George Orwell, Animal Farm (Secker & Warburg, London, 1945).",
+"verse_lines": true
 },
 "chapters": [
 {
@@ -177,32 +178,32 @@
 "uz": "Keksa Mayor tomog'ini qirib, kuylay boshladi. O'zi aytganidek, ovozi xirillardi, lekin u yetarlicha yaxshi kuyladi, kuy esa jo'shqin bo'lib, «Klementina» bilan «La Kukaracha» o'rtasidagi narsaga o'xshardi. So'zlari shunday edi:"
 },
 {
-"en": "Beasts of England, beasts of Ireland, / Beasts of every land and clime, / Hearken to my joyful tidings / Of the golden future time.",
-"uz": "Angliya va Irlandiya hayvonlari, / Har bir yurt, har iqlim jonzoti, / Quloq soling quvonchli xabarga — / Oltin kelajak saodati."
+"en": "Beasts of England, beasts of Ireland,\nBeasts of every land and clime,\nHearken to my joyful tidings\nOf the golden future time.",
+"uz": "Angliya va Irlandiya hayvonlari,\nHar bir yurt, har iqlim jonzoti,\nQuloq soling quvonchli xabarga —\nOltin kelajak saodati."
 },
 {
-"en": "Soon or late the day is coming, / Tyrant Man shall be o’erthrown, / And the fruitful fields of England / Shall be trod by beasts alone.",
-"uz": "Ertami-kechmi kun kelur, / Zolim Inson ag'darilur, / Angliyaning serhosil dalalarini / Faqat hayvonlar oyog'i bosur."
+"en": "Soon or late the day is coming,\nTyrant Man shall be o’erthrown,\nAnd the fruitful fields of England\nShall be trod by beasts alone.",
+"uz": "Ertami-kechmi kun kelur,\nZolim Inson ag'darilur,\nAngliyaning serhosil dalalarini\nFaqat hayvonlar oyog'i bosur."
 },
 {
-"en": "Rings shall vanish from our noses, / And the harness from our back, / Bit and spur shall rust forever, / Cruel whips no more shall crack.",
-"uz": "Burnimizdan halqalar yo'qolur, / Belimizdan egar-jabduq ketar, / Suvliq-u shpor abadiy zanglar, / Qamchilar endi chirsillamas."
+"en": "Rings shall vanish from our noses,\nAnd the harness from our back,\nBit and spur shall rust forever,\nCruel whips no more shall crack.",
+"uz": "Burnimizdan halqalar yo'qolur,\nBelimizdan egar-jabduq ketar,\nSuvliq-u shpor abadiy zanglar,\nQamchilar endi chirsillamas."
 },
 {
-"en": "Riches more than mind can picture, / Wheat and barley, oats and hay, / Clover, beans, and mangel-wurzels / Shall be ours upon that day.",
-"uz": "Aql bovar qilmas boylik — / Bug'doy, arpa, suli, pichan, / Beda, dukkak va xashaki lavlagi / O'sha kuni bizniki bo'lur hamon."
+"en": "Riches more than mind can picture,\nWheat and barley, oats and hay,\nClover, beans, and mangel-wurzels\nShall be ours upon that day.",
+"uz": "Aql bovar qilmas boylik —\nBug'doy, arpa, suli, pichan,\nBeda, dukkak va xashaki lavlagi\nO'sha kuni bizniki bo'lur hamon."
 },
 {
-"en": "Bright will shine the fields of England, / Purer shall its waters be, / Sweeter yet shall blow its breezes / On the day that sets us free.",
-"uz": "Angliya dalalari porlar yorqin, / Suvlari bo'lur yanada toza, / Shabadasi esar yanada shirin / Bizni ozod qilgan o'sha kunda."
+"en": "Bright will shine the fields of England,\nPurer shall its waters be,\nSweeter yet shall blow its breezes\nOn the day that sets us free.",
+"uz": "Angliya dalalari porlar yorqin,\nSuvlari bo'lur yanada toza,\nShabadasi esar yanada shirin\nBizni ozod qilgan o'sha kunda."
 },
 {
-"en": "For that day we all must labour, / Though we die before it break; / Cows and horses, geese and turkeys, / All must toil for freedom’s sake.",
-"uz": "O'sha kun uchun mehnat qilmog'imiz kerak, / Garchi u tong otmasdan o'lsak ham; / Sigir-u ot, g'oz-u kurka, / Hamma ozodlik uchun tortsin zahmat."
+"en": "For that day we all must labour,\nThough we die before it break;\nCows and horses, geese and turkeys,\nAll must toil for freedom’s sake.",
+"uz": "O'sha kun uchun mehnat qilmog'imiz kerak,\nGarchi u tong otmasdan o'lsak ham;\nSigir-u ot, g'oz-u kurka,\nHamma ozodlik uchun tortsin zahmat."
 },
 {
-"en": "Beasts of England, beasts of Ireland, / Beasts of every land and clime, / Hearken well and spread my tidings / Of the golden future time.",
-"uz": "Angliya va Irlandiya hayvonlari, / Har bir yurt, har iqlim jonzoti, / Yaxshi tinglang, tarqating xabarimni — / Oltin kelajak saodati."
+"en": "Beasts of England, beasts of Ireland,\nBeasts of every land and clime,\nHearken well and spread my tidings\nOf the golden future time.",
+"uz": "Angliya va Irlandiya hayvonlari,\nHar bir yurt, har iqlim jonzoti,\nYaxshi tinglang, tarqating xabarimni —\nOltin kelajak saodati."
 },
 {
 "en": "The singing of this song threw the animals into the wildest excitement. Almost before Major had reached the end, they had begun singing it for themselves. Even the stupidest of them had already picked up the tune and a few of the words, and as for the clever ones, such as the pigs and dogs, they had the entire song by heart within a few minutes. And then, after a few preliminary tries, the whole farm burst out into 'Beasts of England' in tremendous unison. The cows lowed it, the dogs whined it, the sheep bleated it, the horses whinnied it, the ducks quacked it. They were so delighted with the song that they sang it right through five times in succession, and might have continued singing it all night if they had not been interrupted.",
@@ -1305,8 +1306,8 @@
 "uz": "Shunday qilib «Angliya hayvonlari» boshqa eshitilmadi. Uning o'rniga shoir Minimus quyidagicha boshlanadigan boshqa qo'shiq to'qigan edi:"
 },
 {
-"en": "Animal Farm, Animal Farm, / Never through me shalt thou come to harm!",
-"uz": "Hayvonlar fermasi, Hayvonlar fermasi, / Mendan senga hech qachon yetmas zarar!"
+"en": "Animal Farm, Animal Farm,\nNever through me shalt thou come to harm!",
+"uz": "Hayvonlar fermasi, Hayvonlar fermasi,\nMendan senga hech qachon yetmas zarar!"
 },
 {
 "en": "and this was sung every Sunday morning after the hoisting of the flag. But somehow neither the words nor the tune ever seemed to the animals to come up to ‘Beasts of England’.",
@@ -1389,16 +1390,16 @@
 "uz": "Endi Napoleon haqida hech qachon shunchaki «Napoleon» deb gapirilmasdi. Uni doim rasmiy uslubda «Dohiyimiz, O'rtoq Napoleon» deb atashardi, cho'chqalar esa unga Barcha Hayvonlar Otasi, Insoniyat Dahshati, Qo'yxona Himoyachisi, O'rdakchalar Do'sti va shunga o'xshash unvonlar o'ylab topishni yaxshi ko'rishardi. Skviler nutqlarida yonoqlaridan yosh oqizib Napoleonning donoligi, yuragining ezguligi va hamma joydagi barcha hayvonlarga, hatto, ayniqsa, boshqa fermalarda hali ham jaholat va qullikda yashayotgan baxtsiz hayvonlarga bo'lgan chuqur muhabbati haqida gapirardi. Har bir muvaffaqiyatli yutuq va har bir omadni Napoleonga nisbat berish odat tusiga kirgan edi. Ko'pincha bir tovuqning boshqasiga «Dohiyimiz O'rtoq Napoleonning rahbarligi ostida olti kunda beshta tuxum qo'ydim» deganini, yoki hovuzda suv ichib huzur qilayotgan ikki sigirning «O'rtoq Napoleonning rahbarligi tufayli bu suv qanchalik mazali!» deb xitob qilganini eshitish mumkin edi. Fermadagi umumiy kayfiyat Minimus to'qigan «O'rtoq Napoleon» nomli she'rda ifodalangan edi, u quyidagicha edi:"
 },
 {
-"en": "Friend of the fatherless! / Fountain of happiness! / Lord of the swill-bucket! Oh, how my soul is on / Fire when I gaze at thy / Calm and commanding eye, / Like the sun in the sky, / Comrade Napoleon!",
-"uz": "Yetimlar do'sti! / Baxt bulog'i! / Yemish chelagining xo'jasi! Oh, qalbim qanday / Yonadi, qarasam / Sokin, amr etuvchi ko'zingga, / Osmondagi quyoshdek, / O'rtoq Napoleon!"
+"en": "Friend of the fatherless!\nFountain of happiness!\nLord of the swill-bucket! Oh, how my soul is on\nFire when I gaze at thy\nCalm and commanding eye,\nLike the sun in the sky,\nComrade Napoleon!",
+"uz": "Yetimlar do'sti!\nBaxt bulog'i!\nYemish chelagining xo'jasi! Oh, qalbim qanday\nYonadi, qarasam\nSokin, amr etuvchi ko'zingga,\nOsmondagi quyoshdek,\nO'rtoq Napoleon!"
 },
 {
-"en": "Thou art the giver of / All that thy creatures love, / Full belly twice a day, clean straw to roll upon; / Every beast great or small / Sleeps at peace in his stall, / Thou watchest over all, / Comrade Napoleon!",
-"uz": "Sensan beruvchi / Jonzotlaring sevgan har narsani, / Kuniga ikki mahal to'q qorin, ag'nashga toza somonni; / Har bir hayvon, katta-kichik, / Qo'rasida tinch uxlar, / Hammani sen kuzatasan, / O'rtoq Napoleon!"
+"en": "Thou art the giver of\nAll that thy creatures love,\nFull belly twice a day, clean straw to roll upon;\nEvery beast great or small\nSleeps at peace in his stall,\nThou watchest over all,\nComrade Napoleon!",
+"uz": "Sensan beruvchi\nJonzotlaring sevgan har narsani,\nKuniga ikki mahal to'q qorin, ag'nashga toza somonni;\nHar bir hayvon, katta-kichik,\nQo'rasida tinch uxlar,\nHammani sen kuzatasan,\nO'rtoq Napoleon!"
 },
 {
-"en": "Had I a sucking-pig, / Ere he had grown as big / Even as a pint bottle or as a rolling-pin, / He should have learned to be / Faithful and true to thee, / Yes, his first squeak should be / ‘Comrade Napoleon!’",
-"uz": "Bo'lsaydi emizikli cho'chqacham, / U bir pint shishadek / Yoki xamir o'qlog'idek bo'lmasdan turib, / O'rganardi bo'lishni / Senga sodiq va vafodor, / Ha, uning ilk chiyillashi / «O'rtoq Napoleon!» bo'lardi."
+"en": "Had I a sucking-pig,\nEre he had grown as big\nEven as a pint bottle or as a rolling-pin,\nHe should have learned to be\nFaithful and true to thee,\nYes, his first squeak should be\n‘Comrade Napoleon!’",
+"uz": "Bo'lsaydi emizikli cho'chqacham,\nU bir pint shishadek\nYoki xamir o'qlog'idek bo'lmasdan turib,\nO'rganardi bo'lishni\nSenga sodiq va vafodor,\nHa, uning ilk chiyillashi\n«O'rtoq Napoleon!» bo'lardi."
 },
 {
 "en": "Napoleon approved of this poem and caused it to be inscribed on the wall of the big barn, at the opposite end from the Seven Commandments. It was surmounted by a portrait of Napoleon, in profile, executed by Squealer in white paint.",

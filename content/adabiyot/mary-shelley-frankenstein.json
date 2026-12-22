@@ -89,7 +89,8 @@
 ],
 "edition_uz": "To'liq matn — Meri Shelli, «Frankenstein; or, The Modern Prometheus» (Project Gutenberg #84; 1818-yilgi nashr matni). Uolton maktublari va 24 bob, uch jildga bo'lingan (I jild: maktublar va 1–8-boblar; II: 9–17; III: 18–24). O'zbekcha tarjima — WordDrop'ning to'liq qo'lda tarjimasi.",
 "source_uz": "Asl matn: Mary Shelley, Frankenstein; or, The Modern Prometheus (London, 1818), Project Gutenberg #84.",
-"warn_uz": "Asarda 1818-yil Yevropasiga xos qarashlar uchraydi: De Lasi va Safiya haqidagi boblarda turklar, musulmonlar va «osiyoliklar» haqida stereotip va kamsituvchi ifodalar bor. Shuningdek, qotillik, bolaning o'ldirilishi, qatl, o'z joniga qasd qilish fikrlari va o'lim sahnalari tasvirlangan."
+"warn_uz": "Asarda 1818-yil Yevropasiga xos qarashlar uchraydi: De Lasi va Safiya haqidagi boblarda turklar, musulmonlar va «osiyoliklar» haqida stereotip va kamsituvchi ifodalar bor. Shuningdek, qotillik, bolaning o'ldirilishi, qatl, o'z joniga qasd qilish fikrlari va o'lim sahnalari tasvirlangan.",
+"verse_lines": true
 },
 "chapters": [
 {
@@ -1246,8 +1247,8 @@
 "uz": "Bir muddat shu tarzda yurishda davom etib, jismoniy harakat bilan aqlimni ezayotgan yukni yengillashtirishga urindim. Qayerda ekanim yoki nima qilayotganim haqida hech qanday aniq tasavvursiz ko'chalarni kezib chiqdim. Yuragim qo'rquv xastaligida urardi va atrofimga qarashga jur'at etmay, notekis qadamlar bilan shoshilardim:"
 },
 {
-"en": "Like one who, on a lonely road, Doth walk in fear and dread, And, having once turned round, walks on, And turns no more his head; Because he knows a frightful fiend Doth close behind him tread.",
-"uz": "Yolg'iz yo'lda qo'rquv-u / Dahshat ichra yurgan kabi, / Bir bor ortga qarab, so'ng / Boshin boshqa burmagan kabi; / Chunki u biladi: qo'rqinchli / Iblis izma-iz kelar uning."
+"en": "Like one who, on a lonely road,\nDoth walk in fear and dread,\nAnd, having once turned round, walks on,\nAnd turns no more his head;\nBecause he knows a frightful fiend\nDoth close behind him tread.",
+"uz": "Yolg'iz yo'lda qo'rquv-u\nDahshat ichra yurgan kabi,\nBir bor ortga qarab, so'ng\nBoshin boshqa burmagan kabi;\nChunki u biladi: qo'rqinchli\nIblis izma-iz kelar uning."
 },
 {
 "en": "[Coleridge’s “Ancient Mariner.”]",
@@ -2206,8 +2207,8 @@
 "uz": "Pastdagi vodiyga qaradim; undan oqib o'tayotgan daryolardan ulkan tumanlar ko'tarilib, qarshidagi tog'lar atrofida quyuq halqalar bo'lib o'ralardi, ularning cho'qqilari bir xil bulutlarda yashiringan edi, qorong'i osmondan esa yomg'ir quyib, atrofimdagi narsalardan olgan g'amgin taassurotimni kuchaytirardi. Afsus! Nega inson hayvonda ko'rinadiganlardan ustun ta'sirchanligi bilan maqtanadi; bu uni faqat ko'proq muhtoj mavjudotga aylantiradi. Agar bizning turtkilarimiz ochlik, tashnalik va istak bilan cheklanganida, deyarli ozod bo'lardik; lekin endi bizni esayotgan har bir shamol va tasodifiy so'z yoki o'sha so'z bizga keltirishi mumkin bo'lgan manzara harakatga keltiradi."
 },
 {
-"en": "We rest; a dream has power to poison sleep. We rise; one wand’ring thought pollutes the day. We feel, conceive, or reason; laugh or weep, Embrace fond woe, or cast our cares away; It is the same: for, be it joy or sorrow, The path of its departure still is free. Man’s yesterday may ne’er be like his morrow; Nought may endure but mutability!",
-"uz": "Dam olamiz — tush uyquni zaharlay oladi. / Turamiz — bitta adashgan o'y kunni bulg'aydi. / His qilamiz, o'ylaymiz; kulamiz yo yig'laymiz, / Shirin g'amni quchamiz yo tashvishni otamiz; / Baribir: quvonch bo'lsin yo qayg'u, / Uning ketar yo'li doim ochiq. / Insonning kechasi ertasiga hech o'xshamas; / O'zgaruvchanlikdan boshqa hech narsa boqiy emas!"
+"en": "We rest; a dream has power to poison sleep.\nWe rise; one wand’ring thought pollutes the day.\nWe feel, conceive, or reason; laugh or weep,\nEmbrace fond woe, or cast our cares away;\nIt is the same: for, be it joy or sorrow,\nThe path of its departure still is free.\nMan’s yesterday may ne’er be like his morrow;\nNought may endure but mutability!",
+"uz": "Dam olamiz — tush uyquni zaharlay oladi.\nTuramiz — bitta adashgan o'y kunni bulg'aydi.\nHis qilamiz, o'ylaymiz; kulamiz yo yig'laymiz,\nShirin g'amni quchamiz yo tashvishni otamiz;\nBaribir: quvonch bo'lsin yo qayg'u,\nUning ketar yo'li doim ochiq.\nInsonning kechasi ertasiga hech o'xshamas;\nO'zgaruvchanlikdan boshqa hech narsa boqiy emas!"
 },
 {
 "en": "It was nearly noon when I arrived at the top of the ascent. For some time I sat upon the rock that overlooks the sea of ice. A mist covered both that and the surrounding mountains. Presently a breeze dissipated the cloud, and I descended upon the glacier. The surface is very uneven, rising like the waves of a troubled sea, descending low, and interspersed by rifts that sink deep. The field of ice is almost a league in width, but I spent nearly two hours in crossing it. The opposite mountain is a bare perpendicular rock. From the side where I now stood Montanvert was exactly opposite, at the distance of a league; and above it rose Mont Blanc, in awful majesty. I remained in a recess of the rock, gazing on this wonderful and stupendous scene.",
@@ -3590,8 +3591,8 @@
 "uz": "Klerval! Suyukli do'stim! Hatto hozir ham sening so'zlaringni yozib qo'yish va sen nihoyatda loyiq bo'lgan maqtov ustida to'xtalish menga zavq bag'ishlaydi. U «tabiatning o'z she'riyati»dan yaratilgan mavjudot edi. Uning yovvoyi va ishtiyoqli tasavvurini yuragining ta'sirchanligi tarbiyalab turardi. Uning qalbi qizg'in mehrlarga to'lib-toshardi va uning do'stligi dunyoparastlar bizga faqat tasavvurda izlashni o'rgatadigan o'sha sadoqatli va ajoyib tabiatda edi. Lekin hatto insoniy hamdardliklar ham uning tashna aqlini qondirish uchun yetarli emas edi. Boshqalar faqat hayrat bilan qaraydigan tashqi tabiat manzarasini u ishtiyoq bilan sevardi:"
 },
 {
-"en": "——The sounding cataract Haunted him like a passion: the tall rock, The mountain, and the deep and gloomy wood, Their colours and their forms, were then to him An appetite; a feeling, and a love, That had no need of a remoter charm, By thought supplied, or any interest Unborrow’d from the eye.",
-"uz": "——Shovqinli sharshara / Uni ehtirosdek ta'qib qilardi: baland qoya, / Tog' va chuqur, qorong'i o'rmon, / Ularning ranglari va shakllari o'shanda uning uchun / Ishtaha edi; tuyg'u va muhabbat edi, / Ularga fikr bergan uzoqroq jozibaga / Yoki ko'zdan olinmagan biror qiziqishga / Hech ehtiyoj yo'q edi."
+"en": "——The sounding cataract\nHaunted him like a passion: the tall rock,\nThe mountain, and the deep and gloomy wood,\nTheir colours and their forms, were then to him\nAn appetite; a feeling, and a love,\nThat had no need of a remoter charm,\nBy thought supplied, or any interest\nUnborrow’d from the eye.",
+"uz": "——Shovqinli sharshara\nUni ehtirosdek ta'qib qilardi: baland qoya,\nTog' va chuqur, qorong'i o'rmon,\nUlarning ranglari va shakllari o'shanda uning uchun\nIshtaha edi; tuyg'u va muhabbat edi,\nUlarga fikr bergan uzoqroq jozibaga\nYoki ko'zdan olinmagan biror qiziqishga\nHech ehtiyoj yo'q edi."
 },
 {
 "en": "[Wordsworth’s “Tintern Abbey”.]",

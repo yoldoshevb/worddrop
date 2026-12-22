@@ -93,7 +93,8 @@
 "t": "Love and power",
 "uz": "Muhabbat va hokimiyat: sevishni zulm qilish deb bilish"
 }
-]
+],
+"verse_lines": true
 },
 "chapters": [
 {
@@ -1214,8 +1215,8 @@
 "title_uz": "Nevskiydagi zobit",
 "paras": [
 {
-"en": "When from dark error's subjugation / My words of passionate exhortation / Had wrenched thy fainting spirit free; / And writhing prone in thine affliction / Thou didst recall with malediction / The vice that had encompassed thee: / And when thy slumbering conscience, fretting / By recollection's torturing flame, / Thou didst reveal the hideous setting / Of thy life's current ere I came: / When suddenly I saw thee sicken, / And weeping, hide thine anguished face, / Revolted, maddened, horror-stricken, / At memories of foul disgrace. — Nekrassov (translated by Juliet Soskice)",
-"uz": "Zulmatli adashuv asoratidan / Mening otashin nasihatim / Behol ruhingni xalos etganda; / Iztirobda yerga yiqilib, to'lg'anib, / Seni o'rab olgan illatni / La'nat bilan yodga olganingda; / Mudragan vijdoning esa / Xotiraning qiynovchi alangasida tolganida, / Men kelguncha hayoting oqimining / Xunuk manzarasini oshkor etganingda; / Birdan xastalanganingni ko'rganimda, / Yig'lab, iztirobli yuzingni yashirganingda, / Jirkanib, telbalanib, dahshatga tushib / Iflos sharmandalik xotiralaridan... — Nekrasov (Juliet Soskice inglizcha tarjimasi)"
+"en": "When from dark error's subjugation\nMy words of passionate exhortation\nHad wrenched thy fainting spirit free;\nAnd writhing prone in thine affliction\nThou didst recall with malediction\nThe vice that had encompassed thee:\nAnd when thy slumbering conscience, fretting\nBy recollection's torturing flame,\nThou didst reveal the hideous setting\nOf thy life's current ere I came:\nWhen suddenly I saw thee sicken,\nAnd weeping, hide thine anguished face,\nRevolted, maddened, horror-stricken,\nAt memories of foul disgrace. — Nekrassov (translated by Juliet Soskice)",
+"uz": "Zulmatli adashuv asoratidan\nMening otashin nasihatim\nBehol ruhingni xalos etganda;\nIztirobda yerga yiqilib, to'lg'anib,\nSeni o'rab olgan illatni\nLa'nat bilan yodga olganingda;\nMudragan vijdoning esa\nXotiraning qiynovchi alangasida tolganida,\nMen kelguncha hayoting oqimining\nXunuk manzarasini oshkor etganingda;\nBirdan xastalanganingni ko'rganimda,\nYig'lab, iztirobli yuzingni yashirganingda,\nJirkanib, telbalanib, dahshatga tushib\nIflos sharmandalik xotiralaridan... — Nekrasov (Juliet Soskice inglizcha tarjimasi)"
 },
 {
 "en": "At that time I was only twenty-four. My life was even then gloomy, ill-regulated, and as solitary as that of a savage. I made friends with no one and positively avoided talking, and buried myself more and more in my hole. At work in the office I never looked at anyone, and was perfectly well aware that my companions looked upon me, not only as a queer fellow, but even looked upon me—I always fancied this—with a sort of loathing. I sometimes wondered why it was that nobody except me fancied that he was looked upon with aversion? One of the clerks had a most repulsive, pock-marked face, which looked positively villainous. I believe I should not have dared to look at anyone with such an unsightly countenance. Another had such a very dirty old uniform that there was an unpleasant odour in his proximity. Yet not one of these gentlemen showed the slightest self-consciousness—either about their clothes or their countenance or their character in any way.",
@@ -3298,8 +3299,8 @@
 "uz": "Men hammasini ko'rdim, taxmin qildim, lekin senga birinchi bo'lib yaqinlashishga jur'at etmadim, chunki menda senga ta'sir bor edi va sen minnatdorchilikdan muhabbatimga javob berishga o'zingni majbur qilishingdan, yuragingda, balki, yo'q bo'lgan tuyg'uni uyg'otishga urinishingdan qo'rqdim, men esa buni istamadim... chunki bu zulm bo'lardi... bu nazokatsizlik bo'lardi (xullas, shu yerda men Jorj Sand uslubidagi Yevropacha, tushuntirib bo'lmas darajada yuksak nozikliklarga berilib ketaman), lekin endi, endi sen meniki, sen mening ijodimsan, sen poksan, sen yaxshisan, sen mening olijanob xotinimsan."
 },
 {
-"en": "'Into my house come bold and free, / Its rightful mistress there to be'.\"",
-"uz": "«Uyimga dadil va erkin kir, / Unda haqli bekaga aylan».»"
+"en": "'Into my house come bold and free,\nIts rightful mistress there to be'.\"",
+"uz": "«Uyimga dadil va erkin kir,\nUnda haqli bekaga aylan».»"
 },
 {
 "en": "Then we begin living together, go abroad and so on, and so on. In fact, in the end it seemed vulgar to me myself, and I began putting out my tongue at myself.",
@@ -3498,8 +3499,8 @@
 "title_uz": "E'tirof",
 "paras": [
 {
-"en": "\"Into my house come bold and free, / Its rightful mistress there to be.\"",
-"uz": "«Uyimga dadil va erkin kir, / Unda haqli bekaga aylan.»"
+"en": "\"Into my house come bold and free,\nIts rightful mistress there to be.\"",
+"uz": "«Uyimga dadil va erkin kir,\nUnda haqli bekaga aylan.»"
 },
 {
 "en": "I stood before her crushed, crestfallen, revoltingly confused, and I believe I smiled as I did my utmost to wrap myself in the skirts of my ragged wadded dressing-gown—exactly as I had imagined the scene not long before in a fit of depression. After standing over us for a couple of minutes Apollon went away, but that did not make me more at ease. What made it worse was that she, too, was overwhelmed with confusion, more so, in fact, than I should have expected. At the sight of me, of course.",
