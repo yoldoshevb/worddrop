@@ -1,5 +1,5 @@
 /* =====================================================================
-   WordDrop v125 — «Adabiyot» rejimi (v125: javon shishasi va boblar sahifasi ranglari color-mix'siz ham chiqadi, ayrim Xiaomi brauzerlarida shisha rangsiz xira bo'lib qolmasligi uchun; v124: Pushti va Ko'k faqat bob matni joyida rangli shisha bo'lib chiqadi, javon va boshqa sahifalar ilova rangida qoladi; v123: so'z kartasi va bob lug'ati kitob uslubida, Takrorimga qo'shilganda kartochka qutiga tushadi; bob savollari har bobga o'z to'plami — tushunish, to'g'ri/noto'g'ri, bo'shliq, juftlash, tartib, qahramon, o'z so'zingiz bilan — bitta-bitta kartada; Pushti va Ko'k o'qish ranglari; v122: kitob javoni toifalar bo'yicha rangli shisha tokchalarda, kitobga bosilganda qimirlaydi, 3 marta tez bosilganda javondan 3D shaklda chiqib ochiladi va yangi boblar sahifasiga o'tadi, orqaga qaytganda joyiga uchib tushadi; kitob tovushlari Web Audio'da yaratiladi; v121: to'plamlarda part asar nomi bo'lsa (masalan, pyesa nomi), mundarijada va bob sarlavhasida shu nom chiqadi, iqtibos rasmi ostida to'plam emas, shu asar nomi va uning ichidagi bob raqami; v120: quote.v5.js; v119: quote.v4.js; v118: iqtibos rasmida haqiqiy sahifa raqami — quote.v3.js; v117: iqtibos rasmi quote.v2.js — 3D kitob sahifasi, qo'lda chizilgan belgilar; v116: matnni belgilab iqtibos rasmi — quote.v1.js; v115: shriftlar, ko'z himoyasi, ovozli o'qish, fokus)
+   WordDrop v127 — «Adabiyot» rejimi (v127: «Diniy kitoblar» javoni; meta.bob_in_part bo'lgan to'plamlarda boblar har kitob ichida alohida sanaladi; v125: javon shishasi va boblar sahifasi ranglari color-mix'siz ham chiqadi, ayrim Xiaomi brauzerlarida shisha rangsiz xira bo'lib qolmasligi uchun; v124: Pushti va Ko'k faqat bob matni joyida rangli shisha bo'lib chiqadi, javon va boshqa sahifalar ilova rangida qoladi; v123: so'z kartasi va bob lug'ati kitob uslubida, Takrorimga qo'shilganda kartochka qutiga tushadi; bob savollari har bobga o'z to'plami — tushunish, to'g'ri/noto'g'ri, bo'shliq, juftlash, tartib, qahramon, o'z so'zingiz bilan — bitta-bitta kartada; Pushti va Ko'k o'qish ranglari; v122: kitob javoni toifalar bo'yicha rangli shisha tokchalarda, kitobga bosilganda qimirlaydi, 3 marta tez bosilganda javondan 3D shaklda chiqib ochiladi va yangi boblar sahifasiga o'tadi, orqaga qaytganda joyiga uchib tushadi; kitob tovushlari Web Audio'da yaratiladi; v121: to'plamlarda part asar nomi bo'lsa (masalan, pyesa nomi), mundarijada va bob sarlavhasida shu nom chiqadi, iqtibos rasmi ostida to'plam emas, shu asar nomi va uning ichidagi bob raqami; v120: quote.v5.js; v119: quote.v4.js; v118: iqtibos rasmida haqiqiy sahifa raqami — quote.v3.js; v117: iqtibos rasmi quote.v2.js — 3D kitob sahifasi, qo'lda chizilgan belgilar; v116: matnni belgilab iqtibos rasmi — quote.v1.js; v115: shriftlar, ko'z himoyasi, ovozli o'qish, fokus)
    ---------------------------------------------------------------------
    Alohida fayl: ilova uni faqat Adabiyot ochilganda yuklaydi.
    Ma'lumot: Supabase wd_lit_works (katalog + mundarija) va
@@ -179,7 +179,7 @@ function renderLib(){
    3D shaklda chiqib ochiladi va boblar sahifasiga o'tadi.
    Tovushlar kodda yaratiladi (Web Audio), fayl yuklanmaydi.
    ===================================================================== */
-const JCOL={amber:'#FF9F0A',blue:'#0A84FF',green:'#30B35A',violet:'#AF52DE'};
+const JCOL={amber:'#FF9F0A',blue:'#0A84FF',green:'#30B35A',violet:'#AF52DE',ruby:'#C9374A'};
 /* eski brauzerlar (ayrim Xiaomi/MIUI) color-mix()ni bilmaydi: shisha ranglari JSda tayyor hisoblanadi */
 const jRgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
 const jMix=(h,t,o)=>{ const a=jRgb(h),b=jRgb(o); return 'rgb('+a.map((v,i)=>Math.round(v*t+b[i]*(1-t))).join(',')+')'; };
@@ -188,7 +188,8 @@ const JCATS=[
   ['Ekzistensializm','amber',['the-stranger','kafka-the-trial','metamorphosis','kafka-the-castle','camus-the-fall','camus-the-plague','camus-exile-and-the-kingdom','camus-caligula-and-three-other-plays']],
   ['Antiutopiya','blue',['orwell-1984','orwell-animal-farm','huxley-brave-new-world','zamyatin-we']],
   ['Klassik nasr','green',['mary-shelley-frankenstein','pride-and-prejudice','melville-bartleby','tolstoy-death-of-ivan-ilyich','dostoevsky-notes-from-underground']],
-  ['Falsafa','violet',['camus-myth-of-sisyphus','camus-the-rebel','nietzsche-joyful-wisdom','schopenhauer-art-of-controversy','hofstadter-godel-escher-bach']]
+  ['Falsafa','violet',['camus-myth-of-sisyphus','camus-the-rebel','nietzsche-joyful-wisdom','schopenhauer-art-of-controversy','hofstadter-godel-escher-bach']],
+  ['Diniy kitoblar','ruby',['holy-bible','holy-bible-2']]
 ];
 /* muqova matosi rangi (3D kitobning qattiq muqovasi va boblar sahifasidagi tugma) */
 const JBC={"camus-the-fall":"#3c3c40","camus-exile-and-the-kingdom":"#333337","orwell-animal-farm":"#511b1c","kafka-the-castle":"#65120a","pride-and-prejudice":"#2c3944","camus-myth-of-sisyphus":"#17171d","camus-the-rebel":"#2c2c31","schopenhauer-art-of-controversy":"#110d08","camus-the-plague":"#181718","huxley-brave-new-world":"#1b1e35","nietzsche-joyful-wisdom":"#5b3718","melville-bartleby":"#4f4f2c","camus-caligula-and-three-other-plays":"#1f1f1e","the-stranger":"#3b333b","dostoevsky-notes-from-underground":"#545452","hofstadter-godel-escher-bach":"#080607","orwell-1984":"#451d14","kafka-the-trial":"#4d2d27","metamorphosis":"#391306","mary-shelley-frankenstein":"#4c1111","zamyatin-we":"#423b34","tolstoy-death-of-ivan-ilyich":"#544041"};
@@ -197,6 +198,7 @@ const JIDX={}; JCATS.forEach(([n,k,ids])=>ids.forEach((id,i)=>{ JIDX[id]={n,i}; 
 function catOf(w){
   if(JIDX[w.id]) return JIDX[w.id].n;
   const g=w.genres||[];
+  if(g.some(x=>x==='Muqaddas matn'||x==='Diniy adabiyot')) return 'Diniy kitoblar';
   if(g.some(x=>x==='Antiutopiya'||x==='Distopiya')) return 'Antiutopiya';
   if(g[0]==='Falsafa'||g.some(x=>/^(Esse|Insho|Aforizmlar|Ilm)$/.test(x))) return 'Falsafa';
   if(g.includes('Ekzistensializm')) return 'Ekzistensializm';
@@ -324,7 +326,8 @@ const RIB={
   amber:[{c:[123,30,43],w:.042,rh:.22,x:.14,end:'v',gl:.55}],
   blue:[{c:[45,51,61],w:.03,rh:.16,x:.15,end:'slant',gl:.18}],
   green:[{c:[30,74,55],w:.034,rh:.22,x:.12,end:'fringe',gl:.45},{c:[169,132,58],w:.027,rh:.15,x:.19,end:'fringe',gl:.6}],
-  violet:[{c:[42,40,88],w:.052,rh:.25,x:.15,end:'swallow',gl:.25}]
+  violet:[{c:[42,40,88],w:.052,rh:.25,x:.15,end:'swallow',gl:.25}],
+  ruby:[{c:[172,134,62],w:.046,rh:.27,x:.15,end:'v',gl:.6}]
 };
 /* lenta erkin mato kabi: zanjir, og'irlik, havo tebranishi va buralish */
 function ribSim(f,w,m){
@@ -478,6 +481,10 @@ async function jFlyBack(id){
 // part: raqam (1, 2…) — «N-qism»; matn (masalan, «Caligula») — to'plam ichidagi alohida asar nomi
 const namedPart=p=>typeof p==='string'&&p.trim()!==''&&isNaN(+p);
 const partName=p=>namedPart(p)?esc(p):p+'-qism';
+/* meta.bob_in_part bo'lsa (To'rt Injil), bob raqami umumiy tartibda emas, shu kitobning ichida sanaladi */
+const inPart=(w,c)=>!!(w.meta&&w.meta.bob_in_part&&c&&namedPart(c.part));
+const bobN=(w,i)=>{ const c=(w.toc||[])[i]; return inPart(w,c)?w.toc.slice(0,i+1).filter(t=>t.part===c.part).length:i+1; };
+const bobP=(w,i)=>inPart(w,(w.toc||[])[i])?w.toc[i].part+', ':'';
 const hmin=x=>x<60?x+' daq':(Math.round(x/30)/2).toString().replace('.',',')+' soat';
 function renderWork(id){
   const w=S.works.find(x=>x.id===id); if(!w){ back(); return; }
@@ -488,7 +495,7 @@ function renderWork(id){
   const img=covSrc(w), ed=w.edition==='study'?"O'quv nashri":"To'liq matn", pc=pct(w);
   const row=c=>{ const lk=!c.free&&!isPro(), dn=done.has(c.idx), now=!!started&&p.cur===c.idx;
     return `<button class="wk-ch${dn?' done':''}${now?' now':''}${lk?' lk':''}" data-ch="${c.idx}" style="--i:${Math.min(c.idx,14)}">
-      <i class="wk-n">${c.idx+1}</i>
+      <i class="wk-n">${bobN(w,c.idx)}</i>
       <span class="wk-t"><b>${esc(c.title)}</b>${c.title_uz?`<small>${esc(c.title_uz)}</small>`:''}</span>
       <span class="wk-m">${lk?`<em class="wk-lk" aria-label="Pro">${I.lock}</em>`:now?'Shu yerda':`${c.free&&!isPro()?'<em class="wk-free">Bepul</em>':''}${mins(c.words)} daq`}</span>
     </button>`; };
@@ -504,7 +511,7 @@ function renderWork(id){
     </section>
     <div class="wk-st"><div><b>${w.toc.length}</b><small>bob</small></div><div><b>${hmin(mins(w.words))}</b><small>o'qish</small></div><div><b>${esc(w.level||'—')}</b><small>daraja</small></div><div><b>${esc(w.year||'—')}</b><small>yil</small></div></div>
     <div class="wk-go">
-      <button class="wk-cta" data-start>${I.play}${started?`Davom ettirish · ${p.cur+1}-bob`:"O'qishni boshlash"}</button>
+      <button class="wk-cta" data-start>${I.play}${started?`Davom ettirish · ${esc(bobP(w,p.cur||0))}${bobN(w,p.cur||0)}-bob`:"O'qishni boshlash"}</button>
       ${pc?`<div class="wk-pr"><i><i style="width:${pc}%"></i></i>${pc}% o'qildi</div>`:''}
       ${m.warn_uz?`<button class="wk-warn" data-warn>${I.warn}<span>O'qishdan oldin: ogohlantirish</span></button>`:''}
     </div>
@@ -625,7 +632,7 @@ async function renderRead(id,idx){
   const keys=glossKeys(body.gloss||[]);
   const prev=w.toc[idx-1], next=w.toc[idx+1];
   sc.innerHTML=`<article class="${artCls()}" style="--fs:${S.set.fs}px">
-    <div class="lr-pane"><header class="lr-hd"><span>${c.part?partName(c.part)+' · ':''}${idx+1}-bob</span><h1>${esc(c.title)}</h1><p>${esc(c.title_uz)} · ${mins(c.words)} daqiqa</p></header>
+    <div class="lr-pane"><header class="lr-hd"><span>${c.part?partName(c.part)+' · ':''}${bobN(w,idx)}-bob</span><h1>${esc(c.title)}</h1><p>${esc(c.title_uz)} · ${mins(c.words)} daqiqa</p></header>
     ${w.edition==='study'&&idx===0?`<p class="lr-ed">O'quv nashri: asar mazmuni WordDrop qayta hikoyasida, asl matn emas.</p>`:''}
     <div class="lr-body">${(body.paras||[]).map((pp,i)=>`<div class="lr-p${pp.uz?'':' need'}" data-i="${i}"><p class="lr-en" lang="en">${markup(pp.en||'',keys)}</p><p class="lr-uz">${pp.uz?esc(pp.uz):''}</p><button class="lr-pt" data-pt="${i}" aria-label="Tarjima">${I.tr}</button></div>`).join('')}</div></div>
     <p class="lr-hint">So'zni bosing — tarjimasi chiqadi. Jumlani belgilang — undan iqtibos rasmi yasaysiz.</p>
@@ -700,7 +707,7 @@ async function quoteOpen(){ const q=quoteSel(); if(!q){ toast("Avval matnni belg
   try{ await loadQuote(); }catch(e){ toast("Yuklanmadi. Internetni tekshiring."); return; }
   // to'plamda part asar nomi bo'lsa (pyesalar), iqtibos ostida to'plam emas, shu asar nomi va uning ichidagi bob raqami;
   // meta.parts_are_sections bo'lsa (masalan, Karamazovlardagi «Book V»), part — kitob bo'limi, iqtibosda roman nomi qoladi
-  const own=namedPart(c.part)&&!(w.meta&&w.meta.parts_are_sections), title=own?String(c.part):w.title, n=own?w.toc.slice(0,idx+1).filter(t=>t.part===c.part).length:idx+1;
+  const own=namedPart(c.part)&&!(w.meta&&w.meta.parts_are_sections), title=own?String(c.part):inPart(w,c)?`${w.title}: ${c.part}`:w.title, n=own?w.toc.slice(0,idx+1).filter(t=>t.part===c.part).length:bobN(w,idx);
   window.WDQuote.open({...q,author:w.author,title,retold:w.edition==='study',chap:{n,title:c.title},wBefore,prevWords,bleed:other.slice(0,2400)}); }
 function sentenceOf(span){ const t=span.closest('.lr-en'); if(!t) return ''; const all=t.textContent, w=span.textContent;
   const parts=all.split(/(?<=[.!?])\s+/); return parts.find(s=>s.includes(w))||''; }
@@ -782,7 +789,7 @@ function glossHTML(g){
   <ul class="lg2-l">${g.map((x,i)=>`<li><button class="lg2-w" data-gi="${i}"><b>${esc(gTerm(x.t))}</b><span>${esc(x.uz)}</span></button><button class="lg2-a" data-ga="${i}" aria-label="Takrorimga qo'shish">${I.plus}</button></li>`).join('')}</ul></section>`; }
 function wordSheet(word,item,sent){
   const w=S.work, term=item?gTerm(item.t):String(word).replace(/[’]/g,"'").trim();
-  const has=inSrs(term), src=w?`${esc(w.title)}${S.chIdx!=null?` · ${S.chIdx+1}-bob`:''}`:"Lug'at";
+  const has=inSrs(term), src=w?`${esc(w.title)}${S.chIdx!=null?` · ${esc(bobP(w,S.chIdx))}${bobN(w,S.chIdx)}-bob`:''}`:"Lug'at";
   const base=item&&String(item.t).trim()!==term?String(item.t).trim():'';
   sheet(`<div class="lw2" style="--bc:${esc(w?boardC(w):'#2A2620')}">
     <div class="lw2-card">
@@ -947,7 +954,7 @@ function quizMount(box,w,body,idx){
       $(c,'[data-sv]').onclick=()=>{ save(); if(ta.value.trim()) toast('Saqlandi'); st.res[st.i]=null; st.i++; finish(); };
       $(c,'[data-skip]').onclick=()=>{ save(); st.i++; finish(); };
       $(c,'[data-ai]').onclick=()=>{ const v=ta.value.trim(); if(!v){ toast('Avval bir-ikki gap yozing'); ta.focus(); return; } save();
-        askDrop(`Men «${w.title}» asarining ${idx+1}-bobi haqida ingliz tilida yozdim. Grammatika va so'z tanlovimni tekshirib, xatolarimni o'zbekcha tushuntirib bering, keyin to'g'rilangan variantini yozing:\n\n${v}`); }; }
+        askDrop(`Men «${w.title}» asarining ${bobP(w,idx)}${bobN(w,idx)}-bobi haqida ingliz tilida yozdim. Grammatika va so'z tanlovimni tekshirib, xatolarimni o'zbekcha tushuntirib bering, keyin to'g'rilangan variantini yozing:\n\n${v}`); }; }
   }
   function finish(){
     const sc=scored(), n=sc.length, s=st.items.reduce((a,x,i)=>a+(x.k!=='say'&&st.res[i]===true?1:0),0);
@@ -979,8 +986,8 @@ function sheet(html,bind){
 function closeSheet(){ const sh=S.sheet; if(!sh) return; S.sheet=null; sh.classList.remove('in'); setTimeout(()=>sh.remove(),220); }
 function tocSheet(w){
   const p=prog(w.id), done=new Set(p.done||[]);
-  sheet(`<h3 class="ls-h">${esc(w.title)}</h3><div class="ls-toc">${w.toc.map(c=>{ const lk=!c.free&&!isPro();
-    return `<button class="lw-ch${done.has(c.idx)?' done':''}${lk?' lk':''}${c.idx===S.chIdx?' cur':''}" data-ch="${c.idx}"><i class="lw-n">${done.has(c.idx)?I.check:c.idx+1}</i><span><b>${esc(c.title)}</b><small>${esc(c.title_uz)}</small></span>${lk?`<em class="lw-lk">${I.lock}</em>`:''}</button>`; }).join('')}</div>`,
+  sheet(`<h3 class="ls-h">${esc(w.title)}</h3><div class="ls-toc">${w.toc.map((c,i)=>{ const lk=!c.free&&!isPro();
+    return `${inPart(w,c)&&(!i||w.toc[i-1].part!==c.part)?`<h3 class="wk-part">${partName(c.part)}</h3>`:''}<button class="lw-ch${done.has(c.idx)?' done':''}${lk?' lk':''}${c.idx===S.chIdx?' cur':''}" data-ch="${c.idx}"><i class="lw-n">${done.has(c.idx)?I.check:bobN(w,c.idx)}</i><span><b>${esc(c.title)}</b><small>${esc(c.title_uz)}</small></span>${lk?`<em class="lw-lk">${I.lock}</em>`:''}</button>`; }).join('')}</div>`,
     sh=>$$(sh,'[data-ch]').forEach(b=>b.onclick=()=>{ closeSheet(); goChap(+b.dataset.ch); }));
 }
 const FONTS=[['serif','Kitob','Literata'],['garamond','Klassik','EB Garamond'],['merri','Gazeta','Merriweather'],['source','Zamonaviy','Source Serif 4'],['sans','Oddiy','Inter'],['atkinson',"Oson o'qish",'Atkinson Hyperlegible']];
@@ -1323,6 +1330,8 @@ function css(){
 .ls-x{position:absolute;right:10px;top:10px}
 .ls-h{font-size:18px;font-weight:700;margin:6px 0 14px}
 .ls-toc{display:flex;flex-direction:column}
+.ls-toc .wk-part{margin:16px 0 4px;color:var(--mut)}
+.ls-toc .wk-part::before,.ls-toc .wk-part::after{background:var(--line)}
 .ls-word{padding-top:6px}
 .ls-wh b{font-family:'Literata',Georgia,serif;font-size:30px;font-weight:600}
 .ls-wh small{margin-left:8px;color:var(--mut);font-size:14px}
