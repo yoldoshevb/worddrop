@@ -955,3 +955,4 @@ Egasining talablari: hammasi 100% LaTeX bo'lsin, joy keng va tartibli bo'lsin, i
 - Lug'at: `tools/mlwr_dict.py` → `python3 tools/mlwr_content.py && python3 tools/mlwr_words.py` → `ml-wr/dict.v1.json` (`pip install simplemma`). O'zgarsa yangi versiya nomi.
 - Lug'atda yo'q ibora va gaplar: ml-wr `wr_dict` (AI, wd_tg_kv `wrd:<hash>` umumiy kesh, kuniga 80 ta yangi, Writing tekshiruvi limitiga kirmaydi).
 - QA: `python3 scripts/qa/mlwords.py ph|dk|sm|ls|pc`.
+- mlwr.v11.js: «Barcha namunalar» qalqib chiqadigan oynadan oddiy sahifaga o'tdi (telefonning ichki brauzerida ro'yxat bo'sh chizilgan edi; kompyuterda takrorlanmadi).
