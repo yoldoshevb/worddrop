@@ -587,6 +587,8 @@ function goChap(i){ const w=S.work; if(!w||i<0||i>=w.toc.length) return;
 const WRX=/([A-Za-zÀ-ÖØ-öø-ÿ]+(?:['’][A-Za-z]+)*)/g;
 function glossKeys(g){ return g.map((x,i)=>({i,parts:String(x.t).replace(/\(.*?\)/g,'').trim().toLowerCase().split(/\s+/).filter(Boolean)})); }
 const near=(tok,base)=>tok===base||(tok.startsWith(base)&&tok.length-base.length<=3&&base.length>=3)||(base.endsWith('e')&&tok.startsWith(base.slice(0,-1))&&tok.length-base.length<=3);
+/* she'r: meta.verse_lines bo'lgan asarda "\n" li xatboshi qator-qator ko'rsatiladi; matn (textContent) o'zgarmaydi */
+function vLines(t,f){ return String(t).split('\n').map(l=>`<span class="lr-ln">${f(l)}</span>`).join('\n'); }
 function markup(text,keys){
   const toks=[]; let last=0; text.replace(WRX,(m,_,off)=>{ if(off>last) toks.push({s:text.slice(last,off)}); toks.push({w:m}); last=off+m.length; return m; });
   if(last<text.length) toks.push({s:text.slice(last)});
@@ -630,11 +632,12 @@ async function renderRead(id,idx){
     const b1=$(sc,'[data-pro]'); if(b1) b1.onclick=openPro; const b2=$(sc,'[data-retry]'); if(b2) b2.onclick=()=>renderRead(id,idx); return; }
   S.ch=body;
   const keys=glossKeys(body.gloss||[]);
+  const vsW=!!(w.meta&&w.meta.verse_lines);
   const prev=w.toc[idx-1], next=w.toc[idx+1];
   sc.innerHTML=`<article class="${artCls()}" style="--fs:${S.set.fs}px">
     <div class="lr-pane"><header class="lr-hd"><span>${c.part?partName(c.part)+' · ':''}${bobN(w,idx)}-bob</span><h1>${esc(c.title)}</h1><p>${esc(c.title_uz)} · ${mins(c.words)} daqiqa</p></header>
     ${w.edition==='study'&&idx===0?`<p class="lr-ed">O'quv nashri: asar mazmuni WordDrop qayta hikoyasida, asl matn emas.</p>`:''}
-    <div class="lr-body">${(body.paras||[]).map((pp,i)=>`<div class="lr-p${pp.uz?'':' need'}" data-i="${i}"><p class="lr-en" lang="en">${markup(pp.en||'',keys)}</p><p class="lr-uz">${pp.uz?esc(pp.uz):''}</p><button class="lr-pt" data-pt="${i}" aria-label="Tarjima">${I.tr}</button></div>`).join('')}</div></div>
+    <div class="lr-body">${(body.paras||[]).map((pp,i)=>{ const v=vsW&&String(pp.en||'').includes('\n'); return `<div class="lr-p${pp.uz?'':' need'}${v?' lr-vs':''}" data-i="${i}"><p class="lr-en" lang="en">${v?vLines(pp.en,l=>markup(l,keys)):markup(pp.en||'',keys)}</p><p class="lr-uz">${pp.uz?(v?vLines(pp.uz,esc):esc(pp.uz)):''}</p><button class="lr-pt" data-pt="${i}" aria-label="Tarjima">${I.tr}</button></div>`; }).join('')}</div></div>
     <p class="lr-hint">So'zni bosing — tarjimasi chiqadi. Jumlani belgilang — undan iqtibos rasmi yasaysiz.</p>
     ${body.recap_uz?`<section class="lr-box"><h2>Qisqacha</h2><p>${esc(body.recap_uz)}</p></section>`:''}
     ${(body.gloss||[]).length?glossHTML(body.gloss):''}
@@ -1287,6 +1290,9 @@ function css(){
 .lr-p{position:relative;margin:0 0 1.1em}
 .lr-en{margin:0;font-size:1em;hyphens:auto;-webkit-hyphens:auto}
 .lr-w{cursor:pointer;border-radius:3px}
+.lr-vs .lr-ln{display:block;padding-left:1.3em;text-indent:-1.3em}
+.lr-vs .lr-en{text-align:left;hyphens:manual;-webkit-hyphens:manual}
+.lr-vs .lr-uz .lr-ln{padding-left:1.1em;text-indent:-1.1em}
 .lr-en{-webkit-user-select:text;user-select:text}.lr-en::selection,.lr-en ::selection{background:rgba(122,162,255,.35)}
 .lr-qpill{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));z-index:30;transform:translate(-50%,24px);opacity:0;pointer-events:none;display:flex;align-items:center;gap:8px;border:0;border-radius:999px;padding:12px 20px;background:#111;color:#fff;font:600 15px/1 Inter,system-ui,sans-serif;box-shadow:0 10px 30px rgba(0,0,0,.3);transition:opacity .18s,transform .18s;cursor:pointer}
 .lr-qpill svg{width:18px;height:18px}.lr-qpill.in{opacity:1;transform:translate(-50%,0);pointer-events:auto}

@@ -27,7 +27,7 @@
   "blurb_uz": "Bibliya — yahudiylar va masihiylarning muqaddas kitobi, jahon adabiyoti va madaniyatiga eng ko'p ta'sir qilgan matnlardan biri. Kutubxonaga u bo'lak-bo'lak qo'shiladi; birinchi bo'lak — Ibtido kitobi: olamning yaratilishi, Odam va Havo, Qobil va Hobil, Nuh va to'fon, Bobil minorasi, so'ngra Ibrohim, Is'hoq, Yoqub va Yusuf haqidagi hikoyalar.",
   "why_uz": "Inglizcha adabiyot, san'at va kundalik nutqdagi juda ko'p ibora va timsollar («Qobil tamg'asi», «to'ng'ichlik huquqi», «yaxshilik va yomonlikni bilish daraxti») shu kitobdan kelgan. World English Bible — sodda, zamonaviy inglizchadagi tarjima (taxminan B2). Har xatboshi ostida o'zbekcha tarjima, har bobda so'z kartalari va savollar bor.",
   "author_uz": "Bibliya ko'p asrlar davomida turli mualliflar tomonidan yozilgan kitoblar to'plamidir. Ibtido — uning birinchi kitobi, an'anaga ko'ra Musoga nisbat beriladigan Tavrotning (Musoning besh kitobi) boshlanishi; asli qadimiy ibroniy tilida.",
-  "edition_uz": "Hozircha: Ibtido kitobining 50 bobi to'liq. Inglizcha matn — World English Bible (jamoat mulki), eBible.org USFX nashridan; izohlar va havolalar olib tashlangan, oyat raqamlari ko'rsatilmagan, oyatlar o'qishga qulay xatboshilarga guruhlangan, she'riy qatorlar « / » bilan ajratilgan. WEB'da Xudoning ismi «Yahweh» deb yozilgan; o'zbekchada «Egamiz». O'zbekcha tarjima rasmiy Bibliya Jamiyati tarjimasi emas, WordDrop'ning o'z tarjimasi. Bibliyaning keyingi qismlari alohida jildlar bo'lib chiqadi; II jild — To'rt Injil.",
+  "edition_uz": "Hozircha: Ibtido kitobining 50 bobi to'liq. Inglizcha matn — World English Bible (jamoat mulki), eBible.org USFX nashridan; izohlar va havolalar olib tashlangan, oyat raqamlari ko'rsatilmagan, oyatlar o'qishga qulay xatboshilarga guruhlangan, she'rlar qator-qator berilgan. WEB'da Xudoning ismi «Yahweh» deb yozilgan; o'zbekchada «Egamiz». O'zbekcha tarjima rasmiy Bibliya Jamiyati tarjimasi emas, WordDrop'ning o'z tarjimasi. Bibliyaning keyingi qismlari alohida jildlar bo'lib chiqadi; II jild — To'rt Injil.",
   "progress_uz": "Ibtido: 50 bobning barchasi inglizcha va o'zbekcha tayyor. Davomi: II jild, To'rt Injil.",
   "source_uz": "World English Bible (eBible.org, jamoat mulki).",
   "warn_uz": "Ibtido kitobida og'ir sahifalar bor: 19-bobda Sado'm voqealari va Lutning qizlari, 22-bobda Ibrohimdan o'g'lini qurbon qilish talab etilishi, 34-bobda Dinaga qilingan zo'ravonlik, 38-bobda Yahudo va Tamar hikoyasi. Matn aslidagidek, bo'rttirilmay tarjima qilingan.",
@@ -86,7 +86,8 @@
     "t": "Dreams",
     "uz": "Tushlar: Yoqubning narvon haqidagi tushi, Yusufning tushlari va ularning ta'biri."
    }
-  ]
+  ],
+  "verse_lines": true
  },
  "chapters": [
   {
@@ -363,24 +364,24 @@
      "uz": "Egamiz Xudo ayolga dedi: «Bu nima qilganing?» Ayol dedi: «Ilon meni aldadi, men ham yedim». Egamiz Xudo ilonga dedi:"
     },
     {
-     "en": "“Because you have done this, / you are cursed above all livestock, / and above every animal of the field. / You shall go on your belly / and you shall eat dust all the days of your life. / I will put hostility between you and the woman, / and between your offspring and her offspring. / He will bruise your head, / and you will bruise his heel.”",
-     "uz": "«Buni qilganing uchun / barcha chorva mollari orasida / va barcha dala hayvonlari orasida sen la'natlangansan. / Qorning bilan sudralib yurasan / va umring bo'yi tuproq yeysan. / Sen bilan ayol o'rtasiga, / sening nasling bilan uning nasli o'rtasiga adovat solaman. / U sening boshingni yanchadi, / sen esa uning tovonini chaqasan»."
+     "en": "“Because you have done this,\nyou are cursed above all livestock,\nand above every animal of the field.\nYou shall go on your belly\nand you shall eat dust all the days of your life.\nI will put hostility between you and the woman,\nand between your offspring and her offspring.\nHe will bruise your head,\nand you will bruise his heel.”",
+     "uz": "«Buni qilganing uchun\nbarcha chorva mollari orasida\nva barcha dala hayvonlari orasida sen la'natlangansan.\nQorning bilan sudralib yurasan\nva umring bo'yi tuproq yeysan.\nSen bilan ayol o'rtasiga,\nsening nasling bilan uning nasli o'rtasiga adovat solaman.\nU sening boshingni yanchadi,\nsen esa uning tovonini chaqasan»."
     },
     {
      "en": "To the woman he said,",
      "uz": "Ayolga esa U dedi:"
     },
     {
-     "en": "“I will greatly multiply your pain in childbirth. / In pain you will bear children. / Your desire will be for your husband, / and he will rule over you.”",
-     "uz": "«Tug'ish chog'idagi azobingni juda ko'paytiraman. / Farzandlarni azob bilan tug'asan. / Ishtiyoqing eringga bo'ladi, / u esa senga hukmronlik qiladi»."
+     "en": "“I will greatly multiply your pain in childbirth.\nIn pain you will bear children.\nYour desire will be for your husband,\nand he will rule over you.”",
+     "uz": "«Tug'ish chog'idagi azobingni juda ko'paytiraman.\nFarzandlarni azob bilan tug'asan.\nIshtiyoqing eringga bo'ladi,\nu esa senga hukmronlik qiladi»."
     },
     {
      "en": "To Adam he said,",
      "uz": "Odamga esa U dedi:"
     },
     {
-     "en": "“Because you have listened to your wife’s voice, / and ate from the tree, / about which I commanded you, saying, ‘You shall not eat of it,’ / the ground is cursed for your sake. / You will eat from it with much labor all the days of your life. / It will yield thorns and thistles to you; / and you will eat the herb of the field. / By the sweat of your face will you eat bread until you return to the ground, / for out of it you were taken. / For you are dust, / and to dust you shall return.”",
-     "uz": "«Xotiningning so'ziga quloq solganing / va Men senga „Undan yema“ deb amr qilgan / daraxtdan yeganing uchun / sen sababli yer la'natlangandir. / Umring bo'yi undan og'ir mehnat bilan yeysan. / U senga tikan va qo'ng'irtikan o'stiradi; / sen esa dala o'tlarini yeysan. / Tuproqqa qaytgunningcha / peshona tering bilan non yeysan, / chunki sen undan olingansan. / Sen tuproqsan / va tuproqqa qaytasan»."
+     "en": "“Because you have listened to your wife’s voice,\nand ate from the tree,\nabout which I commanded you, saying, ‘You shall not eat of it,’\nthe ground is cursed for your sake.\nYou will eat from it with much labor all the days of your life.\nIt will yield thorns and thistles to you;\nand you will eat the herb of the field.\nBy the sweat of your face will you eat bread until you return to the ground,\nfor out of it you were taken.\nFor you are dust,\nand to dust you shall return.”",
+     "uz": "«Xotiningning so'ziga quloq solganing\nva Men senga „Undan yema“ deb amr qilgan\ndaraxtdan yeganing uchun\nsen sababli yer la'natlangandir.\nUmring bo'yi undan og'ir mehnat bilan yeysan.\nU senga tikan va qo'ng'irtikan o'stiradi;\nsen esa dala o'tlarini yeysan.\nTuproqqa qaytgunningcha\npeshona tering bilan non yeysan,\nchunki sen undan olingansan.\nSen tuproqsan\nva tuproqqa qaytasan»."
     },
     {
      "en": "The man called his wife Eve because she would be the mother of all the living. Yahweh God made coats of animal skins for Adam and for his wife, and clothed them.",
@@ -415,22 +416,22 @@
     {
      "t": "hostility",
      "uz": "adovat, dushmanlik",
-     "ex": "…you shall eat dust all the days of your life. / I will put hostility between you and the woman, / and between your offspring and her…"
+     "ex": "…you shall eat dust all the days of your life. I will put hostility between you and the woman, and between your offspring and her…"
     },
     {
      "t": "bruise",
      "uz": "yanchmoq, jarohatlamoq",
-     "ex": "…/ and between your offspring and her offspring. / He will bruise your head, / and you will bruise his heel.”"
+     "ex": "…/ and between your offspring and her offspring. He will bruise your head, and you will bruise his heel.”"
     },
     {
      "t": "thorns and thistles",
      "uz": "tikan va qo'ng'irtikanlar",
-     "ex": "…with much labor all the days of your life. / It will yield thorns and thistles to you; / and you will eat the herb of the field. / By the…"
+     "ex": "…with much labor all the days of your life. It will yield thorns and thistles to you; and you will eat the herb of the field. By the…"
     },
     {
      "t": "by the sweat of your face",
      "uz": "peshona tering bilan, og'ir mehnat bilan",
-     "ex": "…to you; / and you will eat the herb of the field. / By the sweat of your face will you eat bread until you return to the ground, /…"
+     "ex": "…to you; and you will eat the herb of the field. By the sweat of your face will you eat bread until you return to the ground, /…"
     }
    ],
    "quiz": [
@@ -505,8 +506,8 @@
      "uz": "Uning ukasining ismi Yubol edi; u arfa va nay chaladiganlarning hammasining otasi bo'ldi. Zillo ham Tubal-Qobilni tug'di; u misdan va temirdan har xil kesuvchi asboblar yasaydigan temirchi edi. Tubal-Qobilning singlisi Na'mo edi. Lamex xotinlariga dedi:"
     },
     {
-     "en": "“Adah and Zillah, hear my voice. / You wives of Lamech, listen to my speech, / for I have slain a man for wounding me, / a young man for bruising me. / If Cain will be avenged seven times, / truly Lamech seventy-seven times.”",
-     "uz": "«Odo va Zillo, ovozimni eshitinglar. / Ey Lamexning xotinlari, so'zimga quloq solinglar: / meni yaralagani uchun bir odamni, / meni urib jarohatlagani uchun bir yigitni o'ldirdim. / Agar Qobil uchun yetti barobar qasos olinsa, / Lamex uchun albatta yetmish yetti barobar olinadi»."
+     "en": "“Adah and Zillah, hear my voice.\nYou wives of Lamech, listen to my speech,\nfor I have slain a man for wounding me,\na young man for bruising me.\nIf Cain will be avenged seven times,\ntruly Lamech seventy-seven times.”",
+     "uz": "«Odo va Zillo, ovozimni eshitinglar.\nEy Lamexning xotinlari, so'zimga quloq solinglar:\nmeni yaralagani uchun bir odamni,\nmeni urib jarohatlagani uchun bir yigitni o'ldirdim.\nAgar Qobil uchun yetti barobar qasos olinsa,\nLamex uchun albatta yetmish yetti barobar olinadi»."
     },
     {
      "en": "Adam knew his wife again. She gave birth to a son, and named him Seth, saying, “for God has given me another child instead of Abel, for Cain killed him.” A son was also born to Seth, and he named him Enosh. At that time men began to call on Yahweh’s name.",
@@ -1087,16 +1088,16 @@
      "uz": "U dedi:"
     },
     {
-     "en": "“Canaan is cursed. / He will be a servant of servants to his brothers.”",
-     "uz": "«Kan'on la'natlansin! / U aka-ukalariga qullarning quli bo'ladi.»"
+     "en": "“Canaan is cursed.\nHe will be a servant of servants to his brothers.”",
+     "uz": "«Kan'on la'natlansin!\nU aka-ukalariga qullarning quli bo'ladi.»"
     },
     {
      "en": "He said,",
      "uz": "U yana dedi:"
     },
     {
-     "en": "“Blessed be Yahweh, the God of Shem. / Let Canaan be his servant. / May God enlarge Japheth. / Let him dwell in the tents of Shem. / Let Canaan be his servant.”",
-     "uz": "«Somning Xudosi Egamizga hamdu sanolar bo'lsin! / Kan'on unga qul bo'lsin. / Xudo Yafasni kengaytirsin. / U Somning chodirlarida yashasin. / Kan'on unga qul bo'lsin.»"
+     "en": "“Blessed be Yahweh, the God of Shem.\nLet Canaan be his servant.\nMay God enlarge Japheth.\nLet him dwell in the tents of Shem.\nLet Canaan be his servant.”",
+     "uz": "«Somning Xudosi Egamizga hamdu sanolar bo'lsin!\nKan'on unga qul bo'lsin.\nXudo Yafasni kengaytirsin.\nU Somning chodirlarida yashasin.\nKan'on unga qul bo'lsin.»"
     },
     {
      "en": "Noah lived three hundred fifty years after the flood. All the days of Noah were nine hundred fifty years, and then he died.",
@@ -3079,8 +3080,8 @@
      "uz": "Egamiz unga dedi:"
     },
     {
-     "en": "“Two nations are in your womb. / Two peoples will be separated from your body. / The one people will be stronger than the other people. / The elder will serve the younger.”",
-     "uz": "«Qorningda ikki millat bor. / Tanangdan ikki xalq ajralib chiqadi. / Bir xalq ikkinchi xalqdan kuchliroq bo'ladi. / Kattasi kichigiga xizmat qiladi»."
+     "en": "“Two nations are in your womb.\nTwo peoples will be separated from your body.\nThe one people will be stronger than the other people.\nThe elder will serve the younger.”",
+     "uz": "«Qorningda ikki millat bor.\nTanangdan ikki xalq ajralib chiqadi.\nBir xalq ikkinchi xalqdan kuchliroq bo'ladi.\nKattasi kichigiga xizmat qiladi»."
     },
     {
      "en": "When her days to be delivered were fulfilled, behold, there were twins in her womb. The first came out red all over, like a hairy garment. They named him Esau. After that, his brother came out, and his hand had hold on Esau’s heel. He was named Jacob. Isaac was sixty years old when she bore them.",
@@ -3359,8 +3360,8 @@
      "uz": "U taomni unga yaqin keltirdi va Is'hoq yedi. Unga sharob olib keldi, u ichdi. Otasi Is'hoq unga: «Endi yaqin kelib, meni o'p, o'g'lim», — dedi. U yaqin kelib, uni o'pdi. Is'hoq uning kiyimlarining hidini hidladi va unga oq fotiha berib, dedi:"
     },
     {
-     "en": "“Behold, the smell of my son / is as the smell of a field which Yahweh has blessed. / God give you of the dew of the sky, / of the fatness of the earth, / and plenty of grain and new wine. / Let peoples serve you, / and nations bow down to you. / Be lord over your brothers. / Let your mother’s sons bow down to you. / Cursed be everyone who curses you. / Blessed be everyone who blesses you.”",
-     "uz": "«Mana, o'g'limning hidi / Egamiz baraka bergan dalaning hidi kabidir. / Xudo senga osmonning shabnamidan, / yerning hosildorligidan, / mo'l-ko'l g'alla va yangi sharob bersin. / Xalqlar senga xizmat qilsin, / millatlar senga ta'zim qilsin. / Aka-ukalaringga xo'jayin bo'l. / Onangning o'g'illari senga ta'zim qilsin. / Senga la'nat aytganlarning hammasi la'natlansin. / Senga duo qilganlarning hammasi baraka topsin»."
+     "en": "“Behold, the smell of my son\nis as the smell of a field which Yahweh has blessed.\nGod give you of the dew of the sky,\nof the fatness of the earth,\nand plenty of grain and new wine.\nLet peoples serve you,\nand nations bow down to you.\nBe lord over your brothers.\nLet your mother’s sons bow down to you.\nCursed be everyone who curses you.\nBlessed be everyone who blesses you.”",
+     "uz": "«Mana, o'g'limning hidi\nEgamiz baraka bergan dalaning hidi kabidir.\nXudo senga osmonning shabnamidan,\nyerning hosildorligidan,\nmo'l-ko'l g'alla va yangi sharob bersin.\nXalqlar senga xizmat qilsin,\nmillatlar senga ta'zim qilsin.\nAka-ukalaringga xo'jayin bo'l.\nOnangning o'g'illari senga ta'zim qilsin.\nSenga la'nat aytganlarning hammasi la'natlansin.\nSenga duo qilganlarning hammasi baraka topsin»."
     },
     {
      "en": "As soon as Isaac had finished blessing Jacob, and Jacob had just gone out from the presence of Isaac his father, Esau his brother came in from his hunting. He also made savory food, and brought it to his father. He said to his father, “Let my father arise, and eat of his son’s venison, that your soul may bless me.”",
@@ -3391,8 +3392,8 @@
      "uz": "Otasi Is'hoq unga javob berdi:"
     },
     {
-     "en": "“Behold, of the fatness of the earth will be your dwelling, / and of the dew of the sky from above. / By your sword will you live, and you will serve your brother. / It will happen, when you will break loose, / that you shall shake his yoke from off your neck.”",
-     "uz": "«Mana, sening maskaning yerning hosildorligidan / va yuqoridan, osmonning shabnamidan bo'ladi. / Qiliching bilan kun ko'rasan va ukangga xizmat qilasan. / Ammo bir kun kelib, sen ozodlikka intilganingda, / uning bo'yinturug'ini bo'yningdan uloqtirib tashlaysan»."
+     "en": "“Behold, of the fatness of the earth will be your dwelling,\nand of the dew of the sky from above.\nBy your sword will you live, and you will serve your brother.\nIt will happen, when you will break loose,\nthat you shall shake his yoke from off your neck.”",
+     "uz": "«Mana, sening maskaning yerning hosildorligidan\nva yuqoridan, osmonning shabnamidan bo'ladi.\nQiliching bilan kun ko'rasan va ukangga xizmat qilasan.\nAmmo bir kun kelib, sen ozodlikka intilganingda,\nuning bo'yinturug'ini bo'yningdan uloqtirib tashlaysan»."
     },
     {
      "en": "Esau hated Jacob because of the blessing with which his father blessed him. Esau said in his heart, “The days of mourning for my father are at hand. Then I will kill my brother Jacob.”",
@@ -3441,7 +3442,7 @@
     {
      "t": "yoke",
      "uz": "bo'yinturuq; qaramlik, zulm",
-     "ex": "…when you will break loose, / that you shall shake his yoke from off your neck.”"
+     "ex": "…when you will break loose, that you shall shake his yoke from off your neck.”"
     },
     {
      "t": "bereaved",
@@ -6235,28 +6236,28 @@
      "uz": "Yoqub o'g'illarini chaqirib, dedi: «Yig'ilinglar, kelajak kunlarda boshingizga nimalar tushishini sizlarga aytib beray."
     },
     {
-     "en": "Assemble yourselves, and hear, you sons of Jacob. / Listen to Israel, your father. / “Reuben, you are my firstborn, my might, and the beginning of my strength; / excelling in dignity, and excelling in power. / Boiling over like water, you shall not excel; / because you went up to your father’s bed, / then defiled it. He went up to my couch. / “Simeon and Levi are brothers. / Their swords are weapons of violence. / My soul, don’t come into their council. / My glory, don’t be united to their assembly; / for in their anger they killed men. / In their self-will they hamstrung cattle.",
-     "uz": "Yig'ilinglar va eshitinglar, ey Yoqubning o'g'illari! / Otangiz Isroilga quloq solinglar! / Ruben, sen mening to'ng'ichimsan, qudratim va kuchimning ilk mevasisan; / sha'nda ustun, qudratda ustunsan. / Suvday toshqinsan, sen ustun bo'lmaysan, / chunki otangning to'shagiga chiqding, / uni bulg'ading. U mening to'shagimga chiqdi. / Shimo'n bilan Levi aka-ukadir. / Ularning qilichlari zo'ravonlik qurolidir. / Ey jonim, ularning kengashiga kirma! / Ey sha'nim, ularning yig'iniga qo'shilma! / Chunki ular g'azab ustida odamlarni o'ldirdilar. / O'z xohishlari bilan ho'kizlarning payini qirqdilar."
+     "en": "Assemble yourselves, and hear, you sons of Jacob.\nListen to Israel, your father.\n“Reuben, you are my firstborn, my might, and the beginning of my strength;\nexcelling in dignity, and excelling in power.\nBoiling over like water, you shall not excel;\nbecause you went up to your father’s bed,\nthen defiled it. He went up to my couch.\n“Simeon and Levi are brothers.\nTheir swords are weapons of violence.\nMy soul, don’t come into their council.\nMy glory, don’t be united to their assembly;\nfor in their anger they killed men.\nIn their self-will they hamstrung cattle.",
+     "uz": "Yig'ilinglar va eshitinglar, ey Yoqubning o'g'illari!\nOtangiz Isroilga quloq solinglar!\nRuben, sen mening to'ng'ichimsan, qudratim va kuchimning ilk mevasisan;\nsha'nda ustun, qudratda ustunsan.\nSuvday toshqinsan, sen ustun bo'lmaysan,\nchunki otangning to'shagiga chiqding,\nuni bulg'ading. U mening to'shagimga chiqdi.\nShimo'n bilan Levi aka-ukadir.\nUlarning qilichlari zo'ravonlik qurolidir.\nEy jonim, ularning kengashiga kirma!\nEy sha'nim, ularning yig'iniga qo'shilma!\nChunki ular g'azab ustida odamlarni o'ldirdilar.\nO'z xohishlari bilan ho'kizlarning payini qirqdilar."
     },
     {
-     "en": "Cursed be their anger, for it was fierce; / and their wrath, for it was cruel. / I will divide them in Jacob, / and scatter them in Israel. / “Judah, your brothers will praise you. / Your hand will be on the neck of your enemies. / Your father’s sons will bow down before you. / Judah is a lion’s cub. / From the prey, my son, you have gone up. / He stooped down, he crouched as a lion, / as a lioness. / Who will rouse him up? / The scepter will not depart from Judah, / nor the ruler’s staff from between his feet, / until he comes to whom it belongs. / To him will the obedience of the peoples be.",
-     "uz": "Ularning g'azabiga la'nat bo'lsin, chunki u shiddatli edi; / ularning qahriga la'nat, chunki u shafqatsiz edi. / Men ularni Yoqub ichida bo'lib tashlayman, / Isroil ichida tarqatib yuboraman. / Yahudo, akalaring seni maqtaydilar. / Qo'ling dushmanlaringning bo'ynida bo'ladi. / Otangning o'g'illari oldingda ta'zim qiladilar. / Yahudo — sher bolasi. / O'g'lim, sen o'ljadan qaytib chiqding. / U sherday egildi, cho'kkaladi, / urg'ochi sherday. / Kim uni uyg'otishga jur'at etadi? / Hukmdorlik tayog'i Yahudodan ketmaydi, / hokimlik asosi uning oyoqlari orasidan ketmaydi, / to unga haqli bo'lgan zot kelguncha. / Xalqlar unga itoat etadilar."
+     "en": "Cursed be their anger, for it was fierce;\nand their wrath, for it was cruel.\nI will divide them in Jacob,\nand scatter them in Israel.\n“Judah, your brothers will praise you.\nYour hand will be on the neck of your enemies.\nYour father’s sons will bow down before you.\nJudah is a lion’s cub.\nFrom the prey, my son, you have gone up.\nHe stooped down, he crouched as a lion,\nas a lioness.\nWho will rouse him up?\nThe scepter will not depart from Judah,\nnor the ruler’s staff from between his feet,\nuntil he comes to whom it belongs.\nTo him will the obedience of the peoples be.",
+     "uz": "Ularning g'azabiga la'nat bo'lsin, chunki u shiddatli edi;\nularning qahriga la'nat, chunki u shafqatsiz edi.\nMen ularni Yoqub ichida bo'lib tashlayman,\nIsroil ichida tarqatib yuboraman.\nYahudo, akalaring seni maqtaydilar.\nQo'ling dushmanlaringning bo'ynida bo'ladi.\nOtangning o'g'illari oldingda ta'zim qiladilar.\nYahudo — sher bolasi.\nO'g'lim, sen o'ljadan qaytib chiqding.\nU sherday egildi, cho'kkaladi,\nurg'ochi sherday.\nKim uni uyg'otishga jur'at etadi?\nHukmdorlik tayog'i Yahudodan ketmaydi,\nhokimlik asosi uning oyoqlari orasidan ketmaydi,\nto unga haqli bo'lgan zot kelguncha.\nXalqlar unga itoat etadilar."
     },
     {
-     "en": "Binding his foal to the vine, / his donkey’s colt to the choice vine; / he has washed his garments in wine, / his robes in the blood of grapes. / His eyes will be red with wine, / his teeth white with milk. / “Zebulun will dwell at the haven of the sea. / He will be for a haven of ships. / His border will be on Sidon. / “Issachar is a strong donkey, / lying down between the saddlebags. / He saw a resting place, that it was good, / the land, that it was pleasant. / He bows his shoulder to the burden, / and becomes a servant doing forced labor.",
-     "uz": "U toyini tokka bog'laydi, / eshagining qulunini sara tokka bog'laydi; / kiyimlarini sharobda yuvgan, / to'nlarini uzum qonida yuvgan. / Ko'zlari sharobdan qizargan, / tishlari sutdan oppoq bo'ladi. / Zabulun dengiz bo'yidagi bandargohda yashaydi. / U kemalar uchun bandargoh bo'ladi. / Uning chegarasi Sidongacha boradi. / Issaxar — baquvvat eshak, / ikki xurjun orasida yotadi. / U dam olish joyini ko'rdi — u yaxshi ekan, / yurtni ko'rdi — u yoqimli ekan. / U yuk ko'tarish uchun yelkasini egadi / va majburiy mehnat qiluvchi qulga aylanadi."
+     "en": "Binding his foal to the vine,\nhis donkey’s colt to the choice vine;\nhe has washed his garments in wine,\nhis robes in the blood of grapes.\nHis eyes will be red with wine,\nhis teeth white with milk.\n“Zebulun will dwell at the haven of the sea.\nHe will be for a haven of ships.\nHis border will be on Sidon.\n“Issachar is a strong donkey,\nlying down between the saddlebags.\nHe saw a resting place, that it was good,\nthe land, that it was pleasant.\nHe bows his shoulder to the burden,\nand becomes a servant doing forced labor.",
+     "uz": "U toyini tokka bog'laydi,\neshagining qulunini sara tokka bog'laydi;\nkiyimlarini sharobda yuvgan,\nto'nlarini uzum qonida yuvgan.\nKo'zlari sharobdan qizargan,\ntishlari sutdan oppoq bo'ladi.\nZabulun dengiz bo'yidagi bandargohda yashaydi.\nU kemalar uchun bandargoh bo'ladi.\nUning chegarasi Sidongacha boradi.\nIssaxar — baquvvat eshak,\nikki xurjun orasida yotadi.\nU dam olish joyini ko'rdi — u yaxshi ekan,\nyurtni ko'rdi — u yoqimli ekan.\nU yuk ko'tarish uchun yelkasini egadi\nva majburiy mehnat qiluvchi qulga aylanadi."
     },
     {
-     "en": "“Dan will judge his people, / as one of the tribes of Israel. / Dan will be a serpent on the trail, / an adder in the path, / That bites the horse’s heels, / so that his rider falls backward. / I have waited for your salvation, Yahweh. / “A troop will press on Gad, / but he will press on their heel. / “Asher’s food will be rich. / He will produce royal dainties. / “Naphtali is a doe set free, / who bears beautiful fawns. / “Joseph is a fruitful vine, / a fruitful vine by a spring. / His branches run over the wall.",
-     "uz": "Dan o'z xalqini hukm qiladi, / Isroil qabilalaridan biri sifatida. / Dan yo'l ustidagi ilon, / so'qmoqdagi zaharli ilon bo'ladi; / u otning tovonini chaqadi, / chavandozi orqasiga yiqiladi. / Ey Egam, Sendan najot kutib keldim! / Gadga bir to'da hujum qiladi, / lekin u ularning tovonidan quvadi. / Ashirning noni to'kin bo'ladi. / U shohona noz-ne'matlar yetishtiradi. / Naftali — erkin qo'yib yuborilgan ohu, / chiroyli bolalar tug'adi. / Yusuf — mevali tok, / buloq bo'yidagi mevali tok. / Uning novdalari devordan oshib o'tadi."
+     "en": "“Dan will judge his people,\nas one of the tribes of Israel.\nDan will be a serpent on the trail,\nan adder in the path,\nThat bites the horse’s heels,\nso that his rider falls backward.\nI have waited for your salvation, Yahweh.\n“A troop will press on Gad,\nbut he will press on their heel.\n“Asher’s food will be rich.\nHe will produce royal dainties.\n“Naphtali is a doe set free,\nwho bears beautiful fawns.\n“Joseph is a fruitful vine,\na fruitful vine by a spring.\nHis branches run over the wall.",
+     "uz": "Dan o'z xalqini hukm qiladi,\nIsroil qabilalaridan biri sifatida.\nDan yo'l ustidagi ilon,\nso'qmoqdagi zaharli ilon bo'ladi;\nu otning tovonini chaqadi,\nchavandozi orqasiga yiqiladi.\nEy Egam, Sendan najot kutib keldim!\nGadga bir to'da hujum qiladi,\nlekin u ularning tovonidan quvadi.\nAshirning noni to'kin bo'ladi.\nU shohona noz-ne'matlar yetishtiradi.\nNaftali — erkin qo'yib yuborilgan ohu,\nchiroyli bolalar tug'adi.\nYusuf — mevali tok,\nbuloq bo'yidagi mevali tok.\nUning novdalari devordan oshib o'tadi."
     },
     {
-     "en": "The archers have severely grieved him, / shot at him, and persecuted him: / But his bow remained strong. / The arms of his hands were made strong, / by the hands of the Mighty One of Jacob, / (from there is the shepherd, the stone of Israel), / even by the God of your father, who will help you; / by the Almighty, who will bless you, / with blessings of heaven above, / blessings of the deep that lies below, / blessings of the breasts, and of the womb. / The blessings of your father have prevailed above the blessings of your ancestors, / above the boundaries of the ancient hills. / They will be on the head of Joseph, / on the crown of the head of him who is separated from his brothers.",
-     "uz": "Kamonchilar uni qattiq ozorladilar, / unga o'q otib, uni ta'qib qildilar. / Ammo uning kamoni mustahkam qoldi. / Qo'llarining bilaklari kuchli bo'ldi, / Yoqubning Qudratli Xudosining qo'llari tufayli, / (o'sha yerdan Isroilning Cho'poni, Toshi chiqadi), / senga yordam beradigan otangning Xudosi tufayli, / senga baraka beradigan Qodir Xudo tufayli. / U senga yuqoridagi osmon barakalarini, / pastda yotgan tubsizlik barakalarini, / ko'krak va bachadon barakalarini beradi. / Otangning barakalari ota-bobolaringning barakalaridan ustun keldi, / qadimiy tepaliklarning chegaralaridan ham oshib ketdi. / Ular Yusufning boshiga qo'nadi, / akalaridan ajratilgan zotning boshi tepasiga qo'nadi."
+     "en": "The archers have severely grieved him,\nshot at him, and persecuted him:\nBut his bow remained strong.\nThe arms of his hands were made strong,\nby the hands of the Mighty One of Jacob,\n(from there is the shepherd, the stone of Israel),\neven by the God of your father, who will help you;\nby the Almighty, who will bless you,\nwith blessings of heaven above,\nblessings of the deep that lies below,\nblessings of the breasts, and of the womb.\nThe blessings of your father have prevailed above the blessings of your ancestors,\nabove the boundaries of the ancient hills.\nThey will be on the head of Joseph,\non the crown of the head of him who is separated from his brothers.",
+     "uz": "Kamonchilar uni qattiq ozorladilar,\nunga o'q otib, uni ta'qib qildilar.\nAmmo uning kamoni mustahkam qoldi.\nQo'llarining bilaklari kuchli bo'ldi,\nYoqubning Qudratli Xudosining qo'llari tufayli,\n(o'sha yerdan Isroilning Cho'poni, Toshi chiqadi),\nsenga yordam beradigan otangning Xudosi tufayli,\nsenga baraka beradigan Qodir Xudo tufayli.\nU senga yuqoridagi osmon barakalarini,\npastda yotgan tubsizlik barakalarini,\nko'krak va bachadon barakalarini beradi.\nOtangning barakalari ota-bobolaringning barakalaridan ustun keldi,\nqadimiy tepaliklarning chegaralaridan ham oshib ketdi.\nUlar Yusufning boshiga qo'nadi,\nakalaridan ajratilgan zotning boshi tepasiga qo'nadi."
     },
     {
-     "en": "“Benjamin is a ravenous wolf. / In the morning he will devour the prey. / At evening he will divide the plunder.”",
-     "uz": "Benyamin — yirtqich bo'ri. / Ertalab u o'ljani yeb bitiradi. / Kechqurun esa o'ljani bo'lib oladi.»"
+     "en": "“Benjamin is a ravenous wolf.\nIn the morning he will devour the prey.\nAt evening he will divide the plunder.”",
+     "uz": "Benyamin — yirtqich bo'ri.\nErtalab u o'ljani yeb bitiradi.\nKechqurun esa o'ljani bo'lib oladi.»"
     },
     {
      "en": "All these are the twelve tribes of Israel, and this is what their father spoke to them and blessed them. He blessed everyone according to his blessing. He instructed them, and said to them, “I am to be gathered to my people. Bury me with my fathers in the cave that is in the field of Ephron the Hittite, in the cave that is in the field of Machpelah, which is before Mamre, in the land of Canaan, which Abraham bought with the field from Ephron the Hittite as a burial place.",
@@ -6271,37 +6272,37 @@
     {
      "t": "excelling in dignity",
      "uz": "sha'nda ustun",
-     "ex": "…firstborn, my might, and the beginning of my strength; / excelling in dignity, and excelling in power. / Boiling over like water, you…"
+     "ex": "…firstborn, my might, and the beginning of my strength; excelling in dignity, and excelling in power. Boiling over like water, you…"
     },
     {
      "t": "defiled",
      "uz": "bulg'adi, harom qildi",
-     "ex": "…excel; / because you went up to your father’s bed, / then defiled it. He went up to my couch. / “Simeon and Levi are brothers. / Their…"
+     "ex": "…excel; because you went up to your father’s bed, then defiled it. He went up to my couch. “Simeon and Levi are brothers. Their…"
     },
     {
      "t": "violence",
      "uz": "zo'ravonlik",
-     "ex": "…and Levi are brothers. / Their swords are weapons of violence. / My soul, don’t come into their council. / My glory, don’t be united…"
+     "ex": "…and Levi are brothers. Their swords are weapons of violence. My soul, don’t come into their council. My glory, don’t be united…"
     },
     {
      "t": "scepter",
      "uz": "hukmdorlik tayog'i, shoh asosi",
-     "ex": "…as a lion, / as a lioness. / Who will rouse him up? / The scepter will not depart from Judah, / nor the ruler’s staff from between his…"
+     "ex": "…as a lion, as a lioness. Who will rouse him up? The scepter will not depart from Judah, nor the ruler’s staff from between his…"
     },
     {
      "t": "haven",
      "uz": "bandargoh, panoh joy",
-     "ex": "…/ his teeth white with milk. / “Zebulun will dwell at the haven of the sea. / He will be for a haven of ships. / His border will be on…"
+     "ex": "…/ his teeth white with milk. “Zebulun will dwell at the haven of the sea. He will be for a haven of ships. His border will be on…"
     },
     {
      "t": "forced labor",
      "uz": "majburiy mehnat",
-     "ex": "…his shoulder to the burden, / and becomes a servant doing forced labor."
+     "ex": "…his shoulder to the burden, and becomes a servant doing forced labor."
     },
     {
      "t": "ravenous",
      "uz": "och, yirtqich, ochko'z",
-     "ex": "“Benjamin is a ravenous wolf. / In the morning he will devour the prey. / At evening he will divide the plunder.”"
+     "ex": "“Benjamin is a ravenous wolf. In the morning he will devour the prey. At evening he will divide the plunder.”"
     },
     {
      "t": "yielded up the spirit",

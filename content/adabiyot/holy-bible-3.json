@@ -28,7 +28,7 @@
   "blurb_uz": "Tavrotning Ibtidodan keyingi to'rt kitobi: Chiqish, Levilar, Sonlar va Qonunlar. Ular Isroil xalqining Misrdagi qullikdan chiqishi, Sinay tog'ida berilgan amrlar, sahrodagi qirq yil va Musoning va'da qilingan yurt ostonasida aytgan so'nggi nutqlari haqida hikoya qiladi.",
   "why_uz": "«O'n amr», «sut va asal oqib yotgan yurt», «ko'zga ko'z, tishga tish», «oltin buzoq», «inson faqat non bilan yashamaydi» kabi iboralar ingliz tili va adabiyotiga shu kitoblardan o'tgan. World English Bible sodda, zamonaviy inglizchada yozilgan (taxminan B2). Chiqish va Sonlarda voqea ko'p, Levilar va Qonunlarda esa qonun, marosim va nutq tili ustun. Har xatboshi ostida o'zbekcha tarjima, har bobda so'z kartalari va savollar bor.",
   "author_uz": "Qadimiy an'ana bu kitoblarni Musoga nisbat beradi. Ko'pchilik tadqiqotchilar esa ularni bir necha asr davomida turli manbalardan jamlangan deb hisoblaydi. Asli qadimiy ibroniy tilida yozilgan.",
-  "edition_uz": "To'rt kitobning 137 bobi to'liq: Chiqish 40, Levilar 27, Sonlar 36, Qonunlar 34. Boblar har kitob ichida alohida sanaladi. Inglizcha matn World English Bible'dan olingan (jamoat mulki, eBible.org USFX nashri); izohlar va havolalar olib tashlangan, oyat raqamlari ko'rsatilmagan, oyatlar o'qishga qulay xatboshilarga guruhlangan, she'riy qatorlar « / » bilan ajratilgan. WEB'da Xudoning ismi «Yahweh» deb yozilgan; o'zbekchada «Egamiz». O'zbekcha tarjima rasmiy Bibliya Jamiyati tarjimasi emas, WordDrop'ning o'z tarjimasi. Matn yahudiylik va masihiylik muqaddas matnidir va bu yerda asliga sodiq holda, til va adabiyot o'rganish uchun berilgan.",
+  "edition_uz": "To'rt kitobning 137 bobi to'liq: Chiqish 40, Levilar 27, Sonlar 36, Qonunlar 34. Boblar har kitob ichida alohida sanaladi. Inglizcha matn World English Bible'dan olingan (jamoat mulki, eBible.org USFX nashri); izohlar va havolalar olib tashlangan, oyat raqamlari ko'rsatilmagan, oyatlar o'qishga qulay xatboshilarga guruhlangan, she'rlar qator-qator berilgan. WEB'da Xudoning ismi «Yahweh» deb yozilgan; o'zbekchada «Egamiz». O'zbekcha tarjima rasmiy Bibliya Jamiyati tarjimasi emas, WordDrop'ning o'z tarjimasi. Matn yahudiylik va masihiylik muqaddas matnidir va bu yerda asliga sodiq holda, til va adabiyot o'rganish uchun berilgan.",
   "progress_uz": "Chiqish, Levilar, Sonlar, Qonunlar: 137 bobning barchasi inglizcha va o'zbekcha tayyor.",
   "source_uz": "World English Bible (eBible.org, jamoat mulki).",
   "warn_uz": "Bu kitoblarda og'ir sahifalar bor: Chiqish 1 va 12-boblarda bolalarning o'limi, Chiqish 32-bobda oltin buzoqdan keyingi qirg'in; Levilar 18 va 20-boblarda jinsiy taqiqlar va o'lim jazolari; Sonlar 5-bobda rashk marosimi, Sonlar 16, 25 va 31-boblarda ommaviy o'lim va urush asirlari; Qonunlar 7 va 20–22-boblarda urush, asira ayollar va zo'ravonlikka oid qonunlar, Qonunlar 28-bobda dahshatli la'natlar. Chiqish 21, Levilar 25 va Qonunlar 15-boblarda qullik qoidalari ham bor. Ular qadimgi davr qonunlari sifatida berilgan. Matn aslidagidek, bo'rttirilmay tarjima qilingan.",
@@ -87,7 +87,8 @@
     "t": "Care for the weak",
     "uz": "Zaiflarga g'amxo'rlik: yetim, beva, musofir va kambag'al haqidagi takroriy amrlar (Levilar 19, Qonunlar 24-boblar)."
    }
-  ]
+  ],
+  "verse_lines": true
  },
  "chapters": [
   {
@@ -1920,28 +1921,28 @@
      "uz": "Shunda Muso va Isroil farzandlari Egamizga bu qo'shiqni kuylab, dedilar:"
     },
     {
-     "en": "“I will sing to Yahweh, for he has triumphed gloriously. / The horse and his rider he has thrown into the sea. / Yah is my strength and song. / He has become my salvation. / This is my God, and I will praise him; / my father’s God, and I will exalt him. / Yahweh is a man of war. / Yahweh is his name. / He has cast Pharaoh’s chariots and his army into the sea. / His chosen captains are sunk in the Red Sea. / The deeps cover them. / They went down into the depths like a stone.",
-     "uz": "«Egamizga kuylayman, chunki U shonli g'alaba qozondi. / Otni ham, otliqni ham dengizga uloqtirdi. / Egam — mening kuchim va qo'shig'im. / U mening najotim bo'ldi. / U mening Xudoyimdir, Uni madh etaman; / otamning Xudosidir, Uni ulug'layman. / Egamiz — jangovar Zotdir. / Uning nomi Egamizdir. / U fir'avnning jang aravalarini va qo'shinini dengizga uloqtirdi. / Uning saralangan boshliqlari Qizil dengizga cho'kdi. / Chuqur suvlar ularni qopladi. / Ular toshdek tubsizlikka tushib ketdilar."
+     "en": "“I will sing to Yahweh, for he has triumphed gloriously.\nThe horse and his rider he has thrown into the sea.\nYah is my strength and song.\nHe has become my salvation.\nThis is my God, and I will praise him;\nmy father’s God, and I will exalt him.\nYahweh is a man of war.\nYahweh is his name.\nHe has cast Pharaoh’s chariots and his army into the sea.\nHis chosen captains are sunk in the Red Sea.\nThe deeps cover them.\nThey went down into the depths like a stone.",
+     "uz": "«Egamizga kuylayman, chunki U shonli g'alaba qozondi.\nOtni ham, otliqni ham dengizga uloqtirdi.\nEgam — mening kuchim va qo'shig'im.\nU mening najotim bo'ldi.\nU mening Xudoyimdir, Uni madh etaman;\notamning Xudosidir, Uni ulug'layman.\nEgamiz — jangovar Zotdir.\nUning nomi Egamizdir.\nU fir'avnning jang aravalarini va qo'shinini dengizga uloqtirdi.\nUning saralangan boshliqlari Qizil dengizga cho'kdi.\nChuqur suvlar ularni qopladi.\nUlar toshdek tubsizlikka tushib ketdilar."
     },
     {
-     "en": "Your right hand, Yahweh, is glorious in power. / Your right hand, Yahweh, dashes the enemy in pieces. / In the greatness of your excellency, you overthrow those who rise up against you. / You send out your wrath. It consumes them as stubble. / With the blast of your nostrils, the waters were piled up. / The floods stood upright as a heap. / The deeps were congealed in the heart of the sea. / The enemy said, ‘I will pursue. I will overtake. I will divide the plunder. / My desire shall be satisfied on them. / I will draw my sword, my hand shall destroy them.’",
-     "uz": "Ey Egam, o'ng qo'ling qudratda shonlidir. / Ey Egam, o'ng qo'ling dushmanni parcha-parcha qiladi. / Buyukliging ulug'vorligida Senga qarshi turganlarni ag'darasan. / Sen g'azabingni yuborasan. U ularni somondek yeb bitiradi. / Burningdan chiqqan nafas bilan suvlar uyulib qoldi. / Oqimlar tepadek tik turib qoldi. / Dengizning qa'rida chuqur suvlar qotib qoldi. / Dushman dedi: „Quvaman. Yetib olaman. O'ljani bo'lib olaman. / Ko'nglim ularga to'yadi. / Qilichimni sug'uraman, qo'lim ularni yo'q qiladi“."
+     "en": "Your right hand, Yahweh, is glorious in power.\nYour right hand, Yahweh, dashes the enemy in pieces.\nIn the greatness of your excellency, you overthrow those who rise up against you.\nYou send out your wrath. It consumes them as stubble.\nWith the blast of your nostrils, the waters were piled up.\nThe floods stood upright as a heap.\nThe deeps were congealed in the heart of the sea.\nThe enemy said, ‘I will pursue. I will overtake. I will divide the plunder.\nMy desire shall be satisfied on them.\nI will draw my sword, my hand shall destroy them.’",
+     "uz": "Ey Egam, o'ng qo'ling qudratda shonlidir.\nEy Egam, o'ng qo'ling dushmanni parcha-parcha qiladi.\nBuyukliging ulug'vorligida Senga qarshi turganlarni ag'darasan.\nSen g'azabingni yuborasan. U ularni somondek yeb bitiradi.\nBurningdan chiqqan nafas bilan suvlar uyulib qoldi.\nOqimlar tepadek tik turib qoldi.\nDengizning qa'rida chuqur suvlar qotib qoldi.\nDushman dedi: „Quvaman. Yetib olaman. O'ljani bo'lib olaman.\nKo'nglim ularga to'yadi.\nQilichimni sug'uraman, qo'lim ularni yo'q qiladi“."
     },
     {
-     "en": "You blew with your wind. / The sea covered them. / They sank like lead in the mighty waters. / Who is like you, Yahweh, among the gods? / Who is like you, glorious in holiness, / fearful in praises, doing wonders? / You stretched out your right hand. / The earth swallowed them. / “You, in your loving kindness, have led the people that you have redeemed. / You have guided them in your strength to your holy habitation. / The peoples have heard. / They tremble. / Pangs have taken hold on the inhabitants of Philistia. / Then the chiefs of Edom were dismayed. / Trembling takes hold of the mighty men of Moab. / All the inhabitants of Canaan have melted away.",
-     "uz": "Sen shamoling bilan puflading. / Dengiz ularni qopladi. / Ular qudratli suvlarga qo'rg'oshindek cho'kdi. / Ey Egam, xudolar orasida Senga o'xshashi kim? / Senga o'xshashi kim — muqaddaslikda shonli, / madhlarda dahshatli, mo'jizalar yaratuvchi? / Sen o'ng qo'lingni uzatding. / Yer ularni yutib yubordi. / Sen qutqargan xalqingni mehr-muhabbating bilan yetaklading. / Ularni kuching bilan muqaddas maskaningga boshlab bording. / Xalqlar buni eshitdi. / Ular titramoqda. / Filistiya aholisini azob tutdi. / Shunda Edom boshliqlari vahimaga tushdi. / Mo'abning zo'r erlarini titroq bosdi. / Kan'onning hamma aholisi qo'rquvdan erib ketdi."
+     "en": "You blew with your wind.\nThe sea covered them.\nThey sank like lead in the mighty waters.\nWho is like you, Yahweh, among the gods?\nWho is like you, glorious in holiness,\nfearful in praises, doing wonders?\nYou stretched out your right hand.\nThe earth swallowed them.\n“You, in your loving kindness, have led the people that you have redeemed.\nYou have guided them in your strength to your holy habitation.\nThe peoples have heard.\nThey tremble.\nPangs have taken hold on the inhabitants of Philistia.\nThen the chiefs of Edom were dismayed.\nTrembling takes hold of the mighty men of Moab.\nAll the inhabitants of Canaan have melted away.",
+     "uz": "Sen shamoling bilan puflading.\nDengiz ularni qopladi.\nUlar qudratli suvlarga qo'rg'oshindek cho'kdi.\nEy Egam, xudolar orasida Senga o'xshashi kim?\nSenga o'xshashi kim — muqaddaslikda shonli,\nmadhlarda dahshatli, mo'jizalar yaratuvchi?\nSen o'ng qo'lingni uzatding.\nYer ularni yutib yubordi.\nSen qutqargan xalqingni mehr-muhabbating bilan yetaklading.\nUlarni kuching bilan muqaddas maskaningga boshlab bording.\nXalqlar buni eshitdi.\nUlar titramoqda.\nFilistiya aholisini azob tutdi.\nShunda Edom boshliqlari vahimaga tushdi.\nMo'abning zo'r erlarini titroq bosdi.\nKan'onning hamma aholisi qo'rquvdan erib ketdi."
     },
     {
-     "en": "Terror and dread falls on them. / By the greatness of your arm they are as still as a stone— / until your people pass over, Yahweh, / until the people you have purchased pass over. / You shall bring them in, and plant them in the mountain of your inheritance, / the place, Yahweh, which you have made for yourself to dwell in; / the sanctuary, Lord, which your hands have established. / Yahweh shall reign forever and ever.”",
-     "uz": "Ularning ustiga dahshat va vahima tushadi. / Bilagingning buyukligidan ular toshdek qotib turadilar — / ey Egam, xalqing o'tib bo'lguncha, / Sen O'zingga olgan xalq o'tib bo'lguncha. / Sen ularni olib kirib, merosing bo'lgan tog'ga o'tqazasan, / ey Egam, O'zing yashash uchun qilgan joyga, / ey Rabbim, qo'llaring barpo etgan muqaddas maskanga. / Egamiz abadulabad hukmronlik qiladi»."
+     "en": "Terror and dread falls on them.\nBy the greatness of your arm they are as still as a stone—\nuntil your people pass over, Yahweh,\nuntil the people you have purchased pass over.\nYou shall bring them in, and plant them in the mountain of your inheritance,\nthe place, Yahweh, which you have made for yourself to dwell in;\nthe sanctuary, Lord, which your hands have established.\nYahweh shall reign forever and ever.”",
+     "uz": "Ularning ustiga dahshat va vahima tushadi.\nBilagingning buyukligidan ular toshdek qotib turadilar —\ney Egam, xalqing o'tib bo'lguncha,\nSen O'zingga olgan xalq o'tib bo'lguncha.\nSen ularni olib kirib, merosing bo'lgan tog'ga o'tqazasan,\ney Egam, O'zing yashash uchun qilgan joyga,\ney Rabbim, qo'llaring barpo etgan muqaddas maskanga.\nEgamiz abadulabad hukmronlik qiladi»."
     },
     {
      "en": "For the horses of Pharaoh went in with his chariots and with his horsemen into the sea, and Yahweh brought back the waters of the sea on them; but the children of Israel walked on dry land in the middle of the sea. Miriam the prophetess, the sister of Aaron, took a tambourine in her hand; and all the women went out after her with tambourines and with dances. Miriam answered them,",
      "uz": "Chunki fir'avnning otlari jang aravalari va otliqlari bilan dengizga kirganda, Egamiz dengiz suvlarini ularning ustiga qaytardi; Isroil farzandlari esa dengizning o'rtasidan quruq yerdan yurib o'tdilar. Horunning opasi Maryam payg'ambar ayol qo'liga childirma oldi va hamma ayollar childirmalar bilan, raqsga tushib uning ortidan chiqdilar. Maryam ularga javoban kuyladi:"
     },
     {
-     "en": "“Sing to Yahweh, for he has triumphed gloriously. / The horse and his rider he has thrown into the sea.”",
-     "uz": "«Egamizga kuylanglar, chunki U shonli g'alaba qozondi. / Otni ham, otliqni ham dengizga uloqtirdi»."
+     "en": "“Sing to Yahweh, for he has triumphed gloriously.\nThe horse and his rider he has thrown into the sea.”",
+     "uz": "«Egamizga kuylanglar, chunki U shonli g'alaba qozondi.\nOtni ham, otliqni ham dengizga uloqtirdi»."
     },
     {
      "en": "Moses led Israel onward from the Red Sea, and they went out into the wilderness of Shur; and they went three days in the wilderness, and found no water. When they came to Marah, they couldn’t drink from the waters of Marah, for they were bitter. Therefore its name was called Marah. The people murmured against Moses, saying, “What shall we drink?” Then he cried to Yahweh. Yahweh showed him a tree, and he threw it into the waters, and the waters were made sweet. There he made a statute and an ordinance for them, and there he tested them; and he said, “If you will diligently listen to Yahweh your God’s voice, and will do that which is right in his eyes, and will pay attention to his commandments, and keep all his statutes, I will put none of the diseases on you, which I have put on the Egyptians; for I am Yahweh who heals you.”",
@@ -1956,32 +1957,32 @@
     {
      "t": "triumphed",
      "uz": "g'alaba qozondi",
-     "ex": "“I will sing to Yahweh, for he has triumphed gloriously. / The horse and his rider he has thrown into the sea. / Yah is my strength and…"
+     "ex": "“I will sing to Yahweh, for he has triumphed gloriously. The horse and his rider he has thrown into the sea. Yah is my strength and…"
     },
     {
      "t": "dashes",
      "uz": "urib parchalaydi",
-     "ex": "…Yahweh, is glorious in power. / Your right hand, Yahweh, dashes the enemy in pieces. / In the greatness of your excellency, you…"
+     "ex": "…Yahweh, is glorious in power. Your right hand, Yahweh, dashes the enemy in pieces. In the greatness of your excellency, you…"
     },
     {
      "t": "stubble",
      "uz": "o'rilgan ekinning poyasi, somon",
-     "ex": "…you. / You send out your wrath. It consumes them as stubble. / With the blast of your nostrils, the waters were piled up. / The…"
+     "ex": "…you. You send out your wrath. It consumes them as stubble. With the blast of your nostrils, the waters were piled up. The…"
     },
     {
      "t": "plunder",
      "uz": "o'lja",
-     "ex": "…said, ‘I will pursue. I will overtake. I will divide the plunder. / My desire shall be satisfied on them. / I will draw my sword, my…"
+     "ex": "…said, ‘I will pursue. I will overtake. I will divide the plunder. My desire shall be satisfied on them. I will draw my sword, my…"
     },
     {
      "t": "lead",
      "uz": "qo'rg'oshin (metall)",
-     "ex": "…with your wind. / The sea covered them. / They sank like lead in the mighty waters. / Who is like you, Yahweh, among the gods? / Who is…"
+     "ex": "…with your wind. The sea covered them. They sank like lead in the mighty waters. Who is like you, Yahweh, among the gods? Who is…"
     },
     {
      "t": "dread",
      "uz": "qattiq qo'rquv, vahima",
-     "ex": "Terror and dread falls on them. / By the greatness of your arm they are as still as a stone— / until your people pass over, Yahweh, / until…"
+     "ex": "Terror and dread falls on them. By the greatness of your arm they are as still as a stone— until your people pass over, Yahweh, until…"
     },
     {
      "t": "tambourine",
@@ -6278,8 +6279,8 @@
      "uz": "Shunda Muso Horunga dedi: «Egamiz shu haqda gapirib, bunday degan edi:"
     },
     {
-     "en": "‘I will show myself holy to those who come near me, / and before all the people I will be glorified.’”",
-     "uz": "„Menga yaqin keladiganlarga O'zimning muqaddasligimni ko'rsataman / va butun xalq oldida ulug'lanaman“»."
+     "en": "‘I will show myself holy to those who come near me,\nand before all the people I will be glorified.’”",
+     "uz": "„Menga yaqin keladiganlarga O'zimning muqaddasligimni ko'rsataman\nva butun xalq oldida ulug'lanaman“»."
     },
     {
      "en": "Aaron held his peace. Moses called Mishael and Elzaphan, the sons of Uzziel the uncle of Aaron, and said to them, “Draw near, carry your brothers from before the sanctuary out of the camp.” So they came near, and carried them in their coats out of the camp, as Moses had said.",
@@ -9604,8 +9605,8 @@
      "uz": "Egamiz Musoga dedi: «Horunga va uning o'g'illariga ayt: „Isroil farzandlarini mana shunday duo qilinglar“. Ularga shunday denglar:"
     },
     {
-     "en": "‘Yahweh bless you, and keep you. / Yahweh make his face to shine on you, / and be gracious to you. / Yahweh lift up his face toward you, / and give you peace.’",
-     "uz": "„Egamiz senga baraka bersin va seni asrasin. / Egamiz yuzining nurini senga sochsin / va senga inoyat ko'rsatsin. / Egamiz yuzini senga qaratsin / va senga tinchlik bersin“."
+     "en": "‘Yahweh bless you, and keep you.\nYahweh make his face to shine on you,\nand be gracious to you.\nYahweh lift up his face toward you,\nand give you peace.’",
+     "uz": "„Egamiz senga baraka bersin va seni asrasin.\nEgamiz yuzining nurini senga sochsin\nva senga inoyat ko'rsatsin.\nEgamiz yuzini senga qaratsin\nva senga tinchlik bersin“."
     },
     {
      "en": "“So they shall put my name on the children of Israel; and I will bless them.”",
@@ -9651,7 +9652,7 @@
     {
      "t": "gracious",
      "uz": "inoyatli, marhamatli",
-     "ex": "…keep you. / Yahweh make his face to shine on you, / and be gracious to you. / Yahweh lift up his face toward you, / and give you peace.’"
+     "ex": "…keep you. Yahweh make his face to shine on you, and be gracious to you. Yahweh lift up his face toward you, and give you peace.’"
     }
    ],
    "quiz": [
@@ -11726,8 +11727,8 @@
      "uz": "Shunda Isroil bu qo'shiqni kuyladi:"
     },
     {
-     "en": "“Spring up, well! Sing to it, / the well, which the princes dug, / which the nobles of the people dug, / with the scepter, and with their poles.”",
-     "uz": "«Otilib chiq, ey quduq! Unga qo'shiq kuylanglar, / yo'lboshchilar qazigan quduqqa, / xalq ulug'lari / saltanat hassasi va tayoqlari bilan qazigan quduqqa»."
+     "en": "“Spring up, well! Sing to it,\nthe well, which the princes dug,\nwhich the nobles of the people dug,\nwith the scepter, and with their poles.”",
+     "uz": "«Otilib chiq, ey quduq! Unga qo'shiq kuylanglar,\nyo'lboshchilar qazigan quduqqa,\nxalq ulug'lari\nsaltanat hassasi va tayoqlari bilan qazigan quduqqa»."
     },
     {
      "en": "From the wilderness they traveled to Mattanah; and from Mattanah to Nahaliel; and from Nahaliel to Bamoth; and from Bamoth to the valley that is in the field of Moab, to the top of Pisgah, which looks down on the desert. Israel sent messengers to Sihon king of the Amorites, saying, “Let me pass through your land. We will not turn away into field or vineyard. We will not drink of the water of the wells. We will go by the king’s highway, until we have passed your border.”",
@@ -11742,8 +11743,8 @@
      "uz": "Shuning uchun hikmatli so'z aytuvchilar shunday deydilar:"
     },
     {
-     "en": "“Come to Heshbon. / Let the city of Sihon be built and established; / for a fire has gone out of Heshbon, / a flame from the city of Sihon. / It has devoured Ar of Moab, / The lords of the high places of the Arnon. / Woe to you, Moab! / You are undone, people of Chemosh! / He has given his sons as fugitives, / and his daughters into captivity, / to Sihon king of the Amorites. / We have shot at them. / Heshbon has perished even to Dibon. / We have laid waste even to Nophah, / Which reaches to Medeba.”",
-     "uz": "«Xashbo'nga kelinglar. / Sixo'nning shahri qurilsin va tiklansin, / chunki Xashbo'ndan olov chiqdi, / Sixo'n shahridan alanga chiqdi. / U Mo'abning Ar shahrini, / Arno'n tepaliklarining hukmdorlarini yutib yubordi. / Holingga voy, ey Mo'ab! / Halok bo'lding, ey Kamo'sh xalqi! / U o'g'illarini qochoq qilib, / qizlarini esa asir qilib, / amoriylar shohi Sixo'nga berdi. / Biz ularga o'q uzdik. / Xashbo'n to Dibo'ngacha halok bo'ldi. / Biz to No'faxgacha vayron qildik, / u Medevagacha yetadi»."
+     "en": "“Come to Heshbon.\nLet the city of Sihon be built and established;\nfor a fire has gone out of Heshbon,\na flame from the city of Sihon.\nIt has devoured Ar of Moab,\nThe lords of the high places of the Arnon.\nWoe to you, Moab!\nYou are undone, people of Chemosh!\nHe has given his sons as fugitives,\nand his daughters into captivity,\nto Sihon king of the Amorites.\nWe have shot at them.\nHeshbon has perished even to Dibon.\nWe have laid waste even to Nophah,\nWhich reaches to Medeba.”",
+     "uz": "«Xashbo'nga kelinglar.\nSixo'nning shahri qurilsin va tiklansin,\nchunki Xashbo'ndan olov chiqdi,\nSixo'n shahridan alanga chiqdi.\nU Mo'abning Ar shahrini,\nArno'n tepaliklarining hukmdorlarini yutib yubordi.\nHolingga voy, ey Mo'ab!\nHalok bo'lding, ey Kamo'sh xalqi!\nU o'g'illarini qochoq qilib,\nqizlarini esa asir qilib,\namoriylar shohi Sixo'nga berdi.\nBiz ularga o'q uzdik.\nXashbo'n to Dibo'ngacha halok bo'ldi.\nBiz to No'faxgacha vayron qildik,\nu Medevagacha yetadi»."
     },
     {
      "en": "Thus Israel lived in the land of the Amorites. Moses sent to spy out Jazer. They took its villages, and drove out the Amorites who were there. They turned and went up by the way of Bashan. Og the king of Bashan went out against them, he and all his people, to battle at Edrei.",
@@ -11792,7 +11793,7 @@
     {
      "t": "fugitives",
      "uz": "qochoqlar",
-     "ex": "…are undone, people of Chemosh! / He has given his sons as fugitives, / and his daughters into captivity, / to Sihon king of the Amorites.…"
+     "ex": "…are undone, people of Chemosh! He has given his sons as fugitives, and his daughters into captivity, to Sihon king of the Amorites.…"
     },
     {
      "t": "survivors",
@@ -12018,8 +12019,8 @@
      "uz": "Egamiz Balomning og'ziga so'z solib, dedi: «Baloqning oldiga qaytib bor va shunday degin». Balom uning oldiga qaytdi. Mana, u Mo'abning barcha yo'lboshchilari bilan birga kuydiriladigan qurbonligi yonida turar edi. Balom hikmatli so'zini boshlab, dedi:"
     },
     {
-     "en": "“From Aram has Balak brought me, / the king of Moab from the mountains of the East. / Come, curse Jacob for me. / Come, defy Israel. / How shall I curse whom God has not cursed? / How shall I defy whom Yahweh has not defied? / For from the top of the rocks I see him. / From the hills I see him. / Behold, it is a people that dwells alone, / and shall not be listed among the nations. / Who can count the dust of Jacob, / or count the fourth part of Israel? / Let me die the death of the righteous! / Let my last end be like his!”",
-     "uz": "«Baloq meni Oramdan, / Mo'ab shohi meni sharq tog'laridan olib keldi. / „Keling, men uchun Yoqubni la'natlang. / Keling, Isroilga qarshi so'zlang“. / Xudo la'natlamaganni men qanday la'natlayman? / Egamiz qarshi so'zlamaganga men qanday qarshi so'zlayman? / Chunki qoyalar cho'qqisidan uni ko'ryapman. / Tepaliklardan uni ko'ryapman. / Mana, bu yakka yashaydigan xalqdir, / u xalqlar qatorida sanalmaydi. / Yoqubning tuprog'ini kim sanay oladi, / Isroilning to'rtdan birini kim hisoblay oladi? / Men solihlar o'limi bilan o'lay! / Mening oxirim ham unikidek bo'lsin!»"
+     "en": "“From Aram has Balak brought me,\nthe king of Moab from the mountains of the East.\nCome, curse Jacob for me.\nCome, defy Israel.\nHow shall I curse whom God has not cursed?\nHow shall I defy whom Yahweh has not defied?\nFor from the top of the rocks I see him.\nFrom the hills I see him.\nBehold, it is a people that dwells alone,\nand shall not be listed among the nations.\nWho can count the dust of Jacob,\nor count the fourth part of Israel?\nLet me die the death of the righteous!\nLet my last end be like his!”",
+     "uz": "«Baloq meni Oramdan,\nMo'ab shohi meni sharq tog'laridan olib keldi.\n„Keling, men uchun Yoqubni la'natlang.\nKeling, Isroilga qarshi so'zlang“.\nXudo la'natlamaganni men qanday la'natlayman?\nEgamiz qarshi so'zlamaganga men qanday qarshi so'zlayman?\nChunki qoyalar cho'qqisidan uni ko'ryapman.\nTepaliklardan uni ko'ryapman.\nMana, bu yakka yashaydigan xalqdir,\nu xalqlar qatorida sanalmaydi.\nYoqubning tuprog'ini kim sanay oladi,\nIsroilning to'rtdan birini kim hisoblay oladi?\nMen solihlar o'limi bilan o'lay!\nMening oxirim ham unikidek bo'lsin!»"
     },
     {
      "en": "Balak said to Balaam, “What have you done to me? I took you to curse my enemies, and behold, you have blessed them altogether.” He answered and said, “Must I not take heed to speak that which Yahweh puts in my mouth?”",
@@ -12042,12 +12043,12 @@
      "uz": "U hikmatli so'zini boshlab, dedi:"
     },
     {
-     "en": "“Rise up, Balak, and hear! / Listen to me, you son of Zippor. / God is not a man, that he should lie, / nor a son of man, that he should repent. / Has he said, and will he not do it? / Or has he spoken, and will he not make it good? / Behold, I have received a command to bless. / He has blessed, and I can’t reverse it. / He has not seen iniquity in Jacob. / Neither has he seen perverseness in Israel. / Yahweh his God is with him. / The shout of a king is among them.",
-     "uz": "«Turing, ey Baloq, eshiting! / Menga quloq soling, ey Zippo'r o'g'li. / Xudo inson emaski, yolg'on gapirsa, / inson o'g'li emaski, fikridan qaytsa. / U aytib, bajarmaydimi? / U so'z berib, ustidan chiqmaydimi? / Mana, men duo qilishga amr oldim. / U baraka bergan, men buni qaytara olmayman. / U Yoqubda gunoh ko'rmagan. / Isroilda egrilik ham ko'rmagan. / Uning Xudosi Egamiz u bilandir. / Shoh sha'niga hayqiriq ular orasidadir."
+     "en": "“Rise up, Balak, and hear!\nListen to me, you son of Zippor.\nGod is not a man, that he should lie,\nnor a son of man, that he should repent.\nHas he said, and will he not do it?\nOr has he spoken, and will he not make it good?\nBehold, I have received a command to bless.\nHe has blessed, and I can’t reverse it.\nHe has not seen iniquity in Jacob.\nNeither has he seen perverseness in Israel.\nYahweh his God is with him.\nThe shout of a king is among them.",
+     "uz": "«Turing, ey Baloq, eshiting!\nMenga quloq soling, ey Zippo'r o'g'li.\nXudo inson emaski, yolg'on gapirsa,\ninson o'g'li emaski, fikridan qaytsa.\nU aytib, bajarmaydimi?\nU so'z berib, ustidan chiqmaydimi?\nMana, men duo qilishga amr oldim.\nU baraka bergan, men buni qaytara olmayman.\nU Yoqubda gunoh ko'rmagan.\nIsroilda egrilik ham ko'rmagan.\nUning Xudosi Egamiz u bilandir.\nShoh sha'niga hayqiriq ular orasidadir."
     },
     {
-     "en": "God brings them out of Egypt. / He has as it were the strength of the wild ox. / Surely there is no enchantment with Jacob; / Neither is there any divination with Israel. / Now it shall be said of Jacob and of Israel, / ‘What has God done!’ / Behold, the people rises up as a lioness. / As a lion he lifts himself up. / He shall not lie down until he eats of the prey, / and drinks the blood of the slain.”",
-     "uz": "Xudo ularni Misrdan olib chiqmoqda. / Unda yovvoyi buqaning kuchiday kuch bor. / Haqiqatan, Yoqubda afsungarlik yo'q; / Isroilda folbinlik ham yo'q. / Endi Yoqub haqida va Isroil haqida: / „Xudo nimalar qildi!“ deyiladi. / Mana, bu xalq urg'ochi sherday turadi. / U sherday qaddini ko'taradi. / U o'ljasini yemaguncha / va o'ldirilganlarning qonini ichmaguncha yotmaydi»."
+     "en": "God brings them out of Egypt.\nHe has as it were the strength of the wild ox.\nSurely there is no enchantment with Jacob;\nNeither is there any divination with Israel.\nNow it shall be said of Jacob and of Israel,\n‘What has God done!’\nBehold, the people rises up as a lioness.\nAs a lion he lifts himself up.\nHe shall not lie down until he eats of the prey,\nand drinks the blood of the slain.”",
+     "uz": "Xudo ularni Misrdan olib chiqmoqda.\nUnda yovvoyi buqaning kuchiday kuch bor.\nHaqiqatan, Yoqubda afsungarlik yo'q;\nIsroilda folbinlik ham yo'q.\nEndi Yoqub haqida va Isroil haqida:\n„Xudo nimalar qildi!“ deyiladi.\nMana, bu xalq urg'ochi sherday turadi.\nU sherday qaddini ko'taradi.\nU o'ljasini yemaguncha\nva o'ldirilganlarning qonini ichmaguncha yotmaydi»."
     },
     {
      "en": "Balak said to Balaam, “Neither curse them at all, nor bless them at all.” But Balaam answered Balak, “Didn’t I tell you, saying, ‘All that Yahweh speaks, that I must do?’”",
@@ -12075,17 +12076,17 @@
     {
      "t": "defy",
      "uz": "qarshi chiqmoq, qarshi so'zlamoq",
-     "ex": "…mountains of the East. / Come, curse Jacob for me. / Come, defy Israel. / How shall I curse whom God has not cursed? / How shall I defy…"
+     "ex": "…mountains of the East. Come, curse Jacob for me. Come, defy Israel. How shall I curse whom God has not cursed? How shall I defy…"
     },
     {
      "t": "dwells alone",
      "uz": "yakka yashaydi",
-     "ex": "…/ From the hills I see him. / Behold, it is a people that dwells alone, / and shall not be listed among the nations. / Who can count the…"
+     "ex": "…/ From the hills I see him. Behold, it is a people that dwells alone, and shall not be listed among the nations. Who can count the…"
     },
     {
      "t": "righteous",
      "uz": "solih, taqvodor",
-     "ex": "…the fourth part of Israel? / Let me die the death of the righteous! / Let my last end be like his!”"
+     "ex": "…the fourth part of Israel? Let me die the death of the righteous! Let my last end be like his!”"
     },
     {
      "t": "altogether",
@@ -12100,12 +12101,12 @@
     {
      "t": "repent",
      "uz": "fikridan qaytmoq; tavba qilmoq",
-     "ex": "…that he should lie, / nor a son of man, that he should repent. / Has he said, and will he not do it? / Or has he spoken, and will he…"
+     "ex": "…that he should lie, nor a son of man, that he should repent. Has he said, and will he not do it? Or has he spoken, and will he…"
     },
     {
      "t": "prey",
      "uz": "o'lja",
-     "ex": "…himself up. / He shall not lie down until he eats of the prey, / and drinks the blood of the slain.”"
+     "ex": "…himself up. He shall not lie down until he eats of the prey, and drinks the blood of the slain.”"
     }
    ],
    "quiz": [
@@ -12156,12 +12157,12 @@
      "uz": "Balom Isroilni duo qilish Egamizga ma'qul ekanini ko'rgach, avvalgi safarlardagidek afsungarlik alomatlarini izlagani bormadi, balki yuzini sahro tomonga qaratdi. Balom ko'zlarini ko'tarib, Isroilning qabilalari bo'yicha joylashganini ko'rdi. Shunda uning ustiga Xudoning Ruhi tushdi. U hikmatli so'zini boshlab, dedi:"
     },
     {
-     "en": "“Balaam the son of Beor says, / the man whose eyes are open says; / he says, who hears the words of God, / who sees the vision of the Almighty, / falling down, and having his eyes open: / How goodly are your tents, Jacob, / and your tents, Israel! / As valleys they are spread out, / as gardens by the riverside, / as aloes which Yahweh has planted, / as cedar trees beside the waters. / Water shall flow from his buckets. / His seed shall be in many waters. / His king shall be higher than Agag. / His kingdom shall be exalted.",
-     "uz": "«Beo'r o'g'li Balom shunday deydi, / ko'zlari ochiq odam shunday deydi; / Xudoning so'zlarini eshitadigan, / Qodir Xudoning vahiyini ko'radigan, / yiqilib, ko'zlari ochiladigan odam aytadi: / Chodirlaring naqadar go'zal, ey Yoqub, / maskanlaring naqadar go'zal, ey Isroil! / Ular vodiylarday yoyilgan, / daryo bo'yidagi bog'larday, / Egamiz ekkan aloe daraxtlariday, / suvlar bo'yidagi sadr daraxtlariday. / Uning chelaklaridan suv oqadi. / Uning urug'i mo'l suvlarda bo'ladi. / Uning shohi Agagdan yuksak bo'ladi. / Uning shohligi yuksaladi."
+     "en": "“Balaam the son of Beor says,\nthe man whose eyes are open says;\nhe says, who hears the words of God,\nwho sees the vision of the Almighty,\nfalling down, and having his eyes open:\nHow goodly are your tents, Jacob,\nand your tents, Israel!\nAs valleys they are spread out,\nas gardens by the riverside,\nas aloes which Yahweh has planted,\nas cedar trees beside the waters.\nWater shall flow from his buckets.\nHis seed shall be in many waters.\nHis king shall be higher than Agag.\nHis kingdom shall be exalted.",
+     "uz": "«Beo'r o'g'li Balom shunday deydi,\nko'zlari ochiq odam shunday deydi;\nXudoning so'zlarini eshitadigan,\nQodir Xudoning vahiyini ko'radigan,\nyiqilib, ko'zlari ochiladigan odam aytadi:\nChodirlaring naqadar go'zal, ey Yoqub,\nmaskanlaring naqadar go'zal, ey Isroil!\nUlar vodiylarday yoyilgan,\ndaryo bo'yidagi bog'larday,\nEgamiz ekkan aloe daraxtlariday,\nsuvlar bo'yidagi sadr daraxtlariday.\nUning chelaklaridan suv oqadi.\nUning urug'i mo'l suvlarda bo'ladi.\nUning shohi Agagdan yuksak bo'ladi.\nUning shohligi yuksaladi."
     },
     {
-     "en": "God brings him out of Egypt. / He has as it were the strength of the wild ox. / He shall eat up the nations his adversaries, / shall break their bones in pieces, / and pierce them with his arrows. / He couched, he lay down as a lion, / as a lioness; who shall rouse him up? / Everyone who blesses you is blessed. / Everyone who curses you is cursed.”",
-     "uz": "Xudo uni Misrdan olib chiqmoqda. / Unda yovvoyi buqaning kuchiday kuch bor. / U o'ziga dushman xalqlarni yeb bitiradi, / ularning suyaklarini sindirib maydalaydi / va o'qlari bilan ularni teshib o'tadi. / U cho'kkaladi, sherday, / urg'ochi sherday yotdi; uni kim turg'iza oladi? / Seni duo qilgan har bir kishi baraka topgandir. / Seni la'natlagan har bir kishi la'natlangandir»."
+     "en": "God brings him out of Egypt.\nHe has as it were the strength of the wild ox.\nHe shall eat up the nations his adversaries,\nshall break their bones in pieces,\nand pierce them with his arrows.\nHe couched, he lay down as a lion,\nas a lioness; who shall rouse him up?\nEveryone who blesses you is blessed.\nEveryone who curses you is cursed.”",
+     "uz": "Xudo uni Misrdan olib chiqmoqda.\nUnda yovvoyi buqaning kuchiday kuch bor.\nU o'ziga dushman xalqlarni yeb bitiradi,\nularning suyaklarini sindirib maydalaydi\nva o'qlari bilan ularni teshib o'tadi.\nU cho'kkaladi, sherday,\nurg'ochi sherday yotdi; uni kim turg'iza oladi?\nSeni duo qilgan har bir kishi baraka topgandir.\nSeni la'natlagan har bir kishi la'natlangandir»."
     },
     {
      "en": "Balak’s anger burned against Balaam, and he struck his hands together. Balak said to Balaam, “I called you to curse my enemies, and, behold, you have altogether blessed them these three times. Therefore, flee to your place, now! I thought to promote you to great honor; but, behold, Yahweh has kept you back from honor.”",
@@ -12176,36 +12177,36 @@
      "uz": "U hikmatli so'zini boshlab, dedi:"
     },
     {
-     "en": "“Balaam the son of Beor says, / the man whose eyes are open says; / he says, who hears the words of God, / knows the knowledge of the Most High, / and who sees the vision of the Almighty, / Falling down, and having his eyes open: / I see him, but not now. / I see him, but not near. / A star will come out of Jacob. / A scepter will rise out of Israel, / and shall strike through the corners of Moab, / and break down all the sons of Sheth. / Edom shall be a possession. / Seir, his enemies, also shall be a possession, / while Israel does valiantly.",
-     "uz": "«Beo'r o'g'li Balom shunday deydi, / ko'zlari ochiq odam shunday deydi; / Xudoning so'zlarini eshitadigan, / Xudoyi Taoloning ilmini biladigan / va Qodir Xudoning vahiyini ko'radigan, / yiqilib, ko'zlari ochiladigan odam aytadi: / Men uni ko'ryapman, lekin hozir emas. / Men uni ko'ryapman, lekin yaqindan emas. / Yoqubdan bir yulduz chiqadi. / Isroildan bir saltanat hassasi ko'tariladi, / u Mo'abning burchaklarini urib yanchadi / va Shetning barcha o'g'illarini qulatadi. / Edom mulk bo'lib qoladi. / Uning dushmanlari yurti Seir ham mulk bo'lib qoladi, / Isroil esa mardona ish ko'radi."
+     "en": "“Balaam the son of Beor says,\nthe man whose eyes are open says;\nhe says, who hears the words of God,\nknows the knowledge of the Most High,\nand who sees the vision of the Almighty,\nFalling down, and having his eyes open:\nI see him, but not now.\nI see him, but not near.\nA star will come out of Jacob.\nA scepter will rise out of Israel,\nand shall strike through the corners of Moab,\nand break down all the sons of Sheth.\nEdom shall be a possession.\nSeir, his enemies, also shall be a possession,\nwhile Israel does valiantly.",
+     "uz": "«Beo'r o'g'li Balom shunday deydi,\nko'zlari ochiq odam shunday deydi;\nXudoning so'zlarini eshitadigan,\nXudoyi Taoloning ilmini biladigan\nva Qodir Xudoning vahiyini ko'radigan,\nyiqilib, ko'zlari ochiladigan odam aytadi:\nMen uni ko'ryapman, lekin hozir emas.\nMen uni ko'ryapman, lekin yaqindan emas.\nYoqubdan bir yulduz chiqadi.\nIsroildan bir saltanat hassasi ko'tariladi,\nu Mo'abning burchaklarini urib yanchadi\nva Shetning barcha o'g'illarini qulatadi.\nEdom mulk bo'lib qoladi.\nUning dushmanlari yurti Seir ham mulk bo'lib qoladi,\nIsroil esa mardona ish ko'radi."
     },
     {
-     "en": "Out of Jacob shall one have dominion, / and shall destroy the remnant from the city.”",
-     "uz": "Yoqubdan bir hukmdor chiqadi / va shahardan omon qolganlarni qirib tashlaydi»."
+     "en": "Out of Jacob shall one have dominion,\nand shall destroy the remnant from the city.”",
+     "uz": "Yoqubdan bir hukmdor chiqadi\nva shahardan omon qolganlarni qirib tashlaydi»."
     },
     {
      "en": "He looked at Amalek, and took up his parable, and said,",
      "uz": "U Omoleqqa qarab, hikmatli so'zini boshlab, dedi:"
     },
     {
-     "en": "“Amalek was the first of the nations, / But his latter end shall come to destruction.”",
-     "uz": "«Omoleq xalqlarning birinchisi edi, / lekin uning oxiri halokatga boradi»."
+     "en": "“Amalek was the first of the nations,\nBut his latter end shall come to destruction.”",
+     "uz": "«Omoleq xalqlarning birinchisi edi,\nlekin uning oxiri halokatga boradi»."
     },
     {
      "en": "He looked at the Kenite, and took up his parable, and said,",
      "uz": "U qayniylarga qarab, hikmatli so'zini boshlab, dedi:"
     },
     {
-     "en": "“Your dwelling place is strong. / Your nest is set in the rock. / Nevertheless Kain shall be wasted, / until Asshur carries you away captive.”",
-     "uz": "«Maskaning mustahkam. / Uyang qoyaga qurilgan. / Shunga qaramay, Qayn vayron qilinadi, / toki Ashur seni asir qilib olib ketguncha»."
+     "en": "“Your dwelling place is strong.\nYour nest is set in the rock.\nNevertheless Kain shall be wasted,\nuntil Asshur carries you away captive.”",
+     "uz": "«Maskaning mustahkam.\nUyang qoyaga qurilgan.\nShunga qaramay, Qayn vayron qilinadi,\ntoki Ashur seni asir qilib olib ketguncha»."
     },
     {
      "en": "He took up his parable, and said,",
      "uz": "U hikmatli so'zini boshlab, dedi:"
     },
     {
-     "en": "“Alas, who shall live when God does this? / But ships shall come from the coast of Kittim. / They shall afflict Asshur, and shall afflict Eber. / He also shall come to destruction.”",
-     "uz": "«Voy, Xudo buni qilganda kim tirik qoladi? / Ammo Kittim sohilidan kemalar keladi. / Ular Ashurga azob beradi, Everga ham azob beradi. / U ham halokatga boradi»."
+     "en": "“Alas, who shall live when God does this?\nBut ships shall come from the coast of Kittim.\nThey shall afflict Asshur, and shall afflict Eber.\nHe also shall come to destruction.”",
+     "uz": "«Voy, Xudo buni qilganda kim tirik qoladi?\nAmmo Kittim sohilidan kemalar keladi.\nUlar Ashurga azob beradi, Everga ham azob beradi.\nU ham halokatga boradi»."
     },
     {
      "en": "Balaam rose up, and went and returned to his place; and Balak also went his way.",
@@ -12221,17 +12222,17 @@
     {
      "t": "vision",
      "uz": "vahiy, ko'rinish",
-     "ex": "…/ he says, who hears the words of God, / who sees the vision of the Almighty, / falling down, and having his eyes open: / How goodly…"
+     "ex": "…/ he says, who hears the words of God, who sees the vision of the Almighty, falling down, and having his eyes open: How goodly…"
     },
     {
      "t": "goodly",
      "uz": "go'zal, ajoyib (eskirgan)",
-     "ex": "…Almighty, / falling down, and having his eyes open: / How goodly are your tents, Jacob, / and your tents, Israel! / As valleys they are…"
+     "ex": "…Almighty, falling down, and having his eyes open: How goodly are your tents, Jacob, and your tents, Israel! As valleys they are…"
     },
     {
      "t": "pierce",
      "uz": "teshib o'tmoq, sanchmoq",
-     "ex": "…adversaries, / shall break their bones in pieces, / and pierce them with his arrows. / He couched, he lay down as a lion, / as a…"
+     "ex": "…adversaries, shall break their bones in pieces, and pierce them with his arrows. He couched, he lay down as a lion, as a…"
     },
     {
      "t": "promote",
@@ -12246,12 +12247,12 @@
     {
      "t": "scepter",
      "uz": "saltanat hassasi",
-     "ex": "…him, but not near. / A star will come out of Jacob. / A scepter will rise out of Israel, / and shall strike through the corners of…"
+     "ex": "…him, but not near. A star will come out of Jacob. A scepter will rise out of Israel, and shall strike through the corners of…"
     },
     {
      "t": "valiantly",
      "uz": "mardona, jasorat bilan",
-     "ex": "…enemies, also shall be a possession, / while Israel does valiantly."
+     "ex": "…enemies, also shall be a possession, while Israel does valiantly."
     }
    ],
    "quiz": [
@@ -17508,44 +17509,44 @@
    "title_uz": "Musoning qo'shig'i",
    "paras": [
     {
-     "en": "Give ear, you heavens, and I will speak. / Let the earth hear the words of my mouth. / My doctrine will drop as the rain. / My speech will condense as the dew, / as the misty rain on the tender grass, / as the showers on the herb. / For I will proclaim Yahweh’s name. / Ascribe greatness to our God! / The Rock, his work is perfect, / for all his ways are just. / A God of faithfulness who does no wrong, / just and right is he. / They have dealt corruptly with him. / They are not his children, because of their defect. / They are a perverse and crooked generation.",
-     "uz": "Quloq sol, ey osmonlar, men so'zlayman. / Yer og'zimning so'zlarini eshitsin. / Ta'limotim yomg'irday yog'adi. / Nutqim shudringday tushadi, / nozik maysaga tomgan mayin yomg'irday, / o't-o'lanlarga yoqqan jaladay. / Chunki men Egamizning nomini e'lon qilaman. / Xudoyimizning ulug'ligini tan olinglar! / U — Qoya, Uning ishi mukammal, / chunki Uning barcha yo'llari adolatlidir. / U haqsizlik qilmaydigan sodiq Xudodir, / U odil va to'g'ridir. / Ular Unga nisbatan buzuq ish tutdilar. / Nuqsonlari tufayli ular Uning farzandlari emas. / Ular egri va qing'ir avloddir."
+     "en": "Give ear, you heavens, and I will speak.\nLet the earth hear the words of my mouth.\nMy doctrine will drop as the rain.\nMy speech will condense as the dew,\nas the misty rain on the tender grass,\nas the showers on the herb.\nFor I will proclaim Yahweh’s name.\nAscribe greatness to our God!\nThe Rock, his work is perfect,\nfor all his ways are just.\nA God of faithfulness who does no wrong,\njust and right is he.\nThey have dealt corruptly with him.\nThey are not his children, because of their defect.\nThey are a perverse and crooked generation.",
+     "uz": "Quloq sol, ey osmonlar, men so'zlayman.\nYer og'zimning so'zlarini eshitsin.\nTa'limotim yomg'irday yog'adi.\nNutqim shudringday tushadi,\nnozik maysaga tomgan mayin yomg'irday,\no't-o'lanlarga yoqqan jaladay.\nChunki men Egamizning nomini e'lon qilaman.\nXudoyimizning ulug'ligini tan olinglar!\nU — Qoya, Uning ishi mukammal,\nchunki Uning barcha yo'llari adolatlidir.\nU haqsizlik qilmaydigan sodiq Xudodir,\nU odil va to'g'ridir.\nUlar Unga nisbatan buzuq ish tutdilar.\nNuqsonlari tufayli ular Uning farzandlari emas.\nUlar egri va qing'ir avloddir."
     },
     {
-     "en": "Is this the way you repay Yahweh, / foolish and unwise people? / Isn’t he your father who has bought you? / He has made you and established you. / Remember the days of old. / Consider the years of many generations. / Ask your father, and he will show you; / your elders, and they will tell you. / When the Most High gave to the nations their inheritance, / when he separated the children of men, / he set the bounds of the peoples / according to the number of the children of Israel. / For Yahweh’s portion is his people. / Jacob is the lot of his inheritance.",
-     "uz": "Egamizga shunday javob qaytarasanmi, / ey nodon va aqlsiz xalq? / U seni sotib olgan otang emasmi? / U seni yaratdi va barpo etdi. / Qadimgi kunlarni esla. / Ko'p avlodlarning yillarini o'yla. / Otangdan so'ra, u senga ko'rsatadi, / oqsoqollaringdan so'ra, ular senga aytadi. / Xudoyi Taolo xalqlarga merosini berganda, / inson farzandlarini bir-biridan ajratganda, / U xalqlarning chegaralarini / Isroil farzandlarining soniga ko'ra belgiladi. / Chunki Egamizning ulushi — Uning xalqi, / Yoqub — Uning meros qismidir."
+     "en": "Is this the way you repay Yahweh,\nfoolish and unwise people?\nIsn’t he your father who has bought you?\nHe has made you and established you.\nRemember the days of old.\nConsider the years of many generations.\nAsk your father, and he will show you;\nyour elders, and they will tell you.\nWhen the Most High gave to the nations their inheritance,\nwhen he separated the children of men,\nhe set the bounds of the peoples\naccording to the number of the children of Israel.\nFor Yahweh’s portion is his people.\nJacob is the lot of his inheritance.",
+     "uz": "Egamizga shunday javob qaytarasanmi,\ney nodon va aqlsiz xalq?\nU seni sotib olgan otang emasmi?\nU seni yaratdi va barpo etdi.\nQadimgi kunlarni esla.\nKo'p avlodlarning yillarini o'yla.\nOtangdan so'ra, u senga ko'rsatadi,\noqsoqollaringdan so'ra, ular senga aytadi.\nXudoyi Taolo xalqlarga merosini berganda,\ninson farzandlarini bir-biridan ajratganda,\nU xalqlarning chegaralarini\nIsroil farzandlarining soniga ko'ra belgiladi.\nChunki Egamizning ulushi — Uning xalqi,\nYoqub — Uning meros qismidir."
     },
     {
-     "en": "He found him in a desert land, / in the waste howling wilderness. / He surrounded him. / He cared for him. / He kept him as the apple of his eye. / As an eagle that stirs up her nest, / that flutters over her young, / he spread abroad his wings, / he took them, / he bore them on his feathers. / Yahweh alone led him. / There was no foreign god with him. / He made him ride on the high places of the earth. / He ate the increase of the field. / He caused him to suck honey out of the rock, / oil out of the flinty rock; / butter from the herd, and milk from the flock, / with fat of lambs, / rams of the breed of Bashan, and goats, / with the finest of the wheat. / From the blood of the grape, you drank wine.",
-     "uz": "U uni cho'l yurtda, / huvillab yotgan bo'm-bo'sh sahroda topdi. / U uni o'rab oldi. / U unga g'amxo'rlik qildi. / U uni ko'zining qorachig'iday asradi. / Uyasini qo'zg'atadigan, / bolalari ustida qanot qoqadigan burgutday, / U qanotlarini yoydi, / ularni oldi, / ularni patlari ustida ko'tardi. / Uni yolg'iz Egamiz yetakladi. / U bilan birga hech qanday begona xudo yo'q edi. / U uni yerning yuksak joylaridan olib o'tdi. / U dalaning hosilini yedi. / U unga qoyadan asal, / chaqmoqtosh qoyadan moy emizdi. / Unga podadan saryog' va suruvdan sut, / qo'zilarning yog'i bilan, / Bashan zotli qo'chqorlar va echkilar, / bug'doyning eng sarasini berdi. / Uzumning qonidan sharob ichding."
+     "en": "He found him in a desert land,\nin the waste howling wilderness.\nHe surrounded him.\nHe cared for him.\nHe kept him as the apple of his eye.\nAs an eagle that stirs up her nest,\nthat flutters over her young,\nhe spread abroad his wings,\nhe took them,\nhe bore them on his feathers.\nYahweh alone led him.\nThere was no foreign god with him.\nHe made him ride on the high places of the earth.\nHe ate the increase of the field.\nHe caused him to suck honey out of the rock,\noil out of the flinty rock;\nbutter from the herd, and milk from the flock,\nwith fat of lambs,\nrams of the breed of Bashan, and goats,\nwith the finest of the wheat.\nFrom the blood of the grape, you drank wine.",
+     "uz": "U uni cho'l yurtda,\nhuvillab yotgan bo'm-bo'sh sahroda topdi.\nU uni o'rab oldi.\nU unga g'amxo'rlik qildi.\nU uni ko'zining qorachig'iday asradi.\nUyasini qo'zg'atadigan,\nbolalari ustida qanot qoqadigan burgutday,\nU qanotlarini yoydi,\nularni oldi,\nularni patlari ustida ko'tardi.\nUni yolg'iz Egamiz yetakladi.\nU bilan birga hech qanday begona xudo yo'q edi.\nU uni yerning yuksak joylaridan olib o'tdi.\nU dalaning hosilini yedi.\nU unga qoyadan asal,\nchaqmoqtosh qoyadan moy emizdi.\nUnga podadan saryog' va suruvdan sut,\nqo'zilarning yog'i bilan,\nBashan zotli qo'chqorlar va echkilar,\nbug'doyning eng sarasini berdi.\nUzumning qonidan sharob ichding."
     },
     {
-     "en": "But Jeshurun grew fat, and kicked. / You have grown fat. / You have grown thick. / You have become sleek. / Then he abandoned God who made him, / and rejected the Rock of his salvation. / They moved him to jealousy with strange gods. / They provoked him to anger with abominations. / They sacrificed to demons, not God, / to gods that they didn’t know, / to new gods that came up recently, / which your fathers didn’t dread. / Of the Rock who became your father, you are unmindful, / and have forgotten God who gave you birth.",
-     "uz": "Ammo Yeshurun semirdi va tepdi. / Sen semirding. / Sen yo'g'onlashding. / Sen yaltirab qolding. / Shunda u o'zini yaratgan Xudoni tark etdi / va o'z najotining Qoyasini rad etdi. / Ular begona xudolar bilan Uning rashkini uyg'otdilar. / Ular jirkanch narsalar bilan Uning g'azabini qo'zg'atdilar. / Ular Xudoga emas, jinlarga qurbonlik keltirdilar, / o'zlari bilmagan xudolarga, / yaqinda paydo bo'lgan yangi xudolarga, / ota-bobolaringiz qo'rqmagan xudolarga. / O'zingga Ota bo'lgan Qoyani unutding, / seni dunyoga keltirgan Xudoni yodingdan chiqarding."
+     "en": "But Jeshurun grew fat, and kicked.\nYou have grown fat.\nYou have grown thick.\nYou have become sleek.\nThen he abandoned God who made him,\nand rejected the Rock of his salvation.\nThey moved him to jealousy with strange gods.\nThey provoked him to anger with abominations.\nThey sacrificed to demons, not God,\nto gods that they didn’t know,\nto new gods that came up recently,\nwhich your fathers didn’t dread.\nOf the Rock who became your father, you are unmindful,\nand have forgotten God who gave you birth.",
+     "uz": "Ammo Yeshurun semirdi va tepdi.\nSen semirding.\nSen yo'g'onlashding.\nSen yaltirab qolding.\nShunda u o'zini yaratgan Xudoni tark etdi\nva o'z najotining Qoyasini rad etdi.\nUlar begona xudolar bilan Uning rashkini uyg'otdilar.\nUlar jirkanch narsalar bilan Uning g'azabini qo'zg'atdilar.\nUlar Xudoga emas, jinlarga qurbonlik keltirdilar,\no'zlari bilmagan xudolarga,\nyaqinda paydo bo'lgan yangi xudolarga,\nota-bobolaringiz qo'rqmagan xudolarga.\nO'zingga Ota bo'lgan Qoyani unutding,\nseni dunyoga keltirgan Xudoni yodingdan chiqarding."
     },
     {
-     "en": "Yahweh saw and abhorred, / because of the provocation of his sons and his daughters. / He said, “I will hide my face from them. / I will see what their end will be; / for they are a very perverse generation, / children in whom is no faithfulness. / They have moved me to jealousy with that which is not God. / They have provoked me to anger with their vanities. / I will move them to jealousy with those who are not a people. / I will provoke them to anger with a foolish nation. / For a fire is kindled in my anger, / that burns to the lowest Sheol, / devours the earth with its increase, / and sets the foundations of the mountains on fire.",
-     "uz": "Egamiz buni ko'rib, jirkandi, / chunki O'z o'g'illari va qizlari Uning g'azabini qo'zg'atdi. / U dedi: «Men ulardan yuzimni yashiraman. / Ularning oxiri nima bo'lishini ko'raman, / chunki ular juda egri avlod, / sadoqati yo'q farzandlardir. / Ular Xudo bo'lmagan narsa bilan Mening rashkimni uyg'otdilar. / Ular behuda narsalari bilan Mening g'azabimni qo'zg'atdilar. / Men xalq bo'lmaganlar bilan ularning rashkini uyg'otaman. / Nodon xalq bilan ularning g'azabini qo'zg'ataman. / Chunki Mening g'azabimdan olov yondi, / u o'liklar diyorining eng tubigacha yonadi, / yerni hosili bilan yutib yuboradi / va tog'larning poydevorlariga o't qo'yadi."
+     "en": "Yahweh saw and abhorred,\nbecause of the provocation of his sons and his daughters.\nHe said, “I will hide my face from them.\nI will see what their end will be;\nfor they are a very perverse generation,\nchildren in whom is no faithfulness.\nThey have moved me to jealousy with that which is not God.\nThey have provoked me to anger with their vanities.\nI will move them to jealousy with those who are not a people.\nI will provoke them to anger with a foolish nation.\nFor a fire is kindled in my anger,\nthat burns to the lowest Sheol,\ndevours the earth with its increase,\nand sets the foundations of the mountains on fire.",
+     "uz": "Egamiz buni ko'rib, jirkandi,\nchunki O'z o'g'illari va qizlari Uning g'azabini qo'zg'atdi.\nU dedi: «Men ulardan yuzimni yashiraman.\nUlarning oxiri nima bo'lishini ko'raman,\nchunki ular juda egri avlod,\nsadoqati yo'q farzandlardir.\nUlar Xudo bo'lmagan narsa bilan Mening rashkimni uyg'otdilar.\nUlar behuda narsalari bilan Mening g'azabimni qo'zg'atdilar.\nMen xalq bo'lmaganlar bilan ularning rashkini uyg'otaman.\nNodon xalq bilan ularning g'azabini qo'zg'ataman.\nChunki Mening g'azabimdan olov yondi,\nu o'liklar diyorining eng tubigacha yonadi,\nyerni hosili bilan yutib yuboradi\nva tog'larning poydevorlariga o't qo'yadi."
     },
     {
-     "en": "“I will heap evils on them. / I will spend my arrows on them. / They shall be wasted with hunger, / and devoured with burning heat / and bitter destruction. / I will send the teeth of animals on them, / with the venom of vipers that glide in the dust. / Outside the sword will bereave, / and in the rooms, terror; / on both young man and virgin, / the nursing infant with the gray-haired man. / I said that I would scatter them afar. / I would make their memory to cease from among men; / were it not that I feared the provocation of the enemy, / lest their adversaries should judge wrongly, / lest they should say, ‘Our hand is exalted, / Yahweh has not done all this.’”",
-     "uz": "Men ularning ustiga yovuzliklarni uyib tashlayman. / O'qlarimni ularga otib tugataman. / Ular ochlikdan qurib ketadi, / jazirama issiq / va achchiq halokat ularni yutib yuboradi. / Men ularga hayvonlarning tishlarini / va tuproqda sudraladigan ilonlarning zahrini yuboraman. / Tashqarida qilich judo qiladi, / xonalarda esa dahshat; / yigitni ham, bokira qizni ham, / emizikli go'dakni ham, sochi oqargan odamni ham. / Men: „Ularni uzoqlarga tarqatib yuborardim, / insonlar orasida ularning xotirasini yo'q qilardim“, dedim. / Ammo dushmanning g'azabni qo'zg'atishidan xavotir oldim, / raqiblari noto'g'ri hukm chiqarmasin, / ular: „Bizning qo'limiz baland keldi, / bularning hammasini Egamiz qilmadi“, demasin, dedim»."
+     "en": "“I will heap evils on them.\nI will spend my arrows on them.\nThey shall be wasted with hunger,\nand devoured with burning heat\nand bitter destruction.\nI will send the teeth of animals on them,\nwith the venom of vipers that glide in the dust.\nOutside the sword will bereave,\nand in the rooms, terror;\non both young man and virgin,\nthe nursing infant with the gray-haired man.\nI said that I would scatter them afar.\nI would make their memory to cease from among men;\nwere it not that I feared the provocation of the enemy,\nlest their adversaries should judge wrongly,\nlest they should say, ‘Our hand is exalted,\nYahweh has not done all this.’”",
+     "uz": "Men ularning ustiga yovuzliklarni uyib tashlayman.\nO'qlarimni ularga otib tugataman.\nUlar ochlikdan qurib ketadi,\njazirama issiq\nva achchiq halokat ularni yutib yuboradi.\nMen ularga hayvonlarning tishlarini\nva tuproqda sudraladigan ilonlarning zahrini yuboraman.\nTashqarida qilich judo qiladi,\nxonalarda esa dahshat;\nyigitni ham, bokira qizni ham,\nemizikli go'dakni ham, sochi oqargan odamni ham.\nMen: „Ularni uzoqlarga tarqatib yuborardim,\ninsonlar orasida ularning xotirasini yo'q qilardim“, dedim.\nAmmo dushmanning g'azabni qo'zg'atishidan xavotir oldim,\nraqiblari noto'g'ri hukm chiqarmasin,\nular: „Bizning qo'limiz baland keldi,\nbularning hammasini Egamiz qilmadi“, demasin, dedim»."
     },
     {
-     "en": "For they are a nation void of counsel. / There is no understanding in them. / Oh that they were wise, that they understood this, / that they would consider their latter end! / How could one chase a thousand, / and two put ten thousand to flight, / unless their Rock had sold them, / and Yahweh had delivered them up? / For their rock is not as our Rock, / even our enemies themselves concede. / For their vine is of the vine of Sodom, / of the fields of Gomorrah. / Their grapes are poison grapes. / Their clusters are bitter.",
-     "uz": "Chunki ular maslahatdan mahrum xalqdir. / Ularda tushuncha yo'q. / Qani endi ular dono bo'lib, buni tushunsa, / o'zlarining oxirini o'ylab ko'rsa! / Agar Qoyasi ularni sotmaganida / va Egamiz ularni topshirmaganida, / qanday qilib bir kishi ming kishini quvardi, / ikki kishi o'n ming kishini qochirardi? / Chunki ularning qoyasi bizning Qoyamizday emas, / buni hatto dushmanlarimizning o'zi ham tan oladi. / Chunki ularning toki Sado'm tokidan, / G'amo'ra dalalaridandir. / Ularning uzumlari zaharli uzumlardir. / Ularning uzum boshlari achchiqdir."
+     "en": "For they are a nation void of counsel.\nThere is no understanding in them.\nOh that they were wise, that they understood this,\nthat they would consider their latter end!\nHow could one chase a thousand,\nand two put ten thousand to flight,\nunless their Rock had sold them,\nand Yahweh had delivered them up?\nFor their rock is not as our Rock,\neven our enemies themselves concede.\nFor their vine is of the vine of Sodom,\nof the fields of Gomorrah.\nTheir grapes are poison grapes.\nTheir clusters are bitter.",
+     "uz": "Chunki ular maslahatdan mahrum xalqdir.\nUlarda tushuncha yo'q.\nQani endi ular dono bo'lib, buni tushunsa,\no'zlarining oxirini o'ylab ko'rsa!\nAgar Qoyasi ularni sotmaganida\nva Egamiz ularni topshirmaganida,\nqanday qilib bir kishi ming kishini quvardi,\nikki kishi o'n ming kishini qochirardi?\nChunki ularning qoyasi bizning Qoyamizday emas,\nbuni hatto dushmanlarimizning o'zi ham tan oladi.\nChunki ularning toki Sado'm tokidan,\nG'amo'ra dalalaridandir.\nUlarning uzumlari zaharli uzumlardir.\nUlarning uzum boshlari achchiqdir."
     },
     {
-     "en": "Their wine is the poison of serpents, / the cruel venom of asps. / “Isn’t this laid up in store with me, / sealed up among my treasures? / Vengeance is mine, and recompense, / at the time when their foot slides; / for the day of their calamity is at hand. / Their doom rushes at them.” / For Yahweh will judge his people, / and have compassion on his servants, / when he sees that their power is gone; / that there is no one remaining, shut up or left at large. / He will say, “Where are their gods, / the rock in which they took refuge; / which ate the fat of their sacrifices, / and drank the wine of their drink offering? / Let them rise up and help you! / Let them be your protection.",
-     "uz": "Ularning sharobi ilonlarning zahri, / kobralarning shafqatsiz zahridir. / «Bu Mening huzurimda saqlab qo'yilmaganmi, / xazinalarim orasida muhrlanmaganmi? / Qasos ham, qaytim ham Menikidir, / ularning oyog'i toyadigan vaqtda. / Chunki ularning falokat kuni yaqin. / Ularning halokati ustiga shoshilib kelyapti». / Chunki Egamiz O'z xalqini hukm qiladi / va xizmatkorlariga rahm qiladi, / ularning kuchi ketganini, / qamalgan ham, ozod qolgan ham qolmaganini ko'rganda. / U aytadi: «Ularning xudolari qani, / ular panoh topgan qoya qani? / Qurbonliklarining yog'ini yegan, / quyma nazrlarining sharobini ichganlar qani? / Ular turib, sizlarga yordam bersin! / Ular sizlarga himoya bo'lsin!"
+     "en": "Their wine is the poison of serpents,\nthe cruel venom of asps.\n“Isn’t this laid up in store with me,\nsealed up among my treasures?\nVengeance is mine, and recompense,\nat the time when their foot slides;\nfor the day of their calamity is at hand.\nTheir doom rushes at them.”\nFor Yahweh will judge his people,\nand have compassion on his servants,\nwhen he sees that their power is gone;\nthat there is no one remaining, shut up or left at large.\nHe will say, “Where are their gods,\nthe rock in which they took refuge;\nwhich ate the fat of their sacrifices,\nand drank the wine of their drink offering?\nLet them rise up and help you!\nLet them be your protection.",
+     "uz": "Ularning sharobi ilonlarning zahri,\nkobralarning shafqatsiz zahridir.\n«Bu Mening huzurimda saqlab qo'yilmaganmi,\nxazinalarim orasida muhrlanmaganmi?\nQasos ham, qaytim ham Menikidir,\nularning oyog'i toyadigan vaqtda.\nChunki ularning falokat kuni yaqin.\nUlarning halokati ustiga shoshilib kelyapti».\nChunki Egamiz O'z xalqini hukm qiladi\nva xizmatkorlariga rahm qiladi,\nularning kuchi ketganini,\nqamalgan ham, ozod qolgan ham qolmaganini ko'rganda.\nU aytadi: «Ularning xudolari qani,\nular panoh topgan qoya qani?\nQurbonliklarining yog'ini yegan,\nquyma nazrlarining sharobini ichganlar qani?\nUlar turib, sizlarga yordam bersin!\nUlar sizlarga himoya bo'lsin!"
     },
     {
-     "en": "“See now that I myself am he. / There is no god with me. / I kill and I make alive. / I wound and I heal. / There is no one who can deliver out of my hand. / For I lift up my hand to heaven and declare, / as I live forever, / if I sharpen my glittering sword, / my hand grasps it in judgment; / I will take vengeance on my adversaries, / and will repay those who hate me. / I will make my arrows drunk with blood. / My sword shall devour flesh with the blood of the slain and the captives, / from the head of the leaders of the enemy.”",
-     "uz": "Endi ko'ringlar: Men, Men O'shaman. / Men bilan birga boshqa xudo yo'q. / Men o'ldiraman va Men tiriltiraman. / Men yaralayman va Men shifo beraman. / Mening qo'limdan qutqara oladigan hech kim yo'q. / Chunki Men qo'limni osmonga ko'tarib, e'lon qilaman: / Men abadiy tirik ekanman, / agar yaltiroq qilichimni charxlasam / va qo'lim hukm uchun uni ushlasa, / raqiblarimdan qasos olaman / va Mendan nafratlanadiganlarga qaytaraman. / O'qlarimni qonga mast qilaman. / Qilichim o'ldirilganlar va asirlarning qoni bilan go'sht yeydi, / dushman yo'lboshchilarining boshidan»."
+     "en": "“See now that I myself am he.\nThere is no god with me.\nI kill and I make alive.\nI wound and I heal.\nThere is no one who can deliver out of my hand.\nFor I lift up my hand to heaven and declare,\nas I live forever,\nif I sharpen my glittering sword,\nmy hand grasps it in judgment;\nI will take vengeance on my adversaries,\nand will repay those who hate me.\nI will make my arrows drunk with blood.\nMy sword shall devour flesh with the blood of the slain and the captives,\nfrom the head of the leaders of the enemy.”",
+     "uz": "Endi ko'ringlar: Men, Men O'shaman.\nMen bilan birga boshqa xudo yo'q.\nMen o'ldiraman va Men tiriltiraman.\nMen yaralayman va Men shifo beraman.\nMening qo'limdan qutqara oladigan hech kim yo'q.\nChunki Men qo'limni osmonga ko'tarib, e'lon qilaman:\nMen abadiy tirik ekanman,\nagar yaltiroq qilichimni charxlasam\nva qo'lim hukm uchun uni ushlasa,\nraqiblarimdan qasos olaman\nva Mendan nafratlanadiganlarga qaytaraman.\nO'qlarimni qonga mast qilaman.\nQilichim o'ldirilganlar va asirlarning qoni bilan go'sht yeydi,\ndushman yo'lboshchilarining boshidan»."
     },
     {
-     "en": "Rejoice, you nations, with his people, / for he will avenge the blood of his servants. / He will take vengeance on his adversaries, / and will make atonement for his land and for his people.",
-     "uz": "Ey xalqlar, Uning xalqi bilan birga shodlaninglar, / chunki U xizmatkorlarining qoni uchun qasos oladi. / U raqiblaridan qasos oladi / va O'z yurti hamda O'z xalqi uchun poklanish marosimini o'tkazadi."
+     "en": "Rejoice, you nations, with his people,\nfor he will avenge the blood of his servants.\nHe will take vengeance on his adversaries,\nand will make atonement for his land and for his people.",
+     "uz": "Ey xalqlar, Uning xalqi bilan birga shodlaninglar,\nchunki U xizmatkorlarining qoni uchun qasos oladi.\nU raqiblaridan qasos oladi\nva O'z yurti hamda O'z xalqi uchun poklanish marosimini o'tkazadi."
     },
     {
      "en": "Moses came and spoke all the words of this song in the ears of the people, he and Joshua the son of Nun. Moses finished reciting all these words to all Israel. He said to them, “Set your heart to all the words which I testify to you today, which you shall command your children to observe to do, all the words of this law. For it is no vain thing for you; because it is your life, and through this thing you shall prolong your days in the land, where you go over the Jordan to possess it.”",
@@ -17564,42 +17565,42 @@
     {
      "t": "faithfulness",
      "uz": "sodiqlik, sadoqat",
-     "ex": "…work is perfect, / for all his ways are just. / A God of faithfulness who does no wrong, / just and right is he. / They have dealt…"
+     "ex": "…work is perfect, for all his ways are just. A God of faithfulness who does no wrong, just and right is he. They have dealt…"
     },
     {
      "t": "crooked",
      "uz": "egri, qing'ir; nopok",
-     "ex": "…because of their defect. / They are a perverse and crooked generation."
+     "ex": "…because of their defect. They are a perverse and crooked generation."
     },
     {
      "t": "the apple of his eye",
      "uz": "ko'zining qorachig'i, eng aziz narsasi",
-     "ex": "…/ He surrounded him. / He cared for him. / He kept him as the apple of his eye. / As an eagle that stirs up her nest, / that flutters…"
+     "ex": "…/ He surrounded him. He cared for him. He kept him as the apple of his eye. As an eagle that stirs up her nest, that flutters…"
     },
     {
      "t": "unmindful",
      "uz": "unutgan, e'tiborsiz",
-     "ex": "…dread. / Of the Rock who became your father, you are unmindful, / and have forgotten God who gave you birth."
+     "ex": "…dread. Of the Rock who became your father, you are unmindful, and have forgotten God who gave you birth."
     },
     {
      "t": "provoked",
      "uz": "(g'azabini) qo'zg'atdi",
-     "ex": "…/ They moved him to jealousy with strange gods. / They provoked him to anger with abominations. / They sacrificed to demons, not God,…"
+     "ex": "…/ They moved him to jealousy with strange gods. They provoked him to anger with abominations. They sacrificed to demons, not God,…"
     },
     {
      "t": "vengeance",
      "uz": "qasos",
-     "ex": "…up in store with me, / sealed up among my treasures? / Vengeance is mine, and recompense, / at the time when their foot slides; / for…"
+     "ex": "…up in store with me, sealed up among my treasures? Vengeance is mine, and recompense, at the time when their foot slides; for…"
     },
     {
      "t": "calamity",
      "uz": "falokat",
-     "ex": "…at the time when their foot slides; / for the day of their calamity is at hand. / Their doom rushes at them.” / For Yahweh will judge his…"
+     "ex": "…at the time when their foot slides; for the day of their calamity is at hand. Their doom rushes at them.” For Yahweh will judge his…"
     },
     {
      "t": "took refuge",
      "uz": "panoh topdi",
-     "ex": "…will say, “Where are their gods, / the rock in which they took refuge; / which ate the fat of their sacrifices, / and drank the wine of…"
+     "ex": "…will say, “Where are their gods, the rock in which they took refuge; which ate the fat of their sacrifices, and drank the wine of…"
     }
    ],
    "quiz": [
@@ -17650,134 +17651,134 @@
      "uz": "Xudoning odami Muso o'limidan oldin Isroil farzandlarini duo qilib aytgan barakali so'zlar shudir. U shunday dedi:"
     },
     {
-     "en": "“Yahweh came from Sinai, / and rose from Seir to them. / He shone from Mount Paran. / He came from the ten thousands of holy ones. / At his right hand was a fiery law for them. / Yes, he loves the people. / All his saints are in your hand. / They sat down at your feet. / Each receives your words. / Moses commanded us a law, / an inheritance for the assembly of Jacob. / He was king in Jeshurun, / when the heads of the people were gathered, / all the tribes of Israel together.",
-     "uz": "«Egamiz Sinaydan keldi, / ularga Seirdan ko'tarildi. / U Poron tog'idan nur sochdi. / U o'n minglab muqaddaslar orasidan keldi. / O'ng qo'lida ular uchun olovli qonun bor edi. / Ha, U xalqni sevadi. / Uning barcha muqaddaslari Sening qo'lingdadir. / Ular Sening oyoqlaring oldiga o'tirdi. / Har biri Sening so'zlaringni qabul qiladi. / Muso bizga qonunni, / Yoqub jamoat yig'iniga merosni amr qildi. / U Yeshurunda shoh edi, / xalqning boshliqlari yig'ilganda, / Isroilning barcha qabilalari birga bo'lganda."
+     "en": "“Yahweh came from Sinai,\nand rose from Seir to them.\nHe shone from Mount Paran.\nHe came from the ten thousands of holy ones.\nAt his right hand was a fiery law for them.\nYes, he loves the people.\nAll his saints are in your hand.\nThey sat down at your feet.\nEach receives your words.\nMoses commanded us a law,\nan inheritance for the assembly of Jacob.\nHe was king in Jeshurun,\nwhen the heads of the people were gathered,\nall the tribes of Israel together.",
+     "uz": "«Egamiz Sinaydan keldi,\nularga Seirdan ko'tarildi.\nU Poron tog'idan nur sochdi.\nU o'n minglab muqaddaslar orasidan keldi.\nO'ng qo'lida ular uchun olovli qonun bor edi.\nHa, U xalqni sevadi.\nUning barcha muqaddaslari Sening qo'lingdadir.\nUlar Sening oyoqlaring oldiga o'tirdi.\nHar biri Sening so'zlaringni qabul qiladi.\nMuso bizga qonunni,\nYoqub jamoat yig'iniga merosni amr qildi.\nU Yeshurunda shoh edi,\nxalqning boshliqlari yig'ilganda,\nIsroilning barcha qabilalari birga bo'lganda."
     },
     {
-     "en": "“Let Reuben live, and not die; / Nor let his men be few.”",
-     "uz": "Ruben yashasin va o'lmasin, / uning odamlari oz bo'lmasin»."
+     "en": "“Let Reuben live, and not die;\nNor let his men be few.”",
+     "uz": "Ruben yashasin va o'lmasin,\nuning odamlari oz bo'lmasin»."
     },
     {
      "en": "This is for Judah. He said,",
      "uz": "Yahudo haqidagi so'z shudir. U dedi:"
     },
     {
-     "en": "“Hear, Yahweh, the voice of Judah. / Bring him in to his people. / With his hands he contended for himself. / You shall be a help against his adversaries.”",
-     "uz": "«Ey Egam, Yahudoning ovozini eshit. / Uni o'z xalqi oldiga olib kir. / U o'z qo'llari bilan o'zi uchun kurashdi. / Sen raqiblariga qarshi unga yordam bo'lasan»."
+     "en": "“Hear, Yahweh, the voice of Judah.\nBring him in to his people.\nWith his hands he contended for himself.\nYou shall be a help against his adversaries.”",
+     "uz": "«Ey Egam, Yahudoning ovozini eshit.\nUni o'z xalqi oldiga olib kir.\nU o'z qo'llari bilan o'zi uchun kurashdi.\nSen raqiblariga qarshi unga yordam bo'lasan»."
     },
     {
      "en": "About Levi he said,",
      "uz": "Levi haqida u dedi:"
     },
     {
-     "en": "“Your Thummim and your Urim are with your godly one, / whom you proved at Massah, / with whom you contended at the waters of Meribah. / He said of his father, and of his mother, ‘I have not seen him.’ / He didn’t acknowledge his brothers, / nor did he know his own children; / for they have observed your word, / and keep your covenant. / They shall teach Jacob your ordinances, / and Israel your law. / They shall put incense before you, / and whole burnt offering on your altar. / Yahweh, bless his skills. / Accept the work of his hands. / Strike through the hips of those who rise up against him, / of those who hate him, that they not rise again.”",
-     "uz": "«Sening Tummiming va Uriming taqvodor kishing bilandir. / Sen uni Massada sinading, / Meriva suvlari oldida u bilan tortishding. / U otasi va onasi haqida: „Men uni ko'rmaganman“, dedi. / U aka-ukalarini tan olmadi, / o'z farzandlarini ham bilmadi. / Chunki ular Sening so'zingga rioya qildilar / va Sening ahdingni saqlaydilar. / Ular Yoqubga hukmlaringni, / Isroilga qonuningni o'rgatadilar. / Ular Sening oldingga tutatqi, / qurbongohingga butunlay kuydiriladigan qurbonlik qo'yadilar. / Ey Egam, uning mahoratiga baraka ber. / Qo'llarining ishini qabul qil. / Unga qarshi ko'tarilganlarning, / undan nafratlanganlarning belini sindir, toki ular qayta turmasin»."
+     "en": "“Your Thummim and your Urim are with your godly one,\nwhom you proved at Massah,\nwith whom you contended at the waters of Meribah.\nHe said of his father, and of his mother, ‘I have not seen him.’\nHe didn’t acknowledge his brothers,\nnor did he know his own children;\nfor they have observed your word,\nand keep your covenant.\nThey shall teach Jacob your ordinances,\nand Israel your law.\nThey shall put incense before you,\nand whole burnt offering on your altar.\nYahweh, bless his skills.\nAccept the work of his hands.\nStrike through the hips of those who rise up against him,\nof those who hate him, that they not rise again.”",
+     "uz": "«Sening Tummiming va Uriming taqvodor kishing bilandir.\nSen uni Massada sinading,\nMeriva suvlari oldida u bilan tortishding.\nU otasi va onasi haqida: „Men uni ko'rmaganman“, dedi.\nU aka-ukalarini tan olmadi,\no'z farzandlarini ham bilmadi.\nChunki ular Sening so'zingga rioya qildilar\nva Sening ahdingni saqlaydilar.\nUlar Yoqubga hukmlaringni,\nIsroilga qonuningni o'rgatadilar.\nUlar Sening oldingga tutatqi,\nqurbongohingga butunlay kuydiriladigan qurbonlik qo'yadilar.\nEy Egam, uning mahoratiga baraka ber.\nQo'llarining ishini qabul qil.\nUnga qarshi ko'tarilganlarning,\nundan nafratlanganlarning belini sindir, toki ular qayta turmasin»."
     },
     {
      "en": "About Benjamin he said,",
      "uz": "Benyamin haqida u dedi:"
     },
     {
-     "en": "“The beloved of Yahweh will dwell in safety by him. / He covers him all day long. / He dwells between his shoulders.”",
-     "uz": "«Egamizning sevgani Uning yonida xavfsiz yashaydi. / U uni kun bo'yi panohida saqlaydi. / U uning yelkalari orasida yashaydi»."
+     "en": "“The beloved of Yahweh will dwell in safety by him.\nHe covers him all day long.\nHe dwells between his shoulders.”",
+     "uz": "«Egamizning sevgani Uning yonida xavfsiz yashaydi.\nU uni kun bo'yi panohida saqlaydi.\nU uning yelkalari orasida yashaydi»."
     },
     {
      "en": "About Joseph he said,",
      "uz": "Yusuf haqida u dedi:"
     },
     {
-     "en": "“His land is blessed by Yahweh, / for the precious things of the heavens, for the dew, / for the deep that couches beneath, / for the precious things of the fruits of the sun, / for the precious things that the moon can yield, / for the best things of the ancient mountains, / for the precious things of the everlasting hills, / for the precious things of the earth and its fullness, / the good will of him who lived in the bush. / Let this come on the head of Joseph, / on the crown of the head of him who was separated from his brothers.",
-     "uz": "«Uning yurtini Egamiz barakalagan: / osmonning qimmatbaho ne'matlari bilan, shudring bilan, / ostda yotgan tubsiz suvlar bilan, / quyosh yetiltirgan mevalarning qimmatbaho ne'matlari bilan, / oy bera oladigan qimmatbaho ne'matlar bilan, / qadimgi tog'larning eng yaxshi narsalari bilan, / abadiy tepaliklarning qimmatbaho ne'matlari bilan, / yer va uning to'laligining qimmatbaho ne'matlari bilan, / butada yashagan Zotning marhamati bilan. / Bu Yusufning boshiga, / aka-ukalaridan ajratilganning boshi tepasiga tushsin."
+     "en": "“His land is blessed by Yahweh,\nfor the precious things of the heavens, for the dew,\nfor the deep that couches beneath,\nfor the precious things of the fruits of the sun,\nfor the precious things that the moon can yield,\nfor the best things of the ancient mountains,\nfor the precious things of the everlasting hills,\nfor the precious things of the earth and its fullness,\nthe good will of him who lived in the bush.\nLet this come on the head of Joseph,\non the crown of the head of him who was separated from his brothers.",
+     "uz": "«Uning yurtini Egamiz barakalagan:\nosmonning qimmatbaho ne'matlari bilan, shudring bilan,\nostda yotgan tubsiz suvlar bilan,\nquyosh yetiltirgan mevalarning qimmatbaho ne'matlari bilan,\noy bera oladigan qimmatbaho ne'matlar bilan,\nqadimgi tog'larning eng yaxshi narsalari bilan,\nabadiy tepaliklarning qimmatbaho ne'matlari bilan,\nyer va uning to'laligining qimmatbaho ne'matlari bilan,\nbutada yashagan Zotning marhamati bilan.\nBu Yusufning boshiga,\naka-ukalaridan ajratilganning boshi tepasiga tushsin."
     },
     {
-     "en": "The firstborn of his herd, majesty is his. / His horns are the horns of the wild ox. / With them he will push all the peoples, to the ends of the earth. / They are the ten thousands of Ephraim. / They are the thousands of Manasseh.”",
-     "uz": "Podasining birinchi tug'ilgani — ulug'vorlik unikidir. / Uning shoxlari yovvoyi ho'kizning shoxlaridir. / Ular bilan u barcha xalqlarni yerning chetlarigacha suzadi. / Bular Efrayimning o'n mingliklaridir. / Bular Manashening mingliklaridir»."
+     "en": "The firstborn of his herd, majesty is his.\nHis horns are the horns of the wild ox.\nWith them he will push all the peoples, to the ends of the earth.\nThey are the ten thousands of Ephraim.\nThey are the thousands of Manasseh.”",
+     "uz": "Podasining birinchi tug'ilgani — ulug'vorlik unikidir.\nUning shoxlari yovvoyi ho'kizning shoxlaridir.\nUlar bilan u barcha xalqlarni yerning chetlarigacha suzadi.\nBular Efrayimning o'n mingliklaridir.\nBular Manashening mingliklaridir»."
     },
     {
      "en": "About Zebulun he said,",
      "uz": "Zabulun haqida u dedi:"
     },
     {
-     "en": "“Rejoice, Zebulun, in your going out; / and Issachar, in your tents. / They will call the peoples to the mountain. / There they will offer sacrifices of righteousness, / for they will draw out the abundance of the seas, / the hidden treasures of the sand.”",
-     "uz": "«Ey Zabulun, yo'lga chiqishingda shodlan, / ey Issaxar, sen ham chodirlaringda shodlan. / Ular xalqlarni toqqa chaqiradilar. / U yerda solihlik qurbonliklarini keltiradilar, / chunki ular dengizlarning mo'lligini, / qumning yashirin xazinalarini chiqarib oladilar»."
+     "en": "“Rejoice, Zebulun, in your going out;\nand Issachar, in your tents.\nThey will call the peoples to the mountain.\nThere they will offer sacrifices of righteousness,\nfor they will draw out the abundance of the seas,\nthe hidden treasures of the sand.”",
+     "uz": "«Ey Zabulun, yo'lga chiqishingda shodlan,\ney Issaxar, sen ham chodirlaringda shodlan.\nUlar xalqlarni toqqa chaqiradilar.\nU yerda solihlik qurbonliklarini keltiradilar,\nchunki ular dengizlarning mo'lligini,\nqumning yashirin xazinalarini chiqarib oladilar»."
     },
     {
      "en": "About Gad he said,",
      "uz": "Gad haqida u dedi:"
     },
     {
-     "en": "“He who enlarges Gad is blessed. / He dwells as a lioness, / and tears the arm, yes, the crown of the head. / He provided the first part for himself, / for the lawgiver’s portion reserved was reserved for him. / He came with the heads of the people. / He executed the righteousness of Yahweh, / His ordinances with Israel.”",
-     "uz": "«Gadni kengaytirgan Zot barakalidir. / U ona sherday yashaydi, / qo'lni, ha, boshning tepasini ham yulqib oladi. / U birinchi qismni o'zi uchun ta'minladi, / chunki qonun beruvchining ajratilgan ulushi unga saqlab qo'yilgan edi. / U xalqning boshliqlari bilan keldi. / U Egamizning adolatini / va Uning Isroilga doir hukmlarini bajardi»."
+     "en": "“He who enlarges Gad is blessed.\nHe dwells as a lioness,\nand tears the arm, yes, the crown of the head.\nHe provided the first part for himself,\nfor the lawgiver’s portion reserved was reserved for him.\nHe came with the heads of the people.\nHe executed the righteousness of Yahweh,\nHis ordinances with Israel.”",
+     "uz": "«Gadni kengaytirgan Zot barakalidir.\nU ona sherday yashaydi,\nqo'lni, ha, boshning tepasini ham yulqib oladi.\nU birinchi qismni o'zi uchun ta'minladi,\nchunki qonun beruvchining ajratilgan ulushi unga saqlab qo'yilgan edi.\nU xalqning boshliqlari bilan keldi.\nU Egamizning adolatini\nva Uning Isroilga doir hukmlarini bajardi»."
     },
     {
      "en": "About Dan he said,",
      "uz": "Dan haqida u dedi:"
     },
     {
-     "en": "“Dan is a lion’s cub / that leaps out of Bashan.”",
-     "uz": "«Dan — sher bolasi, / u Bashandan sakrab chiqadi»."
+     "en": "“Dan is a lion’s cub\nthat leaps out of Bashan.”",
+     "uz": "«Dan — sher bolasi,\nu Bashandan sakrab chiqadi»."
     },
     {
      "en": "About Naphtali he said,",
      "uz": "Naftali haqida u dedi:"
     },
     {
-     "en": "“Naphtali, satisfied with favor, / full of Yahweh’s blessing, / Possess the west and the south.”",
-     "uz": "«Ey marhamatga to'ygan, / Egamizning barakasiga to'lgan Naftali, / g'arbni va janubni egalla»."
+     "en": "“Naphtali, satisfied with favor,\nfull of Yahweh’s blessing,\nPossess the west and the south.”",
+     "uz": "«Ey marhamatga to'ygan,\nEgamizning barakasiga to'lgan Naftali,\ng'arbni va janubni egalla»."
     },
     {
      "en": "About Asher he said,",
      "uz": "Ashir haqida u dedi:"
     },
     {
-     "en": "“Asher is blessed with children. / Let him be acceptable to his brothers. / Let him dip his foot in oil. / Your bars will be iron and brass. / As your days, so your strength will be. / “There is no one like God, Jeshurun, / who rides on the heavens for your help, / in his excellency on the skies. / The eternal God is your dwelling place. / Underneath are the everlasting arms. / He thrust out the enemy from before you, / and said, ‘Destroy!’ / Israel dwells in safety; / the fountain of Jacob alone, / In a land of grain and new wine. / Yes, his heavens drop down dew.",
-     "uz": "«Ashir farzandlar bilan barakalangan. / U aka-ukalariga maqbul bo'lsin. / U oyog'ini moyga botirsin. / Darvoza tambalaring temir va bronza bo'ladi. / Kunlaring qanday bo'lsa, kuching ham shunday bo'ladi. / Ey Yeshurun, Xudoga o'xshashi yo'q. / U senga yordam berish uchun osmonlar uzra, / O'z ulug'vorligida bulutlar uzra yuradi. / Abadiy Xudo sening maskaningdir. / Ostingda abadiy qo'llar bor. / U oldingdan dushmanni haydab chiqardi / va: „Yo'q qil!“ — dedi. / Isroil xavfsiz yashaydi, / Yoqubning bulog'i yolg'iz o'zi, / don va yangi sharob yurtida. / Ha, uning osmonlaridan shudring tomadi."
+     "en": "“Asher is blessed with children.\nLet him be acceptable to his brothers.\nLet him dip his foot in oil.\nYour bars will be iron and brass.\nAs your days, so your strength will be.\n“There is no one like God, Jeshurun,\nwho rides on the heavens for your help,\nin his excellency on the skies.\nThe eternal God is your dwelling place.\nUnderneath are the everlasting arms.\nHe thrust out the enemy from before you,\nand said, ‘Destroy!’\nIsrael dwells in safety;\nthe fountain of Jacob alone,\nIn a land of grain and new wine.\nYes, his heavens drop down dew.",
+     "uz": "«Ashir farzandlar bilan barakalangan.\nU aka-ukalariga maqbul bo'lsin.\nU oyog'ini moyga botirsin.\nDarvoza tambalaring temir va bronza bo'ladi.\nKunlaring qanday bo'lsa, kuching ham shunday bo'ladi.\nEy Yeshurun, Xudoga o'xshashi yo'q.\nU senga yordam berish uchun osmonlar uzra,\nO'z ulug'vorligida bulutlar uzra yuradi.\nAbadiy Xudo sening maskaningdir.\nOstingda abadiy qo'llar bor.\nU oldingdan dushmanni haydab chiqardi\nva: „Yo'q qil!“ — dedi.\nIsroil xavfsiz yashaydi,\nYoqubning bulog'i yolg'iz o'zi,\ndon va yangi sharob yurtida.\nHa, uning osmonlaridan shudring tomadi."
     },
     {
-     "en": "You are happy, Israel! / Who is like you, a people saved by Yahweh, / the shield of your help, / the sword of your excellency? / Your enemies will submit themselves to you. / You will tread on their high places.”",
-     "uz": "Baxtlisan sen, ey Isroil! / Senga o'xshagan kim bor? Sen Egamiz qutqargan xalqsan. / U sening yordam qalqoning, / ulug'vorligingning qilichidir. / Dushmanlaring senga bo'ysunadi. / Sen ularning yuksak joylarini bosib o'tasan»."
+     "en": "You are happy, Israel!\nWho is like you, a people saved by Yahweh,\nthe shield of your help,\nthe sword of your excellency?\nYour enemies will submit themselves to you.\nYou will tread on their high places.”",
+     "uz": "Baxtlisan sen, ey Isroil!\nSenga o'xshagan kim bor? Sen Egamiz qutqargan xalqsan.\nU sening yordam qalqoning,\nulug'vorligingning qilichidir.\nDushmanlaring senga bo'ysunadi.\nSen ularning yuksak joylarini bosib o'tasan»."
     }
    ],
    "gloss": [
     {
      "t": "contended",
      "uz": "kurashdi; tortishdi",
-     "ex": "…Judah. / Bring him in to his people. / With his hands he contended for himself. / You shall be a help against his adversaries.”"
+     "ex": "…Judah. Bring him in to his people. With his hands he contended for himself. You shall be a help against his adversaries.”"
     },
     {
      "t": "acknowledge",
      "uz": "tan olmoq",
-     "ex": "…and of his mother, ‘I have not seen him.’ / He didn’t acknowledge his brothers, / nor did he know his own children; / for they have…"
+     "ex": "…and of his mother, ‘I have not seen him.’ He didn’t acknowledge his brothers, nor did he know his own children; for they have…"
     },
     {
      "t": "dwell in safety",
      "uz": "xavfsiz yashamoq",
-     "ex": "“The beloved of Yahweh will dwell in safety by him. / He covers him all day long. / He dwells between his shoulders.”"
+     "ex": "“The beloved of Yahweh will dwell in safety by him. He covers him all day long. He dwells between his shoulders.”"
     },
     {
      "t": "everlasting",
      "uz": "abadiy, mangu",
-     "ex": "…of the ancient mountains, / for the precious things of the everlasting hills, / for the precious things of the earth and its fullness, /…"
+     "ex": "…of the ancient mountains, for the precious things of the everlasting hills, for the precious things of the earth and its fullness, /…"
     },
     {
      "t": "majesty",
      "uz": "ulug'vorlik, salobat",
-     "ex": "The firstborn of his herd, majesty is his. / His horns are the horns of the wild ox. / With them he will push all the peoples, to the ends…"
+     "ex": "The firstborn of his herd, majesty is his. His horns are the horns of the wild ox. With them he will push all the peoples, to the ends…"
     },
     {
      "t": "lioness",
      "uz": "ona sher, urg'ochi sher",
-     "ex": "“He who enlarges Gad is blessed. / He dwells as a lioness, / and tears the arm, yes, the crown of the head. / He provided the first part…"
+     "ex": "“He who enlarges Gad is blessed. He dwells as a lioness, and tears the arm, yes, the crown of the head. He provided the first part…"
     },
     {
      "t": "cub",
      "uz": "(sher, ayiq) bolasi",
-     "ex": "“Dan is a lion’s cub / that leaps out of Bashan.”"
+     "ex": "“Dan is a lion’s cub that leaps out of Bashan.”"
     },
     {
      "t": "tread on",
      "uz": "bosib o'tmoq, oyoq bilan bosmoq",
-     "ex": "…/ Your enemies will submit themselves to you. / You will tread on their high places.”"
+     "ex": "…/ Your enemies will submit themselves to you. You will tread on their high places.”"
     }
    ],
    "quiz": [

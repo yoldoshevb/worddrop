@@ -28,7 +28,7 @@
   "blurb_uz": "Yangi Ahdning birinchi to'rt kitobi: Matto, Mark, Luqo va Yuhanno Injillari. Ular Iso Masihning tug'ilishi, shogirdlari, masallari va mo'jizalari, xochga mixlanishi va tirilishi haqida hikoya qiladi. Matto, Mark va Luqo ko'p voqealarni o'xshash tartibda aytadi, Yuhanno esa uzun suhbat va timsollarga boy.",
   "why_uz": "«Rahmdil samariyalik», «yo'qolgan o'g'il», «yerning tuzi», «birinchi toshni otmoq» kabi iboralar ingliz tiliga aynan shu kitoblardan o'tgan va adabiyotda doim uchraydi. World English Bible sodda, zamonaviy inglizchada yozilgan (taxminan B2). Bir voqeani to'rt muallifdan o'qish so'zlarni tabiiy takrorlashga ham yordam beradi. Har xatboshi ostida o'zbekcha tarjima, har bobda so'z kartalari va savollar bor.",
   "author_uz": "Injillar milodiy I asrda yunon tilida yozilgan. Qadimiy an'ana ularni Matto, Mark, Luqo va Yuhannoga nisbat beradi; matnlarning o'zida mualliflar ismi aytilmagan.",
-  "edition_uz": "To'rt Injilning 89 bobi to'liq: Matto 28, Mark 16, Luqo 24, Yuhanno 21. Boblar har kitob ichida alohida sanaladi. Inglizcha matn World English Bible'dan olingan (jamoat mulki, eBible.org USFX nashri); izohlar va havolalar olib tashlangan, oyat raqamlari ko'rsatilmagan, oyatlar o'qishga qulay xatboshilarga guruhlangan, she'riy qatorlar « / » bilan ajratilgan. O'zbekcha tarjima rasmiy Bibliya Jamiyati tarjimasi emas, WordDrop'ning o'z tarjimasi. Matn masihiylik e'tiqodini ifodalaydi va bu yerda asliga sodiq holda, til va adabiyot o'rganish uchun berilgan.",
+  "edition_uz": "To'rt Injilning 89 bobi to'liq: Matto 28, Mark 16, Luqo 24, Yuhanno 21. Boblar har kitob ichida alohida sanaladi. Inglizcha matn World English Bible'dan olingan (jamoat mulki, eBible.org USFX nashri); izohlar va havolalar olib tashlangan, oyat raqamlari ko'rsatilmagan, oyatlar o'qishga qulay xatboshilarga guruhlangan, she'rlar qator-qator berilgan. O'zbekcha tarjima rasmiy Bibliya Jamiyati tarjimasi emas, WordDrop'ning o'z tarjimasi. Matn masihiylik e'tiqodini ifodalaydi va bu yerda asliga sodiq holda, til va adabiyot o'rganish uchun berilgan.",
   "progress_uz": "To'rt Injil: 89 bobning barchasi inglizcha va o'zbekcha tayyor.",
   "source_uz": "World English Bible (eBible.org, jamoat mulki).",
   "warn_uz": "Bu kitoblarda og'ir sahifalar bor: Matto 2-bobda Baytlahmdagi bolalarning o'ldirilishi, Matto 14 va Mark 6-boblarda Yahyoning qatl etilishi, Matto 27-bobda Yahudoning o'limi, Matto 27, Mark 15, Luqo 23 va Yuhanno 19-boblarda xochga mixlash sahnalari. Ayrim o'rinlarda, ayniqsa Matto 27 va Yuhanno 8-boblarda, yahudiylarga qarata keskin so'zlar uchraydi; ular I asrdagi diniy bahslar doirasida aytilgan. Matn aslidagidek, bo'rttirilmay tarjima qilingan.",
@@ -87,7 +87,8 @@
     "t": "Suffering and hope",
     "uz": "Azob va umid: hibs, sud va xoch, so'ng bo'sh qabr — to'rt kitob ham shu voqealar bilan yakunlanadi."
    }
-  ]
+  ],
+  "verse_lines": true
  },
  "chapters": [
   {
@@ -124,8 +125,8 @@
      "uz": "Bularning hammasi Egamiz payg'ambar orqali aytgan so'zlar amalga oshishi uchun yuz berdi:"
     },
     {
-     "en": "“Behold, the virgin shall be with child, / and shall give birth to a son. / They shall call his name Immanuel”; / which is, being interpreted, “God with us.”",
-     "uz": "«Mana, bokira qiz homilador bo'ladi / va o'g'il tug'adi. / Uning ismini Immanuil deb ataydilar»; / bu so'zning tarjimasi «Xudo biz bilan» demakdir."
+     "en": "“Behold, the virgin shall be with child,\nand shall give birth to a son.\nThey shall call his name Immanuel”;\nwhich is, being interpreted, “God with us.”",
+     "uz": "«Mana, bokira qiz homilador bo'ladi\nva o'g'il tug'adi.\nUning ismini Immanuil deb ataydilar»;\nbu so'zning tarjimasi «Xudo biz bilan» demakdir."
     },
     {
      "en": "Joseph arose from his sleep, and did as the angel of the Lord commanded him, and took his wife to himself; and didn’t know her sexually until she had given birth to her firstborn son. He named him Jesus.",
@@ -222,8 +223,8 @@
      "uz": "Iso shoh Hirod davrida Yahudiyaning Baytlahm shahrida tug'ilgach, mana, sharqdan Quddusga donishmandlar kelib so'rashdi: «Yahudiylarning Shohi bo'lib tug'ilgan bola qayerda? Biz sharqda uning yulduzini ko'rdik va unga sajda qilgani keldik». Buni eshitgan shoh Hirod va u bilan birga butun Quddus tashvishga tushdi. Hirod xalqning barcha bosh ruhoniylari va ulamolarini yig'ib, Masih qayerda tug'ilishi kerakligini so'radi. Ular javob berishdi: «Yahudiyaning Baytlahm shahrida, chunki payg'ambar orqali shunday yozilgan:"
     },
     {
-     "en": "‘You Bethlehem, land of Judah, / are in no way least among the princes of Judah: / for out of you shall come a governor, / who shall shepherd my people, Israel.’”",
-     "uz": "„Ey Yahudo yeridagi Baytlahm, / sen Yahudo hukmdorlari orasida aslo eng kichigi emassan, / chunki sendan bir yo'lboshchi chiqadi, / u xalqim Isroilni cho'pondek boqadi“»."
+     "en": "‘You Bethlehem, land of Judah,\nare in no way least among the princes of Judah:\nfor out of you shall come a governor,\nwho shall shepherd my people, Israel.’”",
+     "uz": "„Ey Yahudo yeridagi Baytlahm,\nsen Yahudo hukmdorlari orasida aslo eng kichigi emassan,\nchunki sendan bir yo'lboshchi chiqadi,\nu xalqim Isroilni cho'pondek boqadi“»."
     },
     {
      "en": "Then Herod secretly called the wise men, and learned from them exactly what time the star appeared. He sent them to Bethlehem, and said, “Go and search diligently for the young child. When you have found him, bring me word, so that I also may come and worship him.”",
@@ -246,8 +247,8 @@
      "uz": "Hirod donishmandlar uni aldab ketishganini ko'rib, qattiq g'azablandi va odam yuborib, Baytlahm va uning butun atrofidagi ikki yosh va undan kichik barcha o'g'il bolalarni o'ldirtirdi. U bu yoshni donishmandlardan aniq bilib olgan vaqtga qarab belgilagan edi. Shunda Yeremiyo payg'ambar orqali aytilgan so'zlar amalga oshdi:"
     },
     {
-     "en": "“A voice was heard in Ramah, / lamentation, weeping and great mourning, / Rachel weeping for her children; / she wouldn’t be comforted, / because they are no more.”",
-     "uz": "«Ramada bir ovoz eshitildi, / faryod, yig'i va qattiq aza ovozi: / Rohila bolalari uchun yig'laydi, / u tasalli topishni istamaydi, / chunki bolalari endi yo'q»."
+     "en": "“A voice was heard in Ramah,\nlamentation, weeping and great mourning,\nRachel weeping for her children;\nshe wouldn’t be comforted,\nbecause they are no more.”",
+     "uz": "«Ramada bir ovoz eshitildi,\nfaryod, yig'i va qattiq aza ovozi:\nRohila bolalari uchun yig'laydi,\nu tasalli topishni istamaydi,\nchunki bolalari endi yo'q»."
     },
     {
      "en": "But when Herod was dead, behold, an angel of the Lord appeared in a dream to Joseph in Egypt, saying, “Arise and take the young child and his mother, and go into the land of Israel, for those who sought the young child’s life are dead.”",
@@ -267,7 +268,7 @@
     {
      "t": "in no way least",
      "uz": "aslo eng kichigi emas",
-     "ex": "‘You Bethlehem, land of Judah, / are in no way least among the princes of Judah: / for out of you shall come a governor, / who shall…"
+     "ex": "‘You Bethlehem, land of Judah, are in no way least among the princes of Judah: for out of you shall come a governor, who shall…"
     },
     {
      "t": "search diligently",
@@ -292,7 +293,7 @@
     {
      "t": "lamentation",
      "uz": "faryod, nola",
-     "ex": "“A voice was heard in Ramah, / lamentation, weeping and great mourning, / Rachel weeping for her children; / she wouldn’t be comforted, /…"
+     "ex": "“A voice was heard in Ramah, lamentation, weeping and great mourning, Rachel weeping for her children; she wouldn’t be comforted, /…"
     },
     {
      "t": "withdrew",
@@ -348,8 +349,8 @@
      "uz": "O'sha kunlarda Yahyo Cho'mdiruvchi kelib, Yahudiya sahrosida va'z qila boshladi: «Tavba qilinglar, chunki Osmon Shohligi yaqinlashdi!» Ishayo payg'ambar aynan u haqida shunday degan edi:"
     },
     {
-     "en": "“The voice of one crying in the wilderness, / make ready the way of the Lord. / Make his paths straight.”",
-     "uz": "«Sahroda nido qilayotgan kishining ovozi: / Egamizning yo'lini tayyorlanglar, / Uning so'qmoqlarini to'g'rilanglar»."
+     "en": "“The voice of one crying in the wilderness,\nmake ready the way of the Lord.\nMake his paths straight.”",
+     "uz": "«Sahroda nido qilayotgan kishining ovozi:\nEgamizning yo'lini tayyorlanglar,\nUning so'qmoqlarini to'g'rilanglar»."
     },
     {
      "en": "Now John himself wore clothing made of camel’s hair, with a leather belt around his waist. His food was locusts and wild honey. Then people from Jerusalem, all of Judea, and all the region around the Jordan went out to him. They were baptized by him in the Jordan, confessing their sins. But when he saw many of the Pharisees and Sadducees coming for his baptism, he said to them, “You offspring of vipers, who warned you to flee from the wrath to come? Therefore produce fruit worthy of repentance!",
@@ -470,8 +471,8 @@
      "uz": "Shunda iblis uni muqaddas shaharga olib bordi va ma'badning eng baland joyiga turg'izib, unga dedi: «Agar Xudoning O'g'li bo'lsang, o'zingni pastga tashla, chunki shunday yozilgan: „U sen haqingda O'z farishtalariga amr beradi“, yana:"
     },
     {
-     "en": "‘On their hands they will bear you up, / so that you don’t dash your foot against a stone.’”",
-     "uz": "„Oyog'ing toshga urilmasligi uchun / ular seni qo'llarida ko'tarib yuradi“»."
+     "en": "‘On their hands they will bear you up,\nso that you don’t dash your foot against a stone.’”",
+     "uz": "„Oyog'ing toshga urilmasligi uchun\nular seni qo'llarida ko'tarib yuradi“»."
     },
     {
      "en": "Jesus said to him, “Again, it is written, ‘You shall not test the Lord, your God.’” Again, the devil took him to an exceedingly high mountain, and showed him all the kingdoms of the world, and their glory. He said to him, “I will give you all of these things, if you will fall down and worship me.”",
@@ -486,8 +487,8 @@
      "uz": "Shundan so'ng iblis uni tark etdi va mana, farishtalar kelib unga xizmat qilishdi. Iso Yahyoning tutib berilganini eshitib, Jalilaga ketdi. U Nosiradan chiqib, Zabulun va Naftali o'lkasidagi ko'l bo'yida joylashgan Kafarnahumga kelib yashadi. Bu Ishayo payg'ambar orqali aytilgan so'zlar amalga oshishi uchun bo'ldi:"
     },
     {
-     "en": "“The land of Zebulun and the land of Naphtali, / toward the sea, beyond the Jordan, / Galilee of the Gentiles, / the people who sat in darkness saw a great light, / to those who sat in the region and shadow of death, / to them light has dawned.”",
-     "uz": "«Zabulun yeri va Naftali yeri, / dengiz tomonda, Iordanning narigi yog'ida, / g'ayriyahudiylar Jalilasi! / Zulmatda o'tirgan xalq buyuk nurni ko'rdi, / o'lim soyasi tushgan yurtda o'tirganlar / uzra nur porladi»."
+     "en": "“The land of Zebulun and the land of Naphtali,\ntoward the sea, beyond the Jordan,\nGalilee of the Gentiles,\nthe people who sat in darkness saw a great light,\nto those who sat in the region and shadow of death,\nto them light has dawned.”",
+     "uz": "«Zabulun yeri va Naftali yeri,\ndengiz tomonda, Iordanning narigi yog'ida,\ng'ayriyahudiylar Jalilasi!\nZulmatda o'tirgan xalq buyuk nurni ko'rdi,\no'lim soyasi tushgan yurtda o'tirganlar\nuzra nur porladi»."
     },
     {
      "en": "From that time, Jesus began to preach, and to say, “Repent! For the Kingdom of Heaven is at hand.” Walking by the sea of Galilee, he saw two brothers: Simon, who is called Peter, and Andrew, his brother, casting a net into the sea; for they were fishermen. He said to them, “Come after me, and I will make you fishers for men.”",
@@ -592,8 +593,8 @@
      "uz": "Iso olomonni ko'rib, toqqa chiqdi. U o'tirgach, shogirdlari uning oldiga kelishdi. U so'z boshlab, ularga shunday ta'lim berdi:"
     },
     {
-     "en": "“Blessed are the poor in spirit, / for theirs is the Kingdom of Heaven. / Blessed are those who mourn, / for they shall be comforted. / Blessed are the gentle, / for they shall inherit the earth. / Blessed are those who hunger and thirst after righteousness, / for they shall be filled. / Blessed are the merciful, / for they shall obtain mercy. / Blessed are the pure in heart, / for they shall see God. / Blessed are the peacemakers, / for they shall be called children of God. / Blessed are those who have been persecuted for righteousness’ sake, / for theirs is the Kingdom of Heaven.",
-     "uz": "«Ruhan kambag'allar baxtlidir, / chunki Osmon Shohligi ularnikidir. / Aza tutayotganlar baxtlidir, / chunki ular tasalli topadilar. / Muloyimlar baxtlidir, / chunki ular yerni meros qilib oladilar. / Solihlikka och va tashna bo'lganlar baxtlidir, / chunki ular to'yadilar. / Rahmdillar baxtlidir, / chunki ular rahm-shafqat ko'radilar. / Yuragi poklar baxtlidir, / chunki ular Xudoni ko'radilar. / Tinchlik o'rnatuvchilar baxtlidir, / chunki ular Xudoning farzandlari deb ataladilar. / Solihlik uchun quvg'in qilinganlar baxtlidir, / chunki Osmon Shohligi ularnikidir."
+     "en": "“Blessed are the poor in spirit,\nfor theirs is the Kingdom of Heaven.\nBlessed are those who mourn,\nfor they shall be comforted.\nBlessed are the gentle,\nfor they shall inherit the earth.\nBlessed are those who hunger and thirst after righteousness,\nfor they shall be filled.\nBlessed are the merciful,\nfor they shall obtain mercy.\nBlessed are the pure in heart,\nfor they shall see God.\nBlessed are the peacemakers,\nfor they shall be called children of God.\nBlessed are those who have been persecuted for righteousness’ sake,\nfor theirs is the Kingdom of Heaven.",
+     "uz": "«Ruhan kambag'allar baxtlidir,\nchunki Osmon Shohligi ularnikidir.\nAza tutayotganlar baxtlidir,\nchunki ular tasalli topadilar.\nMuloyimlar baxtlidir,\nchunki ular yerni meros qilib oladilar.\nSolihlikka och va tashna bo'lganlar baxtlidir,\nchunki ular to'yadilar.\nRahmdillar baxtlidir,\nchunki ular rahm-shafqat ko'radilar.\nYuragi poklar baxtlidir,\nchunki ular Xudoni ko'radilar.\nTinchlik o'rnatuvchilar baxtlidir,\nchunki ular Xudoning farzandlari deb ataladilar.\nSolihlik uchun quvg'in qilinganlar baxtlidir,\nchunki Osmon Shohligi ularnikidir."
     },
     {
      "en": "“Blessed are you when people reproach you, persecute you, and say all kinds of evil against you falsely, for my sake. Rejoice, and be exceedingly glad, for great is your reward in heaven. For that is how they persecuted the prophets who were before you.",
@@ -648,17 +649,17 @@
     {
      "t": "mourn",
      "uz": "aza tutmoq, qayg'urmoq",
-     "ex": "…theirs is the Kingdom of Heaven. / Blessed are those who mourn, / for they shall be comforted. / Blessed are the gentle, / for they…"
+     "ex": "…theirs is the Kingdom of Heaven. Blessed are those who mourn, for they shall be comforted. Blessed are the gentle, for they…"
     },
     {
      "t": "inherit",
      "uz": "meros qilib olmoq",
-     "ex": "…be comforted. / Blessed are the gentle, / for they shall inherit the earth. / Blessed are those who hunger and thirst after…"
+     "ex": "…be comforted. Blessed are the gentle, for they shall inherit the earth. Blessed are those who hunger and thirst after…"
     },
     {
      "t": "persecuted",
      "uz": "quvg'in qilingan",
-     "ex": "…called children of God. / Blessed are those who have been persecuted for righteousness’ sake, / for theirs is the Kingdom of Heaven."
+     "ex": "…called children of God. Blessed are those who have been persecuted for righteousness’ sake, for theirs is the Kingdom of Heaven."
     },
     {
      "t": "good for nothing",
@@ -1522,8 +1523,8 @@
      "uz": "Iso buni bilib, u yerdan ketdi. Katta olomon uning ortidan ergashdi. U hammasiga shifo berdi va o'zi haqida ovoza qilmaslikni ularga buyurdi. Bu Ishayo payg'ambar orqali aytilgan quyidagi so'zlar bajo bo'lishi uchun edi:"
     },
     {
-     "en": "“Behold, my servant whom I have chosen; / my beloved in whom my soul is well pleased: / I will put my Spirit on him. / He will proclaim justice to the nations. / He will not strive, nor shout; / neither will anyone hear his voice in the streets. / He won’t break a bruised reed. / He won’t quench a smoking flax, / until he leads justice to victory. / In his name, the nations will hope.”",
-     "uz": "«Mana Mening tanlagan xizmatkorim, / jonim mamnun bo'lgan sevikligim. / Men unga Ruhimni qo'yaman, / u xalqlarga adolatni e'lon qiladi. / U na bahslashadi, na baqiradi, / ko'chalarda hech kim uning ovozini eshitmaydi. / U ezilgan qamishni sindirmaydi, / tutab turgan pilikni o'chirmaydi, / to adolatni g'alabaga eltmaguncha. / Xalqlar uning nomiga umid bog'laydi»."
+     "en": "“Behold, my servant whom I have chosen;\nmy beloved in whom my soul is well pleased:\nI will put my Spirit on him.\nHe will proclaim justice to the nations.\nHe will not strive, nor shout;\nneither will anyone hear his voice in the streets.\nHe won’t break a bruised reed.\nHe won’t quench a smoking flax,\nuntil he leads justice to victory.\nIn his name, the nations will hope.”",
+     "uz": "«Mana Mening tanlagan xizmatkorim,\njonim mamnun bo'lgan sevikligim.\nMen unga Ruhimni qo'yaman,\nu xalqlarga adolatni e'lon qiladi.\nU na bahslashadi, na baqiradi,\nko'chalarda hech kim uning ovozini eshitmaydi.\nU ezilgan qamishni sindirmaydi,\ntutab turgan pilikni o'chirmaydi,\nto adolatni g'alabaga eltmaguncha.\nXalqlar uning nomiga umid bog'laydi»."
     },
     {
      "en": "Then one possessed by a demon, blind and mute, was brought to him and he healed him, so that the blind and mute man both spoke and saw. All the multitudes were amazed, and said, “Can this be the son of David?” But when the Pharisees heard it, they said, “This man does not cast out demons, except by Beelzebul, the prince of the demons.”",
@@ -1585,7 +1586,7 @@
     {
      "t": "bruised reed",
      "uz": "ezilgan qamish",
-     "ex": "…anyone hear his voice in the streets. / He won’t break a bruised reed. / He won’t quench a smoking flax, / until he leads justice to…"
+     "ex": "…anyone hear his voice in the streets. He won’t break a bruised reed. He won’t quench a smoking flax, until he leads justice to…"
     },
     {
      "t": "divided against itself",
@@ -1664,8 +1665,8 @@
      "uz": "Shogirdlari kelib, undan: «Nega ularga masallar bilan gapirasiz?» — deb so'radilar. U ularga shunday javob berdi: «Sizlarga Osmon Shohligining sirlarini bilish ato etilgan, ularga esa ato etilmagan. Chunki kimda bor bo'lsa, unga yana beriladi va unda mo'l-ko'l bo'ladi; kimda yo'q bo'lsa, undan bori ham tortib olinadi. Men ularga shuning uchun masallar bilan gapiramanki, ular qarab turib ko'rmaydilar, tinglab turib eshitmaydilar va tushunmaydilar. Ishayoning quyidagi bashorati ularda bajo bo'lyapti:"
     },
     {
-     "en": "‘By hearing you will hear, / and will in no way understand; / Seeing you will see, / and will in no way perceive: / for this people’s heart has grown callous, / their ears are dull of hearing, / they have closed their eyes; / or else perhaps they might perceive with their eyes, / hear with their ears, / understand with their heart, / and would turn again; / and I would heal them.’",
-     "uz": "„Tinglab-tinglab eshitasizlar, / lekin aslo tushunmaysizlar. / Qarab-qarab ko'rasizlar, / lekin aslo anglamaysizlar. / Zero, bu xalqning yuragi toshga aylangan, / quloqlari og'ir eshitadi, / ko'zlarini yumib olganlar. / Yo'qsa, ular ko'zlari bilan ko'rib, / quloqlari bilan eshitib, / yuraklari bilan tushunib, / Menga qaytgan bo'lardilar / va Men ularga shifo berardim“."
+     "en": "‘By hearing you will hear,\nand will in no way understand;\nSeeing you will see,\nand will in no way perceive:\nfor this people’s heart has grown callous,\ntheir ears are dull of hearing,\nthey have closed their eyes;\nor else perhaps they might perceive with their eyes,\nhear with their ears,\nunderstand with their heart,\nand would turn again;\nand I would heal them.’",
+     "uz": "„Tinglab-tinglab eshitasizlar,\nlekin aslo tushunmaysizlar.\nQarab-qarab ko'rasizlar,\nlekin aslo anglamaysizlar.\nZero, bu xalqning yuragi toshga aylangan,\nquloqlari og'ir eshitadi,\nko'zlarini yumib olganlar.\nYo'qsa, ular ko'zlari bilan ko'rib,\nquloqlari bilan eshitib,\nyuraklari bilan tushunib,\nMenga qaytgan bo'lardilar\nva Men ularga shifo berardim“."
     },
     {
      "en": "“But blessed are your eyes, for they see; and your ears, for they hear. For most certainly I tell you that many prophets and righteous men desired to see the things which you see, and didn’t see them; and to hear the things which you hear, and didn’t hear them.",
@@ -1700,8 +1701,8 @@
      "uz": "Iso bularning hammasini xaloyiqqa masallar bilan aytdi va masalsiz ularga hech narsa gapirmasdi. Bu payg'ambar orqali aytilgan quyidagi so'zlar bajo bo'lishi uchun edi:"
     },
     {
-     "en": "“I will open my mouth in parables; / I will utter things hidden from the foundation of the world.”",
-     "uz": "«Og'zimni masallar bilan ochaman, / dunyo yaratilganidan beri yashirin bo'lgan narsalarni aytaman»."
+     "en": "“I will open my mouth in parables;\nI will utter things hidden from the foundation of the world.”",
+     "uz": "«Og'zimni masallar bilan ochaman,\ndunyo yaratilganidan beri yashirin bo'lgan narsalarni aytaman»."
     },
     {
      "en": "Then Jesus sent the multitudes away, and went into the house. His disciples came to him, saying, “Explain to us the parable of the darnel weeds of the field.”",
@@ -1750,7 +1751,7 @@
     {
      "t": "callous",
      "uz": "toshbag'ir, his qilmaydigan bo'lib qolgan",
-     "ex": "…in no way perceive: / for this people’s heart has grown callous, / their ears are dull of hearing, / they have closed their eyes; / or…"
+     "ex": "…in no way perceive: for this people’s heart has grown callous, their ears are dull of hearing, they have closed their eyes; or…"
     },
     {
      "t": "deceitfulness of riches",
@@ -1960,8 +1961,8 @@
      "uz": "Iso ularga shunday javob berdi: «Nega sizlar ham o'z an'anangizni deb Xudoning amrini buzasizlar? Zero, Xudo: „Otangni va onangni hurmat qil“, — deb, shuningdek: „Otasi yoki onasi haqida yomon gapirgan o'limga mahkum etilsin“, — deb amr qilgan. Sizlar esa: „Kimki otasiga yoki onasiga: mendan olishingiz mumkin bo'lgan yordam Xudoga atalgan hadyadir, desa, u otasini yoki onasini hurmat qilmasa ham bo'ladi“, — deysizlar. Shunday qilib, an'anangizni deb Xudoning amrini bekor qildingizlar. Ey munofiqlar! Ishayo sizlar haqingizda to'g'ri bashorat qilgan:"
     },
     {
-     "en": "‘These people draw near to me with their mouth, / and honor me with their lips; / but their heart is far from me. / And in vain do they worship me, / teaching as doctrine rules made by men.’”",
-     "uz": "„Bu xalq og'zi bilan Menga yaqinlashadi, / lablari bilan Meni hurmat qiladi, / lekin yuragi Mendan uzoqdir. / Ular Menga behuda sajda qiladilar, / odamlar chiqargan qoidalarni ta'limot qilib o'rgatadilar“»."
+     "en": "‘These people draw near to me with their mouth,\nand honor me with their lips;\nbut their heart is far from me.\nAnd in vain do they worship me,\nteaching as doctrine rules made by men.’”",
+     "uz": "„Bu xalq og'zi bilan Menga yaqinlashadi,\nlablari bilan Meni hurmat qiladi,\nlekin yuragi Mendan uzoqdir.\nUlar Menga behuda sajda qiladilar,\nodamlar chiqargan qoidalarni ta'limot qilib o'rgatadilar“»."
     },
     {
      "en": "He summoned the multitude, and said to them, “Hear, and understand. That which enters into the mouth doesn’t defile the man; but that which proceeds out of the mouth, this defiles the man.”",
@@ -2022,7 +2023,7 @@
     {
      "t": "in vain",
      "uz": "behuda, bekorga",
-     "ex": "…with their lips; / but their heart is far from me. / And in vain do they worship me, / teaching as doctrine rules made by men.’”"
+     "ex": "…with their lips; but their heart is far from me. And in vain do they worship me, teaching as doctrine rules made by men.’”"
     },
     {
      "t": "defile",
@@ -2764,8 +2765,8 @@
      "uz": "Bularning hammasi payg'ambar orqali aytilgan so'z bajo bo'lishi uchun yuz berdi:"
     },
     {
-     "en": "“Tell the daughter of Zion, / behold, your King comes to you, / humble, and riding on a donkey, / on a colt, the foal of a donkey.”",
-     "uz": "«Sion qiziga aytinglar: / mana, Shohing senga kelmoqda, / u kamtardir, eshakka minib, / xo'tikka, eshak bolasiga minib kelmoqda»."
+     "en": "“Tell the daughter of Zion,\nbehold, your King comes to you,\nhumble, and riding on a donkey,\non a colt, the foal of a donkey.”",
+     "uz": "«Sion qiziga aytinglar:\nmana, Shohing senga kelmoqda,\nu kamtardir, eshakka minib,\nxo'tikka, eshak bolasiga minib kelmoqda»."
     },
     {
      "en": "The disciples went, and did just as Jesus commanded them, and brought the donkey and the colt, and laid their clothes on them; and he sat on them. A very great multitude spread their clothes on the road. Others cut branches from the trees, and spread them on the road. The multitudes who went in front of him, and those who followed, kept shouting, “Hosanna to the son of David! Blessed is he who comes in the name of the Lord! Hosanna in the highest!”",
@@ -2828,8 +2829,8 @@
      "uz": "Iso ularga dedi: «Muqaddas Yozuvlarda hech o'qimaganmisizlar:"
     },
     {
-     "en": "‘The stone which the builders rejected, / the same was made the head of the corner. / This was from the Lord. / It is marvelous in our eyes?’",
-     "uz": "„Quruvchilar rad etgan tosh / binoning bosh burchak toshi bo'ldi. / Bu Egamizdan bo'ldi, / bu ko'zimiz oldida ajoyibdir“?"
+     "en": "‘The stone which the builders rejected,\nthe same was made the head of the corner.\nThis was from the Lord.\nIt is marvelous in our eyes?’",
+     "uz": "„Quruvchilar rad etgan tosh\nbinoning bosh burchak toshi bo'ldi.\nBu Egamizdan bo'ldi,\nbu ko'zimiz oldida ajoyibdir“?"
     },
     {
      "en": "“Therefore I tell you, God’s Kingdom will be taken away from you, and will be given to a nation producing its fruit. He who falls on this stone will be broken to pieces, but on whomever it will fall, it will scatter him as dust.”",
@@ -2974,8 +2975,8 @@
      "uz": "Iso ularga dedi: «Unda qanday qilib Dovud Ruh ilhomi bilan uni Rabbim deb ataydi? U shunday degan:"
     },
     {
-     "en": "‘The Lord said to my Lord, / sit on my right hand, / until I make your enemies a footstool for your feet?’",
-     "uz": "„Egamiz mening Rabbimga aytdi: / dushmanlaringni oyoqlaring ostiga kursi qilgunimcha, / Mening o'ng tomonimda o'tir“."
+     "en": "‘The Lord said to my Lord,\nsit on my right hand,\nuntil I make your enemies a footstool for your feet?’",
+     "uz": "„Egamiz mening Rabbimga aytdi:\ndushmanlaringni oyoqlaring ostiga kursi qilgunimcha,\nMening o'ng tomonimda o'tir“."
     },
     {
      "en": "“If then David calls him Lord, how is he his son?” No one was able to answer him a word, neither did any man dare ask him any more questions from that day forward.",
@@ -3684,8 +3685,8 @@
      "uz": "Lekin ular: «Buning bizga nima aloqasi bor? O'zing bilasan», dedilar. U kumush tangalarni ma'badning ichiga uloqtirib, chiqib ketdi. Keyin borib, o'zini osdi. Bosh ruhoniylar tangalarni olib: «Bularni xazinaga qo'shish mumkin emas, chunki bu qon bahosidir», dedilar. Ular maslahatlashib, bu pulga musofirlarni dafn etish uchun kulolning dalasini sotib oldilar. Shuning uchun o'sha dala bugungi kungacha «Qon dalasi» deb ataladi. Shunda Yeremiyo payg'ambar orqali aytilgan so'z amalga oshdi:"
     },
     {
-     "en": "“They took the thirty pieces of silver, / the price of him upon whom a price had been set, / whom some of the children of Israel priced, / and they gave them for the potter’s field, / as the Lord commanded me.”",
-     "uz": "«Ular o'ttizta kumush tangani, / unga qo'yilgan bahoni, / Isroil o'g'illaridan ba'zilari belgilagan narxni oldilar / va ularni kulolning dalasi uchun berdilar, / Egamiz menga buyurganidek»."
+     "en": "“They took the thirty pieces of silver,\nthe price of him upon whom a price had been set,\nwhom some of the children of Israel priced,\nand they gave them for the potter’s field,\nas the Lord commanded me.”",
+     "uz": "«Ular o'ttizta kumush tangani,\nunga qo'yilgan bahoni,\nIsroil o'g'illaridan ba'zilari belgilagan narxni oldilar\nva ularni kulolning dalasi uchun berdilar,\nEgamiz menga buyurganidek»."
     },
     {
      "en": "Now Jesus stood before the governor: and the governor asked him, saying, “Are you the King of the Jews?” Jesus said to him, “So you say.”",
@@ -3956,8 +3957,8 @@
      "uz": "Xudoning O'g'li Iso Masih haqidagi Xushxabarning boshlanishi. Payg'ambarlar kitoblarida shunday yozilgan:"
     },
     {
-     "en": "“Behold, I send my messenger before your face, / who will prepare your way before you: / the voice of one crying in the wilderness, / ‘Make ready the way of the Lord! / Make his paths straight!’”",
-     "uz": "«Mana, Men sening oldingdan O'z xabarchimni yuboryapman, / u sening oldingda yo'lingni tayyorlaydi. / Sahroda nido qilayotgan kishining ovozi: / „Egamizning yo'lini tayyorlanglar! / Uning so'qmoqlarini to'g'rilanglar!“»"
+     "en": "“Behold, I send my messenger before your face,\nwho will prepare your way before you:\nthe voice of one crying in the wilderness,\n‘Make ready the way of the Lord!\nMake his paths straight!’”",
+     "uz": "«Mana, Men sening oldingdan O'z xabarchimni yuboryapman,\nu sening oldingda yo'lingni tayyorlaydi.\nSahroda nido qilayotgan kishining ovozi:\n„Egamizning yo'lini tayyorlanglar!\nUning so'qmoqlarini to'g'rilanglar!“»"
     },
     {
      "en": "John came baptizing in the wilderness and preaching the baptism of repentance for forgiveness of sins. All the country of Judea and all those of Jerusalem went out to him. They were baptized by him in the Jordan river, confessing their sins. John was clothed with camel’s hair and a leather belt around his waist. He ate locusts and wild honey. He preached, saying, “After me comes he who is mightier than I, the thong of whose sandals I am not worthy to stoop down and loosen. I baptized you in water, but he will baptize you in the Holy Spirit.”",
@@ -4784,8 +4785,8 @@
      "uz": "Iso ularga shunday javob berdi: «Ishayo siz ikkiyuzlamachilar haqingizda to'g'ri bashorat qilgan. Zero, shunday yozilgan:"
     },
     {
-     "en": "‘This people honors me with their lips, / but their heart is far from me. / But they worship me in vain, / teaching as doctrines the commandments of men.’",
-     "uz": "„Bu xalq Meni tilida hurmat qiladi, / ammo yuragi Mendan yiroqdir. / Ular Menga behuda sajda qiladilar, / inson amrlarini ta'limot qilib o'rgatadilar“."
+     "en": "‘This people honors me with their lips,\nbut their heart is far from me.\nBut they worship me in vain,\nteaching as doctrines the commandments of men.’",
+     "uz": "„Bu xalq Meni tilida hurmat qiladi,\nammo yuragi Mendan yiroqdir.\nUlar Menga behuda sajda qiladilar,\ninson amrlarini ta'limot qilib o'rgatadilar“."
     },
     {
      "en": "“For you set aside the commandment of God, and hold tightly to the tradition of men—the washing of pitchers and cups, and you do many other such things.” He said to them, “Full well do you reject the commandment of God, that you may keep your tradition. For Moses said, ‘Honor your father and your mother;’ and, ‘He who speaks evil of father or mother, let him be put to death.’ But you say, ‘If a man tells his father or his mother, “Whatever profit you might have received from me is Corban, that is to say, given to God”;’ then you no longer allow him to do anything for his father or his mother, making void the word of God by your tradition, which you have handed down. You do many things like this.”",
@@ -4825,7 +4826,7 @@
     {
      "t": "in vain",
      "uz": "behuda, bekorga",
-     "ex": "…/ but their heart is far from me. / But they worship me in vain, / teaching as doctrines the commandments of men.’"
+     "ex": "…/ but their heart is far from me. But they worship me in vain, teaching as doctrines the commandments of men.’"
     },
     {
      "t": "set aside",
@@ -5526,8 +5527,8 @@
      "uz": "Nahotki siz Muqaddas Yozuvdagi mana bu so'zlarni ham o'qimagan bo'lsangiz:"
     },
     {
-     "en": "‘The stone which the builders rejected, / the same was made the head of the corner. / This was from the Lord, / it is marvelous in our eyes’?”",
-     "uz": "„Quruvchilar rad etgan tosh / binoning bosh burchak toshi bo'ldi. / Bu Egamizdan bo'ldi, / ko'zimiz oldida bu ajoyibdir“?»"
+     "en": "‘The stone which the builders rejected,\nthe same was made the head of the corner.\nThis was from the Lord,\nit is marvelous in our eyes’?”",
+     "uz": "„Quruvchilar rad etgan tosh\nbinoning bosh burchak toshi bo'ldi.\nBu Egamizdan bo'ldi,\nko'zimiz oldida bu ajoyibdir“?»"
     },
     {
      "en": "They tried to seize him, but they feared the multitude; for they perceived that he spoke the parable against them. They left him, and went away. They sent some of the Pharisees and the Herodians to him, that they might trap him with words. When they had come, they asked him, “Teacher, we know that you are honest, and don’t defer to anyone; for you aren’t partial to anyone, but truly teach the way of God. Is it lawful to pay taxes to Caesar, or not? Shall we give, or shall we not give?”",
@@ -5566,8 +5567,8 @@
      "uz": "Iso uning oqilona javob berganini ko'rib, unga: «Sen Xudoning Shohligidan uzoqda emassan», dedi. Shundan keyin hech kim undan biror narsa so'rashga jur'at etmadi. Iso ma'badda ta'lim berar ekan, so'z ochib dedi: «Qanday qilib ulamolar Masihni Dovudning o'g'li deyishadi? Axir Dovudning o'zi Muqaddas Ruh ilhomi bilan shunday degan-ku:"
     },
     {
-     "en": "‘The Lord said to my Lord, / “Sit at my right hand, / until I make your enemies the footstool of your feet.”’",
-     "uz": "„Egamiz mening Rabbimga dedi: / Dushmanlaringni oyoqlaring ostiga kursi qilgunimcha, / Mening o'ng tomonimda o'tir“."
+     "en": "‘The Lord said to my Lord,\n“Sit at my right hand,\nuntil I make your enemies the footstool of your feet.”’",
+     "uz": "„Egamiz mening Rabbimga dedi:\nDushmanlaringni oyoqlaring ostiga kursi qilgunimcha,\nMening o'ng tomonimda o'tir“."
     },
     {
      "en": "Therefore David himself calls him Lord, so how can he be his son?” The common people heard him gladly. In his teaching he said to them, “Beware of the scribes, who like to walk in long robes, and to get greetings in the marketplaces, and the best seats in the synagogues, and the best places at feasts: those who devour widows’ houses, and for a pretense make long prayers. These will receive greater condemnation.”",
@@ -5587,7 +5588,7 @@
     {
      "t": "rejected",
      "uz": "rad etgan",
-     "ex": "‘The stone which the builders rejected, / the same was made the head of the corner. / This was from the Lord, / it is marvelous in our…"
+     "ex": "‘The stone which the builders rejected, the same was made the head of the corner. This was from the Lord, it is marvelous in our…"
     },
     {
      "t": "perceived",
@@ -6288,12 +6289,12 @@
      "uz": "Maryam shunday dedi:"
     },
     {
-     "en": "“My soul magnifies the Lord. / My spirit has rejoiced in God my Savior, / for he has looked at the humble state of his servant. / For behold, from now on, all generations will call me blessed. / For he who is mighty has done great things for me. / Holy is his name. / His mercy is for generations of generations on those who fear him. / He has shown strength with his arm. / He has scattered the proud in the imagination of their hearts. / He has put down princes from their thrones. / And has exalted the lowly.",
-     "uz": "«Jonim Egamizni ulug'laydi. / Ruhim Xaloskorim Xudodan shodlanadi, / chunki U O'z xizmatkorining xokisor holiga nazar soldi. / Mana, bundan buyon barcha avlodlar meni baxtli deb ataydi. / Chunki Qudratli Zot men uchun buyuk ishlar qildi. / Uning nomi muqaddasdir. / Undan qo'rqadiganlarga Uning rahm-shafqati avloddan avlodga yetib boradi. / U O'z bilagi bilan kuch ko'rsatdi. / Yuragi xayollariga berilgan mag'rurlarni tarqatib yubordi. / Hukmdorlarni taxtlaridan tushirdi. / Kamtarlarni esa yuksaltirdi."
+     "en": "“My soul magnifies the Lord.\nMy spirit has rejoiced in God my Savior,\nfor he has looked at the humble state of his servant.\nFor behold, from now on, all generations will call me blessed.\nFor he who is mighty has done great things for me.\nHoly is his name.\nHis mercy is for generations of generations on those who fear him.\nHe has shown strength with his arm.\nHe has scattered the proud in the imagination of their hearts.\nHe has put down princes from their thrones.\nAnd has exalted the lowly.",
+     "uz": "«Jonim Egamizni ulug'laydi.\nRuhim Xaloskorim Xudodan shodlanadi,\nchunki U O'z xizmatkorining xokisor holiga nazar soldi.\nMana, bundan buyon barcha avlodlar meni baxtli deb ataydi.\nChunki Qudratli Zot men uchun buyuk ishlar qildi.\nUning nomi muqaddasdir.\nUndan qo'rqadiganlarga Uning rahm-shafqati avloddan avlodga yetib boradi.\nU O'z bilagi bilan kuch ko'rsatdi.\nYuragi xayollariga berilgan mag'rurlarni tarqatib yubordi.\nHukmdorlarni taxtlaridan tushirdi.\nKamtarlarni esa yuksaltirdi."
     },
     {
-     "en": "He has filled the hungry with good things. / He has sent the rich away empty. / He has given help to Israel, his servant, that he might remember mercy, / As he spoke to our fathers, / to Abraham and his offspring forever.”",
-     "uz": "Och qolganlarni ne'matlarga to'ydirdi. / Boylarni quruq qo'l bilan qaytarib yubordi. / U O'z rahm-shafqatini yodda tutib, xizmatkori Isroilga yordam berdi, / ota-bobolarimizga, / Ibrohim va uning nasliga abadiy va'da qilganidek»."
+     "en": "He has filled the hungry with good things.\nHe has sent the rich away empty.\nHe has given help to Israel, his servant, that he might remember mercy,\nAs he spoke to our fathers,\nto Abraham and his offspring forever.”",
+     "uz": "Och qolganlarni ne'matlarga to'ydirdi.\nBoylarni quruq qo'l bilan qaytarib yubordi.\nU O'z rahm-shafqatini yodda tutib, xizmatkori Isroilga yordam berdi,\nota-bobolarimizga,\nIbrohim va uning nasliga abadiy va'da qilganidek»."
     },
     {
      "en": "Mary stayed with her about three months, and then returned to her house. Now the time that Elizabeth should give birth was fulfilled, and she gave birth to a son. Her neighbors and her relatives heard that the Lord had magnified his mercy towards her, and they rejoiced with her. On the eighth day, they came to circumcise the child; and they would have called him Zacharias, after the name of his father. His mother answered, “Not so; but he will be called John.”",
@@ -6308,12 +6309,12 @@
      "uz": "U yozuv taxtachasini so'rab oldi va: «Uning ismi Yahyo», — deb yozdi. Hammalari hayron qolishdi. Shu zahoti Zakariyoning og'zi ochildi, tili yechildi va u Xudoga hamd aytib gapira boshladi. Atrofda yashaydiganlarning hammasini qo'rquv bosdi, bu gaplarning bari Yahudiyaning butun tog'li o'lkasida og'izdan og'izga o'tib yurdi. Eshitganlarning hammasi buni yuragiga tugib, «Bu bola kim bo'larkin?» — deyishardi. Egamizning qo'li u bilan edi. Bolaning otasi Zakariyo Muqaddas Ruhga to'lib, shunday bashorat qildi:"
     },
     {
-     "en": "“Blessed be the Lord, the God of Israel, / for he has visited and redeemed his people; / and has raised up a horn of salvation for us in the house of his servant David / (as he spoke by the mouth of his holy prophets who have been from of old), / salvation from our enemies, and from the hand of all who hate us; / to show mercy towards our fathers, / to remember his holy covenant, / the oath which he swore to Abraham, our father, / to grant to us that we, being delivered out of the hand of our enemies, / should serve him without fear, / In holiness and righteousness before him all the days of our life.",
-     "uz": "«Isroilning Xudosi Egamizga hamdlar bo'lsin, / chunki U O'z xalqini yo'qlab keldi va uni qutqardi; / biz uchun xizmatkori Dovud xonadonida najot shoxini ko'tardi / (qadimdan bo'lgan muqaddas payg'ambarlari og'zi orqali aytganidek), / dushmanlarimizdan va bizni yomon ko'radiganlarning hammasining qo'lidan qutulish uchun; / ota-bobolarimizga rahm-shafqat ko'rsatish uchun, / O'zining muqaddas ahdini yodda tutish uchun, / otamiz Ibrohimga ichgan qasamini eslab, / bizni dushmanlarimiz qo'lidan xalos etish uchun, / toki Unga qo'rquvsiz xizmat qilaylik, / umrimizning barcha kunlarida Uning oldida muqaddaslikda va solihlikda yashaylik."
+     "en": "“Blessed be the Lord, the God of Israel,\nfor he has visited and redeemed his people;\nand has raised up a horn of salvation for us in the house of his servant David\n(as he spoke by the mouth of his holy prophets who have been from of old),\nsalvation from our enemies, and from the hand of all who hate us;\nto show mercy towards our fathers,\nto remember his holy covenant,\nthe oath which he swore to Abraham, our father,\nto grant to us that we, being delivered out of the hand of our enemies,\nshould serve him without fear,\nIn holiness and righteousness before him all the days of our life.",
+     "uz": "«Isroilning Xudosi Egamizga hamdlar bo'lsin,\nchunki U O'z xalqini yo'qlab keldi va uni qutqardi;\nbiz uchun xizmatkori Dovud xonadonida najot shoxini ko'tardi\n(qadimdan bo'lgan muqaddas payg'ambarlari og'zi orqali aytganidek),\ndushmanlarimizdan va bizni yomon ko'radiganlarning hammasining qo'lidan qutulish uchun;\nota-bobolarimizga rahm-shafqat ko'rsatish uchun,\nO'zining muqaddas ahdini yodda tutish uchun,\notamiz Ibrohimga ichgan qasamini eslab,\nbizni dushmanlarimiz qo'lidan xalos etish uchun,\ntoki Unga qo'rquvsiz xizmat qilaylik,\numrimizning barcha kunlarida Uning oldida muqaddaslikda va solihlikda yashaylik."
     },
     {
-     "en": "And you, child, will be called a prophet of the Most High, / for you will go before the face of the Lord to prepare his ways, / to give knowledge of salvation to his people by the remission of their sins, / because of the tender mercy of our God, / whereby the dawn from on high will visit us, / to shine on those who sit in darkness and the shadow of death; / to guide our feet into the way of peace.”",
-     "uz": "Sen esa, ey bolajon, Xudoyi Taoloning payg'ambari deb atalasan, / chunki sen Egamizning yo'llarini tayyorlash uchun Uning oldida borasan, / Uning xalqiga gunohlari kechirilishi orqali keladigan najotni bildirasan. / Bu Xudoyimizning mehrli rahm-shafqati tufayli bo'ladi: / shu tufayli yuksakdan tong bizni yo'qlab keladi, / zulmatda va o'lim soyasida o'tirganlarga nur sochadi, / oyoqlarimizni tinchlik yo'liga boshlaydi»."
+     "en": "And you, child, will be called a prophet of the Most High,\nfor you will go before the face of the Lord to prepare his ways,\nto give knowledge of salvation to his people by the remission of their sins,\nbecause of the tender mercy of our God,\nwhereby the dawn from on high will visit us,\nto shine on those who sit in darkness and the shadow of death;\nto guide our feet into the way of peace.”",
+     "uz": "Sen esa, ey bolajon, Xudoyi Taoloning payg'ambari deb atalasan,\nchunki sen Egamizning yo'llarini tayyorlash uchun Uning oldida borasan,\nUning xalqiga gunohlari kechirilishi orqali keladigan najotni bildirasan.\nBu Xudoyimizning mehrli rahm-shafqati tufayli bo'ladi:\nshu tufayli yuksakdan tong bizni yo'qlab keladi,\nzulmatda va o'lim soyasida o'tirganlarga nur sochadi,\noyoqlarimizni tinchlik yo'liga boshlaydi»."
     },
     {
      "en": "The child was growing, and becoming strong in spirit, and was in the desert until the day of his public appearance to Israel.",
@@ -6354,7 +6355,7 @@
     {
      "t": "offspring",
      "uz": "nasl, avlod",
-     "ex": "…mercy, / As he spoke to our fathers, / to Abraham and his offspring forever.”"
+     "ex": "…mercy, As he spoke to our fathers, to Abraham and his offspring forever.”"
     },
     {
      "t": "writing tablet",
@@ -6418,8 +6419,8 @@
      "uz": "Chunki bugun Dovud shahrida sizlar uchun Xaloskor tug'ildi, u Rabbimiz Masihdir. Sizlarga alomat shu: yo'rgaklangan va oxurda yotgan bir chaqaloqni topasizlar». To'satdan farishtaning yonida ko'p sonli samoviy qo'shin paydo bo'lib, Xudoga hamd aytib, shunday dedi:"
     },
     {
-     "en": "“Glory to God in the highest, / on earth peace, good will toward men.”",
-     "uz": "«Yuksaklarda Xudoga shon-sharaflar bo'lsin, / yer yuzida tinchlik, insonlarga xayrixohlik bo'lsin!»"
+     "en": "“Glory to God in the highest,\non earth peace, good will toward men.”",
+     "uz": "«Yuksaklarda Xudoga shon-sharaflar bo'lsin,\nyer yuzida tinchlik, insonlarga xayrixohlik bo'lsin!»"
     },
     {
      "en": "When the angels went away from them into the sky, the shepherds said to one another, “Let’s go to Bethlehem, now, and see this thing that has happened, which the Lord has made known to us.” They came with haste, and found both Mary and Joseph, and the baby was lying in the feeding trough. When they saw it, they publicized widely the saying which was spoken to them about this child. All who heard it wondered at the things which were spoken to them by the shepherds. But Mary kept all these sayings, pondering them in her heart.",
@@ -6438,8 +6439,8 @@
      "uz": "Mana, Quddusda Shimo'n ismli bir kishi bor edi. Bu odam solih va taqvodor bo'lib, Isroilning tasalli topishini kutardi; Muqaddas Ruh uning ustida edi. Muqaddas Ruh unga Egamizning Masihini ko'rmaguncha o'lmasligini ayon qilgan edi. U Ruh boshchiligida ma'badga keldi. Ota-onasi Qonun odatiga ko'ra marosimni bajarish uchun go'dak Isoni olib kirganlarida, Shimo'n uni qo'liga olib, Xudoga hamd aytdi va dedi:"
     },
     {
-     "en": "“Now you are releasing your servant, Master, / according to your word, in peace; / for my eyes have seen your salvation, / which you have prepared before the face of all peoples; / a light for revelation to the nations, / and the glory of your people Israel.”",
-     "uz": "«Ey Hukmdorim, endi Sen O'z so'zingga ko'ra / qulingni tinchlik bilan ozod qilyapsan, / chunki ko'zlarim Sening najotingni ko'rdi. / Uni Sen barcha xalqlarning ko'z oldida tayyorlading: / bu xalqlarga haqiqatni ochadigan nur / va xalqing Isroilning shuhratidir»."
+     "en": "“Now you are releasing your servant, Master,\naccording to your word, in peace;\nfor my eyes have seen your salvation,\nwhich you have prepared before the face of all peoples;\na light for revelation to the nations,\nand the glory of your people Israel.”",
+     "uz": "«Ey Hukmdorim, endi Sen O'z so'zingga ko'ra\nqulingni tinchlik bilan ozod qilyapsan,\nchunki ko'zlarim Sening najotingni ko'rdi.\nUni Sen barcha xalqlarning ko'z oldida tayyorlading:\nbu xalqlarga haqiqatni ochadigan nur\nva xalqing Isroilning shuhratidir»."
     },
     {
      "en": "Joseph and his mother were marveling at the things which were spoken concerning him, and Simeon blessed them, and said to Mary, his mother, “Behold, this child is set for the falling and the rising of many in Israel, and for a sign which is spoken against. Yes, a sword will pierce through your own soul, that the thoughts of many hearts may be revealed.”",
@@ -6556,8 +6557,8 @@
      "uz": "Qaysar Tiberiy hukmronligining o'n beshinchi yilida Pontiy Pilat Yahudiya hokimi, Hirod Jalila hokimi, uning ukasi Filipp Itureya va Traxonit o'lkasining hokimi, Lisaniy esa Abilena hokimi edi. Xanan bilan Qayafa oliy ruhoniy bo'lgan o'sha paytda sahroda Zakariyo o'g'li Yahyoga Xudoning so'zi keldi. U Iordan atrofidagi butun o'lkani kezib, gunohlar kechirilishi uchun tavba qilib suvga cho'mish haqida va'z qildi. Bu Ishayo payg'ambarning so'zlari kitobida yozilganidek bo'ldi:"
     },
     {
-     "en": "“The voice of one crying in the wilderness, / ‘Make ready the way of the Lord. / Make his paths straight. / Every valley will be filled. / Every mountain and hill will be brought low. / The crooked will become straight, / and the rough ways smooth. / All flesh will see God’s salvation.’”",
-     "uz": "«Sahroda nido qilayotgan kishining ovozi: / „Egamizning yo'lini hozirlanglar. / Uning so'qmoqlarini to'g'rilanglar. / Har bir vodiy to'ldiriladi. / Har bir tog' va tepalik pasaytiriladi. / Egri yo'llar to'g'rilanadi, / notekis yo'llar tekislanadi. / Butun bashariyat Xudoning najotini ko'radi“»."
+     "en": "“The voice of one crying in the wilderness,\n‘Make ready the way of the Lord.\nMake his paths straight.\nEvery valley will be filled.\nEvery mountain and hill will be brought low.\nThe crooked will become straight,\nand the rough ways smooth.\nAll flesh will see God’s salvation.’”",
+     "uz": "«Sahroda nido qilayotgan kishining ovozi:\n„Egamizning yo'lini hozirlanglar.\nUning so'qmoqlarini to'g'rilanglar.\nHar bir vodiy to'ldiriladi.\nHar bir tog' va tepalik pasaytiriladi.\nEgri yo'llar to'g'rilanadi,\nnotekis yo'llar tekislanadi.\nButun bashariyat Xudoning najotini ko'radi“»."
     },
     {
      "en": "He said therefore to the multitudes who went out to be baptized by him, “You offspring of vipers, who warned you to flee from the wrath to come? Therefore produce fruits worthy of repentance, and don’t begin to say among yourselves, ‘We have Abraham for our father;’ for I tell you that God is able to raise up children to Abraham from these stones! Even now the ax also lies at the root of the trees. Every tree therefore that doesn’t produce good fruit is cut down, and thrown into the fire.”",
@@ -6698,8 +6699,8 @@
      "uz": "va yana:"
     },
     {
-     "en": "‘On their hands they will bear you up, / lest perhaps you dash your foot against a stone.’”",
-     "uz": "„Oyog'ing toshga urilib ketmasin deb, / ular seni qo'llarida ko'tarib yuradi“»."
+     "en": "‘On their hands they will bear you up,\nlest perhaps you dash your foot against a stone.’”",
+     "uz": "„Oyog'ing toshga urilib ketmasin deb,\nular seni qo'llarida ko'tarib yuradi“»."
     },
     {
      "en": "Jesus answering, said to him, “It has been said, ‘You shall not tempt the Lord your God.’” When the devil had completed every temptation, he departed from him until another time.",
@@ -6714,8 +6715,8 @@
      "uz": "Iso o'zi ulg'aygan Nosiraga keldi. Odatiga ko'ra, Shabbat kuni sinagogaga kirdi va o'qish uchun o'rnidan turdi. Unga Ishayo payg'ambarning kitobini berishdi. U kitobni ochib, shunday yozilgan joyni topdi:"
     },
     {
-     "en": "“The Spirit of the Lord is on me, / because he has anointed me to preach good news to the poor. / He has sent me to heal the broken hearted, / to proclaim release to the captives, / recovering of sight to the blind, / to deliver those who are crushed, / and to proclaim the acceptable year of the Lord.”",
-     "uz": "«Egamizning Ruhi mening ustimdadir, / chunki U kambag'allarga xushxabar yetkazishim uchun meni moy surtib tanladi. / U meni qalbi siniqlarga shifo berish uchun, / asirlarga ozodlikni, / ko'rlarga ko'zlari ochilishini e'lon qilish uchun, / ezilganlarni xalos etish uchun / va Egamizning marhamatli yilini e'lon qilish uchun yubordi»."
+     "en": "“The Spirit of the Lord is on me,\nbecause he has anointed me to preach good news to the poor.\nHe has sent me to heal the broken hearted,\nto proclaim release to the captives,\nrecovering of sight to the blind,\nto deliver those who are crushed,\nand to proclaim the acceptable year of the Lord.”",
+     "uz": "«Egamizning Ruhi mening ustimdadir,\nchunki U kambag'allarga xushxabar yetkazishim uchun meni moy surtib tanladi.\nU meni qalbi siniqlarga shifo berish uchun,\nasirlarga ozodlikni,\nko'rlarga ko'zlari ochilishini e'lon qilish uchun,\nezilganlarni xalos etish uchun\nva Egamizning marhamatli yilini e'lon qilish uchun yubordi»."
     },
     {
      "en": "He closed the book, gave it back to the attendant, and sat down. The eyes of all in the synagogue were fastened on him. He began to tell them, “Today, this Scripture has been fulfilled in your hearing.”",
@@ -6773,7 +6774,7 @@
     {
      "t": "captives",
      "uz": "asirlar",
-     "ex": "…to heal the broken hearted, / to proclaim release to the captives, / recovering of sight to the blind, / to deliver those who are…"
+     "ex": "…to heal the broken hearted, to proclaim release to the captives, recovering of sight to the blind, to deliver those who are…"
     },
     {
      "t": "hometown",
@@ -6998,12 +6999,12 @@
      "uz": "Butun olomon unga tegishga harakat qilardi, chunki undan kuch chiqib, hammaga shifo berayotgan edi. Iso ko'zlarini ko'tarib, shogirdlariga qaradi va dedi:"
     },
     {
-     "en": "“Blessed are you who are poor, / God’s Kingdom is yours. / Blessed are you who hunger now, / for you will be filled. / Blessed are you who weep now, / for you will laugh. / Blessed are you when men shall hate you, and when they shall exclude and mock you, and throw out your name as evil, for the Son of Man’s sake. / Rejoice in that day, and leap for joy, for behold, your reward is great in heaven, for their fathers did the same thing to the prophets. / “But woe to you who are rich! / For you have received your consolation.",
-     "uz": "«Kambag'allar, sizlar baxtlisizlar, / chunki Xudoning Shohligi siznikidir. / Hozir och bo'lganlar, sizlar baxtlisizlar, / chunki sizlar to'yasizlar. / Hozir yig'layotganlar, sizlar baxtlisizlar, / chunki sizlar kulasizlar. / Inson O'g'li tufayli odamlar sizlardan nafratlansa, sizlarni o'z orasidan chiqarib, masxara qilsa va nomingizni yomon deb uloqtirsa, sizlar baxtlisizlar. / O'sha kuni shodlaninglar va quvonchdan sakranglar, chunki mana, osmonda mukofotingiz buyukdir. Zotan, ularning ota-bobolari ham payg'ambarlarga xuddi shunday qilishgan edi. / Lekin, ey boylar, voy holingizga! / Chunki sizlar tasallingizni olib bo'lgansizlar."
+     "en": "“Blessed are you who are poor,\nGod’s Kingdom is yours.\nBlessed are you who hunger now,\nfor you will be filled.\nBlessed are you who weep now,\nfor you will laugh.\nBlessed are you when men shall hate you, and when they shall exclude and mock you, and throw out your name as evil, for the Son of Man’s sake.\nRejoice in that day, and leap for joy, for behold, your reward is great in heaven, for their fathers did the same thing to the prophets.\n“But woe to you who are rich!\nFor you have received your consolation.",
+     "uz": "«Kambag'allar, sizlar baxtlisizlar,\nchunki Xudoning Shohligi siznikidir.\nHozir och bo'lganlar, sizlar baxtlisizlar,\nchunki sizlar to'yasizlar.\nHozir yig'layotganlar, sizlar baxtlisizlar,\nchunki sizlar kulasizlar.\nInson O'g'li tufayli odamlar sizlardan nafratlansa, sizlarni o'z orasidan chiqarib, masxara qilsa va nomingizni yomon deb uloqtirsa, sizlar baxtlisizlar.\nO'sha kuni shodlaninglar va quvonchdan sakranglar, chunki mana, osmonda mukofotingiz buyukdir. Zotan, ularning ota-bobolari ham payg'ambarlarga xuddi shunday qilishgan edi.\nLekin, ey boylar, voy holingizga!\nChunki sizlar tasallingizni olib bo'lgansizlar."
     },
     {
-     "en": "Woe to you, you who are full now, / for you will be hungry. / Woe to you who laugh now, / for you will mourn and weep. / Woe, when men speak well of you, / for their fathers did the same thing to the false prophets.",
-     "uz": "Hozir to'q bo'lganlar, voy holingizga! / Chunki sizlar och qolasizlar. / Hozir kulayotganlar, voy holingizga! / Chunki sizlar motam tutib yig'laysizlar. / Odamlar sizlar haqingizda yaxshi gapirganda, voy holingizga! / Chunki ularning ota-bobolari ham soxta payg'ambarlarga xuddi shunday qilishgan edi."
+     "en": "Woe to you, you who are full now,\nfor you will be hungry.\nWoe to you who laugh now,\nfor you will mourn and weep.\nWoe, when men speak well of you,\nfor their fathers did the same thing to the false prophets.",
+     "uz": "Hozir to'q bo'lganlar, voy holingizga!\nChunki sizlar och qolasizlar.\nHozir kulayotganlar, voy holingizga!\nChunki sizlar motam tutib yig'laysizlar.\nOdamlar sizlar haqingizda yaxshi gapirganda, voy holingizga!\nChunki ularning ota-bobolari ham soxta payg'ambarlarga xuddi shunday qilishgan edi."
     },
     {
      "en": "“But I tell you who hear: love your enemies, do good to those who hate you, bless those who curse you, and pray for those who mistreat you. To him who strikes you on the cheek, offer also the other; and from him who takes away your cloak, don’t withhold your coat also. Give to everyone who asks you, and don’t ask him who takes away your goods to give them back again.",
@@ -7014,8 +7015,8 @@
      "uz": "Odamlar sizlarga qanday muomala qilishini istasangizlar, sizlar ham ularga aynan shunday muomala qilinglar. Agar sizlarni sevadiganlarnigina sevsangizlar, buning nimasi maqtovga loyiq? Axir, gunohkorlar ham o'zini sevadiganlarni sevadi-ku. Agar sizlarga yaxshilik qiladiganlargagina yaxshilik qilsangizlar, buning nimasi maqtovga loyiq? Axir, gunohkorlar ham shunday qiladi-ku. Agar qaytarib olishga umid qilgan odamlaringizgagina qarz bersangizlar, buning nimasi maqtovga loyiq? Gunohkorlar ham berganini to'liq qaytarib olish uchun gunohkorlarga qarz beradi. Sizlar esa dushmanlaringizni sevinglar, yaxshilik qilinglar va evaziga hech narsa kutmay qarz beringlar. Shunda mukofotingiz buyuk bo'ladi va sizlar Xudoyi Taoloning farzandlari bo'lasizlar, chunki U noshukur va yomonlarga ham mehribondir."
     },
     {
-     "en": "“Therefore be merciful, / even as your Father is also merciful. / Don’t judge, / and you won’t be judged. / Don’t condemn, / and you won’t be condemned. / Set free, / and you will be set free.",
-     "uz": "Shuning uchun Otangiz rahm-shafqatli bo'lgani kabi, / sizlar ham rahm-shafqatli bo'linglar. / Hukm qilmanglar, / shunda sizlar ham hukm qilinmaysizlar. / Ayblamanglar, / shunda sizlar ham ayblanmaysizlar. / Ozod qilinglar, / shunda sizlar ham ozod qilinasizlar."
+     "en": "“Therefore be merciful,\neven as your Father is also merciful.\nDon’t judge,\nand you won’t be judged.\nDon’t condemn,\nand you won’t be condemned.\nSet free,\nand you will be set free.",
+     "uz": "Shuning uchun Otangiz rahm-shafqatli bo'lgani kabi,\nsizlar ham rahm-shafqatli bo'linglar.\nHukm qilmanglar,\nshunda sizlar ham hukm qilinmaysizlar.\nAyblamanglar,\nshunda sizlar ham ayblanmaysizlar.\nOzod qilinglar,\nshunda sizlar ham ozod qilinasizlar."
     },
     {
      "en": "“Give, and it will be given to you: good measure, pressed down, shaken together, and running over, will be given to you. For with the same measure you measure it will be measured back to you.”",
@@ -7058,7 +7059,7 @@
     {
      "t": "consolation",
      "uz": "tasalli, yupanch",
-     "ex": "…“But woe to you who are rich! / For you have received your consolation."
+     "ex": "…“But woe to you who are rich! For you have received your consolation."
     },
     {
      "t": "mistreat",
@@ -7152,8 +7153,8 @@
      "uz": "Yahyoning elchilari ketgach, Iso olomonga Yahyo haqida gapira boshladi: «Sizlar sahroga nimani ko'rgani chiqqan edingizlar? Shamolda tebranayotgan qamishnimi? Xo'sh, nimani ko'rgani chiqdingizlar? Mayin kiyim kiygan odamnimi? Mana, hashamatli kiyinib, noz-ne'mat ichida yashaydiganlar shohlarning saroylarida bo'ladi. Unda nimani ko'rgani chiqdingizlar? Payg'ambarnimi? Ha, sizlarga aytaman, payg'ambardan ham ancha ulug'ini. U haqda shunday yozilgan:"
     },
     {
-     "en": "‘Behold, I send my messenger before your face, / who will prepare your way before you.’",
-     "uz": "„Mana, Men sening oldingdan elchimni yuboraman, / u sening oldingda yo'lingni tayyorlaydi“."
+     "en": "‘Behold, I send my messenger before your face,\nwho will prepare your way before you.’",
+     "uz": "„Mana, Men sening oldingdan elchimni yuboraman,\nu sening oldingda yo'lingni tayyorlaydi“."
     },
     {
      "en": "“For I tell you, among those who are born of women there is not a greater prophet than John the Baptizer, yet he who is least in God’s Kingdom is greater than he.”",
@@ -7756,8 +7757,8 @@
      "uz": "Iso ularga dedi: «Ibodat qilganingizda shunday denglar:"
     },
     {
-     "en": "‘Our Father in heaven, / may your name be kept holy. / May your Kingdom come. / May your will be done on earth, as it is in heaven. / Give us day by day our daily bread. / Forgive us our sins, / for we ourselves also forgive everyone who is indebted to us. / Bring us not into temptation, / but deliver us from the evil one.’”",
-     "uz": "„Osmondagi Otamiz, / noming muqaddas tutilsin. / Shohliging kelsin. / Osmonda bo'lgani kabi, yerda ham Sening irodang bajo bo'lsin. / Kundalik nonimizni har kuni bizga bergin. / Gunohlarimizni kechir, / chunki biz ham bizdan qarzdor bo'lgan har bir kishini kechiramiz. / Bizni vasvasaga duchor qilma, / balki yovuzdan xalos et“»."
+     "en": "‘Our Father in heaven,\nmay your name be kept holy.\nMay your Kingdom come.\nMay your will be done on earth, as it is in heaven.\nGive us day by day our daily bread.\nForgive us our sins,\nfor we ourselves also forgive everyone who is indebted to us.\nBring us not into temptation,\nbut deliver us from the evil one.’”",
+     "uz": "„Osmondagi Otamiz,\nnoming muqaddas tutilsin.\nShohliging kelsin.\nOsmonda bo'lgani kabi, yerda ham Sening irodang bajo bo'lsin.\nKundalik nonimizni har kuni bizga bergin.\nGunohlarimizni kechir,\nchunki biz ham bizdan qarzdor bo'lgan har bir kishini kechiramiz.\nBizni vasvasaga duchor qilma,\nbalki yovuzdan xalos et“»."
     },
     {
      "en": "He said to them, “Which of you, if you go to a friend at midnight, and tell him, ‘Friend, lend me three loaves of bread, for a friend of mine has come to me from a journey, and I have nothing to set before him,’ and he from within will answer and say, ‘Don’t bother me. The door is now shut, and my children are with me in bed. I can’t get up and give it to you’? I tell you, although he will not rise and give it to him because he is his friend, yet because of his persistence, he will get up and give him as many as he needs.",
@@ -7833,7 +7834,7 @@
     {
      "t": "temptation",
      "uz": "vasvasa",
-     "ex": "…everyone who is indebted to us. / Bring us not into temptation, / but deliver us from the evil one.’”"
+     "ex": "…everyone who is indebted to us. Bring us not into temptation, but deliver us from the evil one.’”"
     },
     {
      "t": "divided against itself",
@@ -9034,8 +9035,8 @@
      "uz": "Ular buni eshitib: «Aslo bunday bo'lmasin!» — deyishdi. Ammo Iso ularga qarab dedi: «Unda mana bu yozilgan so'zning ma'nosi nima:"
     },
     {
-     "en": "‘The stone which the builders rejected, / the same was made the chief cornerstone?’ / Everyone who falls on that stone will be broken to pieces, / but it will crush whomever it falls on to dust.”",
-     "uz": "„Binokorlar rad etgan tosh, / aynan o'sha bosh burchak toshi bo'ldi“? / O'sha toshning ustiga yiqilgan har bir kishi parcha-parcha bo'ladi, / tosh kimning ustiga tushsa, uni kukunga aylantiradi»."
+     "en": "‘The stone which the builders rejected,\nthe same was made the chief cornerstone?’\nEveryone who falls on that stone will be broken to pieces,\nbut it will crush whomever it falls on to dust.”",
+     "uz": "„Binokorlar rad etgan tosh,\naynan o'sha bosh burchak toshi bo'ldi“?\nO'sha toshning ustiga yiqilgan har bir kishi parcha-parcha bo'ladi,\ntosh kimning ustiga tushsa, uni kukunga aylantiradi»."
     },
     {
      "en": "The chief priests and the scribes sought to lay hands on him that very hour, but they feared the people—for they knew he had spoken this parable against them. They watched him, and sent out spies, who pretended to be righteous, that they might trap him in something he said, so as to deliver him up to the power and authority of the governor. They asked him, “Teacher, we know that you say and teach what is right, and aren’t partial to anyone, but truly teach the way of God.",
@@ -9066,8 +9067,8 @@
      "uz": "Iso ularga dedi: «Nega ular Masihni Dovudning o'g'li deyishadi? Axir Dovudning o'zi Zabur kitobida shunday deydi-ku:"
     },
     {
-     "en": "‘The Lord said to my Lord, / “Sit at my right hand, / until I make your enemies the footstool of your feet.”’",
-     "uz": "„Egamiz mening Rabbimga dedi: / Mening o'ng tomonimda o'tir, / toki Men dushmanlaringni oyoqlaring ostiga kursi qilgunimcha“."
+     "en": "‘The Lord said to my Lord,\n“Sit at my right hand,\nuntil I make your enemies the footstool of your feet.”’",
+     "uz": "„Egamiz mening Rabbimga dedi:\nMening o'ng tomonimda o'tir,\ntoki Men dushmanlaringni oyoqlaring ostiga kursi qilgunimcha“."
     },
     {
      "en": "“David therefore calls him Lord, so how is he his son?” In the hearing of all the people, he said to his disciples, “Beware of those scribes who like to walk in long robes, and love greetings in the marketplaces, the best seats in the synagogues, and the best places at feasts; who devour widows’ houses, and for a pretense make long prayers: these will receive greater condemnation.”",
@@ -9113,7 +9114,7 @@
     {
      "t": "footstool",
      "uz": "oyoq ostiga qo'yiladigan kursi",
-     "ex": "…/ “Sit at my right hand, / until I make your enemies the footstool of your feet.”’"
+     "ex": "…/ “Sit at my right hand, until I make your enemies the footstool of your feet.”’"
     }
    ],
    "quiz": [
@@ -11426,16 +11427,16 @@
      "uz": "Shunda Iso ularga dedi: «Nur yana ozgina vaqt sizlar bilan birga bo'ladi. Zulmat sizlarni bosib qolmasligi uchun, nur bor ekan, yuringlar. Zulmatda yurgan kishi qayerga ketayotganini bilmaydi. Nur sizlarda bor ekan, nurga ishoninglar, shunda nur farzandlari bo'lasizlar». Iso shularni aytib, ketdi va ulardan yashirindi. U ularning ko'z o'ngida shuncha ko'p mo'jizalar ko'rsatgan bo'lsa ham, ular unga ishonishmadi. Shu tariqa Ishayo payg'ambarning aytgan so'zi bajo bo'ldi:"
     },
     {
-     "en": "“Lord, who has believed our report? / To whom has the arm of the Lord been revealed?”",
-     "uz": "«Ey Egamiz, bizning xabarimizga kim ishondi? / Egamizning qudratli qo'li kimga ayon bo'ldi?»"
+     "en": "“Lord, who has believed our report?\nTo whom has the arm of the Lord been revealed?”",
+     "uz": "«Ey Egamiz, bizning xabarimizga kim ishondi?\nEgamizning qudratli qo'li kimga ayon bo'ldi?»"
     },
     {
      "en": "For this cause they couldn’t believe, for Isaiah said again,",
      "uz": "Ular shuning uchun ishona olmas edilarki, Ishayo yana shunday degan:"
     },
     {
-     "en": "“He has blinded their eyes and he hardened their heart, / lest they should see with their eyes, / and perceive with their heart, / and would turn, / and I would heal them.”",
-     "uz": "«U ularning ko'zlarini ko'r qildi, yuraklarini toshdek qotirdi, / toki ular ko'zlari bilan ko'rmasin, / yuraklari bilan anglamasin / va qaytmasin, / Men ularga shifo bermayin»."
+     "en": "“He has blinded their eyes and he hardened their heart,\nlest they should see with their eyes,\nand perceive with their heart,\nand would turn,\nand I would heal them.”",
+     "uz": "«U ularning ko'zlarini ko'r qildi, yuraklarini toshdek qotirdi,\ntoki ular ko'zlari bilan ko'rmasin,\nyuraklari bilan anglamasin\nva qaytmasin,\nMen ularga shifo bermayin»."
     },
     {
      "en": "Isaiah said these things when he saw his glory, and spoke of him. Nevertheless even of the rulers many believed in him, but because of the Pharisees they didn’t confess it, so that they wouldn’t be put out of the synagogue, for they loved men’s praise more than God’s praise.",
@@ -12344,8 +12345,8 @@
      "uz": "Pilat: «Yozganimni yozdim», — deb javob berdi. Askarlar Isoni xochga mixlaganlaridan keyin, uning kiyimlarini olib, to'rt bo'lakka bo'ldilar, har bir askarga bittadan. Ko'ylagini ham oldilar. Ko'ylak choksiz, yuqoridan pastigacha yaxlit to'qilgan edi. Shunda ular bir-biriga: «Buni yirtmaylik, kimga tegishini bilish uchun qur'a tashlaylik», — deyishdi. Bu Muqaddas Yozuvdagi quyidagi so'z bajo bo'lishi uchun yuz berdi:"
     },
     {
-     "en": "“They parted my garments among them. / For my cloak they cast lots.”",
-     "uz": "«Kiyimlarimni o'zaro bo'lishib oldilar, / Libosim uchun qur'a tashladilar»."
+     "en": "“They parted my garments among them.\nFor my cloak they cast lots.”",
+     "uz": "«Kiyimlarimni o'zaro bo'lishib oldilar,\nLibosim uchun qur'a tashladilar»."
     },
     {
      "en": "Therefore the soldiers did these things. But there were standing by the cross of Jesus his mother, and his mother’s sister, Mary the wife of Clopas, and Mary Magdalene. Therefore when Jesus saw his mother, and the disciple whom he loved standing there, he said to his mother, “Woman, behold, your son!” Then he said to the disciple, “Behold, your mother!” From that hour, the disciple took her to his own home.",
