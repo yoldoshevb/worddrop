@@ -947,3 +947,11 @@ Egasining talablari: hammasi 100% LaTeX bo'lsin, joy keng va tartibli bo'lsin, i
 - Pochta yo'li (1.1, 1.2, Part 2): xat, ko'prik, uylar, poyezd. «Muammo va yechim»: nosozlik, hisobot, sim, bino, tok.
 - Gaplar generatsiya qilinadi: 20 mavzu + 12 muammo × 69 ibora × 32 tuzilma. Mazmun o'zgarsa `node scripts/qa/mlpost_data.js`, keyin `python3 scripts/qa/mlpost.py`.
 - Saqlash: localStorage `wd_mlpost_v1` + wd_state ichida `mlPost` (app.svg-ikonkalar.b1943c18.js, bitta maydon qo'shildi). AI: ml-wr `wr_score`, kunlik limit umumiy.
+
+## 2026-12-22 — Namunalar va «So'zlar bog'i» (mlwr.v10, mlwords.v1)
+- Part 2: 84 savol (50 yangi: `tools/mlwr_p2b.py`), yangi tur `both` («Discuss both views»). `rep` — mavzu tushgani haqida Telegram kanallaridagi xabar sanasi, rasmiy emas. Rol izohlari savol turiga qarab: `ROLEQ` (`tools/mlwr_p2.py`).
+- Namunalar: `nmSheet` ro'yxati (filtr, qidiruv), tepada turadigan sarlavha, oxirgi namuna eslab qolinadi.
+- `mlwords.v1.js`: so'zga bosish yoki belgilash → lug'aviy tarjima → saqlash. Bog' (1/3/7/21/60 kun), «Yomg'ir» o'yini. Saqlash: `wd_mlwords_v1` + wd_state ichida `mlWords` (app.svg-ikonkalar.4336f9fe.js).
+- Lug'at: `tools/mlwr_dict.py` → `python3 tools/mlwr_content.py && python3 tools/mlwr_words.py` → `ml-wr/dict.v1.json` (`pip install simplemma`). O'zgarsa yangi versiya nomi.
+- Lug'atda yo'q ibora va gaplar: ml-wr `wr_dict` (AI, wd_tg_kv `wrd:<hash>` umumiy kesh, kuniga 80 ta yangi, Writing tekshiruvi limitiga kirmaydi).
+- QA: `python3 scripts/qa/mlwords.py ph|dk|sm|ls|pc`.

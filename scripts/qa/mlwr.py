@@ -4,7 +4,7 @@ from playwright.async_api import async_playwright
 ROOT=os.path.join(os.path.dirname(__file__),'..','..'); FR=os.path.join(ROOT,'fronted')
 shutil.copy(os.path.join(os.path.dirname(__file__),'_t_mlwr.html'),os.path.join(FR,'_t_mlwr.html'))
 srv=subprocess.Popen([sys.executable,'-m','http.server','8766'],cwd=FR,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL); time.sleep(1)
-D=json.load(open(os.path.join(FR,'ml-wr','data.v3.json')))
+D=json.load(open(os.path.join(FR,'ml-wr','data.v4.json')))
 OUT='/tmp/wr'; os.makedirs(OUT,exist_ok=True)
 L12="""Dear Mrs Karimova,
 Thank you for your email about the timetable. While I understand the reason, I was disappointed, as I work on Saturdays.

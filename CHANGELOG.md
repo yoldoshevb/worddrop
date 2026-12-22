@@ -4,6 +4,12 @@
 
 December entries group changes by date. The earlier version numbers below are preserved from the original release log.
 
+## 2026-12-22 · Writing samples and word garden
+
+- Part 2 now has 84 original samples (50 new), 29 of them on problems, causes and solutions, plus a new "discuss both views" type. Thirteen topics carry the date test-takers reported them; these reports are unofficial.
+- Samples open from one searchable, filterable list.
+- Tap a word or select a phrase in a sample to see its dictionary meaning and save it. Saved words grow in a garden with spaced reviews and a quick rain game. [Play-through check](scripts/qa/mlwords.py).
+
 ## 2026-12-22 · Writing post
 
 - Added a playful Writing mode: phrase recall, sentence bridges, one-pattern houses and a timed train, for Task 1.1, 1.2 and Part 2.

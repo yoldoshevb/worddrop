@@ -12,6 +12,9 @@ QTYPES = {
  "advdis": {"t": "Afzallik va kamchilik", "ex": "Are there more advantages or disadvantages …? / Does X do more harm than good?",
    "how": "Kirishda qaysi tomoni og'irroq ekanini ayting — bu ham pozitsiya. Bir paragraf afzalliklar, bir paragraf kamchiliklar, xulosada muvozanat.",
    "plan": [["st", "Qaysi tomon og'irroq", "masalan: afzalliklari ko'proq"], ["r1", "Afzalliklar", "1–2 ta, misol bilan"], ["e1", "Misol", ""], ["r2", "Kamchiliklar", "1–2 ta, misol bilan"], ["e2", "Misol", ""], ["cl", "Xulosa: nega shu tomon og'irroq", ""]]},
+ "both": {"t": "Ikki fikr muhokamasi", "ex": "Some people think …, while others … . Discuss both views.",
+   "how": "Har ikki tomonga bittadan teng paragraf bering va har birini misol bilan oching. O'z fikringizni kirishda ishora qilib, alohida qisqa paragrafda ochiq ayting.",
+   "plan": [["st", "Kirish: ikki tomon + fikringizga ishora", ""], ["r1", "1-tomon: nega shunday deyishadi", ""], ["e1", "Misol", ""], ["r2", "2-tomon: nega qarshi", ""], ["e2", "Misol", ""], ["cn", "Mening fikrim va sababi", "Personally, … / In my opinion, …"], ["cl", "Xulosa", ""]]},
  "problem": {"t": "Muammo va yechim", "ex": "What can be done to …? / What are the best ways to …?",
    "how": "Muammoni qisqa tushuntiring, keyin 2 ta aniq yechim: kim qiladi, qanday qiladi, nima o'zgaradi. Eng samarali yechimni xulosada ayting.",
    "plan": [["st", "Muammo va eng yaxshi yechim (bir gap)", ""], ["r1", "1-yechim: kim / qanday", ""], ["e1", "Kutilgan natija yoki misol", ""], ["r2", "2-yechim: kim / qanday", ""], ["e2", "Kutilgan natija yoki misol", ""], ["cn", "Qiyinchilik va uni yengish", ""], ["cl", "Xulosa", ""]]},
@@ -135,4 +138,12 @@ IDEAS = {
  "travel": ["Sayohat", ["broadens your horizons", "helps learn languages", "creates jobs in tourism", "builds independence"], ["can be expensive", "mass tourism damages historic places", "safety risks abroad", "flights pollute the air"], ["a trip you took", "tourists in your city"]],
  "science": ["Fan", ["improves medicine and life expectancy", "creates new technologies", "inspires young people", "helps solve climate change"], ["research is very expensive", "results take many years", "some discoveries can be misused", "money could go to urgent problems"], ["a medical discovery", "satellites and GPS"]],
  "sport": ["Sport", ["improves health and fitness", "teaches teamwork and discipline", "brings nations together", "creates role models"], ["professional athletes earn too much", "injuries and pressure", "expensive stadiums", "too much focus on winning"], ["a team you play in", "a famous athlete from Uzbekistan"]],
+}
+
+# Namuna ranglari izohi savol turiga qarab o'zgaradi (qolganlari — ROLES["2"])
+ROLEQ = {
+ "both": {"st": ["Kirish", "Ikkala tomonni tanishtiring va o'z fikringizga ishora qiling."], "r1": ["1-tomon", "Birinchi guruh nega shunday o'ylaydi: sabab va misol."], "r2": ["2-tomon", "Ikkinchi guruh nima deydi: sabab va misol. Hajmi birinchisi bilan teng bo'lsin."], "cn": ["Mening fikrim", "Endi ochiq ayting: siz qaysi tomondasiz yoki qanday muvozanatni taklif qilasiz."], "cl": ["Xulosa", "Bir-ikki gapda yakun; oxirida forumga savol berish mumkin."]},
+ "problem": {"st": ["Muammo va asosiy yechim", "Muammoni bir gapda ayting va eng yaxshi yechimga ishora qiling."], "r1": ["1-yechim", "Kim, nima qiladi va nima o'zgaradi. Misol bilan isbotlang."], "r2": ["2-yechim", "Boshqa tomondan yechim: birinchisi hukumat bo'lsa, bunisi odamlar yoki maktab."], "cn": ["Qiyinchilik va javob", "Yechimga nima xalaqit beradi va uni qanday yengish mumkin."], "cl": ["Xulosa", "Asosiy fikrni boshqa so'zlar bilan ayting; forumga savol bering."]},
+ "cause": {"st": ["Muammo va qisqa javob", "Asosiy sabab va yechimni bir-ikki gapda ayting."], "r1": ["Sabablar", "Savolning birinchi yarmi: 1–2 sabab, misol bilan."], "r2": ["Yechimlar", "Savolning ikkinchi yarmi: har yechim yuqoridagi sababga javob bersin."], "cn": ["Qiyinchilik va javob", "Yechimga nima xalaqit beradi va uni qanday yengish mumkin."], "cl": ["Xulosa", "Asosiy fikrni boshqa so'zlar bilan ayting; forumga savol bering."]},
+ "advdis": {"r1": ["Afzalliklar", "1–2 ta afzallik, misol bilan."], "r2": ["Kamchiliklar", "1–2 ta kamchilik, misol bilan."], "cn": ["Muvozanat", "Ikki tomonni taqqoslang va qaysi biri og'irroq ekaniga olib keling."]},
 }

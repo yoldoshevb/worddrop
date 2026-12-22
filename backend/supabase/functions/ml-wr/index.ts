@@ -4,7 +4,7 @@
 // pozitsiya aniqligi, tuzatishlar, yaxshilangan versiya va keyingi mashq yo'nalishi (ilovadagi xato turlari bilan bir xil).
 // Ruxsat: hisobga kirgan har kim — kunlik limit: bepul 3, Pro 40, admin cheksiz (hisob wd_tg_kv "wr_day:YYYY-MM-DD").
 // Imtihon funksiyasi (ml-exam) va uning bepul urinishlariga tegmaydi.
-// Rejimlar: wr_access, wr_score (Writing), sp_score (Speaking Part 1.1 — 3 javob transkripti bilan).
+// Rejimlar: wr_access, wr_dict (so'z/ibora/gapning LUG'AVIY tarjimasi, AI limitiga kirmaydi), wr_score (Writing), sp_score (Speaking Part 1.1 — 3 javob transkripti bilan).
 import { createClient } from "npm:@supabase/supabase-js@2";
 import { groqJson } from "../ml-exam/examiner.ts";
 
@@ -59,6 +59,38 @@ async function who(req: Request) {
   return { id: u.id, admin: !!acc?.admin, pro: !!acc?.pro || !!acc?.admin };
 }
 
+// wr_dict — namunada tanlangan ibora yoki gapning asosiy (kontekstsiz) tarjimasi. Natija hammaga umumiy keshlanadi (wd_tg_kv "wrd:<hash>").
+const DICT_DAY = 80; // bitta foydalanuvchiga kuniga yangi (keshda yo'q) so'rovlar
+const DICT_SYS = `You are an English-Uzbek dictionary editor for Uzbek learners. You receive ONE English word, phrase or sentence without context.
+- Word or phrase: give its dictionary form in "en" (verbs in the infinitive without "to", nouns in the singular; keep idioms and collocations whole) and its BASIC dictionary meaning in "uz": the most common sense first, at most 3 senses separated by "; ". Uzbek verbs end in -moq.
+- Full sentence: keep the sentence unchanged in "en" and give an accurate, natural and complete Uzbek translation in "uz". Do not shorten it.
+Never explain, never add notes, never say how it is used in a particular text. Standard literary Uzbek, Latin script, plain apostrophe in o' and g'.
+Return JSON only: {"en":"...","uz":"..."}`;
+const DICT_MODELS = [
+  { id: "openai/gpt-oss-120b", extra: { include_reasoning: false, reasoning_effort: "low" } },
+  { id: "qwen/qwen3.8-27b", extra: { reasoning_effort: "none", reasoning_format: "hidden" } },
+];
+async function sha(s: string) { const b = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(s)); return Array.from(new Uint8Array(b)).slice(0, 12).map((x) => x.toString(16).padStart(2, "0")).join(""); }
+async function dict(body: any, u: { id: string; admin: boolean }) {
+  const text = clip(body.text, 400).replace(/\s+/g, " ");
+  if (!/[A-Za-z]{2}/.test(text)) return json({ error: "Matn tanlanmagan" }, 400);
+  const key = "wrd:" + await sha(text.toLowerCase());
+  const { data: hit } = await SB.from("wd_tg_kv").select("val").eq("key", key).maybeSingle();
+  if ((hit?.val as any)?.uz) return json({ en: (hit!.val as any).en, uz: (hit!.val as any).uz, cached: true });
+  const day = dayKey().replace("wr_day:", "wrd_day:");
+  const { data: dd } = await SB.from("wd_tg_kv").select("val").eq("key", day).maybeSingle();
+  const cnt = (dd?.val as any) || {};
+  if (!u.admin && Number(cnt[u.id] || 0) >= DICT_DAY) return json({ error: "Bugungi tarjimalar soni tugadi. Ertaga davom eting." }, 429);
+  const apiKey = Deno.env.get("GROQ_API_KEY"); if (!apiKey) return json({ error: "Server xatosi" }, 500);
+  const r = await groqJson(apiKey, DICT_MODELS, [{ role: "system", content: DICT_SYS }, { role: "user", content: JSON.stringify({ text }) }], 1200, 0.1, Date.now() + 25_000);
+  if (r instanceof Response) return new Response(r.body, { status: r.status, headers: { ...cors, "Content-Type": "application/json" } });
+  const uz = clip(r.uz, 600).replace(/[‘’ʻʼ`]/g, "'"), en = clip(r.en, 400) || text;
+  if (!uz) return json({ error: "Tarjima topilmadi" }, 502);
+  cnt[u.id] = Number(cnt[u.id] || 0) + 1; const now = new Date().toISOString();
+  await SB.from("wd_tg_kv").upsert([{ key, val: { en, uz }, updated_at: now }, { key: day, val: cnt, updated_at: now }]);
+  return json({ en, uz });
+}
+
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response(null, { headers: cors });
   try {
@@ -66,6 +98,7 @@ Deno.serve(async (req) => {
     const mode = String(body.mode || "");
     const u = await who(req);
     if (mode === "wr_access") { if (!u) return json({ signed: false, pro: false, admin: false, left: 0 }); const n = await used(u.id); return json({ signed: true, pro: u.pro, admin: u.admin, left: Math.max(0, cap(u) - n), limit: cap(u) }); }
+    if (mode === "wr_dict") { if (!u) return json({ error: "Avval WordDrop hisobingizga kiring", signed: false }, 401); return await dict(body, u); }
     if (mode !== "wr_score" && mode !== "sp_score") return json({ error: "Noma'lum rejim" }, 400);
     if (!u) return json({ error: "Avval WordDrop hisobingizga kiring", signed: false }, 401);
     const n0 = await used(u.id);
