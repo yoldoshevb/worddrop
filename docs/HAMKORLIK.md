@@ -959,3 +959,11 @@ Egasining talablari: hammasi 100% LaTeX bo'lsin, joy keng va tartibli bo'lsin, i
 - Lug'atda yo'q ibora va gaplar: ml-wr `wr_dict` (AI, wd_tg_kv `wrd:<hash>` umumiy kesh, kuniga 80 ta yangi, Writing tekshiruvi limitiga kirmaydi).
 - QA: `python3 scripts/qa/mlwords.py ph|dk|sm|ls|pc`.
 - mlwr.v11.js: «Barcha namunalar» qalqib chiqadigan oynadan oddiy sahifaga o'tdi (telefonning ichki brauzerida ro'yxat bo'sh chizilgan edi; kompyuterda takrorlanmadi).
+
+## 2026-12-23 — Asosiy takrorlash: «Rasadxona» (takror.v1.js)
+- Egasi: eski takrorlash «slop va zerikarli», to'liq qayta dizayn. Suv/tomchi mavzusi ishlatilmadi (egasi yoqtirmaydi).
+- `takror.v1.js` — ko'rinish va mashqlar; `app.1-boshi.0f75a882.js` ichida faqat FSRS, navbat, statistika va `srsDropSvg` qoldi (eski hub/sessiya kodi olib tashlandi). `takror.v1.js` app.1-boshi'dan OLDIN yuklanadi.
+- Yulduz = so'z (`skies()`: qo'shilgan tartibda 18 ta haqiqiy turkumga joylashadi, keyin «II» osmon). Ko'rinish: bo'sh / yangi / xiralashgan (muddati kelgan) / yonib turgan 4 daraja.
+- Mashqlar (`pick`): tanlov, gap, harflarni ulash, eshitib ulash, yozish, karta, juftlash (`pairs`), yangi so'z bilan tanishuv (`meet`, baholanmaydi). Sessiya 20 tagacha. «Meteor» jadvalga ta'sir qilmaydi.
+- Yo'l: `#takror`, Android «orqaga» bir qadam qaytaradi.
+- QA: `python3 scripts/qa/takror.py ph|sm|ls|pc`.

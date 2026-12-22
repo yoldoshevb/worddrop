@@ -4,6 +4,12 @@
 
 December entries group changes by date. The earlier version numbers below are preserved from the original release log.
 
+## 2026-12-23 · Review observatory
+
+- The main review section is rebuilt as a night sky. Every saved word is a star in a real constellation; its brightness follows how well you currently remember the word.
+- New exercises: connect the letters, match pairs, connect what you hear, fill the gap, and a proper introduction for new words. A quick meteor game is separate from the schedule.
+- Saved words, progress and the scheduling algorithm are unchanged. [Play-through check](scripts/qa/takror.py).
+
 ## 2026-12-22 · Writing samples and word garden
 
 - Part 2 now has 84 original samples (50 new), 29 of them on problems, causes and solutions, plus a new "discuss both views" type. Thirteen topics carry the date test-takers reported them; these reports are unofficial.
