@@ -626,6 +626,7 @@ const esc = s => String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&
 const IBACK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>';
 const MODES=[['mention','Chaqirganda',"Faqat @WordDropUzBot deb yozilganda yoki xabariga javob berilganda gapiradi"],['smart','Aqlli',"Chaqirilganda va o'rni kelganda o'zi ham qo'shiladi — ingliz tili haqidagi gaplarga ayniqsa"],['active','Faol',"Suhbatda tez-tez qatnashadi, hazillashadi, savollarga javob beradi"]];
 const HUMOR=["Jiddiy","O'rtacha","Sho'x"];
+const REGIONS=[['toshkent','Toshkent shahri'],['toshkent_v','Toshkent viloyati'],['andijon','Andijon'],['buxoro','Buxoro'],['fargona',"Farg'ona"],['jizzax','Jizzax'],['xorazm','Xorazm'],['namangan','Namangan'],['navoiy','Navoiy'],['qashqadaryo','Qashqadaryo'],['qoraqalpoq',"Qoraqalpog'iston"],['samarqand','Samarqand'],['sirdaryo','Sirdaryo'],['surxondaryo','Surxondaryo']];   // tg-bot/digest.ts dagi REGIONS bilan bir xil
 const ST={on:['Faol','ok'],off:["O'chirilgan",'off'],pending:['Ruxsat kutmoqda','wait']};
 let B={tab:'groups',groups:null,cfg:null,can_read:true,bot:'WordDropUzBot'};
 
@@ -673,6 +674,7 @@ async function renderGeneral(){
     <h3 class="qx-h">E'lon oralig'i</h3>
     ${chips('baPh',[[3,'3 soat'],[5,'5 soat'],[8,'8 soat'],[12,'12 soat']],c.promo_hours||5)}
     <p class="rv-note top">Guruh adminlari o'z guruhida <b>/reklama_off</b> deb e'lonlarni o'chira oladi. Juda tez-tez e'lon guruhdan chiqarib yuborilishga sabab bo'lishi mumkin.</p>
+    <div class="xc xc-row"><div><b>Ertalabki dayjest</b><span>Har kuni 8:00 da guruhlarga ob-havo, 3 ta yangilik va inglizcha so'zlar. Hududni har guruhning o'zida tanlaysiz.</span></div><button class="xc-tg ${c.digest!==false?'on':''}" id="baDig" aria-label="Ertalabki dayjest"><i></i></button></div>
     <h3 class="qx-h">Yangi guruhlar uchun hazil darajasi</h3>
     ${chips('baHu',HUMOR.map((n,i)=>[i,n]),c.humor)}
     <h3 class="qx-h">Guruh a'zolari himoyasi</h3>
@@ -681,6 +683,7 @@ async function renderGeneral(){
   bindChips(b,'baHu',v=>api('bot_cfg_set',{humor:Number(v)}));
   bindChips(b,'baPh',v=>api('bot_cfg_set',{promo_hours:Number(v)}));
   b.querySelector('#baPromo').onclick=e=>{ const on=!e.currentTarget.classList.contains('on'); e.currentTarget.classList.toggle('on',on); api('bot_cfg_set',{promo:on}); };
+  b.querySelector('#baDig').onclick=e=>{ const on=!e.currentTarget.classList.contains('on'); e.currentTarget.classList.toggle('on',on); api('bot_cfg_set',{digest:on}); };
   b.querySelector('#baAp').onclick=e=>{ const on=!e.currentTarget.classList.contains('on'); e.currentTarget.classList.toggle('on',on); api('bot_cfg_set',{approve_groups:on}); };
 }
 
@@ -708,6 +711,8 @@ function renderGroup(){
     ${g.status==='pending'?`<div class="ba-warn"><b>Bu guruh ruxsat kutmoqda.</b> Yoqsangiz, Drop guruhda salomlashadi va ishlay boshlaydi.</div>`:''}
     <div class="xc xc-row"><div><b>Drop shu guruhda gapiradi</b><span>${g.total_msgs} ta xabar ko'rdi</span></div><button class="xc-tg ${g.status==='on'?'on':''}" id="bgOn"><i></i></button></div>
     <div class="xc xc-row"><div><b>WordDrop e'lonlari</b><span>${g.last_promo_at?'Oxirgisi: '+new Date(g.last_promo_at).toLocaleString('uz-UZ',{day:'numeric',month:'numeric',hour:'2-digit',minute:'2-digit'}):'Hali yuborilmagan'}</span></div><button class="xc-tg ${g.promo!==false?'on':''}" id="bgPromo"><i></i></button></div>
+    <div class="xc xc-row"><div><b>Ertalabki dayjest</b><span>Har kuni 8:00 da ob-havo, yangiliklar va inglizcha so'zlar</span></div><button class="xc-tg ${g.digest!==false?'on':''}" id="bgDig" aria-label="Ertalabki dayjest"><i></i></button></div>
+    <div class="ba-row"><span>Ob-havo hududi</span><select id="bgReg" class="ba-sel" aria-label="Ob-havo hududi">${REGIONS.map(([k,n])=>`<option value="${k}" ${(g.region||'toshkent')===k?'selected':''}>${esc(n)}</option>`).join('')}</select></div>
     <h3 class="qx-h">Qachon gapiradi</h3>
     ${chips('bgMode',MODES.map(m=>[m[0],m[1]]),g.mode)}
     <p class="rv-note top" id="bgModeN">${MODES.find(m=>m[0]===g.mode)?.[2]||''}</p>
@@ -743,6 +748,8 @@ function renderGroup(){
   bindChips(b,'bgMode',v=>{ set({mode:v}); b.querySelector('#bgModeN').textContent=MODES.find(m=>m[0]===v)[2]; });
   bindChips(b,'bgHu',v=>set({humor:Number(v)}));
   b.querySelector('#bgPromo').onclick=e=>{ const on=!e.currentTarget.classList.contains('on'); e.currentTarget.classList.toggle('on',on); set({promo:on}); };
+  b.querySelector('#bgDig').onclick=e=>{ const on=!e.currentTarget.classList.contains('on'); e.currentTarget.classList.toggle('on',on); set({digest:on}); };
+  b.querySelector('#bgReg').onchange=e=>set({region:e.target.value});
   bindChips(b,'bgLim',v=>set({daily_limit:Number(v)}));
   b.querySelector('#bgQf').onchange=e=>set({quiet_from:e.target.value===''?null:Number(e.target.value)});
   b.querySelector('#bgQt').onchange=e=>set({quiet_to:e.target.value===''?null:Number(e.target.value)});
