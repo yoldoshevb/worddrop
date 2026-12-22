@@ -941,3 +941,9 @@ Egasining talablari: hammasi 100% LaTeX bo'lsin, joy keng va tartibli bo'lsin, i
 - mlmap.v7.js, mlsp.v11.js: qisqa kirish, rejim va «Boshlash» doim ko'rinadigan pastki panelda. `open({go})`: guide / course.
 - mlsk.v7.js, mlp5.v3.js: umumiy sarlavha, yotiq telefon ekrani va planshet tuzatildi (umumiy `skCss` versiyasi 4 — ikkala faylda bir xil bo'lishi shart). mlwr.v8.js: 360 px da kesilgan Part 2 kartasi. `open({go})`: 1.1 / 1.2 / 2 / 3 / plan / mock.
 - QA: `scripts/qa/ml.py <test.json>` (yangi), `mlsk.py` ga `tb` va `ls`.
+
+## 2026-12-22 — Writing pochtasi (mlpost.v1)
+- Yangi modul: `mlpost.v1.js` (mexanika), `mlpost.data.v1.js` (mazmun), `mlpost.art.v1.js` (SVG manzaralar). `#mlpost`, `__wdOpenMLPost({go})`. Kirish: Writing bosh sahifasi (mlwr.v9.js) va lobbi (ml.v117.js).
+- Pochta yo'li (1.1, 1.2, Part 2): xat, ko'prik, uylar, poyezd. «Muammo va yechim»: nosozlik, hisobot, sim, bino, tok.
+- Gaplar generatsiya qilinadi: 20 mavzu + 12 muammo × 69 ibora × 32 tuzilma. Mazmun o'zgarsa `node scripts/qa/mlpost_data.js`, keyin `python3 scripts/qa/mlpost.py`.
+- Saqlash: localStorage `wd_mlpost_v1` + wd_state ichida `mlPost` (app.svg-ikonkalar.b1943c18.js, bitta maydon qo'shildi). AI: ml-wr `wr_score`, kunlik limit umumiy.

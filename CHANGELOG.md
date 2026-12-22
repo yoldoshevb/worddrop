@@ -4,6 +4,13 @@
 
 December entries group changes by date. The earlier version numbers below are preserved from the original release log.
 
+## 2026-12-22 · Writing post
+
+- Added a playful Writing mode: phrase recall, sentence bridges, one-pattern houses and a timed train, for Task 1.1, 1.2 and Part 2.
+- Added a problem and solution essay mode set in a night city, where correct answers turn the lights on.
+- Exercises are generated from topics, phrases and structures. [Content check](scripts/qa/mlpost_data.js), [play-through check](scripts/qa/mlpost.py).
+- Phrase reviews and stamps are saved in the account state.
+
 ## 2026-12-22 · Multilevel design
 
 - The Multilevel home now has two groups: the mock exam and practice, in exam order. The exam screens support dark mode.

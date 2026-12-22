@@ -1,0 +1,7 @@
+// Writing pochtasi mazmuni tekshiruvi: node scripts/qa/mlpost_data.js [--all]  (--all: barcha gaplarni chiqaradi)
+const fs=require('fs'),path=require('path'); global.window={}; eval(fs.readFileSync(path.join(__dirname,'../../fronted/mlpost.data.v1.js'),'utf8')); const D=window.WPD; let bad=0,n=0; const all=process.argv.includes('--all'), no=(...a)=>{ bad++; console.log('XATO',...a); };
+const nz=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9 ]/g,''); const seen=new Set();
+for(const [ps,X,T] of [[0,D.X,D.T],[1,D.XQ,D.Q]]) for(const x of X) for(const t of T){ if(x.no&&x.no.includes(t.id)) continue; for(const w of t.w) for(const c of ps?t.c:[0]) for(const e of ps?t.e:[0]){ const o=D.cap(x.w(t,w,c,e))+'.'; const src=x.s(t,w,c,e); if(/undefined|null|NaN|  |\bthe the\b/.test(o+src.join())) no(x.id,t.id,o); if(seen.has(o)) continue; seen.add(o); n++; const L=o.split(' ').length; if(L>24) no('uzun',L,o); if(all) console.log(x.id.padEnd(10),src.map(s=>D.cap(s)+'.').join(' | '),'=>',o); } }
+for(const m in D.P) D.P[m].forEach((s,i)=>s.forEach(p=>{ if(p.length!==5||p[2]>p[0].split(' ').length||p[1]>=p[2]||!/[.?]/.test(p[4])) no(m,i,p[0]); }));
+for(const t of D.T.concat(D.Q)) for(const w of t.w){ if(!/ing$/.test(w[1])||w[4].some(k=>!nz(w[2]).split(' ').includes(k))) no('kalit',t.id,w[2]); }
+console.log(n+" ta turli gap, "+Object.values(D.P).flat(2).filter(Array.isArray).length+" ta ibora,",D.T.length+'+'+D.Q.length,'mavzu; xato:',bad); process.exit(bad?1:0);

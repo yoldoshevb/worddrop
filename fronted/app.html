@@ -607,7 +607,7 @@
 <script src="learnlang.v1.js"></script>
 <script src="fr-audio.v2.js"></script>
 <script src="tglogin.v2.js"></script>
-<script src="app.svg-ikonkalar.686832e5.js"></script>
+<script src="app.svg-ikonkalar.b1943c18.js"></script>
 <link rel="stylesheet" href="access-control.v3.css">
 <script src="access-control.v4.js"></script>
 <script src="app.kitobcha-studiyasi-v95.f71bc924.js"></script>
@@ -2755,7 +2755,7 @@ try{
 <script>
 /* v101: Multilevel imtihoni alohida faylda — faqat ochilganda yuklanadi */
 (function(){
-  const SRC='ml.v116.js'; let p=null;
+  const SRC='ml.v117.js'; let p=null;
   function load(){ if(window.WDML) return Promise.resolve(); if(p) return p;
     p=new Promise((res,rej)=>{ const s=document.createElement('script'); s.src=SRC; s.async=true; s.onload=()=>res(); s.onerror=()=>{ p=null; rej(); }; document.head.appendChild(s); }); return p; }
   window.__wdLoadML=load;
@@ -2778,13 +2778,20 @@ try{
   window.__wdOpenMLSp=async function(o){ try{ await load(); window.WDMLSp.open(o||{}); }catch(e){ try{ showToast("Part 3 mashqi yuklanmadi. Internetni tekshiring.",IC.info); }catch(_){} } };
   window.addEventListener('load',()=>{ if(location.hash==='#mlsp') setTimeout(()=>window.__wdOpenMLSp(),1200); });
 })();
-/* Multilevel Writing — Task 1.1 / 1.2 / Part 2: tuzilma, namunalar, yozish stoli, to'liq mashq (mlwr.v8.js), faqat ochilganda yuklanadi */
+/* Multilevel Writing — Task 1.1 / 1.2 / Part 2: tuzilma, namunalar, yozish stoli, to'liq mashq (mlwr.v9.js), faqat ochilganda yuklanadi */
 (function(){
   let p=null;
   function load(){ if(window.WDMLWr) return Promise.resolve(); if(p) return p;
-    p=new Promise((res,rej)=>{ const s=document.createElement('script'); s.src='mlwr.v8.js'; s.async=true; s.onload=()=>res(); s.onerror=()=>{ p=null; rej(); }; document.head.appendChild(s); }); return p; }
+    p=new Promise((res,rej)=>{ const s=document.createElement('script'); s.src='mlwr.v9.js'; s.async=true; s.onload=()=>res(); s.onerror=()=>{ p=null; rej(); }; document.head.appendChild(s); }); return p; }
   window.__wdOpenMLWr=async function(o){ try{ await load(); window.WDMLWr.open(o||{}); }catch(e){ try{ showToast("Writing moduli yuklanmadi. Internetni tekshiring.",IC.info); }catch(_){} } };
   window.addEventListener('load',()=>{ if(location.hash==='#mlwr') setTimeout(()=>window.__wdOpenMLWr(),1200); });
+})();
+/* Writing pochtasi — o'yinli Writing mashqlari (mlpost.v1.js), faqat ochilganda yuklanadi */
+(function(){ let p=null;
+  function load(){ if(window.WDMLPost) return Promise.resolve(); if(p) return p;
+    p=new Promise((res,rej)=>{ const s=document.createElement('script'); s.src='mlpost.v1.js'; s.async=true; s.onload=()=>res(); s.onerror=()=>{ p=null; rej(); }; document.head.appendChild(s); }); return p; }
+  window.__wdOpenMLPost=async function(o){ try{ await load(); window.WDMLPost.open(o||{}); }catch(e){ try{ showToast("Yuklanmadi. Internetni tekshiring."); }catch(_){} } };
+  window.addEventListener('load',()=>{ if(location.hash==='#mlpost') setTimeout(()=>window.__wdOpenMLPost(),1200); });
 })();
 /* Multilevel Speaking — Part 1.1 (mlsk.v7.js), faqat ochilganda yuklanadi */
 (function(){ let p=null; function load(){ if(window.WDMLSk) return Promise.resolve(); if(p) return p;
