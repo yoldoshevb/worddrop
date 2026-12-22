@@ -1,0 +1,8 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="app.tokens.1bb368ef.css"><style>body{overflow:auto;position:static}</style>
+</head><body><script>window.XP=0;window.addXP=n=>{window.XP+=n};window.showToast=m=>console.log('toast',m);if(location.hash==='#dark')document.body.classList.add('dark');
+(function(){ let rows={}; window.__mlRows=d=>{rows=d;};
+const q=t=>{ const mk=one=>new Proxy({},{get:(_,k)=>k==='then'?(f,g)=>Promise.resolve({data:one?(rows[t]||[])[0]:rows[t]||[],error:null}).then(f,g):()=>mk(one||k==='single')}); return mk(false); };
+window.__sb={from:q,rpc:()=>q('x'),auth:{getUser:async()=>({data:{user:{id:'u1'}}}),getSession:async()=>({data:{session:{access_token:'x'}}})}}; })();
+</script></body></html>

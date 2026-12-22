@@ -1,4 +1,4 @@
-# Speaking QA (v3): python3 scripts/qa/mlsk.py [ph|sm|dk|pc] — har ekranda sahifa toshmasligini tekshiradi
+# Speaking QA (v3): python3 scripts/qa/mlsk.py [ph|sm|dk|pc|tb|ls] (ls: sahifa aylanadi, FIT xabari kutilgan) — har ekranda sahifa toshmasligini tekshiradi
 import asyncio, sys, subprocess, os, shutil, time, json
 from playwright.async_api import async_playwright
 ROOT=os.path.join(os.path.dirname(__file__),'..','..'); FR=os.path.join(ROOT,'fronted')
@@ -13,7 +13,7 @@ async def main(mode):
   errs=[]; over=[]
   async with async_playwright() as p:
     b=await p.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--use-fake-ui-for-media-stream','--use-fake-device-for-media-stream','--autoplay-policy=no-user-gesture-required'])
-    vp={'ph':(390,844,2),'sm':(360,640,2),'dk':(390,844,2),'pc':(1280,800,1)}[mode]
+    vp={'ph':(390,844,2),'sm':(360,640,2),'dk':(390,844,2),'pc':(1280,800,1),'ls':(844,390,1),'tb':(820,1180,1)}[mode]
     ctx=await b.new_context(viewport={'width':vp[0],'height':vp[1]},device_scale_factor=vp[2]); await ctx.grant_permissions(['microphone'],origin='http://localhost:8767')
     pg=await ctx.new_page()
     pg.on('pageerror',lambda e:(errs.append(str(e)),print('ERR',e)))

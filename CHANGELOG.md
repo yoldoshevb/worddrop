@@ -4,6 +4,12 @@
 
 December entries group changes by date. The earlier version numbers below are preserved from the original release log.
 
+## 2026-12-22 · Multilevel design
+
+- The Multilevel home now has two groups: the mock exam and practice, in exam order. The exam screens support dark mode.
+- Listening Part 3 and Part 4 keep the mode switch and the start button in view. Speaking and Part 5 work in landscape and on tablets.
+- Added a [check](scripts/qa/ml.py) for the exam screens at six sizes.
+
 ## 2026-12-21 · Documentation
 
 - Added an [Uzbek overview](README.uz.md), a [16-screen gallery](docs/screenshots/) and guides to [SATScholar](satscholar/) and [the shared build](sat-core/).
