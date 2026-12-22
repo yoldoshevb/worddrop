@@ -4,11 +4,19 @@
 
 December entries group changes by date. The earlier version numbers below are preserved from the original release log.
 
+## 2026-12-23 · Tosh, the review adventure
+
+- The main review section is now a comic-book idle adventure. A man pushes a stone up a mountain; every word you remember moves it. It replaces the review observatory.
+- An original story in 44 episodes and 32 small encounters across six places, with nine twists and two choices, voiced in English with Uzbek captions. No encounter repeats, and the first book has an ending.
+- New words go through introduction, recognition, spelling and recall within one trip, then return on the existing schedule. A missed word comes back twice before the trip ends.
+- Three routes trade difficulty for distance and WordCoin. The camp sells upgrades. Entering a new place needs an 80% recall test.
+- The walker keeps climbing while you are away and stops when words are due. Saved words and the scheduling algorithm are unchanged. [Play-through check](scripts/qa/tosh.py).
+
 ## 2026-12-23 · Review observatory
 
 - The main review section is rebuilt as a night sky. Every saved word is a star in a real constellation; its brightness follows how well you currently remember the word.
 - New exercises: connect the letters, match pairs, connect what you hear, fill the gap, and a proper introduction for new words. A quick meteor game is separate from the schedule.
-- Saved words, progress and the scheduling algorithm are unchanged. [Play-through check](scripts/qa/takror.py).
+- Saved words, progress and the scheduling algorithm are unchanged. 
 
 ## 2026-12-22 · Writing samples and word garden
 
