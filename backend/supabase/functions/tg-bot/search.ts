@@ -9,7 +9,7 @@ export function searchQuery(input:string):string|null {
 
 // Each slot uses the existing unique KV primary key. Concurrent requests
 // cannot both claim a slot. Telegram retries see the original message ID.
-export async function reserveSearch(db:any,user:number,day:string,message:number){
+export async function reserveSearch(db:any,user:number,day:string,message:number|string){
   for(let slot=1;slot<=5;slot++){
     const key=`search-use:${day}:${user}:${slot}`;
     const {error}=await db.from("wd_tg_kv").insert({key,val:message});

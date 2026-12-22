@@ -1,4 +1,5 @@
 import { searchQuery, reserveSearch, searchWeb } from "./search.ts";
+import { REGIONS, isRegion, regionOf, digestTick, previewDigest, sendDigest, type Deps as DigestDeps, type DigestWord } from "./digest.ts";
 import { navigation } from "../_shared/navigation.ts";
 import { opusClip, locate, pronounce, whisperReview, type Word as TimedWord, type Finding } from "./audio-review.ts";
 import { cards, debateRows, validDebate, type Card } from "./practice.ts";
@@ -25,6 +26,7 @@ import { CATEGORIES, topicState, pickTopic, markUsed, allTopics, topicPrompt, ch
 // v97: WordDrop Pro — Telegram Stars (XTR) to'lovlari: oylik obuna va bir martalik 3 oy / 1 yil,
 //      /pro, /paysupport, /terms, pulni qaytarish (admin), Pro limiti 100/kun.
 // v99: guruhlarga muntazam WordDrop reklamasi (har N soatda, foydali mazmun bilan; guruh adminlari /reklama_off),
+// v102: guruhlarga har kuni 08:00 da dayjest (digest.ts: ob-havo, 3 yangilik, inglizcha so'zlar) va guruhda /search.
 //      send_pdf (kitobchani foydalanuvchi chatiga hujjat qilib yuborish), kanal postlari uchun illyustratsiya kalitlari.
 //
 // Sirlar: TELEGRAM_BOT_TOKEN, GROQ_API_KEY (Supabase Secrets); webhook/cron sirlari — wd_tg_kv jadvalida.
@@ -103,8 +105,8 @@ async function me() {
   return ME ?? { id: 0, username: "WordDropUzBot", can_read: false };
 }
 /* Umumiy bot sozlamalari */
-const CFG_DEF = { dm: "all", approve_groups: true, humor: 1, promo: true, promo_hours: 5 };
-async function cfg(): Promise<{ dm: string; approve_groups: boolean; humor: number; promo: boolean; promo_hours: number }> { return { ...CFG_DEF, ...((await kv("bot_cfg")) ?? {}) }; }
+const CFG_DEF = { dm: "all", approve_groups: true, humor: 1, promo: true, promo_hours: 5, digest: true };
+async function cfg(): Promise<{ dm: string; approve_groups: boolean; humor: number; promo: boolean; promo_hours: number; digest: boolean }> { return { ...CFG_DEF, ...((await kv("bot_cfg")) ?? {}) }; }
 const UZ = "O'zbekcha matn: standart adabiy o'zbek tili, lotin yozuvi, sodda. O'zbek apostrofi: o', g'.";
 
 /* ───────── So'zlar bazasi ───────── */
@@ -533,14 +535,31 @@ async function handleSearch(chat:any,m:any,query:string){
   const id=chat.chat_id;
   if(!query)return send(id,"Misol: /search Toshkentda IELTS imtihoni narxi. Kuniga 5 ta qidiruv.");
   const gate=await dmGate(chat);if(gate)return send(id,gate);
+  await runSearch(id,m,query);
+}
+/* Guruhda qidiruv: /search yoki Drop'ni chaqirib berilgan "manba bilan" savol.
+   /jim, e'tiborsiz a'zo va guruhning kunlik javob limiti amal qiladi; 5 ta qidiruv limiti shaxsiy chat bilan umumiy. */
+async function groupSearch(g:any,m:any,p:any,query:string){
+  if(!(await shouldConsider(g,p,true,"/search")))return;
+  if(!query)return send(g.chat_id,"Misol: /search Toshkentda IELTS imtihoni narxi. Har kimga kuniga 5 ta qidiruv.",replyTo(m));
+  if(!(await runSearch(g.chat_id,m,query,replyTo(m))))return;
+  const day=tz().day;
+  await db.from("wd_tg_groups").update({used_day:day,used:(g.used_day===day?g.used:0)+1,since_bot:0,last_bot_at:nowIso()}).eq("chat_id",g.chat_id);
+}
+const replyTo=(m:any)=>({reply_parameters:{message_id:m.message_id,allow_sending_without_reply:true}});
+async function runSearch(id:number,m:any,query:string,extra:Record<string,unknown>={}):Promise<boolean>{
+  const group=m.chat?.type!=="private",say=async(t:string)=>{await send(id,t,extra);return false;};
+  // Guruhlarda xabar raqamlari takrorlanishi mumkin, shuning uchun u yerda chat ham belgiga kiradi.
+  const mark:any=group?id+":"+m.message_id:m.message_id;
   const day=tz().day;
   let reservation;
-  try{reservation=await reserveSearch(db,m.from.id,day,m.message_id);}
-  catch{return send(id,"Qidiruv limitini tekshirib bo‘lmadi. Birozdan keyin urinib ko‘ring.");}
-  if(reservation.status==="duplicate")return;
-  if(reservation.status==="limit")return send(id,"Bugungi 5 ta qidiruv ishlatildi. Limit Toshkent vaqti bilan 00:00 da yangilanadi.");
+  try{reservation=await reserveSearch(db,m.from.id,day,mark);}
+  catch{return say("Qidiruv limitini tekshirib bo‘lmadi. Birozdan keyin urinib ko‘ring.");}
+  if(reservation.status==="duplicate")return false;
+  if(reservation.status==="limit")return say("Bugungi 5 ta qidiruv ishlatildi. Limit Toshkent vaqti bilan 00:00 da yangilanadi.");
   try{
-    await tg("sendRichMessageDraft",{chat_id:id,draft_id:m.message_id,rich_message:{html:"<tg-thinking>🔎 Manbalarni tekshiryapman…</tg-thinking>"}}).catch(()=>{});
+    if(group)await tg("sendChatAction",{chat_id:id,action:"typing"}).catch(()=>{});
+    else await tg("sendRichMessageDraft",{chat_id:id,draft_id:m.message_id,rich_message:{html:"<tg-thinking>🔎 Manbalarni tekshiryapman…</tg-thinking>"}}).catch(()=>{});
     const q=query.slice(0,1400);
     const cacheKey="search-cache:"+m.from.id;
     const cached=await kv(cacheKey);
@@ -549,12 +568,13 @@ async function handleSearch(chat:any,m:any,query:string){
     if(!hit)await kvSet(cacheKey,{query:q,at:Date.now(),result});
     const links=result.sources.map(([url,title]:string[])=>'<a href="'+esc(url).replace(/"/g,"&quot;")+'">'+esc(title)+'</a>');
     const {html,text}=tutorMessage(result.answer);
-    const sent=await tg("sendRichMessage",{chat_id:id,rich_message:{html:html+"<h3>Manbalar</h3>"+links.map((link:string)=>"<p>"+link+"</p>").join("")}});
-    if(!sent.ok && !(await send(id,esc(text)+"\n\n<b>Manbalar</b>\n"+links.join("\n"))).ok)throw Error("delivery");
+    const sent=await tg("sendRichMessage",{chat_id:id,...extra,rich_message:{html:html+"<h3>Manbalar</h3>"+links.map((link:string)=>"<p>"+link+"</p>").join("")}});
+    if(!sent.ok && !(await send(id,esc(text)+"\n\n<b>Manbalar</b>\n"+links.join("\n"),extra)).ok)throw Error("delivery");
+    return true;
   }catch(e){
     console.warn("[search]",e instanceof Error?e.message:"failed");
-    const {error}=await db.from("wd_tg_kv").delete().eq("key",reservation.key).eq("val",m.message_id);
-    return send(id,"Manbali javobni yetkazib bo‘lmadi."+(!error?" Bu urinish limitdan chiqarildi.":""));
+    const {error}=await db.from("wd_tg_kv").delete().eq("key",reservation.key).eq("val",JSON.stringify(mark));
+    return say("Manbali javobni yetkazib bo‘lmadi."+(!error?" Bu urinish limitdan chiqarildi.":""));
   }
 }
 
@@ -738,7 +758,7 @@ async function onMyChatMember(u: any) {
 async function groupHello(chatId: number, status: string) {
   const B = await me();
   if (status === "pending") return send(chatId, "Salom! 💧 Men <b>Drop</b> — WordDrop'ning ingliz tili yordamchisiman.\nMeni ishga tushirish uchun WordDrop admini ruxsat berishi kerak — tez orada qaytaman.");
-  return send(chatId, `Salom hammaga! 💧 Men <b>Drop</b> — WordDrop'ning ingliz tili yordamchisi va endi shu guruh a'zosiman.\n\n• Meni chaqirish: @${esc(B.username)} yoki xabarimga javob yozing\n• /quiz — guruh bilan viktorina, /word — kun so'zi\n• /unut — men siz haqingizda eslab qolganlarimni o'chiradi\n\nAvval biroz tinglayman, keyin suhbatga qo'shilaman 🙂`);
+  return send(chatId, `Salom hammaga! 💧 Men <b>Drop</b> — WordDrop'ning ingliz tili yordamchisi va endi shu guruh a'zosiman.\n\n• Meni chaqirish: @${esc(B.username)} yoki xabarimga javob yozing\n• /quiz — guruh bilan viktorina, /word — kun so'zi, /search — internetdan qidirish\n• /unut — men siz haqingizda eslab qolganlarimni o'chiradi\n\nAvval biroz tinglayman, keyin suhbatga qo'shilaman 🙂`);
 }
 
 /* ───────── Guruh xabari ───────── */
@@ -793,11 +813,15 @@ async function groupMessage(m: any) {
   if (g.status !== "on") return;
   if (cmd === "/quiz") return sendGroupQuiz(chatId);
   if (cmd === "/word") return send(chatId, wodText(await wordOfDay() ?? {}));
+  if (cmd === "/search") return groupSearch(g, m, p, text.replace(/^\S+\s*/, "").trim());
   if (cmd) return;
 
   // Javob berish kerakmi?
   const lower = text.toLowerCase();
   const addressed = replyToBot || lower.includes("@" + B.username.toLowerCase()) || /^(drop|дроп)\b/i.test(text);
+  // Drop'ni chaqirib yangi yoki manbali ma'lumot so'ralsa — internetdan qidiramiz
+  const ask = addressed ? text.replace(new RegExp("@" + B.username, "ig"), "").replace(/^(drop|дроп)[\s,:!]*/i, "").trim() : "";
+  if (/internet|qidir|manba|yangilik|narx|kurs|jadval|ob-?havo|search|look it up/i.test(ask) && searchQuery(ask) !== null && !translationTerm(ask)) return groupSearch(g, m, p, ask);
   const allowed = await shouldConsider(g, p, addressed, text);
   if (allowed) await groupReply(g, m, p, addressed, voice);
   // Har ~40 yangi xabarda xotirani yangilaymiz
@@ -988,6 +1012,23 @@ async function groupPromo(g: any) {
   if (res && !res.ok && res.error_code === 403) await db.from("wd_tg_groups").update({ status: "left" }).eq("chat_id", g.chat_id);
   return !!res?.ok;
 }
+/* ═════════════════ GURUHLARGA ERTALABKI DAYJEST ═════════════════ */
+const digestDeps: DigestDeps = {
+  now: () => Date.now(), fetch: (u, i) => fetch(u, i), kv, kvSet, tg,
+  claim: async (key) => !(await db.from("wd_tg_kv").insert({ key, val: "sending" })).error,
+  release: async (key) => { await db.from("wd_tg_kv").delete().eq("key", key); },
+  claimed: async (prefix) => ((await db.from("wd_tg_kv").select("key").like("key", prefix + "%").limit(1000)).data ?? []).map((x: any) => x.key),
+  groups: async () => (await db.from("wd_tg_groups").select("*").eq("status", "on").eq("digest", true).order("chat_id").limit(1000)).data ?? [],
+  left: async (id) => { await db.from("wd_tg_groups").update({ status: "left" }).eq("chat_id", id); },
+  held: (g) => inQuiet(g) || !!(g.muted_until && Date.parse(g.muted_until) > Date.now()),
+  ai: (p, review) => groq(p.system, p.user, review ? 2600 : 2000, review ? 0.2 : 0.5, { review }),
+  ipa: async (words) => Object.fromEntries(((await db.from("word_translations").select("en,ipa").in("en", words).eq("verified", true)).data ?? []).filter((x: any) => x.ipa).map((x: any) => [x.en, x.ipa])),
+  baseWords: async (day) => {
+    const out: DigestWord[] = [];
+    for (let i = 0; i < 4; i++) { const w = await randomWord(mix("digest|" + day + "|" + i), ["B1", "B2"]); if (w && !out.some((x) => x.en === w.en)) out.push({ en: w.en, ipa: w.ipa, uz: w.uz, ex: w.ex ?? "", ex_uz: "" }); }
+    return out;
+  },
+};
 async function promoTick(log: Record<string, unknown>) {
   const conf = await cfg(); if (conf.promo === false) return;
   const hrs = Math.max(1, Math.min(48, Number(conf.promo_hours) || 5));
@@ -1098,6 +1139,7 @@ async function adminPanel(chatId: number, fromId: number, msgId: number | null =
     `🗣 Shaxsiy xabarlarga javob: <b>${{ all: "hammaga", linked: "faqat ulanganlarga", none: "hech kimga" }[conf.dm] ?? conf.dm}</b>\n` +
     `✅ Yangi guruhlar: <b>${conf.approve_groups ? "siz ruxsat berasiz" : "darhol ishlaydi"}</b>\n` +
     `📣 Guruhlarga e'lon: <b>${conf.promo ? `har ${conf.promo_hours} soatda` : "o'chiq"}</b>\n` +
+    `☀️ Ertalabki dayjest: <b>${conf.digest !== false ? "har kuni 8:00 da" : "o'chiq"}</b>\n` +
     (B.can_read ? "" : `\n⚠️ <b>Privacy mode yoqilgan</b> — bot guruhlarda faqat buyruqlarni ko'radi. @BotFather → /setprivacy → @${esc(B.username)} → <b>Disable</b>, so'ng botni guruhdan chiqarib qayta qo'shing.\n`);
   return panel(chatId, msgId, text, [
     [{ text: `👥 Guruhlar (${on + pend})`, callback_data: "AG" }],
@@ -1105,6 +1147,7 @@ async function adminPanel(chatId: number, fromId: number, msgId: number | null =
     [{ text: `${conf.approve_groups ? "✅" : "⬜️"} Yangi guruhlarni men tasdiqlayman`, callback_data: "Aa" }],
     [{ text: `${conf.promo ? "📣" : "🔕"} Guruhlarga e'lon: ${conf.promo ? "yoqilgan" : "o'chiq"}`, callback_data: "Aq" }],
     [3, 5, 8, 12].map((h) => ({ text: dot(Number(conf.promo_hours) === h) + `har ${h} soat`, callback_data: `Ah:${h}` })),
+    [{ text: `☀️ Ertalabki dayjest (8:00): ${conf.digest !== false ? "yoqilgan" : "o'chiq"}`, callback_data: "Ae" }],
     [{ text: "📱 Ilovada boshqarish", web_app: { url: APP_URL + "#bot" } }],
   ]);
 }
@@ -1126,6 +1169,8 @@ async function groupPanel(chatId: number, msgId: number | null, gid: number) {
     [muted ? { text: "🔊 Gapirsin", callback_data: `Agq:${G}:0` } : { text: "🔇 1 soat jim", callback_data: `Agq:${G}:1` }, { text: "🔄 Hozir o'rgan", callback_data: `Agx:${G}` }],
     [{ text: "👤 A'zolar", callback_data: `Agp:${G}:0` }, { text: "📝 Ko'rsatma", callback_data: `Agr:${G}` }, { text: "😂 Ichki hazillar", callback_data: `Agj:${G}` }],
     [{ text: g.promo ? "📣 E'lonlar: yoqilgan" : "🔕 E'lonlar: o'chiq", callback_data: `Agv:${G}` }],
+    [{ text: g.digest === false ? "🌙 Dayjest: o'chiq" : "☀️ Dayjest: yoqilgan", callback_data: `Agd:${G}` }, { text: `📍 ${regionOf(g.region).name}`, callback_data: `Agz:${G}` }],
+    [{ text: "👁 Dayjest namunasini menga yuborish", callback_data: `Agy:${G}` }],
     [{ text: "🚪 Guruhdan chiqish", callback_data: `Agk:${G}` }, { text: "⬅️ Guruhlar", callback_data: "AG" }],
   ]);
 }
@@ -1160,6 +1205,21 @@ async function adminCb(cq: any) {
     case "Aq": { const c = await cfg(); await kvSet("bot_cfg", { ...c, promo: !c.promo }); return adminPanel(chatId, cq.from.id, msgId); }
     case "Ah": { const c = await cfg(); await kvSet("bot_cfg", { ...c, promo_hours: Math.max(1, Math.min(48, Number(a) || 5)) }); return adminPanel(chatId, cq.from.id, msgId); }
     case "Agv": { const { data: g } = await db.from("wd_tg_groups").select("promo").eq("chat_id", gid).maybeSingle(); await setG({ promo: !g?.promo }); return groupPanel(chatId, msgId, gid); }
+    case "Ae": { const c = await cfg(); await kvSet("bot_cfg", { ...c, digest: c.digest === false }); return adminPanel(chatId, cq.from.id, msgId); }
+    case "Agd": { const { data: g } = await db.from("wd_tg_groups").select("digest").eq("chat_id", gid).maybeSingle(); await setG({ digest: g?.digest === false }); return groupPanel(chatId, msgId, gid); }
+    case "Agz": {
+      if (isRegion(b)) { await setG({ region: b }); return groupPanel(chatId, msgId, gid); }
+      const { data: g } = await db.from("wd_tg_groups").select("region").eq("chat_id", gid).maybeSingle();
+      const btn = REGIONS.map((r) => ({ text: dot(regionOf(g?.region).key === r.key) + r.name, callback_data: `Agz:${gid}:${r.key}` }));
+      return panel(chatId, msgId, "📍 <b>Guruh hududi</b>\nErtalabki dayjestda shu hududning ob-havosi chiqadi.", [...Array.from({ length: Math.ceil(btn.length / 2) }, (_, i) => btn.slice(i * 2, i * 2 + 2)), [{ text: "⬅️ Guruh", callback_data: `Ag:${gid}` }]]);
+    }
+    case "Agy": {
+      await tg("sendChatAction", { chat_id: chatId, action: "typing" });
+      const { data: g } = await db.from("wd_tg_groups").select("region").eq("chat_id", gid).maybeSingle();
+      const region = regionOf(g?.region), { d, w } = await previewDigest(digestDeps, region);
+      if (!w && !d.news.length) return send(chatId, "Hozir na ob-havo, na yangilik manbasi javob berdi. Birozdan keyin urinib ko'ring.");
+      return sendDigest(digestDeps, chatId, d, region, w);
+    }
     case "AG": {
       const { data: gs } = await db.from("wd_tg_groups").select("chat_id,title,status").neq("status", "left").order("updated_at", { ascending: false }).limit(30);
       const ic: Record<string, string> = { on: "🟢", off: "⚪️", pending: "🟡" };
@@ -1362,6 +1422,7 @@ async function adminApi(action: string, body: any): Promise<Response | null> {
       if ([0, 1, 2].includes(Number(body.humor))) n.humor = Number(body.humor);
       if (typeof body.promo === "boolean") n.promo = body.promo;
       if (body.promo_hours !== undefined) n.promo_hours = Math.max(1, Math.min(48, Number(body.promo_hours) || 5));
+      if (typeof body.digest === "boolean") n.digest = body.digest;
       await kvSet("bot_cfg", n); return json({ ok: true, cfg: n });
     }
     case "groups": {
@@ -1382,6 +1443,8 @@ async function adminApi(action: string, body: any): Promise<Response | null> {
       const P = body.patch ?? {}; const n: any = { updated_at: nowIso() };
       if (["on", "off"].includes(P.status)) n.status = P.status;
       if (typeof P.promo === "boolean") n.promo = P.promo;
+      if (typeof P.digest === "boolean") n.digest = P.digest;
+      if (isRegion(P.region)) n.region = P.region;
       if (["mention", "smart", "active"].includes(P.mode)) n.mode = P.mode;
       if ([0, 1, 2].includes(Number(P.humor)) && P.humor !== undefined) n.humor = Number(P.humor);
       if (P.daily_limit !== undefined) n.daily_limit = Math.max(0, Math.min(1000, Number(P.daily_limit) || 0));
@@ -1622,6 +1685,16 @@ async function sendPostRow(p: any) {
 }
 
 /* ───────── Botni sozlash (webhook, buyruqlar, tavsif) ───────── */
+/* Guruh buyruqlari menyusi. Ro'yxat o'zgarsa, GROUP_CMDS_V ni oshiring: cron menyuni bir marta yangilaydi (webhook'ga tegmaydi). */
+const GROUP_CMDS_V = 102;
+async function setGroupCommands() {
+  const r = await tg("setMyCommands", { scope: { type: "all_group_chats" }, commands: [
+      { command: "quiz", description: "Guruh viktorinasi" }, { command: "word", description: "Kun so'zi" },
+      { command: "search", description: "Internetdan manbasi bilan qidirish" },
+      { command: "unut", description: "Drop men haqimdagi xotirani o'chirsin" }, { command: "qayt", description: "Drop yana menga gapirsin" },
+      { command: "jim", description: "Drop 1 soat jim tursin (adminlar)" }, { command: "gapir", description: "Drop yana gapirsin (adminlar)" } ] });
+  if (r.ok) await kvSet("group_cmds", GROUP_CMDS_V);
+}
 async function setupBot() {
   const r1 = await tg("setWebhook", { url: FN_URL, secret_token: await kv("webhook_secret"), allowed_updates: ["message", "callback_query", "my_chat_member", "pre_checkout_query"], drop_pending_updates: false });
   if (r1.ok) {
@@ -1630,10 +1703,7 @@ async function setupBot() {
       { command: "review", description: "Takrorim" }, { command: "top", description: "Reyting" },
       { command: "settings", description: "Eslatmalar" }, { command: "pro", description: "WordDrop Pro (Stars)" },
       { command: "daftar", description: "SAT Daftar: PNG, PDF, HTML" }, { command: "paysupport", description: "To'lov bo'yicha yordam" }, { command: "terms", description: "Pro shartlari" }, { command: "menu", description: "Menyu" } ] });
-    await tg("setMyCommands", { scope: { type: "all_group_chats" }, commands: [
-      { command: "quiz", description: "Guruh viktorinasi" }, { command: "word", description: "Kun so'zi" },
-      { command: "unut", description: "Drop men haqimdagi xotirani o'chirsin" }, { command: "qayt", description: "Drop yana menga gapirsin" },
-      { command: "jim", description: "Drop 1 soat jim tursin (adminlar)" }, { command: "gapir", description: "Drop yana gapirsin (adminlar)" } ] });
+    await setGroupCommands();
     await tg("setChatMenuButton", { menu_button: { type: "web_app", text: "WordDrop", web_app: { url: APP_URL } } });
     ME = null; await db.from("wd_tg_kv").delete().eq("key", "me");
     await tg("setMyDescription", { description: "Drop — WordDrop'ning ingliz tili yordamchisi. Har kuni yangi so'z, viktorinalar, takror eslatmalari va savollaringizga javob." });
@@ -1716,9 +1786,12 @@ async function cron() {
   const t = tz(); const log: Record<string, unknown> = { token: !!BOT_TOKEN };
   // 0) Bot kaliti qo'shilgach — webhook'ni bir marta avtomatik sozlaymiz
   if (BOT_TOKEN && !(await kv("webhook_ok"))) { const r = await setupBot(); log.setup = r.ok ? "ok" : String(r.description || "xato"); }
+  if (BOT_TOKEN && (await kv("group_cmds")) !== GROUP_CMDS_V) await setGroupCommands();
   // 1) Rejalashtirilgan kanal postlari
   const { data: due } = await db.from("wd_tg_posts").select("*").eq("status", "scheduled").lte("scheduled_at", new Date().toISOString()).order("scheduled_at").limit(5);
   for (const p of due ?? []) { await sendPostRow(p); log.posts = Number(log.posts || 0) + 1; }
+  // Guruhlarga ertalabki dayjest — 08:00 da birinchi navbatda; xatosi qolgan ishlarni to'xtatmaydi
+  try { if ((await cfg()).digest !== false) Object.assign(log, await digestTick(digestDeps, sleep)); } catch (e) { console.error("[digest]", e); log.digest = "xato"; }
   // 2) Avtopilot (kanal)
   const ap = await kv("autopilot") ?? {};
   const apDone = await kv("autopilot_done") ?? {};
@@ -1779,6 +1852,7 @@ async function cron() {
   // 5) Eski ulash kodlari va guruh xabarlari (21 kundan eski) — tozalash
   await db.from("wd_tg_codes").delete().lt("created_at", new Date(Date.now() - 86400_000).toISOString());
   await db.from("wd_tg_msgs").delete().lt("created_at", new Date(Date.now() - 21 * 86400_000).toISOString());
+  await db.from("wd_tg_kv").delete().or('key.like."digest-sent:%",key.like."digest:text:%",key.like."digest:tries:%"').lt("updated_at", new Date(Date.now() - 7 * 86400_000).toISOString());
   // 6) Guruhlarga muntazam e'lon
   await promoTick(log);
   // 7) O'rganish navbati qolib ketgan guruhlar (bittadan)
