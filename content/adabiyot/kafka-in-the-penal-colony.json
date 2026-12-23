@@ -1,0 +1,1896 @@
+{
+ "id": "kafka-in-the-penal-colony",
+ "title": "In the Penal Colony",
+ "author": "Franz Kafka",
+ "year": 1919,
+ "orig_lang": "de",
+ "edition": "full",
+ "level": "B2–C1",
+ "genres": [
+  "Qissa",
+  "Klassika",
+  "Ekzistensializm"
+ ],
+ "sort": 18,
+ "free_chapters": 1,
+ "published": true,
+ "cover": {
+  "bg": "#231F20",
+  "ink": "#FFFFFF",
+  "accent": "#4A1013",
+  "motif": "none",
+  "img": "/lit-covers/kafka-in-the-penal-colony.v1.webp"
+ },
+ "meta": {
+  "title_uz": "Jazo koloniyasida",
+  "orig_title": "In der Strafkolonie",
+  "blurb_uz": "Olis tropik orol. Mashhur sayyohni bir qatlni ko'rishga taklif qilishadi. Hukmni g'alati bir mashina ijro etadi, unga sidqidildan ishongan ofitser esa har bir murvatini faxr bilan tushuntiradi. Mahkum esa nimada ayblanayotganini ham bilmaydi. Sayyoh jim turadimi yoki aralashadimi? Kafka hokimiyat, adolat va ko'r-ko'rona e'tiqod haqida sovuqqon, unutilmas qissa yozgan.",
+  "why_uz": "Kafkaning eng kuchli va eng ko'p bahs uyg'otgan qissalaridan biri, taxminan bir soatda o'qiladi. Voqea bir kunda, deyarli bir joyda, asosan suhbat orqali o'tadi. B2–C1 o'quvchi uchun sud, hokimiyat, mashina va his-tuyg'uga oid so'zlarni o'rganishga mos.",
+  "author_uz": "Frans Kafka (1883–1924) — Pragada tug'ilgan, nemis tilida yozgan yozuvchi. Kunduzi sug'urta idorasida ishlab, kechalari yozgan. «Jazo koloniyasida»ni 1914-yilda, «Jarayon» romani ustida ishlagan paytida yozgan; qissa kitob bo'lib 1919-yilda chiqqan.",
+  "edition_uz": "To'liq matn. Qissa 1919-yilda chiqqan, Kafka 1924-yilda vafot etgan — asar jamoat mulki. Inglizcha matn — WordDrop'ning nemischa asl nusxadan qilgan yangi tarjimasi; o'zbekcha parallel tarjima ham WordDrop'niki. Asl qissa boblarga bo'linmagan (faqat bir joyda tanaffus bor); o'qish qulay bo'lishi uchun WordDrop uni 14 bobga ajratdi, bob nomlari ham bizniki. Uzun xatboshilar bo'lingan, matn qisqartirilmagan.",
+  "source_uz": "Manba: «In der Strafkolonie», Kurt Wolff Verlag, Leypsig, 1919 (Project Gutenberg #25791).",
+  "warn_uz": "Qissada qiynoq mashinasi, qatl va o'lim sahnalari ochiq tasvirlangan (ayniqsa 4–6- va 12–13-boblarda). Kafka zo'ravonlikni oqlamaydi, balki uning qanday qilib «tartib»ga aylanishini ko'rsatadi. Bunday sahnalar og'ir kelsa, o'sha boblarni o'tkazib, qisqa mazmunini o'qish mumkin.",
+  "characters": [
+   {
+    "name": "The Traveller",
+    "uz": "Sayyoh — chet eldan kelgan hurmatli tadqiqotchi. Qatlga guvoh bo'ladi va aralashish yo jim turishni tanlashi kerak."
+   },
+   {
+    "name": "The Officer",
+    "uz": "Ofitser — sudya ham, mashina ustasi ham. Eski tartibga butun qalbi bilan ishonadi va uni saqlab qolmoqchi."
+   },
+   {
+    "name": "The Condemned Man",
+    "uz": "Mahkum — boshlig'iga itoatsizlikda ayblangan oddiy odam. Hukmini ham, himoyalanish huquqi yo'qligini ham bilmaydi."
+   },
+   {
+    "name": "The Soldier",
+    "uz": "Askar — mahkumni qo'riqlaydi, beparvo va uyquchan. Keyin mahkum bilan do'stlashib qoladi."
+   },
+   {
+    "name": "The Old Commandant",
+    "uz": "Eski komendant — mashinani va butun tartibni o'ylab topgan, allaqachon o'lgan odam. Ta'siri hali ham sezilib turadi."
+   },
+   {
+    "name": "The New Commandant",
+    "uz": "Yangi komendant — yumshoqroq qarashli rahbar. Hikoyada o'zi ko'rinmaydi, u haqda faqat ofitserdan eshitamiz."
+   }
+  ],
+  "themes": [
+   {
+    "t": "Justice without defence",
+    "uz": "Himoyasiz «adolat» — ayb doim shubhasiz deb olinadi, mahkumdan so'ralmaydi ham."
+   },
+   {
+    "t": "Blind belief",
+    "uz": "Ko'r-ko'rona e'tiqod — ofitser yovuzligi uchun emas, chin dildan ishongani uchun qo'rqinchli."
+   },
+   {
+    "t": "The machine and the human being",
+    "uz": "Mashina va odam — ofitser mashinaga odamdan ko'ra ko'proq qayg'uradi."
+   },
+   {
+    "t": "The silent witness",
+    "uz": "Jim guvoh — begona yurtdagi zulmni ko'rgan odam aralashishi kerakmi? Sayyoh qayta-qayta shuni o'ylaydi."
+   },
+   {
+    "t": "Old order and new order",
+    "uz": "Eski va yangi tartib — eski tartib o'lgandek, lekin choyxona stoli ostida qaytishini kutib yotadi."
+   }
+  ]
+ },
+ "chapters": [
+  {
+   "part": null,
+   "title": "A Peculiar Apparatus",
+   "title_uz": "G'alati apparat",
+   "paras": [
+    {
+     "en": "“It is a peculiar apparatus,” the officer said to the explorer, and he ran an almost admiring eye over the apparatus, which was, after all, quite familiar to him. The traveller seemed to have accepted only out of politeness the invitation of the commandant, who had asked him to be present at the execution of a soldier condemned for disobedience and for insulting a superior. Even in the penal colony, interest in this execution did not seem to be very great.",
+     "uz": "«Bu — g'alati apparat», — dedi ofitser tadqiqotchi sayyohga va o'ziga yaxshi tanish bo'lgan apparatga qandaydir qoyil qolgan nigoh bilan ko'z yugurtirib chiqdi. Sayyoh, chamasi, itoatsizlik va boshlig'ini haqorat qilgani uchun hukm qilingan bir askarning qatlida hozir bo'lishga chaqirgan komendantning taklifini faqat xushmuomalalik yuzasidan qabul qilgandi. Aftidan, jazo koloniyasining o'zida ham bu qatlga qiziqish unchalik katta emasdi."
+    },
+    {
+     "en": "Here, at least, in the deep, sandy little valley, shut in on all sides by bare slopes, there was no one present apart from the officer and the traveller except the condemned man, a dull, wide-mouthed fellow with neglected hair and face, and a soldier, who held the heavy chain into which the small chains ran by which the condemned man was bound at his ankles and wrists as well as at his neck, and which were also joined to one another by connecting chains. The condemned man, by the way, looked so doglike in his submission that it seemed as if one could let him run about freely on the slopes and would only have to whistle at the start of the execution for him to come.",
+     "uz": "Har holda, bu yerda — atrofi yalang'och yonbag'irlar bilan o'ralgan chuqur, qumloq, kichkina vodiyda — ofitser bilan sayyohdan tashqari faqat ikki kishi bor edi: mahkum — sochi va yuziga qaralmagan, to'mtoq, og'zi katta bir odam va og'ir zanjirni ushlab turgan askar. Mahkumning to'piqlari, bilaklari va bo'yniga solingan kichik zanjirlar shu og'ir zanjirga kelib ulanar, bir-biriga ham bog'lovchi zanjirlar bilan tutashgan edi. Aytgancha, mahkum shunchalik itdek itoatkor ko'rinardiki, uni yonbag'irlarda bemalol yugurib yurishga qo'yib yuborsa ham bo'ladigandek, qatl boshlanganda esa kelishi uchun bir hushtak chalish kifoya qiladigandek edi."
+    },
+    {
+     "en": "The traveller had little feeling for the apparatus and walked up and down behind the condemned man with almost visible indifference, while the officer saw to the last preparations, now crawling under the apparatus, which was built deep into the earth, now climbing a ladder to inspect the upper parts. These were jobs that could really have been left to a mechanic, but the officer carried them out with great eagerness, either because he was a particular devotee of this apparatus or because, for other reasons, the work could be entrusted to no one else.",
+     "uz": "Sayyohning apparatga uncha ko'ngli yo'q edi, u mahkumning orqasida befarqligini deyarli yashirmay u yoqdan bu yoqqa yurardi; ofitser esa so'nggi tayyorgarlikni ko'rar, goh yerga chuqur o'rnatilgan apparat ostiga emaklab kirar, goh yuqori qismlarini tekshirish uchun narvonga chiqardi. Bular aslida bir mexanikka topshirsa bo'ladigan ishlar edi, lekin ofitser ularni katta g'ayrat bilan bajarardi — yo u shu apparatning alohida muxlisi edi, yo boshqa sabablarga ko'ra bu ishni o'zga hech kimga ishonib bo'lmasdi."
+    },
+    {
+     "en": "“Now everything is ready!” he called at last, and climbed down from the ladder. He was uncommonly exhausted, breathed with his mouth wide open, and had tucked two delicate ladies' handkerchiefs behind the collar of his uniform. “These uniforms are surely too heavy for the tropics,” said the traveller, instead of asking about the apparatus, as the officer had expected. “Certainly,” said the officer, washing his hands, which were dirty with oil and grease, in a bucket of water that stood ready, “but they mean home to us; we don't want to lose our home. But now look at this apparatus,” he added at once, drying his hands on a cloth and pointing to the apparatus at the same time. “Up to now some work by hand was still needed, but from now on the apparatus works entirely by itself.”",
+     "uz": "«Mana, hammasi tayyor!» — deb xitob qildi u nihoyat va narvondan tushdi. U nihoyatda holdan toygan, og'zini katta ochib nafas olar, mundirining yoqasi orqasiga ikkita nafis ayollar ro'molchasini qistirib qo'ygandi. «Bu mundirlar tropiklar uchun juda og'ir-ku», — dedi sayyoh, ofitser kutganidek apparat haqida so'rash o'rniga. «Albatta, — dedi ofitser moy va yog'ga belangan qo'llarini tayyor turgan suvli paqirda yuvarkan, — lekin ular biz uchun vatan degani; biz vatanni yo'qotishni istamaymiz. Endi esa mana bu apparatni ko'ring, — deya darrov qo'shib qo'ydi u, qo'llarini latta bilan artib, ayni paytda apparatni ko'rsatarkan. — Shu paytgacha hali qo'l mehnati kerak edi, bundan buyog'iga esa apparat butunlay o'zi ishlaydi»."
+    },
+    {
+     "en": "The traveller nodded and followed the officer. The latter tried to cover himself against every possible incident and then said, “Of course, faults do occur; I hope there won't be any today, but all the same one has to reckon with them. The apparatus is supposed to run for twelve hours without a break, after all. But even if faults do occur, they are only very small ones, and they will be put right immediately.”",
+     "uz": "Sayyoh bosh irg'ab, ofitserning ortidan yurdi. Ofitser har qanday kutilmagan holdan o'zini ehtiyot qilib qo'yishga urinib, so'ng dedi: «Albatta, nosozliklar bo'lib turadi; bugun bo'lmaydi, deb umid qilaman-u, lekin baribir ularni hisobga olish kerak. Axir apparat o'n ikki soat to'xtovsiz ishlashi lozim. Biroq nosozlik bo'lgan taqdirda ham, ular juda mayda bo'ladi va darhol bartaraf etiladi»."
+    },
+    {
+     "en": "“Won't you sit down?” he asked finally, pulled a cane chair out of a pile of them and offered it to the traveller, who could not refuse. He was now sitting at the edge of a pit, into which he cast a fleeting glance. It was not very deep. On one side of the pit the dug-out earth had been heaped up into a bank, on the other side stood the apparatus. “I don't know,” said the officer, “whether the commandant has already explained the apparatus to you.” The traveller made a vague movement of the hand; the officer could have asked for nothing better, for now he could explain the apparatus himself.",
+     "uz": "«O'tirmaysizmi?» — deb so'radi u oxiri va uyulib yotgan qamish kursilardan birini sug'urib olib, sayyohga taklif qildi; sayyoh rad eta olmadi. Endi u bir chuqurning chetida o'tirar, chuqurga bir qur ko'z tashlab qo'ydi. U unchalik chuqur emasdi. Chuqurning bir tomonida qazib olingan tuproq marza qilib uyulgan, ikkinchi tomonida apparat turardi. «Bilmadim, — dedi ofitser, — komendant sizga apparatni tushuntirib berganmikan?» Sayyoh qo'li bilan mavhum bir ishora qildi; ofitserga bundan yaxshisi kerak ham emasdi, chunki endi apparatni o'zi tushuntirishi mumkin edi."
+    },
+    {
+     "en": "“This apparatus,” he said, taking hold of a crank and leaning on it, “is an invention of our former commandant. I worked on it from the very first experiments and also had a share in all the work until it was completed. The credit for the invention, however, belongs to him alone. Have you heard of our former commandant? No? Well, I am not claiming too much when I say that the organisation of the entire penal colony is his work. We, his friends, already knew when he died that the organisation of the colony was so complete in itself that his successor, even with a thousand new plans in his head, would be unable to change anything of the old order for many years at least.",
+     "uz": "«Bu apparat, — dedi u bir dastakni ushlab, unga suyanarkan, — bizning avvalgi komendantimizning ixtirosi. Men eng dastlabki tajribalardanoq birga ishlaganman va u bitkazilguncha barcha ishlarda ishtirok etganman. Ixtironing xizmati esa, albatta, yolg'iz uning o'ziga tegishli. Avvalgi komendantimiz haqida eshitganmisiz? Yo'qmi? Xo'sh, butun jazo koloniyasining tuzilishi uning ishi desam, oshirib yubormagan bo'laman. Biz, uning do'stlari, u o'lgan paytdayoq bilardik: koloniyaning tuzilishi o'z ichida shunchalik mukammalki, uning o'rniga kelgan odam, boshida minglab yangi reja bo'lsa ham, hech bo'lmasa uzoq yillar davomida eski tartibdan hech narsani o'zgartira olmaydi."
+    },
+    {
+     "en": "“And our prediction has come true; the new commandant has had to recognise it. What a pity you did not know the former commandant! But,” the officer interrupted himself, “here I am chattering, and his apparatus is standing here in front of us. It consists, as you see, of three parts. In the course of time, what one might call popular names have grown up for each of these parts. The lower one is called the Bed, the upper one is called the Draughtsman, and here the middle one, the part that hangs in the air, is called the Harrow.”",
+     "uz": "«Bashoratimiz to'g'ri ham chiqdi; yangi komendant buni tan olishga majbur bo'ldi. Avvalgi komendantni tanimaganingiz attang! Lekin, — ofitser o'z so'zini bo'ldi, — men vaysab o'tiribman, uning apparati esa mana, ro'paramizda turibdi. Ko'rib turganingizdek, u uch qismdan iborat. Vaqt o'tishi bilan bu qismlarning har biriga xalqona desa bo'ladigan nomlar paydo bo'lgan. Pastkisi Karavot deb ataladi, yuqorigisi Chizuvchi deb ataladi, mana bu o'rtadagi, osilib turgan qismi esa Borona deb ataladi»."
+    },
+    {
+     "en": "“The Harrow?” asked the traveller. He had not been listening very attentively; the sun was caught all too strongly in the shadeless valley, and it was hard to collect one's thoughts. All the more admirable, then, did the officer seem to him, who, in his tight parade tunic, weighed down with epaulettes and hung with braid, was explaining his subject so eagerly and who, besides, while he talked, was still busy here and there at a screw with a screwdriver.",
+     "uz": "«Borona?» — deb so'radi sayyoh. U unchalik diqqat bilan tinglamagandi; soyasiz vodiyda quyosh haddan tashqari qizdirar, fikrni jamlash qiyin edi. Shu bois ofitser uning ko'ziga yanada tahsinga loyiq ko'rindi: u egnidagi epoletlar og'irlashtirgan, shokilalar osilgan, tor parad mundirida o'z ishini shunchalik berilib tushuntirar, buning ustiga, gapira turib, burag'ich bilan u yer-bu yerdagi murvatlarni burab ham qo'yardi."
+    },
+    {
+     "en": "The soldier seemed to be in much the same state as the traveller. He had wound the condemned man's chain round both his wrists, was leaning with one hand on his rifle, let his head hang down on his chest, and cared about nothing. The traveller was not surprised at this, for the officer was speaking French, and French was certainly understood neither by the soldier nor by the condemned man. It was therefore all the more striking that the condemned man was nevertheless making an effort to follow the officer's explanations. With a kind of sleepy persistence he always turned his eyes to wherever the officer was pointing, and when the officer was now interrupted by a question from the traveller, he too, just like the officer, looked at the traveller.",
+     "uz": "Askar ham, chamasi, sayyohga o'xshash ahvolda edi. U mahkumning zanjirini ikkala bilagiga o'rab olgan, bir qo'li bilan miltig'iga suyangan, boshini osiltirib, hech narsa bilan ishi yo'q edi. Sayyoh bunga ajablanmadi, chunki ofitser fransuzcha gapirar, fransuzchani esa askar ham, mahkum ham tushunmasligi aniq edi. Shunga qaramay mahkumning ofitser tushuntirishlarini kuzatib borishga harakat qilayotgani yanada ajablanarli edi. U qandaydir uyqusiragan bir qat'iyat bilan ko'zini doim ofitser ko'rsatgan tomonga burar, hozir sayyoh savol berib ofitserning gapini bo'lganda esa, u ham xuddi ofitser singari sayyohga qaradi."
+    }
+   ],
+   "gloss": [
+    {
+     "t": "peculiar",
+     "uz": "g'alati, o'ziga xos",
+     "ex": "“It is a peculiar apparatus,” the officer said."
+    },
+    {
+     "t": "condemned",
+     "uz": "hukm qilingan, mahkum",
+     "ex": "He was at the execution of a soldier condemned for disobedience."
+    },
+    {
+     "t": "slopes",
+     "uz": "yonbag'irlar, qiyaliklar",
+     "ex": "The valley was shut in on all sides by bare slopes."
+    },
+    {
+     "t": "submission",
+     "uz": "itoat, bo'ysunish",
+     "ex": "He looked doglike in his submission."
+    },
+    {
+     "t": "entrusted to",
+     "uz": "(kimgadir) ishonib topshirilgan",
+     "ex": "The work could be entrusted to no one else."
+    },
+    {
+     "t": "reckon with",
+     "uz": "hisobga olmoq, kutmoq",
+     "ex": "One has to reckon with faults."
+    },
+    {
+     "t": "fleeting glance",
+     "uz": "bir lahzalik nigoh",
+     "ex": "He cast a fleeting glance into the pit."
+    },
+    {
+     "t": "crank",
+     "uz": "dastak, aylantirgich",
+     "ex": "He took hold of a crank and leaned on it."
+    },
+    {
+     "t": "successor",
+     "uz": "o'rniga kelgan odam, voris",
+     "ex": "His successor would be unable to change anything."
+    },
+    {
+     "t": "harrow",
+     "uz": "borona (yer tekislaydigan tishli asbob)",
+     "ex": "The part that hangs in the air is called the Harrow."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "Why has the traveller come to the execution?",
+     "o": [
+      "He is a judge",
+      "He was invited and accepted out of politeness",
+      "He is a friend of the condemned man",
+      "He wants to buy the apparatus"
+     ],
+     "a": 1,
+     "why_uz": "Sayyoh komendantning taklifini faqat xushmuomalalik yuzasidan qabul qilgan, apparatga qiziqmaydi."
+    },
+    {
+     "q": "Who invented the apparatus?",
+     "o": [
+      "The officer",
+      "The new commandant",
+      "A French engineer",
+      "The former commandant"
+     ],
+     "a": 3,
+     "why_uz": "Ofitser ixtiro yolg'iz avvalgi komendantga tegishli ekanini aytadi, o'zi esa faqat yordam bergan."
+    },
+    {
+     "q": "What is surprising about the condemned man?",
+     "o": [
+      "He tries to follow an explanation in a language he does not know",
+      "He tries to run away",
+      "He speaks perfect French",
+      "He refuses to look at the machine"
+     ],
+     "a": 0,
+     "why_uz": "Ofitser fransuzcha gapiradi, mahkum uni tushunmaydi, shunday bo'lsa ham ko'rsatilgan joyga qarab turadi."
+    }
+   ],
+   "recap_uz": "Tadqiqotchi sayyoh jazo koloniyasidagi qatlga taklif qilinadi. Ofitser unga avvalgi komendant ixtiro qilgan apparatni zavq bilan tushuntira boshlaydi: Karavot, Chizuvchi va Borona.",
+   "note_uz": "Kafka qahramonlariga ism bermaydi: faqat «ofitser», «sayyoh», «mahkum», «askar». «The latter» — «ikkinchisi», ya'ni hozirgina tilga olingan ikki kishidan keyingisi (bu yerda ofitser). «Harrow» — dalada tuproqni tekislaydigan tishli asbob, borona."
+  },
+  {
+   "part": null,
+   "title": "Bed, Draughtsman, Harrow",
+   "title_uz": "Karavot, Chizuvchi, Borona",
+   "paras": [
+    {
+     "en": "“Yes, the Harrow,” said the officer, “the name fits. The needles are arranged like the teeth of a harrow, and the whole thing is driven like a harrow too, though only on one spot and with much more art. You will understand it in a moment, by the way. The condemned man is laid here on the Bed. I want to describe the apparatus first, you see, and only then have the procedure itself carried out. You will be able to follow it better that way. Besides, a cogwheel in the Draughtsman is badly worn; it screeches a great deal when it is running; one can hardly make oneself understood then; spare parts, unfortunately, are very hard to get here.",
+     "uz": "«Ha, Borona, — dedi ofitser, — nomi mos. Ninalar boronaning tishlariday joylashgan, butun narsa ham xuddi boronaday yurgiziladi, faqat bir joyning o'zida va ancha san'atkorona. Aytgancha, buni hozir tushunasiz. Mahkum mana bu yerga, Karavotga yotqiziladi. Men, bilasizmi, avval apparatni tasvirlab, shundan keyingina jarayonning o'zini bajartirmoqchiman. Shunda uni yaxshiroq kuzata olasiz. Buning ustiga, Chizuvchidagi bitta tishli g'ildirak juda yeyilib ketgan; u ishlab turganda qattiq g'ijirlaydi; unda bir-birining gapini tushunish qiyin; ehtiyot qismlarni esa bu yerda, afsuski, topish juda mushkul."
+    },
+    {
+     "en": "“Well then, here is the Bed, as I said. It is completely covered with a layer of cotton wool; you will learn the purpose of that later. The condemned man is laid on this cotton wool on his stomach, naked, of course; here are straps for the hands, here for the feet, here for the neck, to buckle him fast. Here at the head of the Bed, where, as I have said, the man first lies with his face down, there is this little stump of felt, which can easily be adjusted so that it goes straight into the man's mouth. Its purpose is to prevent him from screaming and from biting his tongue to pieces. The man has to take the felt, of course, since otherwise the strap round his throat would break his neck.”",
+     "uz": "«Xo'sh, mana bu — aytganimday, Karavot. U boshdan-oyoq paxta qatlami bilan qoplangan; buning maqsadini keyin bilib olasiz. Mahkum shu paxtaga qorni bilan yotqiziladi, albatta, yalang'och holda; mana bu yerda qo'llar uchun, bu yerda oyoqlar uchun, bu yerda bo'yin uchun uni mahkam bog'laydigan tasmalar bor. Mana bu yerda, Karavotning bosh tomonida, aytganimdek, odam avval yuzi bilan yotadigan joyda, mana shu kichkina kigiz bo'lagi bor; uni osongina shunday sozlash mumkinki, u odamning to'g'ri og'ziga kiradi. Uning maqsadi — baqirishga va tilini tishlab uzib qo'yishga yo'l qo'ymaslik. Odam kigizni og'ziga olishga majbur, albatta, chunki aks holda bo'yin tasmasi uning bo'ynini sindirib yuboradi»."
+    },
+    {
+     "en": "“This is cotton wool?” asked the traveller, bending forward. “Yes, certainly,” said the officer with a smile, “feel it yourself.” He took the traveller's hand and guided it over the Bed. “It is a specially prepared cotton wool, that is why it looks so unlike itself; I shall come to its purpose in due course.” The traveller was already won over a little to the apparatus; with his hand above his eyes as a shield against the sun, he looked up at the apparatus. It was a large structure. The Bed and the Draughtsman were of the same size and looked like two dark chests. The Draughtsman was fixed about two metres above the Bed; the two were joined at the corners by four brass rods, which almost threw off rays in the sun. Between the chests, on a steel band, hung the Harrow.",
+     "uz": "«Shu paxtami?» — deb so'radi sayyoh oldinga engashib. «Ha, albatta, — dedi ofitser jilmayib, — o'zingiz ushlab ko'ring». U sayyohning qo'lini olib, Karavot ustidan yurgizdi. «Bu alohida tayyorlangan paxta, shuning uchun tanib bo'lmaydigan ko'rinishda; uning maqsadiga hali kelaman». Sayyoh apparatga endi biroz qiziqib qolgandi; quyoshdan saqlanish uchun qo'lini ko'zlari ustiga soyabon qilib, u apparatga boshdan-oyoq razm soldi. Bu katta bir qurilma edi. Karavot bilan Chizuvchi bir xil kattalikda bo'lib, ikkita qoramtir sandiqqa o'xshardi. Chizuvchi Karavotdan taxminan ikki metr balandda o'rnatilgan; ikkalasi burchaklaridan to'rtta mis ustun bilan birlashtirilgan, ustunlar quyoshda deyarli nur sochardi. Sandiqlar orasida, po'lat tasmada Borona osilib turardi."
+    },
+    {
+     "en": "The officer had hardly noticed the traveller's earlier indifference, but he did have a sense of the interest that was now awakening in him; he therefore paused in his explanations, to leave the traveller time to look undisturbed. The condemned man imitated the traveller; since he could not put his hand above his eyes, he blinked upwards with his eyes unprotected. “So now the man is lying there,” said the traveller, leaning back in his chair and crossing his legs.",
+     "uz": "Ofitser sayyohning avvalgi befarqligini deyarli payqamagan edi, lekin unda endi uyg'onayotgan qiziqishni sezdi; shu bois sayyohga bemalol tomosha qilishi uchun vaqt berib, tushuntirishini to'xtatib turdi. Mahkum sayyohga taqlid qildi; qo'lini ko'zlari ustiga qo'ya olmagani uchun u himoyasiz ko'zlarini qisib yuqoriga qaradi. «Demak, odam endi yotibdi», — dedi sayyoh kursiga suyanib, oyoqlarini chalishtirarkan."
+    },
+    {
+     "en": "“Yes,” said the officer, pushing his cap back a little and passing his hand over his hot face, “now listen! Both the Bed and the Draughtsman have an electric battery of their own; the Bed needs one for itself, the Draughtsman needs one for the Harrow. As soon as the man is strapped down, the Bed is set in motion. It trembles in tiny, very rapid jerks, from side to side and up and down at the same time. You will have seen similar apparatus in hospitals; only, with our Bed all the movements are exactly calculated; they have to be matched with painful care to the movements of the Harrow, you see. For it is to this Harrow that the actual carrying out of the sentence is left.”",
+     "uz": "«Ha, — dedi ofitser furajkasini sal orqaga surib, issiq yuzini qo'li bilan siypab, — endi quloq soling! Karavotning ham, Chizuvchining ham o'z elektr batareyasi bor; Karavotga u o'zi uchun, Chizuvchiga esa Borona uchun kerak. Odam bog'lab bo'linishi bilan Karavot harakatga keltiriladi. U juda mayda, juda tez silkinishlar bilan bir paytda ham yon tomonlarga, ham yuqori-pastga titraydi. Bunga o'xshash apparatlarni shifoxonalarda ko'rgan bo'lsangiz kerak; faqat bizning Karavotda barcha harakatlar aniq hisoblab chiqilgan; ular Boronaning harakatlariga nihoyatda sinchiklab moslangan bo'lishi kerak-da. Hukmning asl ijrosi esa aynan shu Boronaga topshirilgan»."
+    },
+    {
+     "en": "“And what is the sentence?” asked the traveller. “You don't know that either?” said the officer in astonishment, and bit his lip. “Forgive me if my explanations are perhaps in disorder; I do beg your pardon. It used to be the commandant who gave the explanations, you see; but the new commandant has withdrawn from this duty of honour; that he should leave so distinguished a visitor” — the traveller tried to ward off the honour with both hands, but the officer insisted on the expression — “so distinguished a visitor uninformed even about the form of our sentence, that is yet another innovation which —” He had a curse on his lips, but he controlled himself and said only, “I was not informed of it; the fault is not mine.",
+     "uz": "«Hukm qanaqa o'zi?» — deb so'radi sayyoh. «Buni ham bilmaysizmi? — dedi ofitser hayratlanib va labini tishladi. — Tushuntirishlarim balki tartibsiz bo'layotgandir, kechiring; sizdan juda uzr so'rayman. Gap shundaki, ilgari tushuntirishni odatda komendantning o'zi berardi; yangi komendant esa bu sharafli vazifadan o'zini chetga oldi; lekin shunday oliy mehmonni, — sayyoh bu ehtiromni ikki qo'llab qaytarishga urindi, biroq ofitser bu iborada turib oldi, — shunday oliy mehmonni hatto hukmimizning shakli haqida ham xabardor qilmagani — bu yana bir yangilikki, u...» Tilining uchida so'kinish turgandi, lekin u o'zini tutib oldi va faqat shunday dedi: «Menga bu haqda aytishmagan, ayb menda emas."
+    },
+    {
+     "en": "“In any case, I am the person best qualified to explain our kinds of sentence, for I carry here” — he struck his breast pocket — “the relevant drawings by the former commandant's own hand.” “Drawings by the commandant himself?” asked the traveller. “Did he combine everything in himself, then? Was he soldier, judge, engineer, chemist, draughtsman?” “Yes, indeed,” said the officer, nodding, with a fixed, thoughtful gaze.",
+     "uz": "«Nima bo'lganda ham, hukmlarimizning turlarini tushuntirishga eng loyiq odam menman, chunki mana bu yerda, — u ko'krak cho'ntagiga urib qo'ydi, — avvalgi komendantning shu ishga oid, o'z qo'li bilan chizgan chizmalarini olib yuraman». «Komendantning o'zi chizgan chizmalar? — deb so'radi sayyoh. — U hamma narsani o'zida jamlagan ekan-da? Ham askar, ham sudya, ham muhandis, ham kimyogar, ham chizmakash bo'lganmi?» «Xuddi shunday», — dedi ofitser bosh irg'ab, bir nuqtaga tikilgan o'ychan nigoh bilan."
+    },
+    {
+     "en": "Then he looked at his hands critically; they did not seem to him clean enough to touch the drawings; so he went to the bucket and washed them once more. Then he drew out a small leather case and said, “Our sentence does not sound severe. The commandment that the condemned man has broken is written on his body with the Harrow. This condemned man, for example” — the officer pointed to the man — “will have written on his body: Honour your superiors!”",
+     "uz": "Keyin u qo'llariga sinchiklab qaradi; ular chizmalarga tegish uchun yetarlicha toza emasdek tuyuldi; shuning uchun paqirning oldiga borib, ularni yana bir marta yuvdi. So'ng kichkina charm jild chiqarib, dedi: «Bizning hukmimiz qattiq eshitilmaydi. Mahkum buzgan amr uning tanasiga Borona bilan yoziladi. Masalan, bu mahkumning, — ofitser odamni ko'rsatdi, — tanasiga: Boshliqlaringni hurmat qil! — deb yoziladi»."
+    }
+   ],
+   "gloss": [
+    {
+     "t": "cogwheel",
+     "uz": "tishli g'ildirak",
+     "ex": "A cogwheel in the Draughtsman is badly worn."
+    },
+    {
+     "t": "screeches",
+     "uz": "g'ijirlaydi, chiyillaydi",
+     "ex": "It screeches a great deal when it is running."
+    },
+    {
+     "t": "spare parts",
+     "uz": "ehtiyot qismlar",
+     "ex": "Spare parts are very hard to get here."
+    },
+    {
+     "t": "straps",
+     "uz": "tasmalar, kamarlar",
+     "ex": "Here are straps for the hands and the feet."
+    },
+    {
+     "t": "felt",
+     "uz": "kigiz, namat",
+     "ex": "There is a little stump of felt at the head of the Bed."
+    },
+    {
+     "t": "in due course",
+     "uz": "o'z vaqtida, keyinroq",
+     "ex": "I shall come to its purpose in due course."
+    },
+    {
+     "t": "won over",
+     "uz": "ko'ngli moyil bo'lgan, og'dirilgan",
+     "ex": "The traveller was already won over a little."
+    },
+    {
+     "t": "ward off",
+     "uz": "qaytarmoq, daf qilmoq",
+     "ex": "He tried to ward off the honour with both hands."
+    },
+    {
+     "t": "innovation",
+     "uz": "yangilik, yangi tartib",
+     "ex": "That is yet another innovation."
+    },
+    {
+     "t": "commandment",
+     "uz": "amr, buyruq",
+     "ex": "The commandment he has broken is written on his body."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "Why is the felt put into the man's mouth?",
+     "o": [
+      "To feed him",
+      "To help him sleep",
+      "To stop him screaming and biting his tongue",
+      "To keep his head warm"
+     ],
+     "a": 2,
+     "why_uz": "Kigiz baqirishga va tilini tishlab uzishga yo'l qo'ymaslik uchun."
+    },
+    {
+     "q": "Which part of the machine actually carries out the sentence?",
+     "o": [
+      "The Harrow",
+      "The Bed",
+      "The Draughtsman",
+      "The brass rods"
+     ],
+     "a": 0,
+     "why_uz": "Ofitser hukmning asl ijrosi Boronaga topshirilganini aytadi: u amrni tanaga yozadi."
+    },
+    {
+     "q": "Why does the officer wash his hands again?",
+     "o": [
+      "The water is cool",
+      "They do not seem clean enough for the drawings",
+      "The traveller asks him to",
+      "He has touched the condemned man"
+     ],
+     "a": 1,
+     "why_uz": "U avvalgi komendantning chizmalarini muqaddas narsadek ko'radi, iflos qo'l bilan tegishni istamaydi."
+    }
+   ],
+   "recap_uz": "Ofitser Karavot, Chizuvchi va Borona qanday ishlashini tushuntiradi. Sayyohda biroz qiziqish uyg'onadi va u hukm nimadan iboratligini so'raydi. Javob dahshatli: mahkum buzgan amr uning tanasiga ninalar bilan yoziladi.",
+   "note_uz": "Uch qismning nomi vazifasini aytib turadi: Chizuvchi harakatni «chizib» beradi, Borona yozadi, Karavot esa titrab turadi. «With painful care» — bu yerda «og'riqli» emas, «haddan tashqari sinchiklab» degani. Bundan keyin apparat qismlari bosh harf bilan yoziladi."
+  },
+  {
+   "part": null,
+   "title": "Guilt Is Never in Doubt",
+   "title_uz": "Ayb doim shubhasiz",
+   "paras": [
+    {
+     "en": "The traveller glanced briefly at the man; when the officer had pointed to him, he had kept his head lowered and seemed to be straining all his powers of hearing in order to learn something. But the movements of his thick lips, pressed tightly together, showed plainly that he could understand nothing. The traveller had wanted to ask various things, but at the sight of the man he asked only, “Does he know his sentence?” “No,” said the officer, and was about to go straight on with his explanations, but the traveller interrupted him. “He does not know his own sentence?” “No,” said the officer again; then he paused for a moment, as if he were expecting the traveller to give a fuller reason for his question, and then said, “It would be useless to announce it to him. He will learn it, after all, on his own body.”",
+     "uz": "Sayyoh odamga bir qur ko'z tashladi; ofitser uni ko'rsatganda u boshini quyi solgancha turar va nimadir bilib olish uchun butun eshitish quvvatini ishga solayotganga o'xshardi. Lekin bir-biriga mahkam qisilgan qalin lablarining harakati hech narsa tushunolmayotganini ochiq ko'rsatib turardi. Sayyoh turli narsalarni so'ramoqchi edi, ammo odamni ko'rib, faqat shuni so'radi: «U o'z hukmini biladimi?» «Yo'q», — dedi ofitser va darrov tushuntirishini davom ettirmoqchi bo'ldi, lekin sayyoh uning so'zini bo'ldi: «O'zining hukmini bilmaydimi?» «Yo'q», — dedi ofitser yana, keyin go'yo sayyohdan savolining asosini batafsilroq aytishini kutganday bir lahza tutilib qoldi, so'ng dedi: «Uni unga e'lon qilish befoyda bo'lardi. Axir uni o'z tanasida bilib oladi»."
+    },
+    {
+     "en": "The traveller was about to fall silent, when he felt the condemned man turning his gaze on him; he seemed to be asking whether the traveller could approve of the procedure that had been described. So the traveller, who had already leaned back, bent forward again and asked one more thing: “But that he has been sentenced at all, he does know that?” “Not that either,” said the officer, and he smiled at the traveller as if he were now expecting some further strange disclosures from him. “No?” said the traveller, and passed his hand across his forehead. “Then even now the man still does not know how his defence was received?”",
+     "uz": "Sayyoh endi jim bo'lmoqchi edi, shu payt mahkumning nigohi o'ziga qadalganini his qildi; u go'yo tasvirlangan jarayonni ma'qullay olasizmi, deb so'rayotgandek edi. Shuning uchun allaqachon suyanib olgan sayyoh yana oldinga engashib, tag'in so'radi: «Lekin umuman hukm qilinganini-ku biladi?» «Uni ham bilmaydi», — dedi ofitser va endi sayyohdan yana qandaydir g'alati gaplar kutayotgandek unga jilmayib qo'ydi. «Yo'q? — dedi sayyoh va peshonasini siypadi. — Demak, bu odam himoyasi qanday qabul qilinganini hozir ham bilmaydimi?»"
+    },
+    {
+     "en": "“He had no opportunity to defend himself,” said the officer, and looked aside, as if he were talking to himself and did not want to embarrass the traveller by telling him things which to the officer were a matter of course. “But he must have had an opportunity to defend himself,” said the traveller, and stood up from his chair.",
+     "uz": "«Unda o'zini himoya qilish imkoni bo'lgani yo'q», — dedi ofitser va go'yo o'zi bilan o'zi gaplashayotgandek, o'ziga ravshan bo'lgan bu narsalarni aytib sayyohni xijolat qilishni istamagandek, chetga qaradi. «Axir unda o'zini himoya qilish imkoni bo'lishi kerak edi-ku», — dedi sayyoh va kursidan turib ketdi."
+    },
+    {
+     "en": "The officer realised that he was in danger of being held up for a long time in his explanation of the apparatus; he therefore went up to the traveller, put his arm through his, pointed with his hand to the condemned man, who, now that attention was so obviously directed at him, drew himself up stiffly — the soldier, too, pulled the chain tight — and said, “The matter stands as follows. Here in the penal colony I have been appointed judge. In spite of my youth. For I also stood at the former commandant's side in all matters of punishment, and I know the apparatus best too. The principle by which I decide is this: guilt is never in doubt.",
+     "uz": "Ofitser apparatni tushuntirishi uzoq vaqtga cho'zilib ketishi xavfi borligini angladi; shu sabab sayyohning oldiga borib, uni qo'ltiqlab oldi, qo'li bilan mahkumni ko'rsatdi — mahkum hamma e'tibor o'ziga qaratilgani shunchalik ayon bo'lgach, g'oz qotib turib oldi, askar ham zanjirni tortib qo'ydi — va dedi: «Ish bunday. Men bu yerda, jazo koloniyasida, sudya qilib tayinlanganman. Yoshligimga qaramay. Chunki avvalgi komendantning yonida ham barcha jazo ishlarida turganman, apparatni ham hammadan yaxshi bilaman. Men hukm chiqarishda amal qiladigan qoida shu: ayb hech qachon shubha ostida bo'lmaydi."
+    },
+    {
+     "en": "“Other courts cannot follow this principle, for they have many heads and also have higher courts above them. That is not the case here, or at least it was not under the former commandant. The new one, it is true, has already shown a desire to meddle in my court, but so far I have succeeded in keeping him off, and I shall go on succeeding. You wanted to have this case explained; it is as simple as all of them. This morning a captain reported that this man, who has been assigned to him as a servant and sleeps outside his door, had slept through his duty. For he has the duty of getting up every time the hour strikes and saluting in front of the captain's door.",
+     "uz": "«Boshqa sudlar bu qoidaga amal qila olmaydi, chunki ularda bosh ko'p, ustiga-ustak, ulardan yuqorida yana oliyroq sudlar bor. Bu yerda bunday emas, hech bo'lmasa avvalgi komendant davrida bunday emasdi. To'g'ri, yangisi mening sudimga aralashish istagini bildirib ulgurdi, lekin hozirgacha uni yaqinlashtirmay keldim va bundan keyin ham eplayman. Siz shu ishni tushuntirib berishimni xohlagan edingiz; u hammasi kabi oddiy. Bugun ertalab bir kapitan xabar berdi: unga xizmatkor qilib biriktirilgan va eshigi oldida uxlaydigan mana shu odam xizmatini uxlab o'tkazib yuboribdi. Gap shundaki, u har safar soat zang urganda turib, kapitanning eshigi oldida chest berishi shart."
+    },
+    {
+     "en": "“Certainly not a hard duty, and a necessary one, for he is supposed to stay fresh both for guarding and for serving. Last night the captain wanted to check whether the servant was doing his duty. On the stroke of two he opened the door and found him curled up asleep. He fetched his riding whip and struck him across the face. Now, instead of getting up and asking for forgiveness, the man seized his master by the legs, shook him and shouted, ‘Throw the whip away, or I'll eat you up!’ Those are the facts.",
+     "uz": "«Albatta, og'ir vazifa emas, lekin zarur vazifa, chunki u qo'riqlash uchun ham, xizmat qilish uchun ham tetik turishi kerak. O'tgan kecha kapitan xizmatkor vazifasini bajaryaptimi-yo'qmi, tekshirib ko'rmoqchi bo'libdi. Soat rosa ikkida eshikni ochsa, u g'ujanak bo'lib uxlab yotgan ekan. U ot qamchisini olib kelib, xizmatkorning yuziga tushiribdi. Endi bu odam o'rnidan turib, kechirim so'rash o'rniga xo'jayinining oyoqlaridan ushlab, uni silkitib: ‹Qamchini tashla, bo'lmasa yeb qo'yaman seni!› — deb baqiribdi. Ish holati shundan iborat."
+    },
+    {
+     "en": "“The captain came to me an hour ago, I wrote down his statement and right after it the sentence. Then I had the man put in chains. All that was very simple. If I had first called the man before me and questioned him, it would only have led to confusion. He would have lied; if I had succeeded in disproving the lies, he would have replaced them with new lies, and so on. But now I have him, and I won't let him go again. Is everything explained now? But time is passing, the execution ought to be starting already, and I have not yet finished explaining the apparatus.”",
+     "uz": "«Kapitan bir soat oldin oldimga keldi, men uning aytganlarini va ketidanoq hukmni yozib qo'ydim. Keyin bu odamga zanjir soldirdim. Bularning hammasi juda oddiy bo'ldi. Agar avval odamni chaqirib, so'roq qilganimda, faqat chalkashlik chiqardi. U yolg'on gapirardi, yolg'onlarini fosh qilishga erishsam, ularning o'rniga yangi yolg'onlar to'qirdi va hokazo. Endi esa u qo'limda, uni boshqa qo'yib yubormayman. Xo'sh, endi hammasi tushunarlimi? Lekin vaqt o'tyapti, qatl boshlanishi kerak edi, men esa hali apparatni tushuntirib bo'lganim yo'q»."
+    },
+    {
+     "en": "He pressed the traveller down into the chair, went back to the apparatus and began, “As you see, the Harrow corresponds to the human form; here is the harrow for the upper body, here are the harrows for the legs. For the head there is only this small spike. Is that clear to you?” He bent forward to the traveller in a friendly manner, ready for the most comprehensive explanations.",
+     "uz": "U sayyohni kursiga majburlab o'tqazdi, yana apparat yoniga borib, gap boshladi: «Ko'rib turganingizdek, Borona odam gavdasining shakliga mos; mana bu — gavdaning yuqori qismi uchun borona, mana bular — oyoqlar uchun boronalar. Bosh uchun faqat mana shu kichkina tig' mo'ljallangan. Bu sizga tushunarlimi?» U eng batafsil tushuntirishlarga ham tayyor holda, do'stona tarzda sayyoh tomon engashdi."
+    }
+   ],
+   "gloss": [
+    {
+     "t": "straining",
+     "uz": "zo'r bermoq, kuch bermoq",
+     "ex": "He seemed to be straining all his powers of hearing."
+    },
+    {
+     "t": "disclosures",
+     "uz": "oshkor qilingan gaplar, e'tiroflar",
+     "ex": "He was expecting some further strange disclosures."
+    },
+    {
+     "t": "a matter of course",
+     "uz": "o'z-o'zidan ravshan narsa",
+     "ex": "To the officer these things were a matter of course."
+    },
+    {
+     "t": "held up",
+     "uz": "ushlanib qolgan, kechiktirilgan",
+     "ex": "He was in danger of being held up for a long time."
+    },
+    {
+     "t": "appointed",
+     "uz": "tayinlangan",
+     "ex": "I have been appointed judge."
+    },
+    {
+     "t": "meddle in",
+     "uz": "aralashmoq, tumshuq suqmoq",
+     "ex": "The new one wants to meddle in my court."
+    },
+    {
+     "t": "on the stroke of two",
+     "uz": "soat rosa ikkida",
+     "ex": "On the stroke of two he opened the door."
+    },
+    {
+     "t": "curled up",
+     "uz": "g'ujanak bo'lgan",
+     "ex": "He found him curled up asleep."
+    },
+    {
+     "t": "disproving",
+     "uz": "yolg'onligini isbotlash, fosh qilish",
+     "ex": "I had succeeded in disproving the lies."
+    },
+    {
+     "t": "comprehensive",
+     "uz": "har tomonlama, batafsil",
+     "ex": "He was ready for the most comprehensive explanations."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "What does the condemned man know about his case?",
+     "o": [
+      "Only the sentence",
+      "Everything",
+      "Not even that he has been sentenced",
+      "The date of his trial"
+     ],
+     "a": 2,
+     "why_uz": "U hukmni ham, umuman hukm qilinganini ham bilmaydi; o'zini himoya qilishga imkon ham berilmagan."
+    },
+    {
+     "q": "What had the man done?",
+     "o": [
+      "He had stolen a whip",
+      "He had slept on duty and threatened the captain",
+      "He had broken the apparatus",
+      "He had tried to escape"
+     ],
+     "a": 1,
+     "why_uz": "U har soat turib chest berishi kerak edi, uxlab qoldi, qamchi yeganda esa kapitanga do'q urdi."
+    },
+    {
+     "q": "Why did the officer not question the man?",
+     "o": [
+      "He did not speak his language",
+      "There was no time",
+      "The captain forbade it",
+      "He thought it would only cause confusion"
+     ],
+     "a": 3,
+     "why_uz": "Ofitserning fikricha, so'roq faqat yolg'on va chalkashlik keltirardi, chunki ayb unga oldindan ma'lum."
+    }
+   ],
+   "recap_uz": "Sayyoh mahkum o'z hukmini bilmasligini, himoyalanishga imkon berilmaganini eshitib hayratga tushadi. Ofitser esa sudya sifatidagi qoidasini xotirjam aytadi: ayb hech qachon shubha ostida bo'lmaydi. Mahkumning «jinoyati» — navbatchilikda uxlab qolish va qamchidan g'azablanish.",
+   "note_uz": "«Guilt is never in doubt» — hikoyaning kalit jumlasi. Kafka «Jarayon» romanida ham (kutubxonamizdagi The Trial) odam aybini bilmagan holda sud qilinadi. Ikkala asar ham 1914-yilda yozilgan."
+  },
+  {
+   "part": null,
+   "title": "The Harrow of Glass",
+   "title_uz": "Shisha Borona",
+   "paras": [
+    {
+     "en": "The traveller looked at the Harrow with a wrinkled brow. The information about the court procedure had not satisfied him. All the same, he had to tell himself that this was a penal colony, that special measures were necessary here, and that one had to proceed in a military way to the very last. Besides, he placed some hope in the new commandant, who evidently intended to introduce, though slowly, a new procedure that could not enter this officer's narrow head. Out of this train of thought the traveller asked, “Will the commandant attend the execution?”",
+     "uz": "Sayyoh peshonasini tirishtirib Boronaga qaradi. Sud tartibi haqidagi ma'lumotlar uni qoniqtirmagan edi. Shunday bo'lsa ham, o'ziga o'zi aytishi kerak ediki, bu yer — jazo koloniyasi, bu yerda alohida choralar zarur va oxirigacha harbiycha ish tutish lozim. Bundan tashqari, u yangi komendantdan biroz umidvor edi: aftidan, u asta-sekin bo'lsa ham, bu ofitserning tor kallasiga sig'maydigan yangi tartib joriy etmoqchi edi. Shu fikrlar oqimidan kelib chiqib, sayyoh so'radi: «Komendant qatlda hozir bo'ladimi?»"
+    },
+    {
+     "en": "“It is not certain,” said the officer, touched on a sore spot by the abrupt question, and his friendly expression became distorted. “That is exactly why we have to hurry. Sorry as I am, I shall even have to cut my explanations short. But tomorrow, when the apparatus has been cleaned again — that it gets so very dirty is its only fault — I could of course add the fuller explanations. So now only what is most necessary.",
+     "uz": "«Aniq emas, — dedi ofitser bu kutilmagan savoldan ko'ngli xijil bo'lib, uning do'stona chehrasi burishib ketdi. — Aynan shuning uchun ham shoshilishimiz kerak. Hatto, qanchalik afsuslanmay, tushuntirishimni qisqartirishimga to'g'ri keladi. Lekin ertaga, apparat yana tozalangach, — uning juda kir bo'lib ketishi yagona kamchiligi, — batafsilroq tushuntirishlarni qo'shib berishim mumkin-ku. Hozircha esa faqat eng zarurini aytaman."
+    },
+    {
+     "en": "“When the man is lying on the Bed and it has been set trembling, the Harrow is lowered onto the body. It adjusts itself so that it only just touches the body with its points; once the adjustment is complete, this steel rope at once tightens into a rod. And now the performance begins. An uninitiated person notices no outward difference in the punishments. The Harrow seems to work uniformly. Trembling, it sticks its points into the body, which is itself trembling from the Bed.",
+     "uz": "«Odam Karavotda yotib, Karavot titray boshlagach, Borona tanaga tushiriladi. U o'zi shunday moslashadiki, uchlari bilan tanaga zo'rg'a tegib turadi; moslashish tugashi bilan mana bu po'lat arqon darhol taranglashib, tayoqdek bo'lib qoladi. Ana endi o'yin boshlanadi. Ishdan xabarsiz odam jazolarning tashqi farqini sezmaydi. Borona bir xilda ishlayotgandek ko'rinadi. U titrab, uchlarini tanaga sanchadi, tana esa Karavotdan ham titrab turadi."
+    },
+    {
+     "en": "“Now, in order to make it possible for everyone to check how the sentence is being carried out, the Harrow was made of glass. It caused some technical difficulties to fix the needles in it, but after many attempts it was achieved. We simply spared no effort. And now anyone can see through the glass how the inscription forms in the body. Won't you come closer and look at the needles?”",
+     "uz": "«Hukm ijrosini har kim tekshirib ko'ra olishi uchun Borona shishadan yasalgan. Unga ninalarni o'rnatish ba'zi texnik qiyinchiliklar tug'dirdi, lekin ko'p urinishlardan so'ng bunga erishildi. Biz mehnatni ayamadik-da. Endi esa har kim shisha orqali yozuv tanada qanday paydo bo'layotganini ko'ra oladi. Yaqinroq kelib, ninalarni ko'rmaysizmi?»"
+    },
+    {
+     "en": "The traveller rose slowly, went over and bent over the Harrow. “You see,” said the officer, “two kinds of needles in many different arrangements. Each long one has a short one beside it. The long one does the writing, you see, and the short one squirts out water to wash away the blood and to keep the writing clear at all times. The mixture of blood and water is then led here into little channels and finally flows into this main channel, whose outlet pipe leads into the pit.” With his finger the officer pointed out exactly the path that the blood and water had to take.",
+     "uz": "Sayyoh sekin o'rnidan turib, bordi va Borona ustiga engashdi. «Ko'ryapsiz, — dedi ofitser, — ikki xil nina, turlicha joylashgan. Har bir uzun nina yonida bittadan qisqasi bor. Uzuni yozadi, qisqasi esa qonni yuvib, yozuvni doim aniq saqlab turish uchun suv purkaydi. Qon aralash suv keyin mana bu yerda kichik ariqchalarga boshqariladi va oxiri shu asosiy ariqchaga quyiladi, uning quvuri esa chuqurga olib boradi». Ofitser qon aralash suv bosib o'tishi kerak bo'lgan yo'lni barmog'i bilan aniq ko'rsatib berdi."
+    },
+    {
+     "en": "When, to make it as vivid as possible, he actually went through the motions of catching it with both hands at the mouth of the outlet pipe, the traveller raised his head and, feeling behind him with his hand, wanted to go back to his chair. Then he saw to his horror that the condemned man, too, had followed the officer's invitation, just as he had, to look at the workings of the Harrow from close up. He had dragged the sleepy soldier forward a little by the chain and had also bent over the glass.",
+     "uz": "Buni iloji boricha yaqqol ko'rsatish uchun u quvur og'zida ikki qo'li bilan suvni rostdan ham tutib olayotgandek harakat qilganda, sayyoh boshini ko'tardi va qo'li bilan orqasini paypaslab, kursisiga qaytmoqchi bo'ldi. Shunda u dahshat bilan ko'rdiki, mahkum ham xuddi o'zi singari ofitserning Borona tuzilishini yaqindan ko'rishga taklifiga ergashibdi. U uyqusiragan askarni zanjiridan biroz oldinga sudrab kelib, o'zi ham shisha ustiga engashgan edi."
+    },
+    {
+     "en": "One could see how, with uncertain eyes, he too was searching for what the two gentlemen had just been observing, but how, since he lacked the explanation, he could not manage it. He bent this way and that. Again and again he ran his eyes over the glass. The traveller wanted to drive him back, for what he was doing was probably punishable. But the officer held the traveller fast with one hand, with the other took a clod of earth from the bank and threw it at the soldier.",
+     "uz": "U ham ikki janob hozirgina kuzatgan narsani qat'iyatsiz ko'zlari bilan izlayotgani, lekin tushuntirish yetishmagani uchun buni eplay olmayotgani ko'rinib turardi. U goh bu yoqqa, goh u yoqqa engashardi. Qayta-qayta shishaga ko'z yugurtirib chiqardi. Sayyoh uni orqaga haydamoqchi bo'ldi, chunki uning qilayotgan ishi, ehtimol, jazoga loyiq edi. Lekin ofitser bir qo'li bilan sayyohni mahkam ushlab qoldi, ikkinchisi bilan marzadan bir kesak olib, askarga otdi."
+    },
+    {
+     "en": "The soldier raised his eyes with a jerk, saw what the condemned man had dared to do, dropped his rifle, dug his heels into the ground, tore the condemned man back so that he fell down at once, and then looked down at him as he writhed and rattled his chains. “Stand him up!” shouted the officer, for he noticed that the traveller was being distracted far too much by the condemned man. The traveller was even leaning right across the Harrow without paying any attention to it, and only wanted to find out what was happening to the condemned man.",
+     "uz": "Askar birdan ko'zlarini ko'tardi, mahkum nimaga jur'at etganini ko'rdi, miltig'ini tashlab, tovonlarini yerga tiradi va mahkumni shunday siltab tortdiki, u darhol yiqilib tushdi; keyin askar uning to'lg'anib, zanjirlarini shaqirlatishiga tepadan qarab turdi. «Turg'iz uni!» — deb baqirdi ofitser, chunki mahkum sayyohni haddan tashqari chalg'itayotganini payqagan edi. Sayyoh hatto Boronaga hech e'tibor bermay, uning ustidan engashib, faqat mahkumga nima bo'layotganini bilmoqchi edi."
+    },
+    {
+     "en": "“Handle him with care!” the officer shouted again. He ran round the apparatus, himself seized the condemned man under the armpits and, although his feet kept slipping, stood him up with the soldier's help.",
+     "uz": "«U bilan ehtiyot bo'l!» — deb baqirdi ofitser yana. U apparatni aylanib yugurib o'tdi, mahkumning o'zi qo'ltig'idan ushladi va oyog'i qayta-qayta toyib ketayotgan bo'lsa ham, askar yordamida uni turg'izib qo'ydi."
+    }
+   ],
+   "gloss": [
+    {
+     "t": "wrinkled brow",
+     "uz": "tirishgan peshona",
+     "ex": "He looked at the Harrow with a wrinkled brow."
+    },
+    {
+     "t": "train of thought",
+     "uz": "fikrlar oqimi",
+     "ex": "Out of this train of thought the traveller asked a question."
+    },
+    {
+     "t": "abrupt",
+     "uz": "kutilmagan, keskin",
+     "ex": "He was troubled by the abrupt question."
+    },
+    {
+     "t": "uninitiated",
+     "uz": "ishdan bexabar, sirdan voqif bo'lmagan",
+     "ex": "An uninitiated person notices no difference."
+    },
+    {
+     "t": "spared no effort",
+     "uz": "mehnatini ayamadi",
+     "ex": "We simply spared no effort."
+    },
+    {
+     "t": "inscription",
+     "uz": "yozuv, bitik",
+     "ex": "Anyone can see how the inscription forms in the body."
+    },
+    {
+     "t": "squirts",
+     "uz": "purkaydi, sachratadi",
+     "ex": "The short one squirts out water."
+    },
+    {
+     "t": "clod of earth",
+     "uz": "kesak",
+     "ex": "He threw a clod of earth at the soldier."
+    },
+    {
+     "t": "writhed",
+     "uz": "to'lg'andi, buralib-buralib qiynaldi",
+     "ex": "He writhed and rattled his chains."
+    },
+    {
+     "t": "distracted",
+     "uz": "chalg'igan",
+     "ex": "The traveller was being distracted by the condemned man."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "Why was the Harrow made of glass?",
+     "o": [
+      "It was the cheapest material",
+      "So that everyone could watch the writing",
+      "To make it lighter",
+      "So that it could be cleaned easily"
+     ],
+     "a": 1,
+     "why_uz": "Hukm ijrosini har kim ko'ra olsin deb Borona shishadan yasalgan."
+    },
+    {
+     "q": "What does the officer call the apparatus's only fault?",
+     "o": [
+      "It is slow",
+      "It is too loud",
+      "It is too expensive",
+      "It gets very dirty"
+     ],
+     "a": 3,
+     "why_uz": "U boshqa kamchilik ko'rmaydi: faqat apparat juda kir bo'lib ketadi, deydi."
+    },
+    {
+     "q": "What shocks the traveller near the Harrow?",
+     "o": [
+      "The condemned man has come to look at it too",
+      "The glass is broken",
+      "The soldier has run away",
+      "The needles are moving"
+     ],
+     "a": 0,
+     "why_uz": "Mahkum o'zini nima kutayotganini bilmay, ular qatorida Boronani qiziqib ko'radi."
+    }
+   ],
+   "recap_uz": "Ofitser shisha Borona qanday ishlashini, uzun va qisqa ninalar vazifasini ko'rsatadi. Sayyoh sud tartibidan norozi, lekin yangi komendantdan umid qiladi. Mahkum ham bolalarcha qiziqish bilan apparatga engashadi va buning uchun yerga yiqitiladi.",
+   "note_uz": "Dahshat shundaki, ofitser hammasini texnik mutaxassis tilida, zavq bilan gapiradi: «arrangements», «channels», «outlet pipe». Azob haqida esa bir og'iz ham gapirmaydi."
+  },
+  {
+   "part": null,
+   "title": "Twelve Hours",
+   "title_uz": "O'n ikki soat",
+   "paras": [
+    {
+     "en": "“Now I know everything,” said the traveller, when the officer came back to him. “Except the most important thing,” said the officer, gripped the traveller by the arm and pointed upwards. “Up there in the Draughtsman is the system of cogs that determines the movement of the Harrow, and this system is set according to the drawing that the sentence calls for. I still use the former commandant's drawings. Here they are” — he drew some sheets out of the leather case — “but unfortunately I can't put them into your hands; they are the most precious thing I have. Sit down, I will show them to you from this distance, then you will be able to see everything well.”",
+     "uz": "«Endi men hammasini bilaman», — dedi sayyoh, ofitser yana uning yoniga qaytib kelganda. «Eng muhimidan tashqari, — dedi ofitser va sayyohning bilagidan ushlab, yuqorini ko'rsatdi. — Ana u yerda, Chizuvchida, Borona harakatini belgilaydigan tishli g'ildiraklar tizimi bor, bu tizim esa hukm talab qilgan chizmaga qarab sozlanadi. Men haligacha avvalgi komendantning chizmalaridan foydalanaman. Mana ular, — u charm jilddan bir necha varaq chiqardi, — lekin afsuski, qo'lingizga berolmayman; ular mendagi eng qimmatli narsa. O'tiring, men ularni sizga shu masofadan ko'rsataman, shunda hammasini yaxshi ko'ra olasiz»."
+    },
+    {
+     "en": "He showed the first sheet. The traveller would have liked to say something appreciative, but he saw only lines like a labyrinth, crossing one another again and again, which covered the paper so closely that it was only with difficulty that one could make out the white spaces between them. “Read it,” said the officer. “I can't,” said the traveller. “But it's quite clear,” said the officer. “It is very skilfully done,” said the traveller evasively, “but I can't decipher it.”",
+     "uz": "U birinchi varaqni ko'rsatdi. Sayyoh biror iliq gap aytishni istardi, lekin u faqat labirintga o'xshash, bir-birini qayta-qayta kesib o'tgan chiziqlarni ko'rdi; ular qog'ozni shunchalik zich qoplagan ediki, oradagi oq joylarni zo'rg'a ajratish mumkin edi. «O'qing», — dedi ofitser. «O'qiy olmayman», — dedi sayyoh. «Axir aniq-ku», — dedi ofitser. «Juda mahorat bilan ishlangan, — dedi sayyoh javobdan qochib, — lekin men buni ajrata olmayapman»."
+    },
+    {
+     "en": "“Yes,” said the officer, laughed and put the case away again, “it is no copybook writing for schoolchildren. One has to read in it for a long time. You too would certainly make it out in the end. Naturally it must not be a simple script; after all, it is not supposed to kill at once, but on average only within a period of twelve hours; the turning point is calculated for the sixth hour. So the actual writing has to be surrounded by many, many flourishes; the real text runs round the body only in a narrow belt; the rest of the body is meant for ornaments. Can you now appreciate the work of the Harrow and of the whole apparatus? Just look!”",
+     "uz": "«Ha, — dedi ofitser kulib va jildni yana cho'ntagiga solib, — bu maktab bolalari uchun husnixat emas. Uni uzoq o'qish kerak. Siz ham oxir-oqibat, albatta, tushunib olardingiz. Tabiiyki, bu oddiy yozuv bo'lmasligi kerak; axir u darhol emas, balki o'rtacha faqat o'n ikki soat ichida o'ldirishi lozim; burilish nuqtasi oltinchi soatga mo'ljallangan. Shuning uchun asl yozuvni juda-juda ko'p jimjimalar o'rab turishi shart; haqiqiy yozuv tanani faqat ingichka bir belbog' bo'lib aylanib o'tadi; tananing qolgan qismi bezaklar uchun. Endi Boronaning va butun apparatning ishini qadrlay olasizmi? Bir qarang!»"
+    },
+    {
+     "en": "He leapt onto the ladder, turned a wheel, called down, “Careful, step to one side!”, and everything started moving. If the wheel had not screeched, it would have been magnificent. As if the officer were surprised by this troublesome wheel, he threatened it with his fist, then spread his arms towards the traveller in apology, and hurriedly climbed down to watch the working of the apparatus from below. Something was still not right, something that only he noticed; he climbed up again, reached with both hands into the inside of the Draughtsman, then, to get down faster, slid down one of the rods instead of using the ladder and, to make himself understood in the noise, shouted with the utmost strain into the traveller's ear:",
+     "uz": "U sakrab narvonga chiqdi, bir g'ildirakni burab, pastga qichqirdi: «Ehtiyot bo'ling, chetga turing!» — va hammasi harakatga keldi. G'ildirak g'ijirlamaganda, ajoyib bo'lardi. Ofitser go'yo bu xalaqit beruvchi g'ildirakdan hayron qolgandek, unga musht o'qtaldi, so'ng uzr so'rab, sayyohga qarab qo'llarini yozdi-da, apparatning ishlashini pastdan kuzatish uchun shosha-pisha tushdi. Hali ham nimadir joyida emas, buni faqat u payqardi; u yana yuqoriga chiqdi, ikki qo'lini Chizuvchining ichiga tiqdi, so'ng tezroq tushish uchun narvon o'rniga ustunlardan birida sirg'alib tushdi va shovqinda gapini uqtirish uchun bor ovozi bilan sayyohning qulog'iga baqirdi:"
+    },
+    {
+     "en": "“Do you grasp the process? The Harrow begins to write; when it has finished the first draft of the writing on the man's back, the layer of cotton wool rolls and slowly turns the body onto its side, to offer the Harrow fresh space. Meanwhile the places written raw lie down on the cotton wool, which, because of its special preparation, stops the bleeding at once and makes them ready for the writing to be deepened anew. Then, as the body is turned further, the spikes here at the edge of the Harrow tear the cotton wool from the wounds and fling it into the pit, and the Harrow has work to do again. In this way it writes deeper and deeper for the full twelve hours.",
+     "uz": "«Jarayonni tushunyapsizmi? Borona yoza boshlaydi; odamning orqasida yozuvning birinchi qoralamasini tugatgach, paxta qatlami aylanib, Boronaga yangi joy ochish uchun tanani sekin yonboshga ag'daradi. Shu orada yozuvdan yara bo'lgan joylar paxtaga tegib yotadi, u esa maxsus tayyorlangani tufayli qonni darhol to'xtatadi va yozuvni yana chuqurlashtirishga hozirlaydi. Keyin tana yana ag'darilayotganda, Boronaning chetidagi mana bu tishlar paxtani yaralardan yulib olib, chuqurga uloqtiradi va Boronaga yana ish topiladi. Shu tariqa u o'n ikki soat davomida tobora chuqurroq yozaveradi."
+    },
+    {
+     "en": "“For the first six hours the condemned man lives almost as before; he only suffers pain. After two hours the felt is removed, for the man no longer has the strength to scream. Into this electrically heated bowl at the head end, warm rice porridge is put, from which the man, if he feels like it, can take whatever he can catch with his tongue. Not one of them misses the opportunity. I know of none, and my experience is great. Only around the sixth hour does he lose his pleasure in eating. I usually kneel down here then and observe this phenomenon.",
+     "uz": "«Dastlabki olti soatda mahkum deyarli avvalgidek yashaydi, faqat og'riqdan azob chekadi. Ikki soatdan keyin kigiz olib tashlanadi, chunki odamning baqirishga kuchi qolmaydi. Bosh tomondagi mana shu elektr bilan isitiladigan kosachaga iliq guruch bo'tqasi solinadi, odam xohlasa, undan tili bilan ilib olganicha yeyishi mumkin. Hech kim bu imkoniyatni qo'ldan chiqarmaydi. Men unaqasini bilmayman, tajribam esa katta. Faqat oltinchi soatga borib u ovqatdan lazzatlanishni yo'qotadi. Men shunda odatda shu yerga tiz cho'kib, bu hodisani kuzataman."
+    },
+    {
+     "en": "“The man rarely swallows the last mouthful; he only turns it round in his mouth and spits it into the pit. I have to duck then, or it flies in my face. But how quiet the man becomes around the sixth hour! Understanding dawns even on the dullest. It begins around the eyes. From there it spreads. A sight that could tempt one to lie down under the Harrow too. Nothing further happens, after all; the man simply begins to decipher the writing; he purses his lips as if he were listening.",
+     "uz": "«Odam oxirgi luqmani kamdan-kam yutadi, uni faqat og'zida aylantirib, chuqurga tupurib yuboradi. O'shanda men engashishim kerak, bo'lmasa yuzimga sachraydi. Lekin oltinchi soatga kelib odam qanchalik jim bo'lib qoladi! Eng to'mtoq odamda ham idrok uyg'onadi. Bu ko'zlar atrofida boshlanadi. O'sha yerdan yoyiladi. Bu shunday manzaraki, kishini o'zi ham Borona ostiga yotib olishga qiziqtirib qo'yishi mumkin. Axir boshqa hech narsa ro'y bermaydi, odam shunchaki yozuvni ajrata boshlaydi, xuddi quloq solayotgandek lablarini cho'chchaytiradi."
+    },
+    {
+     "en": "“You have seen that it is not easy to decipher the writing with one's eyes; but our man deciphers it with his wounds. It is a great deal of work, to be sure; he needs six hours to complete it. But then the Harrow runs him right through and throws him into the pit, where he smacks down onto the bloody water and the cotton wool. Then the judgement is at an end, and we, the soldier and I, shovel him under.”",
+     "uz": "«Ko'rdingiz, yozuvni ko'z bilan ajratish oson emas; bizning odam esa uni yaralari bilan ajratadi. To'g'ri, bu katta mehnat; uni tugatish uchun unga olti soat kerak bo'ladi. Keyin esa Borona uni butunlay teshib o'tadi va chuqurga uloqtiradi, u qon aralash suv bilan paxta ustiga shaloplab tushadi. Shu bilan sud tugaydi va biz, men bilan askar, uni ko'mib tashlaymiz»."
+    }
+   ],
+   "gloss": [
+    {
+     "t": "labyrinth",
+     "uz": "labirint, chalkash yo'llar",
+     "ex": "He saw only lines like a labyrinth."
+    },
+    {
+     "t": "evasively",
+     "uz": "javobdan qochib",
+     "ex": "“It is very skilfully done,” he said evasively."
+    },
+    {
+     "t": "decipher",
+     "uz": "(qiyin yozuvni) ajratib o'qimoq",
+     "ex": "“I can't decipher it,” said the traveller."
+    },
+    {
+     "t": "copybook writing",
+     "uz": "husnixat (daftardagi namunaviy yozuv)",
+     "ex": "It is no copybook writing for schoolchildren."
+    },
+    {
+     "t": "turning point",
+     "uz": "burilish nuqtasi",
+     "ex": "The turning point is calculated for the sixth hour."
+    },
+    {
+     "t": "flourishes",
+     "uz": "jimjimador bezak chiziqlar",
+     "ex": "The writing is surrounded by many flourishes."
+    },
+    {
+     "t": "magnificent",
+     "uz": "muhtasham, ajoyib",
+     "ex": "Without the screeching it would have been magnificent."
+    },
+    {
+     "t": "with the utmost strain",
+     "uz": "bor kuchi bilan",
+     "ex": "He shouted with the utmost strain into his ear."
+    },
+    {
+     "t": "phenomenon",
+     "uz": "hodisa",
+     "ex": "I kneel down and observe this phenomenon."
+    },
+    {
+     "t": "purses his lips",
+     "uz": "lablarini cho'chchaytiradi",
+     "ex": "He purses his lips as if he were listening."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "What does the traveller see on the sheet?",
+     "o": [
+      "A clear short sentence",
+      "A portrait of the commandant",
+      "A plan of the colony",
+      "A maze of crossing lines"
+     ],
+     "a": 3,
+     "why_uz": "U labirintga o'xshash chiziqlardan boshqa hech narsani ajrata olmaydi."
+    },
+    {
+     "q": "Why is the script full of ornaments?",
+     "o": [
+      "So that it does not kill at once",
+      "Because the officer likes art",
+      "To hide the mistakes",
+      "Because the paper was too big"
+     ],
+     "a": 0,
+     "why_uz": "Bezaklar qatlni o'n ikki soatga cho'zish uchun kerak."
+    },
+    {
+     "q": "What, in the officer's view, happens around the sixth hour?",
+     "o": [
+      "The man falls asleep",
+      "The man begins to understand his sentence",
+      "The machine is cleaned",
+      "The man asks for food"
+     ],
+     "a": 1,
+     "why_uz": "Ofitserning ishonchicha, oltinchi soatda odam yozuvni yaralari bilan o'qib, tushuna boshlaydi."
+    }
+   ],
+   "recap_uz": "Ofitser avvalgi komendantning chizmalarini ko'rsatadi, lekin sayyoh ularda hech narsani o'qiy olmaydi. Keyin u o'n ikki soatlik qatl qanday o'tishini, ayniqsa oltinchi soatdagi «idrok» lahzasini hayajon bilan tasvirlaydi.",
+   "note_uz": "«Understanding dawns» — «idrok uyg'onadi»: dawn — tong, tong otmoq. Ofitser bu lahzani muqaddas narsadek ko'radi. Hikoya oxirida bu va'da rostmi-yo'qmi, ma'lum bo'ladi, shuning uchun oltinchi soat haqidagi gaplarni eslab qoling."
+  },
+  {
+   "part": null,
+   "title": "The Broken Strap",
+   "title_uz": "Uzilgan tasma",
+   "paras": [
+    {
+     "en": "The traveller had inclined his ear to the officer and, with his hands in his coat pockets, was watching the machine at work. The condemned man was watching it too, but without understanding. He was stooping a little and following the swaying needles when the soldier, at a sign from the officer, cut through his shirt and trousers from behind with a knife, so that they fell off the condemned man; he tried to grab at the falling things to cover his nakedness, but the soldier lifted him into the air and shook the last rags off him.",
+     "uz": "Sayyoh qulog'ini ofitserga tutgancha, qo'llari kostyumining cho'ntagida, mashinaning ishlashini kuzatib turardi. Mahkum ham uni tomosha qilar, lekin hech narsani tushunmasdi. U biroz engashib, chayqalayotgan ninalarni kuzatib turganda, askar ofitserning ishorasi bilan uning ko'ylagi va shimini orqasidan pichoq bilan kesib yubordi, ular mahkumning ustidan tushib ketdi; u yalang'ochligini yopish uchun tushayotgan kiyimini ushlab qolmoqchi bo'ldi, lekin askar uni ko'tarib, ustidagi so'nggi lattalarni ham silkitib tushirdi."
+    },
+    {
+     "en": "The officer stopped the machine, and in the silence that now fell the condemned man was laid under the Harrow. The chains were undone, and the straps were fastened in their place; for the first moment this seemed to mean almost a relief to the condemned man. And now the Harrow sank a little lower still, for he was a thin man. When the points touched him, a shudder ran over his skin; while the soldier was busy with his right hand, he stretched out his left without knowing where to; but it was the direction in which the traveller stood.",
+     "uz": "Ofitser mashinani to'xtatdi va endi cho'kkan jimjitlikda mahkum Borona ostiga yotqizildi. Zanjirlar yechilib, o'rniga tasmalar bog'landi; dastlabki lahzada bu mahkumga deyarli yengillikdek tuyuldi. So'ng Borona yana biroz pastga tushdi, chunki bu odam ozg'in edi. Uchlari tanasiga tekkanda, terisidan titroq yugurib o'tdi; askar uning o'ng qo'li bilan ovora bo'lib turganda, u chap qo'lini qayerga ekanini o'zi ham bilmay cho'zdi; biroq bu sayyoh turgan tomon edi."
+    },
+    {
+     "en": "The officer kept looking at the traveller from the side, as if he were trying to read from his face the impression that the execution, which he had now explained to him at least superficially, was making on him. The strap meant for the wrist tore; probably the soldier had pulled it too tight. The officer was needed to help; the soldier showed him the piece of strap that had torn off. The officer did go over to him and said, with his face turned to the traveller, “The machine is very complex; now and then something is bound to tear or break; but one must not let that mislead one in one's overall judgement.",
+     "uz": "Ofitser sayyohga yonidan tinmay qarab turar, go'yo hech bo'lmasa yuzaki tushuntirib bergan qatli unda qanday taassurot qoldirayotganini yuzidan o'qib olishga urinardi. Bilak uchun mo'ljallangan tasma uzilib ketdi; ehtimol, askar uni juda qattiq tortib yuborgandi. Ofitserning yordami kerak edi, askar unga uzilgan tasma bo'lagini ko'rsatdi. Ofitser uning oldiga o'tdi-yu, yuzini sayyohga qaratib dedi: «Mashina juda murakkab, onda-sonda biror narsa uzilishi yoki sinishi tabiiy; lekin bu umumiy xulosangizni chalg'itmasligi kerak."
+    },
+    {
+     "en": "“For the strap, by the way, a replacement is found at once; I shall use a chain; the delicacy of the vibration for the right arm will certainly suffer from that.” And while he was putting on the chains he added, “The means for maintaining the machine are now very limited. Under the former commandant there was a fund, freely open to me, that was meant for this purpose alone. There was a storehouse here in which every possible spare part was kept.",
+     "uz": "«Aytgancha, tasmaning o'rniga darhol narsa topiladi; men zanjir ishlataman; to'g'ri, bundan o'ng qo'l uchun tebranishning nozikligiga putur yetadi». Zanjirlarni solayotib, yana qo'shib qo'ydi: «Mashinani saqlash uchun mablag' hozir juda cheklangan. Avvalgi komendant davrida faqat shu maqsadga atalgan, menga erkin ochiq jamg'arma bo'lardi. Bu yerda barcha ehtiyot qismlar saqlanadigan ombor bor edi."
+    },
+    {
+     "en": "“I confess I was almost wasteful with them, I mean in the past, not now, as the new commandant claims, for whom everything serves only as a pretext for fighting the old arrangements. Now he has the machine fund under his own management, and if I send for a new strap, the torn one is demanded as evidence, the new one comes only after ten days, and then it is of poorer quality and not worth much. But how I am supposed to run the machine without a strap in the meantime, that is nobody's concern.”",
+     "uz": "«Tan olaman, ular bilan deyarli isrofgarchilik qilardim — ilgari, demoqchiman, hozir emas; yangi komendant shunday deb da'vo qiladi, unga hamma narsa eski tartiblarga qarshi kurashish uchun faqat bahona. Endi mashina jamg'armasini u o'z qo'liga olgan; yangi tasma so'rab odam yuborsam, dalil sifatida uzilganini talab qilishadi, yangisi faqat o'n kundan keyin keladi, u ham past navli, uncha ishga yaramaydigan bo'ladi. Shu orada mashinani tasmasiz qanday ishlatishim kerakligi esa hech kimning tashvishi emas»."
+    },
+    {
+     "en": "The traveller reflected: it is always a delicate matter to interfere decisively in other people's affairs. He was neither a citizen of the penal colony nor a citizen of the state to which it belonged. If he wanted to condemn this execution, or even to prevent it, people could say to him: You are a foreigner, be quiet. To that he could have given no reply, but could only have added that in this case he did not understand himself, for he was travelling only with the intention of seeing, and by no means of changing other people's systems of justice.",
+     "uz": "Sayyoh o'ylab qoldi: begona ishlarga qat'iy aralashish har doim nozik masala. U na jazo koloniyasining, na bu koloniya qarashli bo'lgan davlatning fuqarosi edi. Agar u bu qatlni qoralamoqchi yoki hatto uning oldini olmoqchi bo'lsa, unga: sen begonasan, jim tur, — deyishlari mumkin edi. Bunga u hech qanday javob topa olmas, faqat shuni qo'sha olardi: bu holda o'zi ham o'zini tushunmaydi, axir u faqat ko'rish niyatida sayohat qilyapti, o'zgalarning sud tartibini o'zgartirish uchun emas."
+    },
+    {
+     "en": "But here, it must be said, things were very tempting. The injustice of the procedure and the inhumanity of the execution were beyond doubt. No one could suppose any self-interest on the traveller's part, for the condemned man was a stranger to him, not a fellow countryman, and not at all a person who invited pity. The traveller himself had letters of recommendation from high offices and had been received here with great politeness, and the fact that he had been invited to this execution even seemed to suggest that his opinion of this court was wanted. And this was all the more probable since the commandant, as he had now heard more than plainly, was no supporter of this procedure and behaved almost with hostility towards the officer.",
+     "uz": "Lekin bu yerda, aytish kerakki, vaziyat juda vasvasaga soluvchi edi. Tartibning adolatsizligi va qatlning g'ayriinsoniyligi shubhasiz edi. Sayyohda biror shaxsiy manfaat bor deb hech kim o'ylay olmasdi, chunki mahkum unga begona, yurtdoshi emas va rahm uyg'otadigan odam ham emasdi. Sayyohning o'zida yuqori idoralarning tavsiyanomalari bor edi, uni bu yerda katta izzat bilan qabul qilishgandi, bu qatlga taklif etilgani esa hatto uning bu sud haqidagi fikrini bilmoqchi ekanlariga ishora qilayotgandek edi. Bu shu jihatdan ham ehtimolga yaqin ediki, komendant, sayyoh hozir ochiq-oydin eshitganidek, bu tartib tarafdori emas va ofitserga deyarli dushmanlarcha munosabatda edi."
+    },
+    {
+     "en": "Then the traveller heard a cry of rage from the officer. He had just pushed the stump of felt into the condemned man's mouth, not without trouble, when the condemned man, in an irresistible fit of nausea, closed his eyes and vomited. The officer hurriedly pulled him up from the stump and tried to turn his head towards the pit; but it was too late, the filth was already running down the machine. “It's all the commandant's fault!” shouted the officer, and beside himself he shook the brass rods in front of him. “My machine is being fouled like a stable.” With trembling hands he showed the traveller what had happened.",
+     "uz": "Shu payt sayyoh ofitserning g'azabli qichqirig'ini eshitdi. U endigina, qiynalib bo'lsa ham, kigiz bo'lagini mahkumning og'ziga tiqqan ediki, mahkum tiyib bo'lmas ko'ngil aynishidan ko'zlarini yumib, qayt qilib yubordi. Ofitser uni shosha-pisha kigizdan tortib turg'izib, boshini chuqur tomonga burmoqchi bo'ldi; lekin kech edi, iflos narsa allaqachon mashinadan oqib tushayotgandi. «Hammasi komendantning aybi! — deb qichqirdi ofitser va jahl ustida o'zini yo'qotib, oldidagi mis ustunlarni silkitdi. — Mashinamni molxonadek bulg'ashyapti!» U qaltiroq qo'llari bilan sayyohga nima bo'lganini ko'rsatdi."
+    },
+    {
+     "en": "“Haven't I tried for hours to make the commandant understand that for one day before the execution no more food is to be given out? But the new mild line is of a different opinion. The commandant's ladies stuff the man's throat full of sweet things before he is led away. All his life he has fed on stinking fish, and now he has to eat sweets! Well, that might be possible, I would raise no objection, but why don't they get a new felt, as I have been requesting for the last three months? How can anyone take this felt into his mouth without disgust, when more than a hundred men have sucked and bitten on it as they died?”",
+     "uz": "«Qatldan bir kun oldin ovqat berilmasin deb komendantga soatlab uqtirishga urinmadimmi? Lekin yangi yumshoq yo'nalishning fikri boshqa. Komendantning xonimlari odamni olib ketishlaridan oldin uning tomog'ini shirinliklar bilan to'ldirib tashlashadi. U butun umr sassiq baliq yeb kun ko'rgan, endi shirinlik yeyishi kerak emish! Xayr, bu ham mumkindir, men qarshilik qilmasdim, lekin nega yangi kigiz olib berishmaydi, axir uch oydan beri so'rayman-ku? Yuzdan ortiq odam jon berayotib so'rgan va tishlagan bu kigizni qanday qilib jirkanmay og'izga olish mumkin?»"
+    }
+   ],
+   "gloss": [
+    {
+     "t": "nakedness",
+     "uz": "yalang'ochlik",
+     "ex": "He tried to cover his nakedness."
+    },
+    {
+     "t": "shudder",
+     "uz": "titroq, seskanish",
+     "ex": "A shudder ran over his skin."
+    },
+    {
+     "t": "superficially",
+     "uz": "yuzaki, ustki",
+     "ex": "He had explained the execution at least superficially."
+    },
+    {
+     "t": "vibration",
+     "uz": "tebranish",
+     "ex": "The delicacy of the vibration will suffer."
+    },
+    {
+     "t": "pretext",
+     "uz": "bahona",
+     "ex": "Everything serves only as a pretext."
+    },
+    {
+     "t": "interfere",
+     "uz": "aralashmoq",
+     "ex": "It is always a delicate matter to interfere in other people's affairs."
+    },
+    {
+     "t": "inhumanity",
+     "uz": "g'ayriinsoniylik, shafqatsizlik",
+     "ex": "The inhumanity of the execution was beyond doubt."
+    },
+    {
+     "t": "self-interest",
+     "uz": "shaxsiy manfaat",
+     "ex": "No one could suppose any self-interest on his part."
+    },
+    {
+     "t": "nausea",
+     "uz": "ko'ngil aynishi",
+     "ex": "He vomited in an irresistible fit of nausea."
+    },
+    {
+     "t": "beside himself",
+     "uz": "o'zini yo'qotgan (jahldan)",
+     "ex": "Beside himself, he shook the brass rods."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "Why does the traveller hesitate to interfere?",
+     "o": [
+      "He is afraid of the machine",
+      "He is a foreigner who came only to see",
+      "He agrees with the officer",
+      "He does not understand French"
+     ],
+     "a": 1,
+     "why_uz": "U koloniyaning ham, davlatning ham fuqarosi emas: «sen begonasan, jim tur» deyishlari mumkin."
+    },
+    {
+     "q": "What does the officer complain about most in this chapter?",
+     "o": [
+      "The heat",
+      "The traveller's silence",
+      "The new commandant's neglect of the machine",
+      "The soldier's laziness"
+     ],
+     "a": 2,
+     "why_uz": "U pul, tasma va kigiz berilmayotganini, hammasiga yangi komendant aybdor ekanini aytadi."
+    },
+    {
+     "q": "What did the commandant's ladies do?",
+     "o": [
+      "They gave the condemned man sweets",
+      "They cleaned the machine",
+      "They came to the execution",
+      "They sent a new strap"
+     ],
+     "a": 0,
+     "why_uz": "Ular mahkumga shirinlik yedirishgan, natijada u apparatda qayt qilib yuborgan."
+    }
+   ],
+   "recap_uz": "Mahkum Borona ostiga yotqiziladi, lekin tasma uziladi, keyin u qayt qilib, mashinani bulg'aydi. Ofitser hammasiga yangi komendantni ayblaydi. Sayyoh esa begona yurtda aralashish-aralashmaslikni o'ylab qoladi, garchi adolatsizlik unga ayon bo'lsa ham.",
+   "note_uz": "«Beside himself» — jahl yoki hayajondan o'zini yo'qotgan holat. Bu bobda ofitserning gaplaridagi teskarilikka e'tibor bering: u odamning azobidan emas, mashinaning kir bo'lganidan qayg'uradi."
+  },
+  {
+   "part": null,
+   "title": "In the Old Commandant's Day",
+   "title_uz": "Eski komendant zamonida",
+   "paras": [
+    {
+     "en": "The condemned man had laid his head down and looked peaceful; the soldier was busy cleaning the machine with the condemned man's shirt. The officer went up to the traveller, who, with some kind of foreboding, took a step back; but the officer seized him by the hand and drew him aside. “I want to speak a few words with you in confidence,” he said; “I may, mayn't I?” “Certainly,” said the traveller, and listened with lowered eyes.",
+     "uz": "Mahkum boshini qo'yib, osoyishta ko'rinardi; askar mahkumning ko'ylagi bilan mashinani tozalash bilan band edi. Ofitser sayyohga yaqinlashdi, u esa qandaydir ko'ngli sezib, bir qadam orqaga chekindi; lekin ofitser qo'lidan ushlab, uni chetga tortdi. «Siz bilan ishonch asosida bir-ikki og'iz gaplashmoqchiman, — dedi u, — mumkinmi?» «Albatta», — dedi sayyoh va ko'zlarini yerga qadab tinglay boshladi."
+    },
+    {
+     "en": "“This procedure and this execution, which you now have the opportunity to admire, no longer have any open supporter in our colony at present. I am their only champion, and at the same time the only champion of the old commandant's legacy. I can no longer think of developing the procedure any further; I use up all my strength just to preserve what there is. When the old commandant was alive, the colony was full of his supporters; I have something of the old commandant's power to convince, but I lack his authority completely; as a result, the supporters have crept into hiding; there are still many, but not one of them admits it.",
+     "uz": "«Hozir qoyil qolish imkoniga ega bo'lib turganingiz bu tartib va bu qatlning ayni paytda koloniyamizda ochiq tarafdori qolmagan. Men ularning yagona himoyachisiman, ayni paytda eski komendant merosining ham yagona himoyachisiman. Tartibni yanada rivojlantirish haqida endi o'ylay olmayman ham, bor kuchimni borini saqlab qolishga sarflayman. Eski komendant tirikligida koloniya uning tarafdorlariga to'la edi; eski komendantning ishontirish kuchi menda qisman bor, lekin hokimiyati mutlaqo yo'q; shu sababli tarafdorlar in-iniga kirib ketishgan, ular hali ko'p, ammo birortasi buni tan olmaydi."
+    },
+    {
+     "en": "“If you go into the teahouse today, that is, on an execution day, and keep your ears open, you will perhaps hear only ambiguous remarks. Those are all supporters, but under the present commandant, and with his present views, they are quite useless to me. And now I ask you: because of this commandant and his women, who influence him, is such a life's work” — he pointed to the machine — “to perish? Can one allow that? Even if one is only a foreigner spending a few days on our island? But there is no time to lose; something is being prepared against my authority as a judge; consultations are already taking place in the commandant's office, to which I am not invited; even your visit today seems to me significant for the whole situation; they are cowards and send you ahead, a foreigner.",
+     "uz": "«Agar bugun, ya'ni qatl kunida, choyxonaga kirib, quloq solib ko'rsangiz, ehtimol, faqat ikki ma'noli gaplarni eshitarsiz. Ularning bari tarafdorlar, lekin hozirgi komendant davrida, uning hozirgi qarashlari bilan ular menga mutlaqo foydasiz. Endi sizdan so'rayman: shu komendant va unga ta'sir o'tkazayotgan ayollari deb shunday umr mehnati, — u mashinani ko'rsatdi, — yo'q bo'lib ketishi kerakmi? Bunga yo'l qo'yish mumkinmi? Hatto orolimizga bir necha kunga kelgan begona bo'lsangiz ham? Lekin yo'qotadigan vaqt yo'q, mening sudyalik huquqimga qarshi nimadir tayyorlanyapti; komendaturada allaqachon maslahatlar o'tkazilyapti, meni unga chaqirishmaydi; hatto bugungi tashrifingiz ham menga butun vaziyatni ko'rsatib turgandek tuyulyapti; ular qo'rqoq, shuning uchun oldinga sizni, begona odamni yuborishadi."
+    },
+    {
+     "en": "“How different the execution was in earlier times! A whole day before the execution the entire valley was already packed with people; they all came just to watch; early in the morning the commandant appeared with his ladies; fanfares woke the whole camp; I reported that everything was ready; the company — no high official was allowed to be missing — arranged itself around the machine; this heap of cane chairs is a miserable remnant of those days. The machine gleamed, freshly polished; for almost every execution I took new spare parts.",
+     "uz": "«Ilgari qatl qanchalik boshqacha edi! Qatldan bir kun oldinoq butun vodiy odam bilan to'lib ketardi; hamma faqat tomosha qilgani kelardi; erta tongda komendant o'z xonimlari bilan paydo bo'lardi; karnaylar butun qarorgohni uyg'otardi; men hammasi tayyor deb axborot berardim; jamoa — birorta oliy amaldorning qolib ketishi mumkin emasdi — mashina atrofida joylashib olardi; mana bu qamish kursilar uyumi o'sha zamonning ayanchli qoldig'i. Mashina yangi artilgan holda yaltirab turardi, deyarli har qatlga yangi ehtiyot qismlar olardim."
+    },
+    {
+     "en": "“Before hundreds of eyes — all the spectators stood on tiptoe right up to the heights over there — the condemned man was laid under the Harrow by the commandant himself. What a common soldier may do today was in those days my work, the work of the president of the court, and it did me honour. And now the execution began! No false note disturbed the work of the machine. Many no longer watched at all but lay in the sand with their eyes closed; everyone knew: now justice is being done. In the silence one heard only the sighing of the condemned man, muffled by the felt.",
+     "uz": "«Yuzlab ko'zlar oldida — barcha tomoshabinlar anavi tepaliklargacha oyoq uchida turardi — mahkumni Borona ostiga komendantning o'zi yotqizardi. Bugun oddiy askar qilishi mumkin bo'lgan ish o'shanda meniki, sud raisiniki edi va menga sharaf keltirardi. Ana shunda qatl boshlanardi! Mashinaning ishini birorta noto'g'ri tovush buzmasdi. Ba'zilar endi umuman qaramas, ko'zlarini yumib qumda yotishardi; hamma bilardi: hozir adolat qaror topyapti. Jimjitlikda faqat mahkumning kigiz bo'g'ib qo'ygan xo'rsinishi eshitilardi."
+    },
+    {
+     "en": "“Today the machine no longer manages to press out of the condemned man any sigh stronger than the felt can still smother; but in those days the writing needles let drip a corrosive fluid that may no longer be used today. Well, and then came the sixth hour! It was impossible to grant everyone's request to be allowed to watch from close up. The commandant, in his wisdom, ordered that the children above all should be considered; I, of course, was always allowed to stand by, by virtue of my office; often I would be crouching there, with two small children in my arms, one on the right and one on the left.",
+     "uz": "«Bugun mashina mahkumdan kigiz bo'g'a oladigandan kuchliroq xo'rsinishni siqib chiqara olmaydi; o'sha paytlarda esa yozuvchi ninalardan kuydiruvchi suyuqlik tomib turardi, bugun uni ishlatish mumkin emas. Xo'sh, keyin oltinchi soat kelardi! Yaqindan ko'rishga ijozat so'raganlarning hammasining iltimosini qondirib bo'lmasdi. Komendant o'z donoligi bilan birinchi navbatda bolalarni hisobga olishni buyurgandi; men esa, albatta, vazifam yuzasidan doim yonida turishim mumkin edi; ko'pincha o'ng va chap qo'limda ikkita kichkina bolani quchoqlab, o'sha yerda cho'nqayib o'tirardim."
+    },
+    {
+     "en": "“How we all took in the look of transfiguration from the tortured face, how we held our cheeks in the glow of this justice, attained at last and already passing away! What times those were, my comrade!” The officer had evidently forgotten who was standing in front of him; he had embraced the traveller and laid his head on his shoulder. The traveller was greatly embarrassed; he looked impatiently past the officer.",
+     "uz": "«Azob chekkan yuzdagi nurli o'zgarish ifodasini hammamiz qanday qabul qilib olardik, nihoyat erishilgan va shu zahoti so'nayotgan bu adolatning shu'lasiga yuzlarimizni qanday tutardik! Qanday zamonlar edi, o'rtog'im!» Ofitser, aftidan, ro'parasida kim turganini unutib qo'ygandi; u sayyohni quchoqlab, boshini uning yelkasiga qo'ygan edi. Sayyoh juda xijolat bo'ldi, u ofitserning yonidan sabrsizlik bilan narigi tomonga qarardi."
+    },
+    {
+     "en": "The soldier had finished the cleaning and had now poured more rice porridge from a tin into the bowl. Hardly had the condemned man, who seemed to have recovered completely by now, noticed this when he began to snap at the porridge with his tongue. The soldier kept pushing him away, for the porridge was probably meant for a later time, but it was certainly improper, too, that the soldier reached in with his dirty hands and ate some of it in front of the greedy condemned man.",
+     "uz": "Askar tozalashni tugatib, endi bir bankadan kosachaga guruch bo'tqasini ham quyib qo'ygandi. Allaqachon butunlay o'ziga kelgandek ko'ringan mahkum buni payqashi bilan tilini cho'zib, bo'tqaga intila boshladi. Askar uni qayta-qayta itarib tashlardi, chunki bo'tqa, ehtimol, keyingi vaqtga mo'ljallangandi, lekin askarning o'zi ham kir qo'llarini solib, och ko'zini tikib turgan mahkumning oldida undan yeyishi har holda odobdan emasdi."
+    },
+    {
+     "en": "The officer quickly collected himself. “I didn't mean to move you, by any means,” he said; “I know it is impossible to make those times understandable today. Besides, the machine still works and has its effect by itself. It has its effect by itself even when it stands alone in this valley. And at the end the corpse still falls into the pit in that incomprehensibly gentle flight, even if hundreds no longer gather round the pit like flies, as they did then. In those days we had to put up a strong railing round the pit; it was torn down long ago.”",
+     "uz": "Ofitser tezda o'zini qo'lga oldi. «Men sizni ta'sirlantirmoqchi emasdim, — dedi u, — bilaman, o'sha zamonlarni bugun tushuntirib bo'lmaydi. Aytgandek, mashina hali ishlaydi va o'z-o'zicha ta'sir qiladi. Bu vodiyda yolg'iz o'zi tursa ham, ta'sir qilaveradi. Oxirida jasad ham o'sha aql bovar qilmas darajadagi mayin parvoz bilan hamon chuqurga tushadi, garchi endi o'sha paytdagidek yuzlab odam chuqur atrofiga pashshadek to'planmasa ham. O'shanda chuqur atrofiga mustahkam panjara o'rnatishga majbur bo'lgandik, uni allaqachon buzib tashlashgan»."
+    },
+    {
+     "en": "The traveller wanted to turn his face away from the officer and looked around aimlessly. The officer thought he was contemplating the desolation of the valley; he therefore seized his hands, turned round him so as to catch his eyes, and asked, “Do you notice the disgrace?” But the traveller was silent.",
+     "uz": "Sayyoh yuzini ofitserdan yashirmoqchi bo'lib, maqsadsiz atrofga qaradi. Ofitser uni vodiyning huvillab yotganini kuzatyapti deb o'yladi; shu sabab uning qo'llarini ushladi, nigohini tutish uchun atrofida aylanib o'tdi va so'radi: «Bu sharmandalikni payqayapsizmi?» Lekin sayyoh jim edi."
+    }
+   ],
+   "gloss": [
+    {
+     "t": "foreboding",
+     "uz": "yomon oldindan sezish, ko'ngil g'ashligi",
+     "ex": "With some kind of foreboding he took a step back."
+    },
+    {
+     "t": "in confidence",
+     "uz": "ishonch asosida, sir tutib",
+     "ex": "I want to speak with you in confidence."
+    },
+    {
+     "t": "legacy",
+     "uz": "meros",
+     "ex": "He is the only champion of the old commandant's legacy."
+    },
+    {
+     "t": "ambiguous",
+     "uz": "ikki ma'noli, noaniq",
+     "ex": "You will perhaps hear only ambiguous remarks."
+    },
+    {
+     "t": "remnant",
+     "uz": "qoldiq",
+     "ex": "These chairs are a miserable remnant of those days."
+    },
+    {
+     "t": "on tiptoe",
+     "uz": "oyoq uchida",
+     "ex": "All the spectators stood on tiptoe."
+    },
+    {
+     "t": "muffled",
+     "uz": "bo'g'iq, so'ndirilgan (tovush)",
+     "ex": "The sighing was muffled by the felt."
+    },
+    {
+     "t": "by virtue of",
+     "uz": "tufayli, asosida",
+     "ex": "I was allowed to stand by, by virtue of my office."
+    },
+    {
+     "t": "transfiguration",
+     "uz": "nurli o'zgarish, yuzning yorishib ketishi",
+     "ex": "We took in the look of transfiguration."
+    },
+    {
+     "t": "desolation",
+     "uz": "huvillagan bo'shliq, xaroblik",
+     "ex": "He was contemplating the desolation of the valley."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "How many open supporters does the old system still have?",
+     "o": [
+      "Hundreds",
+      "Only the officer",
+      "The whole teahouse",
+      "None at all, not even the officer"
+     ],
+     "a": 1,
+     "why_uz": "Ofitser o'zini yagona himoyachi deydi: boshqalar bor, lekin tan olishmaydi."
+    },
+    {
+     "q": "Who was given preference at the sixth hour in the old days?",
+     "o": [
+      "High officials",
+      "The ladies",
+      "Foreign guests",
+      "The children"
+     ],
+     "a": 3,
+     "why_uz": "Eski komendant yaqindan ko'rish uchun birinchi navbatda bolalarni qo'yishni buyurgan."
+    },
+    {
+     "q": "How does the traveller react to the officer's embrace?",
+     "o": [
+      "He is embarrassed and impatient",
+      "He begins to cry",
+      "He agrees warmly",
+      "He laughs at him"
+     ],
+     "a": 0,
+     "why_uz": "U xijolat bo'lib, ofitserning yonidan narigi tomonga qaraydi."
+    }
+   ],
+   "recap_uz": "Ofitser eski zamonni sog'inch bilan eslaydi: qatl bayram bo'lgan, vodiy odamga to'lgan, bolalar oldingi qatorda turgan. Endi u yolg'iz qolgan va sayyohdan yordam kutmoqda. Sayyoh esa jim.",
+   "note_uz": "Sog'inch bilan aytilgan gaplar o'quvchida teskari tuyg'u uyg'otadi — bu Kafka kinoyasi. «What times those were» — «Qanday zamonlar edi»: o'tmishni qo'msab aytiladigan ibora."
+  },
+  {
+   "part": null,
+   "title": "A Careless Word",
+   "title_uz": "Ehtiyotsiz bir so'z",
+   "paras": [
+    {
+     "en": "The officer let go of him for a little while; with his legs apart and his hands on his hips he stood still and looked at the ground. Then he smiled at the traveller encouragingly and said, “I was near you yesterday when the commandant invited you. I heard the invitation. I know the commandant. I understood at once what he was aiming at with the invitation. Although his power would be great enough to take steps against me, he does not yet dare to; but he does want to expose me to your judgement, the judgement of a respected foreigner.",
+     "uz": "Ofitser uni birozga o'z holiga qo'ydi; oyoqlarini kerib, qo'llarini beliga tirab, qimirlamay yerga qarab turdi. Keyin sayyohga dalda berib jilmaydi va dedi: «Kecha komendant sizni taklif qilganda men yaqiningizda edim. Taklifni eshitdim. Komendantni bilaman. Bu taklif bilan nimani ko'zlaganini darrov tushundim. Uning hokimiyati menga qarshi chora ko'rishga yetarli bo'lsa ham, hali bunga jur'at etmayapti, lekin meni sizning, hurmatli bir begonaning hukmiga ro'para qilmoqchi."
+    },
+    {
+     "en": "“His calculation is careful; this is your second day on the island, you did not know the old commandant and his range of ideas, you are caught up in European views, perhaps you are opposed on principle to the death penalty in general and to a mechanical method of execution like this in particular; moreover, you see how the execution takes place without public interest, sadly, on a machine that is already somewhat damaged — now, taking all this together (so the commandant thinks), would it not be very easily possible that you do not consider my procedure right?",
+     "uz": "«Uning hisob-kitobi puxta: siz orolda ikkinchi kun, eski komendantni va uning fikrlar olamini bilmagansiz, siz yevropacha qarashlar ta'siridasiz, balki o'lim jazosiga umuman, bunday mashina bilan qatl qilishga esa ayniqsa, prinsip jihatidan qarshidirsiz; buning ustiga, qatl jamoatchilik ishtirokisiz, g'amgin, allaqachon biroz shikastlangan mashinada o'tayotganini ko'rib turibsiz — endi bularning barini qo'shganda (komendant shunday deb o'ylaydi), mening tartibimni to'g'ri deb hisoblamasligingiz juda oson mumkin emasmi?"
+    },
+    {
+     "en": "“And if you do not consider it right, you will not keep silent about it (I am still speaking from the commandant's point of view), for you surely trust your convictions, which have been tested so many times. It is true that you have seen many peculiar customs of many peoples and have learned to respect them; you will therefore probably not speak out against the procedure with all your strength, as you might perhaps do in your own country. But the commandant has no need of that at all. A passing word, a merely careless word, is enough. It need not even match your conviction, so long as it only seems to meet his wishes.",
+     "uz": "«To'g'ri deb hisoblamasangiz, bu haqda jim ham turmaysiz (men hali ham komendant nuqtayi nazaridan gapiryapman), chunki ko'p marta sinovdan o'tgan e'tiqodingizga, albatta, ishonasiz. To'g'ri, siz ko'p xalqlarning ko'plab o'ziga xos odatlarini ko'rgansiz va ularni hurmat qilishni o'rgangansiz, shuning uchun ehtimol, bu tartibga qarshi bor kuchingiz bilan, balki o'z yurtingizda qilganingizdek, chiqmassiz. Lekin komendantga buning keragi ham yo'q. Yo'l-yo'lakay aytilgan, shunchaki ehtiyotsiz bir so'z kifoya. U e'tiqodingizga mos bo'lishi ham shart emas, faqat zohiran uning istagiga to'g'ri kelsa bas."
+    },
+    {
+     "en": "“That he will question you with all his cunning, of that I am certain. And his ladies will sit round in a circle and prick up their ears; you will say something like, ‘With us the court procedure is a different one,’ or ‘With us the accused is questioned before the sentence,’ or ‘With us the condemned man is told the sentence,’ or ‘With us there are other punishments besides the death penalty,’ or ‘With us there was torture only in the Middle Ages.’",
+     "uz": "«U sizni bor ayyorligi bilan so'roqqa tutishiga aminman. Xonimlari esa davra qurib o'tirib, quloqlarini ding qilishadi; siz masalan shunday deysiz: ‹Bizda sud tartibi boshqacha›, yoki ‹Bizda ayblanuvchi hukmdan oldin so'roq qilinadi›, yoki ‹Bizda mahkumga hukm aytiladi›, yoki ‹Bizda o'limdan boshqa jazolar ham bor›, yoki ‹Bizda qiynoqlar faqat O'rta asrlarda bo'lgan›."
+    },
+    {
+     "en": "“All these are remarks that are as correct as they seem self-evident to you, innocent remarks that do not touch my procedure. But how will the commandant take them? I can see him, the good commandant, how he at once pushes his chair aside and hurries onto the balcony; I can see his ladies, how they stream after him; I can hear his voice — the ladies call it a voice of thunder —",
+     "uz": "«Bularning hammasi to'g'ri va sizga o'z-o'zidan ravshan tuyuladigan gaplar, mening tartibimga tegmaydigan begunoh gaplar. Lekin komendant ularni qanday qabul qiladi? Ko'z oldimga keltiryapman: u, muhtaram komendant, darrov stulini chetga surib, balkonga shoshiladi; xonimlarini ko'ryapman — ortidan yopirilib borishadi; ovozini eshityapman — xonimlar uni momaqaldiroq ovoz deb atashadi —"
+    },
+    {
+     "en": "“well, and he says, ‘A great explorer from the West, appointed to examine court procedure in every country, has just said that our procedure, following the old custom, is an inhuman one. After this judgement from such a personality it is naturally no longer possible for me to tolerate this procedure. As from today, therefore, I order — and so on.’ You want to step in; you did not say what he is announcing; you did not call my procedure inhuman; on the contrary, in keeping with your deep insight, you consider it the most humane and the most worthy of human beings;",
+     "uz": "«xo'sh, va u shunday deydi: ‹Barcha mamlakatlardagi sud tartibini tekshirishga tayinlangan G'arbning buyuk tadqiqotchisi hozirgina eski odatga asoslangan tartibimiz g'ayriinsoniy ekanini aytdi. Shunday bir shaxsning bunday xulosasidan so'ng, tabiiyki, bu tartibga toqat qilishim endi mumkin emas. Shu bois bugundan boshlab buyuraman — va hokazo›. Siz aralashmoqchi bo'lasiz; u e'lon qilayotgan gapni aytmagansiz; tartibimni g'ayriinsoniy demagansiz; aksincha, chuqur idrokingizga muvofiq, uni eng insoniy va insonga eng munosib deb hisoblaysiz;"
+    },
+    {
+     "en": "“you admire this machinery too — but it is too late; you do not even get onto the balcony, which is already full of ladies; you want to make yourself noticed; you want to shout; but a lady's hand holds your mouth shut — and I and the old commandant's work are lost.” The traveller had to suppress a smile; so the task that he had thought so hard was as easy as that. He said evasively, “You overestimate my influence; the commandant has read my letter of recommendation; he knows that I am no expert in court procedures.",
+     "uz": "«bu mashinaga ham qoyil qolasiz — lekin kech bo'ladi; siz xonimlar bilan to'lib ketgan balkonga chiqa olmaysiz ham; o'zingizga e'tibor qaratmoqchi bo'lasiz; qichqirmoqchi bo'lasiz; lekin bir xonimning qo'li og'zingizni berkitib turadi — men ham, eski komendantning ishi ham halok bo'lamiz». Sayyoh tabassumini bosib qolishga majbur bo'ldi; u shunchalik og'ir deb o'ylagan vazifa shu qadar oson ekan-da. U javobdan qochib dedi: «Siz ta'sirimga ortiqcha baho beryapsiz; komendant tavsiyanomamni o'qigan, u sud tartiblarining bilimdoni emasligimni biladi."
+    },
+    {
+     "en": "“If I were to express an opinion, it would be the opinion of a private person, no more important than the opinion of anyone else you like, and in any case far less important than the opinion of the commandant, who, as I believe I know, has very extensive rights in this penal colony. If his opinion of this procedure is as definite as you think, then, I fear, the end of this procedure has indeed come, without any need for my modest assistance.”",
+     "uz": "«Agar fikr bildirsam, bu xususiy bir kishining fikri bo'lardi, istalgan boshqa odamning fikridan sira muhim emas, komendantning fikridan esa har holda ancha ahamiyatsiz; komendant bu jazo koloniyasida, bilishimcha, juda keng huquqlarga ega. Agar uning bu tartib haqidagi fikri siz o'ylaganchalik qat'iy bo'lsa, unda, qo'rqamanki, mening kamtarona yordamimga hojat qolmay, bu tartibning oxiri haqiqatan yetib kelibdi»."
+    },
+    {
+     "en": "Did the officer understand it now? No, he did not understand it yet. He shook his head vigorously, looked back briefly at the condemned man and the soldier, who gave a start and left the rice alone, went up very close to the traveller, looked not into his face but somewhere at his coat, and said more quietly than before, “You don't know the commandant; you stand in relation to him and to us all — forgive the expression — as someone harmless, so to speak; your influence, believe me, cannot be rated highly enough. I was overjoyed when I heard that you alone were to attend the execution.",
+     "uz": "Ofitser endi tushundimi? Yo'q, u hali ham tushunmadi. U boshini qattiq-qattiq chayqadi, mahkum bilan askarga bir zum qayrilib qaradi, ular cho'chib tushib, guruchdan qo'l tortishdi; keyin sayyohga juda yaqin keldi, yuziga emas, kostyumining qayeriga-dir qarab, avvalgidan pastroq ovozda dedi: «Siz komendantni bilmaysiz; siz unga va hammamizga nisbatan — bu iborani kechiring — qandaydir beozor odamsiz; ta'siringizni esa, ishoning, qancha yuqori baholasa ham oz. Qatlda yolg'iz siz bo'lishingizni eshitib, boshim ko'kka yetgandi."
+    },
+    {
+     "en": "“This order of the commandant's was meant to hit me, but now I am turning it to my own advantage. Undistracted by false whispers and contemptuous glances — which could not have been avoided if more people had attended the execution — you have listened to my explanations, seen the machine, and are now about to view the execution. Your judgement is surely already settled; should any small uncertainties remain, the sight of the execution will remove them. And now I put this request to you: help me with the commandant!”",
+     "uz": "«Komendantning bu buyrug'i menga zarba bo'lishi kerak edi, lekin endi men uni o'z foydamga burayapman. Yolg'on pichir-pichirlar va nafratli qarashlar bilan chalg'imay — qatlga ko'proq odam kelganda, ulardan qochib bo'lmasdi — siz tushuntirishlarimni tingladingiz, mashinani ko'rdingiz, endi esa qatlni tomosha qilmoqchisiz. Xulosangiz, shubhasiz, allaqachon qat'iy; agar mayda ikkilanishlar qolgan bo'lsa, qatl manzarasi ularni bartaraf etadi. Endi esa sizdan iltimos qilaman: komendant oldida menga yordam bering!»"
+    }
+   ],
+   "gloss": [
+    {
+     "t": "encouragingly",
+     "uz": "dalda berib",
+     "ex": "He smiled at the traveller encouragingly."
+    },
+    {
+     "t": "on principle",
+     "uz": "prinsip jihatidan",
+     "ex": "Perhaps you are opposed on principle to the death penalty."
+    },
+    {
+     "t": "convictions",
+     "uz": "e'tiqodlar, qat'iy fikrlar",
+     "ex": "You surely trust your convictions."
+    },
+    {
+     "t": "cunning",
+     "uz": "ayyorlik",
+     "ex": "He will question you with all his cunning."
+    },
+    {
+     "t": "prick up their ears",
+     "uz": "quloqlarini ding qilmoq",
+     "ex": "His ladies will prick up their ears."
+    },
+    {
+     "t": "self-evident",
+     "uz": "o'z-o'zidan ravshan",
+     "ex": "These remarks seem self-evident to you."
+    },
+    {
+     "t": "suppress",
+     "uz": "bosmoq, tiymoq",
+     "ex": "The traveller had to suppress a smile."
+    },
+    {
+     "t": "overestimate",
+     "uz": "ortiqcha baholamoq",
+     "ex": "“You overestimate my influence,” he said."
+    },
+    {
+     "t": "contemptuous",
+     "uz": "nafratli, mensimaydigan",
+     "ex": "You were not distracted by contemptuous glances."
+    },
+    {
+     "t": "to my own advantage",
+     "uz": "o'z foydamga",
+     "ex": "I am turning it to my own advantage."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "Why, according to the officer, did the commandant invite the traveller?",
+     "o": [
+      "To use his words against the old procedure",
+      "To teach him the law",
+      "To honour the old commandant",
+      "To sell him the machine"
+     ],
+     "a": 0,
+     "why_uz": "Ofitserning fikricha, komendant begonaning ehtiyotsiz bir so'zini bahona qilib, tartibni bekor qilmoqchi."
+    },
+    {
+     "q": "Why does the traveller almost smile?",
+     "o": [
+      "He finds the officer's uniform funny",
+      "The ladies are amusing",
+      "He sees that ending the procedure may be easy",
+      "He remembers a joke"
+     ],
+     "a": 2,
+     "why_uz": "U og'ir deb o'ylagan vazifa — bu tartibni to'xtatish — oson ekan: bir og'iz so'z kifoya."
+    },
+    {
+     "q": "What does the officer ask for?",
+     "o": [
+      "Money for the machine",
+      "A new assistant",
+      "A letter to Europe",
+      "Help against the commandant"
+     ],
+     "a": 3,
+     "why_uz": "U sayyohni o'z tarafida deb o'ylab, komendant oldida yordam so'raydi."
+    }
+   ],
+   "recap_uz": "Ofitser komendantning «ayyor rejasini» ochib beradi: go'yo u sayyohning bir ehtiyotsiz so'zidan eski tartibni bekor qilish uchun foydalanmoqchi. Sayyoh bu ish oson ekanini tushunadi. Ofitser esa uni o'z tarafdori deb o'ylab, yordam so'raydi.",
+   "note_uz": "‹…› ichidagi gaplar — ofitser xayolan to'qiyotgan gaplar. «With us…» — bu yerda «bizning mamlakatda» ma'nosida."
+  },
+  {
+   "part": null,
+   "title": "The Officer's Plan",
+   "title_uz": "Ofitserning rejasi",
+   "paras": [
+    {
+     "en": "The traveller did not let him go on. “How could I do that?” he cried. “It is quite impossible. I can be of as little use to you as I can do you harm.” “You can do it,” said the officer. With some apprehension the traveller saw that the officer was clenching his fists. “You can do it,” the officer repeated still more urgently. “I have a plan that is bound to succeed. You believe that your influence is not sufficient. I know that it is sufficient. But granted that you are right, isn't it necessary to try everything, even what may be insufficient, in order to preserve this procedure? So listen to my plan.",
+     "uz": "Sayyoh uning davom etishiga yo'l qo'ymadi. «Men buni qanday qila olaman? — deb xitob qildi u. — Bu mutlaqo mumkin emas. Sizga qanchalik zarar yetkaza olmasam, foyda ham shunchalik keltira olmayman». «Qila olasiz», — dedi ofitser. Sayyoh ofitserning mushtlarini tugayotganini biroz xavotir bilan ko'rdi. «Qila olasiz, — deb takrorladi ofitser yanada qat'iyroq. — Menda muvaffaqiyatga erishishi shart bo'lgan reja bor. Siz ta'siringiz yetarli emas deb o'ylaysiz. Men uning yetarli ekanini bilaman. Lekin siz haqsiz ham deylik, bu tartibni saqlab qolish uchun hamma narsani, hatto balki yetarli bo'lmagan narsani ham sinab ko'rish zarur emasmi? Shunday ekan, rejamni eshiting."
+    },
+    {
+     "en": "“To carry it out it is necessary, above all, that today in the colony you hold back your judgement on the procedure as much as possible. Unless you are asked directly, you must on no account express yourself; but what you do say must be short and vague; people should notice that it is hard for you to speak about it, that you are bitter, that, if you were to speak openly, you would simply have to break out in curses. I am not asking you to lie, by no means; you should only answer briefly, something like, ‘Yes, I have seen the execution,’ or ‘Yes, I have heard all the explanations.’",
+     "uz": "«Uni amalga oshirish uchun, avvalo, bugun koloniyada tartib haqidagi xulosangizni iloji boricha ichingizda saqlashingiz kerak. Sizdan to'g'ridan-to'g'ri so'rashmasa, hech qachon fikr bildirmasligingiz lozim; aytadigan gaplaringiz esa qisqa va noaniq bo'lishi kerak; bu haqda gapirish sizga og'irligini, ichingiz zahar ekanini, ochiq gapiradigan bo'lsangiz, to'g'ridan-to'g'ri la'natlab yuborishingizni odamlar sezsin. Men sizdan yolg'on gapirishni talab qilmayman, aslo; siz faqat qisqa javob bering, masalan: ‹Ha, men qatlni ko'rdim›, yoki ‹Ha, men barcha tushuntirishlarni eshitdim›."
+    },
+    {
+     "en": "“Only that, nothing more. For the bitterness that people should notice in you there is cause enough, after all, even if not in the commandant's sense. He, of course, will misunderstand it completely and interpret it in his own sense. My plan is based on that. Tomorrow, in the commandant's office, a great meeting of all the higher administrative officials takes place, with the commandant in the chair. The commandant, naturally, has known how to turn such meetings into a show. A gallery has been built, which is always filled with spectators.",
+     "uz": "«Faqat shu, boshqa hech narsa emas. Odamlar sizda sezishi kerak bo'lgan achchiqlanish uchun sabab yetarli-ku, faqat komendant o'ylagan ma'noda emas. U, albatta, buni butunlay noto'g'ri tushunadi va o'zicha talqin qiladi. Rejam shunga asoslangan. Ertaga komendaturada komendant raisligida barcha yuqori ma'muriy amaldorlarning katta majlisi bo'ladi. Komendant, tabiiyki, bunday majlislarni tomoshaga aylantirishni eplagan. Doim tomoshabinga to'la bo'ladigan galereya qurilgan."
+    },
+    {
+     "en": "“I am forced to take part in the consultations, but they make me shudder with disgust. Now, you will certainly be invited to the meeting in any case; if you behave today according to my plan, the invitation will become an urgent request. But if, for some unfathomable reason, you should not be invited after all, then you would have to demand the invitation; that you will then receive it is beyond doubt. So tomorrow you are sitting with the ladies in the commandant's box. He keeps looking up to make sure that you are there.",
+     "uz": "«Men maslahatlarda qatnashishga majburman, lekin ulardan jirkanib, badanim jimirlab ketadi. Xullas, sizni majlisga, albatta, har holda taklif qilishadi; agar bugun rejamga muvofiq ish tutsangiz, taklif qat'iy iltimosga aylanadi. Biroq qandaydir aql bovar qilmas sababga ko'ra taklif qilishmasa, unda taklifni o'zingiz talab qilishingiz kerak bo'ladi; shunda uni olishingiz shubhasiz. Shunday qilib, ertaga siz xonimlar bilan komendantning lojasida o'tirasiz. U tez-tez yuqoriga qarab, borligingizga ishonch hosil qilib turadi."
+    },
+    {
+     "en": "“After various unimportant, ridiculous items on the agenda, meant only for the audience — mostly it is harbour works, harbour works again and again! — the court procedure comes up for discussion too. If this should not happen on the commandant's side, or not soon enough, I will see to it that it does happen. I will stand up and make my report of today's execution. Quite short, only this report. Such a report is not customary there, it is true, but I will make it all the same.",
+     "uz": "«Kun tartibidagi turli ahamiyatsiz, kulgili, faqat tinglovchilarga mo'ljallangan masalalardan keyin — ko'pincha bu port qurilishi, yana va yana port qurilishi! — sud tartibi ham muhokamaga chiqadi. Agar bu komendant tomonidan bo'lmasa yoki yetarlicha tez bo'lmasa, uning bo'lishini o'zim ta'minlayman. O'rnimdan turib, bugungi qatl haqida axborot beraman. Juda qisqa, faqat shu axborotni. To'g'ri, u yerda bunday axborot odat emas, lekin men baribir beraman."
+    },
+    {
+     "en": "“The commandant thanks me, as always, with a friendly smile, and now he cannot restrain himself, he seizes the good opportunity. ‘The report of the execution,’ he will say, in these or similar words, ‘has just been made. I should only like to add to this report that this very execution was attended by the great explorer, of whose visit, which does our colony such an extraordinary honour, you all know. Our meeting today, too, is raised in its importance by his presence.",
+     "uz": "«Komendant menga, har doimgidek, do'stona tabassum bilan rahmat aytadi va endi o'zini tutib turolmay, qulay fursatdan foydalanadi. ‹Hozirgina, — deydi u shunday yoki shunga o'xshash so'zlar bilan, — qatl haqida axborot berildi. Men bu axborotga faqat shuni qo'shimcha qilmoqchimanki, aynan shu qatlda buyuk tadqiqotchi hozir bo'ldi; uning tashrifi koloniyamizga qanday favqulodda sharaf keltirayotganini barchangiz bilasiz. Bugungi majlisimizning ahamiyati ham uning ishtiroki bilan oshib turibdi."
+    },
+    {
+     "en": "“‘Shall we not now put to this great explorer the question of how he judges the execution according to the old custom, and the procedure that precedes it?’ Naturally there is applause everywhere, general agreement; I am the loudest. The commandant bows to you and says, ‘Then I put the question in the name of all.’ And now you step up to the railing. Lay your hands on it where everyone can see them, otherwise the ladies will take hold of them and play with your fingers. And now, at last, comes your word.",
+     "uz": "«‹Endi biz bu buyuk tadqiqotchiga eski odat bo'yicha qatlni va undan oldingi tartibni qanday baholashi haqida savol bermaymizmi?› Tabiiyki, hamma yoqda qarsaklar, umumiy ma'qullash; eng qattiq ovoz meniki. Komendant sizga ta'zim qilib: ‹Unda barcha nomidan savol beraman›, — deydi. Shunda siz panjara oldiga chiqasiz. Qo'llaringizni hammaga ko'rinadigan qilib qo'ying, bo'lmasa xonimlar ularni ushlab, barmoqlaringizni o'ynab o'tirishadi. Va endi, nihoyat, sizning so'zingiz keladi."
+    }
+   ],
+   "gloss": [
+    {
+     "t": "apprehension",
+     "uz": "xavotir, hadik",
+     "ex": "With some apprehension he saw the officer's fists."
+    },
+    {
+     "t": "clenching his fists",
+     "uz": "mushtlarini tugib",
+     "ex": "The officer was clenching his fists."
+    },
+    {
+     "t": "on no account",
+     "uz": "hech qanday holda, aslo",
+     "ex": "You must on no account express yourself."
+    },
+    {
+     "t": "vague",
+     "uz": "noaniq, mujmal",
+     "ex": "What you do say must be short and vague."
+    },
+    {
+     "t": "interpret",
+     "uz": "talqin qilmoq",
+     "ex": "He will interpret it in his own sense."
+    },
+    {
+     "t": "unfathomable",
+     "uz": "aql bovar qilmas, tushunib bo'lmas",
+     "ex": "For some unfathomable reason you are not invited."
+    },
+    {
+     "t": "agenda",
+     "uz": "kun tartibi",
+     "ex": "There are ridiculous items on the agenda."
+    },
+    {
+     "t": "see to it",
+     "uz": "ta'minlamoq, bo'lishini nazorat qilmoq",
+     "ex": "I will see to it that it does happen."
+    },
+    {
+     "t": "customary",
+     "uz": "odat bo'lgan, rasm bo'lgan",
+     "ex": "Such a report is not customary there."
+    },
+    {
+     "t": "precedes",
+     "uz": "oldin keladi",
+     "ex": "They discuss the procedure that precedes the execution."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "How should the traveller behave today, according to the plan?",
+     "o": [
+      "He should lie to everyone",
+      "He should answer briefly and seem bitter",
+      "He should leave the island",
+      "He should praise the machine loudly"
+     ],
+     "a": 1,
+     "why_uz": "U qisqa va noaniq javob berib, ichida nimadir borligini sezdirishi kerak, xolos."
+    },
+    {
+     "q": "Where does the officer expect the decisive moment to happen?",
+     "o": [
+      "In the teahouse",
+      "In the valley",
+      "At the harbour",
+      "At the meeting in the commandant's office"
+     ],
+     "a": 3,
+     "why_uz": "Ofitser hammasini ertangi katta majlisga mo'ljallagan: o'sha yerda sayyoh so'z aytishi kerak."
+    },
+    {
+     "q": "What does the officer say about the topics of the meetings?",
+     "o": [
+      "They are mostly about harbour works",
+      "They are always about justice",
+      "They are secret",
+      "They are very useful"
+     ],
+     "a": 0,
+     "why_uz": "U kinoya bilan aytadi: doim port qurilishi, yana port qurilishi."
+    }
+   ],
+   "recap_uz": "Sayyoh yordam bera olmasligini aytadi, lekin ofitser quloq solmaydi. U ertangi majlis uchun butun bir sahna tuzib qo'ygan: sayyoh jim yurib, hal qiluvchi paytda eski tartib foydasiga gapirishi kerak.",
+   "note_uz": "Ofitser bo'lmagan voqeani hozirgi zamonda, xuddi ko'rib turgandek hikoya qiladi («you are sitting…», «the commandant bows…»). Bu inglizchada jonli tasvirlash usuli."
+  },
+  {
+   "part": null,
+   "title": "The Traveller's Answer",
+   "title_uz": "Sayyohning javobi",
+   "paras": [
+    {
+     "en": "“I do not know how I shall bear the suspense of the hours until then. In your speech you must set yourself no limits; make a noise with the truth, lean over the railing, bellow, yes, bellow your opinion, your unshakeable opinion, at the commandant. But perhaps you do not want that, it does not suit your character, perhaps in your country people behave differently in such situations; that is right too, that too is perfectly sufficient; do not stand up at all, say only a few words, whisper them, so that the officials below you can just hear them, it is enough;",
+     "uz": "«O'sha paytgacha bo'lgan soatlarning hayajoniga qanday chidashimni bilmayman. Nutqingizda o'zingizga hech qanday chegara qo'ymang; haqiqatni shovqin bilan ayting, panjaradan egilib, baqiring, ha-ha, komendantga fikringizni, qat'iy fikringizni baqirib ayting. Lekin balki buni xohlamassiz, bu fe'lingizga to'g'ri kelmas, balki yurtingizda bunday vaziyatlarda o'zgacha yo'l tutishar; bu ham to'g'ri, bu ham butunlay yetarli; umuman o'rningizdan turmang, atigi bir necha so'z ayting, ularni shivirlang, pastingizdagi amaldorlar zo'rg'a eshitadigan qilib, shu kifoya;"
+    },
+    {
+     "en": "“you need not even speak yourself of the poor attendance at the execution, of the screeching wheel, the torn strap, the disgusting felt; no, I will take on everything else, and believe me, if my speech does not chase him out of the hall, it will force him to his knees, so that he has to confess: Old commandant, before you I bow down. — That is my plan; will you help me to carry it out? But of course you will; more than that, you must.” And the officer seized the traveller by both arms and looked him in the face, breathing heavily. He had shouted the last sentences so loudly that even the soldier and the condemned man had begun to pay attention; although they could understand nothing, they stopped eating and looked across at the traveller, chewing.",
+     "uz": "«qatlga kam odam kelishi, g'ijirlaydigan g'ildirak, uzilgan tasma, jirkanch kigiz haqida o'zingiz gapirishingiz ham shart emas; yo'q, qolganining hammasini men o'z zimmamga olaman va ishoning, agar nutqim uni zaldan quvib chiqarmasa, tiz cho'ktiradi, u tan olishga majbur bo'ladi: Eski komendant, sening oldingda bosh egaman. — Mana mening rejam; uni amalga oshirishga yordam berasizmi? Albatta yordam berasiz, bundan ham ortiq: berishingiz shart». Ofitser sayyohning ikkala qo'lidan ushlab, og'ir nafas olib, yuziga tikildi. Oxirgi jumlalarni shunchalik baqirib aytgan ediki, hatto askar bilan mahkum ham quloq tutishdi; hech narsani tushunolmasalar-da, yeyishdan to'xtab, chaynagancha sayyohga qarab turishdi."
+    },
+    {
+     "en": "The answer he had to give was beyond doubt for the traveller from the very beginning; he had experienced too much in his life to be able to waver here; he was at bottom honest, and he had no fear. All the same, at the sight of the soldier and the condemned man, he now hesitated for the length of a breath. But at last he said, as he had to, “No.” The officer blinked several times, but did not take his eyes off him. “Do you want an explanation?” asked the traveller. The officer nodded without a word.",
+     "uz": "Beradigan javobi sayyoh uchun boshidanoq shubhasiz edi; hayotida juda ko'p narsani boshidan kechirgan, bu yerda ikkilanishi mumkin emasdi; u aslida halol odam edi va qo'rquvi yo'q edi. Shunga qaramay, askar bilan mahkumga ko'zi tushib, bir nafas ikkilanib qoldi. Lekin nihoyat, aytishi kerak bo'lgan so'zni aytdi: «Yo'q». Ofitser bir necha marta ko'zini pirpiratdi, ammo undan nigohini uzmadi. «Izoh kerakmi?» — deb so'radi sayyoh. Ofitser indamay bosh irg'adi."
+    },
+    {
+     "en": "“I am an opponent of this procedure,” the traveller now said. “Even before you took me into your confidence — and naturally I shall under no circumstances abuse this confidence — I was already considering whether I had the right to take steps against this procedure, and whether my doing so could have even a small prospect of success. To whom I should have to turn first was clear to me: to the commandant, of course. You have made it still clearer to me, but without having first strengthened my decision, as it were; on the contrary, your honest conviction touches me, even if it cannot lead me astray.”",
+     "uz": "«Men bu tartibga qarshiman, — dedi endi sayyoh. — Siz menga ishonib sir ochmasingizdan oldinroq ham — bu ishonchni, tabiiyki, hech qanday sharoitda suiiste'mol qilmayman — bu tartibga qarshi chora ko'rishga haqqim bormi va aralashuvim ozgina bo'lsa-da muvaffaqiyat keltirishi mumkinmi, deb o'ylab ko'rgan edim. Birinchi navbatda kimga murojaat qilishim kerakligi menga ravshan edi: albatta, komendantga. Siz buni menga yanada ravshanroq qildingiz, lekin qarorimni siz mustahkamladingiz, deb ayta olmayman; aksincha, samimiy e'tiqodingiz menga ta'sir qiladi, garchi meni yo'ldan ozdira olmasa ham»."
+    },
+    {
+     "en": "The officer remained silent, turned to the machine, took hold of one of the brass rods and then, leaning back a little, looked up at the Draughtsman, as if checking whether everything was in order. The soldier and the condemned man seemed to have made friends with each other; the condemned man, difficult as this was to manage while he was strapped down so tightly, was making signs to the soldier; the soldier bent down to him; the condemned man whispered something to him, and the soldier nodded.",
+     "uz": "Ofitser jim qoldi, mashinaga o'girilib, mis ustunlardan birini ushladi, keyin biroz orqaga egilib, hammasi joyidami deb tekshirayotgandek Chizuvchiga qaradi. Askar bilan mahkum bir-biri bilan do'stlashib qolgandek edi; mahkum, mahkam bog'langan holda bu qanchalik qiyin bo'lmasin, askarga ishora qilardi; askar unga engashdi; mahkum unga nimadir deb shivirladi, askar bosh irg'adi."
+    },
+    {
+     "en": "The traveller went after the officer and said, “You do not yet know what I intend to do. I will tell the commandant my view of the procedure, it is true, but not in a meeting, only in private; nor will I stay here long enough to be drawn into any meeting; I leave as early as tomorrow morning, or at least go on board.” It did not look as if the officer had been listening. “So the procedure has not convinced you,” he said to himself, and smiled as an old man smiles at a child's nonsense and keeps his own real thoughts behind the smile.",
+     "uz": "Sayyoh ofitserning ortidan borib dedi: «Siz nima qilmoqchi ekanimni hali bilmaysiz. Tartib haqidagi fikrimni komendantga aytaman-u, lekin majlisda emas, yuzma-yuz; bu yerda biror majlisga jalb qilinadigan darajada uzoq qolmayman ham; ertaga ertalaboq jo'nab ketaman yoki hech bo'lmasa kemaga chiqaman». Ofitser quloq solganga o'xshamasdi. «Demak, tartib sizni ishontirmabdi», — dedi u o'ziga o'zi va xuddi keksa odam bolaning bema'ni gapiga jilmayib, asl o'yini tabassumi ortida yashirgandek jilmaydi."
+    },
+    {
+     "en": "“Then it is time,” he said at last, and suddenly looked at the traveller with bright eyes that contained some demand, some call to take part. “Time for what?” asked the traveller uneasily, but he got no answer. “You are free,” said the officer to the condemned man in his own language. At first the man did not believe it. “Well, you are free,” said the officer. For the first time the condemned man's face took on real life. Was it the truth? Was it only a whim of the officer's, which might pass? Had the foreign traveller obtained mercy for him? What was it? So his face seemed to ask.",
+     "uz": "«Unda vaqt bo'libdi», — dedi u nihoyat va qandaydir da'vat, ishtirok etishga qandaydir chaqiriq bor yorqin ko'zlari bilan sayyohga birdan qaradi. «Nimaga vaqt bo'ldi?» — deb so'radi sayyoh bezovta bo'lib, lekin javob olmadi. «Sen ozodsan», — dedi ofitser mahkumga uning tilida. U avvaliga ishonmadi. «Xo'sh, ozodsan-da», — dedi ofitser. Mahkumning yuziga ilk bor haqiqiy jon kirdi. Rostmikan? Yoki bu ofitserning shunchaki o'tib ketadigan injiqligimikan? Begona sayyoh unga afv olib berdimikan? Nima bu? Uning yuzi go'yo shuni so'rardi."
+    },
+    {
+     "en": "But not for long. Whatever it might be, he wanted, if he was allowed, to be really free, and he began to shake himself as far as the Harrow permitted. “You are tearing my straps,” cried the officer. “Keep still! We are undoing them already.” And together with the soldier, to whom he gave a sign, he set to work. The condemned man laughed softly to himself without words, turning his face now left to the officer, now right to the soldier, and he did not forget the traveller either.",
+     "uz": "Lekin uzoq emas. Nima bo'lsa ham, ruxsat berilsa, u chinakam ozod bo'lishni xohlardi va Borona yo'l qo'yganicha silkinib, talpina boshladi. «Tasmalarimni uzib yuborasan, — deb qichqirdi ofitser, — qimirlama! Hozir yechamiz». Va u imo qilgan askar bilan birga ishga kirishdi. Mahkum indamay, sekin o'zicha kulib, yuzini goh chapga — ofitserga, goh o'ngga — askarga burar, sayyohni ham unutmasdi."
+    }
+   ],
+   "gloss": [
+    {
+     "t": "suspense",
+     "uz": "hayajonli kutish, taranglik",
+     "ex": "How shall I bear the suspense of the hours until then?"
+    },
+    {
+     "t": "bellow",
+     "uz": "baqirmoq, o'kirmoq",
+     "ex": "Bellow your opinion at the commandant!"
+    },
+    {
+     "t": "unshakeable",
+     "uz": "qat'iy, mustahkam",
+     "ex": "It is your unshakeable opinion."
+    },
+    {
+     "t": "confess",
+     "uz": "tan olmoq, iqror bo'lmoq",
+     "ex": "He has to confess that he was wrong."
+    },
+    {
+     "t": "at bottom honest",
+     "uz": "aslida halol",
+     "ex": "He was at bottom honest, and he had no fear."
+    },
+    {
+     "t": "took me into your confidence",
+     "uz": "menga ishonib sir ochdingiz",
+     "ex": "You took me into your confidence."
+    },
+    {
+     "t": "lead me astray",
+     "uz": "meni yo'ldan ozdirmoq",
+     "ex": "Your conviction cannot lead me astray."
+    },
+    {
+     "t": "in private",
+     "uz": "yuzma-yuz, xilvatda",
+     "ex": "I will tell him my view, but only in private."
+    },
+    {
+     "t": "whim",
+     "uz": "injiqlik, o'tkinchi xohish",
+     "ex": "Was it only a whim of the officer's?"
+    },
+    {
+     "t": "mercy",
+     "uz": "rahm, afv",
+     "ex": "Had the traveller obtained mercy for him?"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "What is the traveller's answer to the officer's plan?",
+     "o": [
+      "He says no",
+      "He says he will think about it",
+      "He agrees gladly",
+      "He runs away"
+     ],
+     "a": 0,
+     "why_uz": "Bir nafas ikkilansa-da, halol odam sifatida ochiq «Yo'q» deydi."
+    },
+    {
+     "q": "How will the traveller tell the commandant his opinion?",
+     "o": [
+      "In a letter from Europe",
+      "In front of the whole meeting",
+      "In private",
+      "Through the ladies"
+     ],
+     "a": 2,
+     "why_uz": "U majlisda chiqmaydi, fikrini komendantga yuzma-yuz aytmoqchi."
+    },
+    {
+     "q": "What does the officer do after hearing the answer?",
+     "o": [
+      "He attacks the traveller",
+      "He sets the condemned man free",
+      "He calls the commandant",
+      "He finishes the execution"
+     ],
+     "a": 1,
+     "why_uz": "«Unda vaqt bo'libdi» deydi-da, mahkumni ozod qiladi."
+    }
+   ],
+   "recap_uz": "Ofitser rejasini tugatib, sayyohdan yordam talab qiladi. Sayyoh ochiq «Yo'q» deydi va fikrini komendantga yuzma-yuz aytishini bildiradi. Ofitser esa sirli tarzda «vaqt bo'libdi» deb, mahkumni ozod qiladi.",
+   "note_uz": "Bobning boshi — ofitser nutqining davomi. Uzun nutq bir necha xatboshiga bo'linsa, inglizchada har bir yangi xatboshi qayta qo'shtirnoq bilan ochiladi, yopuvchi qo'shtirnoq esa faqat nutq tugaganda qo'yiladi."
+  },
+  {
+   "part": null,
+   "title": "Be Just",
+   "title_uz": "Odil bo'l",
+   "paras": [
+    {
+     "en": "“Pull him out,” the officer ordered the soldier. Because of the Harrow, some care had to be taken in doing this. In his impatience the condemned man had already got several small cuts on his back. From now on, however, the officer hardly troubled himself about him any more. He went up to the traveller, drew out the small leather case again, leafed through it, at last found the sheet he was looking for, and showed it to the traveller. “Read,” he said. “I can't,” said the traveller. “I have already said that I can't read these sheets.”",
+     "uz": "«Uni tortib ol», — deb buyurdi ofitser askarga. Borona tufayli bu ishda ancha ehtiyot bo'lish kerak edi. Mahkum sabrsizligidan orqasini bir necha joyidan tilib olgan ham edi. Biroq shu paytdan boshlab ofitser u bilan deyarli ishi bo'lmay qo'ydi. U sayyohning oldiga bordi, yana kichkina charm jildni chiqarib, varaqladi, nihoyat qidirgan varag'ini topib, sayyohga ko'rsatdi. «O'qing», — dedi u. «O'qiy olmayman, — dedi sayyoh, — aytdim-ku, bu varaqlarni o'qiy olmayman»."
+    },
+    {
+     "en": "“But look at the sheet closely,” said the officer, and stepped beside the traveller in order to read with him. When that did not help either, he moved his little finger over the paper, high above it, as if the sheet must on no account be touched, so as to make the reading easier for the traveller in this way. The traveller did make an effort, so that at least in this he could please the officer, but it was impossible for him. Now the officer began to spell out the inscription, and then he read it once more as a whole. “It says, ‘Be just!’” he said. “Now you can surely read it.”",
+     "uz": "«Varaqqa yaxshilab qarang-da», — dedi ofitser va birga o'qish uchun sayyohning yoniga o'tdi. Bu ham yordam bermagach, go'yo varaqqa aslo tegib bo'lmaydigandek, sayyohning o'qishini osonlashtirish uchun jimjilog'ini qog'ozning ancha tepasidan yurgizdi. Sayyoh ham hech bo'lmasa shu ishda ofitserning ko'nglini olay deb harakat qildi, lekin uddasidan chiqolmadi. Shunda ofitser yozuvni harflab o'qiy boshladi, keyin yana bir marta yaxlit o'qidi. «‹Odil bo'l!› deyilgan, — dedi u, — endi o'qiy olasiz-ku»."
+    },
+    {
+     "en": "The traveller bent so low over the paper that the officer, afraid that he would touch it, moved it further away; the traveller now said nothing more, but it was clear that he had still not been able to read it. “It says, ‘Be just!’” said the officer once more. “That may be,” said the traveller. “I believe that it is written there.” “Very well,” said the officer, at least partly satisfied, and climbed the ladder with the sheet;",
+     "uz": "Sayyoh qog'ozga shunchalik engashdiki, ofitser tegib ketishidan qo'rqib, uni nariroqqa oldi; endi sayyoh boshqa hech narsa demadi, lekin uni hali ham o'qiy olmagani ravshan edi. «‹Odil bo'l!› deyilgan», — dedi ofitser yana. «Balki, — dedi sayyoh, — u yerda shunday yozilganiga ishonaman». «Xo'p, yaxshi», — dedi ofitser hech bo'lmasa qisman qanoatlanib va varaq bilan narvonga chiqdi;"
+    },
+    {
+     "en": "he laid the sheet in the Draughtsman with great care and seemed to rearrange the gearing completely; it was very laborious work, it must have been a matter of quite small wheels as well; sometimes the officer's head disappeared entirely in the Draughtsman, so closely did he have to examine the gearing. The traveller followed this work from below without a break; his neck grew stiff, and his eyes hurt from the sky, which was flooded with sunlight.",
+     "uz": "u varaqni juda ehtiyotlik bilan Chizuvchiga joyladi va aftidan, tishli g'ildiraklar tizimini butunlay qayta terib chiqdi; bu juda mashaqqatli ish edi, chamasi, gap juda mayda g'ildiraklar haqida ham borardi; ba'zan ofitserning boshi Chizuvchi ichida butunlay ko'zdan yo'qolar, g'ildiraklarni shu qadar sinchiklab tekshirishi kerak edi. Sayyoh bu ishni pastdan uzluksiz kuzatib turdi; bo'yni qotib qoldi, quyosh nuriga to'lgan osmondan ko'zlari og'ridi."
+    },
+    {
+     "en": "The soldier and the condemned man were busy only with each other. The condemned man's shirt and trousers, which were already lying in the pit, were pulled out by the soldier with the point of his bayonet. The shirt was horribly dirty, and the condemned man washed it in the bucket of water. When he then put on the shirt and trousers, both the soldier and the condemned man had to laugh aloud, for the clothes had, after all, been cut in two at the back. Perhaps the condemned man believed himself obliged to entertain the soldier; in his cut clothes he turned round and round in front of the soldier, who squatted on the ground and slapped his knees with laughter. Still, they controlled themselves out of regard for the presence of the gentlemen.",
+     "uz": "Askar bilan mahkum esa faqat bir-biri bilan ovora edi. Mahkumning allaqachon chuqurda yotgan ko'ylagi bilan shimini askar nayza uchi bilan tortib chiqardi. Ko'ylak juda iflos edi, mahkum uni suvli chelakda yuvdi. Keyin ko'ylak bilan shimini kiyganida, askar ham, mahkum ham baralla kulib yuborishdi, chunki kiyimlar orqasidan ikkiga bo'lib kesilgan edi-da. Balki mahkum o'zini askarni ovutishga burchli deb bilgandir, u kesilgan kiyimda askarning oldida aylanaverdi, askar esa yerga cho'nqayib, kulgidan tizzasiga urardi. Har holda, janoblarning huzuri hurmati ular o'zlarini tutishardi."
+    },
+    {
+     "en": "When the officer had at last finished up above, he smilingly looked over the whole once more in all its parts, this time slammed shut the lid of the Draughtsman, which had been open until now, climbed down, looked into the pit and then at the condemned man, noticed with satisfaction that he had taken out his clothes, then went to the bucket of water to wash his hands, recognised the disgusting filth too late, was sad that he could not wash his hands now, finally dipped them — this substitute did not satisfy him, but he had to resign himself — into the sand, then stood up and began to unbutton his uniform tunic.",
+     "uz": "Ofitser tepadagi ishini nihoyat tugatgach, jilmayib, butun mashinaning hamma qismlarini yana bir bor ko'zdan kechirdi, shu paytgacha ochiq turgan Chizuvchining qopqog'ini bu safar qarsillatib yopdi, pastga tushdi, chuqurga, keyin mahkumga qaradi, uning kiyimini chiqarib olganini mamnunlik bilan payqadi, so'ng qo'lini yuvish uchun suvli chelak oldiga bordi, jirkanch iflosni juda kech ko'rib qoldi, endi qo'lini yuvolmasligidan xafa bo'ldi, oxiri qo'llarini — bu o'rinbosar uni qoniqtirmasdi, lekin ko'nishga majbur edi — qumga botirdi, keyin turib, mundirining tugmalarini yecha boshladi."
+    },
+    {
+     "en": "As he did so, the two ladies' handkerchiefs that he had forced behind his collar were the first things to fall into his hands. “Here you have your handkerchiefs,” he said, and threw them to the condemned man. And to the traveller he said by way of explanation, “Presents from the ladies.”",
+     "uz": "Shunda avvalo yoqasi orqasiga tiqib qo'ygan ikkita ayollar ro'molchasi qo'liga tushdi. «Ma, ro'molchalaring», — dedi u va ularni mahkumga otdi. Sayyohga esa izoh berib dedi: «Xonimlarning sovg'asi»."
+    },
+    {
+     "en": "In spite of the obvious haste with which he took off his tunic and then undressed completely, he nevertheless treated every piece of clothing with great care; he even ran his fingers specially over the silver braid on his tunic and shook a tassel into place. It hardly went with this care, to be sure, that as soon as he had finished with a piece he at once threw it into the pit with an unwilling jerk. The last thing left to him was his short sword with its belt. He drew the sword out of its sheath, broke it, then gathered everything together, the pieces of the sword, the sheath and the belt, and threw it away so violently that it rang together down in the pit.",
+     "uz": "Mundirini yechib, keyin butunlay yechinishidagi ochiq-oydin shoshqaloqlikka qaramay, u har bir kiyimga juda ehtiyotkorlik bilan muomala qildi; hatto mundiridagi kumush jiyaklarni barmoqlari bilan ataylab silab chiqdi va bir popukni silkib to'g'riladi. To'g'ri, har bir kiyimni tartibga keltirib bo'lishi bilan darrov istar-istamas bir siltab chuqurga uloqtirishi bu ehtiyotkorlikka uncha mos kelmasdi. Oxirida unda faqat kamarli kalta qilichi qoldi. U qilichni qinidan sug'urdi, sindirdi, keyin hammasini — qilich bo'laklari, qin va kamarni — yig'ishtirib, shunday zarb bilan uloqtirdiki, ular chuqur tubida bir-biriga urilib jarangladi."
+    }
+   ],
+   "gloss": [
+    {
+     "t": "leafed through",
+     "uz": "varaqladi",
+     "ex": "He drew out the case and leafed through it."
+    },
+    {
+     "t": "spell out",
+     "uz": "harflab o'qimoq",
+     "ex": "The officer began to spell out the inscription."
+    },
+    {
+     "t": "just",
+     "uz": "odil, adolatli",
+     "ex": "It says, “Be just!”"
+    },
+    {
+     "t": "laborious",
+     "uz": "mashaqqatli",
+     "ex": "It was very laborious work."
+    },
+    {
+     "t": "flooded with sunlight",
+     "uz": "quyosh nuriga to'lgan",
+     "ex": "The sky was flooded with sunlight."
+    },
+    {
+     "t": "squatted",
+     "uz": "cho'nqayib o'tirdi",
+     "ex": "The soldier squatted on the ground."
+    },
+    {
+     "t": "resign himself",
+     "uz": "ko'nikmoq, taqdirga tan bermoq",
+     "ex": "It did not satisfy him, but he had to resign himself."
+    },
+    {
+     "t": "unbutton",
+     "uz": "tugmasini yechmoq",
+     "ex": "He began to unbutton his uniform tunic."
+    },
+    {
+     "t": "haste",
+     "uz": "shoshqaloqlik",
+     "ex": "He undressed with obvious haste."
+    },
+    {
+     "t": "sheath",
+     "uz": "qin",
+     "ex": "He drew the sword out of its sheath."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "What is written on the sheet the officer now chooses?",
+     "o": [
+      "Honour your superiors!",
+      "Be just!",
+      "Obey!",
+      "Work and wait!"
+     ],
+     "a": 1,
+     "why_uz": "Ofitser o'zi uchun tanlagan yozuv — «Odil bo'l!»."
+    },
+    {
+     "q": "Why do the soldier and the condemned man laugh?",
+     "o": [
+      "The officer tells a joke",
+      "The traveller falls down",
+      "The clothes have been cut in two at the back",
+      "The machine makes a funny sound"
+     ],
+     "a": 2,
+     "why_uz": "Kiyimlar qatl oldidan orqasidan kesib tashlangan edi, shu ko'rinish ularni kuldiradi."
+    },
+    {
+     "q": "What does the officer do with his sword?",
+     "o": [
+      "He gives it to the soldier",
+      "He sells it",
+      "He keeps it on",
+      "He breaks it and throws it into the pit"
+     ],
+     "a": 3,
+     "why_uz": "U qilichini sindirib, kiyimlari kabi chuqurga uloqtiradi."
+    }
+   ],
+   "recap_uz": "Ofitser mashinaga yangi yozuvni — «Odil bo'l!» degan hukmni joylaydi. Askar bilan mahkum bolalardek o'ynashadi. Ofitser esa yechinib, kiyimlarini va singan qilichini chuqurga tashlaydi: u nimagadir tayyorlanmoqda.",
+   "note_uz": "just — bu yerda «faqat» emas, «odil». Avvalgi hukm «Boshliqlaringni hurmat qil!» edi; endi mashinaga butunlay boshqa buyruq qo'yiladi."
+  },
+  {
+   "part": null,
+   "title": "The Officer Takes the Bed",
+   "title_uz": "Ofitser Karavotda",
+   "paras": [
+    {
+     "en": "Now he stood there naked. The traveller bit his lips and said nothing. He knew, it is true, what was going to happen, but he had no right to hinder the officer in anything. If the court procedure to which the officer clung was really so close to being abolished — possibly as a result of the traveller's intervention, to which he, for his part, felt himself bound — then the officer was now acting entirely rightly; in his place the traveller would not have acted differently.",
+     "uz": "Mana, u qip-yalang'och turardi. Sayyoh labini tishlab, indamadi. Nima bo'lishini bilardi-yu, lekin ofitserga biror ishda xalaqit berishga haqqi yo'q edi. Agar ofitser yopishib olgan sud tartibi haqiqatan ham bekor qilinishga shunchalik yaqin bo'lsa — ehtimol, sayyohning aralashuvi natijasida, sayyoh esa o'z navbatida buni burchi deb his qilardi — unda ofitser hozir butunlay to'g'ri ish tutayotgan edi; uning o'rnida sayyoh ham boshqacha qilmagan bo'lardi."
+    },
+    {
+     "en": "At first the soldier and the condemned man understood nothing; in the beginning they did not even watch. The condemned man was very pleased at having got the handkerchiefs back, but he was not allowed to enjoy them for long, for the soldier took them from him with a quick grab that could not have been foreseen. Now the condemned man in turn tried to pull the handkerchiefs out from behind the soldier's belt, where the soldier had put them for safe keeping, but the soldier was watchful. So they quarrelled, half in jest. Only when the officer was completely naked did they begin to pay attention.",
+     "uz": "Askar bilan mahkum avvaliga hech narsani tushunishmadi, boshida hatto qarashmadi ham. Mahkum ro'molchalarni qaytarib olganidan juda xursand edi, lekin ulardan uzoq quvonolmadi, chunki askar ularni oldindan bilib bo'lmaydigan tez bir harakat bilan tortib oldi. Endi mahkum askar kamari orqasiga qistirib qo'ygan ro'molchalarni tortib olmoqchi bo'ldi, lekin askar hushyor edi. Shunday qilib, ular yarim hazil bilan talashishdi. Faqat ofitser butunlay yalang'och bo'lgandagina e'tibor berishdi."
+    },
+    {
+     "en": "The condemned man especially seemed to have been struck by a presentiment of some great reversal. What had happened to him was now happening to the officer. Perhaps it would go on like this to the very end. Probably the foreign traveller had given the order for it. So this was revenge. Without having suffered to the end himself, he was nevertheless avenged to the end. A broad, soundless laugh now appeared on his face and did not disappear again.",
+     "uz": "Ayniqsa mahkum qandaydir katta bir burilishni oldindan sezgandek edi. Uning boshiga tushgan ish endi ofitserning boshiga tushyapti. Balki bu oxirigacha shunday davom etar. Ehtimol, begona sayyoh shunday buyruq bergandir. Demak, bu qasos. O'zi oxirigacha azob chekmagan bo'lsa ham, uning uchun oxirigacha qasos olinyapti. Endi uning yuzida keng, ovozsiz bir kulgi paydo bo'ldi va boshqa yo'qolmadi."
+    },
+    {
+     "en": "The officer, however, had turned to the machine. If it had already been clear earlier that he understood the machine well, one could now be almost dismayed at how he handled it and how it obeyed. He had only brought his hand near the Harrow, and it rose and sank several times until it had reached the right position to receive him; he only took hold of the Bed by the edge, and it was already beginning to tremble; the stump of felt came towards his mouth; one could see that the officer did not really want it, but the hesitation lasted only a moment; he submitted at once and took it in.",
+     "uz": "Ofitser esa mashinaga o'girilgan edi. Uning mashinani yaxshi tushunishi ilgari ham ravshan bo'lgan bo'lsa, endi u bilan qanday muomala qilishi va mashinaning qanday bo'ysunishi kishini deyarli esankiratib qo'yardi. U qo'lini Boronaga yaqinlashtirgan edi, xolos, Borona uni qabul qilish uchun to'g'ri holatga kelguncha bir necha marta ko'tarilib tushdi; Karavotning faqat chetidan ushlagan edi, u titray ham boshladi; kigiz bo'lagi og'ziga yaqinlashdi; ofitserning aslida uni xohlamayotgani ko'rinib turardi, lekin ikkilanish bir lahzagina davom etdi, u darrov bo'ysunib, uni og'ziga oldi."
+    },
+    {
+     "en": "Everything was ready; only the straps still hung down at the sides, but they were obviously unnecessary; the officer did not have to be strapped down. Then the condemned man noticed the loose straps; in his opinion the execution was not complete if the straps were not fastened; he beckoned eagerly to the soldier, and they ran over to strap the officer down. The officer had already stretched out one foot to push the crank that was to set the Draughtsman going; then he saw that the two had come; so he drew his foot back and let himself be strapped down.",
+     "uz": "Hammasi tayyor edi, faqat tasmalar hali ham yonlardan osilib turardi, ammo ular, aftidan, keraksiz edi; ofitserni bog'lashga hojat yo'q edi. Shunda mahkum bo'sh tasmalarni payqab qoldi; uning fikricha, tasmalar bog'lanmasa, qatl to'liq bo'lmasdi; u askarga shosha-pisha imo qildi va ular ofitserni bog'lash uchun yugurib borishdi. Ofitser Chizuvchini yurgizadigan dastani turtish uchun bir oyog'ini uzatib ham bo'lgan edi; shunda bu ikkovi kelganini ko'rdi; shuning uchun oyog'ini tortib oldi va o'zini bog'lashga yo'l qo'ydi."
+    },
+    {
+     "en": "Now, to be sure, he could no longer reach the crank; neither the soldier nor the condemned man would find it, and the traveller was determined not to stir. It was not necessary; hardly had the straps been fixed when the machine began to work; the Bed trembled, the needles danced on the skin, the Harrow floated up and down. The traveller had already been staring at it for a while before he remembered that a wheel in the Draughtsman should have been screeching; but everything was quiet, not the slightest hum was to be heard.",
+     "uz": "Endi, albatta, u dastaga yetolmasdi; uni askar ham, mahkum ham topolmasdi, sayyoh esa qimirlamaslikka qaror qilgan edi. Bunga hojat ham bo'lmadi; tasmalar taqilishi bilanoq mashina ishlay boshladi; Karavot titradi, ignalar teri ustida raqsga tushdi, Borona yuqoriga-pastga suzdi. Sayyoh bir muddat tikilib turgandan keyingina Chizuvchidagi bir g'ildirak g'ijirlashi kerakligini esladi; lekin hammasi jimjit edi, zarracha g'uvillash ham eshitilmasdi."
+    }
+   ],
+   "gloss": [
+    {
+     "t": "hinder",
+     "uz": "xalaqit bermoq",
+     "ex": "He had no right to hinder the officer."
+    },
+    {
+     "t": "abolished",
+     "uz": "bekor qilingan",
+     "ex": "The procedure was close to being abolished."
+    },
+    {
+     "t": "intervention",
+     "uz": "aralashuv",
+     "ex": "It was perhaps a result of the traveller's intervention."
+    },
+    {
+     "t": "watchful",
+     "uz": "hushyor",
+     "ex": "The condemned man tried, but the soldier was watchful."
+    },
+    {
+     "t": "in jest",
+     "uz": "hazillashib",
+     "ex": "They quarrelled, half in jest."
+    },
+    {
+     "t": "presentiment",
+     "uz": "oldindan sezish",
+     "ex": "He had a presentiment of some great reversal."
+    },
+    {
+     "t": "revenge",
+     "uz": "qasos",
+     "ex": "“So this was revenge,” he thought."
+    },
+    {
+     "t": "submitted",
+     "uz": "bo'ysundi",
+     "ex": "He submitted at once and took the felt."
+    },
+    {
+     "t": "beckoned",
+     "uz": "imo qilib chaqirdi",
+     "ex": "He beckoned eagerly to the soldier."
+    },
+    {
+     "t": "determined",
+     "uz": "qat'iy qaror qilgan",
+     "ex": "The traveller was determined not to stir."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "Why does the traveller not stop the officer?",
+     "o": [
+      "He is asleep",
+      "He feels he has no right to hinder him",
+      "He is afraid of the soldier",
+      "He does not understand what will happen"
+     ],
+     "a": 1,
+     "why_uz": "U nima bo'lishini biladi, lekin aralashishga haqqim yo'q deb hisoblaydi."
+    },
+    {
+     "q": "How does the condemned man explain what he sees?",
+     "o": [
+      "As an accident",
+      "As a game",
+      "As a new law",
+      "As revenge ordered by the traveller"
+     ],
+     "a": 3,
+     "why_uz": "U buni begona sayyoh buyurgan qasos deb o'ylaydi."
+    },
+    {
+     "q": "What surprises the traveller about the working machine?",
+     "o": [
+      "It is quite silent",
+      "It is very loud",
+      "It is burning",
+      "It moves away"
+     ],
+     "a": 0,
+     "why_uz": "Avval g'ijirlagan g'ildirak endi jim: mashina ovozsiz ishlaydi."
+    }
+   ],
+   "recap_uz": "Ofitser mahkumning o'rniga Karavotga yotadi. Mashina uning har bir harakatiga bo'ysunadi. Mahkum buni qasos deb o'ylab, quvonadi va uni bog'lashga yordam beradi. Mashina shubhali darajada jim ishlay boshlaydi.",
+   "note_uz": "Bob boshida sayyoh ofitserning ishini «to'g'ri» deb o'ylaydi. Bu — qahramonning o'yi, hikoyaning xulosasi emas; keyingi bobda u boshqacha ish tutadi."
+  },
+  {
+   "part": null,
+   "title": "The Machine Falls to Pieces",
+   "title_uz": "Mashina parchalanadi",
+   "paras": [
+    {
+     "en": "Because it worked so quietly, the machine positively slipped out of one's attention. The traveller looked across at the soldier and the condemned man. The condemned man was the livelier of the two; everything about the machine interested him; now he bent down, now he stretched up, all the time holding out his forefinger to show the soldier something. This was painful to the traveller. He was determined to stay here to the end, but he would not have borne the sight of the two for long. “Go home,” he said.",
+     "uz": "Shunchalik jim ishlagani uchun mashina go'yo e'tibordan chetda qoldi. Sayyoh askar bilan mahkumga qaradi. Mahkum jonliroq edi, mashinadagi hamma narsa uni qiziqtirardi; u goh engashar, goh cho'zilar, askarga nimadir ko'rsatish uchun ko'rsatkich barmog'ini doim uzatib turardi. Bu sayyohga og'ir botdi. U bu yerda oxirigacha qolishga qaror qilgan edi, lekin bu ikkovining ko'rinishiga uzoq chiday olmasdi. «Uyga boringlar», — dedi u."
+    },
+    {
+     "en": "The soldier might have been ready to do so, but the condemned man took the order as an outright punishment. With folded hands he begged imploringly to be left here, and when the traveller, shaking his head, would not give way, he even knelt down. The traveller saw that orders were of no help here; he was about to go over and drive the two away. Then he heard a noise up in the Draughtsman. He looked up. So was that one cogwheel giving trouble after all? But it was something else.",
+     "uz": "Askar balki bunga tayyor bo'lardi, lekin mahkum bu buyruqni to'ppa-to'g'ri jazo deb qabul qildi. U qo'llarini qovushtirib, shu yerda qoldirishlarini yolvorib so'radi, sayyoh bosh chayqab, ko'nmagach, hatto tiz cho'kdi. Sayyoh bu yerda buyruq kor qilmasligini ko'rdi, borib ikkovini haydamoqchi bo'ldi. Shu payt yuqorida, Chizuvchidan shovqin eshitdi. U tepaga qaradi. Demak, o'sha bitta tishli g'ildirak baribir xalaqit beryaptimi? Lekin bu boshqa narsa edi."
+    },
+    {
+     "en": "Slowly the lid of the Draughtsman rose and then fell fully open. The teeth of a cogwheel showed themselves and rose; soon the whole wheel appeared; it was as if some great force were pressing the Draughtsman together, so that there was no room left for this wheel; the wheel turned until it reached the edge of the Draughtsman, fell down, rolled upright for a little way in the sand and then lay still. But already another was rising up above; many followed it, large ones, small ones and ones that could hardly be told apart; with all of them the same thing happened;",
+     "uz": "Chizuvchining qopqog'i sekin ko'tarildi, keyin butunlay ochilib ketdi. Bir tishli g'ildirakning tishlari ko'rinib, ko'tarildi, tez orada butun g'ildirak paydo bo'ldi; go'yo qandaydir ulkan kuch Chizuvchini siqayotgandek, bu g'ildirakka endi joy qolmagandek edi; g'ildirak Chizuvchining chetigacha aylanib bordi, pastga tushdi, qumda tik holda biroz dumaladi, keyin yotib qoldi. Lekin yuqorida allaqachon boshqasi ko'tarilayotgan edi, uning ortidan ko'plari ergashdi: katta, kichik va bir-biridan zo'rg'a farqlanadiganlari; hammasi bilan bir xil hol yuz berdi;"
+    },
+    {
+     "en": "one kept thinking that the Draughtsman must surely be empty by now; then a new, especially numerous group appeared, rose, fell down, rolled in the sand and settled. Over all this the condemned man quite forgot the traveller's order; the cogwheels delighted him completely; he kept wanting to catch one, and at the same time urged the soldier to help him, but he drew his hand back in fright, for another wheel followed at once, and this, at least when it first came rolling, frightened him.",
+     "uz": "har safar endi Chizuvchi bo'shab qolgan bo'lsa kerak deb o'ylardingiz, shunda yangi, ayniqsa ko'p sonli bir to'da paydo bo'lar, ko'tarilar, pastga tushar, qumda dumalab, yotib qolardi. Bu voqea bilan ovora bo'lib, mahkum sayyohning buyrug'ini butunlay unutdi; tishli g'ildiraklar uni batamom maftun etgan edi; u har gal bittasini tutmoqchi bo'lar, ayni paytda yordam ber deb askarni ham qistar, lekin cho'chib qo'lini tortib olardi, chunki ortidan darrov boshqa g'ildirak kelar va hech bo'lmasa dastlab dumalab kelishida uni qo'rqitardi."
+    },
+    {
+     "en": "The traveller, on the other hand, was very uneasy; the machine was obviously going to pieces; its quiet running was a delusion; he had the feeling that he must now look after the officer, since the officer could no longer take care of himself. But while the fall of the cogwheels claimed his whole attention, he had neglected to watch the rest of the machine; and when now, after the last cogwheel had left the Draughtsman, he bent over the Harrow, he had a new and still worse surprise. The Harrow was not writing, it was only stabbing, and the Bed was not turning the body over but only lifting it, trembling, into the needles.",
+     "uz": "Sayyoh esa, aksincha, juda bezovta edi; mashina, aftidan, parchalanib borardi; uning sokin yurishi aldamchi ekan; sayyoh endi ofitserga o'zi qarashi kerakdek his qildi, chunki u endi o'zi haqida qayg'urolmasdi. Lekin tishli g'ildiraklarning tushishi butun e'tiborini tortib turganda, u mashinaning qolgan qismini kuzatishni unutgan edi; endi, oxirgi g'ildirak Chizuvchini tark etgandan keyin Borona ustiga engashganida, uni yangi, yanada yomonroq kutilmagan hol kutib turardi. Borona yozmayotgan, faqat sanchayotgan edi, Karavot esa tanani aylantirmay, titroq bilan uni ignalarga ko'tarib berayotgan edi, xolos."
+    },
+    {
+     "en": "The traveller wanted to step in, if possible to bring the whole thing to a halt; this was no longer the torture that the officer wished to achieve, this was plain murder. He stretched out his hands. But already the Harrow was rising to the side with the impaled body, as it usually did only in the twelfth hour. The blood flowed in a hundred streams, not mixed with water; the little water pipes too had failed this time.",
+     "uz": "Sayyoh aralashmoqchi, iloji bo'lsa, hammasini to'xtatmoqchi bo'ldi; bu endi ofitser erishmoqchi bo'lgan qiynoq emas, ochiqdan-ochiq qotillik edi. U qo'llarini uzatdi. Lekin Borona sanchilgan tana bilan allaqachon yon tomonga ko'tarilayotgan edi, odatda u buni faqat o'n ikkinchi soatda qilardi. Qon yuz jilg'a bo'lib oqardi, suvga aralashmagan edi, bu safar suv naychalari ham ishlamay qoldi."
+    },
+    {
+     "en": "And now the last thing failed as well: the body did not come loose from the long needles; it streamed with blood but hung over the pit without falling. The Harrow was already about to return to its old position, but, as if noticing itself that it was not yet freed of its burden, it stayed over the pit after all. “Help, will you!” the traveller shouted across to the soldier and the condemned man, and himself took hold of the officer's feet.",
+     "uz": "Endi eng oxirgisi ham ishlamay qoldi: tana uzun ignalardan ajralmadi, undan qon oqar, lekin tushmay, chuqur ustida osilib turardi. Borona eski holatiga qaytmoqchi bo'ldi-yu, go'yo yukidan hali qutulmaganini o'zi sezgandek, chuqur ustida qolaverdi. «Yordam bersalaring-chi!» — deb qichqirdi sayyoh askar bilan mahkumga va o'zi ofitserning oyoqlaridan ushladi."
+    },
+    {
+     "en": "He meant to press against the feet here, while the two were to take hold of the officer's head on the other side, and in this way he was to be lifted slowly off the needles. But now the two could not make up their minds to come; the condemned man actually turned away; the traveller had to go over to them and drive them by force to the officer's head. In doing so he saw, almost against his will, the face of the corpse.",
+     "uz": "U bu yoqdan oyoqlarini itarib turmoqchi, ikkovi esa narigi tomondan ofitserning boshidan ushlashi, shu yo'l bilan uni ignalardan sekin ko'tarib olishlari kerak edi. Lekin ikkovi kelishga botinolmadi; mahkum hatto teskari o'girilib oldi; sayyoh ularning oldiga borib, zo'rlab ofitserning boshi tomonga haydashga majbur bo'ldi. Shunda u deyarli istamay murdaning yuzini ko'rdi."
+    },
+    {
+     "en": "It was as it had been in life; no sign of the promised redemption was to be discovered; what all the others had found in the machine, the officer did not find; the lips were pressed firmly together, the eyes were open and had the expression of life, the gaze was calm and convinced; through the forehead went the point of the great iron spike.",
+     "uz": "U tirikligida qanday bo'lsa, shunday edi; va'da qilingan najotdan hech qanday nishona ko'rinmasdi; boshqalarning hammasi mashinada topgan narsani ofitser topmagan edi; lablar mahkam qisilgan, ko'zlar ochiq, tiriklik ifodasi bor, nigoh sokin va ishonchli edi; peshonasidan esa katta temir tikanning uchi o'tib turardi."
+    }
+   ],
+   "gloss": [
+    {
+     "t": "imploringly",
+     "uz": "yolvorib",
+     "ex": "He begged imploringly to be left here."
+    },
+    {
+     "t": "give way",
+     "uz": "yon bermoq, ko'nmoq",
+     "ex": "The traveller would not give way."
+    },
+    {
+     "t": "outright",
+     "uz": "to'ppa-to'g'ri, ochiqdan-ochiq",
+     "ex": "He took the order as an outright punishment."
+    },
+    {
+     "t": "numerous",
+     "uz": "ko'p sonli",
+     "ex": "A new, especially numerous group of wheels appeared."
+    },
+    {
+     "t": "delusion",
+     "uz": "aldanish, yolg'on tasavvur",
+     "ex": "Its quiet running was a delusion."
+    },
+    {
+     "t": "neglected",
+     "uz": "e'tibordan chetda qoldirdi, unutdi",
+     "ex": "He had neglected to watch the rest of the machine."
+    },
+    {
+     "t": "bring the whole thing to a halt",
+     "uz": "hammasini to'xtatmoq",
+     "ex": "He wanted to bring the whole thing to a halt."
+    },
+    {
+     "t": "burden",
+     "uz": "yuk",
+     "ex": "The Harrow was not yet freed of its burden."
+    },
+    {
+     "t": "against his will",
+     "uz": "istamay, irodasiga qarshi",
+     "ex": "He saw the face almost against his will."
+    },
+    {
+     "t": "redemption",
+     "uz": "najot, xalos bo'lish",
+     "ex": "There was no sign of the promised redemption."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "What comes out of the Draughtsman?",
+     "o": [
+      "Smoke",
+      "Drawings",
+      "Water",
+      "Cogwheels, one after another"
+     ],
+     "a": 3,
+     "why_uz": "Chizuvchi ochilib, undan tishli g'ildiraklar birin-ketin chiqib, qumga tushadi."
+    },
+    {
+     "q": "What is the Harrow doing instead of writing?",
+     "o": [
+      "Only stabbing",
+      "Standing still",
+      "Washing the body",
+      "Turning the body over"
+     ],
+     "a": 0,
+     "why_uz": "Borona yozmaydi, faqat sanchadi: sayyoh buni ochiq qotillik deb ataydi."
+    },
+    {
+     "q": "What does the traveller see in the officer's face?",
+     "o": [
+      "Great joy",
+      "Fear",
+      "No sign of the promised redemption",
+      "A smile"
+     ],
+     "a": 2,
+     "why_uz": "Ofitser boshqalarga va'da qilgan «najot»ni o'zi topmaydi, yuzi tirikligidagidek qoladi."
+    }
+   ],
+   "recap_uz": "Mashina jimgina ishlab, birdan o'zini o'zi buzadi: g'ildiraklari to'kiladi, Borona yozish o'rniga sanchadi. Sayyoh to'xtatishga ulgurmaydi. Ofitser o'ladi, yuzida esa u ishongan najotdan nishona yo'q.",
+   "note_uz": "Bu bobda o'lim sahnasi bor, lekin Kafka uni his-hayajonsiz, xuddi texnik hisobotdek yozadi. Ofitser o'z mashinasi haqida aytgan «oltinchi soat» gaplari bilan solishtiring: va'da va haqiqat orasidagi farq hikoyaning markazida turadi."
+  },
+  {
+   "part": null,
+   "title": "The Teahouse",
+   "title_uz": "Choyxona",
+   "paras": [
+    {
+     "en": "When the traveller, with the soldier and the condemned man behind him, came to the first houses of the colony, the soldier pointed to one of them and said, “Here is the teahouse.” On the ground floor of a house was a deep, low, cave-like room, its walls and ceiling blackened with smoke. Towards the street it was open along its whole width. Although the teahouse differed little from the other houses of the colony, which, except for the palatial buildings of the commandant's office, were all very run down, it nevertheless made on the traveller the impression of a historical memory, and he felt the power of earlier times.",
+     "uz": "Sayyoh, ortida askar va mahkum bilan, koloniyaning ilk uylariga yetib kelganda, askar ulardan birini ko'rsatib dedi: «Choyxona mana shu». Uyning birinchi qavatida ichkari tomoni uzun, past, g'orsimon, devorlari va shifti tutundan qoraygan xona bor edi. Ko'cha tomoni boshdan-oyoq ochiq edi. Komendaturaning saroydek binolaridan tashqari hammasi juda xarob bo'lib ketgan koloniyaning boshqa uylaridan choyxona kam farq qilsa-da, u sayyohda tarixiy bir xotiradek taassurot qoldirdi va u o'tgan zamonlarning kuchini his qildi."
+    },
+    {
+     "en": "He went closer, walked, followed by his companions, between the unoccupied tables that stood in the street in front of the teahouse, and breathed in the cool, musty air that came from inside. “The old man is buried here,” said the soldier. “The priest refused him a place in the graveyard. For a while people were undecided where to bury him; in the end they buried him here. The officer certainly told you nothing about that, for of course it was what he was most ashamed of. A few times he even tried at night to dig the old man up, but he was always chased away.”",
+     "uz": "U yaqinroq bordi, hamrohlari ergashgan holda choyxona oldida, ko'chada turgan bo'sh stollar orasidan o'tib, ichkaridan kelayotgan salqin, dim havodan nafas oldi. «Qariya shu yerga ko'milgan, — dedi askar. — Ruhoniy unga qabristondan joy bermagan. Bir muddat uni qayerga ko'mishni bilishmadi, oxiri shu yerga ko'mishdi. Ofitser bu haqda sizga, albatta, hech narsa aytmagan, chunki u, tabiiyki, eng ko'p shundan uyalardi. U hatto bir necha marta kechasi qariyani kovlab olmoqchi ham bo'lgan, lekin har safar haydab yuborishgan»."
+    },
+    {
+     "en": "“Where is the grave?” asked the traveller, who could not believe the soldier. At once both of them, the soldier and the condemned man alike, ran ahead of him and pointed with outstretched hands to where the grave was supposed to be. They led the traveller as far as the back wall, where guests were sitting at a few tables. They were probably dock workers, strong men with short, glossy black full beards. All were without coats, their shirts were torn; they were poor, humbled people.",
+     "uz": "«Qabr qayerda?» — deb so'radi askarga ishonolmagan sayyoh. Askar ham, mahkum ham darrov uning oldiga tushib yugurishdi va qo'llarini cho'zib, qabr bo'lishi kerak bo'lgan joyni ko'rsatishdi. Ular sayyohni orqa devorgacha olib borishdi, u yerda bir necha stolda mehmonlar o'tirishardi. Ular, ehtimol, port ishchilari edi: kalta, yaltiroq qora soqolli baquvvat erkaklar. Hammasi kamzulsiz, ko'ylaklari yirtiq edi; bu kambag'al, xo'rlangan xalq edi."
+    },
+    {
+     "en": "As the traveller approached, some of them got up, pressed themselves against the wall and looked towards him. “He's a foreigner,” went the whisper around the traveller, “he wants to see the grave.” They pushed aside one of the tables, under which there really was a gravestone. It was a simple stone, low enough to be hidden under a table. It bore an inscription in very small letters; to read it the traveller had to kneel down.",
+     "uz": "Sayyoh yaqinlashganda, ba'zilari o'rnidan turib, devorga qisilishdi va unga qarab turishdi. «Begona ekan, — degan shivir-shivir taraldi sayyoh atrofida, — qabrni ko'rmoqchi». Ular stollardan birini surishdi, uning ostida haqiqatan ham qabrtosh bor edi. Bu oddiy tosh edi, stol ostida yashirsa bo'ladigan darajada past. Unda juda mayda harflar bilan yozuv bor edi, uni o'qish uchun sayyoh tiz cho'kishi kerak bo'ldi."
+    },
+    {
+     "en": "It read, “Here rests the old commandant. His followers, who may now bear no name, have dug this grave for him and set this stone. There is a prophecy that after a certain number of years the commandant will rise again and from this house will lead his followers to the reconquest of the colony. Believe and wait!” When the traveller had read this and stood up, he saw the men standing round him and smiling, as if they had read the inscription with him, had found it ridiculous, and were calling on him to join their opinion.",
+     "uz": "Unda shunday deyilgan edi: «Bu yerda eski komendant yotibdi. Hozir o'z nomini aytishi mumkin bo'lmagan izdoshlari unga shu qabrni qazib, shu toshni qo'yishdi. Bir bashorat bor: komendant ma'lum yillardan keyin qayta tiriladi va izdoshlarini shu uydan koloniyani qayta zabt etishga boshlaydi. Ishoning va kuting!» Sayyoh buni o'qib, o'rnidan turganda, atrofida erkaklar jilmayib turganini ko'rdi; go'yo ular ham yozuvni u bilan birga o'qib, kulgili deb topishgan va uni ham o'z fikrlariga qo'shilishga chaqirishayotgandek edi."
+    },
+    {
+     "en": "The traveller acted as if he did not notice this, distributed a few coins among them, waited until the table had been pushed back over the grave, left the teahouse and went to the harbour. In the teahouse the soldier and the condemned man had found acquaintances who held them back. But they must soon have torn themselves away from them, for the traveller was only halfway down the long flight of steps that led to the boats when they were already running after him.",
+     "uz": "Sayyoh buni sezmagandek bo'lib, ularga bir nechta tanga ulashdi, stol qabr ustiga qaytib surilguncha kutdi, choyxonadan chiqib, portga ketdi. Askar bilan mahkum choyxonada tanishlarini uchratib, ular bilan ushlanib qolishgan edi. Lekin ko'p o'tmay ulardan qutulib chiqishgan bo'lsa kerak, chunki sayyoh qayiqlarga olib tushadigan uzun zinaning endigina yarmida ekan, ular ortidan yugurib kelishayotgan edi."
+    },
+    {
+     "en": "Probably they wanted to force the traveller at the last moment to take them with him. While the traveller was down below, bargaining with a boatman about the crossing to the steamer, the two raced down the steps, in silence, for they did not dare to shout. But when they arrived below, the traveller was already in the boat, and the boatman was just casting off from the shore. They could still have jumped into the boat, but the traveller lifted a heavy knotted rope from the floor, threatened them with it, and so kept them from the leap.",
+     "uz": "Ehtimol, ular oxirgi lahzada sayyohni o'zlarini ham olib ketishga majbur qilmoqchi edi. Sayyoh pastda kemagacha eltib qo'yish haqida qayiqchi bilan savdolashayotganda, ikkovi zinadan indamay chopib tushishardi, chunki qichqirishga jur'at etishmasdi. Lekin ular pastga yetib kelganda, sayyoh allaqachon qayiqda edi, qayiqchi esa endigina qirg'oqdan uzilayotgan edi. Ular hali ham qayiqqa sakrab tushishlari mumkin edi, lekin sayyoh qayiq tubidan og'ir, tugunli arqonni ko'tarib, ularga po'pisa qildi va shu bilan ularni sakrashdan to'xtatib qoldi."
+    }
+   ],
+   "gloss": [
+    {
+     "t": "run down",
+     "uz": "xarob, tashlandiq",
+     "ex": "The other houses were all very run down."
+    },
+    {
+     "t": "musty",
+     "uz": "dim, mog'or hidli",
+     "ex": "He breathed in the cool, musty air."
+    },
+    {
+     "t": "graveyard",
+     "uz": "qabriston",
+     "ex": "The priest refused him a place in the graveyard."
+    },
+    {
+     "t": "dock workers",
+     "uz": "port ishchilari",
+     "ex": "The guests were probably dock workers."
+    },
+    {
+     "t": "humbled",
+     "uz": "xo'rlangan, kamsitilgan",
+     "ex": "They were poor, humbled people."
+    },
+    {
+     "t": "inscription",
+     "uz": "bitik, yozuv",
+     "ex": "The stone bore an inscription in very small letters."
+    },
+    {
+     "t": "prophecy",
+     "uz": "bashorat",
+     "ex": "There is a prophecy that he will rise again."
+    },
+    {
+     "t": "reconquest",
+     "uz": "qayta zabt etish",
+     "ex": "He will lead them to the reconquest of the colony."
+    },
+    {
+     "t": "acquaintances",
+     "uz": "tanishlar",
+     "ex": "They had found acquaintances in the teahouse."
+    },
+    {
+     "t": "casting off",
+     "uz": "qirg'oqdan uzilish",
+     "ex": "The boatman was just casting off from the shore."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "Why is the old commandant buried in the teahouse?",
+     "o": [
+      "He owned it",
+      "The priest refused him a place in the graveyard",
+      "He asked for it",
+      "It was the commandant's office before"
+     ],
+     "a": 1,
+     "why_uz": "Askarning aytishicha, ruhoniy unga qabristondan joy bermagan."
+    },
+    {
+     "q": "What does the gravestone promise?",
+     "o": [
+      "A treasure",
+      "A new machine",
+      "The old commandant's return",
+      "Peace for all"
+     ],
+     "a": 2,
+     "why_uz": "Yozuvda u ma'lum yillardan keyin tirilib, koloniyani qayta egallaydi, deyilgan."
+    },
+    {
+     "q": "What does the traveller do when the two men reach the boat?",
+     "o": [
+      "He keeps them away with a rope",
+      "He takes them with him",
+      "He gives them money",
+      "He goes back to the colony"
+     ],
+     "a": 0,
+     "why_uz": "U tugunli arqon bilan po'pisa qilib, ularni qayiqqa sakrashdan to'xtatadi."
+    }
+   ],
+   "recap_uz": "Sayyoh choyxonada stol ostiga yashirilgan eski komendantning qabrini va uning qaytishi haqidagi bashoratni ko'radi. Keyin orolni tark etadi va askar bilan mahkumni qayiqqa yaqinlashtirmaydi.",
+   "note_uz": "Asl matnda shu bobdan oldin yagona bo'lim ajratgichi (yulduzchalar) bor. Hikoya xulosa aytmay tugaydi: sayyoh ketadi, lekin «eski tartib» qaytishi haqidagi bashorat qoladi."
+  }
+ ]
+}
