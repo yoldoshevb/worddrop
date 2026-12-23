@@ -1,0 +1,752 @@
+{
+ "id": "kafka-a-hunger-artist",
+ "title": "A Hunger Artist",
+ "author": "Franz Kafka",
+ "year": 1922,
+ "orig_lang": "de",
+ "edition": "full",
+ "level": "B2–C1",
+ "genres": [
+  "Hikoya",
+  "Klassika",
+  "Ekzistensializm"
+ ],
+ "sort": 17,
+ "free_chapters": 1,
+ "published": true,
+ "cover": {
+  "bg": "#E3C7B1",
+  "ink": "#151410",
+  "accent": "#3A2D25",
+  "motif": "none",
+  "img": "/lit-covers/kafka-a-hunger-artist.v1.webp"
+ },
+ "meta": {
+  "title_uz": "Ochlik san'atkori",
+  "orig_title": "Ein Hungerkünstler",
+  "blurb_uz": "Bir vaqtlar butun shahar qafasda poxol ustida o'tirgan ochlik san'atkorini ko'rgani kelardi. Och yurish — uning san'ati, sha'ni va hayotining ma'nosi. Lekin unga hech kim to'liq ishonmaydi, uni qirq kundan ortiq och yurishga qo'yishmaydi, keyin esa olomon birdan boshqa tomoshalarga o'tib ketadi. Kafka bu g'alati kasb orqali san'at, yolg'izlik va tushunilmaslik haqida so'zlaydi.",
+  "why_uz": "Kafkaning eng mashhur va eng mukammal hikoyalaridan biri, taxminan 20–25 daqiqada o'qiladi. Uzun, lekin aniq gaplar, nozik kinoya va kutilmagan yakun. B2–C1 o'quvchi uchun his-tuyg'u, tomosha va san'atga oid so'zlarni o'rganishga juda mos.",
+  "author_uz": "Frans Kafka (1883–1924) — Pragada tug'ilgan, nemis tilida yozgan yozuvchi. Kunduzi sug'urta idorasida ishlab, kechalari yozgan. «Ochlik san'atkori»ni 1922-yilda yozgan; shu nomdagi to'plamning sinov nusxalarini u umrining so'nggi kunlarida tuzatgan va kitob o'limidan keyin chiqqan.",
+  "edition_uz": "To'liq matn. Hikoya 1922-yilda chiqqan, Kafka 1924-yilda vafot etgan — asar jamoat mulki. Inglizcha matn — WordDrop'ning nemischa asl nusxadan qilgan yangi tarjimasi; o'zbekcha parallel tarjima ham WordDrop'niki. Asl hikoya boblarga bo'linmagan (faqat ikki joyda tanaffus bor); o'qish qulay bo'lishi uchun WordDrop uni 5 bobga ajratdi, bob nomlari ham bizniki. Uzun xatboshilar bo'lingan, matn qisqartirilmagan.",
+  "source_uz": "Manba: «Ein Hungerkünstler», Die neue Rundschau jurnali, 1922 (Project Gutenberg #30655).",
+  "warn_uz": "Hikoyada uzoq och yurish, holdan toyish va bosh qahramonning o'limi tasvirlangan. Bu badiiy timsol, namuna emas. Agar ovqatlanish bilan bog'liq mavzular sizga shaxsan og'ir bo'lsa, ishongan odamingiz yoki mutaxassis bilan gaplashing.",
+  "characters": [
+   {
+    "name": "The Hunger Artist",
+    "uz": "Ochlik san'atkori — och yurishni san'at deb biladigan, tushunilmaganidan qiynaladigan odam. Ismi aytilmaydi."
+   },
+   {
+    "name": "The Impresario",
+    "uz": "Impresario — uning tomoshalarini uyushtiradigan hamrohi. Och yurishni qirq kun bilan cheklaydi, chunki keyin tomoshabin kamayadi."
+   },
+   {
+    "name": "The Guards",
+    "uz": "Qorovullar — xalq saylagan kuzatuvchilar, odatda qassoblar. Beparvolari san'atkorni eng ko'p qiynaydi."
+   },
+   {
+    "name": "The Public",
+    "uz": "Tomoshabinlar — avval qoyil qoladi, keyin birdan yuz o'giradi va sirkda faqat hayvonlarni ko'rgani shoshiladi."
+   },
+   {
+    "name": "The Overseer",
+    "uz": "Nazoratchi — sirk xodimi. San'atkorning so'nggi so'zlarini faqat u eshitadi."
+   },
+   {
+    "name": "The Panther",
+    "uz": "Qoplon — san'atkordan keyin qafasga qo'yilgan, hayotga to'la yosh yirtqich."
+   }
+  ],
+  "themes": [
+   {
+    "t": "Art and its audience",
+    "uz": "San'at va tomoshabin — olomon san'atni emas, tomoshani ko'radi va bir kunda undan voz kechadi."
+   },
+   {
+    "t": "Being misunderstood",
+    "uz": "Tushunilmaslik — san'atkorga ishonishmaydi, unga achinganlar ham uni noto'g'ri tushunadi."
+   },
+   {
+    "t": "Isolation",
+    "uz": "Yolg'izlik — qafas uni odamlardan ajratadi, lekin uni ko'rsatadigan ham shu qafas."
+   },
+   {
+    "t": "Perfection",
+    "uz": "Mukammallik — u o'zidan hech qachon qoniqmaydi va o'zidan ham o'tib ketishni orzu qiladi."
+   },
+   {
+    "t": "Appetite for life",
+    "uz": "Hayotga ishtaha — san'atkor o'ziga yoqadigan «taom»ni topmaydi, qoplon esa hayotdan zavq oladi."
+   }
+  ]
+ },
+ "chapters": [
+  {
+   "part": null,
+   "title": "The Cage",
+   "title_uz": "Qafas",
+   "paras": [
+    {
+     "en": "Over the last few decades, interest in hunger artists has declined a great deal. In earlier days it paid very well to put on large shows of this kind under one's own management; today that is quite impossible. Those were different times. Back then the whole town was occupied with the hunger artist; from one day of fasting to the next, the public's involvement grew; everyone wanted to see the hunger artist at least once a day. On the later days there were season-ticket holders who sat for days on end in front of the small barred cage; viewings were held at night too, by torchlight, to increase the effect.",
+     "uz": "So'nggi o'n yilliklarda ochlik san'atkorlariga bo'lgan qiziqish juda pasayib ketdi. Ilgari bunday katta tomoshalarni o'z hisobidan uyushtirish yaxshi daromad keltirardi, bugun esa buning mutlaqo iloji yo'q. U paytlar boshqacha zamon edi. O'shanda butun shahar ochlik san'atkori bilan band bo'lardi; och o'tgan har kun sayin odamlarning ishtiroki ortib borardi; har kim ochlik san'atkorini kuniga kamida bir marta ko'rishni istardi. Keyingi kunlarda abonement olganlar ham bo'lar, ular kichkina panjarali qafas oldida kunlab o'tirishardi; ta'sirini kuchaytirish uchun kechasi ham, mash'ala yorug'ida, tomoshalar o'tkazilardi."
+    },
+    {
+     "en": "On fine days the cage was carried out into the open, and then it was especially the children to whom the hunger artist was shown. For the adults he was often no more than a bit of fun, in which they took part because it was the fashion; but the children watched in amazement, open-mouthed, holding one another by the hand for safety, as he sat there on scattered straw, scorning even a chair: a pale man in black tights, his ribs standing out powerfully.",
+     "uz": "Havo ochiq kunlari qafas tashqariga olib chiqilar, shunda ochlik san'atkori, ayniqsa, bolalarga ko'rsatilardi. Kattalar uchun u ko'pincha shunchaki bir ermak bo'lib, ular bunda urf bo'lgani uchungina qatnashardi; bolalar esa og'zini ochib, ehtiyot shart bir-birining qo'lidan ushlab, hayrat bilan tomosha qilishardi: u hatto kursini ham mensimay, yerga sochilgan poxol ustida o'tirardi — rangpar, qora triko kiygan, qovurg'alari qattiq bo'rtib chiqqan bir odam."
+    },
+    {
+     "en": "Now and then he nodded politely and answered questions with a strained smile; he even stretched his arm out through the bars so that people could feel how thin it was. But then he sank completely back into himself, took no notice of anyone, not even of the striking of the clock, which was so important to him and was the only piece of furniture in the cage, but only gazed straight ahead with eyes almost closed, sipping now and again from a tiny glass of water to moisten his lips.",
+     "uz": "Ba'zan u xushmuomalalik bilan bosh irg'ar, zo'raki tabassum bilan savollarga javob berar, hatto qanchalik ozg'inligini ushlab ko'rishlari uchun qo'lini panjaradan tashqariga uzatardi. Lekin keyin yana butunlay o'z ichiga cho'kib ketar, hech kimga, hatto o'zi uchun shunchalik muhim bo'lgan va qafasdagi yagona jihoz hisoblangan soatning zangiga ham e'tibor bermas, faqat deyarli yumuq ko'zlari bilan oldinga tikilib o'tirar va onda-sonda lablarini namlash uchun mittigina stakandan suv ho'plab qo'yardi."
+    },
+    {
+     "en": "Besides the spectators, who came and went, there were also permanent guards chosen by the public, usually butchers, strangely enough. Always three at a time, they had the task of watching the hunger artist day and night, in case he should take food after all by some secret means. But this was purely a formality, introduced to reassure the masses, for those in the know were well aware that during his fast the hunger artist would never, under any circumstances, not even under force, have eaten the smallest thing; the honour of his art forbade it.",
+     "uz": "Almashib turadigan tomoshabinlardan tashqari, xalq saylagan doimiy qorovullar ham bor edi; ajablanarlisi shundaki, ular odatda qassoblar bo'lardi. Har doim uchtadan bo'lib, ular ochlik san'atkorini kechayu kunduz kuzatib turishlari kerak edi, toki u biror yashirin yo'l bilan baribir ovqat yeb qo'ymasin. Lekin bu ommani tinchlantirish uchun joriy etilgan rasmiyatchilikdan boshqa narsa emasdi, chunki xabardor odamlar yaxshi bilardi: ochlik san'atkori och yurish davrida hech qachon, hech qanday sharoitda, hatto majburlashganda ham, zarracha narsa yemagan bo'lardi; san'atining sha'ni bunga yo'l qo'ymasdi."
+    },
+    {
+     "en": "Not every guard could understand this, of course. Sometimes there were groups on night watch who did their guarding very carelessly, who deliberately sat down together in a far corner and buried themselves in a game of cards, with the obvious intention of allowing the hunger artist a little refreshment, which, in their opinion, he could produce from some secret store. Nothing tormented the hunger artist more than guards like these; they made him miserable; they made fasting terribly hard for him.",
+     "uz": "Albatta, buni har bir qorovul ham tushuna olmasdi. Ba'zan shunday tungi qorovullar guruhi chiqib qolardiki, ular kuzatuvni juda bo'sh olib borar, ataylab uzoqroq burchakka to'planib o'tirib, qarta o'yiniga sho'ng'ib ketishardi. Niyatlari ochiq ko'rinib turardi: ochlik san'atkoriga biroz tamaddi qilib olishga imkon berish; ularning fikricha, u buni qandaydir yashirin zaxirasidan olib chiqishi mumkin edi. Ochlik san'atkorini bunday qorovullardan ko'ra ko'proq qiynaydigan narsa yo'q edi; ular uni ma'yus qilib qo'yar, och yurishini dahshatli darajada og'irlashtirardi."
+    },
+    {
+     "en": "Sometimes he overcame his weakness and sang during their watch for as long as he could possibly keep it up, to show these people how unjustly they suspected him. But it did little good; they merely marvelled at his skill in being able to eat even while singing. He much preferred the guards who sat down close to the bars, who were not satisfied with the dim night lighting of the hall, but shone on him the electric torches that the impresario had put at their disposal.",
+     "uz": "Ba'zan u zaifligini yengib, ularning navbatchiligi paytida kuchi yetguncha qo'shiq aytardi — bu odamlarga undan qanchalik nohaq shubhalanayotganlarini ko'rsatish uchun. Lekin buning foydasi kam edi; ular faqat uning hatto qo'shiq aytayotib ham ovqat yeya olish mahoratiga qoyil qolishardi. Unga panjaraga yaqin o'tiradigan, zalning xira tungi yorug'ligi bilan qanoatlanmay, impresario ularga berib qo'ygan elektr qo'l fonarlarini unga yoritib turadigan qorovullar ancha ko'proq yoqardi."
+    },
+    {
+     "en": "The harsh light did not disturb him at all; he could not sleep in any case, and doze a little he always could, in any light and at any hour, even in a noisy, overcrowded hall. He was very willing to spend the whole night without sleep in the company of such guards; he was ready to joke with them, to tell them stories from his wandering life, and then to listen to their own stories in turn, all just to keep them awake, so that he could show them again and again that he had nothing to eat in his cage and that he was fasting as none of them could have done.",
+     "uz": "O'tkir yorug'lik unga mutlaqo xalaqit bermasdi; axir u baribir uxlay olmasdi, biroz mudrashni esa har qanday yorug'likda, istalgan soatda, hatto liq to'la, shovqinli zalda ham uddalardi. Bunday qorovullar bilan butun tunni uyqusiz o'tkazishga u jon deb rozi edi; ular bilan hazillashishga, sayyor hayotidan hikoyalar aytib berishga, keyin o'z navbatida ularning hikoyalarini tinglashga tayyor edi — hammasi ularni uyg'oq tutish uchun, qafasida yeyishga hech narsa yo'qligini va ularning birortasi eplay olmaydigan darajada och yurayotganini qayta-qayta ko'rsata olish uchun edi."
+    },
+    {
+     "en": "But he was happiest of all when morning came and a lavish breakfast was brought to them at his expense, on which they threw themselves with the appetite of healthy men after a wearisome night of watching. There were, it is true, even people who wanted to see in this breakfast an improper attempt to influence the guards, but that was going too far; and when they were asked whether they, for instance, would care to take over the night watch without breakfast, purely for the sake of the cause, they slipped away, but they held on to their suspicions all the same.",
+     "uz": "Lekin u eng baxtli bo'ladigan payt — tong otib, uning hisobidan qorovullarga to'kin-sochin nonushta keltirilgan payt edi; ular mashaqqatli bedor tundan keyin sog'lom erkaklar ishtahasi bilan unga tashlanishardi. To'g'ri, hatto bu nonushtada qorovullarga nojo'ya ta'sir o'tkazishni ko'rmoqchi bo'lganlar ham topilardi, lekin bu endi haddan oshish edi; ulardan, masalan, faqat ishning o'zi uchun, nonushtasiz tungi navbatchilikni zimmalariga olishni xohlaysizmi, deb so'ralganda, ular sekin juftakni rostlab qolishar, biroq shubhalaridan baribir qaytishmasdi."
+    }
+   ],
+   "gloss": [
+    {
+     "t": "decline",
+     "uz": "pasaymoq, kamaymoq",
+     "ex": "Interest in hunger artists has declined a great deal."
+    },
+    {
+     "t": "season-ticket holders",
+     "uz": "abonement egalari",
+     "ex": "On the later days there were season-ticket holders who sat for days on end in front of the cage."
+    },
+    {
+     "t": "open-mouthed",
+     "uz": "og'zi ochilib (hayratdan)",
+     "ex": "The children watched in amazement, open-mouthed."
+    },
+    {
+     "t": "strained smile",
+     "uz": "zo'raki tabassum",
+     "ex": "He answered questions with a strained smile."
+    },
+    {
+     "t": "moisten",
+     "uz": "namlamoq",
+     "ex": "He sipped water to moisten his lips."
+    },
+    {
+     "t": "formality",
+     "uz": "rasmiyatchilik",
+     "ex": "This was purely a formality, introduced to reassure the masses."
+    },
+    {
+     "t": "those in the know",
+     "uz": "xabardor odamlar",
+     "ex": "Those in the know were well aware that he would never eat."
+    },
+    {
+     "t": "torment",
+     "uz": "qiynamoq, azoblamoq",
+     "ex": "Nothing tormented the hunger artist more than guards like these."
+    },
+    {
+     "t": "impresario",
+     "uz": "impresario (san'atkorning tomoshalarini tashkil qiluvchi)",
+     "ex": "They shone on him the electric torches that the impresario had given them."
+    },
+    {
+     "t": "lavish",
+     "uz": "to'kin-sochin, dabdabali",
+     "ex": "A lavish breakfast was brought to them at his expense."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "Why was the hunger artist guarded day and night?",
+     "o": [
+      "To protect him from the crowd",
+      "To reassure the public that he was not eating in secret",
+      "Because he had tried to escape",
+      "Because the cage was not locked"
+     ],
+     "a": 1,
+     "why_uz": "Qorovullar ommani tinchlantirish uchun edi: xabardor odamlar uning baribir yemasligini bilardi."
+    },
+    {
+     "q": "Which guards did he like best?",
+     "o": [
+      "Those who played cards in a corner",
+      "Those who fell asleep",
+      "Those who brought him food",
+      "Those who sat close and shone torches on him"
+     ],
+     "a": 3,
+     "why_uz": "Yaqin o'tirib fonar yoritadigan qorovullar uning halol ekanini o'z ko'zi bilan ko'rardi."
+    },
+    {
+     "q": "What did the careless guards think when he sang?",
+     "o": [
+      "That he was clever enough to eat while singing",
+      "That he had gone mad",
+      "That he wanted to be released",
+      "That he was no longer hungry"
+     ],
+     "a": 0,
+     "why_uz": "Qo'shiq ham yordam bermasdi: ular uning qo'shiq aytib turib ham ovqat yeya olishiga qoyil qolishardi."
+    }
+   ],
+   "recap_uz": "Hikoyachi ochlik san'atkorlari mashhur bo'lgan zamonni eslaydi. Butun shahar qafasda poxol ustida o'tirgan rangpar odamni ko'rgani keladi, bolalar unga hayrat bilan qaraydi. Uni kechayu kunduz qorovullar, odatda qassoblar, kuzatadi. Beparvo qorovullar uni qiynaydi, chunki ular undan shubhalanadi; hushyor qorovullar bilan esa u tun bo'yi suhbatlashishga tayyor.",
+   "note_uz": "Bu Kafka o'ylab topgan kasb emas: XIX asr oxiri — XX asr boshida Yevropa va Amerikada «ochlik san'atkorlari» haqiqatan ham pul evaziga tomosha ko'rsatgan. Birinchi kinoyaga e'tibor bering: och odamni go'sht sotadigan qassoblar qo'riqlaydi. Yana bir muhim nuqta — uni ochlik emas, ishonmaslik qiynaydi."
+  },
+  {
+   "part": null,
+   "title": "Forty Days",
+   "title_uz": "Qirq kun",
+   "paras": [
+    {
+     "en": "This, though, was one of those suspicions that simply could not be separated from fasting at all. For nobody was in a position to spend every day and night without a break as a guard beside the hunger artist, and so nobody could know from his own observation whether the fast had really been kept without interruption and without fault. Only the hunger artist himself could know that; only he, therefore, could at the same time be the spectator fully satisfied by his own fasting.",
+     "uz": "Darvoqe, bu och yurishdan umuman ajratib bo'lmaydigan shubhalardan biri edi. Zero, hech kim ochlik san'atkori yonida barcha kunu tunlarni uzluksiz qorovul bo'lib o'tkaza olmasdi, demak, haqiqatan ham uzluksiz va bekamu ko'st och yurilganmi-yo'qmi, buni hech kim o'z ko'zi bilan ko'rib bila olmasdi. Buni faqat ochlik san'atkorining o'zi bilishi mumkin edi; demak, o'z ochligidan to'la qoniqqan tomoshabin ham bir vaqtning o'zida faqat uning o'zi bo'la olardi."
+    },
+    {
+     "en": "Yet he, for another reason, was never satisfied. Perhaps it was not fasting at all that had made him so terribly thin that some people, to their regret, had to stay away from the shows because they could not bear the sight of him; perhaps he had become so thin only out of dissatisfaction with himself. For he alone knew what not even those in the know were aware of: how easy it was to fast. It was the easiest thing in the world.",
+     "uz": "Lekin u boshqa bir sabab bilan hech qachon qoniqmasdi. Ba'zi odamlar, afsuski, uning ko'rinishiga chiday olmay tomoshalarga kelmay qo'yishga majbur bo'lardi — ehtimol, uni bunchalik ozdirib yuborgan narsa ochlik emasdir; balki u faqat o'zidan norozilikdan shunchalik ozib ketgandir. Zero, xabardor odamlar ham bilmaydigan narsani yolg'iz uning o'zi bilardi: och yurish qanchalik oson ekanini. Bu dunyodagi eng oson ish edi."
+    },
+    {
+     "en": "He did not keep it a secret, either, but people did not believe him; at best they thought him modest, but mostly they thought he was hungry for publicity, or even a swindler, for whom fasting was easy, to be sure, because he knew how to make it easy, and who then even had the nerve to half admit it. All this he had to put up with, and over the years he had grown used to it, but inwardly this dissatisfaction kept gnawing at him, and never yet, after any period of fasting — this much had to be said for him — had he left the cage of his own free will.",
+     "uz": "U buni sir ham tutmasdi, lekin odamlar unga ishonmasdi: nari borsa kamtar deb bilishar, ko'pincha esa reklamaga o'ch yoki hatto firibgar deb hisoblashardi — go'yo unga och yurish, albatta, oson, chunki u buni o'ziga osonlashtirish yo'lini biladi, yana buni yarim-yorti tan olishga yuzi ham chidaydi. Bularning hammasiga u chidashi kerak edi va yillar davomida ko'nikib ham qolgandi, lekin bu qoniqmaslik uni ichidan doim kemirardi va hali hech qachon, birorta ochlik davridan keyin — bunga guvohlik berish kerak — u qafasni o'z ixtiyori bilan tark etmagandi."
+    },
+    {
+     "en": "The impresario had set forty days as the maximum length of a fast; beyond that he never let a fast continue, not even in the great cities of the world, and he had good reason. Experience showed that for about forty days one could whip up a town's interest more and more by gradually increasing the advertising, but after that the public failed to respond, and a marked drop in attendance could be observed. Naturally there were small differences in this respect between towns and countries, but as a rule forty days was the limit.",
+     "uz": "Impresario och yurishning eng uzoq muddatini qirq kun qilib belgilagan edi; bundan ortiqqa u hech qachon, hatto dunyoning eng katta shaharlarida ham, yo'l qo'ymasdi va buning yaxshi sababi bor edi. Tajriba ko'rsatishicha, taxminan qirq kun davomida reklamani asta-sekin kuchaytirib, shahar qiziqishini tobora avj oldirish mumkin edi, lekin keyin tomoshabinlar javob bermay qo'yar, kelayotganlar soni sezilarli kamaygani ko'rinardi. Albatta, bu borada shaharlar va mamlakatlar orasida kichik farqlar bor edi, ammo umumiy qoida shunday edi: qirq kun — eng ko'pi."
+    },
+    {
+     "en": "And so on the fortieth day the door of the cage, which was garlanded with flowers, was opened; an enthusiastic audience filled the amphitheatre; a military band played; two doctors entered the cage to take the necessary measurements of the hunger artist, and the results were announced to the hall through a megaphone; and finally two young ladies came, happy that they of all people had been chosen by lot, and wanted to lead the hunger artist out of the cage and down a few steps, to where a carefully selected invalid's meal was laid out on a small table.",
+     "uz": "Shunday qilib, qirqinchi kuni gullar bilan o'ralgan qafas eshigi ochilar, zavqqa to'lgan tomoshabinlar amfiteatrni to'ldirar, harbiy orkestr kuy chalardi; ikki shifokor ochlik san'atkorini zarur o'lchovlardan o'tkazish uchun qafasga kirar, natijalar megafon orqali zalga e'lon qilinardi; nihoyat, qur'a aynan o'zlariga chiqqanidan baxtiyor ikki yosh xonim kelib, ochlik san'atkorini qafasdan bir necha zina pastga, kichkina stolcha ustiga sinchiklab tanlangan parhez taom tortilgan joyga olib tushmoqchi bo'lishardi."
+    },
+    {
+     "en": "And at this moment the hunger artist always resisted. He did still lay his bony arms of his own accord in the hands that the ladies, bending down to him, held out so helpfully, but stand up he would not. Why stop now, of all times, after forty days? He could have held out much longer, without limit; why stop precisely now, when he was at his best, no, not even yet at his best, in fasting?",
+     "uz": "Va xuddi shu lahzada ochlik san'atkori doim qarshilik ko'rsatardi. U suyak bo'lib qolgan qo'llarini o'ziga engashgan xonimlarning yordamga shay uzatilgan qo'llariga hali o'z ixtiyori bilan qo'yar, lekin o'rnidan turishni istamasdi. Nega aynan hozir, qirq kundan keyin to'xtash kerak? U yana uzoq, cheksiz uzoq chiday olardi; nega aynan hozir, och yurishning ayni avjida, yo'q, hali avjiga ham chiqmagan paytida to'xtash kerak?"
+    },
+    {
+     "en": "Why did they want to rob him of the glory of fasting on, of becoming not only the greatest hunger artist of all time, which he probably was already, but also of surpassing himself beyond anything that could be imagined, since he felt that there were no limits to his ability to fast? Why did this crowd, which claimed to admire him so much, have so little patience with him? If he could stand to go on fasting, why could they not stand it?",
+     "uz": "Nega uni yana och yurish shon-shuhratidan mahrum qilishmoqchi — nafaqat barcha zamonlarning eng buyuk ochlik san'atkoriga aylanish (u, ehtimol, allaqachon shunday edi), balki aqlga sig'mas darajada o'zidan ham o'tib ketish shuhratidan? Axir u och yurish qobiliyatining hech qanday chegarasini his qilmasdi-ku. Unga shunchalik qoyil qolayotganini da'vo qilgan bu olomonning nega unga sabri shunchalik kam? U yana och yurishga chidasa, nega ular bunga chiday olmaydi?"
+    },
+    {
+     "en": "Besides, he was tired and comfortable sitting in the straw, and now he was supposed to raise himself up to his full height and go to that food, the very thought of which already gave him a nausea that he suppressed, with great effort, only out of consideration for the ladies. And he looked up into the eyes of these ladies, who seemed so friendly and were in reality so cruel, and shook the head that was far too heavy for his weak neck.",
+     "uz": "Buning ustiga u charchagan, poxolda yaxshi o'tirgandi; endi esa qaddini baland va uzun rostlab, o'sha taom tomon borishi kerak edi, holbuki uning xayolining o'ziyoq ko'nglini behuzur qilar, buni sirtiga chiqarmaslikka u faqat xonimlarning hurmati uchun arang erishardi. Va u shunchalik mehribon ko'ringan, aslida esa shunchalik shafqatsiz xonimlarning ko'zlariga pastdan qarab, zaif bo'yniga haddan tashqari og'irlik qilayotgan boshini chayqardi."
+    },
+    {
+     "en": "But then happened what always happened. The impresario came, and in silence — the music made talking impossible — he raised his arms above the hunger artist, as if he were inviting heaven to take a look at its handiwork here on the straw, at this pitiable martyr; and a martyr the hunger artist certainly was, only in quite a different sense. He took the hunger artist round his thin waist, with exaggerated care, meaning to make everyone believe what a fragile object he had to deal with here; and he handed him over — not without secretly giving him a little shake, so that the hunger artist's legs and upper body swayed helplessly to and fro — to the ladies, who in the meantime had turned deathly pale.",
+     "uz": "Lekin keyin har doim bo'ladigan narsa sodir bo'lardi. Impresario kelar, indamay — musiqa gaplashishga imkon bermasdi — qo'llarini ochlik san'atkori ustiga ko'tarar, go'yo osmonni bu yerda, poxol ustida yotgan o'z ijodiga, bu achinarli jafokashga bir nazar tashlashga chorlayotgandek bo'lardi; ochlik san'atkori haqiqatan ham jafokash edi, faqat butunlay boshqa ma'noda. Keyin uning ingichka belidan quchoqlar, bunda bo'rttirilgan ehtiyotkorlik bilan qo'lidagi narsa naqadar mo'rt ekaniga hammani ishontirmoqchi bo'lardi; so'ng uni — yashirincha sal silkitib qo'yishni ham unutmay, shunda ochlik san'atkorining oyoqlari va gavdasi ixtiyorsiz u yoqdan-bu yoqqa chayqalib ketardi — bu orada murdadek oqarib ketgan xonimlarga topshirardi."
+    },
+    {
+     "en": "Now the hunger artist endured everything. His head lay on his chest, as if it had rolled there and were staying in place in some inexplicable way; his body was hollowed out; his legs, driven by the instinct of self-preservation, pressed tightly together at the knees, yet scraped at the ground as if it were not the real ground, as if they were still looking for the real one.",
+     "uz": "Endi ochlik san'atkori hammasiga chidardi. Boshi ko'ksida yotar, go'yo u yerga dumalab borib, tushunarsiz bir tarzda ushlanib turgandek edi; gavdasi ichiga botib ketgan; oyoqlari o'zini saqlash instinkti bilan tizzalarida bir-biriga mahkam qisilar, lekin baribir yerni tirnar, go'yo bu haqiqiy yer emasu, haqiqiysini ular hali izlayotgandek edi."
+    },
+    {
+     "en": "And the whole weight of his body, which was admittedly very small, rested on one of the ladies. Looking round for help, her breath coming fast — this was not how she had imagined this post of honour — she first stretched her neck as far as she could, so as at least to keep her face from touching the hunger artist; but then, when she did not succeed in this, and her more fortunate companion did not come to her aid but was content to carry before her, trembling, the hunger artist's hand, that little bundle of bones, she burst into tears, to the delighted laughter of the hall, and had to be relieved by an attendant who had long been standing ready.",
+     "uz": "Tanasining butun og'irligi, garchi u juda kichik bo'lsa ham, xonimlardan birining zimmasida edi. U yordam izlab, nafasi tiqilib — bu sharafli vazifani u bunday tasavvur qilmagandi — avval hech bo'lmasa yuzini ochlik san'atkoriga tegib ketishdan saqlash uchun bo'ynini iloji boricha cho'zar, keyin esa, buning uddasidan chiqolmagach va omadliroq sherigi yordamga kelmay, titragancha ochlik san'atkorining qo'lini, o'sha bir dasta suyakni, oldida ko'tarib borish bilan kifoyalangach, zalning zavqli kulgisi ostida yig'lab yuborar va uni ancha oldindan shay turgan xizmatkor almashtirishiga to'g'ri kelardi."
+    },
+    {
+     "en": "Then came the food. The impresario poured a little of it into the hunger artist, who was half asleep, almost in a faint, chattering merrily all the while to draw attention away from his condition. After that a toast was drunk to the public, which the hunger artist had supposedly whispered to the impresario; the orchestra confirmed everything with a great flourish; people went their separate ways, and no one had the right to be dissatisfied with what they had seen, no one, only the hunger artist, always only he.",
+     "uz": "Keyin navbat ovqatga kelardi. Impresario uni deyarli hushsiz, yarim uyqudagi ochlik san'atkorining og'ziga ozgina quyar, shu asnoda odamlar e'tiborini uning ahvolidan chalg'itish uchun quvnoq gap sotardi. So'ngra tomoshabinlar sharafiga qadah so'zi aytilar, go'yo uni impresarioga ochlik san'atkori shivirlab bergan emish; orkestr hammasini baland tantanali sado bilan tasdiqlardi; odamlar tarqalar va hech kimning ko'rganidan norozi bo'lishga haqqi yo'q edi, hech kimning — faqat ochlik san'atkorining, har doim faqat uning."
+    }
+   ],
+   "gloss": [
+    {
+     "t": "observation",
+     "uz": "kuzatuv, o'z ko'zi bilan ko'rish",
+     "ex": "Nobody could know from his own observation whether the fast had really been kept."
+    },
+    {
+     "t": "hungry for publicity",
+     "uz": "reklamaga, shuhratga o'ch",
+     "ex": "Mostly they thought he was hungry for publicity."
+    },
+    {
+     "t": "swindler",
+     "uz": "firibgar",
+     "ex": "Some even called him a swindler."
+    },
+    {
+     "t": "gnawing at",
+     "uz": "kemirmoq, ich-ichidan qiynamoq",
+     "ex": "This dissatisfaction kept gnawing at him."
+    },
+    {
+     "t": "of his own free will",
+     "uz": "o'z ixtiyori bilan",
+     "ex": "Never yet had he left the cage of his own free will."
+    },
+    {
+     "t": "whip up",
+     "uz": "avj oldirmoq, qo'zg'amoq",
+     "ex": "One could whip up a town's interest for about forty days."
+    },
+    {
+     "t": "garlanded",
+     "uz": "gulchambarlar bilan bezatilgan",
+     "ex": "The door of the cage, which was garlanded with flowers, was opened."
+    },
+    {
+     "t": "surpass",
+     "uz": "o'zib ketmoq, oshib o'tmoq",
+     "ex": "He dreamed of surpassing himself."
+    },
+    {
+     "t": "nausea",
+     "uz": "ko'ngil aynishi",
+     "ex": "The very thought of that food gave him a nausea."
+    },
+    {
+     "t": "martyr",
+     "uz": "jafokash, shahid",
+     "ex": "A martyr the hunger artist certainly was, only in quite a different sense."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "Why did the impresario stop every fast after forty days?",
+     "o": [
+      "Doctors did not allow a longer fast",
+      "The law set that limit",
+      "The hunger artist asked him to",
+      "After that the public lost interest"
+     ],
+     "a": 3,
+     "why_uz": "Sabab tibbiyot emas, savdo edi: qirq kundan keyin tomoshabin kamayardi."
+    },
+    {
+     "q": "What did the hunger artist alone know about fasting?",
+     "o": [
+      "That it was painful",
+      "That it was the easiest thing in the world",
+      "That it was a kind of fraud",
+      "That it could kill him"
+     ],
+     "a": 1,
+     "why_uz": "U och yurish juda oson ekanini aytardi, lekin hech kim ishonmasdi."
+    },
+    {
+     "q": "How did he feel when the fast was ended?",
+     "o": [
+      "Robbed of glory, because he could have gone on",
+      "Relieved, because he was very hungry",
+      "Proud, because the ladies admired him",
+      "Afraid of the doctors"
+     ],
+     "a": 0,
+     "why_uz": "U yana uzoq chiday olaman deb hisoblardi; to'xtatish uni shon-shuhratdan mahrum qilish edi."
+    }
+   ],
+   "recap_uz": "Ochlik san'atkori o'zidan hech qachon qoniqmaydi: och yurish unga juda oson, lekin bunga hech kim ishonmaydi. Impresario muddatni qirq kun qilib belgilagan, chunki keyin tomoshabin kamayadi. Qirqinchi kuni musiqa, shifokorlar va ikki xonim ishtirokida katta tantana bo'ladi. San'atkor qafasdan chiqishni istamaydi, uni zo'rlab olib tushishadi va ovqat yedirishadi. Hamma mamnun, faqat u norozi.",
+   "note_uz": "Kafka sahnani deyarli diniy marosimga o'xshatadi: qirq kunlik ro'za, «jafokash», osmonga ko'tarilgan qo'llar. Lekin shu bilan birga bu arzon tomosha ham. San'atkorning «jafokash»ligi boshqa ma'noda: uni ochlik emas, balki to'xtatishlari azoblaydi. Tomoshabin esa uning san'atini emas, faqat manzarasini ko'radi."
+  },
+  {
+   "part": null,
+   "title": "The Photographs",
+   "title_uz": "Fotosuratlar",
+   "paras": [
+    {
+     "en": "So he lived for many years, with small, regular intervals of rest, in apparent splendour, honoured by the world, yet for all that mostly in a gloomy mood, which became gloomier still because no one knew how to take it seriously. And how was one to comfort him? What was there left for him to wish for?",
+     "uz": "Shu tarzda u muntazam qisqa tanaffuslar bilan ko'p yillar yashadi — ko'rinishda shon-shavkat ichida, dunyo hurmatida, lekin shunga qaramay ko'pincha g'amgin kayfiyatda; buni hech kim jiddiy qabul qila bilmagani uchun kayfiyati battar xira tortardi. Uni nima bilan ham yupatish mumkin edi? Uning orzu qiladigan yana nimasi qolgandi?"
+    },
+    {
+     "en": "And if, once in a while, a good-natured person came along who felt sorry for him and tried to explain to him that his sadness probably came from the fasting, it could happen, especially when a fast was well advanced, that the hunger artist answered with an outburst of rage and, to everyone's horror, began to shake the bars like an animal.",
+     "uz": "Mabodo unga achinib, xafaligi ehtimol och yurishdan bo'lsa kerak, deb tushuntirmoqchi bo'lgan biror ko'ngilchan odam topilib qolsa, ayniqsa ochlik davri ancha ilgarilagan paytda, ochlik san'atkori g'azab bilan javob qaytarib, hammani dahshatga solgancha panjarani hayvondek silkita boshlashi mumkin edi."
+    },
+    {
+     "en": "But for such states the impresario had a punishment that he was fond of using. He apologised for the hunger artist in front of the assembled audience; he admitted that only the irritability brought on by fasting, something that well-fed people could not easily understand, could make the hunger artist's behaviour pardonable.",
+     "uz": "Lekin bunday holatlar uchun impresarioning o'zi yaxshi ko'rib qo'llaydigan jazosi bor edi. U yig'ilgan tomoshabinlar oldida ochlik san'atkori uchun uzr so'rar, uning xatti-harakatini faqat och yurish keltirib chiqargan jizzakilikkina kechirimli qilishi mumkinligini, to'q odamlar buni osonlikcha tushunavermasligini tan olardi."
+    },
+    {
+     "en": "Then, in the same connection, he came to speak of the hunger artist's claim, which was to be explained in just the same way, that he could fast for much longer than he did; he praised the high striving, the good will, the great self-denial that were surely contained in this claim too; but then he set out to refute it simply enough, by holding up photographs, which were also on sale, for in the pictures one saw the hunger artist on a fortieth day of fasting, in bed, almost extinguished by weakness.",
+     "uz": "Shu munosabat bilan u ochlik san'atkorining o'zi och yurayotganidan ancha uzoqroq och yura olaman, degan, xuddi shunday izohlanishi kerak bo'lgan da'vosiga ham to'xtalar; bu da'voda ham, shubhasiz, mujassam bo'lgan yuksak intilishni, yaxshi niyatni, ulkan fidoyilikni maqtardi; keyin esa uni juda oddiy yo'l bilan — shu yerning o'zida sotilayotgan fotosuratlarni ko'rsatib rad etishga kirishardi, chunki suratlarda ochlik san'atkori och yurishning qirqinchi kuni, karavotda, holsizlikdan deyarli so'nib qolgan holda ko'rinardi."
+    },
+    {
+     "en": "This twisting of the truth, which the hunger artist knew well, but which unnerved him afresh every time, was too much for him. What was the result of ending the fast too early was presented here as its cause! To fight against this lack of understanding, against this whole world of it, was impossible. Each time he had still been standing at the bars, listening to the impresario eagerly and in good faith; but each time, as soon as the photographs appeared, he let go of the bars and sank back with a sigh into the straw, and the reassured public could come up again and look at him.",
+     "uz": "Ochlik san'atkoriga yaxshi tanish bo'lsa ham, har safar uni qaytadan holdan toydiradigan haqiqatning bu tariqa buzilishi u uchun haddan ziyod edi. Och yurishni muddatidan oldin to'xtatishning oqibati bo'lgan narsa bu yerda uning sababi qilib ko'rsatilardi! Bu tushunmovchilikka, bu butun tushunmovchilik dunyosiga qarshi kurashishning iloji yo'q edi. U har gal panjara oldida turib, impresarioni hali ham samimiy ishonch bilan, berilib tinglardi, lekin fotosuratlar paydo bo'lishi bilan har gal panjarani qo'yib yuborar, xo'rsinib poxolga qaytib cho'kar va xotirjam tortgan tomoshabinlar yana yaqinlashib, uni ko'zdan kechirishi mumkin bo'lardi."
+    },
+    {
+     "en": "When the witnesses of such scenes thought back to them a few years later, they often could not understand themselves. For in the meantime the change already mentioned had set in; it had happened almost suddenly; there may have been deeper reasons for it, but who cared to go looking for them? In any case, one day the pampered hunger artist found himself deserted by the crowd in search of amusement, which preferred to stream to other shows.",
+     "uz": "Bunday sahnalarning guvohlari bir necha yildan keyin ularni eslaganlarida, ko'pincha o'zlarini o'zlari tushunmay qolishardi. Zero, bu orada yuqorida aytilgan o'zgarish yuz bergan edi; bu deyarli birdaniga sodir bo'ldi; buning chuqurroq sabablari bo'lishi mumkin edi, lekin ularni axtarish kimga ham kerak edi? Har holda, bir kun kelib erkalanib o'rgangan ochlik san'atkori o'zini boshqa tomoshalar tomon oqishni afzal ko'rgan, ko'ngilxushlikka o'ch olomon tashlab ketgan holda ko'rdi."
+    },
+    {
+     "en": "Once more the impresario raced with him through half of Europe, to see whether the old interest might not be found again here and there; all in vain; as if by some secret agreement, a positive dislike of exhibition fasting had developed everywhere. Of course, it could not in reality have come about so suddenly, and now, looking back, people remembered a number of warning signs which at the time, in the intoxication of success, had been neither sufficiently noticed nor sufficiently suppressed; but it was too late now to do anything about them.",
+     "uz": "Impresario u bilan yana bir marta Yevropaning yarmini yelib-yugurib kezib chiqdi — eski qiziqish hali u yer-bu yerda topilib qolmasmikan, deb; hammasi behuda ketdi; go'yo maxfiy bir kelishuv bo'lgandek, hamma joyda ko'rgazmali och yurishga nisbatan chinakam nafrat shakllangan edi. Albatta, aslida bu shunchalik birdaniga kelib qolishi mumkin emasdi va endi, ortga nazar tashlab, o'z vaqtida muvaffaqiyat mastligida yetarlicha e'tibor berilmagan, yetarlicha oldi olinmagan ba'zi daraklarni eslashardi; lekin endi bunga qarshi biror chora ko'rishga kech edi."
+    },
+    {
+     "en": "It was certain that the time for fasting would come again one day, but that was no comfort to the living. What was the hunger artist to do now? A man whom thousands had cheered could not show himself in booths at small fairs, and as for taking up another profession, the hunger artist was not only too old for that but, above all, too fanatically devoted to fasting. So he said goodbye to the impresario, the companion of a career without equal, and quickly got himself engaged by a large circus; to spare his own feelings, he did not even look at the terms of the contract.",
+     "uz": "To'g'ri, bir kun kelib och yurishning ham davri yana kelishi aniq edi, lekin bu tiriklar uchun tasalli emasdi. Endi ochlik san'atkori nima qilsin? Minglab odamlar olqishlagan kishi kichik yarmarkalardagi chodirlarda o'zini ko'rsata olmasdi, boshqa kasbga o'tish uchun esa u nafaqat juda qari, balki, eng avvalo, och yurishga haddan tashqari fanatiklarcha berilgan edi. Shunday qilib, u tengsiz martabasining hamrohi bo'lgan impresario bilan xayrlashdi va tezda katta bir sirkka ishga yollandi; o'z izzat-nafsini ayab, shartnoma shartlariga qaramadi ham."
+    }
+   ],
+   "gloss": [
+    {
+     "t": "apparent",
+     "uz": "sirtdan ko'ringan, tashqi",
+     "ex": "He lived for many years in apparent splendour."
+    },
+    {
+     "t": "good-natured",
+     "uz": "ko'ngilchan, xushfe'l",
+     "ex": "A good-natured person came along who felt sorry for him."
+    },
+    {
+     "t": "outburst of rage",
+     "uz": "g'azab portlashi",
+     "ex": "The hunger artist answered with an outburst of rage."
+    },
+    {
+     "t": "irritability",
+     "uz": "jizzakilik, serjahllik",
+     "ex": "Only the irritability brought on by fasting could excuse his behaviour."
+    },
+    {
+     "t": "self-denial",
+     "uz": "o'zidan kechish, fidoyilik",
+     "ex": "He praised the great self-denial contained in this claim."
+    },
+    {
+     "t": "refute",
+     "uz": "rad etmoq, puchga chiqarmoq",
+     "ex": "He set out to refute it by holding up photographs."
+    },
+    {
+     "t": "unnerve",
+     "uz": "o'zini yo'qotib qo'ydirmoq, asabini buzmoq",
+     "ex": "The lie unnerved him afresh every time."
+    },
+    {
+     "t": "pampered",
+     "uz": "erkalangan, taltaytirilgan",
+     "ex": "The pampered hunger artist found himself deserted by the crowd."
+    },
+    {
+     "t": "in vain",
+     "uz": "behuda, bekorga",
+     "ex": "He raced through half of Europe, all in vain."
+    },
+    {
+     "t": "terms of the contract",
+     "uz": "shartnoma shartlari",
+     "ex": "He did not even look at the terms of the contract."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "How did the impresario punish the hunger artist's rages?",
+     "o": [
+      "He locked him in another cage",
+      "He cut his pay",
+      "He explained them away and showed photographs that twisted the truth",
+      "He made him eat in public"
+     ],
+     "a": 2,
+     "why_uz": "Suratlar uni qirqinchi kuni holsiz ko'rsatardi; impresario shu bilan «u uzoqroq chiday olmaydi» degan yolg'onni isbotlardi."
+    },
+    {
+     "q": "What truth did the photographs turn upside down?",
+     "o": [
+      "His weakness came from stopping the fast, not from fasting",
+      "He had never really fasted",
+      "The pictures showed another man",
+      "The fast had lasted only thirty days"
+     ],
+     "a": 0,
+     "why_uz": "Sabab va oqibat almashtirilgan: u to'xtatilgani uchun ezilgan, lekin «ochlikdan holdan toygan» deb ko'rsatiladi."
+    },
+    {
+     "q": "Why did he join the circus?",
+     "o": [
+      "He was offered a great deal of money",
+      "The public had lost interest and he could not give up fasting",
+      "The impresario had died",
+      "He wanted to work with animals"
+     ],
+     "a": 1,
+     "why_uz": "Olomon boshqa tomoshalarga o'tib ketdi; boshqa kasb uchun u juda qari va och yurishga haddan tashqari berilgan edi."
+    }
+   ],
+   "recap_uz": "San'atkor shon-shuhrat ichida, lekin doim g'amgin yashaydi. Kimdir uning xafaligini ochlikka yo'ysa, u g'azablanadi; impresario esa fotosuratlar ko'rsatib uning da'vosini rad etadi. Bir necha yildan keyin olomon birdan bunday tomoshalardan yuz o'giradi. Yevropa bo'ylab safar ham yordam bermaydi. San'atkor impresario bilan xayrlashadi va shartnomaga qaramay, katta sirkka ishga kiradi.",
+   "note_uz": "Fotosuratlar sahnasi hikoyaning markaziy g'oyalaridan birini ko'rsatadi: «dalil» ham yolg'on gapirishi mumkin, agar sabab bilan oqibat almashtirilsa. Kafka «tushunmovchilik dunyosi» haqida gapiradi: san'atkorni dushmanlar emas, uni noto'g'ri tushunadigan mehribon odamlar yengadi."
+  },
+  {
+   "part": null,
+   "title": "On the Way to the Stables",
+   "title_uz": "Otxonalar yo'lida",
+   "paras": [
+    {
+     "en": "A large circus, with its countless people and animals and pieces of equipment, forever balancing and completing one another, can find a use for anyone at any time, even for a hunger artist, provided of course that his demands are suitably modest; and besides, in this particular case it was not only the hunger artist himself who was engaged, but also his old and famous name.",
+     "uz": "Bir-birini doim muvozanatlab, to'ldirib turadigan son-sanoqsiz odamlari, hayvonlari va uskunalari bor katta sirk istalgan odamdan istalgan vaqtda foydalana oladi, hatto ochlik san'atkoridan ham, albatta, talablari shunga yarasha kamtarona bo'lsa; buning ustiga, bu alohida holatda nafaqat ochlik san'atkorining o'zi, balki uning eski mashhur nomi ham yollangan edi."
+    },
+    {
+     "en": "Indeed, given the peculiar nature of this art, which does not fade as the years advance, one could not even say that a worn-out artist, no longer at the height of his powers, wanted to take refuge in a quiet post at a circus. On the contrary, the hunger artist gave his assurance that he fasted just as well as ever, which was entirely believable; he even claimed that, if he were allowed to have his way, and this was promised him without further ado, he would now for the first time really fill the world with justified astonishment. This claim, however, in view of the mood of the times, which the hunger artist in his enthusiasm easily forgot, drew only a smile from the experts.",
+     "uz": "Bundan tashqari, yosh ulg'aygan sari susaymaydigan bu san'atning o'ziga xosligini hisobga olsak, xizmatini o'tab bo'lgan, mahoratining cho'qqisida bo'lmagan san'atkor sirkdagi tinch bir o'ringa qochib kirmoqchi, deb ham bo'lmasdi. Aksincha, ochlik san'atkori avvalgidek yaxshi och yura olishiga ishontirar, bunga to'la ishonsa ham bo'lardi; hatto uning aytishicha, agar uni o'z holiga qo'yishsa — buni unga darhol va'da qilishdi — u dunyoni aslida endigina chinakam hayratga soladi. Biroq ochlik san'atkori g'ayratga berilib osongina unutib qo'ygan zamon kayfiyatini hisobga olganda, bu da'vo mutaxassislarda faqat tabassum uyg'otardi."
+    },
+    {
+     "en": "At bottom, though, not even the hunger artist lost sight of how things really stood, and he accepted it as a matter of course that he and his cage were not placed in the middle of the ring as a star attraction, but were put outside, in a spot that was otherwise quite easy to reach, near the stables. Large, brightly painted signs framed the cage and announced what was to be seen there.",
+     "uz": "Ammo aslida ochlik san'atkori ham haqiqiy ahvolni nazardan qochirmasdi: uni qafasi bilan eng yorqin nomer sifatida maydon o'rtasiga emas, balki tashqariga, otxonalar yaqinidagi, aytgancha, borish ancha qulay bo'lgan joyga qo'yishganini u o'z-o'zidan tushunarli narsadek qabul qildi. Katta, rang-barang yozuvlar qafasni o'rab turar va bu yerda nimani ko'rish mumkinligini e'lon qilardi."
+    },
+    {
+     "en": "When, in the intervals of the performance, the public pushed its way to the stables to look at the animals, it was almost unavoidable that people passed the hunger artist and stopped there for a moment. They might perhaps have stayed with him longer, had it not been for those pushing up behind them in the narrow passage, who did not understand this halt on the way to the longed-for stables and made any longer, quiet contemplation impossible.",
+     "uz": "Tomosha tanaffuslarida odamlar hayvonlarni ko'rgani otxonalarga oshiqqanida, ochlik san'atkorining yonidan o'tmaslik va u yerda bir oz to'xtamaslikning deyarli iloji yo'q edi. Balki uning oldida uzoqroq turishgan ham bo'lardi, lekin tor yo'lakda orqadan qistab kelayotganlar orziqib kutilgan otxonalar yo'lidagi bu to'xtashni tushunmas va uzoqroq, xotirjam tomosha qilishga imkon bermasdi."
+    },
+    {
+     "en": "This was also the reason why the hunger artist, who naturally longed for these visiting hours as the purpose of his life, trembled before them all the same. At first he had hardly been able to wait for the intervals; he had looked forward with delight to the crowd rolling towards him, until, only too soon — even the most stubborn, almost conscious self-deception could not hold out against experience — he became convinced that, going by their intentions, these were for the most part, again and again, without exception, simply visitors to the stables.",
+     "uz": "Ochlik san'atkori hayotining maqsadi sifatida, tabiiyki, intizor bo'lib kutgan bu tashrif soatlari oldidan baribir yana titrashining sababi ham shu edi. Dastlabki paytlarda u tanaffuslarni zo'rg'a kutardi; o'zi tomon bostirib kelayotgan olomonga zavq bilan peshvoz qarardi, toki juda tez orada — hatto eng qaysar, deyarli ongli o'zini aldash ham tajribaga dosh berolmadi — ularning niyatiga ko'ra ko'pchiligi, har safar, istisnosiz, shunchaki otxona ko'rgani kelganlar ekaniga ishonch hosil qilgunicha."
+    },
+    {
+     "en": "And this sight of them from a distance still remained the finest of all. For once they had come right up to him, he was at once surrounded by the raging shouts and curses of the two parties that kept forming anew without a break: those who wanted to look at him at their ease — these soon became the more painful to the hunger artist — not from any understanding but from whim and defiance, and those others who wanted, to begin with, only to get to the stables.",
+     "uz": "Va ularning uzoqdan ko'rinishi hamon eng go'zali bo'lib qolaverdi. Chunki ular yoniga yetib kelishi bilan atrofini tinimsiz yangidan paydo bo'layotgan ikki guruhning baqiriq va so'kishlari tutib ketardi: biri uni bemalol tomosha qilmoqchi bo'lganlar — ochlik san'atkoriga tez orada aynan shular ko'proq azob bera boshladi — lekin tushunganidan emas, balki injiqlik va o'jarlikdan; ikkinchisi esa avvalo faqat otxonalarga yetishni istaganlar edi."
+    },
+    {
+     "en": "When the great mass had gone by, the stragglers came; and these, who were no longer prevented from standing there for as long as they liked, hurried past with long strides, almost without a glance to the side, so as to reach the animals in time. And it was a stroke of luck that did not come too often when the father of a family arrived with his children, pointed at the hunger artist with his finger, explained in detail what this was all about, and told of earlier years when he had been at similar but incomparably grander performances.",
+     "uz": "Katta to'da o'tib ketgach, ortda qolganlar kelardi; ularning xohlagancha to'xtab turishiga endi hech narsa to'sqinlik qilmasa ham, ular hayvonlarga ulgurish uchun deyarli yoniga ham qaramay, katta-katta qadam tashlab o'tib ketishardi. Oila boshlig'i bolalari bilan kelib, ochlik san'atkorini barmog'i bilan ko'rsatib, gap nimada ekanini batafsil tushuntirgan, bir vaqtlar xuddi shunga o'xshash, lekin tengsiz darajada dabdabaliroq tomoshalarda bo'lganini hikoya qilgan paytlar esa har doim ham uchrayvermaydigan omad edi."
+    },
+    {
+     "en": "And then the children, because school and life had not prepared them well enough, still did not understand, it is true — what was fasting to them? — but in the shining of their searching eyes they did betray something of new, coming, more merciful times. Perhaps, the hunger artist sometimes said to himself then, everything would be a little better after all if his place were not quite so close to the stables.",
+     "uz": "Shunda bolalar, maktab va hayot ularni yetarlicha tayyorlamagani uchun, hali ham hech narsani tushunmas edi, albatta — ularga och yurish nima degan gap? — lekin sinchkov ko'zlarining porlashida yangi, kelajak, marhamatliroq zamonlardan nimanidir oshkor qilib qo'yishardi. Ehtimol, derdi ba'zan shunda ochlik san'atkori o'ziga, turgan joyi otxonalarga bunchalik yaqin bo'lmaganida, hammasi baribir sal yaxshiroq bo'larmidi."
+    },
+    {
+     "en": "That made the choice too easy for people, to say nothing of the fact that the smell of the stables, the restlessness of the animals at night, the raw lumps of meat carried past for the beasts of prey, and the roars at feeding time hurt him deeply and weighed on him constantly. But he did not dare to complain to the management; after all, he had the animals to thank for the great number of visitors, among whom there might now and then be one who was meant for him; and who could tell where they would hide him away if he tried to remind them of his existence, and so also of the fact that, strictly speaking, he was only an obstacle on the way to the stables.",
+     "uz": "Bu odamlar uchun tanlovni haddan tashqari osonlashtirardi, otxonalarning hidi, tunda hayvonlarning bezovtaligi, yirtqichlar uchun yonidan olib o'tiladigan xom go'sht bo'laklari, ovqat paytidagi bo'kirishlar uni qattiq ranjitishi va doim ezib turishini gapirmasa ham bo'ladi. Lekin ma'muriyatga shikoyat qilishga u jur'at etmasdi; axir tashrif buyuruvchilarning ko'pligi uchun hayvonlardan minnatdor bo'lishi kerak edi, ular orasida onda-sonda aynan uning uchun kelgan bittasi ham topilib qolishi mumkin-ku; qolaversa, o'zining borligini, shu bilan birga, aniqrog'ini aytganda, otxonalar yo'lidagi to'siqdan boshqa narsa emasligini eslatmoqchi bo'lsa, uni qayerga yashirib qo'yishlarini kim bilibdi."
+    },
+    {
+     "en": "A small obstacle, to be sure, an obstacle that kept growing smaller. People got used to the strangeness of anyone's wanting, in times like the present, to claim attention for a hunger artist, and once they had got used to it, the verdict on him had been passed. He might fast as well as he possibly could, and he did, but nothing could save him any more; people walked past him. Just try to explain the art of fasting to someone! If a person does not feel it, he cannot be made to understand it.",
+     "uz": "To'g'ri, kichik to'siq, borgan sari kichrayib borayotgan to'siq. Hozirgi zamonda ochlik san'atkori uchun e'tibor talab qilishdek g'alatilikka odamlar ko'nikib qoldi va shu ko'nikish bilan uning hukmi ham o'qilgan bo'ldi. U qo'lidan kelgancha yaxshi och yurishi mumkin edi va shunday qilardi ham, lekin endi uni hech narsa qutqara olmasdi, odamlar yonidan o'tib ketaverardi. Qani, birovga och yurish san'atini tushuntirib ko'ring-chi! Kimki buni his qilmasa, unga tushuntirib bo'lmaydi."
+    },
+    {
+     "en": "The beautiful signs became dirty and illegible; they were torn down, and it occurred to no one to replace them. The little board showing the number of days fasted, which at first had been carefully changed every day, had long since stayed the same, for after the first few weeks the staff had grown tired of even this small task. And so the hunger artist went on fasting, as he had once dreamed of doing, and he succeeded without effort, just as he had foretold at the time; but no one counted the days, no one, not even the hunger artist himself, knew how great his achievement already was, and his heart grew heavy.",
+     "uz": "Chiroyli yozuvlar kirlanib, o'qib bo'lmaydigan ahvolga keldi, ularni yulib tashlashdi, o'rniga yangisini qo'yish hech kimning xayoliga kelmadi. Och o'tgan kunlar sonini ko'rsatadigan, avvallari har kuni sinchiklab yangilab turilgan taxtacha ancha vaqtdan beri bir xil edi, chunki dastlabki haftalardan keyin xodimlar hatto shu kichkina ishdan ham zerikib qolgandi. Shunday qilib, ochlik san'atkori bir vaqtlar orzu qilganidek och yurishda davom etdi va buni xuddi o'shanda bashorat qilganidek hech qiynalmay uddaladi, lekin hech kim kunlarni sanamasdi; hech kim, hatto ochlik san'atkorining o'zi ham erishgan yutug'i qanchalik katta ekanini bilmasdi va uning yuragi og'irlashib qoldi."
+    },
+    {
+     "en": "And if, once in all that time, some idler stopped, made fun of the old number and spoke of swindling, then that was, in this sense, the stupidest lie that indifference and inborn malice could invent, for it was not the hunger artist who was cheating; he was working honestly, but the world was cheating him of his reward.",
+     "uz": "Mabodo shu paytlarda biror bekorchi to'xtab, eski raqamni masxara qilsa va firibgarlik haqida gapirsa, bu, shu ma'noda, loqaydlik va tug'ma yovuzlik o'ylab topa oladigan eng ahmoqona yolg'on edi; zero, aldayotgan ochlik san'atkori emasdi, u halol ishlardi, lekin dunyo uning haqini yeb, uni aldayotgan edi."
+    }
+   ],
+   "gloss": [
+    {
+     "t": "provided",
+     "uz": "agar, sharti bilan",
+     "ex": "A circus can find a use for anyone, provided of course that his demands are modest."
+    },
+    {
+     "t": "take refuge",
+     "uz": "panoh topmoq",
+     "ex": "He did not want to take refuge in a quiet post at a circus."
+    },
+    {
+     "t": "star attraction",
+     "uz": "eng yorqin nomer, asosiy tomosha",
+     "ex": "His cage was not placed in the ring as a star attraction."
+    },
+    {
+     "t": "contemplation",
+     "uz": "tomosha qilish, mushohada",
+     "ex": "Quiet contemplation was impossible in the narrow passage."
+    },
+    {
+     "t": "self-deception",
+     "uz": "o'zini o'zi aldash",
+     "ex": "Even the most stubborn self-deception could not hold out against experience."
+    },
+    {
+     "t": "defiance",
+     "uz": "o'jarlik, qarshilik",
+     "ex": "They stopped from whim and defiance, not from understanding."
+    },
+    {
+     "t": "stragglers",
+     "uz": "ortda qolganlar",
+     "ex": "The stragglers hurried past with long strides."
+    },
+    {
+     "t": "beasts of prey",
+     "uz": "yirtqich hayvonlar",
+     "ex": "Raw lumps of meat were carried past for the beasts of prey."
+    },
+    {
+     "t": "obstacle",
+     "uz": "to'siq, g'ov",
+     "ex": "He was only an obstacle on the way to the stables."
+    },
+    {
+     "t": "illegible",
+     "uz": "o'qib bo'lmaydigan",
+     "ex": "The beautiful signs became dirty and illegible."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "Why did people really come past the cage?",
+     "o": [
+      "To see his famous cage",
+      "To hear him sing",
+      "To reach the animals in the stables",
+      "To buy photographs"
+     ],
+     "a": 2,
+     "why_uz": "Ularning maqsadi hayvonlar edi; san'atkor faqat yo'ldagi to'siqqa aylangan."
+    },
+    {
+     "q": "Why didn't he complain to the management?",
+     "o": [
+      "He feared they would hide him somewhere worse",
+      "He had signed a promise of silence",
+      "He liked the smell of the stables",
+      "He was too weak to speak"
+     ],
+     "a": 0,
+     "why_uz": "Hayvonlar tufayli odam ko'p kelardi, shikoyat qilsa, uni butunlay ko'zdan yiroq joyga qo'yishlari mumkin edi."
+    },
+    {
+     "q": "Who was cheating whom, according to the narrator?",
+     "o": [
+      "The hunger artist was cheating the public",
+      "The staff were cheating the circus",
+      "The children were cheating their father",
+      "The world was cheating the hunger artist of his reward"
+     ],
+     "a": 3,
+     "why_uz": "San'atkor halol ishlaydi, lekin uni hech kim ko'rmaydi va sanamaydi: dunyo uni mukofotidan mahrum qiladi."
+    }
+   ],
+   "recap_uz": "Sirkda san'atkorning qafasi maydonga emas, otxonalar yoniga qo'yiladi. Tanaffusda odamlar hayvonlarni ko'rgani shoshiladi va u faqat yo'ldagi to'siq bo'lib qoladi. Onda-sonda biror ota bolalariga uni ko'rsatadi va bolalarning ko'zida umid ko'rinadi. Asta-sekin yozuvlar yirtiladi, kunlar sanalmay qo'yadi. U endi orzu qilganidek cheksiz och yuradi, lekin buni hech kim bilmaydi.",
+   "note_uz": "San'atkorning eski orzusi — cheklovsiz och yurish — endi ro'yobga chiqadi, ammo aynan hech kim qaramayotgan paytda. Kafka savol qo'yadi: guvohi yo'q san'at san'at bo'lib qoladimi? «Kimki buni his qilmasa, unga tushuntirib bo'lmaydi» degan gap ko'pincha Kafkaning o'z yozuvchiligi haqidagi gapdek o'qiladi."
+  },
+  {
+   "part": null,
+   "title": "The Panther",
+   "title_uz": "Qoplon",
+   "paras": [
+    {
+     "en": "Still, many more days went by, and this too came to an end. One day an overseer noticed the cage, and he asked the attendants why this perfectly good cage, with the rotten straw inside it, was left standing here unused. No one knew, until one of them, with the help of the board with the number on it, remembered the hunger artist. They stirred up the straw with poles and found the hunger artist inside.",
+     "uz": "Lekin yana ko'p kunlar o'tdi va buning ham oxiri keldi. Bir kuni nazoratchining ko'zi qafasga tushdi va u xizmatkorlardan nega bu yaxshigina yaroqli qafas ichida chirigan poxol bilan bu yerda bekor turibdi, deb so'radi. Buni hech kim bilmasdi, nihoyat ulardan biri raqamli taxtacha yordamida ochlik san'atkorini esladi. Tayoqlar bilan poxolni titishdi va ichidan ochlik san'atkorini topishdi."
+    },
+    {
+     "en": "“You're still fasting?” asked the overseer. “When are you finally going to stop?” “Forgive me, all of you,” whispered the hunger artist; only the overseer, who was holding his ear to the bars, understood him. “Of course,” said the overseer, putting a finger to his forehead to hint to the staff at the state the hunger artist was in, “we forgive you.”",
+     "uz": "«Sen hali ham och yuribsanmi? — deb so'radi nazoratchi. — Axir qachon to'xtaysan?» «Hammangiz meni kechiring», — deb shivirladi ochlik san'atkori; uni faqat qulog'ini panjaraga tutib turgan nazoratchi tushundi. «Albatta, — dedi nazoratchi va xodimlarga ochlik san'atkorining ahvolini bildirish uchun barmog'ini peshanasiga qo'ydi, — kechiramiz seni»."
+    },
+    {
+     "en": "“I always wanted you to admire my fasting,” said the hunger artist. “And we do admire it,” said the overseer obligingly. “But you shouldn't admire it,” said the hunger artist. “Well, then we don't admire it,” said the overseer. “But why shouldn't we admire it?” “Because I have to fast, I can't do anything else,” said the hunger artist.",
+     "uz": "«Men doim och yurishimga qoyil qolishingizni istaganman», — dedi ochlik san'atkori. «Biz qoyil qolamiz ham», — dedi nazoratchi ko'nglini olib. «Lekin siz qoyil qolmasligingiz kerak», — dedi ochlik san'atkori. «Xo'p, unda qoyil qolmaymiz, — dedi nazoratchi. — Lekin nega qoyil qolmasligimiz kerak?» «Chunki men och yurishga majburman, boshqacha qila olmayman», — dedi ochlik san'atkori."
+    },
+    {
+     "en": "“Well, just look at that,” said the overseer. “And why can't you do anything else?” “Because,” said the hunger artist, raising his little head slightly and speaking, with lips pursed as if for a kiss, right into the overseer's ear, so that nothing should be lost, “because I could not find the food that I like. If I had found it, believe me, I would have made no fuss and would have eaten my fill, like you and everyone else.”",
+     "uz": "«Buni qarang-a, — dedi nazoratchi. — Nega endi boshqacha qila olmaysan?» «Chunki men, — dedi ochlik san'atkori, kichkina boshini sal ko'tarib, hech narsa yo'qolib ketmasligi uchun lablarini xuddi o'pmoqchidek cho'chchaytirib, to'g'ri nazoratchining qulog'iga gapirarkan, — chunki men o'zimga yoqadigan taomni topa olmadim. Agar uni topganimda, ishon menga, hech qanday shov-shuv ko'tarmay, sen va boshqa hamma qatori to'yib yegan bo'lardim»."
+    },
+    {
+     "en": "Those were his last words, but in his dimmed eyes there was still the firm, though no longer proud, conviction that he was fasting on.",
+     "uz": "Bular uning so'nggi so'zlari edi, lekin nuri so'ngan ko'zlarida hamon qat'iy, garchi endi mag'rur bo'lmasa ham, ishonch turardi: u och yurishda davom etmoqda."
+    },
+    {
+     "en": "“Now then, clear this up!” said the overseer, and they buried the hunger artist together with the straw. Into the cage they put a young panther. Even the dullest mind could feel what a relief it was to see this wild animal flinging itself about in the cage that had been dreary for so long. It lacked nothing.",
+     "uz": "«Qani, endi bu yerni tartibga keltiringlar!» — dedi nazoratchi va ochlik san'atkorini poxoli bilan birga ko'mishdi. Qafasga esa yosh bir qoplonni qo'yishdi. Shuncha vaqt huvillab yotgan qafasda bu yirtqichning o'zini u yoqdan-bu yoqqa otishini ko'rish hatto eng o'tmas odam ham his qiladigan taskin edi. Unga hech narsa yetishmasdi."
+    },
+    {
+     "en": "The food it liked was brought by the keepers without much thought; it did not even seem to miss its freedom; this noble body, equipped with everything it needed almost to the point of bursting, seemed to carry freedom around with it too; it seemed to be lodged somewhere in its teeth; and the joy of living came from its throat with such fierce heat that it was not easy for the spectators to stand up to it. But they mastered themselves, pressed round the cage, and did not want to move away at all.",
+     "uz": "O'ziga yoqadigan ozuqani unga qorovullar ko'p o'ylab o'tirmay keltirib turishardi; u hatto erkini ham sog'inmayotgandek edi; barcha zarur narsalar bilan yorilib ketgudek darajada to'liq ta'minlangan bu olijanob tana go'yo erkni ham o'zi bilan olib yurardi; u tishlarining qayeridadir yashiringandek edi; yashash zavqi esa uning halqumidan shunday kuchli harorat bilan otilib chiqardiki, tomoshabinlarga unga bardosh berish oson emasdi. Lekin ular o'zlarini qo'lga olib, qafasni qurshab olishar va u yerdan hech qayoqqa jilishni istamasdi."
+    }
+   ],
+   "gloss": [
+    {
+     "t": "overseer",
+     "uz": "nazoratchi",
+     "ex": "One day an overseer noticed the cage."
+    },
+    {
+     "t": "attendants",
+     "uz": "xizmatkorlar, xodimlar",
+     "ex": "He asked the attendants why the cage was left unused."
+    },
+    {
+     "t": "rotten",
+     "uz": "chirigan",
+     "ex": "The cage stood there with the rotten straw inside it."
+    },
+    {
+     "t": "obligingly",
+     "uz": "ko'nglini olib, iltifot bilan",
+     "ex": "“And we do admire it,” said the overseer obligingly."
+    },
+    {
+     "t": "pursed",
+     "uz": "cho'chchaytirilgan (lab)",
+     "ex": "He spoke with lips pursed as if for a kiss."
+    },
+    {
+     "t": "no fuss",
+     "uz": "shov-shuvsiz (make no fuss — shov-shuv ko'tarmaslik)",
+     "ex": "I would have made no fuss and would have eaten my fill."
+    },
+    {
+     "t": "eaten my fill",
+     "uz": "to'yib yemoq (eat one's fill)",
+     "ex": "He would have eaten his fill like everyone else."
+    },
+    {
+     "t": "dreary",
+     "uz": "huvillagan, zerikarli, g'arib",
+     "ex": "The cage had been dreary for so long."
+    },
+    {
+     "t": "conviction",
+     "uz": "qat'iy ishonch",
+     "ex": "In his eyes there was still the firm conviction that he was fasting on."
+    },
+    {
+     "t": "stand up to",
+     "uz": "bardosh bermoq, dosh bermoq",
+     "ex": "It was not easy for the spectators to stand up to it."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "Why, in the end, did the hunger artist fast?",
+     "o": [
+      "To become rich and famous",
+      "Because he could not find the food that he liked",
+      "Because a doctor had told him to",
+      "To punish the public"
+     ],
+     "a": 1,
+     "why_uz": "Uning so'nggi iqrori: u o'ziga yoqadigan taomni topa olmagan, shuning uchun boshqacha qila olmagan."
+    },
+    {
+     "q": "Why does he say people should not admire him?",
+     "o": [
+      "Because he had cheated",
+      "Because the panther was better",
+      "Because his fasting was a need, not a merit",
+      "Because he had stopped fasting"
+     ],
+     "a": 2,
+     "why_uz": "U och yurishga majbur edi; o'z iroda kuchi bilan qilingan qahramonlik emasdi."
+    },
+    {
+     "q": "What replaces him in the cage?",
+     "o": [
+      "A young panther full of life",
+      "Another hunger artist",
+      "A group of children",
+      "Nothing; the cage stays empty"
+     ],
+     "a": 0,
+     "why_uz": "Unga hech narsa yetishmaydigan, hayotga to'la yosh qoplon — san'atkorning to'liq aksi."
+    }
+   ],
+   "recap_uz": "Ko'p kunlardan keyin nazoratchi qafasni ko'rib qoladi va poxol ichidan unutilgan san'atkorni topishadi. U hammadan kechirim so'raydi va sirini aytadi: u och yurgan, chunki o'ziga yoqadigan taomni topa olmagan. Shu so'zlar bilan u vafot etadi va uni poxol bilan birga ko'mishadi. Qafasga hayotga to'la yosh qoplonni qo'yishadi va tomoshabinlar uning oldidan ketishni istamaydi.",
+   "note_uz": "Oxirgi iqror butun hikoyani qaytadan o'qishga majbur qiladi: u buyuk iroda egasimi yoki shunchaki bu dunyoda o'ziga mos «taom» topa olmagan odammi? Qoplon unga to'liq qarama-qarshi: unga ovqat yoqadi, erkinligi esa tanasining o'zida. Kafka bu hikoyani o'limidan ikki yil oldin yozgan va uning tahriri ustida so'nggi kunlarigacha ishlagan."
+  }
+ ]
+}
