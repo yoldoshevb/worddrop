@@ -80,7 +80,7 @@ await t('07:30 da tayyorlaydi, 08:00 da yuboradi, qayta cron takror yubormaydi',
   const W = world(); W.groups = [{ chat_id: -1, region: 'toshkent' }, { chat_id: -2, region: 'qashqadaryo' }];
   await W.tick('07:30'); assert.equal(W.sent.length, 0); assert.ok(W.kv.get('digest:text:' + DAY).ai);
   await W.tick('07:55'); assert.equal(W.sent.length, 0);
-  assert.deepEqual(await W.tick('08:00'), { digest_sent: 2, digest_waiting: 0 });
+  assert.deepEqual(await W.tick('08:00'), { digest_sent: 2, digest_waiting: 0, digest_failed: 0 });
   await W.tick('08:05'); await W.tick('09:55'); assert.equal(W.sent.length, 2);
   assert.match(W.html(1), /Ob-havo: Qarshi/);
   assert.deepEqual(W.calls.filter((c) => c[0] === 'ai').map((c) => c[1]), [false, true], 'AI kuniga bir marta');
@@ -119,6 +119,29 @@ await t('Telegram: rich rad etilsa oddiy matn; javob kelmasa qayta yubormaydi; 4
   const G = world({ tgr: () => ({ ok: false, error_code: 502 }) }); await G.tick('08:00'); await G.tick('08:05'); assert.equal(G.sent.length, 1);
   const C = world({ tgr: () => ({ ok: false, description: '429' }) }); await C.tick('08:00'); C.tgr = () => ({ ok: true }); await C.tick('08:05'); await C.tick('08:10'); assert.equal(C.sent.length, 2);
   const F = world({ tgr: () => ({ ok: false, error_code: 403 }) }); await F.tick('08:00'); assert.deepEqual(F.left, [-1]); assert.equal(F.sent.length, 1);
+});
+await t("kanalning shaxsiy xabarlari guruh emas: u yerga yuborilmaydi, oddiy guruhga boradi", async () => {
+  // 2026-12-23 dagi holat (id lar o'ylab topilgan): ikkita kanal bo'limi va bitta guruh; Telegram bo'limga mavzusiz xabarni rad etadi
+  const ids = [-2070000000001, -2070000000002, -1003000000003];
+  assert.deepEqual(ids.map(M.isChannelInbox), [true, true, false]);
+  assert.deepEqual([-1, -4123456789, -1000000000001, -1997852516352, -2002147483648, 555].map(M.isChannelInbox), Array(6).fill(false));
+  assert.deepEqual([-2002147483649, -4000000000000].map(M.isChannelInbox), [true, true]);
+  const W = world({ groups: ids.map((chat_id) => ({ chat_id, region: 'toshkent' })), tgr: (m, b) => M.isChannelInbox(b.chat_id) ? { ok: false, error_code: 400, description: 'Bad Request: channel direct messages topic must be specified' } : { ok: true } });
+  assert.deepEqual(await W.tick('08:00'), { digest_sent: 1, digest_waiting: 0, digest_failed: 0 });
+  assert.deepEqual(W.sent.map(([m, b]) => [m, b.chat_id]), [['sendRichMessage', ids[2]]]);
+  const I = world({ groups: [{ chat_id: ids[0], region: 'toshkent' }] }); await I.tick('08:00'); assert.equal(I.sent.length, 0);
+});
+await t('natija yoziladi: yuborildi, rad etildi, javobsiz; bitta guruhdagi xato keyingisini to\'xtatmaydi', async () => {
+  const key = (id) => `digest-sent:${DAY}:${id}`;
+  const W = world({ groups: [-1, -2, -3, -4].map((chat_id) => ({ chat_id, region: 'toshkent' })), tgr: (m, b) => {
+    if (b.chat_id === -1) return { ok: false, error_code: 400, description: 'Bad Request: chat not found' };
+    if (b.chat_id === -2) throw Error('timeout');
+    if (b.chat_id === -3) return m === 'sendRichMessage' ? { ok: false, error_code: 400, description: 'bad' } : { ok: true };
+    return { ok: true };
+  } });
+  assert.deepEqual(await W.tick('08:00'), { digest_sent: 2, digest_waiting: 0, digest_failed: 2 });
+  assert.deepEqual([-1, -2, -3, -4].map((i) => W.kv.get(key(i))), ['failed: Bad Request: chat not found', 'unknown', 'sent', 'sent']);
+  const n = W.sent.length; await W.tick('08:05'); assert.equal(W.sent.length, n, 'ikkinchi marta yuborilmaydi');
 });
 await t('MET Norway: Expires gacha qayta so\'ramaydi, keyin If-Modified-Since', async () => {
   const W = world(), r = M.regionOf('toshkent'); W.now = at('07:30'); await M.weather(W.D, r, DAY); await M.weather(W.D, r, DAY); assert.equal(W.calls.length, 1);

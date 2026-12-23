@@ -293,6 +293,11 @@ export async function plainDigest(D: Deps, day: string): Promise<Digest> {
   return { day, ai: false, news: items.map((x) => ({ title: x.title, text: "", url: x.url })), words: await D.baseWords(day) };
 }
 
+/** Kanalning "shaxsiy xabarlar" bo'limi. Bot API uni ham "supergroup" deb beradi, lekin u yerda har xabar bitta
+ *  odam bilan yozishmaga (direct_messages_topic_id) tegishli: hammaga birdan yuborib bo'lmaydi.
+ *  Id oralig'i: core.telegram.org/api/bots/ids (Monoforums). */
+export const isChannelInbox = (chatId: number | string) => Number(chatId) <= -2002147483649 && Number(chatId) >= -4000000000000;
+
 /** Telegram aniq "yo'q" degan javob. Javob kelmagan yoki 5xx bo'lsa, xabar ketgan bo'lishi mumkin — qayta yubormaymiz. */
 const refused = (r: any) => r && !r.ok && r.error_code >= 400 && r.error_code < 500;
 
@@ -300,7 +305,9 @@ export async function sendDigest(D: Deps, chatId: number | string, d: Digest, re
   const r = await D.tg("sendRichMessage", { chat_id: chatId, rich_message: { html: digestRich(d, region, w) } });
   if (!refused(r) || r.error_code === 403) return r;
   console.warn("[digest] rich:", r.description);
-  return D.tg("sendMessage", { chat_id: chatId, text: digestPlain(d, region, w), parse_mode: "HTML", disable_web_page_preview: true });
+  const p = await D.tg("sendMessage", { chat_id: chatId, text: digestPlain(d, region, w), parse_mode: "HTML", disable_web_page_preview: true });
+  if (!p?.ok) console.warn("[digest] oddiy matn ham ketmadi:", p?.description);
+  return p;
 }
 
 /** Har 5 daqiqada cron chaqiradi. 07:30 dan tayyorlaydi, 08:00–10:00 da har guruhga bir marta yuboradi. */
@@ -309,7 +316,7 @@ export async function digestTick(D: Deps, sleep: (ms: number) => Promise<unknown
   await collectNews(D, 55 * 60_000);
   if (min < PREP_FROM || min >= SEND_TO) return null;
   const prefix = `digest-sent:${day}:`, done = new Set(await D.claimed(prefix));
-  const groups = (await D.groups()).filter((g) => !done.has(prefix + g.chat_id));
+  const groups = (await D.groups()).filter((g) => !isChannelInbox(g.chat_id) && !done.has(prefix + g.chat_id));
   if (!groups.length) return null;
 
   const key = "digest:text:" + day;
@@ -323,7 +330,7 @@ export async function digestTick(D: Deps, sleep: (ms: number) => Promise<unknown
   }
   if (!d || clock(D.now()).min < SEND_FROM) return { digest_ready: d ? 1 : 0 };
 
-  let sent = 0, waiting = 0;
+  let sent = 0, waiting = 0, failed = 0;
   for (const g of groups) {
     if (D.now() - start > 100_000) break;               // qolganlari keyingi cron'da
     if (D.held(g)) { waiting++; continue; }              // /jim yoki jim soatlar: tugagach, 10:00 gacha yuboriladi
@@ -332,12 +339,14 @@ export async function digestTick(D: Deps, sleep: (ms: number) => Promise<unknown
     if (!(await D.claim(prefix + g.chat_id))) continue;  // boshqa cron yuborgan yoki yuboryapti
     let r: any = null;
     try { r = await sendDigest(D, g.chat_id, d, region, w); } catch (e) { console.warn("[digest] javob kelmadi:", e instanceof Error ? e.message : e); }
-    if (r?.ok) sent++;
-    else if (r?.error_code === 403) await D.left(g.chat_id);
-    else if (r?.description === "429") await D.release(prefix + g.chat_id);   // aniq yuborilmadi: keyingi cron urinadi
+    if (r?.description === "429") { await D.release(prefix + g.chat_id); continue; }   // aniq yuborilmadi: keyingi cron urinadi
+    if (r?.ok) sent++; else failed++;
+    if (r?.error_code === 403) await D.left(g.chat_id);
+    // Natija kalitda qoladi: guruh panelida ko'rinadi. "unknown" — Telegram javob bermadi, yetgan-yetmagani noma'lum.
+    await D.kvSet(prefix + g.chat_id, r?.ok ? "sent" : r?.error_code >= 400 && r.error_code < 500 ? "failed: " + r.description : "unknown");
     await sleep(60);
   }
-  return { digest_sent: sent, digest_waiting: waiting };
+  return { digest_sent: sent, digest_waiting: waiting, digest_failed: failed };
 }
 
 /** Admin uchun namuna: guruhga hech narsa yuborilmaydi va kunlik matnga tegmaydi. */
