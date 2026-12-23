@@ -299,3 +299,6 @@ __pycache__/
 *.py[cod]
 .venv/
 /fronted/_t_*.html
+
+# «Tosh» ovozlari
+!fronted/tosh1/**/*.mp3

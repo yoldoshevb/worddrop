@@ -969,12 +969,13 @@ Egasining talablari: hammasi 100% LaTeX bo'lsin, joy keng va tartibli bo'lsin, i
 - Yo'l: `#takror`, Android «orqaga» bir qadam qaytaradi.
 - Almashtirildi: keyingi bo'limga («Tosh») qarang.
 
-## 2026-12-23 — Asosiy takrorlash: «Tosh» (tosh.v1.js), Rasadxona o'rniga
+## 2026-12-23 — Asosiy takrorlash: «Tosh» (tosh.v2.js), Rasadxona o'rniga
 - Egasi Rasadxonani «generic» deb rad etdi; komiks uslubidagi idle sarguzashtni tanladi (2000-yillar 2D multfilmi, Sizif). Suv/tomchi va mavhum naqsh ishlatilmaydi.
-- Fayllar: `tosh.v1.js` (o'yin, `takror.v1.js` bilan bir xil global nomlar, app.1-boshi'dan OLDIN), `tosh.art.v1.js` va `tosh.panels.v1.js` (canvas rasm, ochilganda yuklanadi), `tosh/story.v1.json`, `tosh/v` (hikoya ovozi), `tosh/w` + `tosh/words.v1.json` (so'z talaffuzi), `tosh/s` (tovushlar), `tosh/f.woff2` (Grandstander, OFL).
+- Fayllar: `tosh.v2.js` (o'yin, `takror.v1.js` bilan bir xil global nomlar, app.1-boshi'dan OLDIN), `tosh.art.v2.js` va `tosh.panels.v2.js` (canvas rasm, ochilganda yuklanadi), `tosh1/story.v1.json`, `tosh1/v` (hikoya ovozi), `tosh1/w` + `tosh1/words.v1.json` (so'z talaffuzi), `tosh1/s` (tovushlar), `tosh1/f.woff2` (Grandstander, OFL).
 - Yasash: `python3 tools/tosh_story.py` → `tools/tosh_audio.py story` → `tools/tosh_audio.py words` (Kokoro); `tools/tosh_sfx.py`. Yangi so'z ovozi bo'lmasa `speak()` ishlaydi. Matn o'zgarsa yangi versiya nomi.
-- Holat: `window.__wdTosh` ↔ wd_state `tosh` (app.svg-ikonkalar.557f7452.js): `m` metr, `b` keyingi voqea raqami, `g` ochilgan joy, `en` ko'rilgan uchrashuvlar, `ch` tanlovlar, `inv`, `up` lager, `wg` tirgak, `at` oxirgi hisob vaqti.
+- Holat: `window.__wdTosh` ↔ wd_state `tosh` (app.svg-ikonkalar.623dc2b2.js): `m` metr, `b` keyingi voqea raqami, `g` ochilgan joy, `en` ko'rilgan uchrashuvlar, `ch` tanlovlar, `inv`, `up` lager, `wg` tirgak, `at` oxirgi hisob vaqti.
 - Jadval (FSRS) o'zgarmagan. Yangi so'z: tanishuv → tanish → harflab (baholanadi) → yoddan (baholanadi). Xato so'z shu yo'lda yana ikki marta chiqadi.
 - Iqtisod: metr = 1,4 yoki 2,8 × yo'l (1 / 1,6 / 2,2) × etik; sizsiz soatiga 4–13 metr, birinchi so'z muddati kelguncha. Tangalar: 5 + 10 + shart 6–24 + Balki 1–9, dovon sinovi 40. Lager jami ~3 540 WC, tirgak 25.
 - Syujet: 44 voqea (0–10 800 m), 32 kichik uchrashuv takrorlanmaydi; uchrashuvlar tugasa keyingi voqea yaqinlashadi. 10 800 m dan keyingi davomi hali yozilmagan.
+- Ovozlar `.gitignore` dagi `*.mp3` qoidasidan istisno. Yangi faylni sayt yangilanmasidan OLDIN so'ramang: Cloudflare o'rniga qaytgan HTML'ni bir yilga keshlaydi (v1 nomlari shu sabab tashlandi).
 - Yo'l: `#takror`. QA: `python3 scripts/qa/tosh.py ph|sm|ls|pc` (begona uslub to'qnashuvini ham tekshiradi: `.xs`, `.card` kabi nomlar ilovada band).

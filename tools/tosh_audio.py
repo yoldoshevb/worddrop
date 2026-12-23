@@ -4,7 +4,7 @@
 import json, sys, os, re, subprocess, hashlib, numpy as np, soundfile as sf
 sys.path.insert(0, os.path.dirname(__file__)); from tosh_story import VO
 from kokoro_onnx import Kokoro
-KD = os.environ.get("KOK", "/home/claude/kok"); k = Kokoro(KD + "/kokoro-v1.0.onnx", KD + "/voices-v1.0.bin"); SR = 24000; O = "fronted/tosh/"
+KD = os.environ.get("KOK", "/home/claude/kok"); k = Kokoro(KD + "/kokoro-v1.0.onnx", KD + "/voices-v1.0.bin"); SR = 24000; O = "fronted/tosh1/"
 def tts(t, v, sp, pad=.05):
     a, _ = k.create(t, voice=v, speed=sp, lang="en-us" if v[0] == "a" else "en-gb"); a = np.asarray(a, dtype=np.float32); e = np.abs(a); i = np.where(e > .012)[0]
     if len(i): a = a[max(0, i[0] - int(.03 * SR)):i[-1] + int(.12 * SR)]

@@ -1,5 +1,5 @@
 # WordDrop — «Tosh»: asosiy takrorlash o'yinining hikoyasi (original matn).
-# Hikoyachi inglizcha (Kokoro), o'zbekchasi komiks yozuvida. python3 tools/tosh_story.py → fronted/tosh/story.v1.json
+# Hikoyachi inglizcha (Kokoro), o'zbekchasi komiks yozuvida. python3 tools/tosh_story.py → fronted/tosh1/story.v1.json
 # Kadr: (rasm, inglizcha, o'zbekcha[, ovoz]). Ovoz: n hikoyachi, s Samir, v Vera, i nazoratchi, k qorovul, c bola, h qahramon.
 # at — balandlik (m). tw=1 — burilish. ch — tanlov: [matn, natija kaliti, oqibat kadri].
 ACTS = [("Shahar", "town", 0), ("Zaytunzor", "olive", 900), ("Cho'l", "desert", 2400), ("Dovon", "snow", 4300), ("Bulut ustida", "cloud", 6500), ("Narigi yonbag'ir", "down", 8400)]
@@ -237,6 +237,6 @@ if __name__ == "__main__":
         if b.get("ch"): q["ch"] = dict(q=b["ch"][0], o=[dict(t=t, k=k, p=[c[0], c[1], c[2], "n"]) for t, k, c in b["ch"][1]])
         out["b"].append(q)
     for i, (pl, s, en, uz) in enumerate(E): out["e"].append(dict(id="e%d" % i, pl=pl, p=[s, en, uz, "n"]))
-    json.dump(out, open("fronted/tosh/story.v1.json", "w"), ensure_ascii=False, separators=(",", ":"))
+    json.dump(out, open("fronted/tosh1/story.v1.json", "w"), ensure_ascii=False, separators=(",", ":"))
     A = [b["at"] for b in B]; assert A == sorted(A) and len({b["id"] for b in B}) == len(B)
     print(len(B), "voqea,", sum(len(b["p"]) for b in B), "kadr,", len(E), "uchrashuv, burilish:", sum(b.get("tw", 0) for b in B)); print(sorted({x[0].split(":")[0] + ":" + x[0].split(":")[1] for b in B for x in b["p"] if ":" in x[0]} | {e[1].split(":")[0] + ":" + e[1].split(":")[1] for e in E}))

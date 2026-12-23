@@ -1,8 +1,8 @@
-"""«Tosh» tovushlari: numpy bilan sintez, original. python3 tools/tosh_sfx.py  → fronted/tosh/s/*.mp3
+"""«Tosh» tovushlari: numpy bilan sintez, original. python3 tools/tosh_sfx.py  → fronted/tosh1/s/*.mp3
 Uzluksiz tovushlar (amb_*, roll, music) davriy: 0.1 s dan P davr aylantiriladi (ToshSnd: LOOP)."""
 import numpy as np, subprocess, os
 from scipy.signal import butter, sosfilt, fftconvolve
-SR=32000; R=np.random.default_rng(7); O="fronted/tosh/s/"; os.makedirs(O,exist_ok=True)
+SR=32000; R=np.random.default_rng(7); O="fronted/tosh1/s/"; os.makedirs(O,exist_ok=True)
 def out(n,a,br="64k",pk=.8):
     a=a/max(1e-6,np.abs(a).max())*pk; subprocess.run(["ffmpeg","-y","-loglevel","error","-f","f32le","-ar",str(SR),"-ac","1","-i","-","-b:a",br,O+n+".mp3"],input=a.astype(np.float32).tobytes(),check=True)
 def bp(a,lo,hi,o=2):
