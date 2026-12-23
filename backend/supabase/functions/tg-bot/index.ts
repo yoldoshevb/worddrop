@@ -1,5 +1,5 @@
 import { searchQuery, reserveSearch, searchWeb } from "./search.ts";
-import { REGIONS, isRegion, regionOf, digestTick, previewDigest, sendDigest, type Deps as DigestDeps, type DigestWord } from "./digest.ts";
+import { REGIONS, isRegion, regionOf, digestTick, isChannelInbox, previewDigest, sendDigest, type Deps as DigestDeps, type DigestWord } from "./digest.ts";
 import { navigation } from "../_shared/navigation.ts";
 import { opusClip, locate, pronounce, whisperReview, type Word as TimedWord, type Finding } from "./audio-review.ts";
 import { cards, debateRows, validDebate, type Card } from "./practice.ts";
@@ -741,6 +741,7 @@ async function onMyChatMember(u: any) {
   if (!isGroupType(c.type)) return;
   if (st === "kicked" || st === "left") { await db.from("wd_tg_groups").update({ status: "left", updated_at: nowIso() }).eq("chat_id", c.id); return; }
   if (st !== "member" && st !== "administrator") return;
+  if (isChannelInbox(c.id)) return;   // kanalning shaxsiy xabarlari guruh emas: ro'yxatga olinmaydi
   const { data: old } = await db.from("wd_tg_groups").select("status").eq("chat_id", c.id).maybeSingle();
   if (old && old.status !== "left") { await db.from("wd_tg_groups").update({ title: c.title, username: c.username ?? null, updated_at: nowIso() }).eq("chat_id", c.id); return; }
   const conf = await cfg();
@@ -770,6 +771,7 @@ async function groupMessage(m: any) {
   let text = String(m.text ?? m.caption ?? "").trim();
   const replyToBot = m.reply_to_message?.from?.id === B.id;
   const { data: g0 } = await db.from("wd_tg_groups").select("status,mode").eq("chat_id", chatId).maybeSingle();
+  if (!g0 && isChannelInbox(chatId)) return;   // kanalning shaxsiy xabarlari guruh emas
   if (!g0) {   // bot avvalroq qo'shilgan (v96 dan oldin) — ro'yxatga olamiz
     await db.from("wd_tg_groups").upsert({ chat_id: chatId, title: m.chat.title, username: m.chat.username ?? null, status: (await cfg()).approve_groups ? "pending" : "on" });
     return;
@@ -1039,7 +1041,7 @@ async function promoTick(log: Record<string, unknown>) {
   let n = 0;
   for (const g of gs ?? []) {
     if (!g.last_promo_at) { await db.from("wd_tg_groups").update({ last_promo_at: nowIso() }).eq("chat_id", g.chat_id); continue; }   // birinchisi N soatdan keyin
-    if (inQuiet(g) || (g.muted_until && Date.parse(g.muted_until) > Date.now())) continue;
+    if (isChannelInbox(g.chat_id) || inQuiet(g) || (g.muted_until && Date.parse(g.muted_until) > Date.now())) continue;
     const h = tz().hour; if (h < 9 || h >= 22) continue;   // tunda yubormaymiz
     if (await groupPromo(g)) n++;
     await db.from("wd_tg_groups").update({ last_promo_at: nowIso() }).eq("chat_id", g.chat_id);
@@ -1157,8 +1159,11 @@ async function groupPanel(chatId: number, msgId: number | null, gid: number) {
   const { count: mem } = await db.from("wd_tg_members").select("user_id", { count: "exact", head: true }).eq("chat_id", gid);
   const day = tz().day; const used = g.used_day === day ? g.used : 0;
   const muted = g.muted_until && Date.parse(g.muted_until) > Date.now();
+  const inbox = isChannelInbox(gid), sentToday = inbox ? null : String((await kv(`digest-sent:${day}:${gid}`)) ?? "");
+  const digestNote = inbox ? "\n\nℹ️ Bu guruh emas, kanalga yozilgan shaxsiy xabarlar bo'limi. Telegram bu yerga umumiy xabar yuborishga ruxsat bermaydi, shuning uchun dayjest va e'lonlar bormaydi."
+    : sentToday === "sent" ? "\n☀️ Bugungi dayjest: yuborildi" : sentToday?.startsWith("failed") ? `\n⚠️ Bugungi dayjest ketmadi: <i>${esc(clip(sentToday.slice(8), 160))}</i>` : sentToday === "unknown" ? "\n⚠️ Bugungi dayjest: Telegram javob bermadi, yetib borgani noma'lum" : "";
   const st = { on: "🟢 faol", off: "⚪️ o'chirilgan", pending: "🟡 ruxsat kutmoqda", left: "🚪 chiqib ketgan" }[g.status as string] ?? g.status;
-  const text = `👥 <b>${esc(g.title)}</b>\n${st}${muted ? " · 🔇 jim" : ""}\n\nRejim: <b>${MODE_LBL[g.mode]}</b> · Hazil: <b>${HUMOR_LBL[g.humor]}</b>\nBugun: <b>${used}/${g.daily_limit}</b> javob · A'zolar: <b>${mem ?? 0}</b> · Xabarlar: ${g.total_msgs}\n` +
+  const text = `👥 <b>${esc(g.title)}</b>\n${st}${muted ? " · 🔇 jim" : ""}\n\nRejim: <b>${MODE_LBL[g.mode]}</b> · Hazil: <b>${HUMOR_LBL[g.humor]}</b>\nBugun: <b>${used}/${g.daily_limit}</b> javob · A'zolar: <b>${mem ?? 0}</b> · Xabarlar: ${g.total_msgs}${digestNote}\n` +
     (g.vibe ? `\n🧠 <i>${esc(clip(g.vibe, 420))}${String(g.vibe).length > 420 ? "…" : ""}</i>` : "\n🧠 Hali o'rganilmagan.");
   const G = gid;
   return panel(chatId, msgId, text, [
@@ -1168,9 +1173,9 @@ async function groupPanel(chatId: number, msgId: number | null, gid: number) {
     [20, 50, 100, 200].map((k) => ({ text: dot(g.daily_limit === k) + k + "/kun", callback_data: `Agl:${G}:${k}` })),
     [muted ? { text: "🔊 Gapirsin", callback_data: `Agq:${G}:0` } : { text: "🔇 1 soat jim", callback_data: `Agq:${G}:1` }, { text: "🔄 Hozir o'rgan", callback_data: `Agx:${G}` }],
     [{ text: "👤 A'zolar", callback_data: `Agp:${G}:0` }, { text: "📝 Ko'rsatma", callback_data: `Agr:${G}` }, { text: "😂 Ichki hazillar", callback_data: `Agj:${G}` }],
-    [{ text: g.promo ? "📣 E'lonlar: yoqilgan" : "🔕 E'lonlar: o'chiq", callback_data: `Agv:${G}` }],
+    ...(inbox ? [] : [[{ text: g.promo ? "📣 E'lonlar: yoqilgan" : "🔕 E'lonlar: o'chiq", callback_data: `Agv:${G}` }],
     [{ text: g.digest === false ? "🌙 Dayjest: o'chiq" : "☀️ Dayjest: yoqilgan", callback_data: `Agd:${G}` }, { text: `📍 ${regionOf(g.region).name}`, callback_data: `Agz:${G}` }],
-    [{ text: "👁 Dayjest namunasini menga yuborish", callback_data: `Agy:${G}` }],
+    [{ text: "👁 Dayjest namunasini menga yuborish", callback_data: `Agy:${G}` }]]),
     [{ text: "🚪 Guruhdan chiqish", callback_data: `Agk:${G}` }, { text: "⬅️ Guruhlar", callback_data: "AG" }],
   ]);
 }
@@ -1437,7 +1442,7 @@ async function adminApi(action: string, body: any): Promise<Response | null> {
       const ids = (ms ?? []).map((x: any) => x.user_id);
       const { data: ps } = await db.from("wd_tg_people").select("*").in("user_id", ids.length ? ids : [0]);
       const byId = new Map((ps ?? []).map((p: any) => [Number(p.user_id), p]));
-      return json({ group: g, members: (ms ?? []).map((m: any) => ({ ...(byId.get(Number(m.user_id)) as any), msg_count_group: m.msg_count })), import: await kv("import:" + gid) });
+      return json({ group: { ...g, inbox: isChannelInbox(gid) }, members: (ms ?? []).map((m: any) => ({ ...(byId.get(Number(m.user_id)) as any), msg_count_group: m.msg_count })), import: await kv("import:" + gid) });
     }
     case "group_set": {
       const P = body.patch ?? {}; const n: any = { updated_at: nowIso() };
