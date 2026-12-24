@@ -1,0 +1,688 @@
+{
+ "id": "poe-the-tell-tale-heart",
+ "title": "The Tell-Tale Heart",
+ "author": "Edgar Allan Poe",
+ "year": 1843,
+ "orig_lang": "en",
+ "edition": "full",
+ "level": "B2–C1",
+ "genres": [
+  "Hikoya",
+  "Klassika",
+  "Gotika"
+ ],
+ "sort": 20,
+ "free_chapters": 1,
+ "published": true,
+ "cover": {
+  "bg": "#0B0A07",
+  "ink": "#F0DFC4",
+  "accent": "#A3201F",
+  "motif": "none",
+  "img": "/lit-covers/poe-the-tell-tale-heart.v1.webp"
+ },
+ "meta": {
+  "title_uz": "Fosh etuvchi yurak",
+  "orig_title": "The Tell-Tale Heart",
+  "blurb_uz": "Hikoyachi bitta narsani isbotlamoqchi: u aqldan ozmagan. Dalil sifatida esa birga yashaydigan cholni qanday sabr va ehtiyotkorlik bilan o'ldirganini aytib beradi. Hammasiga cholning och ko'k, parda qoplagan ko'zi sabab. Jinoyat izsiz yashiriladi, lekin politsiya kelganda u bir tovushni eshita boshlaydi.",
+  "why_uz": "Ishonchsiz hikoyachining eng mashhur namunalaridan biri: voqeani qotilning o'zi aytadi, siz esa uning har bir gapiga shubha qilasiz. 15–20 daqiqada o'qib chiqsa bo'ladi. Jumlalar qisqa va keskin, his-tuyg'u, qo'rquv va harakatga oid so'zlar ko'p.",
+  "author_uz": "Edgar Allan Po (1809–1849) — amerikalik yozuvchi, shoir va tanqidchi. Qo'rqinchli va ruhiy hikoyalar ustasi, detektiv janrining asoschilaridan. «Qarg'a» she'ri, «Asherlar uyining qulashi» va «Morg ko'chasidagi qotillik» asarlari bilan mashhur.",
+  "warn_uz": "Hikoyada qotillik ochiq hikoya qilinadi, 4-bobda esa jasadni yashirish haqida qisqa, lekin og'ir tafsilotlar bor. Voqeani ruhiy holati beqaror odam aytib beradi.",
+  "edition_uz": "To'liq matn. Hikoya 1843-yilda chiqqan, Po 1849-yilda vafot etgan — asar jamoat mulki. Inglizcha matn Poning o'ziniki, so'zlari o'zgartirilmagan; faqat kursiv belgilari olib tashlangan va uzun xatboshilar gap chegarasida bo'lingan. Asl hikoya boblarga bo'linmagan: o'qish qulay bo'lishi uchun WordDrop uni 5 bobga ajratdi, bob nomlari ham bizniki. O'zbekcha parallel tarjima WordDrop'niki.",
+  "source_uz": "Manba: Edgar Allan Poe, «The Tell-Tale Heart» (1843). Standard Ebooks matni Project Gutenberg #2148 bilan so'zma-so'z solishtirib tekshirildi.",
+  "characters": [
+   {
+    "name": "The Narrator",
+    "uz": "Hikoyachi — ismini aytmaydigan qotil. Eshitish qobiliyati g'ayrioddiy o'tkirligiga va aqli joyidaligiga ishonadi."
+   },
+   {
+    "name": "The Old Man",
+    "uz": "Chol — hikoyachi bilan bir uyda yashaydi. Unga yomonlik qilmagan, lekin bir ko'zi hikoyachini dahshatga soladi."
+   },
+   {
+    "name": "The Police Officers",
+    "uz": "Politsiyachilar — qo'shnining xabari bilan kelgan uch xushmuomala xodim."
+   }
+  ],
+  "themes": [
+   {
+    "t": "Guilt",
+    "uz": "Ayb va vijdon — jinoyatni hech kim ko'rmagan, lekin aybdor uni o'z ichidan yashira olmaydi."
+   },
+   {
+    "t": "Madness and reason",
+    "uz": "Telbalik va aql — hikoyachi o'z aqlini isbotlashga uringan sayin unga ishonish qiyinlashadi."
+   },
+   {
+    "t": "The unreliable narrator",
+    "uz": "Ishonchsiz hikoyachi — hamma narsani faqat uning og'zidan eshitamiz, nima rost ekanini o'zimiz topishimiz kerak."
+   },
+   {
+    "t": "Obsession",
+    "uz": "Vasvasa — bitta ko'z butun fikrini egallab oladi va uni qotillikka olib boradi."
+   }
+  ]
+ },
+ "chapters": [
+  {
+   "part": 1,
+   "title": "Why Will You Say That I Am Mad?",
+   "title_uz": "Nega meni aqldan ozgan deysiz?",
+   "paras": [
+    {
+     "en": "True!—nervous—very, very dreadfully nervous I had been and am; but why will you say that I am mad? The disease had sharpened my senses—not destroyed—not dulled them. Above all was the sense of hearing acute. I heard all things in the heaven and in the earth. I heard many things in hell. How, then, am I mad? Hearken! and observe how healthily—how calmly I can tell you the whole story.",
+     "uz": "Rost! Asablarim tarang edi, juda-juda, dahshatli darajada tarang edi, hozir ham shunday. Lekin nega endi meni aqldan ozgan deysiz? Kasallik sezgilarimni o'tkirlashtirgan edi, yo'q qilgani ham, o'tmaslashtirgani ham yo'q. Eng o'tkiri esa eshitishim edi. Osmondagi va yerdagi hamma narsani eshitardim. Do'zaxdagi ko'p narsani ham eshitardim. Xo'sh, qanday qilib men aqldan ozgan bo'lay? Quloq soling! Butun voqeani sizga naqadar sog'lom, naqadar xotirjam aytib bera olishimga e'tibor bering."
+    },
+    {
+     "en": "It is impossible to say how first the idea entered my brain; but once conceived, it haunted me day and night. Object there was none. Passion there was none. I loved the old man. He had never wronged me. He had never given me insult. For his gold I had no desire. I think it was his eye! yes, it was this! He had the eye of a vulture—a pale blue eye, with a film over it. Whenever it fell upon me, my blood ran cold; and so by degrees—very gradually—I made up my mind to take the life of the old man, and thus rid myself of the eye forever.",
+     "uz": "Bu fikr miyamga dastlab qanday kelganini aytib bo'lmaydi, lekin bir tug'ilgach, kechayu kunduz menga tinchlik bermadi. Undan biror maqsadim yo'q edi. G'azabim ham yo'q edi. Men cholni yaxshi ko'rardim. U menga hech qachon yomonlik qilmagan. Hech qachon meni haqorat qilmagan. Oltiniga ham qiziqmasdim. Menimcha, hammasiga uning ko'zi sabab edi! Ha, xuddi shu! Uning ko'zi kalxatnikiga o'xshardi: och ko'k, ustini parda qoplagan ko'z. U har safar menga qadalganda qonim muzlab ketardi. Shunday qilib, asta-sekin, juda sekinlik bilan cholning jonini olishga va shu yo'l bilan bu ko'zdan butunlay qutulishga qaror qildim."
+    },
+    {
+     "en": "Now this is the point. You fancy me mad. Madmen know nothing. But you should have seen me. You should have seen how wisely I proceeded—with what caution—with what foresight—with what dissimulation I went to work!",
+     "uz": "Endi gapning asosiy joyiga keldik. Siz meni aqldan ozgan deb o'ylaysiz. Aqldan ozganlar hech narsani bilmaydi. Lekin siz meni ko'rishingiz kerak edi. Ishga naqadar oqilona, qanday ehtiyotkorlik, qanday uzoqni ko'rish, qanday ayyorlik bilan kirishganimni ko'rishingiz kerak edi!"
+    },
+    {
+     "en": "I was never kinder to the old man than during the whole week before I killed him. And every night, about midnight, I turned the latch of his door and opened it—oh, so gently! And then, when I had made an opening sufficient for my head, I put in a dark lantern, all closed, closed, that no light shone out, and then I thrust in my head. Oh, you would have laughed to see how cunningly I thrust it in!",
+     "uz": "Cholni o'ldirishimdan oldingi butun hafta davomida unga hech qachongidan ham mehribon bo'ldim. Har kecha, yarim tunga yaqin, eshigining zulfinini burab ochardim, voy, shunday ohista ochardimki! Keyin, boshim sig'adigan tirqish hosil bo'lgach, ichkariga hamma yog'i yopilgan, zich yopilgan, tashqariga bir tola ham nur chiqarmaydigan fonarni kiritardim, so'ng boshimni suqardim. Boshimni qanday ayyorona suqqanimni ko'rganingizda kulib yuborardingiz!"
+    },
+    {
+     "en": "I moved it slowly—very, very slowly, so that I might not disturb the old man's sleep. It took me an hour to place my whole head within the opening so far that I could see him as he lay upon his bed. Ha!—would a madman have been so wise as this?",
+     "uz": "Cholning uyqusini buzmaslik uchun boshimni sekin, juda, juda sekin surardim. Uning to'shagida yotganini ko'ra oladigan darajada boshimni to'liq tirqishdan kiritishimga bir soat ketardi. Ha! Aqldan ozgan odam shunchalik dono bo'la olarmidi?"
+    },
+    {
+     "en": "And then, when my head was well in the room, I undid the lantern cautiously—oh, so cautiously—cautiously (for the hinges creaked)—I undid it just so much that a single thin ray fell upon the vulture eye. And this I did for seven long nights—every night just at midnight—but I found the eye always closed; and so it was impossible to do the work; for it was not the old man who vexed me, but his Evil Eye.",
+     "uz": "Keyin, boshim xonaga yaxshi kirib olgach, fonarni ehtiyotkorlik bilan ochardim, voy, shunday ehtiyotkorlik bilanki, juda ehtiyot bo'lib (chunki oshiq-moshig'i g'ijirlardi). Uni shunchalik ochardimki, bittagina ingichka nur kalxat ko'zga tushardi. Buni yetti uzun kecha qildim, har kecha roppa-rosa yarim tunda. Lekin ko'z har doim yumuq bo'lardi, shuning uchun ishni bajarib bo'lmasdi: axir menga azob bergan cholning o'zi emas, uning Yomon Ko'zi edi."
+    },
+    {
+     "en": "And every morning, when the day broke, I went boldly into the chamber, and spoke courageously to him, calling him by name in a hearty tone, and inquiring how he has passed the night. So you see he would have been a very profound old man, indeed, to suspect that every night, just at twelve, I looked in upon him while he slept.",
+     "uz": "Har tong, kun yorishganda, xonasiga dadil kirib, u bilan bemalol gaplashardim, iliq ovozda ismini aytib chaqirardim va tunni qanday o'tkazganini so'rardim. Ko'ryapsizmi, har kecha roppa-rosa o'n ikkida u uxlab yotganda men unga qarab turganimni sezishi uchun chol haqiqatan ham juda ziyrak odam bo'lishi kerak edi."
+    }
+   ],
+   "gloss": [
+    {
+     "t": "dreadfully",
+     "uz": "dahshatli darajada, juda",
+     "ex": "Very, very dreadfully nervous I had been and am."
+    },
+    {
+     "t": "haunted",
+     "uz": "ta'qib qilmoq, tinchlik bermaslik (haunt)",
+     "ex": "Once conceived, the idea haunted me day and night."
+    },
+    {
+     "t": "insult",
+     "uz": "haqorat",
+     "ex": "The old man had never given me insult."
+    },
+    {
+     "t": "vulture",
+     "uz": "kalxat, o'laksaxo'r qush",
+     "ex": "He had the eye of a vulture."
+    },
+    {
+     "t": "my blood ran cold",
+     "uz": "qonim muzlab ketdi",
+     "ex": "Whenever it fell upon me, my blood ran cold."
+    },
+    {
+     "t": "rid myself of",
+     "uz": "biror narsadan qutulmoq (rid oneself of)",
+     "ex": "I made up my mind to rid myself of the eye forever."
+    },
+    {
+     "t": "foresight",
+     "uz": "uzoqni ko'rish",
+     "ex": "You should have seen with what foresight I went to work."
+    },
+    {
+     "t": "latch",
+     "uz": "zulfin, eshik ilgagi",
+     "ex": "Every night I turned the latch of his door and opened it."
+    },
+    {
+     "t": "cunningly",
+     "uz": "ayyorona",
+     "ex": "You would have laughed to see how cunningly I thrust it in."
+    },
+    {
+     "t": "vexed",
+     "uz": "jig'iga tegmoq, azob bermoq (vex)",
+     "ex": "It was not the old man who vexed me, but his Evil Eye."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "Why does the narrator decide to kill the old man?",
+     "o": [
+      "He wants the old man's gold",
+      "The old man insulted him",
+      "He cannot bear the old man's pale blue eye",
+      "The old man wants to send him away"
+     ],
+     "a": 2,
+     "why_uz": "U cholni yaxshi ko'rishini, oltiniga qiziqmasligini aytadi. Faqat cholning ko'zi unga tinchlik bermaydi."
+    },
+    {
+     "q": "How does the narrator try to prove that he is not mad?",
+     "o": [
+      "By showing how calmly and carefully he acted",
+      "By asking a doctor to examine him",
+      "By saying that he never did it",
+      "By blaming someone else"
+     ],
+     "a": 0,
+     "why_uz": "U qotillikni qanday ehtiyotkorlik bilan rejalaganini aqli joyidaligining isboti deb biladi."
+    },
+    {
+     "q": "Why does he do nothing for seven nights?",
+     "o": [
+      "The door is locked",
+      "The old man is awake",
+      "The lantern does not work",
+      "The eye is always closed"
+     ],
+     "a": 3,
+     "why_uz": "Uni g'azablantiradigan narsa ko'z, u esa har kecha yumuq bo'ladi."
+    }
+   ],
+   "recap_uz": "Hikoyachi asablari tarangligini tan oladi, lekin aqldan ozmaganini isbotlamoqchi bo'ladi. U birga yashaydigan cholni yaxshi ko'radi, ammo uning parda qoplagan och ko'k ko'zidan qo'rqadi va cholni o'ldirishga qaror qiladi. Yetti kecha ketma-ket yarim tunda xonaga boshini suqadi, lekin ko'z yumuq bo'lgani uchun hech narsa qilmaydi.",
+   "note_uz": "Po birinchi jumladanoq o'quvchini shubhaga soladi: «men aqldan ozmaganman» degan odam o'z gapi bilan aksini ko'rsatadi. Bunday hikoyachini adabiyotda «ishonchsiz hikoyachi» (unreliable narrator) deyishadi. E'tibor bering: u ismini ham, chol unga kim bo'lishini ham aytmaydi. «Dark lantern» esa old qopqog'i bor eski fonar: chirog'i o'chmaydi, qopqoq yopilsa, nuri ko'rinmaydi."
+  },
+  {
+   "part": 1,
+   "title": "The Eighth Night",
+   "title_uz": "Sakkizinchi kecha",
+   "paras": [
+    {
+     "en": "Upon the eighth night I was more than usually cautious in opening the door. A watch's minute hand moves more quickly than did mine. Never before that night had I felt the extent of my own powers—of my sagacity. I could scarcely contain my feelings of triumph. To think that there I was, opening the door, little by little, and he not even to dream of my secret deeds or thoughts.",
+     "uz": "Sakkizinchi kecha eshikni ochishda odatdagidan ham ehtiyotkor bo'ldim. Soatning daqiqa mili ham mening qo'limdan tezroq yuradi. Kuchim va ziyrakligim naqadar katta ekanini shu kechagacha hech qachon bunchalik his qilmagandim. G'alaba tuyg'usini zo'rg'a yashirardim. O'ylab ko'ring: men shu yerda, eshikni asta-sekin ochyapman, u esa yashirin ishlarim va o'ylarimni tushida ham ko'rmaydi."
+    },
+    {
+     "en": "I fairly chuckled at the idea; and perhaps he heard me; for he moved on the bed suddenly, as if startled. Now you may think that I drew back—but no. His room was as black as pitch with the thick darkness, (for the shutters were close fastened, through fear of robbers,) and so I knew that he could not see the opening of the door, and I kept pushing it on steadily, steadily.",
+     "uz": "Shu fikrdan rosa piqirlab kuldim. Balki u meni eshitgandir, chunki xuddi cho'chigandek to'satdan to'shagida qimirlab qo'ydi. Endi siz meni orqaga chekingan deb o'ylarsiz, lekin yo'q. Xonasi qalin zulmatdan qop-qora edi (o'g'rilardan qo'rqib, darcha qopqoqlari zich berkitilgandi), shuning uchun u eshik ochilayotganini ko'ra olmasligini bilardim va eshikni bir maromda itarishda davom etdim."
+    },
+    {
+     "en": "I had my head in, and was about to open the lantern, when my thumb slipped upon the tin fastening, and the old man sprang up in bed, crying out—“Who's there?”",
+     "uz": "Boshimni kiritib, endi fonarni ochmoqchi bo'lib turganimda, bosh barmog'im tunuka ilgakdan sirg'alib ketdi va chol to'shagida sapchib turib, qichqirib yubordi: «Kim bor u yerda?»"
+    },
+    {
+     "en": "I kept quite still and said nothing. For a whole hour I did not move a muscle, and in the meantime I did not hear him lie down. He was still sitting up in the bed listening;—just as I have done, night after night, hearkening to the death watches in the wall.",
+     "uz": "Men qimir etmay, jim turdim. Bir soat davomida biror mushagimni ham qimirlatmadim va shu vaqt ichida uning qayta yotganini eshitmadim. U hamon to'shagida o'tirib, quloq solardi, xuddi men kechalari devordagi yog'ochxo'r qo'ng'izlarning o'lim soatidek chiqillashiga quloq solganimdek."
+    },
+    {
+     "en": "Presently I heard a slight groan, and I knew it was the groan of mortal terror. It was not a groan of pain or of grief—oh, no!—it was the low stifled sound that arises from the bottom of the soul when overcharged with awe. I knew the sound well. Many a night, just at midnight, when all the world slept, it has welled up from my own bosom, deepening, with its dreadful echo, the terrors that distracted me. I say I knew it well. I knew what the old man felt, and pitied him, although I chuckled at heart.",
+     "uz": "Birozdan keyin sekin ingragan ovozni eshitdim va bu o'lim dahshatidan chiqqan ingroq ekanini bildim. Bu og'riq yoki qayg'u ingrog'i emasdi, yo'q! Bu dahshatga to'lib-toshgan qalbning tubidan chiqadigan past, bo'g'iq tovush edi. Men bu tovushni yaxshi bilardim. Necha kechalar, roppa-rosa yarim tunda, butun olam uxlaganda, u mening ko'ksimdan otilib chiqqan va dahshatli aks sadosi bilan meni esdan og'dirgan vahimalarni yanada chuqurlashtirgan. Aytyapman-ku, men uni yaxshi bilardim. Cholning nimani his qilayotganini bilardim va ichimda piqirlab kulsam ham, unga achinardim."
+    },
+    {
+     "en": "I knew that he had been lying awake ever since the first slight noise, when he had turned in the bed. His fears had been ever since growing upon him. He had been trying to fancy them causeless, but could not. He had been saying to himself—“It is nothing but the wind in the chimney—it is only a mouse crossing the floor,” or “It is merely a cricket which has made a single chirp.”",
+     "uz": "U birinchi kichik shovqinda to'shagida ag'darilganidan beri uyg'oq yotganini bilardim. O'shandan beri qo'rquvi tobora kuchayib borardi. U qo'rquvini asossiz deb o'ylashga urinar, lekin uddalay olmasdi. O'ziga o'zi derdi: «Bu mo'ridagi shamol, xolos. Bu shunchaki poldan o'tib ketgan sichqon» yoki «Bu bir marta chirillab qo'ygan chigirtka, xolos»."
+    },
+    {
+     "en": "Yes, he had been trying to comfort himself with these suppositions: but he had found all in vain. All in vain; because Death, in approaching him had stalked with his black shadow before him, and enveloped the victim. And it was the mournful influence of the unperceived shadow that caused him to feel—although he neither saw nor heard—to feel the presence of my head within the room.",
+     "uz": "Ha, u shunday taxminlar bilan o'zini ovutishga urinardi, lekin hammasi behuda edi. Hammasi behuda, chunki unga yaqinlashayotgan O'lim qora soyasini oldiga solib, sekin bostirib kelgan va qurbonini o'rab olgan edi. Aynan shu ko'zga ko'rinmas soyaning mungli ta'siri tufayli u, garchi hech narsa ko'rmagan va eshitmagan bo'lsa ham, xonada mening boshim borligini his qilardi."
+    }
+   ],
+   "gloss": [
+    {
+     "t": "scarcely",
+     "uz": "zo'rg'a, deyarli emas",
+     "ex": "I could scarcely contain my feelings of triumph."
+    },
+    {
+     "t": "chuckled",
+     "uz": "piqirlab kulmoq (chuckle)",
+     "ex": "I fairly chuckled at the idea."
+    },
+    {
+     "t": "startled",
+     "uz": "cho'chigan",
+     "ex": "He moved on the bed suddenly, as if startled."
+    },
+    {
+     "t": "black as pitch",
+     "uz": "qop-qora, zim-ziyo",
+     "ex": "His room was as black as pitch."
+    },
+    {
+     "t": "shutters",
+     "uz": "darcha qopqoqlari",
+     "ex": "The shutters were close fastened, through fear of robbers."
+    },
+    {
+     "t": "sprang up",
+     "uz": "sapchib turmoq (spring up)",
+     "ex": "The old man sprang up in bed, crying out."
+    },
+    {
+     "t": "groan",
+     "uz": "ingroq",
+     "ex": "I knew it was the groan of mortal terror."
+    },
+    {
+     "t": "stifled",
+     "uz": "bo'g'iq",
+     "ex": "It was the low stifled sound of a frightened soul."
+    },
+    {
+     "t": "pitied",
+     "uz": "achinmoq (pity)",
+     "ex": "I knew what the old man felt, and pitied him."
+    },
+    {
+     "t": "in vain",
+     "uz": "behuda",
+     "ex": "He had been trying to comfort himself, but all in vain."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "What wakes the old man on the eighth night?",
+     "o": [
+      "The narrator's thumb slips on the lantern",
+      "The wind blows the door open",
+      "A mouse runs across the floor",
+      "A clock strikes twelve"
+     ],
+     "a": 0,
+     "why_uz": "Hikoyachining bosh barmog'i fonarning tunuka ilgagidan sirg'alib ketadi va chol uyg'onadi."
+    },
+    {
+     "q": "What does the narrator do for a whole hour after the old man cries out?",
+     "o": [
+      "He talks to the old man",
+      "He goes back to his room",
+      "He looks for the lantern",
+      "He stands still and makes no sound"
+     ],
+     "a": 3,
+     "why_uz": "U bir soat davomida qimir etmay, jim turadi."
+    },
+    {
+     "q": "How does the narrator understand the old man's groan so well?",
+     "o": [
+      "The old man told him about it",
+      "He has groaned with the same terror at night himself",
+      "He read about it in a book",
+      "He has often heard sick people"
+     ],
+     "a": 1,
+     "why_uz": "Bunday ingroq yarim tunda uning o'z ko'ksidan ham ko'p marta chiqqan."
+    }
+   ],
+   "recap_uz": "Sakkizinchi kecha hikoyachi yana eshikni ochadi va o'z ayyorligidan zavqlanadi. Barmog'i sirg'alib, chol uyg'onib ketadi: «Kim bor u yerda?» Bir soat davomida ikkalasi ham zulmatda qimirlamay quloq soladi. Chol o'zini shamol yoki sichqon deb ovutishga urinadi, lekin qo'rquvi ortib boraveradi.",
+   "note_uz": "Hikoyachi cholga achinishini aytadi va shu zahoti ichida kuladi: bir jumlaning o'zida ikkita qarama-qarshi tuyg'u. U cholning qo'rquvini shuncha aniq tasvirlaydiki, aslida o'zinikini gapirayotgandek tuyuladi. «Death watches» — yog'och ichida yashaydigan qo'ng'izlar. Ular soatga o'xshab chiqillaydi va eski ishonchga ko'ra, bu tovush uyda kimdir o'lishidan darak bergan."
+  },
+  {
+   "part": 2,
+   "title": "The Vulture Eye",
+   "title_uz": "Kalxat ko'z",
+   "paras": [
+    {
+     "en": "When I had waited a long time, very patiently, without hearing him lie down, I resolved to open a little—a very, very little crevice in the lantern. So I opened it—you cannot imagine how stealthily, stealthily—until, at length a simple dim ray, like the thread of the spider, shot from out the crevice and fell full upon the vulture eye.",
+     "uz": "Uzoq vaqt, juda sabr bilan kutib, uning yotganini eshitmagach, fonarda kichkina, juda, juda kichkina tirqish ochishga qaror qildim. Uni ochdim; qanchalik yashirincha, qanchalik sekin ochganimni tasavvur ham qila olmaysiz. Nihoyat o'rgimchak ipiday bitta xira nur tirqishdan otilib chiqib, to'g'ri kalxat ko'zga tushdi."
+    },
+    {
+     "en": "It was open—wide, wide open—and I grew furious as I gazed upon it. I saw it with perfect distinctness—all a dull blue, with a hideous veil over it that chilled the very marrow in my bones; but I could see nothing else of the old man's face or person: for I had directed the ray as if by instinct, precisely upon the damned spot.",
+     "uz": "Ko'z ochiq edi, katta-katta ochilgan edi va unga tikilgan sayin g'azabim qaynardi. Uni ap-aniq ko'rib turardim: butunlay xira ko'k, ustida suyak-suyagimgacha muzlatadigan xunuk parda. Lekin cholning yuzini ham, gavdasini ham ko'ra olmasdim, chunki nurni go'yo ichki sezgi bilan aynan o'sha la'nati nuqtaga to'g'rilagan edim."
+    },
+    {
+     "en": "And have I not told you that what you mistake for madness is but over-acuteness of the sense?—now, I say, there came to my ears a low, dull, quick sound, such as a watch makes when enveloped in cotton. I knew that sound well, too. It was the beating of the old man's heart. It increased my fury, as the beating of a drum stimulates the soldier into courage.",
+     "uz": "Siz telbalik deb o'ylayotgan narsa sezgilarning haddan tashqari o'tkirligi ekanini aytmaganmidim? Xullas, shu payt qulog'imga past, bo'g'iq, tez tovush chalindi: paxtaga o'ralgan soat xuddi shunday ovoz chiqaradi. Bu tovushni ham yaxshi bilardim. Bu cholning yuragi urishi edi. Nog'ora ovozi askarni jasoratga undagandek, u mening g'azabimni kuchaytirdi."
+    },
+    {
+     "en": "But even yet I refrained and kept still. I scarcely breathed. I held the lantern motionless. I tried how steadily I could maintain the ray upon the eye. Meantime the hellish tattoo of the heart increased. It grew quicker and quicker, and louder and louder every instant.",
+     "uz": "Lekin shunda ham o'zimni tiyib, jim turdim. Nafas ham olmasdim hisob. Fonarni qimirlatmay ushladim. Nurni ko'zda qanchalik barqaror tuta olishimni sinab ko'rdim. Bu orada yurakning do'zaxiy nog'orasi kuchayib borardi. U har lahzada tezroq va tezroq, balandroq va balandroq urardi."
+    },
+    {
+     "en": "The old man's terror must have been extreme! It grew louder, I say, louder every moment!—do you mark me well? I have told you that I am nervous: so I am. And now at the dead hour of the night, amid the dreadful silence of that old house, so strange a noise as this excited me to uncontrollable terror.",
+     "uz": "Cholning dahshati cheksiz bo'lsa kerak! Aytyapman-ku, u har daqiqada balandroq, yana balandroq urardi! Gapimni yaxshi uqyapsizmi? Sizga asabim tarang deb aytgandim, bu rost. Endi esa, tunning jimjit pallasida, bu eski uyning dahshatli sukunati ichida shunday g'alati tovush meni jilovlab bo'lmas vahimaga soldi."
+    },
+    {
+     "en": "Yet, for some minutes longer I refrained and stood still. But the beating grew louder, louder! I thought the heart must burst. And now a new anxiety seized me—the sound would be heard by a neighbour! The old man's hour had come!",
+     "uz": "Shunga qaramay, yana bir necha daqiqa o'zimni tiyib, qimir etmay turdim. Lekin urish balandroq, yana balandroq bo'lib borardi! Yurak yorilib ketsa kerak, deb o'yladim. Shu payt meni yangi xavotir qamrab oldi: tovushni qo'shni eshitib qoladi! Cholning ajali yetgan edi!"
+    },
+    {
+     "en": "With a loud yell, I threw open the lantern and leaped into the room. He shrieked once—once only. In an instant I dragged him to the floor, and pulled the heavy bed over him. I then smiled gaily, to find the deed so far done. But, for many minutes, the heart beat on with a muffled sound. This, however, did not vex me; it would not be heard through the wall.",
+     "uz": "Baland qichqirib, fonarni ochib yubordim va xonaga otilib kirdim. U bir marta chinqirdi, bor-yo'g'i bir marta. Bir zumda uni polga sudrab tushirdim va og'ir to'shakni ustiga ag'dardim. So'ng ishning shu qismi bitganini ko'rib, quvnoq jilmaydim. Lekin yurak yana ko'p daqiqa bo'g'iq ovozda urib turdi. Bu esa meni bezovta qilmadi: uni devor ortidan eshitib bo'lmasdi."
+    },
+    {
+     "en": "At length it ceased. The old man was dead. I removed the bed and examined the corpse. Yes, he was stone, stone dead. I placed my hand upon the heart and held it there many minutes. There was no pulsation. He was stone dead. His eye would trouble me no more.",
+     "uz": "Nihoyat u to'xtadi. Chol o'lgan edi. To'shakni olib, jasadni ko'zdan kechirdim. Ha, u toshdek qotgan, o'lgan edi. Qo'limni yuragiga qo'yib, ko'p daqiqa ushlab turdim. Tomir urishi yo'q edi. U toshdek o'lik edi. Endi uning ko'zi meni bezovta qilmaydi."
+    }
+   ],
+   "gloss": [
+    {
+     "t": "crevice",
+     "uz": "tirqish",
+     "ex": "I resolved to open a very little crevice in the lantern."
+    },
+    {
+     "t": "stealthily",
+     "uz": "yashirincha, pisib",
+     "ex": "You cannot imagine how stealthily I opened it."
+    },
+    {
+     "t": "furious",
+     "uz": "g'azablangan",
+     "ex": "I grew furious as I gazed upon it."
+    },
+    {
+     "t": "hideous",
+     "uz": "xunuk, jirkanch",
+     "ex": "It was a dull blue eye with a hideous veil over it."
+    },
+    {
+     "t": "enveloped",
+     "uz": "o'ralgan",
+     "ex": "It was the sound a watch makes when enveloped in cotton."
+    },
+    {
+     "t": "refrained",
+     "uz": "o'zini tiymoq (refrain)",
+     "ex": "Even yet I refrained and kept still."
+    },
+    {
+     "t": "motionless",
+     "uz": "qimirlamay",
+     "ex": "I held the lantern motionless."
+    },
+    {
+     "t": "seized",
+     "uz": "qamrab olmoq (seize)",
+     "ex": "Now a new anxiety seized me."
+    },
+    {
+     "t": "muffled",
+     "uz": "bo'g'iq, past eshitiladigan",
+     "ex": "The heart beat on with a muffled sound."
+    },
+    {
+     "t": "ceased",
+     "uz": "to'xtamoq (cease)",
+     "ex": "At length the beating ceased."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "What does the narrator compare the sound of the heart to?",
+     "o": [
+      "A drum in the street",
+      "A mouse in the wall",
+      "A watch wrapped in cotton",
+      "Rain on the roof"
+     ],
+     "a": 2,
+     "why_uz": "U tovushni paxtaga o'ralgan soatning ovoziga o'xshatadi."
+    },
+    {
+     "q": "What new fear makes him act at last?",
+     "o": [
+      "That the old man will see his face",
+      "That a neighbour will hear the heart",
+      "That the lantern will go out",
+      "That morning will come"
+     ],
+     "a": 1,
+     "why_uz": "Yurak shunchalik baland urayotgandek tuyuladiki, u qo'shni eshitib qolishidan qo'rqadi."
+    },
+    {
+     "q": "How does the narrator feel right after the old man is dead?",
+     "o": [
+      "Relieved, because the eye will trouble him no more",
+      "Deeply sorry",
+      "Afraid of the dark",
+      "Angry with the neighbour"
+     ],
+     "a": 0,
+     "why_uz": "U «endi uning ko'zi meni bezovta qilmaydi» deb yengil tortadi."
+    }
+   ],
+   "recap_uz": "Fonardan chiqqan ingichka nur ochiq ko'zga tushadi va hikoyachi g'azablanadi. U cholning yuragi tobora baland urayotganini eshitadi va qo'shnilar ham eshitib qolishidan qo'rqadi. Xonaga otilib kirib, cholni og'ir to'shak ostida o'ldiradi. Yurak to'xtagach, u endi ko'zdan qutuldim deb o'ylaydi.",
+   "note_uz": "Oddiy odam boshqa birovning yuragini xonaning narigi chetidan eshitolmaydi. Demak, u o'z yuragini eshitayotgan bo'lishi yoki bularning hammasini xayol qilayotgan bo'lishi mumkin. Po jumlalarni ham yurakdek urdiradi: qisqa gaplar va «louder, louder» takrori o'qish tezligini oshiradi. «Tattoo» bu yerda nog'ora ovozini bildiradi, teridagi rasmni emas."
+  },
+  {
+   "part": 2,
+   "title": "Four O'Clock",
+   "title_uz": "Soat to'rt",
+   "paras": [
+    {
+     "en": "If still you think me mad, you will think so no longer when I describe the wise precautions I took for the concealment of the body. The night waned, and I worked hastily, but in silence. First of all I dismembered the corpse. I cut off the head and the arms and the legs.",
+     "uz": "Agar hamon meni aqldan ozgan deb o'ylasangiz, jasadni yashirish uchun qanday oqilona choralar ko'rganimni aytib berganimdan keyin bunday o'ylamaysiz. Tun tugab borardi, men shoshib, lekin jim ishladim. Avval jasadni bo'laklarga ajratdim. Boshini, qo'llarini va oyoqlarini kesib oldim."
+    },
+    {
+     "en": "I then took up three planks from the flooring of the chamber, and deposited all between the scantlings. I then replaced the boards so cleverly, so cunningly, that no human eye—not even his—could have detected anything wrong. There was nothing to wash out—no stain of any kind—no blood-spot whatever. I had been too wary for that. A tub had caught all—ha! ha!",
+     "uz": "Keyin xona polidan uchta taxtani ko'chirib, hammasini to'sinlar orasiga joyladim. So'ng taxtalarni shunchalik mohirona, shunchalik ayyorona joyiga qo'ydimki, hech bir inson ko'zi, hatto uning ko'zi ham biror g'alatilikni sezmasdi. Yuvadigan hech narsa yo'q edi: na biror dog', na bir tomchi qon. Bunga yo'l qo'ymaslik uchun juda ehtiyot bo'lgandim. Hammasi tog'oraga tushgan edi, ha-ha!"
+    },
+    {
+     "en": "When I had made an end of these labors, it was four o'clock—still dark as midnight. As the bell sounded the hour, there came a knocking at the street door. I went down to open it with a light heart—for what had I now to fear?",
+     "uz": "Bu ishlarni tugatganimda soat to'rt edi, hali ham yarim tundagidek qorong'i edi. Soat bong urayotganda ko'cha eshigi taqilladi. Uni ochgani yengil ko'ngil bilan tushdim, axir endi nimadan ham qo'rqardim?"
+    },
+    {
+     "en": "There entered three men, who introduced themselves, with perfect suavity, as officers of the police. A shriek had been heard by a neighbour during the night; suspicion of foul play had been aroused; information had been lodged at the police office, and they (the officers) had been deputed to search the premises.",
+     "uz": "Uch kishi kirib, juda xushmuomalalik bilan o'zlarini politsiya xodimlari deb tanishtirdi. Tunda qo'shnilardan biri chinqiriq eshitibdi; jinoyat sodir bo'lgan degan shubha tug'ilibdi; politsiya mahkamasiga xabar berishibdi va ularni (xodimlarni) uyni tintuv qilishga yuborishibdi."
+    },
+    {
+     "en": "I smiled—for what had I to fear? I bade the gentlemen welcome. The shriek, I said, was my own in a dream. The old man, I mentioned, was absent in the country. I took my visitors all over the house. I bade them search—search well. I led them, at length, to his chamber.",
+     "uz": "Men jilmaydim, axir nimadan qo'rqardim? Janoblarga xush kelibsiz dedim. Chinqirgan men edim, tushimda qichqiribman, dedim. Chol qishloqqa ketgan, deb qo'shib qo'ydim. Mehmonlarimga butun uyni aylantirib ko'rsatdim. Qidiringlar, yaxshilab qidiringlar, dedim. Nihoyat ularni cholning xonasiga boshlab kirdim."
+    },
+    {
+     "en": "I showed them his treasures, secure, undisturbed. In the enthusiasm of my confidence, I brought chairs into the room, and desired them here to rest from their fatigues, while I myself, in the wild audacity of my perfect triumph, placed my own seat upon the very spot beneath which reposed the corpse of the victim.",
+     "uz": "Ularga cholning boyliklari but va joyidan qo'zg'almaganini ko'rsatdim. O'zimga ishonchim jo'sh urib, xonaga stullar olib kirdim va shu yerda charchog'ingizni chiqaring, deb iltimos qildim. O'zim esa mukammal g'alabamning telba jasorati bilan stulimni aynan qurbonning jasadi yotgan joy ustiga qo'ydim."
+    }
+   ],
+   "gloss": [
+    {
+     "t": "precautions",
+     "uz": "ehtiyot choralari",
+     "ex": "I took wise precautions for the concealment of the body."
+    },
+    {
+     "t": "concealment",
+     "uz": "yashirish",
+     "ex": "He describes the concealment of the body."
+    },
+    {
+     "t": "hastily",
+     "uz": "shoshilib",
+     "ex": "I worked hastily, but in silence."
+    },
+    {
+     "t": "planks",
+     "uz": "taxtalar",
+     "ex": "I took up three planks from the flooring of the chamber."
+    },
+    {
+     "t": "detected",
+     "uz": "sezmoq, payqamoq (detect)",
+     "ex": "No human eye could have detected anything wrong."
+    },
+    {
+     "t": "stain",
+     "uz": "dog'",
+     "ex": "There was no stain of any kind."
+    },
+    {
+     "t": "with a light heart",
+     "uz": "yengil ko'ngil bilan, xavotirsiz",
+     "ex": "I went down to open the door with a light heart."
+    },
+    {
+     "t": "foul play",
+     "uz": "jinoyat, qotillik (shubhasi)",
+     "ex": "Suspicion of foul play had been aroused."
+    },
+    {
+     "t": "search the premises",
+     "uz": "binoni tintuv qilmoq",
+     "ex": "The officers had been sent to search the premises."
+    },
+    {
+     "t": "audacity",
+     "uz": "surbetlik, haddan ortiq jasorat",
+     "ex": "In the wild audacity of my triumph, I sat above the corpse."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "Where does the narrator hide the body?",
+     "o": [
+      "In the garden",
+      "Under the floor of the old man's room",
+      "Behind a wall",
+      "In the cellar"
+     ],
+     "a": 1,
+     "why_uz": "U uchta taxtani ko'chirib, jasadni pol ostiga yashiradi."
+    },
+    {
+     "q": "Why do the police come to the house?",
+     "o": [
+      "They are looking for a thief",
+      "The old man wrote to them",
+      "The narrator called them",
+      "A neighbour heard a shriek"
+     ],
+     "a": 3,
+     "why_uz": "Tunda qo'shni chinqiriq eshitib, politsiyaga xabar bergan."
+    },
+    {
+     "q": "How does the narrator explain the shriek?",
+     "o": [
+      "He says that he cried out in a dream",
+      "He says that it was the wind",
+      "He says that the old man was ill",
+      "He says that he heard nothing"
+     ],
+     "a": 0,
+     "why_uz": "U tushida o'zi qichqirganini aytadi, chol esa qishloqqa ketgan emish."
+    }
+   ],
+   "recap_uz": "Hikoyachi jasadni bo'laklab, cholning xonasidagi pol ostiga yashiradi. Soat to'rtda uch politsiyachi keladi: qo'shni chinqiriq eshitgan. U xotirjam kulib, uyni ko'rsatadi, chol qishloqqa ketgan deydi. Keyin mehmonlarni o'sha xonaga o'tqazib, o'z stulini jasadning ustiga qo'yadi.",
+   "note_uz": "Hikoyachi jinoyat haqida ustasi o'z hunarini maqtagandek gapiradi, «ha! ha!» deb kulib ham qo'yadi. U aqlini isbotlamoqchi bo'lgan sayin gaplari qo'rqinchliroq eshitiladi. Stulni jasad ustiga qo'yish unga hech qanday foyda bermaydi. Bu faqat o'z g'alabasidan mast odamning ishi va aynan shu ortiqcha ishonch uni qopqonga tushiradi."
+  },
+  {
+   "part": 2,
+   "title": "Louder! Louder!",
+   "title_uz": "Balandroq! Balandroq!",
+   "paras": [
+    {
+     "en": "The officers were satisfied. My manner had convinced them. I was singularly at ease. They sat, and while I answered cheerily, they chatted of familiar things.",
+     "uz": "Politsiyachilar qoniqishdi. O'zimni tutishim ularni ishontirgan edi. Men g'alati darajada bemalol edim. Ular o'tirishdi va men quvnoq javob berib turganimda, kundalik narsalar haqida gaplashishdi."
+    },
+    {
+     "en": "But, ere long, I felt myself getting pale and wished them gone. My head ached, and I fancied a ringing in my ears: but still they sat and still chatted. The ringing became more distinct:—it continued and became more distinct: I talked more freely to get rid of the feeling: but it continued and gained definiteness—until, at length, I found that the noise was not within my ears.",
+     "uz": "Lekin ko'p o'tmay rangim oqarayotganini sezdim va ularning ketishini istab qoldim. Boshim og'rirdi, qulog'im shang'illayotgandek tuyuldi. Ular esa hamon o'tirar, hamon gaplashardi. Shang'illash aniqroq bo'ldi; u to'xtamadi va yana aniqroq bo'ldi. Bu tuyg'udan qutulish uchun yanada bemalolroq gapira boshladim, lekin u davom etib, tobora aniqlashib borardi. Nihoyat men bu shovqin qulog'imning ichida emasligini angladim."
+    },
+    {
+     "en": "No doubt I now grew very pale;—but I talked more fluently, and with a heightened voice. Yet the sound increased—and what could I do? It was a low, dull, quick sound—much such a sound as a watch makes when enveloped in cotton. I gasped for breath—and yet the officers heard it not.",
+     "uz": "Shubhasiz, endi rangim juda oqarib ketgan edi, lekin men yanada ravonroq va balandroq ovozda gapirardim. Shunga qaramay tovush kuchayib borardi, nima ham qila olardim? Bu past, bo'g'iq, tez tovush edi, paxtaga o'ralgan soat chiqaradigan ovozga juda o'xshardi. Nafasim qaytib ketdi, politsiyachilar esa uni eshitmasdi."
+    },
+    {
+     "en": "I talked more quickly—more vehemently; but the noise steadily increased. I arose and argued about trifles, in a high key and with violent gesticulations; but the noise steadily increased. Why would they not be gone? I paced the floor to and fro with heavy strides, as if excited to fury by the observations of the men—but the noise steadily increased. Oh God! what could I do?",
+     "uz": "Men tezroq, jo'shqinroq gapirdim, lekin shovqin to'xtovsiz kuchayardi. O'rnimdan turib, arzimas narsalar haqida baland ovozda, qo'llarimni keskin siltab bahslashdim, lekin shovqin to'xtovsiz kuchayardi. Nega ular ketmayapti? Bu odamlarning gaplaridan g'azabim qaynagandek, og'ir qadamlar bilan xonada u yoqdan-bu yoqqa yurdim, lekin shovqin to'xtovsiz kuchayardi. Yo Xudo! Nima qila olardim?"
+    },
+    {
+     "en": "I foamed—I raved—I swore! I swung the chair upon which I had been sitting, and grated it upon the boards, but the noise arose over all and continually increased. It grew louder—louder—louder! And still the men chatted pleasantly, and smiled.",
+     "uz": "Og'zimdan ko'pik sochdim, alahsiradim, so'kindim! O'tirgan stulimni silkitib, taxtalarga ishqab g'ijirlatdim, lekin shovqin hammasidan baland ko'tarilib, tinmay kuchayardi. U balandroq, balandroq, balandroq bo'lib borardi! Odamlar esa hamon yoqimli suhbatlashar va jilmayib o'tirardi."
+    },
+    {
+     "en": "Was it possible they heard not? Almighty God!—no, no! They heard!—they suspected!—they knew!—they were making a mockery of my horror!—this I thought, and this I think. But anything was better than this agony! Anything was more tolerable than this derision! I could bear those hypocritical smiles no longer! I felt that I must scream or die! and now—again!—hark! louder! louder! louder! louder!—",
+     "uz": "Nahotki ular eshitmagan bo'lsa? Qodir Xudo! Yo'q, yo'q! Ular eshitishgan! Shubhalanishgan! Bilishgan! Ular mening dahshatimni masxara qilishyapti! Shunday deb o'yladim va hozir ham shunday deb o'ylayman. Lekin bu azobdan har narsa yaxshiroq edi! Bu masxaradan ko'ra har narsaga chidasa bo'lardi! O'sha munofiqona jilmayishlarga ortiq chiday olmasdim! Yo qichqirishim, yo o'lishim kerakligini his qildim! Mana, yana! Eshityapsizmi! Balandroq! Balandroq! Balandroq! Balandroq!"
+    },
+    {
+     "en": "“Villains!” I shrieked, “dissemble no more! I admit the deed!—tear up the planks!—here, here!—it is the beating of his hideous heart!”",
+     "uz": "«Yaramaslar! — deb chinqirdim men. — Bas, o'zingizni bilmaganga solmang! Men aybimga iqrorman! Taxtalarni ko'chiring! Mana bu yerda, mana bu yerda! Bu uning jirkanch yuragi uryapti!»"
+    }
+   ],
+   "gloss": [
+    {
+     "t": "at ease",
+     "uz": "bemalol, xotirjam",
+     "ex": "I was singularly at ease."
+    },
+    {
+     "t": "pale",
+     "uz": "rangi oqargan",
+     "ex": "I felt myself getting pale and wished them gone."
+    },
+    {
+     "t": "ached",
+     "uz": "og'rimoq (ache)",
+     "ex": "My head ached, and I fancied a ringing in my ears."
+    },
+    {
+     "t": "distinct",
+     "uz": "aniq, ravshan",
+     "ex": "The ringing became more distinct."
+    },
+    {
+     "t": "gasped for breath",
+     "uz": "nafasi qaytmoq, havo yetishmay entikmoq (gasp for breath)",
+     "ex": "I gasped for breath, and yet the officers heard it not."
+    },
+    {
+     "t": "trifles",
+     "uz": "arzimas narsalar",
+     "ex": "I arose and argued about trifles."
+    },
+    {
+     "t": "mockery",
+     "uz": "masxara",
+     "ex": "They were making a mockery of my horror."
+    },
+    {
+     "t": "agony",
+     "uz": "azob",
+     "ex": "Anything was better than this agony."
+    },
+    {
+     "t": "hypocritical",
+     "uz": "munofiqona, ikkiyuzlama",
+     "ex": "I could bear those hypocritical smiles no longer."
+    },
+    {
+     "t": "villains",
+     "uz": "yaramaslar, yovuzlar",
+     "ex": "“Villains!” I shrieked."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "How do the officers behave while the noise grows?",
+     "o": [
+      "They search the room again",
+      "They ask about the floor",
+      "They chat pleasantly and smile",
+      "They stand up to leave"
+     ],
+     "a": 2,
+     "why_uz": "Ular hech narsa eshitmagandek jilmayib, oddiy narsalar haqida gaplashib o'tiradi."
+    },
+    {
+     "q": "What does the narrator believe about the officers?",
+     "o": [
+      "That they hear the sound and are mocking him",
+      "That they are not real policemen",
+      "That they want his money",
+      "That they have fallen asleep"
+     ],
+     "a": 0,
+     "why_uz": "U politsiyachilar hammasini bilib, uni masxara qilyapti deb o'ylaydi."
+    },
+    {
+     "q": "How does the story end?",
+     "o": [
+      "The officers find the body themselves",
+      "The narrator runs away",
+      "The old man comes back",
+      "The narrator confesses and tells them to tear up the planks"
+     ],
+     "a": 3,
+     "why_uz": "U tovushga chiday olmay, aybiga iqror bo'ladi va taxtalarni ko'chirishni aytadi."
+    }
+   ],
+   "recap_uz": "Politsiyachilar hech narsadan shubhalanmaydi va bemalol gaplashib o'tiradi. Hikoyachi esa past, tez tovushni eshita boshlaydi va u tobora balandlashadi. U baqirib gapiradi, stulni g'ijirlatadi, lekin tovushni bosolmaydi. Oxiri politsiyachilar uni masxara qilyapti deb o'ylab, aybiga o'zi iqror bo'ladi.",
+   "note_uz": "Uni politsiya emas, o'z yuragi fosh qiladi, hikoyaning nomi ham shundan: «tell-tale» sirni ochib qo'yadigan degani. Po bu tovush nima ekanini aytmaydi: vijdon azobi, o'z yuragining urishi, devordagi qo'ng'iz yoki telbalik bo'lishi mumkin. Birinchi bobni qayta o'qing: u boshidanoq «xotirjam aytib beraman» degan edi, oxirgi so'zlari esa qichqiriq."
+  }
+ ]
+}

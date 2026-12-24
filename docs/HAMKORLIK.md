@@ -1014,3 +1014,10 @@ Egasining talablari: hammasi 100% LaTeX bo'lsin, joy keng va tartibli bo'lsin, i
 - 1-bob bepul, `sort` = 19. Janr: «Hikoya», «Klassika», «Satira» («Klassik nasr» javoni, JS o'zgarmadi).
 - Muqova: egasi yuborgan rasm, `fronted/lit-covers/gogol-the-nose.v1.jpg` / `.webp`, 600×927.
 - lit-sync faqat shu id bilan ishga tushiriladi (Muqaddas Kitob I–VII bazada yashirilgan, ularni sinxronlamang).
+
+## 2026-12-24 — Yangi asar: Edgar Allan Poe, «The Tell-Tale Heart» / «Fosh etuvchi yurak» (to'liq matn) (egasi: «Poe ni qo'shing»)
+- `content/adabiyot/poe-the-tell-tale-heart.json`: to'liq matn (`edition: full`), daraja B2–C1. Inglizchasi Poning asl matni (Standard Ebooks, Gutenberg #2148 bilan so'zma-so'z solishtirilgan; kursiv olib tashlangan), har xatboshiga o'zbekcha tarjima WordDrop'niki.
+- WordDrop hikoyani 5 bobga ajratdi: 35 xatboshi, ~2,1 ming so'z, har bobda 10 lug'at va 3 savol, xulosa va izoh.
+- 1-bob bepul, `sort` = 20. Janr: «Hikoya», «Klassika», «Gotika» («Klassik nasr» javoni, JS o'zgarmadi).
+- Muqova: egasi yuborgan rasm, `fronted/lit-covers/poe-the-tell-tale-heart.v1.jpg` / `.webp`, 600×960.
+- lit-sync faqat shu id bilan ishga tushiriladi (Muqaddas Kitob I–VII bazada yashirilgan, ularni sinxronlamang).
