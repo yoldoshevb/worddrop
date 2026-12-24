@@ -1,3 +1,4 @@
+import { banners, bannerUrl, BTN, daysAway, mayRemind, NEWS_IDS, pickNew, pickScene, promoText, reminder, type Scene, srsBrief, TOSH_URL } from "./tosh.ts";
 import { searchQuery, reserveSearch, searchWeb } from "./search.ts";
 import { REGIONS, isRegion, regionOf, digestTick, isChannelInbox, previewDigest, sendDigest, type Deps as DigestDeps, type DigestWord } from "./digest.ts";
 import { navigation } from "../_shared/navigation.ts";
@@ -218,7 +219,7 @@ async function userSummary(uid: string) {
     if (isDue) due++;
     if ((it.lapses || 0) >= 2 || (it.bad || 0) >= 3) weak.push(`${it.t} — ${it.tr}`);
   }
-  return { name: s.name || "", xp: Number(s.xp) || 0, streak: Number(s.dailyStreak) || 0, words: srs.length, due, weak: weak.slice(0, 5), lastDay: String(s.lastActiveDay || ""), coins: Number(s.coins) || 0 };
+  return { brief: srsBrief(s, now), name: s.name || "", xp: Number(s.xp) || 0, streak: Number(s.dailyStreak) || 0, words: srs.length, due, weak: weak.slice(0, 5), lastDay: String(s.lastActiveDay || ""), coins: Number(s.coins) || 0 };
 }
 
 /* ───────── Drop AI limiti (ilova bilan umumiy) ───────── */
@@ -693,7 +694,7 @@ async function onCallback(cq: any) {
   if (data === "r") {
     if (!chat.user_id) return show(chatId, "Takrorni ko'rish uchun WordDrop hisobingizni ulang: ilovada Profil → Telegram.", { reply_markup: { inline_keyboard: [[{ text: "📱 WordDrop", url: APP_URL }]] } });
     const s = await userSummary(chat.user_id);
-    return show(chatId, `🧠 <b>Takrorlash</b>\n\nBugun kutayotgan so'zlar: <b>${s.due}</b>\nLug'atingizda: ${s.words} ta so'z\n🔥 Seriya: ${s.streak} kun${s.weak.length ? `\n\n<b>Tez unutilayotganlar:</b>\n${s.weak.map((x) => "• " + esc(x)).join("\n")}` : ""}`, { reply_markup: { inline_keyboard: [[{ text: "Takrorlashni boshlash", url: APP_URL }]] } });
+    return show(chatId, `🧠 <b>Takrorlash</b>\n\nBugun kutayotgan so'zlar: <b>${s.due}</b>\nLug'atingizda: ${s.words} ta so'z\n🔥 Seriya: ${s.streak} kun${s.weak.length ? `\n\n<b>Tez unutilayotganlar:</b>\n${s.weak.map((x) => "• " + esc(x)).join("\n")}` : ""}`, { reply_markup: { inline_keyboard: [[{ text: "Takrorlashni boshlash", url: TOSH_URL }]] } });
   }
   if (data === "t") {
     const { data: top } = await db.rpc("wd_tg_top", { n: 10 });
@@ -1003,13 +1004,23 @@ const PROMO_FEATS = [
   "🧠 <b>So'zlar esdan chiqib ketyaptimi?</b>\nWordDrop har bir so'zni aynan unutishingizdan oldin takrorlatadi va o'zbekcha eslab qolish usulini beradi.",
   "💬 <b>Drop AI — cho'ntakdagi o'qituvchi</b>\nGrammatika, tarjima, IELTS savollari — botga yozing, tushunarli o'zbekcha javob oling.",
 ];
+/* «Tosh» banneri: shu chatga yaqinda ketgan rasm va yangilik qaytarilmaydi; rasm ketmasa, matnning o'zi boradi */
+async function sendTosh(chat_id: number | string, sc: Scene, text: (id: string, news: string) => string, rows: unknown[][]) {
+  const key = "tosh-ban:" + chat_id, seen: string[] = (await kv(key))?.seen ?? [];
+  const id = pickNew(banners(sc), seen), news = pickNew(NEWS_IDS, seen), body = text(id, news), reply_markup = { inline_keyboard: rows };
+  let res = await tg("sendPhoto", { chat_id, photo: bannerUrl(id), caption: clip(body, 1024), parse_mode: "HTML", reply_markup });
+  if (!res.ok && res.error_code !== 403) res = await send(chat_id, body, { reply_markup });
+  if (res.ok) await kvSet(key, { seen: [...seen.filter((x) => x !== id && x !== news), id, news].slice(-24) });
+  return res;
+}
 async function groupPromo(g: any) {
   const B = await me();
   const kb = { inline_keyboard: [[{ text: "📱 WordDrop'ni ochish", url: `https://t.me/${B.username}?start=g` }, { text: "🌐 Sayt", url: "https://worddrop.uz" }]] };
   const r = Math.random();
   let res: any;
-  if (r < 0.34) { const v = await wordOfDay(); res = await send(g.chat_id, wodText(v ?? {}) + "\n\n💧 Har kuni shunday so'zlar, takror va Drop AI — WordDrop'da bepul.", { reply_markup: kb }); }
-  else if (r < 0.55) { await sendGroupQuiz(g.chat_id); res = await send(g.chat_id, "🎯 Shunday savollar bilan har kuni mashq qilish — WordDrop'da.", { reply_markup: kb }); }
+  if (r < 0.45) res = await sendTosh(g.chat_id, "promo", (id) => promoText(id), [[{ text: "📱 WordDrop'ni ochish", url: `https://t.me/${B.username}?start=g` }, { text: BTN.promo[Math.floor(Math.random() * BTN.promo.length)], url: TOSH_URL }]]);
+  else if (r < 0.65) { const v = await wordOfDay(); res = await send(g.chat_id, wodText(v ?? {}) + "\n\n💧 Har kuni shunday so'zlar, takror va Drop AI — WordDrop'da bepul.", { reply_markup: kb }); }
+  else if (r < 0.8) { await sendGroupQuiz(g.chat_id); res = await send(g.chat_id, "🎯 Shunday savollar bilan har kuni mashq qilish — WordDrop'da.", { reply_markup: kb }); }
   else res = await send(g.chat_id, PROMO_FEATS[Math.floor(Math.random() * PROMO_FEATS.length)], { reply_markup: kb });
   if (res && !res.ok && res.error_code === 403) await db.from("wd_tg_groups").update({ status: "left" }).eq("chat_id", g.chat_id);
   return !!res?.ok;
@@ -1843,17 +1854,20 @@ async function cron() {
   }
   // 4) Kechki eslatma — tanlangan soatda, faqat ulangan hisoblarga
   const { data: ev } = await db.from("wd_tg_chats").select("chat_id,user_id").eq("active", true).eq("evening", true).not("user_id", "is", null).eq("remind_hour", t.hour).or(`last_evening.is.null,last_evening.lt.${t.day}`).limit(200);
+  let sent = 0;
   for (const r of ev ?? []) {
     const s = await userSummary(r.user_id);
-    const activeToday = s.lastDay === t.dateStr;
-    let msg = "";
-    if (!activeToday && s.streak > 0) msg = `🔥 <b>${s.streak} kunlik seriyangiz bugun tugab qolishi mumkin!</b>\n\nBor-yo'g'i 5 daqiqa: ${s.due ? `${s.due} ta so'z takror kutmoqda.` : "bitta topshiriq bajaring."}`;
-    else if (s.due > 0) msg = `🧠 <b>${s.due} ta so'z takror kutmoqda.</b>\n\nHozir takrorlasangiz, ular uzoqroq esda qoladi.`;
-    if (msg) await send(r.chat_id, msg, { reply_markup: { inline_keyboard: [[{ text: "Takrorlashni boshlash", url: APP_URL }]] } });
+    const who = { streak: s.streak, away: daysAway(s.lastDay, t.dateStr) };
+    const sc = mayRemind(who.away) ? pickScene(who, s.brief) : null;
+    if (sc) {
+      const res = await sendTosh(r.chat_id, sc, (_id, news) => reminder(sc, who, s.brief, news, esc), [[{ text: BTN[sc][Math.floor(Math.random() * BTN[sc].length)], url: TOSH_URL }]]);
+      if (res?.error_code === 403) await db.from("wd_tg_chats").update({ active: false }).eq("chat_id", r.chat_id);
+      else sent++;
+    }
     await db.from("wd_tg_chats").update({ last_evening: t.day }).eq("chat_id", r.chat_id);
     await sleep(40);
   }
-  log.evening = ev?.length ?? 0;
+  log.evening = sent;
   // 5) Eski ulash kodlari va guruh xabarlari (21 kundan eski) — tozalash
   await db.from("wd_tg_codes").delete().lt("created_at", new Date(Date.now() - 86400_000).toISOString());
   await db.from("wd_tg_msgs").delete().lt("created_at", new Date(Date.now() - 21 * 86400_000).toISOString());
