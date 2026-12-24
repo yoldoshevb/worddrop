@@ -1028,3 +1028,11 @@ Egasining talablari: hammasi 100% LaTeX bo'lsin, joy keng va tartibli bo'lsin, i
 - 1-bob (muqaddima) bepul, `sort` = 20. Janr: «Roman», «Klassika», «Gotika» («Klassik nasr» javoni, JS o'zgarmadi).
 - Muqova: egasi yuborgan rasm, `fronted/lit-covers/leroux-phantom-of-the-opera.v1.jpg` / `.webp`, 600×923.
 - lit-sync faqat shu id bilan ishga tushiriladi (Muqaddas Kitob I–VII bazada yashirilgan, ularni sinxronlamang).
+
+## 2026-12-24 — Yangi asar: Victor Hugo, «The Hunchback of Notre-Dame» / «Notr-Dam bukrisi» (to'liq matn) (egasi: «Hunchbackni qo'shing»)
+- `content/adabiyot/hugo-the-hunchback-of-notre-dame.json`: to'liq matn (`edition: full`), daraja C1. Asosi Isabel F. Hapgood tarjimasi (1888, Gutenberg #2610, Standard Ebooks bilan solishtirilgan). Fransuzcha asl matn (Gutenberg #19657) bilan boshidan oxirigacha solishtirildi: bob tushib qolmagan, tushib qolgan gap va iboralar qo'shildi, xato o'girilgan so'z va raqamlar tuzatildi.
+- 60 bob (I–XI kitoblar, 59 bob, shu jumladan 1832-yilgi uch bob, va 1832-yilgi muallif izohi): 4201 xatboshi, ~184 ming so'z, har bobda 10 lug'at va 3 savol, xulosa va izoh. She'r va qo'shiqlar qatorma-qator (`\n`, `verse_lines`).
+- Esmeralda 16 yoshda: uning tanasi hirs bilan tasvirlangan sanoqli jumlalar ikkala tilda qisqartirildi, voqealar o'zgarmadi (nashr izohida aytilgan).
+- 1-bob bepul, `sort` = 21. Janr: «Roman», «Klassika», «Gotika» (JS o'zgarmadi).
+- Muqova: egasi yuborgan rasm, `fronted/lit-covers/hugo-the-hunchback-of-notre-dame.v1.jpg` / `.webp`, 600×923.
+- lit-sync faqat shu id bilan ishga tushiriladi (Muqaddas Kitob I–VII bazada yashirilgan, ularni sinxronlamang).
