@@ -1007,3 +1007,10 @@ Egasining talablari: hammasi 100% LaTeX bo'lsin, joy keng va tartibli bo'lsin, i
 - Komiks belgilari `emo()`: bang, stars, vein, sweat, spark, puff, faqat sababi bor joyda.
 - Muhit (`T.env`: 'std' odatiy, aks holda haqiqiy; `T.reg` hudud): `envNow()` quyosh va oy o'rnini, fazasini (`astro`), faslni va MET Norway ob-havosini (`wxGet`, 40 daqiqa kesh, `localStorage wd_wx_<hudud>`) yig'ib, `A.env(e)` ga beradi. Ranglar `envPal`, ob-havo `weather`, o'simliklar `tree0/bush0/flow0/tuft0`, yangi yil `elka0`, `lights`. Hikoya kadrlari doim odatiy. Open-Meteo ishlatilmaydi: bepul rejimi tijoriy emas. MET Norway manbasi sozlamada ko'rsatiladi (shart).
 - Qo'llar Noto Emoji'dan (Google, Apache 2.0; `tosh1/NOTICE.txt` saqlanishi shart), rangi va konturi moslangan: `HND` push, wave, point, fist, offer, thumb. Qo'lda chizilgan variantlar uch marta rad etilgan, qaytarilmasin. `push` rasmidan faqat kaft olinadi (bilak bo'lagi kesiladi): qo'lda bitta tirsak va bitta kaft bo'g'imi bo'ladi, ikkinchi bukilish xato. Og'iz bitta markazdagi silliq egri chiziqlar.
+
+## 2026-12-24 — Yangi asar: Nikolay Gogol, «The Nose» / «Burun» (to'liq matn) (egasi: «Gogolni qo‘shing»)
+- `content/adabiyot/gogol-the-nose.json`: to'liq matn (`edition: full`), daraja B2–C1. Inglizchasi ruscha asl nusxadan WordDrop'ning o'z tarjimasi, har xatboshiga o'zbekcha tarjima ham WordDrop'niki.
+- Gogolning uch qismi saqlangan (`part` 1–3), WordDrop ularni 12 bobga ajratdi: 188 xatboshi, ~10 ming so'z, har bobda 10 lug'at va 3 savol, xulosa va izoh. Senzura almashtirgan sobor sahnasi asl holida.
+- 1-bob bepul, `sort` = 19. Janr: «Hikoya», «Klassika», «Satira» («Klassik nasr» javoni, JS o'zgarmadi).
+- Muqova: egasi yuborgan rasm, `fronted/lit-covers/gogol-the-nose.v1.jpg` / `.webp`, 600×927.
+- lit-sync faqat shu id bilan ishga tushiriladi (Muqaddas Kitob I–VII bazada yashirilgan, ularni sinxronlamang).

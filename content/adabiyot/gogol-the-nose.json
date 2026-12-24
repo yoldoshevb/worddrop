@@ -1,0 +1,1995 @@
+{
+ "id": "gogol-the-nose",
+ "title": "The Nose",
+ "author": "Nikolai Gogol",
+ "year": 1836,
+ "orig_lang": "ru",
+ "edition": "full",
+ "level": "B2–C1",
+ "genres": [
+  "Hikoya",
+  "Klassika",
+  "Satira"
+ ],
+ "sort": 19,
+ "free_chapters": 1,
+ "published": true,
+ "cover": {
+  "bg": "#15181C",
+  "ink": "#D9CFB8",
+  "accent": "#1B2026",
+  "motif": "none",
+  "img": "/lit-covers/gogol-the-nose.v1.webp"
+ },
+ "meta": {
+  "title_uz": "Burun",
+  "orig_title": "Нос",
+  "blurb_uz": "Peterburglik amaldor Kovalyov bir kuni ertalab uyg'onib, burni yo'qligini ko'radi. Burun esa zarrin mundir kiyib, shaharda undan ham yuqori martabali amaldor bo'lib yuribdi. Kovalyov uni soborda, gazeta idorasida va politsiyada izlaydi, lekin hech kim unga yordam berolmaydi. Gogol bu bema'ni voqeani eng jiddiy ohangda hikoya qiladi va odamga emas, unvonga qaraydigan jamiyat ustidan kuladi.",
+  "why_uz": "Jahon adabiyotidagi eng kulgili va eng g'alati hikoyalardan biri, Kafkaning «Evrilish» asaridan qariyb 80 yil oldin yozilgan. Taxminan bir soatda o'qiladi. Jonli dialoglar, kinoya va shahar hayotiga oid so'zlar ko'p, B2–C1 o'quvchi uchun juda mos.",
+  "author_uz": "Nikolay Gogol (1809–1852) — hozirgi Ukrainaning Poltava o'lkasida tug'ilgan, rus tilida yozgan adib. Yoshligida Peterburgda kichik amaldor bo'lib ishlagan va mahkamalar hayotini ichidan bilgan. «Burun», «Shinel», «Revizor» va «O'lik jonlar» asarlari bilan mashhur.",
+  "edition_uz": "To'liq matn. Hikoya 1836-yilda chiqqan, Gogol 1852-yilda vafot etgan — asar jamoat mulki. Inglizcha matn — WordDrop'ning ruscha asl nusxadan qilgan yangi tarjimasi; o'zbekcha parallel tarjima ham WordDrop'niki. Gogol hikoyani uch qismga bo'lgan; o'qish qulay bo'lishi uchun WordDrop ularni 12 bobga ajratdi, bob nomlari ham bizniki. Uzun xatboshilar bo'lingan, matn qisqartirilmagan. Senzura birinchi nashrda o'zgartirgan sobor sahnasi bu yerda asl holida.",
+  "source_uz": "Manba: N. V. Gogol, «Нос», ruscha to'liq matn; ikki elektron nusxa bilan solishtirib tekshirildi.",
+  "characters": [
+   {
+    "name": "Major Kovalyov",
+    "uz": "Mayor Kovalyov — kollej assessori, o'zini mayor deb ataydi. Mansab va boy kelin izlaydi, lekin bir kuni burunsiz qoladi."
+   },
+   {
+    "name": "The Nose",
+    "uz": "Burun — zarrin mundirda yuradigan «statskiy sovetnik». O'z egasini tanimaydi va undan yuqori martabada."
+   },
+   {
+    "name": "Ivan Yakovlevich",
+    "uz": "Ivan Yakovlevich — ichkilikboz sartarosh. Burunni non ichidan topadi va undan qutulishga urinadi."
+   },
+   {
+    "name": "Praskovya Osipovna",
+    "uz": "Praskovya Osipovna — sartaroshning jahldor xotini."
+   },
+   {
+    "name": "The Newspaper Clerk",
+    "uz": "Gazeta amaldori — qochgan burun haqidagi e'lonni bosishdan bosh tortadi."
+   },
+   {
+    "name": "The Police Officer",
+    "uz": "Politsiyachi — burunni qog'ozga o'rab qaytarib keladi va pora olib ketadi."
+   },
+   {
+    "name": "The Doctor",
+    "uz": "Tabib — savlatli va muloyim, lekin yordam o'rniga burunni sotib olmoqchi bo'ladi."
+   },
+   {
+    "name": "Podtochina",
+    "uz": "Podtochina — shtab-ofitserning xotini, Kovalyovni qiziga uylantirmoqchi."
+   }
+  ],
+  "themes": [
+   {
+    "t": "Rank and identity",
+    "uz": "Unvon va shaxs — odamning qadri mundiri va martabasi bilan o'lchanadi, hatto burun ham mundir kiysa hurmat topadi."
+   },
+   {
+    "t": "Bureaucracy",
+    "uz": "Byurokratiya — gazeta, politsiya va tabib muloyim gapiradi, lekin hech biri yordam bermaydi."
+   },
+   {
+    "t": "The absurd",
+    "uz": "Absurd — aql bovar qilmaydigan voqea oddiy xabar kabi aytiladi va oxirigacha tushuntirilmaydi."
+   },
+   {
+    "t": "Appearances",
+    "uz": "Tashqi ko'rinish — Kovalyov burnidan ko'ra jamiyat oldidagi qiyofasidan ayrilganiga ko'proq kuyinadi."
+   },
+   {
+    "t": "Rumour",
+    "uz": "Mish-mish — shahar yo'q narsani ko'rgani to'planadi, kimdir esa bundan pul ishlaydi."
+   }
+  ]
+ },
+ "chapters": [
+  {
+   "part": 1,
+   "title": "The Nose in the Loaf",
+   "title_uz": "Non ichidagi burun",
+   "paras": [
+    {
+     "en": "On the 25th of March an unusually strange thing happened in St Petersburg. The barber Ivan Yakovlevich, who lived on Voznesensky Avenue (his surname has been lost, and even his signboard, which shows a gentleman with a soapy cheek and the words “Blood let here too”, says nothing more), the barber Ivan Yakovlevich woke up rather early and smelled hot bread. Raising himself a little in bed, he saw that his wife, a fairly respectable lady who was very fond of drinking coffee, was taking freshly baked loaves out of the oven.",
+     "uz": "Yigirma beshinchi mart kuni Peterburgda g'ayrioddiy, juda g'alati bir voqea yuz berdi. Voznesenskiy prospektida yashaydigan sartarosh Ivan Yakovlevich (familiyasi yo'qolib ketgan, hatto yuziga sovun surtilgan janob tasviri va «Qon ham olamiz» degan yozuv tushirilgan peshlavhasida ham bundan boshqa hech narsa aytilmagan), ha, sartarosh Ivan Yakovlevich ancha erta uyg'onib, issiq non hidini sezdi. Karavotda sal qaddini ko'tarib qarasa, kofe ichishni juda yaxshi ko'radigan, anchagina hurmatli ayol bo'lmish xotini pechdan yangi yopilgan nonlarni olyapti."
+    },
+    {
+     "en": "“I won't have coffee today, Praskovya Osipovna,” said Ivan Yakovlevich. “I'd like to eat some hot bread with onion instead.”",
+     "uz": "«Bugun men kofe ichmayman, Praskovya Osipovna, — dedi Ivan Yakovlevich. — Uning o'rniga piyoz bilan issiq non yegim kelyapti»."
+    },
+    {
+     "en": "(That is to say, Ivan Yakovlevich would have liked both the one and the other, but he knew that it was quite impossible to ask for two things at once, for Praskovya Osipovna greatly disliked such whims.) “Let the fool eat bread; all the better for me,” his wife thought to herself. “There'll be an extra portion of coffee left.” And she threw one loaf on the table.",
+     "uz": "(Ya'ni Ivan Yakovlevich unisini ham, bunisini ham xohlardi, lekin birdaniga ikki narsa so'rab bo'lmasligini yaxshi bilardi, chunki Praskovya Osipovna bunday injiqliklarni juda yomon ko'rardi.) «Mayli, ahmoq non yesa yeyaversin; menga yaxshi, — deb o'yladi xotini ichida. — Bir kishilik kofe ortib qoladi». Shunday deb bitta nonni stolga tashladi."
+    },
+    {
+     "en": "For the sake of decency Ivan Yakovlevich put on his tailcoat over his shirt and, having sat down at the table, poured out some salt, prepared two onions, took a knife in his hand, made a solemn face and set about cutting the bread. Having cut the loaf into two halves, he looked into the middle and, to his surprise, saw something white. Ivan Yakovlevich poked at it carefully with the knife and felt it with his finger. “It's solid!” he said to himself. “What on earth could it be?”",
+     "uz": "Ivan Yakovlevich odob yuzasidan ko'ylagi ustidan frak kiydi, stolga o'tirib tuz sepdi, ikki bosh piyozni tayyorladi, qo'liga pichoq oldi va yuziga jiddiy tus berib non kesishga kirishdi. Nonni ikkiga bo'lib, o'rtasiga qaradi va hayron qoldi: ichida allanima oqarib turardi. Ivan Yakovlevich uni pichoq bilan ehtiyotkorlik bilan kovlab ko'rdi, barmog'i bilan paypasladi. «Qattiq-ku! — dedi u o'ziga o'zi. — Nima bo'lishi mumkin bu?»"
+    },
+    {
+     "en": "He pushed in his fingers and pulled out — a nose! Ivan Yakovlevich's arms dropped to his sides; he began rubbing his eyes and feeling the thing: a nose, yes, a nose! And what was more, it seemed to be a nose he knew. Horror showed on Ivan Yakovlevich's face. But this horror was nothing compared with the indignation that took hold of his wife.",
+     "uz": "U barmoqlarini tiqib, tortib chiqardi — burun!.. Ivan Yakovlevichning qo'llari shalvirab tushdi; u ko'zlarini ishqalab, narsani paypaslay boshladi: burun, xuddi burunning o'zi! Buning ustiga, qandaydir tanish odamnikiga o'xshardi. Ivan Yakovlevichning yuzida dahshat aks etdi. Lekin bu dahshat xotinini qamrab olgan g'azab oldida hech narsa emasdi."
+    },
+    {
+     "en": "“Where did you cut that nose off, you beast?” she shouted in a rage. “Swindler! Drunkard! I'll report you to the police myself. What a bandit! I've already heard from three people that when you shave them you tug at their noses so hard that they barely stay on.”",
+     "uz": "«Bu burunni qayerda kesib olding, yirtqich? — deb baqirdi u g'azab bilan. — Firibgar! Piyonista! O'zim seni politsiyaga topshiraman. Qaroqchi! Uch kishidan eshitganman: soqol olayotganda burunlarini shunaqa tortqilar ekansanki, zo'rg'a joyida turarkan»."
+    },
+    {
+     "en": "But Ivan Yakovlevich was more dead than alive. He had recognised that this nose belonged to none other than Collegiate Assessor Kovalyov, whom he shaved every Wednesday and Sunday.",
+     "uz": "Lekin Ivan Yakovlevich o'lar holatda edi. U bu burun boshqa hech kimniki emas, o'zi har chorshanba va yakshanba kunlari soqolini oladigan kollej assessori Kovalyovniki ekanini tanigan edi."
+    },
+    {
+     "en": "“Wait, Praskovya Osipovna! I'll wrap it in a rag and put it in the corner. Let it lie there for a little while, and afterwards I'll take it out.”",
+     "uz": "«Shoshma, Praskovya Osipovna! Men uni lattaga o'rab, burchakka qo'yib qo'yaman: o'sha yerda biroz yotib tursin, keyin olib chiqib tashlayman»."
+    },
+    {
+     "en": "“I won't hear of it! Me, let a cut-off nose lie about in my room? You dried-up crust! All he knows is how to drag his razor along the strop, and soon he won't be fit to do his duty at all, the tramp, the good-for-nothing! Am I to answer to the police for you? Oh, you messy fool, you stupid log! Out with it! Out! Take it wherever you like! I don't want so much as a whiff of it here!”",
+     "uz": "«Eshitishni ham xohlamayman! Kesilgan burunni xonamda yotishiga yo'l qo'yarkanmanmi?.. Qotib ketgan non! Bilgani — ustarasini qayishga ishqalash, yaqinda o'z burchini ham umuman bajara olmay qoladi, daydi, yaramas! Sen uchun politsiyaga men javob berishim kerakmi?.. Voy, iflos, ahmoq to'nka! Yo'qot uni! Yo'qot! Xohlagan joyingga olib bor! Hidi ham kelmasin bu yerda!»"
+    },
+    {
+     "en": "Ivan Yakovlevich stood there as if he had been struck dead. He thought and thought, and did not know what to think.",
+     "uz": "Ivan Yakovlevich xuddi chaqmoq urgandek qotib turardi. O'yladi, o'yladi — va nima deb o'ylashni ham bilmadi."
+    },
+    {
+     "en": "“The devil knows how it happened,” he said at last, scratching behind his ear. “Whether I came home drunk last night or not, I really can't say for certain. But by all the signs this must be an impossible event: bread, after all, is a thing you bake, and a nose is something else entirely. I can't make it out at all!”",
+     "uz": "«Bu qanday yuz berganini shayton biladi, — dedi u nihoyat qulog'ining orqasini qashib. — Kecha mast qaytdimmi, yo'qmi, aniq ayta olmayman. Lekin hamma belgilarga qaraganda, bu bo'lmaydigan voqea: axir non — yopiladigan narsa, burun esa butunlay boshqa gap. Hech narsaga aqlim yetmayapti!..»"
+    },
+    {
+     "en": "Ivan Yakovlevich fell silent. The thought that the police would find the nose on him and accuse him drove him completely out of his senses. Already he seemed to see a scarlet collar, beautifully embroidered with silver, a sword... and his whole body trembled. At last he got out his trousers and boots, pulled on all this rubbish and, accompanied by the heavy reproaches of Praskovya Osipovna, wrapped the nose in a rag and went out into the street.",
+     "uz": "Ivan Yakovlevich jim bo'lib qoldi. Politsiyachilar burunni undan topib, aybdor qilishi mumkinligi haqidagi fikr uni es-hushidan ayirdi. Ko'ziga kumush bilan chiroyli tikilgan qip-qizil yoqa, shamshir ko'rinib ketdi... va u butun vujudi bilan qaltirardi. Nihoyat u shimi bilan etigini topib, shu eski-tuskini egniga ildi va Praskovya Osipovnaning og'ir ta'nalari ostida burunni lattaga o'rab, ko'chaga chiqdi."
+    }
+   ],
+   "gloss": [
+    {
+     "t": "respectable",
+     "uz": "hurmatli, obro'li",
+     "ex": "His wife was a fairly respectable lady who was very fond of coffee."
+    },
+    {
+     "t": "whims",
+     "uz": "injiqliklar",
+     "ex": "Praskovya Osipovna greatly disliked such whims."
+    },
+    {
+     "t": "solemn",
+     "uz": "jiddiy, tantanavor",
+     "ex": "He made a solemn face and set about cutting the bread."
+    },
+    {
+     "t": "poked at",
+     "uz": "turtib ko'rmoq, kovlamoq (poke at)",
+     "ex": "Ivan Yakovlevich poked at it carefully with the knife."
+    },
+    {
+     "t": "indignation",
+     "uz": "g'azab, qattiq norozilik",
+     "ex": "His horror was nothing compared with the indignation of his wife."
+    },
+    {
+     "t": "swindler",
+     "uz": "firibgar",
+     "ex": "“Swindler! Drunkard!” she shouted in a rage."
+    },
+    {
+     "t": "tug at",
+     "uz": "tortqilamoq",
+     "ex": "You tug at their noses so hard that they barely stay on."
+    },
+    {
+     "t": "good-for-nothing",
+     "uz": "yaramas, hech narsaga yaramaydigan odam",
+     "ex": "She called him a tramp and a good-for-nothing."
+    },
+    {
+     "t": "scarlet",
+     "uz": "qip-qizil",
+     "ex": "Already he seemed to see a scarlet collar."
+    },
+    {
+     "t": "reproaches",
+     "uz": "ta'nalar, tanbehlar",
+     "ex": "He went out accompanied by the heavy reproaches of his wife."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "Where does Ivan Yakovlevich find the nose?",
+     "o": [
+      "In the street near his house",
+      "Inside a freshly baked loaf",
+      "In his coffee cup",
+      "In the pocket of his tailcoat"
+     ],
+     "a": 1,
+     "why_uz": "U nonni ikkiga kesib, o'rtasidan burun topadi."
+    },
+    {
+     "q": "Whose nose is it?",
+     "o": [
+      "A policeman's",
+      "His wife's",
+      "A stranger's",
+      "Collegiate Assessor Kovalyov's, a client of his"
+     ],
+     "a": 3,
+     "why_uz": "Sartarosh uni taniydi: bu har chorshanba va yakshanba soqolini oladigan mijozi Kovalyovning burni."
+    },
+    {
+     "q": "What frightens Ivan Yakovlevich most of all?",
+     "o": [
+      "That the police will find the nose and accuse him",
+      "That the bread has been spoiled",
+      "That his wife will drink all the coffee",
+      "That the nose will come to life"
+     ],
+     "a": 0,
+     "why_uz": "Uni politsiya burunni topib, aybdor qilishi haqidagi fikr es-hushidan ayiradi."
+    }
+   ],
+   "recap_uz": "25-mart kuni ertalab sartarosh Ivan Yakovlevich issiq nonni kesib, ichidan burun topadi. Bu mijozi, kollej assessori Kovalyovning burni ekan. Xotini uni urishib, burunni uydan yo'qotishni talab qiladi. Politsiyadan qo'rqqan sartarosh burunni lattaga o'rab, ko'chaga chiqadi.",
+   "note_uz": "Gogol aql bovar qilmaydigan voqeani xuddi gazeta xabaridek, aniq sana va manzil bilan boshlaydi. Kulgi shu yerda: odamlar burun qayerdan kelganiga emas, politsiya nima deyishiga tashvishlanadi. O'sha paytda sartaroshlar soqol olishdan tashqari davolash uchun qon ham olgan, peshlavhadagi yozuv shundan. Kollej assessori — sakkizinchi darajali davlat amaldori, harbiydagi mayorga teng."
+  },
+  {
+   "part": 1,
+   "title": "On St Isaac's Bridge",
+   "title_uz": "Isaakiy ko'prigida",
+   "paras": [
+    {
+     "en": "He wanted to slip it in somewhere: either under the stone post by a gate, or else to drop it somehow as if by accident and then turn off into a side street. But as bad luck would have it, he kept running into someone he knew, who would at once begin asking, “Where are you off to?” or “Who are you going to shave so early?”, so that Ivan Yakovlevich could never find the right moment.",
+     "uz": "U burunni biror joyga tiqib ketmoqchi edi: yo darvoza oldidagi tosh ustun tagiga, yo go'yo bexosdan tushirib qoldirib, tor ko'chaga burilib ketmoqchi. Lekin baxtga qarshi, yo'lida nuqul bironta tanishi uchrab qolar va darrov: «Yo'l bo'lsin?» yoki «Bunchalik erta kimning soqolini olmoqchisan?» — deb surishtira boshlardi, shuning uchun Ivan Yakovlevich hech qulay payt topa olmasdi."
+    },
+    {
+     "en": "Another time he had already dropped it altogether, but a watchman pointed to it from far off with his halberd and said, “Pick that up! You've dropped something there!” And Ivan Yakovlevich had to pick up the nose and hide it in his pocket. Despair took hold of him, all the more because the number of people in the street kept growing as the shops and stalls began to open.",
+     "uz": "Yana bir safar uni butunlay tushirib ham qoldirgan edi, ammo qorovul uzoqdan oyboltasi bilan ko'rsatib: «Ko'tar! Ana, bir narsang tushib qoldi!» — dedi. Ivan Yakovlevich burunni yerdan olib, cho'ntagiga yashirishga majbur bo'ldi. Uni umidsizlik qamrab oldi, buning ustiga magazin va do'konchalar ochila boshlagani sari ko'chada odam to'xtovsiz ko'payib borardi."
+    },
+    {
+     "en": "He decided to go to St Isaac's Bridge: perhaps he would manage somehow to fling it into the Neva? But I am a little at fault for having said nothing until now about Ivan Yakovlevich, a man worthy of respect in many ways.",
+     "uz": "U Isaakiy ko'prigiga borishga qaror qildi: balki uni bir amallab Nevaga uloqtirishning iloji topilar?.. Lekin shu paytgacha ko'p jihatdan hurmatga loyiq odam bo'lgan Ivan Yakovlevich haqida hech narsa aytmaganim uchun men biroz aybdorman."
+    },
+    {
+     "en": "Ivan Yakovlevich, like every decent Russian craftsman, was a terrible drunkard. And although every day he shaved other people's chins, his own was forever unshaven. Ivan Yakovlevich's tailcoat (Ivan Yakovlevich never went about in a frock coat) was piebald; that is, it was black, but covered all over with brownish-yellow and grey spots; the collar was shiny, and in place of three buttons there hung only bits of thread.",
+     "uz": "Ivan Yakovlevich har bir durust rus hunarmandi kabi ashaddiy ichkilikboz edi. Har kuni birovlarning iyagini qirtishlasa ham, o'ziniki doim olinmagan holda yurardi. Ivan Yakovlevichning fraki (Ivan Yakovlevich hech qachon syurtuk kiymasdi) ola-bula edi: ya'ni aslida qora, lekin boshdan oyoq jigarrang-sariq va kulrang dog'lar bilan qoplangan; yoqasi yaltirab ketgan, uchta tugmaning o'rnida faqat iplar osilib turardi."
+    },
+    {
+     "en": "Ivan Yakovlevich was a great cynic, and whenever Collegiate Assessor Kovalyov said to him, as he usually did while being shaved, “Your hands always stink, Ivan Yakovlevich!”, Ivan Yakovlevich would answer with a question: “Why ever should they stink?” “I don't know, my good man, but they do stink,” the collegiate assessor would say, and Ivan Yakovlevich, after taking a pinch of snuff, would lather him for it on the cheek, and under the nose, and behind the ear, and beneath the beard — in short, wherever he felt like it.",
+     "uz": "Ivan Yakovlevich ko'p narsaga qo'l siltaydigan odam edi. Kollej assessori Kovalyov odatda soqol oldirayotib unga: «Qo'llaring doim sasib yuradi, Ivan Yakovlevich!» — desa, Ivan Yakovlevich savol bilan javob qaytarardi: «Nega endi ular sasishi kerak ekan?» «Bilmadim, og'ayni, lekin sasiydi», — derdi kollej assessori. Shunda Ivan Yakovlevich bir chimdim tamaki hidlab, buning evaziga uning yuziga ham, burni tagiga ham, qulog'i orqasiga ham, iyagi ostiga ham — xullas, ko'ngli tusagan joyiga sovun surtaverardi."
+    },
+    {
+     "en": "This worthy citizen was now on St Isaac's Bridge. First of all he looked around; then he bent over the railing, as if to look under the bridge and see whether there were many fish swimming about, and quietly flung down the rag with the nose. He felt as though ten poods had fallen from his shoulders all at once; Ivan Yakovlevich even grinned.",
+     "uz": "Mana shu muhtaram fuqaro endi Isaakiy ko'prigida turardi. U avval atrofga alangladi; keyin go'yo baliq ko'pmi-yo'qmi, ko'prik tagini ko'rmoqchidek panjaraga egildi va burun o'ralgan lattani sekingina uloqtirdi. Xuddi yelkasidan birdaniga o'n pud yuk tushgandek bo'ldi; Ivan Yakovlevich hatto iljayib ham qo'ydi."
+    },
+    {
+     "en": "Instead of going to shave the chins of civil servants, he set off for an establishment with the sign “Food and Tea” to ask for a glass of punch, when suddenly he noticed at the end of the bridge a police officer of noble appearance, with broad side-whiskers, in a three-cornered hat and with a sword. He froze; and meanwhile the officer was beckoning to him with his finger and saying:",
+     "uz": "U amaldorlarning iyagini qirtishlagani borish o'rniga, bir stakan punsh ichish uchun «Taom va choy» degan yozuvli yemakxona tomon yo'l oldi. Shu payt birdan ko'prik oxirida keng bakenbardli, uch burchak shlyapa kiygan, shamshir taqqan, ko'rinishi olijanob bir mahalla politsiyachisini ko'rib qoldi. U qotib qoldi; politsiyachi esa barmog'i bilan imlab, derdi:"
+    },
+    {
+     "en": "“Come over here, my good man!”",
+     "uz": "«Qani, bu yoqqa kel-chi, azizim!»"
+    },
+    {
+     "en": "Ivan Yakovlevich, who knew the proper form, took off his cap while still some way off, came up briskly and said, “I wish your honour good health!”",
+     "uz": "Tartibni biladigan Ivan Yakovlevich shapkasini uzoqdanoq yechdi va chaqqon yaqinlashib: «Janobi oliylariga sog'liq tilayman!» — dedi."
+    },
+    {
+     "en": "“No, no, brother, never mind ‘your honour’. Just tell me what you were doing there, standing on the bridge.”",
+     "uz": "«Yo'q, yo'q, og'ayni, ‹janobi oliylari›ni qo'y; ayt-chi, ko'prikda turib nima qilayotgan eding?»"
+    },
+    {
+     "en": "“I swear to God, sir, I was on my way to shave someone and only looked to see how fast the river was running.”",
+     "uz": "«Xudo haqi, janob, soqol olgani ketayotgandim, daryo tez oqyaptimikan, deb bir qarab qo'ydim, xolos»."
+    },
+    {
+     "en": "“You're lying, you're lying! You won't get off with that. Kindly answer me!”",
+     "uz": "«Yolg'on, yolg'on! Bu bilan qutulib ketolmaysan. Qani, javob ber!»"
+    },
+    {
+     "en": "“I'm ready to shave your honour two times a week, or even three, without a word of protest,” answered Ivan Yakovlevich.",
+     "uz": "«Men janoblarining soqolini haftada ikki marta, hatto uch marta olib qo'yishga hech e'tirozsiz tayyorman», — deb javob berdi Ivan Yakovlevich."
+    },
+    {
+     "en": "“No, my friend, that's nothing! I have three barbers who shave me, and they consider it a great honour too. Now kindly tell me what you were doing there.”",
+     "uz": "«Yo'q, do'stim, bu arzimagan gap! Mening soqolimni uchta sartarosh oladi, yana buni katta sharaf deb ham biladi. Qani, endi u yerda nima qilganingni gapirib ber-chi?»"
+    },
+    {
+     "en": "Ivan Yakovlevich turned pale... But here the whole event becomes completely hidden in fog, and of what happened next absolutely nothing is known.",
+     "uz": "Ivan Yakovlevichning rangi oqarib ketdi... Lekin shu yerda voqea butunlay tuman bilan qoplanadi va undan keyin nima yuz bergani mutlaqo noma'lum."
+    }
+   ],
+   "gloss": [
+    {
+     "t": "side street",
+     "uz": "tor ko'cha, yon ko'cha",
+     "ex": "He wanted to drop the nose and turn off into a side street."
+    },
+    {
+     "t": "as bad luck would have it",
+     "uz": "baxtga qarshi",
+     "ex": "As bad luck would have it, he kept running into someone he knew."
+    },
+    {
+     "t": "halberd",
+     "uz": "oybolta (uzun dastali qurol)",
+     "ex": "A watchman pointed to it from far off with his halberd."
+    },
+    {
+     "t": "fling",
+     "uz": "uloqtirmoq",
+     "ex": "Perhaps he would manage to fling it into the Neva."
+    },
+    {
+     "t": "craftsman",
+     "uz": "hunarmand",
+     "ex": "Like every decent Russian craftsman, he was a terrible drunkard."
+    },
+    {
+     "t": "piebald",
+     "uz": "ola-bula",
+     "ex": "His tailcoat was piebald, with brownish-yellow and grey spots."
+    },
+    {
+     "t": "pinch of snuff",
+     "uz": "bir chimdim (hidlaydigan) tamaki",
+     "ex": "He would take a pinch of snuff before answering."
+    },
+    {
+     "t": "lather",
+     "uz": "sovun ko'pigi surtmoq",
+     "ex": "Ivan Yakovlevich would lather him wherever he felt like it."
+    },
+    {
+     "t": "beckoning",
+     "uz": "imlab chaqirish (beckon)",
+     "ex": "The officer was beckoning to him with his finger."
+    },
+    {
+     "t": "get off with",
+     "uz": "(yengil jazo bilan) qutulib qolmoq",
+     "ex": "You won't get off with that."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "Why can't Ivan Yakovlevich get rid of the nose in the street?",
+     "o": [
+      "Because the nose keeps jumping back",
+      "Because his wife is following him",
+      "Because people he knows, and a watchman, keep getting in the way",
+      "Because all the streets are empty"
+     ],
+     "a": 2,
+     "why_uz": "Goh tanishlari uchraydi, goh qorovul tushirgan narsasini ko'rsatib qo'yadi."
+    },
+    {
+     "q": "What does he offer the police officer?",
+     "o": [
+      "Free shaves two or three times a week",
+      "Money",
+      "The nose",
+      "A glass of punch"
+     ],
+     "a": 0,
+     "why_uz": "U pora o'rniga politsiyachining soqolini tekinga olib qo'yishni taklif qiladi."
+    },
+    {
+     "q": "How does the first part of the story end?",
+     "o": [
+      "The barber goes to prison",
+      "The barber escapes over the bridge",
+      "The officer finds the nose in the river",
+      "The narrator says that nothing more is known"
+     ],
+     "a": 3,
+     "why_uz": "Hikoyachi voqea «tuman bilan qoplandi» deydi va davomini aytmaydi."
+    }
+   ],
+   "recap_uz": "Ivan Yakovlevich burundan qutulmoqchi bo'ladi, lekin yo'lda doim tanishlari uchraydi, qorovul esa tushirgan narsasini qaytarib oldiradi. Nihoyat u burunni Isaakiy ko'prigidan Nevaga uloqtiradi va yengil tortadi. Ammo ko'prik oxirida turgan politsiyachi uni to'xtatib, so'roq qila boshlaydi. Shu yerda voqea «tuman» bilan qoplanadi.",
+   "note_uz": "Hikoyachi «hurmatga loyiq odam» deb maqtaydi-yu, darrov ichkilikboz va iflos kiyimli odamni tasvirlaydi: Gogol kinoyasining eng sevimli usuli shu. Qism oxiridagi «tuman» ham ataylab: muallif tushuntirish berishdan qochadi va bu hiylani yana takrorlaydi. Pud — eski rus og'irlik o'lchovi, taxminan 16 kilogramm."
+  },
+  {
+   "part": 2,
+   "title": "Major Kovalyov",
+   "title_uz": "Mayor Kovalyov",
+   "paras": [
+    {
+     "en": "Collegiate Assessor Kovalyov woke up rather early and went “brrr...” with his lips, which he always did on waking up, although he himself could not have explained the reason why. Kovalyov stretched and ordered the small mirror that stood on the table to be brought to him. He wanted to look at a pimple which had come up on his nose the evening before; but, to his greatest astonishment, he saw that instead of a nose he had a perfectly smooth place!",
+     "uz": "Kollej assessori Kovalyov ancha erta uyg'ondi va lablari bilan «brr...» dedi; u uyg'onganda doim shunday qilardi, garchi sababini o'zi ham tushuntirib bera olmasa-da. Kovalyov kerishdi va stol ustida turgan kichkina ko'zguni olib berishni buyurdi. U kecha kechqurun burniga chiqqan husnbuzarni ko'rmoqchi edi; lekin ne ko'z bilan ko'rsinki, burnining o'rni butunlay silliq edi!"
+    },
+    {
+     "en": "Frightened, Kovalyov ordered some water and rubbed his eyes with a towel: it was true, there was no nose! He began to feel with his hand to find out whether he was asleep. No, it seemed he was not asleep. Collegiate Assessor Kovalyov jumped out of bed and shook himself: no nose! He ordered his clothes to be brought at once and flew straight off to the chief of police.",
+     "uz": "Qo'rqib ketgan Kovalyov suv keltirishni buyurdi va ko'zlarini sochiq bilan artdi: rost, burun yo'q! Uxlayotgan emasmikanman, deb qo'li bilan paypaslab ko'rdi. Yo'q, uxlayotganga o'xshamaydi. Kollej assessori Kovalyov karavotdan sakrab turib, bir silkindi: burun yo'q!.. U darhol kiyimlarini keltirishni buyurdi va to'g'ri ober-politsmeyster huzuriga uchdi."
+    },
+    {
+     "en": "But meanwhile something must be said about Kovalyov, so that the reader may see what sort of collegiate assessor he was. Collegiate assessors who receive that title with the help of academic certificates can in no way be compared with those collegiate assessors who were made in the Caucasus. They are two entirely different kinds. Learned collegiate assessors... But Russia is such a wonderful country that if you say something about one collegiate assessor, then all collegiate assessors, from Riga to Kamchatka, will be sure to take it personally. And the same is to be understood of all titles and ranks.",
+     "uz": "Ammo shu orada o'quvchi bu qanday kollej assessori ekanini bilishi uchun Kovalyov haqida ham bir-ikki og'iz gapirish kerak. Bu unvonni ilmiy guvohnomalar yordamida oladigan kollej assessorlarini Kavkazda yetishib chiqqan kollej assessorlari bilan sira solishtirib bo'lmaydi. Bular butunlay ikki xil toifa. O'qimishli kollej assessorlari... Lekin Rossiya shunday ajoyib yurtki, bitta kollej assessori haqida gapirsangiz, Rigadan Kamchatkagacha bo'lgan hamma kollej assessorlari buni albatta o'ziga oladi. Boshqa barcha unvon va mansablar haqida ham shunday deb tushunavering."
+    },
+    {
+     "en": "Kovalyov was a Caucasian collegiate assessor. He had held this title for only two years, and so could not forget it even for a minute; and in order to give himself more nobility and weight, he never called himself a collegiate assessor, but always a major. “Listen, my dear,” he would usually say on meeting in the street a woman selling shirt-fronts, “come to my home. My flat is on Sadovaya Street. Just ask, ‘Does Major Kovalyov live here?’ Anyone will show you.”",
+     "uz": "Kovalyov kavkazlik kollej assessori edi. Bu unvonni olganiga endigina ikki yil bo'lgan, shuning uchun uni bir daqiqa ham unuta olmasdi; o'ziga yanada ulug'vorlik va salmoq bag'ishlash uchun esa hech qachon o'zini kollej assessori demas, doim mayor deb atardi. «Quloq sol, azizam, — derdi u odatda ko'chada manishka sotuvchi ayolni uchratib, — uyimga kel, kvartiram Sadovaya ko'chasida. ‹Mayor Kovalyov shu yerda yashaydimi?› deb so'rasang bo'ldi, har kim ko'rsatib yuboradi»."
+    },
+    {
+     "en": "But if he met a pretty one, he would give her a secret instruction besides, adding, “You just ask, my sweet, for Major Kovalyov's flat.” For this very reason we too shall from now on call this collegiate assessor a major.",
+     "uz": "Agar chiroyliroq birontasini uchratib qolsa, unga bundan tashqari yashirin bir topshiriq ham berib: «Sen, jonginam, mayor Kovalyovning kvartirasini so'ra», — deb qo'shib qo'yardi. Aynan shu sababli biz ham bundan buyon bu kollej assessorini mayor deb ataymiz."
+    },
+    {
+     "en": "Major Kovalyov was in the habit of strolling along Nevsky Avenue every day. The collar of his shirt-front was always extremely clean and starched. His side-whiskers were of the kind that can still be seen today on provincial and district land surveyors, on architects and regimental doctors, and also on those who carry out various police duties, and in general on all those men who have full, rosy cheeks and play a very good game of boston: these whiskers run across the very middle of the cheek and go straight up to the nose.",
+     "uz": "Mayor Kovalyovning har kuni Nevskiy prospektida sayr qilish odati bor edi. Manishkasining yoqasi doim nihoyatda toza va kraxmallangan bo'lardi. Bakenbardi esa hozir ham guberniya va uyezd yer o'lchovchilarida, me'morlar va polk shifokorlarida, turli politsiya vazifalarini bajaruvchilarda, umuman, yuzlari to'la, qip-qizil va boston qartasini juda yaxshi o'ynaydigan barcha erkaklarda uchraydigan xildan edi: bunday bakenbard yuzning qoq o'rtasidan o'tib, to'ppa-to'g'ri burungacha boradi."
+    },
+    {
+     "en": "Major Kovalyov wore a great many seals made of carnelian, some with coats of arms and some engraved with Wednesday, Thursday, Monday and so on. Major Kovalyov had come to St Petersburg on business, namely to look for a post befitting his title: if he was lucky, that of vice-governor; if not, that of an administrator in some prominent department.",
+     "uz": "Mayor Kovalyov aqiqdan yasalgan juda ko'p muhrcha taqib yurardi: ba'zilariga gerblar, ba'zilariga esa chorshanba, payshanba, dushanba va hokazo so'zlar o'yib yozilgan edi. Mayor Kovalyov Peterburgga ish bilan, aniqrog'i, unvoniga munosib o'rin izlab kelgandi: omadi kelsa — vitse-gubernatorlik, bo'lmasa — biror ko'zga ko'ringan departamentda ish boshqaruvchilik."
+    },
+    {
+     "en": "Major Kovalyov was not against marrying either, but only on condition that the bride happened to have a capital of two hundred thousand. And so the reader may now judge for himself what the major's situation was when he saw, instead of a rather handsome and moderate nose, a most stupid, flat and smooth place.",
+     "uz": "Mayor Kovalyov uylanishga ham qarshi emasdi, lekin kelinning ikki yuz ming sarmoyasi bo'lsagina. Shunday ekan, anchagina chiroyli va me'yoridagi burni o'rnida bema'ni, tekis va silliq joyni ko'rgan bu mayor qanday ahvolga tushganini endi o'quvchining o'zi tasavvur qilaversin."
+    },
+    {
+     "en": "As ill luck would have it, not a single cab was to be seen in the street, and he had to go on foot, wrapped up in his cloak and covering his face with a handkerchief, pretending that his nose was bleeding. “But perhaps I only imagined it,” he thought. “It can't be that a nose should go and get lost out of sheer stupidity.” And he stepped into a confectioner's on purpose to look at himself in a mirror.",
+     "uz": "Baxtga qarshi, ko'chada bitta ham izvosh ko'rinmasdi, shuning uchun u plashiga o'ranib, go'yo burni qonayotgandek yuzini ro'molcha bilan to'sib, piyoda ketishga majbur bo'ldi. «Balki menga shunday tuyulgandir: burun ahmoqlik qilib o'zidan o'zi yo'qolib qolishi mumkin emas-ku», — deb o'yladi u va ataylab ko'zguga qarash uchun qandolatxonaga kirdi."
+    },
+    {
+     "en": "Fortunately there was no one in the confectioner's; the boys were sweeping the rooms and setting out the chairs; some of them, with sleepy eyes, were carrying out hot pies on trays; yesterday's newspapers, stained with coffee, lay about on the tables and chairs. “Well, thank God there's no one here,” he said. “Now I can have a look.”",
+     "uz": "Xayriyatki, qandolatxonada hech kim yo'q edi; bolalar xonalarni supurib, stullarni joylashtirardi; ba'zilari uyqusiragan ko'zlar bilan patnislarda issiq pirojkilarni olib chiqardi; stol va stullarda kofe to'kilgan kechagi gazetalar sochilib yotardi. «Xudoga shukur, hech kim yo'q, — dedi u, — endi qarab olsa bo'ladi»."
+    },
+    {
+     "en": "He went up timidly to the mirror and looked. “The devil knows what this is! What filth!” he said, and spat. “If only there were at least something in place of the nose! But there's nothing!”",
+     "uz": "U ko'zguga hadiksirab yaqinlashdi va qaradi. «Bu nimasi, shayton biladi, qanday jirkanch! — dedi u tupurib. — Burun o'rnida hech bo'lmasa biror narsa bo'lsa edi, yo'q, hech narsa yo'q!..»"
+    }
+   ],
+   "gloss": [
+    {
+     "t": "astonishment",
+     "uz": "hayrat",
+     "ex": "To his greatest astonishment, he had no nose."
+    },
+    {
+     "t": "pimple",
+     "uz": "husnbuzar",
+     "ex": "He wanted to look at a pimple on his nose."
+    },
+    {
+     "t": "take it personally",
+     "uz": "o'ziga olmoq, xafa bo'lmoq",
+     "ex": "All collegiate assessors will be sure to take it personally."
+    },
+    {
+     "t": "rank",
+     "uz": "mansab, unvon (ranks)",
+     "ex": "The same is true of all titles and ranks."
+    },
+    {
+     "t": "starched",
+     "uz": "kraxmallangan",
+     "ex": "His collar was always clean and starched."
+    },
+    {
+     "t": "side-whiskers",
+     "uz": "bakenbard",
+     "ex": "His side-whiskers went straight up to the nose."
+    },
+    {
+     "t": "befitting",
+     "uz": "munosib",
+     "ex": "He was looking for a post befitting his title."
+    },
+    {
+     "t": "prominent",
+     "uz": "ko'zga ko'ringan, nufuzli",
+     "ex": "He wanted to work in some prominent department."
+    },
+    {
+     "t": "confectioner's",
+     "uz": "qandolatxona",
+     "ex": "He stepped into a confectioner's to look in a mirror."
+    },
+    {
+     "t": "timidly",
+     "uz": "hadiksirab, jur'atsiz",
+     "ex": "He went up timidly to the mirror."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "Why does Kovalyov ask for the mirror in the morning?",
+     "o": [
+      "To shave himself",
+      "To look at a pimple on his nose",
+      "To put on his seals",
+      "To see whether he looks like a major"
+     ],
+     "a": 1,
+     "why_uz": "U kecha kechqurun burniga chiqqan husnbuzarni ko'rmoqchi edi."
+    },
+    {
+     "q": "Why does he call himself a major?",
+     "o": [
+      "He served in the war as a major",
+      "His friends gave him that name as a joke",
+      "It is his family tradition",
+      "He thinks it sounds nobler and more important"
+     ],
+     "a": 3,
+     "why_uz": "«Mayor» degan so'z unga ulug'vorlik va salmoq bag'ishlaydi, deb o'ylaydi."
+    },
+    {
+     "q": "On what condition is he ready to marry?",
+     "o": [
+      "If the bride has two hundred thousand",
+      "If the bride lives on Nevsky Avenue",
+      "If he first becomes a general",
+      "If the bride loves him"
+     ],
+     "a": 0,
+     "why_uz": "U faqat kelinning ikki yuz ming sarmoyasi bo'lsagina uylanishga rozi."
+    }
+   ],
+   "recap_uz": "Kollej assessori Kovalyov uyg'onib, burni yo'qligini, o'rni esa silliq ekanini ko'radi. Hikoyachi uni tanishtiradi: u o'zini mayor deb atashni yaxshi ko'radigan, Peterburgga yaxshi mansab va boy kelin izlab kelgan odam. Kovalyov yuzini ro'molcha bilan to'sib, qandolatxona ko'zgusiga qaraydi, lekin burun baribir yo'q.",
+   "note_uz": "Kavkazda bu mansabga osonroq, imtihonsiz erishilgan, Gogol shuni piching qilyapti. Kovalyov uchun yuz — jamiyatdagi o'rni: burunsiz u na lavozimga, na boy kelinga umid qila oladi. Boston — o'sha davrda mashhur qarta o'yini, manishka — ko'ylak ustidan taqiladigan oq ko'krakpech."
+  },
+  {
+   "part": 2,
+   "title": "The Nose in Uniform",
+   "title_uz": "Mundirli burun",
+   "paras": [
+    {
+     "en": "Biting his lips with vexation, he left the confectioner's and decided, against his habit, not to look at anyone and not to smile at anyone. Suddenly he stopped as if rooted to the spot by the door of a house. Before his eyes something inexplicable took place: a carriage stopped at the entrance, its doors opened, and a gentleman in uniform jumped out, bending down, and ran up the stairs. What was Kovalyov's horror, and at the same time his amazement, when he recognised that this was his own nose!",
+     "uz": "U alamdan lablarini tishlab qandolatxonadan chiqdi va odatiga xilof ravishda hech kimga qaramaslikka, hech kimga jilmaymaslikka qaror qildi. Birdan u bir uy eshigi oldida yerga mixlangandek to'xtab qoldi. Ko'z o'ngida tushuntirib bo'lmaydigan hodisa yuz berdi: kiraverish oldida kareta to'xtadi, eshikchalari ochildi, mundir kiygan bir janob egilib sakrab tushdi va zinadan yuqoriga yugurib ketdi. Bu o'zining burni ekanini tanigan Kovalyovning dahshati va ayni paytda hayratini tasavvur qiling!"
+    },
+    {
+     "en": "At this extraordinary sight it seemed to him that everything turned upside down before his eyes; he felt that he could hardly stand; but he decided to wait, whatever the cost, for the nose's return to the carriage, though he was trembling all over as if in a fever. Two minutes later the nose did indeed come out. He was in a uniform embroidered with gold, with a large stand-up collar; he wore suede breeches, and at his side hung a sword.",
+     "uz": "Bu g'ayrioddiy manzaradan uning ko'z oldida hamma narsa ag'dar-to'ntar bo'lib ketgandek tuyuldi; oyoqda zo'rg'a turganini his qildi; lekin bezgak tutgandek butun vujudi titrasa ham, nima bo'lsa bo'lsin, uning karetaga qaytishini kutishga qaror qildi. Ikki daqiqadan keyin burun chindan ham chiqdi. U zar bilan tikilgan, katta tik yoqali mundirda edi; oyog'ida zamsh shim, yonida shamshir."
+    },
+    {
+     "en": "From his plumed hat one could conclude that he held the rank of a state councillor. Everything showed that he was on his way somewhere to pay a visit. He looked both ways, shouted to the coachman, “Bring it round!”, got in and drove off.",
+     "uz": "Patli shlyapasiga qarab, uning statskiy sovetnik martabasida ekanini bilsa bo'lardi. Hamma narsadan u qayergadir mehmonga ketayotgani ko'rinib turardi. U ikki tomonga qaradi, aravakashga: «Haydab kel!» — deb qichqirdi, o'tirdi va jo'nab ketdi."
+    },
+    {
+     "en": "Poor Kovalyov almost went out of his mind. He did not even know what to think of such a strange event. How was it possible, really, that a nose which only yesterday had been on his face, and could neither ride nor walk, should be in uniform! He ran after the carriage, which, luckily, did not go far and stopped in front of the Kazan Cathedral.",
+     "uz": "Bechora Kovalyov aqldan ozayozdi. Bunday g'alati voqea haqida nima deb o'ylashni ham bilmasdi. Axir kechagina yuzida turgan, na ot-aravada yura oladigan, na piyoda yura oladigan burun qanday qilib mundir kiyib yurishi mumkin! U karetaning orqasidan yugurdi, xayriyatki, kareta uzoqqa bormay, Qozon sobori oldida to'xtadi."
+    },
+    {
+     "en": "He hurried into the cathedral, made his way through a row of old beggar women with bandaged faces and two openings for the eyes, at whom he used to laugh so much before, and went inside. There were not many worshippers in the church; they all stood just by the entrance. Kovalyov felt so upset that he had no strength at all to pray, and his eyes searched every corner for that gentleman. At last he saw him standing to one side. The nose had hidden his face completely in his large stand-up collar and was praying with an expression of the greatest piety.",
+     "uz": "U soborga shoshildi, yuzlari bog'langan, ko'zlari uchun ikkitagina teshik qoldirilgan, ilgari o'zi rosa kulgan tilanchi kampirlar qatoridan o'tib, ichkariga kirdi. Cherkov ichida ibodat qiluvchilar ko'p emasdi; hammasi eshik yonidagina turardi. Kovalyov shunchalik parishon ediki, ibodat qilishga sira holi yo'q, ko'zlari bilan har burchakdan o'sha janobni izlardi. Nihoyat uning bir chetda turganini ko'rdi. Burun yuzini katta tik yoqasiga butunlay yashirgan, nihoyatda taqvodor qiyofada ibodat qilardi."
+    },
+    {
+     "en": "“How am I to approach him?” thought Kovalyov. “From everything, from his uniform, from his hat, it's clear that he is a state councillor. The devil knows how to do it!”",
+     "uz": "«Uning oldiga qanday borsam ekan? — deb o'yladi Kovalyov. — Hamma narsadan, mundiridan ham, shlyapasidan ham statskiy sovetnik ekani ko'rinib turibdi. Buni qanday qilishni shayton biladi!»"
+    },
+    {
+     "en": "He began to cough a little beside him; but the nose did not for one moment abandon his pious attitude and went on bowing.",
+     "uz": "U burunning yonida yo'talib-yo'talib qo'ya boshladi; lekin burun taqvodor holatini bir daqiqa ham buzmay, ta'zim qilishda davom etardi."
+    },
+    {
+     "en": "“My dear sir,” said Kovalyov, inwardly forcing himself to take courage, “my dear sir...”",
+     "uz": "«Muhtaram janob... — dedi Kovalyov ichida o'zini dadil bo'lishga majburlab, — muhtaram janob...»"
+    },
+    {
+     "en": "“What can I do for you?” answered the nose, turning round.",
+     "uz": "«Nima istaysiz?» — deb javob berdi burun o'girilib."
+    },
+    {
+     "en": "“I find it strange, my dear sir... It seems to me... you ought to know your place. And suddenly I find you, and where? In a church. You must agree...”",
+     "uz": "«Menga g'alati tuyulyapti, muhtaram janob... nazarimda... siz o'z joyingizni bilishingiz kerak. Birdan sizni topib olyapman, yana qayerda deng? Cherkovda. O'zingiz ham rozi bo'lsangiz kerak...»"
+    },
+    {
+     "en": "“Excuse me, I cannot understand what you are pleased to be talking about. Explain yourself.”",
+     "uz": "«Kechirasiz, nima haqida gapirayotganingizga aqlim yetmayapti... Tushuntirib bering»."
+    },
+    {
+     "en": "“How can I explain it to him?” thought Kovalyov and, gathering his courage, began: “Of course, I... however, I am a major. For me to go about without a nose, you must agree, is improper. Some market woman who sells peeled oranges on Voskresensky Bridge can sit there without a nose; but as I have in view to receive... and besides, being acquainted with ladies in many houses: Chekhtaryova, the state councillor's wife, and others... Judge for yourself... I don't know, my dear sir...” (Here Major Kovalyov shrugged his shoulders.) “Forgive me... if one looks at this in accordance with the rules of duty and honour... you yourself can understand...”",
+     "uz": "«Unga qanday tushuntirsam ekan?» — deb o'yladi Kovalyov va o'zini qo'lga olib gap boshladi: «Albatta, men... darvoqe, men mayorman. Burunsiz yurish, rozi bo'lsangiz kerak, menga yarashmaydi. Voskresenskiy ko'prigida tozalangan apelsin sotadigan biror savdogar xotin burunsiz o'tirsa bo'laveradi; lekin men olish niyatida bo'lganim uchun... buning ustiga ko'p xonadonlarda xonimlar bilan tanishman: statskiy sovetnikning xotini Chextaryova va boshqalar... O'zingiz o'ylab ko'ring... bilmadim, muhtaram janob...» (Shu yerda mayor Kovalyov yelkasini qisdi.) «Kechirasiz... agar bunga burch va sharaf qoidalariga muvofiq qaralsa... o'zingiz tushunasiz...»"
+    },
+    {
+     "en": "“I understand absolutely nothing,” answered the nose. “Explain yourself more satisfactorily.”",
+     "uz": "«Mutlaqo hech narsani tushunmayapman, — deb javob berdi burun. — Durustroq qilib tushuntiring»."
+    },
+    {
+     "en": "“My dear sir,” said Kovalyov with a sense of his own dignity, “I don't know how to understand your words... The whole matter, it seems, is perfectly obvious... Or do you want... Why, you are my own nose!”",
+     "uz": "«Muhtaram janob... — dedi Kovalyov o'z qadrini bilgan holda, — so'zlaringizni qanday tushunishni bilmayman... Bu yerda hamma gap kundek ravshan-ku... Yoki siz xohlaysizmi... Axir siz mening o'z burnimsiz!»"
+    },
+    {
+     "en": "The nose looked at the major, and his eyebrows frowned a little.",
+     "uz": "Burun mayorga qaradi va qoshlari sal chimirildi."
+    },
+    {
+     "en": "“You are mistaken, my dear sir. I am a person in my own right. Besides, there can be no close relations between us. Judging by the buttons of your uniform, you must serve in a different department.” Having said this, the nose turned away and went on praying.",
+     "uz": "«Yanglishyapsiz, muhtaram janob. Men o'zimga o'zim xo'jayinman. Bundan tashqari, oramizda hech qanday yaqin munosabat bo'lishi mumkin emas. Mundiringizning tugmalariga qaraganda, siz boshqa mahkamada xizmat qilsangiz kerak». Shuni aytib, burun teskari o'girildi va ibodatini davom ettirdi."
+    },
+    {
+     "en": "Kovalyov was completely confused, not knowing what to do or even what to think. At that moment the pleasant rustle of a lady's dress was heard; an elderly lady came up, all trimmed with lace, and with her a slim one in a white dress that outlined her slender waist very prettily, and in a straw-coloured hat as light as a pastry. Behind them a tall footman with large side-whiskers and a whole dozen collars stopped and opened his snuffbox.",
+     "uz": "Kovalyov butunlay esankirab, nima qilishni, hatto nima deb o'ylashni ham bilmay qoldi. Shu payt xonimlar ko'ylagining yoqimli shitirlashi eshitildi; boshdan oyoq to'rlarga burkangan keksaroq bir xonim yaqinlashdi, yonida esa xipcha belini juda chiroyli ko'rsatib turgan oq ko'ylakli, pirojniydek yengil somonrang shlyapali nozikkina qiz bor edi. Ularning orqasida bakenbardi katta, yoqasi o'n ikki qavat bo'lgan novcha xizmatkor to'xtab, tamakidonini ochdi."
+    },
+    {
+     "en": "Kovalyov stepped closer, pulled out the cambric collar of his shirt-front, straightened the seals that hung on his gold chain and, smiling to all sides, turned his attention to the light young lady, who, like a spring flower, was bending slightly and raising to her forehead her little white hand with its half-transparent fingers. The smile on Kovalyov's face spread wider still when he saw beneath her hat a round chin of dazzling whiteness and part of a cheek touched with the colour of the first spring rose.",
+     "uz": "Kovalyov yaqinroq keldi, manishkasining batist yoqasini chiqarib qo'ydi, oltin zanjirda osilib turgan muhrchalarini to'g'riladi va atrofga jilmayib, bahor gulidek sal egilib, barmoqlari yarim shaffof oppoq qo'lchasini peshonasiga ko'tarayotgan nozik qizga e'tibor qaratdi. Shlyapa ostidan uning dumaloq, oppoq iyagini va ilk bahor atirguli rangidagi yuzining bir qismini ko'rganda, Kovalyovning tabassumi yanada yoyildi."
+    },
+    {
+     "en": "But suddenly he jumped back as if he had been burnt. He remembered that in place of a nose he had absolutely nothing, and tears came to his eyes. He turned round in order to tell the gentleman in uniform straight out that he was only pretending to be a state councillor, that he was a rogue and a scoundrel, and that he was nothing more than his own nose... But the nose was no longer there; he had managed to gallop off, probably to pay someone another visit.",
+     "uz": "Lekin birdan u kuyib qolgandek orqaga sakradi. Burnining o'rnida umuman hech narsa yo'qligi esiga tushdi va ko'zlaridan yosh chiqib ketdi. U mundirli janobga uning o'zini statskiy sovetnik qilib ko'rsatayotganini, muttaham va ablahligini, uning burnidan boshqa hech narsa emasligini ro'y-rost aytish uchun o'girildi... Ammo burun endi yo'q edi; u, ehtimol, yana kimnikigadir mehmonga jo'nab ulgurgan edi."
+    }
+   ],
+   "gloss": [
+    {
+     "t": "rooted to the spot",
+     "uz": "yerga mixlangandek",
+     "ex": "He stopped as if rooted to the spot by the door."
+    },
+    {
+     "t": "inexplicable",
+     "uz": "tushuntirib bo'lmaydigan",
+     "ex": "Something inexplicable took place before his eyes."
+    },
+    {
+     "t": "out of his mind",
+     "uz": "aqldan ozgan",
+     "ex": "Poor Kovalyov almost went out of his mind."
+    },
+    {
+     "t": "piety",
+     "uz": "taqvodorlik",
+     "ex": "The nose was praying with an expression of the greatest piety."
+    },
+    {
+     "t": "know your place",
+     "uz": "o'z joyingni bil",
+     "ex": "“You ought to know your place,” he told the nose."
+    },
+    {
+     "t": "improper",
+     "uz": "nojo'ya, yarashmaydigan",
+     "ex": "For a major to go about without a nose is improper."
+    },
+    {
+     "t": "dignity",
+     "uz": "qadr-qimmat",
+     "ex": "He spoke with a sense of his own dignity."
+    },
+    {
+     "t": "in my own right",
+     "uz": "mustaqil, o'z-o'zicha",
+     "ex": "“I am a person in my own right,” said the nose."
+    },
+    {
+     "t": "slender",
+     "uz": "xipcha, nozik",
+     "ex": "The dress outlined her slender waist."
+    },
+    {
+     "t": "scoundrel",
+     "uz": "ablah",
+     "ex": "He wanted to call the nose a rogue and a scoundrel."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "How does Kovalyov know that the nose has a high rank?",
+     "o": [
+      "The coachman tells him",
+      "He reads it in the newspaper",
+      "By the uniform and the plumed hat",
+      "The nose shows him a letter"
+     ],
+     "a": 2,
+     "why_uz": "Zar tikilgan mundir va patli shlyapa uning statskiy sovetnik ekanini ko'rsatadi."
+    },
+    {
+     "q": "What does the nose answer when Kovalyov says “You are my own nose”?",
+     "o": [
+      "That he is a person in his own right",
+      "That he will come back soon",
+      "That he wants money",
+      "That he is sorry"
+     ],
+     "a": 0,
+     "why_uz": "Burun: «Yanglishyapsiz, men o'zimga o'zim xo'jayinman», — deydi va munosabatni rad etadi."
+    },
+    {
+     "q": "Why does Kovalyov lose sight of the nose?",
+     "o": [
+      "He falls asleep in the cathedral",
+      "He is distracted by a pretty young lady",
+      "The footman pushes him out",
+      "The nose hides under a hat"
+     ],
+     "a": 1,
+     "why_uz": "U yosh xonimga tikilib qoladi, burun esa shu orada ketib qoladi."
+    }
+   ],
+   "recap_uz": "Kovalyov ko'chada o'z burnini ko'radi: u zarrin mundir va patli shlyapada, undan yuqori martabali amaldor bo'lib yuribdi. Qozon soborida Kovalyov unga muloyimlik bilan gap ochadi, lekin burun uni tanimasligini aytadi. Kovalyov chiroyli qizga chalg'iganda burun g'oyib bo'ladi.",
+   "note_uz": "Mayor o'z burniga ham dadil gapira olmaydi, chunki burunning mundiri unikidan balandroq: statskiy sovetnik beshinchi daraja, kollej assessori esa sakkizinchi. Gogol odamga emas, mundirga qaraydigan jamiyat ustidan kuladi. Podsho senzurasi soborda kechadigan bu sahnaga ruxsat bermagan, Gogol uni birinchi nashrda savdo rastasiga ko'chirgan; bu yerda asl holati berildi."
+  },
+  {
+   "part": 2,
+   "title": "Drive Straight Ahead!",
+   "title_uz": "To'g'riga hayda!",
+   "paras": [
+    {
+     "en": "This threw Kovalyov into despair. He went back and stopped for a minute under the colonnade, looking carefully in every direction in case he should catch sight of the nose somewhere. He remembered very well that he wore a plumed hat and a uniform with gold embroidery; but he had not noticed his overcoat, nor the colour of his carriage, nor the horses, nor even whether he had a footman behind him and in what livery.",
+     "uz": "Bu Kovalyovni umidsizlikka soldi. U orqaga qaytib, burun biror joyda ko'rinib qolmasmikan, deb har tomonga sinchiklab qarab, ustunlar ostida bir daqiqa to'xtadi. Uning patli shlyapa va zar tikilgan mundir kiyganini juda yaxshi eslardi; lekin na shinelini, na karetasining rangini, na otlarini, hatto orqasida xizmatkor bor-yo'qligini va u qanday libosda ekanini ham payqamagan edi."
+    },
+    {
+     "en": "Besides, so many carriages were rushing back and forth, and with such speed, that it was hard even to tell them apart; and even if he had noticed one of them, he would have had no means of stopping it. The day was beautiful and sunny. There were masses of people on Nevsky; a whole flowery waterfall of ladies poured along the entire pavement, from the Politseisky Bridge to the Anichkin Bridge.",
+     "uz": "Buning ustiga u yoqdan bu yoqqa shuncha ko'p kareta shunday tez o'tib turardiki, ularni ajratib olish ham qiyin edi; birontasini payqaganda ham, to'xtatishga hech qanday imkoni bo'lmasdi. Kun ajoyib va quyoshli edi. Nevskiyda odam tirband; butun yo'lka bo'ylab, Politseyskiy ko'prigidan Anichkin ko'prigigacha xonimlarning gulli sharsharasi oqardi."
+    },
+    {
+     "en": "There went a court councillor he knew, whom he used to call lieutenant colonel, especially if it happened in front of strangers. And there was Yarygin, a head clerk in the Senate, a great friend, who always lost at boston when he played eight. And there was another major, who had got his assessorship in the Caucasus, waving his hand for him to come over...",
+     "uz": "Ana, tanish nadvorniy sovetnik ketyapti, Kovalyov uni, ayniqsa begonalar oldida, podpolkovnik deb atardi. Ana, Senatda bo'lim boshlig'i, katta do'sti Yarigin; bostonda sakkiz o'ynaganda doim yutqazib qo'yadi. Ana, assessorlikni Kavkazda olgan boshqa bir mayor ham, kel, deb qo'l silkiyapti..."
+    },
+    {
+     "en": "“Oh, devil take it!” said Kovalyov. “Hey, cabman, straight to the chief of police!”",
+     "uz": "«Eh, shayton olsin! — dedi Kovalyov. — Hoy, izvoshchi, to'g'ri ober-politsmeysterning uyiga hayda!»"
+    },
+    {
+     "en": "Kovalyov got into the cab and kept shouting to the driver, “Go as fast as you can!”",
+     "uz": "Kovalyov izvoshga o'tirdi va izvoshchiga nuqul: «Bor kuching bilan hayda!» — deb qichqirib bordi."
+    },
+    {
+     "en": "“Is the chief of police at home?” he cried, stepping into the hall.",
+     "uz": "«Ober-politsmeyster uydami?» — deb qichqirdi u dahlizga kirib."
+    },
+    {
+     "en": "“No, sir,” answered the doorman. “He has just gone out.”",
+     "uz": "«Yo'q, janob, — deb javob berdi eshik og'asi, — hozirgina ketdilar»."
+    },
+    {
+     "en": "“Well, that's a fine thing!”",
+     "uz": "«Ana xolos!»"
+    },
+    {
+     "en": "“Yes,” added the doorman, “it wasn't so long ago, but he's gone. If you had come just one little minute earlier, you might perhaps have found him at home.”",
+     "uz": "«Ha, — deb qo'shib qo'ydi eshik og'asi, — ko'p bo'lgani yo'q, lekin ketdilar. Bir daqiqagina oldin kelganingizda, balki uyda topardingiz»."
+    },
+    {
+     "en": "Kovalyov, without taking the handkerchief from his face, got into the cab and shouted in a desperate voice, “Drive!”",
+     "uz": "Kovalyov ro'molchani yuzidan olmay, izvoshga o'tirdi va umidsiz ovozda qichqirdi: «Hayda!»"
+    },
+    {
+     "en": "“Where to?” said the cabman.",
+     "uz": "«Qayerga?» — dedi izvoshchi."
+    },
+    {
+     "en": "“Drive straight ahead!”",
+     "uz": "«To'g'riga hayda!»"
+    },
+    {
+     "en": "“Straight ahead? There's a turning here: right or left?”",
+     "uz": "«Qanaqasiga to'g'riga? Bu yerda burilish bor: o'nggami yoki chapga?»"
+    },
+    {
+     "en": "This question stopped Kovalyov and made him think again. In his position he ought first of all to apply to the city police board, not because the matter had a direct connection with the police, but because its orders could be much quicker than those of other places. To seek satisfaction from the heads of the department in which the nose had claimed to serve would have been unwise, because from the nose's own answers it could already be seen that nothing was sacred to this person, and he might lie in this case just as he had lied when he declared that he had never seen Kovalyov.",
+     "uz": "Bu savol Kovalyovni to'xtatib, yana o'ylashga majbur qildi. Uning ahvolida avvalo shahar politsiya mahkamasiga murojaat qilish kerak edi: ish bevosita politsiyaga aloqador bo'lgani uchun emas, balki uning farmoyishlari boshqa joylardagidan ancha tezroq bajarilishi mumkinligi uchun. Burun o'zini xizmatchi deb e'lon qilgan joyning boshliqlaridan adolat izlash esa aqlsizlik bo'lardi, chunki burunning o'z javoblaridan bu odam uchun hech qanday muqaddas narsa yo'qligi ko'rinib turibdi: Kovalyovni hech qachon ko'rmaganman, deb qanday yolg'on gapirgan bo'lsa, bu safar ham shunday yolg'on gapirishi mumkin edi."
+    },
+    {
+     "en": "So Kovalyov was already about to order the cabman to drive to the police board when the thought came to him again that this rogue and swindler, who had behaved so shamelessly at their very first meeting, might once more easily use the time to slip out of the city somehow. And then all searches would be in vain, or might go on, God forbid, for a whole month. At last, it seemed, heaven itself brought him to his senses. He decided to go straight to the newspaper office and place an advertisement in good time, with a detailed description of all the nose's features, so that anyone who met him could bring him to Kovalyov that very minute or at least let him know where he was staying.",
+     "uz": "Shunday qilib, Kovalyov politsiya mahkamasiga haydashni buyurmoqchi bo'lib turganda, xayoliga yana bir fikr keldi: birinchi uchrashuvdayoq o'zini shunchalik beti qattiq tutgan bu muttaham va firibgar vaqtdan foydalanib, shahardan bir amallab bemalol sirg'alib chiqib ketishi mumkin. Unda hamma qidiruvlar behuda ketadi yoki, xudo ko'rsatmasin, butun bir oyga cho'ziladi. Nihoyat unga osmonning o'zi aql bergandek bo'ldi. U to'g'ri gazeta idorasiga borib, burunning hamma belgilarini batafsil tasvirlab, oldindan e'lon berishga qaror qildi: uni uchratgan har kim shu zahoti Kovalyovga olib kelsin yoki hech bo'lmasa turgan joyini xabar qilsin."
+    },
+    {
+     "en": "And so, having decided on this, he ordered the cabman to drive to the newspaper office, and all the way he never stopped punching him in the back with his fist, saying, “Faster, you scoundrel! Faster, you swindler!” “Oh, sir!” said the cabman, shaking his head and whipping his horse, whose coat was as long as a lapdog's, with the reins.",
+     "uz": "Shu qarorga kelib, u izvoshchiga gazeta idorasiga haydashni buyurdi va butun yo'l davomida uning orqasiga musht tushirishdan to'xtamay: «Tezroq, ablah! Tezroq, firibgar!» — deb bordi. «Eh, xo'jayin!» — derdi izvoshchi boshini chayqab va juni bolonka itnikidek uzun otini tizgin bilan savalab."
+    }
+   ],
+   "gloss": [
+    {
+     "t": "colonnade",
+     "uz": "ustunlar qatori",
+     "ex": "He stopped for a minute under the colonnade."
+    },
+    {
+     "t": "livery",
+     "uz": "xizmatkorlar libosi",
+     "ex": "He had not noticed the footman or his livery."
+    },
+    {
+     "t": "tell them apart",
+     "uz": "bir-biridan ajratmoq",
+     "ex": "The carriages were so fast that it was hard to tell them apart."
+    },
+    {
+     "t": "pavement",
+     "uz": "yo'lka, piyodalar yo'li",
+     "ex": "Ladies walked along the entire pavement."
+    },
+    {
+     "t": "desperate",
+     "uz": "umidsiz, jon holatdagi",
+     "ex": "He shouted in a desperate voice."
+    },
+    {
+     "t": "sacred",
+     "uz": "muqaddas",
+     "ex": "Nothing was sacred to this person."
+    },
+    {
+     "t": "shamelessly",
+     "uz": "uyalmasdan, betlarcha",
+     "ex": "The nose had behaved so shamelessly."
+    },
+    {
+     "t": "in vain",
+     "uz": "behuda",
+     "ex": "All searches would be in vain."
+    },
+    {
+     "t": "brought him to his senses",
+     "uz": "aqlini joyiga keltirdi (bring to one's senses)",
+     "ex": "Heaven itself brought him to his senses."
+    },
+    {
+     "t": "advertisement",
+     "uz": "e'lon",
+     "ex": "He decided to place an advertisement in the newspaper."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "Why can't Kovalyov speak to the chief of police?",
+     "o": [
+      "The chief is ill",
+      "The chief has just gone out",
+      "The doorman does not believe him",
+      "The chief is angry with him"
+     ],
+     "a": 1,
+     "why_uz": "Eshik og'asi ober-politsmeyster hozirgina chiqib ketganini aytadi."
+    },
+    {
+     "q": "Why is Kovalyov afraid of losing time?",
+     "o": [
+      "The nose might slip out of the city",
+      "The newspaper is closing for ever",
+      "The cab is very expensive",
+      "It is going to rain"
+     ],
+     "a": 0,
+     "why_uz": "U burun vaqtdan foydalanib shahardan qochib ketadi, deb qo'rqadi."
+    },
+    {
+     "q": "What does he decide to do in the end?",
+     "o": [
+      "Go home and sleep",
+      "Ask the Senate for help",
+      "Write to his friend Yarygin",
+      "Put an advertisement in the newspaper"
+     ],
+     "a": 3,
+     "why_uz": "U burunning belgilarini yozib, gazetaga e'lon berishga qaror qiladi."
+    }
+   ],
+   "recap_uz": "Kovalyov ko'chada burunni qidiradi, lekin gavjum Nevskiyda uni topib bo'lmaydi. Ober-politsmeyster uyda yo'q ekan. Izvoshchining «o'nggami yoki chapga?» degan savoli uni o'ylantirib qo'yadi: u burun shahardan qochmasidan gazetaga e'lon berishga qaror qiladi va izvoshchini shoshirib idoraga jo'naydi.",
+   "note_uz": "Kovalyov burunni qidirilayotgan jinoyatchidek o'ylaydi: «muttaham», «firibgar», «qochib ketadi». Kulgi — jiddiy mulohaza bilan bema'ni vaziyatning to'qnashuvida. E'tibor bering: tanishlarini ham u unvoniga qarab sanaydi, nadvorniy sovetnikni esa ataylab harbiycha, podpolkovnik deb ataydi."
+  },
+  {
+   "part": 2,
+   "title": "At the Newspaper Office",
+   "title_uz": "Gazeta idorasida",
+   "paras": [
+    {
+     "en": "The cab stopped at last, and Kovalyov, out of breath, ran into a small reception room where a grey-haired clerk in an old tailcoat and spectacles was sitting at a table and, holding a pen between his teeth, counting the copper money that had been brought in.",
+     "uz": "Nihoyat izvosh to'xtadi va Kovalyov hansirab, kichkina qabulxonaga yugurib kirdi. U yerda eski frak kiygan, ko'zoynakli, sochi oqargan bir amaldor stol yonida o'tirib, patqalamni tishlab olgancha keltirilgan mis chaqalarni sanardi."
+    },
+    {
+     "en": "“Who takes advertisements here?” cried Kovalyov. “Ah, good day!”",
+     "uz": "«Bu yerda e'lonlarni kim qabul qiladi? — deb qichqirdi Kovalyov. — A, salom!»"
+    },
+    {
+     "en": "“My respects,” said the grey-haired clerk, raising his eyes for a minute and lowering them again to the piles of money laid out before him.",
+     "uz": "«Hurmatim cheksiz», — dedi oqsoch amaldor ko'zlarini bir daqiqa ko'tarib, yana oldidagi pul uyumlariga tushirib."
+    },
+    {
+     "en": "“I wish to have printed...”",
+     "uz": "«Men bosmaga bermoqchi edim...»"
+    },
+    {
+     "en": "“Allow me. I beg you to wait a little,” said the clerk, writing down a figure on the paper with one hand and moving two beads on the abacus with the fingers of his left.",
+     "uz": "«Ijozat bering. Biroz sabr qilishingizni so'rayman», — dedi amaldor bir qo'li bilan qog'ozga raqam yozib, chap qo'lining barmoqlari bilan cho'tning ikki donasini surib."
+    },
+    {
+     "en": "A footman with braid on his coat, whose looks showed that he belonged to an aristocratic house, was standing by the table with a note in his hands and thought it proper to display his sociability: “Would you believe it, sir, the little dog isn't worth eighty kopecks; that is, I wouldn't give even eight half-kopecks for it. But the countess loves it, by God she loves it, and so whoever finds it gets a hundred roubles! To put it politely, just as you and I are talking now, people's tastes are quite incompatible. If you're a hunter, then keep a pointer or a poodle; don't grudge five hundred, give a thousand, but then let it be a good dog.”",
+     "uz": "Stol yonida qo'lida xat bilan zarhal jiyakli kiyimdagi bir xizmatkor turardi; ko'rinishidan aslzoda xonadonda xizmat qilgani bilinardi. U o'zining kirishimliligini ko'rsatib qo'yishni lozim topdi: «Ishonasizmi, janob, o'sha kuchukcha sakson tiyinga ham arzimaydi, ya'ni men unga sakkiz chaqa ham bermasdim; lekin grafinya yaxshi ko'radi, xudo haqi, yaxshi ko'radi, — mana endi uni topganga yuz rubl! Odob bilan aytganda, hozir siz bilan biz gaplashib turgandek, odamlarning didi bir-biriga sira to'g'ri kelmaydi: ovchi bo'lsang, iskovuch it yo pudel boq; besh yuzni ayama, mingni ber, lekin it ham yaxshi it bo'lsin-da»."
+    },
+    {
+     "en": "The worthy clerk listened to this with a meaningful look, and at the same time was busy with his calculations: how many letters there were in the note that had been brought. All around stood a great many old women, shop assistants and house porters with notes. One of them said that a coachman of sober conduct was available for hire; another, that a little-used carriage, brought from Paris in 1814, was for sale. Elsewhere there was offered a serf girl of nineteen, trained in laundry work and fit for other work too;",
+     "uz": "Muhtaram amaldor buni ma'noli qiyofada tinglar, ayni paytda keltirilgan xatda nechta harf borligini hisoblash bilan ham band edi. Atrofda qo'lida qog'oz tutgan talay kampirlar, savdogar xizmatchilari va hovli qorovullari turardi. Birida ichmaydigan aravakash xizmatga berilishi, boshqasida 1814-yilda Parijdan keltirilgan, kam ishlatilgan kolyaska sotilishi yozilgan edi. Yana birida kir yuvishga o'rgatilgan, boshqa ishlarga ham yaraydigan o'n to'qqiz yashar krepostnoy qiz taklif qilinardi;"
+    },
+    {
+     "en": "a solid cab without one spring; a young, fiery horse, dappled grey, seventeen years old; new turnip and radish seeds received from London; a country house with all its conveniences: two stalls for horses and a place where one could grow an excellent birch or fir garden. There was also an appeal to those wishing to buy old boot soles, with an invitation to come to the auction every day from eight until three o'clock in the morning.",
+     "uz": "bitta prujinasi yo'q mustahkam izvosh; o'n yetti yashar, yosh va o'tkir, kulrang ola ot; Londondan olingan yangi sholg'om va rediska urug'lari; hamma qulayliklari bor dala hovli: ikkita otxona va ajoyib qayin yoki archa bog'i barpo qilsa bo'ladigan joy. Shu yerning o'zida eski poyabzal tagcharmlarini sotib olishni istaganlarga murojaat ham bor edi: ular har kuni soat sakkizdan tungi uchgacha bo'ladigan kimoshdi savdosiga taklif qilinardi."
+    },
+    {
+     "en": "The room in which all this company was packed was small, and the air in it was extremely thick; but Collegiate Assessor Kovalyov could not notice the smell, because he had covered himself with his handkerchief, and because his nose itself was God knows where.",
+     "uz": "Bu odamlarning hammasi tiqilib turgan xona kichkina, havosi esa nihoyatda og'ir edi; lekin kollej assessori Kovalyov hidni seza olmasdi, chunki ro'molchasi bilan yuzini to'sib olgan, burnining o'zi esa xudo biladi qayerlarda edi."
+    },
+    {
+     "en": "“My dear sir, allow me to ask you... It's very necessary for me,” he said at last with impatience.",
+     "uz": "«Muhtaram janob, sizdan iltimos qilishga ijozat bering... Menga juda zarur», — dedi u nihoyat sabri chidamay."
+    },
+    {
+     "en": "“In a moment, in a moment! Two roubles forty-three kopecks! This very minute! One rouble sixty-four kopecks!” said the grey-haired gentleman, throwing the notes in the faces of the old women and the porters. “What can I do for you?” he said at last, turning to Kovalyov.",
+     "uz": "«Hozir, hozir! Ikki rubl qirq uch tiyin! Shu daqiqada! Bir rubl oltmish to'rt tiyin! — derdi oqsoch janob qog'ozlarni kampirlar va qorovullarning yuziga uloqtirib. — Sizga nima kerak?» — dedi u nihoyat Kovalyovga o'girilib."
+    },
+    {
+     "en": "“I beg you...” said Kovalyov. “There has been some swindle or roguery; I still can't find out which. I only ask you to print that whoever brings this scoundrel to me will receive a sufficient reward.”",
+     "uz": "«Iltimos qilaman... — dedi Kovalyov, — bir firibgarlikmi, muttahamlikmi yuz berdi, haligacha hech bila olmayapman. Shu ablahni menga topib kelgan odam yetarli mukofot oladi, deb bosib chiqarsangiz bas»."
+    },
+    {
+     "en": "“Allow me to ask, what is your surname?”",
+     "uz": "«Familiyangizni bilsak bo'ladimi?»"
+    },
+    {
+     "en": "“No, what do you need my surname for? I can't tell it. I have many acquaintances: Chekhtaryova, the state councillor's wife, Palageya Grigoryevna Podtochina, the staff officer's wife... What if they find out, God forbid! You can simply write: a collegiate assessor, or, better still, a person holding the rank of major.”",
+     "uz": "«Yo'q, familiyaning nima keragi bor? Uni aytolmayman. Tanishlarim ko'p: statskiy sovetnikning xotini Chextaryova, shtab-ofitserning xotini Palageya Grigoryevna Podtochina... Bilib qolishsa-ya, xudo saqlasin! Shunchaki kollej assessori deb yozsangiz bo'ladi, undan ham yaxshisi — mayorlik unvonidagi kishi, deb yozing»."
+    },
+    {
+     "en": "“And was the runaway a house serf of yours?”",
+     "uz": "«Qochgani sizning krepostnoy xizmatkoringizmidi?»"
+    },
+    {
+     "en": "“A house serf? What do you mean? That wouldn't be such a great swindle! What has run away from me is... my nose...”",
+     "uz": "«Qanaqa xizmatkor? Bu unchalik katta firibgarlik bo'lmasdi! Mendan qochgani... burun...»"
+    },
+    {
+     "en": "“Hm! What a strange surname! And did this Mr Nosov rob you of a large sum?”",
+     "uz": "«Hm! Qanday g'alati familiya! Bu janob Nosov sizdan katta pul o'g'irladimi?»"
+    },
+    {
+     "en": "“My nose, that is... it's not what you think! My nose, my very own nose, has disappeared, nobody knows where. The devil wanted to play a joke on me!”",
+     "uz": "«Burun, ya'ni... siz boshqacha o'ylayapsiz! Burun, mening o'z burnim qayoqqadir g'oyib bo'ldi. Shayton meni mazax qilmoqchi bo'lgan!»"
+    }
+   ],
+   "gloss": [
+    {
+     "t": "out of breath",
+     "uz": "hansirab, nafasi qaytib",
+     "ex": "Kovalyov ran in, out of breath."
+    },
+    {
+     "t": "abacus",
+     "uz": "cho't (hisob asbobi)",
+     "ex": "The clerk was moving beads on the abacus."
+    },
+    {
+     "t": "sociability",
+     "uz": "kirishimlilik",
+     "ex": "The footman wanted to display his sociability."
+    },
+    {
+     "t": "incompatible",
+     "uz": "bir-biriga to'g'ri kelmaydigan",
+     "ex": "People's tastes are quite incompatible."
+    },
+    {
+     "t": "don't grudge",
+     "uz": "ayama, qizg'anma (grudge)",
+     "ex": "Don't grudge five hundred roubles for a good dog."
+    },
+    {
+     "t": "sober",
+     "uz": "ichmaydigan, hushyor",
+     "ex": "A coachman of sober conduct was available for hire."
+    },
+    {
+     "t": "dappled",
+     "uz": "ola, xol-xol",
+     "ex": "The horse was dappled grey."
+    },
+    {
+     "t": "auction",
+     "uz": "kimoshdi savdosi",
+     "ex": "Buyers of old boot soles were invited to the auction."
+    },
+    {
+     "t": "reward",
+     "uz": "mukofot",
+     "ex": "Whoever finds him will receive a sufficient reward."
+    },
+    {
+     "t": "runaway",
+     "uz": "qochoq",
+     "ex": "The clerk asked whether the runaway was a serf."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "Why can't Kovalyov notice the smell in the room?",
+     "o": [
+      "The windows are open",
+      "He has a cold",
+      "He has no nose, and his face is covered with a handkerchief",
+      "The room is very large"
+     ],
+     "a": 2,
+     "why_uz": "Yuzi ro'molcha bilan to'silgan, burni esa xudo biladi qayerda."
+    },
+    {
+     "q": "How does he want to be named in the advertisement?",
+     "o": [
+      "As a person holding the rank of major",
+      "By his full surname",
+      "As a friend of the countess",
+      "As the owner of a poodle"
+     ],
+     "a": 0,
+     "why_uz": "U familiyasini yashirib, «mayorlik unvonidagi kishi» deb yozishni so'raydi."
+    },
+    {
+     "q": "What does the clerk first think when he hears the word “nose”?",
+     "o": [
+      "That Kovalyov is a doctor",
+      "That a dog has been lost",
+      "That Kovalyov wants to buy snuff",
+      "That it is the surname of a runaway servant"
+     ],
+     "a": 3,
+     "why_uz": "Ruscha «nos» — burun; amaldor buni Nosov degan qochoqning familiyasi deb o'ylaydi."
+    }
+   ],
+   "recap_uz": "Kovalyov gazeta idorasiga yugurib kiradi, lekin navbat kutishga majbur bo'ladi. Atrofdagilar it, ot, kolyaska, hatto odam haqida e'lon bergani kelgan. U familiyasini aytmay, qochoq haqida e'lon bermoqchi bo'ladi, amaldor esa «burun»ni odamning familiyasi deb tushunadi.",
+   "note_uz": "E'lonlar ro'yxatida Gogolning achchiq kinoyasi yashirin: tirik odam ot va aravalar qatorida sotuvga qo'yilgan. Krepostnoylik Rossiyada 1861-yilda bekor qilingan, unga qadar pomeshchiklar dehqonlarni mulkdek sotgan. «Yosh va o'tkir» ot esa o'n yetti yashar, ya'ni qari: e'lonlar o'shanda ham aldagan."
+  },
+  {
+   "part": 2,
+   "title": "An Impossible Advertisement",
+   "title_uz": "Bosib bo'lmaydigan e'lon",
+   "paras": [
+    {
+     "en": "“But how did it disappear? There's something I can't quite understand.”",
+     "uz": "«Qanday qilib g'oyib bo'ldi? Men negadir yaxshi tushunolmayapman»."
+    },
+    {
+     "en": "“I can't tell you how; but the main thing is that he is now driving about the city and calling himself a state councillor. And therefore I ask you to announce that whoever catches him should bring him to me immediately, in the shortest possible time. Judge for yourself, really, how can I be without such a noticeable part of the body? It isn't like some little toe that I put into my boot, and no one will see if it's missing.",
+     "uz": "«Qanday qilib g'oyib bo'lganini aytolmayman; lekin eng muhimi shuki, u hozir shahar bo'ylab kezib, o'zini statskiy sovetnik deb atab yuribdi. Shuning uchun uni tutgan odam darhol, imkon qadar tezroq menga olib kelsin, deb e'lon qilishingizni so'rayman. O'zingiz o'ylab ko'ring, rostdan ham, tananing shunday ko'zga ko'rinadigan qismisiz qanday yuraman? Bu etik ichiga tiqib qo'ysam, yo'qligini hech kim ko'rmaydigan oyoqning jimjilog'i emas-ku."
+    },
+    {
+     "en": "“On Thursdays I visit Chekhtaryova, the state councillor's wife; Palageya Grigoryevna Podtochina, the staff officer's wife, who has a very pretty daughter, is also a very good acquaintance of mine; and judge for yourself, how am I now... I can't show myself to them now.”",
+     "uz": "«Payshanba kunlari statskiy sovetnikning xotini Chextaryovanikiga boraman; shtab-ofitserning xotini Palageya Grigoryevna Podtochina ham juda yaqin tanishim, uning juda chiroyli qizi bor; o'zingiz o'ylang, endi men qanday qilib... Endi ularning ko'ziga ko'rina olmayman-ku»."
+    },
+    {
+     "en": "The clerk fell to thinking, as his tightly pressed lips showed. “No, I can't place such an advertisement in the newspaper,” he said at last after a long silence.",
+     "uz": "Amaldor o'yga toldi, buni mahkam qisilgan lablari ko'rsatib turardi. «Yo'q, bunday e'lonni gazetaga bera olmayman», — dedi u uzoq sukutdan keyin."
+    },
+    {
+     "en": "“What? Why not?”",
+     "uz": "«Nega? Nima uchun?»"
+    },
+    {
+     "en": "“Just so. The newspaper might lose its reputation. If everyone begins to write that his nose has run away, then... As it is, people say that a lot of absurdities and false rumours are printed.”",
+     "uz": "«Shunday. Gazeta obro'sini yo'qotishi mumkin. Agar har kim burnim qochib ketdi, deb yoza boshlasa, unda... Shusiz ham ko'p bema'niliklar va yolg'on mish-mishlar bosilyapti, deyishyapti»."
+    },
+    {
+     "en": "“But what is absurd about this matter? There's nothing of the kind here, it seems to me.”",
+     "uz": "«Bu ishning nimasi bema'ni? Nazarimda, bu yerda unaqa hech narsa yo'q»."
+    },
+    {
+     "en": "“It only seems so to you. But last week there was just such a case. An official came, in the same way as you have come now, and brought a note; it came to two roubles seventy-three kopecks, and the whole advertisement was that a poodle with a black coat had run away. You would think, what's wrong with that? But it turned out to be a libel: that poodle was the treasurer of I don't remember what institution.”",
+     "uz": "«Bu sizga shunday tuyulyapti. O'tgan hafta ham xuddi shunday voqea bo'lgandi. Hozir siz kelgandek bir amaldor kelib, xat keltirdi, haqi ikki rubl yetmish uch tiyin bo'ldi, butun e'lon esa qora yungli pudel qochib ketgani haqida edi. Qarasang, buning nimasi bor? Tuhmatnoma bo'lib chiqdi: o'sha pudel qaysidir muassasaning xazinachisi ekan, qaysiligi esimda yo'q»."
+    },
+    {
+     "en": "“But I'm not placing an advertisement about a poodle; it's about my own nose, and that's almost the same as about myself.”",
+     "uz": "«Men sizga pudel haqida emas, o'z burnim haqida e'lon beryapman-ku: demak, bu deyarli o'zim haqimda bilan barobar»."
+    },
+    {
+     "en": "“No, I can't possibly place such an advertisement.”",
+     "uz": "«Yo'q, bunday e'lonni hech qachon bera olmayman»."
+    },
+    {
+     "en": "“But my nose really has disappeared!”",
+     "uz": "«Lekin burnim chindan ham yo'qolgan-ku!»"
+    },
+    {
+     "en": "“If it has, then it's a doctor's business. They say there are people who can stick on any nose you like. But I notice, by the way, that you must be a man of cheerful character and like to joke in company.”",
+     "uz": "«Yo'qolgan bo'lsa, bu tabibning ishi. Aytishlaricha, istagan burunni yopishtirib qo'ya oladigan odamlar bor ekan. Lekin sezyapmanki, siz quvnoq fe'lli odam bo'lsangiz kerak, davrada hazillashishni yaxshi ko'rar ekansiz»."
+    },
+    {
+     "en": "“I swear to you, as God is holy! Well, if it has come to that, I'll show you.”",
+     "uz": "«Sizga qasam ichaman, xudo haqi! Mayli, ish shu darajaga yetgan bo'lsa, sizga ko'rsataman»."
+    },
+    {
+     "en": "“Why trouble yourself?” the clerk went on, taking snuff. “However, if it's no trouble,” he added with a stir of curiosity, “I should like to have a look.”",
+     "uz": "«Nega ovora bo'lasiz? — deb davom etdi amaldor tamaki hidlab. — Lekin malol kelmasa, — deb qo'shib qo'ydi u qiziqsinib, — bir ko'rib qo'ysam yaxshi bo'lardi»."
+    },
+    {
+     "en": "The collegiate assessor took the handkerchief from his face.",
+     "uz": "Kollej assessori yuzidan ro'molchani oldi."
+    },
+    {
+     "en": "“Indeed, extremely strange!” said the clerk. “The place is perfectly smooth, like a freshly baked pancake. Yes, incredibly flat!”",
+     "uz": "«Darhaqiqat, nihoyatda g'alati! — dedi amaldor. — Joyi butunlay silliq, xuddi endigina pishgan quymoqdek. Ha, ishonib bo'lmaydigan darajada tekis!»"
+    },
+    {
+     "en": "“Well, are you still going to argue now? You can see for yourself that you can't refuse to print it. I shall be especially grateful to you, and I'm very glad that this event has given me the pleasure of making your acquaintance...” The major, as can be seen from this, had decided to fawn a little this time.",
+     "uz": "«Xo'sh, endi ham tortishasizmi? Bosmaslikning iloji yo'qligini o'zingiz ko'rib turibsiz. Sizdan alohida minnatdor bo'laman; bu voqea sababli siz bilan tanishish baxtiga erishganimdan juda xursandman...» Bundan ko'rinib turibdiki, mayor bu safar sal xushomad qilishga qaror qilgan edi."
+    },
+    {
+     "en": "“To print it is a small matter, of course,” said the clerk, “only I don't foresee any benefit to you in it. If you really want to, give it to someone who has a skilful pen, let him describe it as a rare work of nature and print the little article in the Northern Bee” (here he took another pinch of snuff) “for the benefit of young people” (here he wiped his nose) “or just so, for general curiosity.”",
+     "uz": "«Bosish-ku, albatta, katta ish emas, — dedi amaldor, — faqat men buning sizga biron foydasini ko'rmayapman. Judayam istasangiz, qalami o'tkir odamga bering, buni tabiatning noyob asari sifatida tasvirlab, maqolachani ‹Shimol arisi›da bostirsin» (shu yerda u yana bir marta tamaki hidladi) «yoshlarga foydasi tegsin» (shu yerda u burnini artdi) «yoki shunchaki, hammaning qiziqishi uchun»."
+    },
+    {
+     "en": "The collegiate assessor lost all hope. He lowered his eyes to the bottom of a newspaper, where the theatre performances were announced. His face was already about to smile on meeting the name of a pretty actress, and his hand went to his pocket to see whether he had a blue banknote on him, because staff officers, in Kovalyov's opinion, ought to sit in the stalls; but the thought of his nose spoiled everything!",
+     "uz": "Kollej assessorining umidi butunlay uzildi. U ko'zlarini gazetaning pastiga, spektakllar haqidagi e'longa tushirdi; chiroyli bir aktrisaning ismini ko'rib, yuzi jilmayishga ham tayyor bo'ldi, qo'li esa yonimda ko'k qog'oz pul bormikan, deb cho'ntagiga bordi, chunki Kovalyovning fikricha, shtab-ofitserlar parterda o'tirishi kerak; ammo burun haqidagi o'y hammasini buzdi!"
+    },
+    {
+     "en": "The clerk himself, it seemed, was touched by Kovalyov's difficult position. Wishing to ease his grief a little, he thought it proper to express his sympathy in a few words: “I'm truly very sorry that such an odd thing has happened to you. Wouldn't you like to take a pinch of snuff? It drives away headaches and low spirits; it's even good for haemorrhoids.”",
+     "uz": "Amaldorning o'zi ham Kovalyovning og'ir ahvolidan ta'sirlangandek edi. Uning qayg'usini ozgina bo'lsa ham yengillatmoqchi bo'lib, hamdardligini bir necha so'z bilan bildirishni lozim topdi: «Rosti, boshingizga shunday g'alati ish tushgani uchun juda achinaman. Bir chimdim tamaki hidlamaysizmi? Bosh og'rig'i va g'amgin kayfiyatni haydaydi; hatto bavosilga ham foydasi bor»."
+    },
+    {
+     "en": "Saying this, the clerk held out his snuffbox to Kovalyov, rather deftly folding under it the lid with the portrait of some lady in a hat.",
+     "uz": "Shunday deb, amaldor shlyapali bir xonim surati tushirilgan qopqog'ini epchillik bilan tagiga qayirib, tamakidonini Kovalyovga uzatdi."
+    },
+    {
+     "en": "This unintended act made Kovalyov lose his patience. “I don't understand how you can find room for jokes,” he said angrily. “Don't you see that I lack precisely the thing I could take snuff with? The devil take your tobacco! I can't look at it now, and not only at your nasty Berezinsky stuff, but even if you offered me the finest rappee itself.” Having said this, he left the newspaper office, deeply vexed.",
+     "uz": "O'ylanmay qilingan bu harakat Kovalyovning sabrini to'ldirdi. «Hazilga qanday o'rin topayotganingizni tushunmayman, — dedi u jahl bilan, — menda aynan hidlaydigan narsaning o'zi yo'qligini ko'rmayapsizmi? Tamakingizni shayton olsin! Men endi unga qaray olmayman, faqat sizning rasvo berezin tamakingizga emas, hatto eng a'lo rapeni taklif qilsangiz ham». Shunday deb, u qattiq alam bilan gazeta idorasidan chiqib ketdi."
+    }
+   ],
+   "gloss": [
+    {
+     "t": "noticeable",
+     "uz": "ko'zga ko'rinadigan",
+     "ex": "How can I be without such a noticeable part of the body?"
+    },
+    {
+     "t": "reputation",
+     "uz": "obro'",
+     "ex": "The newspaper might lose its reputation."
+    },
+    {
+     "t": "absurdities",
+     "uz": "bema'niliklar",
+     "ex": "A lot of absurdities and false rumours are printed."
+    },
+    {
+     "t": "libel",
+     "uz": "tuhmatnoma, yozma tuhmat",
+     "ex": "The advertisement turned out to be a libel."
+    },
+    {
+     "t": "treasurer",
+     "uz": "xazinachi",
+     "ex": "The poodle was the treasurer of some institution."
+    },
+    {
+     "t": "fawn",
+     "uz": "xushomad qilmoq",
+     "ex": "The major decided to fawn a little this time."
+    },
+    {
+     "t": "foresee",
+     "uz": "oldindan ko'rmoq",
+     "ex": "I don't foresee any benefit to you in it."
+    },
+    {
+     "t": "sympathy",
+     "uz": "hamdardlik",
+     "ex": "The clerk wanted to express his sympathy."
+    },
+    {
+     "t": "deftly",
+     "uz": "epchillik bilan",
+     "ex": "He deftly folded the lid under the snuffbox."
+    },
+    {
+     "t": "vexed",
+     "uz": "alami kelgan, ranjigan",
+     "ex": "He left the office deeply vexed."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "Why does the clerk refuse to print the advertisement?",
+     "o": [
+      "Kovalyov has no money",
+      "The page is already full",
+      "He does not like majors",
+      "The newspaper might lose its reputation"
+     ],
+     "a": 3,
+     "why_uz": "Amaldor bunday e'lon gazeta obro'siga putur yetkazadi, deb qo'rqadi."
+    },
+    {
+     "q": "What was the story about the black poodle really about?",
+     "o": [
+      "A treasurer of some institution",
+      "A lost dog",
+      "A countess's servant",
+      "A theatre play"
+     ],
+     "a": 0,
+     "why_uz": "E'londagi «pudel» aslida bir xazinachiga qilingan tuhmat bo'lib chiqqan."
+    },
+    {
+     "q": "Why does the offer of snuff make Kovalyov angry?",
+     "o": [
+      "Snuff is too expensive",
+      "He has no nose to take it with",
+      "He is a doctor",
+      "The box is dirty"
+     ],
+     "a": 1,
+     "why_uz": "Tamakini burun bilan hidlaydilar, unda esa aynan burun yo'q."
+    }
+   ],
+   "recap_uz": "Amaldor burun haqidagi e'lonni bosishdan bosh tortadi: gazeta obro'sidan ayrilishi mumkin. Kovalyov ro'molchasini olib, silliq joyni ko'rsatadi, lekin bu ham yordam bermaydi. Amaldor achinib, unga tamaki hidlashni taklif qiladi, Kovalyov esa buni masxara deb bilib, g'azab bilan chiqib ketadi.",
+   "note_uz": "Gazeta idorasida tuhmat, mish-mish va odam savdosi oddiy ish, rost gap esa «bema'nilik» sanaladi. «Shimol arisi» — o'sha davrning haqiqiy gazetasi, Gogol uni chaqib o'tadi. Berezin tamakisi arzon, rape esa qimmat xorijiy tamaki bo'lgan."
+  },
+  {
+   "part": 2,
+   "title": "Neither Bird nor Citizen",
+   "title_uz": "Na qush, na fuqaro",
+   "paras": [
+    {
+     "en": "He set off to see the district police inspector, a great lover of sugar. At the inspector's home the whole entrance hall, which was also the dining room, was lined with sugar loaves which the merchants had brought him out of friendship. At that moment the cook was pulling off the inspector's regulation high boots; his sword and all his military armour were already hanging peacefully in the corners, and his three-year-old son was already touching his fearsome three-cornered hat; and he himself, after a life of battle and war, was preparing to taste the pleasures of peace.",
+     "uz": "U shakarning nihoyatda ashaddiy ishqibozi bo'lgan tuman politsiya pristavi oldiga yo'l oldi. Pristavning uyida yemakxona ham bo'lgan butun dahliz savdogarlar do'stlik yuzasidan keltirgan qand kallalari bilan to'la edi. Shu payt oshpaz xotin pristavning davlat etiklarini yechayotgan edi; shamshiri va butun harbiy anjomlari allaqachon burchaklarga tinchgina osib qo'yilgan, dahshatli uch burchak shlyapasini esa uch yashar o'g'ilchasi ushlab ko'rayotgandi; o'zi bo'lsa jangovar, urush-yurishli hayotdan keyin tinchlik lazzatini totishga hozirlanayotgan edi."
+    },
+    {
+     "en": "Kovalyov came in just when he had stretched, grunted and said, “Ah, I'll have a lovely sleep for a couple of hours!” And so it could be foreseen that the collegiate assessor's arrival was entirely ill-timed; and I don't know whether he would have been received too warmly even if he had brought him several pounds of tea or some cloth at that moment. The inspector was a great encourager of all arts and manufactures, but he preferred a state banknote to everything else. “That's the thing,” he would usually say. “There's nothing better than that thing: it doesn't ask for food, it takes up little room, it always fits in your pocket, and if you drop it, it won't break.”",
+     "uz": "Kovalyov u kerishib, tomoq qirib: «Eh, ikki soatgina miriqib uxlayman-da!» — deb turgan paytda kirib keldi. Shuning uchun kollej assessorining tashrifi butunlay bemavrid ekanini oldindan bilsa bo'lardi; o'sha paytda unga bir necha qadoq choy yoki movut keltirganda ham juda iliq kutib olinarmidi, bilmadim. Pristav hamma san'at va hunarmandchilikning katta homiysi edi, lekin davlat qog'oz pulini hammasidan ustun qo'yardi. «Bu narsa, — derdi u odatda, — bundan yaxshi narsa yo'q: ovqat so'ramaydi, kam joy oladi, cho'ntakka doim sig'adi, tushirib yuborsang — sinmaydi»."
+    },
+    {
+     "en": "The inspector received Kovalyov rather drily and said that after dinner was not the time to conduct an investigation; that nature itself had arranged that, having eaten well, one should rest a little (from this the collegiate assessor could see that the inspector was not unfamiliar with the sayings of the ancient sages); that a decent man would not have his nose torn off; and that there were many majors of all sorts in the world who did not even have their underwear in proper condition and dragged themselves about all kinds of indecent places.",
+     "uz": "Pristav Kovalyovni ancha sovuq qabul qildi va tushlikdan keyin tergov o'tkaziladigan vaqt emasligini, tabiatning o'zi to'yib ovqatlangach, biroz dam olishni buyurganini (bundan kollej assessori pristav qadimgi donishmandlarning hikmatlaridan bexabar emasligini bilib oldi), durust odamning burnini uzib olmasliklarini, dunyoda ichki kiyimi ham tuzuk bo'lmagan, har xil beadab joylarda sudralib yuradigan turli-tuman mayorlar ko'pligini aytdi."
+    },
+    {
+     "en": "That hit the nail right on the head! It must be noted that Kovalyov was an extremely touchy man. He could forgive anything that was said about himself, but he never excused it if it referred to his rank or title. He even thought that in stage plays one might let through anything concerning junior officers, but staff officers should on no account be attacked. The inspector's reception embarrassed him so much that he shook his head and said with a sense of dignity, spreading his arms a little, “I confess, after such offensive remarks on your part I have nothing to add...” and went out.",
+     "uz": "Bu gap qoq nishonga tegdi! Shuni aytish kerakki, Kovalyov nihoyatda arazchi odam edi. O'zi haqida nima deyishsa ham kechirardi, lekin gap mansabi yoki unvoniga borib taqalsa, hech qachon kechirmasdi. U hatto teatr asarlarida quyi ofitserlarga tegishli hamma gapga yo'l qo'ysa bo'ladi, ammo shtab-ofitserlarga aslo til tekkizmaslik kerak, deb hisoblardi. Pristavning muomalasi uni shunchalik xijolat qildiki, u boshini silkib, qo'llarini sal yoygancha o'z qadrini bilgan holda: «Tan olaman, siz tomondan aytilgan bunday haqoratli gaplardan keyin men hech narsa qo'sha olmayman...» — dedi va chiqib ketdi."
+    },
+    {
+     "en": "He came home, hardly feeling his legs beneath him. It was already dusk. After all these unsuccessful searches his flat seemed to him sad, or extremely nasty. Going into the entrance hall, he saw on the stained leather sofa his footman Ivan, who was lying on his back and spitting at the ceiling, and quite successfully hitting the same spot. Such indifference in the man made him furious; he struck him on the forehead with his hat, adding, “You pig, you're always busy with stupid things!” Ivan jumped up at once from his place and rushed as fast as he could to take off his cloak.",
+     "uz": "U oyoqlarini zo'rg'a sudrab uyga keldi. G'ira-shira qorong'i tushgan edi. Bu behuda izlashlardan keyin kvartirasi unga g'amgin yoki nihoyatda jirkanch ko'rindi. Dahlizga kirib, dog' bosgan charm divanda xizmatkori Ivanni ko'rdi: u chalqancha yotib shiftga tupurar va bitta joyga ancha mohirlik bilan tekkizardi. Odamning bunday beparvoligi uni quturtirib yubordi; shlyapasi bilan uning peshonasiga urib: «Sen cho'chqa, doim ahmoqona ishlar bilan bandsan!» — dedi. Ivan birdan o'rnidan sakrab turdi va uning plashini yechish uchun jon-jahdi bilan yugurdi."
+    },
+    {
+     "en": "Going into his room, the major, tired and sad, threw himself into an armchair and at last, after a few sighs, said: “My God! My God! Why such misfortune? If I were without an arm or a leg, all that would be better; if I were without ears, it would be nasty, but still more bearable. But without a nose a man is the devil knows what: neither bird nor citizen; just take him and throw him out of the window! And if only it had been cut off in war or in a duel, or if I myself had been the cause; but it has vanished for no reason at all, vanished for nothing, not even for a penny!..",
+     "uz": "Xonasiga kirib, charchagan va g'amgin mayor o'zini kresloga tashladi va nihoyat bir necha marta xo'rsinib, dedi: «Xudoyim! Xudoyim! Nega bunday baxtsizlik? Qo'lsiz yoki oyoqsiz bo'lganimda ham bundan yaxshiroq bo'lardi; quloqsiz bo'lsam — xunuk, lekin baribir chidasa bo'ladi; burunsiz odam esa, shayton biladi, nima: na qush, na fuqaro, — tutib derazadan uloqtirib yuborsang bo'ladi! Mayli edi, urushda yoki duelda kesib tashlashsa, yo o'zim sababchi bo'lsam; axir bekordan bekorga yo'qoldi-ku, tekinga, bir tiyinga ham emas!.."
+    },
+    {
+     "en": "“But no, it can't be,” he added, after thinking a little. “It's incredible that a nose should disappear, in no way possible. Surely I'm either dreaming it or simply imagining it. Perhaps by some mistake I drank, instead of water, the vodka with which I wipe my chin after shaving. That fool Ivan didn't take it away, and I must have gulped it down.”",
+     "uz": "«Lekin yo'q, bo'lishi mumkin emas, — deb qo'shib qo'ydi u biroz o'ylab. — Burun yo'qolishiga ishonib bo'lmaydi, hech ishonib bo'lmaydi. Bu yo tushimga kiryapti, yo shunchaki xayolimga kelyapti; balki men adashib, soqol olgandan keyin iyagimni artadigan aroqni suv o'rnida ichib qo'ygandirman. Ahmoq Ivan olib qo'ymagan, men uni sipqorib yuborgan bo'lsam kerak»."
+    },
+    {
+     "en": "To make quite sure that he was not drunk, the major pinched himself so painfully that he cried out. This pain fully convinced him that he was acting and living in waking life. He went quietly up to the mirror and at first screwed up his eyes, with the thought that perhaps the nose would appear in its place; but that very minute he jumped back, saying, “What a disgraceful sight!”",
+     "uz": "Mast emasligiga chindan ishonch hosil qilish uchun mayor o'zini shunday qattiq chimchiladiki, o'zi baqirib yubordi. Bu og'riq uni o'ngida harakat qilib, o'ngida yashayotganiga butunlay ishontirdi. U ko'zguga sekin yaqinlashdi va balki burun joyida paydo bo'lib qolar, degan o'y bilan avval ko'zlarini chirt yumdi; lekin shu zahoti: «Qanday sharmandali ko'rinish!» — deb orqaga sakradi."
+    },
+    {
+     "en": "It really was incomprehensible. If a button, a silver spoon, a watch or something of that kind had disappeared; but for this to disappear, and from whom? And in his own flat besides! Major Kovalyov, weighing all the circumstances, supposed that the nearest thing to the truth was that the blame must lie with none other than Podtochina, the staff officer's wife, who wanted him to marry her daughter. He himself liked to flirt with the girl, but he avoided a final settlement.",
+     "uz": "Bu chindan ham aql bovar qilmas edi. Tugma, kumush qoshiq, soat yoki shunga o'xshash narsa yo'qolsa ham mayli edi; lekin shu narsa yo'qolsa-ya, yana kimdan yo'qolsa? Buning ustiga, o'z kvartirasida!.. Mayor Kovalyov hamma holatlarni taroziga solib, haqiqatga eng yaqini shu, deb o'yladi: aybdor boshqa hech kim emas, uning o'z qiziga uylanishini istagan shtab-ofitserning xotini Podtochina bo'lishi kerak. O'zi ham qizga xushtorlik qilishni yaxshi ko'rardi, lekin ishni uzil-kesil hal qilishdan qochardi."
+    },
+    {
+     "en": "But when the staff officer's wife announced to him plainly that she wanted to give her daughter to him in marriage, he quietly sailed away with his compliments, saying that he was still young and had to serve another five years or so, so as to be exactly forty-two. And therefore the staff officer's wife, probably out of revenge, had decided to put a spell on him and had hired some old witches for it, because it was quite impossible to suppose that the nose had been cut off: no one had come into his room, and the barber Ivan Yakovlevich had shaved him as far back as Wednesday.",
+     "uz": "Shtab-ofitserning xotini qizini unga bermoqchi ekanini ro'y-rost aytganida esa, u xushomadlari bilan sekin juftakni rostlagan, hali yoshman, roppa-rosa qirq ikkiga kirish uchun yana besh yilcha xizmat qilishim kerak, degan edi. Shuning uchun shtab-ofitserning xotini, ehtimol, qasd olish uchun uni jodulatishga qaror qilib, buning uchun allaqanday jodugar kampirlarni yollagan bo'lsa kerak, chunki burun kesib olinganini hech qanday taxmin qilib bo'lmasdi: xonasiga hech kim kirmagan, sartarosh Ivan Yakovlevich esa soqolini chorshanba kuniyoq olgan edi."
+    },
+    {
+     "en": "And throughout Wednesday, and even all of Thursday, his nose had been whole; he remembered this and knew it very well. Besides, he would have felt pain, and without doubt the wound could not have healed so quickly and been as smooth as a pancake. He made plans in his head: whether to summon the staff officer's wife formally to court, or to go to her himself and expose her.",
+     "uz": "Butun chorshanba, hatto butun payshanba kuni ham burni but edi, buni u juda yaxshi eslar va bilardi. Bundan tashqari, og'riq sezgan bo'lardi, jarohat ham bunchalik tez bitib, quymoqdek silliq bo'lib qolmasligi aniq. U miyasida rejalar tuzardi: shtab-ofitserning xotinini rasman sudga chaqirsinmi yoki o'zi uning oldiga borib, ayblarini fosh qilsinmi."
+    },
+    {
+     "en": "His reflections were interrupted by a light that flashed through all the cracks of the door and let him know that Ivan had already lit the candle in the entrance hall. Soon Ivan himself appeared, carrying it before him and brightly lighting up the whole room. Kovalyov's first movement was to seize his handkerchief and cover the place where his nose had been only yesterday, so that the really stupid fellow should not stand gaping on seeing such an oddity in his master.",
+     "uz": "Uning o'ylarini eshikning hamma tirqishlaridan yarq etib tushgan yorug'lik bo'ldi: demak, Ivan dahlizda shamni yoqibdi. Tez orada Ivanning o'zi ham shamni oldida tutib, butun xonani yoritib kirib keldi. Kovalyovning birinchi harakati — ro'molchani olib, kechagina burun turgan joyni to'sish bo'ldi, tag'in bu rostakam ahmoq xo'jayinida shunday g'aroyibotni ko'rib, og'zini ochib qolmasin deb."
+    }
+   ],
+   "gloss": [
+    {
+     "t": "ill-timed",
+     "uz": "bemavrid",
+     "ex": "The collegiate assessor's arrival was entirely ill-timed."
+    },
+    {
+     "t": "drily",
+     "uz": "sovuq, quruq ohangda",
+     "ex": "The inspector received Kovalyov rather drily."
+    },
+    {
+     "t": "hit the nail right on the head",
+     "uz": "qoq nishonga tegmoq",
+     "ex": "The inspector's words hit the nail right on the head."
+    },
+    {
+     "t": "touchy",
+     "uz": "arazchi, tez xafa bo'ladigan",
+     "ex": "Kovalyov was an extremely touchy man."
+    },
+    {
+     "t": "indifference",
+     "uz": "beparvolik",
+     "ex": "Such indifference in the man made him furious."
+    },
+    {
+     "t": "bearable",
+     "uz": "chidasa bo'ladigan",
+     "ex": "To be without ears would be more bearable."
+    },
+    {
+     "t": "gulped",
+     "uz": "sipqorib yutmoq (gulp down)",
+     "ex": "He must have gulped it down by mistake."
+    },
+    {
+     "t": "flirt",
+     "uz": "noz-karashma, xushtorlik qilmoq",
+     "ex": "He liked to flirt with her daughter."
+    },
+    {
+     "t": "put a spell on",
+     "uz": "jodulamoq",
+     "ex": "He thought she had decided to put a spell on him."
+    },
+    {
+     "t": "gaping",
+     "uz": "og'zini ochib tikilish (gape)",
+     "ex": "Ivan might stand gaping at his master."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "Why does the inspector receive Kovalyov coldly?",
+     "o": [
+      "He is about to sleep after dinner",
+      "He is Kovalyov's enemy",
+      "He is looking for his hat",
+      "He does not like sugar"
+     ],
+     "a": 0,
+     "why_uz": "Pristav endigina «ikki soat uxlayman» deb turgan edi, Kovalyov bemavrid keldi."
+    },
+    {
+     "q": "What offends Kovalyov most?",
+     "o": [
+      "Jokes about his flat",
+      "Remarks about his servant",
+      "Questions about money",
+      "Words against his rank and title"
+     ],
+     "a": 3,
+     "why_uz": "U o'zi haqidagi gapni kechiradi, lekin mansabiga tegishli gapni hech qachon kechirmaydi."
+    },
+    {
+     "q": "Whom does he blame for the loss of his nose?",
+     "o": [
+      "The barber",
+      "Ivan",
+      "Podtochina, who wanted him to marry her daughter",
+      "The newspaper clerk"
+     ],
+     "a": 2,
+     "why_uz": "U Podtochina qasd olib jodulatgan, deb gumon qiladi."
+    }
+   ],
+   "recap_uz": "Tuman politsiya pristavi Kovalyovni sovuq kutib oladi va mayorlarni kamsitib gapiradi. Uyga qaytgan Kovalyov burunsiz odam «na qush, na fuqaro» ekanidan nolib, o'zini chimchilab ko'radi: bu tush emas. Oxirida u qiziga uylanmagani uchun Podtochina jodulatgan, degan xulosaga keladi.",
+   "note_uz": "Pristavning dahliziga qand uyilgani tasodif emas: savdogarlarning «do'stligi» aslida pora. Kovalyovning nolasidagi «na qush, na fuqaro» iborasi hikoyaning kaliti: unvon va qiyofasiz u o'zini odam ham demaydi. Qand kallasi — o'sha paytda konus shaklida quyib sotilgan qattiq shakar."
+  },
+  {
+   "part": 2,
+   "title": "The Nose Is Found",
+   "title_uz": "Burun topildi",
+   "paras": [
+    {
+     "en": "Ivan had hardly gone back to his kennel of a room when an unfamiliar voice was heard in the entrance hall, saying, “Does Collegiate Assessor Kovalyov live here?”",
+     "uz": "Ivan o'zining katakdek xonasiga ketib ulgurmasidan, dahlizda notanish ovoz eshitildi: «Kollej assessori Kovalyov shu yerda yashaydimi?»"
+    },
+    {
+     "en": "“Come in. Major Kovalyov is here,” said Kovalyov, jumping up hurriedly and opening the door.",
+     "uz": "«Kiring. Mayor Kovalyov shu yerda», — dedi Kovalyov shoshib o'rnidan sakrab turib, eshikni ochar ekan."
+    },
+    {
+     "en": "In came a police officer of handsome appearance, with side-whiskers neither too light nor too dark and with rather full cheeks, the very same one who at the beginning of our story was standing at the end of St Isaac's Bridge.",
+     "uz": "Ko'rinishi kelishgan, bakenbardi na juda och, na juda to'q, yuzlari ancha to'la bir politsiyachi kirib keldi. Bu hikoyamiz boshida Isaakiy ko'prigi oxirida turgan o'sha odamning o'zi edi."
+    },
+    {
+     "en": "“Did you happen to lose your nose?”",
+     "uz": "«Burningizni yo'qotgan edingizmi?»"
+    },
+    {
+     "en": "“Yes, exactly.”",
+     "uz": "«Xuddi shunday»."
+    },
+    {
+     "en": "“It has now been found.”",
+     "uz": "«U endi topildi»."
+    },
+    {
+     "en": "“What are you saying?” cried Major Kovalyov. Joy took away his tongue. He stared with all his eyes at the officer standing before him, on whose full lips and cheeks the trembling light of the candle flickered brightly. “How?”",
+     "uz": "«Nima deyapsiz?» — deb qichqirdi mayor Kovalyov. Quvonchdan tili aylanmay qoldi. U ro'parasida turgan politsiyachiga ko'zlarini katta ochib tikildi: uning to'la lab va yuzlarida shamning titroq nuri yorqin jilvalanardi. «Qanday qilib?»"
+    },
+    {
+     "en": "“By a strange chance: he was caught almost on the road. He was already getting into the stagecoach and meant to leave for Riga. His passport had been made out long before in the name of a certain official. And the strange thing is that at first I took him for a gentleman myself. But luckily I had my spectacles with me, and I saw at once that he was a nose. You see, I'm short-sighted, and if you stand in front of me, I can only see that you have a face, but I won't notice the nose or the beard or anything. My mother-in-law, that is, my wife's mother, can't see anything either.”",
+     "uz": "«G'alati tasodif bilan: uni qariyb yo'lda tutib qolishdi. U dilijonga o'tirib, Rigaga jo'nab ketmoqchi bo'lib turgan ekan. Pasporti ham allaqachon bir amaldor nomiga yozilgan. Qizig'i shundaki, avvaliga o'zim ham uni bir janob deb o'yladim. Lekin baxtimga ko'zoynagim yonimda ekan, shu zahoti burun ekanini ko'rdim. Axir men uzoqni ko'ra olmayman, ro'paramda tursangiz, faqat yuzingiz borligini ko'raman, na burun, na soqol, hech narsani payqamayman. Qaynonam, ya'ni xotinimning onasi ham hech narsani ko'rmaydi»."
+    },
+    {
+     "en": "Kovalyov was beside himself. “Where is he? Where? I'll run there at once.”",
+     "uz": "Kovalyov o'zini yo'qotib qo'ydi. «Qayerda u? Qayerda? Hozir yuguraman»."
+    },
+    {
+     "en": "“Don't trouble yourself. Knowing that you need him, I've brought him with me. And the strange thing is that the chief participant in this affair is that swindler of a barber on Voznesenskaya Street, who is now sitting at the police station. I have long suspected him of drunkenness and theft, and only the day before yesterday he stole a card of buttons from a shop. Your nose is exactly as it was.” With this the officer put his hand in his pocket and pulled out the nose, wrapped in a piece of paper.",
+     "uz": "«Ovora bo'lmang. U sizga kerakligini bilib, o'zim bilan olib keldim. Qizig'i shundaki, bu ishning bosh ishtirokchisi — Voznesenskaya ko'chasidagi firibgar sartarosh, u hozir politsiya mahkamasida o'tiribdi. Men uni ichkilikbozlik va o'g'rilikda ko'pdan beri gumon qilib yurardim, u o'tgan kuni ham bir do'konchadan bir taxta tugma o'g'irlagan. Burningiz qanday bo'lsa, xuddi shundayligicha turibdi». Shunday deb politsiyachi qo'lini cho'ntagiga tiqdi va qog'ozga o'ralgan burunni chiqardi."
+    },
+    {
+     "en": "“Yes, that's it!” cried Kovalyov. “That's certainly it! Do have a cup of tea with me today.”",
+     "uz": "«Ha, o'zi! — deb qichqirdi Kovalyov. — Xuddi o'zi! Bugun men bilan bir piyola choy iching»."
+    },
+    {
+     "en": "“I'd consider it a great pleasure, but I can't possibly: from here I have to call at the house of correction... The price of all provisions has gone up very much... At home I have my mother-in-law living with me, that is, my wife's mother, and my children; the eldest especially shows great promise, a very clever little boy, but there are absolutely no means for his education...”",
+     "uz": "«Buni katta mamnuniyat deb bilardim-u, lekin hech iloji yo'q: bu yerdan axloq tuzatish uyiga o'tishim kerak... Hamma oziq-ovqat juda qimmatlashib ketdi... Uyimda qaynonam, ya'ni xotinimning onasi ham, bolalar ham yashaydi; ayniqsa to'ng'ichimdan umid katta: juda aqlli bola, lekin o'qitishga hech qanday mablag' yo'q...»"
+    },
+    {
+     "en": "Kovalyov guessed what he meant and, snatching a red banknote from the table, thrust it into the hands of the officer, who bowed with a scrape of his foot and went out of the door. Almost the same minute Kovalyov heard his voice in the street, where he was admonishing with his fists a stupid peasant who had driven his cart right onto the boulevard.",
+     "uz": "Kovalyov gap nimadaligini payqadi va stoldan qizil qog'oz pulni olib, politsiyachining qo'liga tiqdi. U oyog'ini sudrab ta'zim qildi-da, eshikdan chiqdi. Deyarli shu zahoti Kovalyov uning ovozini ko'chadan eshitdi: aravasini to'g'ri xiyobon ustiga haydab chiqqan bir ahmoq dehqonga u musht bilan nasihat qilayotgan edi."
+    },
+    {
+     "en": "After the officer had gone, the collegiate assessor remained for several minutes in some vague state, and only after a few minutes was he able to see and feel: into such a daze had the unexpected joy thrown him. He carefully took the recovered nose in both hands, cupped together, and once again examined it attentively. “Yes, that's it, that's certainly it!” said Major Kovalyov. “Here's the pimple on the left side that came up yesterday.” The major almost laughed with joy.",
+     "uz": "Politsiyachi ketgandan keyin kollej assessori bir necha daqiqa allaqanday noaniq holatda qoldi va shundan keyingina ko'rish va his qilishga qodir bo'ldi: kutilmagan quvonch uni shu qadar es-hushidan ayirgan edi. U topilgan burunni hovuchlagan ikki qo'liga avaylab oldi va yana bir marta diqqat bilan ko'zdan kechirdi. «Ha, o'zi, xuddi o'zi! — derdi mayor Kovalyov. — Mana, chap tomonida kecha chiqqan husnbuzar ham bor». Mayor quvonchdan kulib yuborayozdi."
+    },
+    {
+     "en": "But nothing in the world lasts long, and so joy too is not as lively in the next minute as in the first; in the third minute it becomes weaker still, and at last it merges imperceptibly with the ordinary state of the soul, just as a ring on the water, born from the fall of a pebble, at last merges with the smooth surface. Kovalyov began to reflect and realised that the matter was not yet over: the nose had been found, but it still had to be stuck on and put in its place.",
+     "uz": "Lekin dunyoda uzoq davom etadigan narsa yo'q, shuning uchun quvonch ham birinchi daqiqadan keyin ikkinchisida unchalik jonli bo'lmaydi; uchinchi daqiqada yanada susayadi va nihoyat, tosh tushishidan suvda hosil bo'lgan halqa oxiri silliq yuzaga qo'shilib ketgandek, bilinmasdan ruhning odatdagi holatiga qo'shilib ketadi. Kovalyov o'ylay boshladi va ish hali tugamaganini payqadi: burun topildi, lekin uni yopishtirish, o'z joyiga o'rnatish kerak-ku."
+    },
+    {
+     "en": "“And what if it doesn't stick?” At this question, which he put to himself, the major turned pale.",
+     "uz": "«Yopishmasa-chi?» O'ziga o'zi bergan bu savoldan mayorning rangi oqarib ketdi."
+    },
+    {
+     "en": "With a feeling of inexplicable fear he rushed to the table and moved the mirror closer, so as not to put the nose on crooked somehow. His hands were trembling. Carefully and cautiously he laid it on its former place. Oh, horror! The nose would not stick! He brought it to his mouth, warmed it slightly with his breath, and again brought it to the smooth place between his two cheeks; but the nose would not hold on in any way.",
+     "uz": "Tushunib bo'lmaydigan qo'rquv bilan u stolga otildi va burunni qiyshiq qo'yib yubormaslik uchun ko'zguni yaqin surdi. Qo'llari titrardi. U ehtiyotkorlik va hushyorlik bilan uni avvalgi joyiga qo'ydi. Voy dahshat! Burun yopishmasdi!.. U burunni og'ziga yaqinlashtirib, nafasi bilan sal isitdi va yana ikki yuzi orasidagi silliq joyga tutdi; lekin burun hech turmasdi."
+    },
+    {
+     "en": "“Come on! Come on, now! Get on, you fool!” he said to it. But the nose seemed to be made of wood and fell on the table with a strange sound, like a cork. The major's face twisted convulsively. “Can it be that it won't grow back on?” he said in fright. But however many times he brought it to its own proper place, his efforts were as unsuccessful as before.",
+     "uz": "«Qani! Qani, endi! Yopish, ahmoq!» — derdi u burunga. Lekin burun yog'ochdan yasalgandek edi va stolga xuddi po'kakdek g'alati ovoz bilan tushardi. Mayorning yuzi tirishib qiyshayib ketdi. «Nahotki o'sib yopishmasa?» — derdi u qo'rqib. Lekin uni o'z joyiga necha marta tutmasin, urinishi avvalgidek besamar ketaverdi."
+    }
+   ],
+   "gloss": [
+    {
+     "t": "flickered",
+     "uz": "lipillamoq, titrab yonmoq (flicker)",
+     "ex": "The trembling light of the candle flickered on his cheeks."
+    },
+    {
+     "t": "stagecoach",
+     "uz": "dilijon, yo'lovchi arava",
+     "ex": "The nose was getting into the stagecoach."
+    },
+    {
+     "t": "short-sighted",
+     "uz": "uzoqni ko'ra olmaydigan",
+     "ex": "I'm short-sighted and can only see that you have a face."
+    },
+    {
+     "t": "beside himself",
+     "uz": "o'zini yo'qotgan",
+     "ex": "Kovalyov was beside himself with joy."
+    },
+    {
+     "t": "suspected",
+     "uz": "gumon qilmoq (suspect of)",
+     "ex": "I have long suspected him of drunkenness and theft."
+    },
+    {
+     "t": "shows great promise",
+     "uz": "katta umid uyg'otadi",
+     "ex": "The eldest boy shows great promise."
+    },
+    {
+     "t": "admonishing",
+     "uz": "nasihat qilish, tanbeh berish",
+     "ex": "He was admonishing the peasant with his fists."
+    },
+    {
+     "t": "merges",
+     "uz": "qo'shilib ketadi (merge)",
+     "ex": "Joy merges with the ordinary state of the soul."
+    },
+    {
+     "t": "imperceptibly",
+     "uz": "bilinmasdan",
+     "ex": "The ring on the water disappears imperceptibly."
+    },
+    {
+     "t": "crooked",
+     "uz": "qiyshiq",
+     "ex": "He did not want to put the nose on crooked."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "Where was the nose caught?",
+     "o": [
+      "In the cathedral",
+      "At the newspaper office",
+      "As he was getting into a stagecoach for Riga",
+      "In Podtochina's house"
+     ],
+     "a": 2,
+     "why_uz": "Burun soxta pasport bilan Rigaga ketayotganda tutilgan."
+    },
+    {
+     "q": "Why does the officer talk about his family and high prices?",
+     "o": [
+      "He is hinting that he wants money",
+      "He wants to be invited to dinner",
+      "He wants Kovalyov to teach his son",
+      "He is trying to be funny"
+     ],
+     "a": 0,
+     "why_uz": "Bu pora so'rashning pardali usuli, Kovalyov ham darrov tushunib, pul tutqazadi."
+    },
+    {
+     "q": "What new problem does Kovalyov face?",
+     "o": [
+      "The nose is not his",
+      "The nose will not stick to his face",
+      "The nose has lost its pimple",
+      "The officer takes the nose back"
+     ],
+     "a": 1,
+     "why_uz": "Burun topildi, lekin joyiga yopishmayapti."
+    }
+   ],
+   "recap_uz": "Isaakiy ko'prigidagi o'sha politsiyachi burunni qog'ozga o'rab olib keladi: uni Rigaga qochayotganda ushlashibdi. Politsiyachi narx-navodan nolib, pul olib ketadi. Kovalyov boshida juda quvonadi, lekin burun yuziga hech yopishmaydi va yog'ochdek stolga tushaveradi.",
+   "note_uz": "Hikoyada burun goh odam, goh buyum: hozirgina pasport bilan sayohat qilayotgan «janob» endi qog'ozga o'ralgan holda cho'ntakdan chiqadi. Gogol buni tushuntirmaydi, shu sababli hikoya tushga o'xshaydi. «Qizil qog'oz pul» — o'n rubl, «ko'k»i esa besh rubl edi."
+  },
+  {
+   "part": 2,
+   "title": "The Doctor",
+   "title_uz": "Tabib",
+   "paras": [
+    {
+     "en": "He called Ivan and sent him for the doctor, who occupied the best flat, on the first floor, in the same building. This doctor was a fine-looking man; he had beautiful pitch-black side-whiskers and a fresh, healthy wife, ate fresh apples in the morning and kept his mouth extraordinarily clean, rinsing it every morning for almost three quarters of an hour and polishing his teeth with five different kinds of little brushes.",
+     "uz": "U Ivanni chaqirib, o'sha uyning o'zida, ikkinchi qavatdagi eng yaxshi kvartirada yashaydigan tabibga yubordi. Bu tabib savlatli erkak edi; ajoyib tim qora bakenbardi, tarovatli, sog'lom xotini bor edi, ertalab yangi uzilgan olma yer va og'zini nihoyatda toza tutardi: uni har kuni ertalab deyarli qirq besh daqiqa chayar, tishlarini besh xil cho'tkacha bilan yaltiratardi."
+    },
+    {
+     "en": "The doctor appeared that very minute. Having asked how long ago the misfortune had happened, he lifted Major Kovalyov by the chin and gave him a flick with his thumb on the very spot where the nose had been, so that the major had to throw his head back with such force that he hit the back of it against the wall. The medical man said that it was nothing and, having advised him to move away from the wall a little, told him to bend his head first to the right side; and, having felt the place where the nose had been, he said, “Hm!”",
+     "uz": "Tabib shu daqiqada yetib keldi. Baxtsizlik qachon yuz berganini so'rab, u mayor Kovalyovning iyagidan ko'tardi va ilgari burun turgan joyning o'ziga bosh barmog'i bilan bir chertdi; mayor boshini shunday kuch bilan orqaga tashladiki, ensasi devorga urildi. Tabib bu hechqisi yo'qligini aytib, devordan sal nari surilishni maslahat berdi va avval boshini o'ng tomonga egishni buyurdi, ilgari burun turgan joyni paypaslab: «Hm!» — dedi."
+    },
+    {
+     "en": "Then he told him to bend his head to the left side and said, “Hm!”, and in conclusion he gave him another flick with his thumb, so that Major Kovalyov jerked his head like a horse whose teeth are being examined. Having made this test, the medical man shook his head and said:",
+     "uz": "Keyin boshini chap tomonga egishni buyurib, yana: «Hm!» — dedi va oxirida bosh barmog'i bilan yana bir chertdi, mayor Kovalyov tishi ko'rilayotgan otdek boshini siltab oldi. Shunday sinovdan keyin tabib boshini chayqab, dedi:"
+    },
+    {
+     "en": "“No, it can't be done. You'd better stay as you are, because it's possible to make it even worse. Of course, it can be stuck on; I could, perhaps, stick it on for you right now; but I assure you that it would be worse for you.”",
+     "uz": "«Yo'q, bo'lmaydi. Yaxshisi, shundayligingizcha qolavering, chunki battar qilib qo'yish mumkin. Albatta, yopishtirsa bo'ladi; men, ehtimol, hoziroq yopishtirib bera olardim; lekin ishontirib aytamanki, bu sizga yomonroq bo'ladi»."
+    },
+    {
+     "en": "“That's a fine thing! How am I to stay without a nose?” said Kovalyov. “It can't be worse than it is now. It's simply the devil knows what! Where can I show myself with such a disgraceful look? I have good acquaintances; why, this very day I must be at evening parties in two houses.",
+     "uz": "«Juda soz! Qanday qilib burunsiz qolaman? — dedi Kovalyov. — Hozirgidan yomonrog'i bo'lishi mumkin emas. Bu nimaligini shayton biladi! Shunday sharmandali ahvolda qayerga boraman? Yaxshi tanishlarim bor; mana, bugun ham ikki xonadonda ziyofatda bo'lishim kerak."
+    },
+    {
+     "en": "“I know many people: Chekhtaryova, the state councillor's wife, Podtochina, the staff officer's wife... although after what she has done now I'll have no dealings with her except through the police. Do me the kindness,” said Kovalyov in a pleading voice, “isn't there some remedy? Stick it on somehow, even if not well, as long as it holds; I can even prop it up slightly with my hand in dangerous cases. Besides, I don't dance, so I couldn't harm it by some careless movement. As for my gratitude for your visits, you may be sure that, as far as my means allow...”",
+     "uz": "«Ko'p odamni taniyman: statskiy sovetnikning xotini Chextaryova, shtab-ofitserning xotini Podtochina... garchi hozirgi qilmishidan keyin u bilan faqat politsiya orqali gaplashsam ham. Bir yaxshilik qiling, — dedi Kovalyov yolvoruvchi ovozda, — biron chorasi yo'qmi? Bir amallab yopishtiring; yaxshi bo'lmasa ham mayli, tursa bo'ldi; xavfli paytlarda uni qo'lim bilan sal tirab turishim ham mumkin. Buning ustiga men raqsga tushmayman, biror ehtiyotsiz harakat bilan zarar yetkazmayman. Tashriflaringiz uchun minnatdorchilikka kelsak, ishonchingiz komil bo'lsin, imkonim yetgancha...»"
+    },
+    {
+     "en": "“Believe me,” said the doctor in a voice neither loud nor soft, but extremely persuasive and magnetic, “I never treat people for gain. That is against my rules and my art. True, I take money for visits, but only so as not to offend anyone by my refusal. Of course, I could stick your nose on; but I assure you on my honour, if you don't believe my word, that it will be much worse. Better leave it to the action of nature itself. Wash more often with cold water, and I assure you that without a nose you'll be just as healthy as if you had one.",
+     "uz": "«Ishonasizmi, — dedi tabib na baland, na past, lekin nihoyatda iltifotli va sehrli ovozda, — men hech qachon foyda ko'zlab davolamayman. Bu mening qoidalarimga ham, san'atimga ham zid. To'g'ri, tashriflarim uchun pul olaman, lekin faqat rad etib ko'nglingizni og'ritmaslik uchun. Albatta, burningizni yopishtirib bera olardim; lekin so'zimga ishonmasangiz, or-nomusim haqi ishontiramanki, bu ancha yomon bo'ladi. Yaxshisi, tabiatning o'ziga qo'yib bering. Sovuq suv bilan tez-tez yuvib turing, ishontiramanki, burunsiz ham burni bordek sog'lom bo'lasiz."
+    },
+    {
+     "en": "“As for the nose, I advise you to put it in a jar of spirit or, better still, to pour in two tablespoons of strong vodka and some warmed vinegar, and then you can get decent money for it. I would even take it myself, if only you don't ask too much.”",
+     "uz": "«Burunni esa spirtli bankaga solib qo'yishni maslahat beraman, undan ham yaxshisi, ichiga ikki osh qoshiq o'tkir aroq va isitilgan sirka quying, — shunda uni tuzukkina pulga sotishingiz mumkin. Juda qimmat so'ramasangiz, hatto o'zim ham olaman»."
+    },
+    {
+     "en": "“No, no! I won't sell it for anything!” cried the desperate Major Kovalyov. “I'd rather it were lost!”",
+     "uz": "«Yo'q, yo'q! Hech qachon sotmayman! — deb qichqirdi umidsizlikka tushgan mayor Kovalyov. — Undan ko'ra yo'qolib ketgani yaxshi!»"
+    },
+    {
+     "en": "“Excuse me!” said the doctor, bowing. “I wanted to be of use to you... Well, what can one do! At least you have seen how I tried.”",
+     "uz": "«Ma'zur tuting! — dedi tabib ta'zim qilib. — Sizga foydam tegsin degandim... Na iloj! Har holda, harakat qilganimni ko'rdingiz»."
+    },
+    {
+     "en": "Having said this, the doctor left the room with a noble bearing. Kovalyov did not even notice his face, and in his deep stupor saw only the cuffs of a shirt, white and clean as snow, peeping out of the sleeves of his black tailcoat.",
+     "uz": "Shunday deb, tabib olijanob qiyofada xonadan chiqdi. Kovalyov uning yuzini ham payqamadi, chuqur karaxtlikda faqat qora frakining yenglaridan ko'rinib turgan qordek oq va toza ko'ylak manjetlarini ko'rdi, xolos."
+    }
+   ],
+   "gloss": [
+    {
+     "t": "occupied",
+     "uz": "(uyda) yashamoq, egallamoq (occupy)",
+     "ex": "The doctor occupied the best flat in the building."
+    },
+    {
+     "t": "pitch-black",
+     "uz": "tim qora",
+     "ex": "He had beautiful pitch-black side-whiskers."
+    },
+    {
+     "t": "rinsing",
+     "uz": "chayish (rinse)",
+     "ex": "He was rinsing his mouth for almost three quarters of an hour."
+    },
+    {
+     "t": "flick",
+     "uz": "chertish",
+     "ex": "The doctor gave him a flick with his thumb."
+    },
+    {
+     "t": "jerked",
+     "uz": "siltab tortmoq (jerk)",
+     "ex": "Kovalyov jerked his head like a horse."
+    },
+    {
+     "t": "pleading",
+     "uz": "yolvoruvchi",
+     "ex": "He spoke in a pleading voice."
+    },
+    {
+     "t": "remedy",
+     "uz": "chora, davo",
+     "ex": "“Isn't there some remedy?” he asked."
+    },
+    {
+     "t": "prop it up",
+     "uz": "tirab turmoq (prop up)",
+     "ex": "I can prop it up slightly with my hand."
+    },
+    {
+     "t": "persuasive",
+     "uz": "ishontiradigan, ta'sirli",
+     "ex": "The doctor's voice was extremely persuasive."
+    },
+    {
+     "t": "stupor",
+     "uz": "karaxtlik",
+     "ex": "In his deep stupor he saw only the doctor's cuffs."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "What does the doctor advise about the smooth place?",
+     "o": [
+      "To wash it often with cold water",
+      "To cover it with a scarf",
+      "To rub it with vodka",
+      "To show it to another doctor"
+     ],
+     "a": 0,
+     "why_uz": "Tabib ishni tabiatga topshirib, sovuq suv bilan tez-tez yuvib turishni aytadi."
+    },
+    {
+     "q": "What does the doctor want to do with the nose?",
+     "o": [
+      "Throw it into the river",
+      "Send it to the police",
+      "Buy it, if it is not too dear",
+      "Stick it on for free"
+     ],
+     "a": 2,
+     "why_uz": "U burunni spirtga solib qo'yishni maslahat beradi va arzon bo'lsa, o'zi olishga tayyor."
+    },
+    {
+     "q": "How does the doctor explain taking money for visits?",
+     "o": [
+      "He has a large family",
+      "He needs new brushes",
+      "The law makes him do it",
+      "He does not want to offend people by refusing"
+     ],
+     "a": 3,
+     "why_uz": "U pulni go'yo faqat bemorning ko'nglini og'ritmaslik uchun olar ekan."
+    }
+   ],
+   "recap_uz": "Kovalyov shu uyda yashaydigan savlatli tabibni chaqirtiradi. Tabib uning yuziga chertib ko'rib, burunni yopishtirsa bo'ladi-yu, lekin battar bo'ladi, deydi. So'ng burunni spirtga solib sotishni maslahat beradi va o'zi ham sotib olmoqchi bo'ladi. Umidsiz Kovalyov rad etadi.",
+   "note_uz": "Tabib ham boshqa amaldorlar kabi muloyim, ozoda va butunlay foydasiz. Uning «foyda ko'zlamayman» degan gapi darrov savdoga aylanadi: e'tibor bering, bemorga emas, noyob buyumga qiziqyapti. Rossiyada birinchi qavat ustidagi qavat «beletaj» deyilgan, u eng qimmat kvartiralar qavati bo'lgan; inglizcha «first floor» ham aynan o'sha, ya'ni bizning hisobda ikkinchi qavat."
+  },
+  {
+   "part": 2,
+   "title": "Two Letters and Many Rumours",
+   "title_uz": "Ikki xat va talay mish-mish",
+   "paras": [
+    {
+     "en": "The very next day, before lodging a complaint, he decided to write to the staff officer's wife to see whether she would agree to return to him without a fight what was due to him. The letter read as follows:",
+     "uz": "Ertasi kuniyoq, shikoyat berishdan oldin, u shtab-ofitserning xotiniga xat yozib ko'rishga qaror qildi: balki u tegishli narsani janjalsiz qaytarishga rozi bo'lar. Xatning mazmuni shunday edi:"
+    },
+    {
+     "en": "“Dear Madam, Alexandra Grigoryevna!",
+     "uz": "«Muhtarama Aleksandra Grigoryevna xonim!"
+    },
+    {
+     "en": "“I cannot understand such strange conduct on your part. Be assured that by acting in this way you will gain nothing and will not in the least force me to marry your daughter. Believe me, the story of my nose is perfectly well known to me, just as I know that you, and no one else, are the chief participants in it. Its sudden separation from its place, its flight and its disguise, first in the shape of a certain official and then, at last, in its own shape, are nothing more than the result of witchcraft practised by you or by those who engage in the same noble occupations as you.",
+     "uz": "«Siz tomondan qilinayotgan bu g'alati harakatni tushuna olmayapman. Ishonchingiz komil bo'lsinki, bunday yo'l tutib hech narsa yutmaysiz va meni qizingizga uylanishga sira majburlay olmaysiz. Ishoning, burnim bilan bog'liq voqea menga butunlay ma'lum, bunda bosh ishtirokchilar boshqa hech kim emas, aynan sizlar ekaningiz ham. Uning o'z joyidan to'satdan ajralishi, qochishi va goh bir amaldor qiyofasida, goh nihoyat o'z holida niqoblanib yurishi — siz yoki sizga o'xshash olijanob mashg'ulotlar bilan shug'ullanuvchilar qilgan jodugarlikning oqibatidan boshqa narsa emas."
+    },
+    {
+     "en": "“For my part I consider it my duty to warn you: if the nose mentioned by me is not back in its place this very day, I shall be forced to turn to the defence and protection of the law.",
+     "uz": "«Men o'z tomonimdan sizni ogohlantirishni burchim deb bilaman: agar men aytib o'tgan burun shu bugunoq o'z joyida bo'lmasa, qonunlarning himoyasi va homiyligiga murojaat qilishga majbur bo'laman."
+    },
+    {
+     "en": "“With complete respect for you, however, I have the honour to be your humble servant, Platon Kovalyov.”",
+     "uz": "«Shunga qaramay, sizga to'la hurmat bilan, kamtarin xizmatkoringiz bo'lish sharafiga muyassarman, Platon Kovalyov»."
+    },
+    {
+     "en": "“Dear Sir, Platon Kuzmich!",
+     "uz": "«Muhtaram Platon Kuzmich janoblari!"
+    },
+    {
+     "en": "“Your letter surprised me extremely. I confess to you frankly that I never expected it, and still less such unjust reproaches on your part. I warn you that I have never received in my house the official you mention, either in disguise or in his real shape. It is true that Filipp Ivanovich Potanchikov used to visit me. And although he did indeed seek my daughter's hand, being himself a man of good, sober conduct and great learning, I never gave him any hope.",
+     "uz": "«Xatingiz meni nihoyatda hayron qoldirdi. Ochig'ini aytsam, men buni sira kutmagandim, ayniqsa siz tomondan bunday nohaq ta'nalarni. Sizni ogohlantirib qo'yayki, siz aytgan amaldorni men hech qachon uyimda qabul qilmaganman, na niqobda, na asl qiyofasida. To'g'ri, Filipp Ivanovich Potanchikov menikiga kelib turardi. U o'zi yaxshi, hushyor xulqli va katta ilm egasi bo'lib, chindan ham qizimning qo'lini so'ragan bo'lsa ham, men unga hech qachon umid bermaganman."
+    },
+    {
+     "en": "“You also mention a nose. If by this you mean that I wanted to leave you with a long nose, that is, to give you a formal refusal, then I am surprised that you yourself speak of it, since I, as you know, was of quite the opposite opinion; and if you now ask for my daughter's hand in the lawful way, I am ready to satisfy you at once, for this has always been the object of my liveliest desire, in the hope of which I remain, always ready to be of service to you, Alexandra Podtochina.”",
+     "uz": "«Siz yana burun haqida ham yozibsiz. Agar bu bilan go'yo men sizni burningizni osiltirib qoldirmoqchi, ya'ni rasman rad javobini bermoqchi bo'lgan ekanman, demoqchi bo'lsangiz, bu haqda o'zingiz gapirayotganingizga hayronman, axir men, o'zingizga ma'lumki, butunlay teskari fikrda edim. Agar hoziroq qizimga qonuniy yo'l bilan sovchi qo'ysangiz, shu zahoti rozilik berishga tayyorman, chunki bu doim mening eng qizg'in istagim bo'lgan; shu umidda doim xizmatingizga tayyor qoluvchi Aleksandra Podtochina»."
+    },
+    {
+     "en": "“No,” said Kovalyov, having read the letter. “She certainly isn't guilty. It can't be! The letter is written in a way that a person guilty of a crime could never write.” The collegiate assessor was experienced in this, because he had been sent several times to conduct investigations back in the Caucasus region. “But how, by what stroke of fate, did this happen? Only the devil can make it out!” he said at last, letting his arms drop.",
+     "uz": "«Yo'q, — dedi Kovalyov xatni o'qib chiqib. — U aniq aybdor emas. Bo'lishi mumkin emas! Jinoyatda aybdor odam bunday xat yoza olmaydi». Kollej assessori bu ishni yaxshi bilardi, chunki Kavkaz viloyatida bir necha marta tergovga yuborilgan edi. «Bu qanday, qaysi taqdir bilan yuz berdi ekan? Buni faqat shayton ajrata oladi!» — dedi u nihoyat qo'llarini shalvirab tushirib."
+    },
+    {
+     "en": "Meanwhile rumours of this extraordinary event had spread all over the capital and, as usual, not without special additions. At that time everyone's minds were tuned precisely to the extraordinary: only recently the public had been occupied with experiments in the action of magnetism. Besides, the story of the dancing chairs in Konyushennaya Street was still fresh, and so it is no wonder that people soon began to say that the nose of Collegiate Assessor Kovalyov went for a walk along Nevsky Avenue at exactly three o'clock.",
+     "uz": "Bu orada g'ayrioddiy voqea haqidagi mish-mishlar butun poytaxtga tarqaldi va odatdagidek, alohida qo'shimchalarsiz emas. O'shanda hammaning xayoli aynan g'ayrioddiy narsalarga moyil edi: yaqindagina omma magnetizm ta'siri tajribalari bilan band bo'lgandi. Buning ustiga Konyushennaya ko'chasidagi raqsga tushuvchi stullar voqeasi ham hali yangi edi, shuning uchun tez orada kollej assessori Kovalyovning burni roppa-rosa soat uchda Nevskiy prospektida sayr qilar emish, deb gapira boshlaganlariga ajablanmasa ham bo'ladi."
+    },
+    {
+     "en": "A great many curious people gathered every day. Someone said that the nose was in Junker's shop, and near Junker's there was such a crowd and crush that even the police had to step in. One speculator of respectable appearance, with side-whiskers, who sold all kinds of dry pastries at the theatre entrance, made on purpose some fine, solid wooden benches, on which he invited the curious to stand for eighty kopecks per visitor.",
+     "uz": "Har kuni qiziquvchilar to'da-to'da yig'ilardi. Kimdir burun Yunkerning magazinida emish, dedi — Yunker oldida shunday olomon va tiqilinch bo'ldiki, hatto politsiya aralashishiga to'g'ri keldi. Teatr kiraverishida har xil quruq pirojniylar sotadigan, bakenbardli, ko'rinishi hurmatli bir chayqovchi shu maqsadda ataylab ajoyib, mustahkam yog'och skameykalar yasatdi va qiziquvchilarni ustiga chiqib turishga taklif qilib, har bir kishidan sakson tiyindan oldi."
+    },
+    {
+     "en": "One distinguished colonel left home early on purpose for this and with great difficulty made his way through the crowd; but, to his great indignation, instead of a nose he saw in the shop window an ordinary woollen jersey and a lithograph showing a girl adjusting her stocking, while a dandy with an open waistcoat and a small beard peeped at her from behind a tree: a picture that had been hanging in the same place for more than ten years. Walking away, he said with annoyance, “How can people be troubled with such stupid and improbable rumours?”",
+     "uz": "Xizmat ko'rsatgan bir polkovnik buning uchun uydan ataylab ertaroq chiqdi va olomon orasidan katta qiyinchilik bilan o'tdi; lekin magazin derazasida burun o'rniga oddiy jun fufayka va paypog'ini to'g'rilayotgan qiz hamda unga daraxt ortidan mo'ralayotgan, nimchasi ochiq, kichkina soqolli olifta tasvirlangan rasmni ko'rib, qattiq g'azablandi; bu rasm o'n yildan oshiq bir joyda osilib turardi. U nari ketib, alam bilan: «Shunaqa ahmoqona, haqiqatga to'g'ri kelmaydigan mish-mishlar bilan xalqni qanday qilib gangitish mumkin?» — dedi."
+    },
+    {
+     "en": "Then the rumour spread that Major Kovalyov's nose took its walks not on Nevsky Avenue but in the Tauride Gardens; that it had supposedly been there for a long time; and that when Khosrow Mirza was still living there, he had been greatly surprised at this strange play of nature. Some students of the Surgical Academy went there. One noble and respectable lady asked the keeper of the gardens in a special letter to show this rare phenomenon to her children and, if possible, with an explanation that would be instructive and edifying for the young.",
+     "uz": "Keyin yangi mish-mish tarqaldi: mayor Kovalyovning burni Nevskiy prospektida emas, Tavrida bog'ida sayr qilar emish; go'yo ko'pdan beri o'sha yerda ekan; hatto Xusrav Mirzo hali o'sha yerda yashagan paytda ham tabiatning bu g'alati o'yinidan juda hayron bo'lgan emish. Jarrohlik akademiyasining ba'zi talabalari o'sha yoqqa yo'l oldi. Bir aslzoda, hurmatli xonim bog' nazoratchisidan maxsus xat bilan bolalariga bu noyob hodisani ko'rsatishni va iloji bo'lsa, yoshlarga ibrat va saboq bo'ladigan tushuntirish ham berishni so'radi."
+    },
+    {
+     "en": "All these events greatly delighted all the men of fashion, the indispensable guests of evening receptions, who loved to make the ladies laugh and whose stock of stories had at that time run out completely. A small number of respectable and well-meaning people were extremely displeased. One gentleman said with indignation that he did not understand how absurd inventions could spread in the present enlightened age, and that he was surprised the government paid no attention to it. This gentleman evidently belonged to those who would like to involve the government in everything, even in their daily quarrels with their wives. After this... but here once again the whole event is hidden in fog, and of what happened later absolutely nothing is known.",
+     "uz": "Bu voqealardan xonimlarni kuldirishni yaxshi ko'radigan, kechki ziyofatlarning doimiy mehmonlari bo'lgan oqsuyak yigitlar juda xursand edi, chunki ularning gap zaxirasi o'sha paytda butunlay tugagan edi. Hurmatli va yaxshi niyatli odamlarning oz qismi esa nihoyatda norozi bo'ldi. Bir janob hozirgi ma'rifatli asrda bunday bema'ni uydirmalar qanday tarqalishi mumkinligini tushunmasligini, hukumat bunga e'tibor bermayotganiga hayronligini g'azab bilan aytardi. Bu janob, ko'rinib turibdiki, hukumatni hamma narsaga, hatto xotini bilan har kungi janjallariga ham aralashtirmoqchi bo'ladigan janoblar toifasidan edi. Shundan keyin... lekin shu yerda butun voqea yana tuman bilan qoplanadi va keyin nima bo'lgani mutlaqo noma'lum."
+    }
+   ],
+   "gloss": [
+    {
+     "t": "lodging a complaint",
+     "uz": "shikoyat berish (lodge a complaint)",
+     "ex": "Before lodging a complaint, he decided to write a letter."
+    },
+    {
+     "t": "disguise",
+     "uz": "niqob, qiyofa o'zgartirish",
+     "ex": "The nose walked about in disguise."
+    },
+    {
+     "t": "witchcraft",
+     "uz": "jodugarlik",
+     "ex": "He thought it was the result of witchcraft."
+    },
+    {
+     "t": "unjust",
+     "uz": "nohaq, adolatsiz",
+     "ex": "She did not expect such unjust reproaches."
+    },
+    {
+     "t": "refusal",
+     "uz": "rad javobi",
+     "ex": "She never wanted to give him a formal refusal."
+    },
+    {
+     "t": "rumours",
+     "uz": "mish-mishlar",
+     "ex": "Rumours of the event had spread all over the capital."
+    },
+    {
+     "t": "crush",
+     "uz": "tiqilinch, siqilish",
+     "ex": "There was such a crowd and crush that the police had to step in."
+    },
+    {
+     "t": "speculator",
+     "uz": "chayqovchi, olib-sotar",
+     "ex": "One speculator made wooden benches for the curious."
+    },
+    {
+     "t": "improbable",
+     "uz": "ehtimoldan uzoq",
+     "ex": "The colonel called the rumours stupid and improbable."
+    },
+    {
+     "t": "enlightened",
+     "uz": "ma'rifatli",
+     "ex": "How can such inventions spread in our enlightened age?"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "Why does Kovalyov write to Podtochina?",
+     "o": [
+      "To ask for money",
+      "To ask for her daughter's hand",
+      "To demand that she return his nose to its place",
+      "To invite her to a party"
+     ],
+     "a": 2,
+     "why_uz": "U Podtochinani jodugarlikda ayblab, burnini joyiga qaytarishni talab qiladi."
+    },
+    {
+     "q": "What does her answer make Kovalyov believe?",
+     "o": [
+      "That she is certainly not guilty",
+      "That she has the nose at home",
+      "That she is laughing at him",
+      "That she wants to go to court"
+     ],
+     "a": 0,
+     "why_uz": "Xat shunday samimiyki, u «aybdor odam bunday yoza olmaydi» degan xulosaga keladi."
+    },
+    {
+     "q": "What does the colonel see in the shop window?",
+     "o": [
+      "The nose in a uniform",
+      "A jersey and an old picture",
+      "A wooden bench",
+      "Nothing, because the window is closed"
+     ],
+     "a": 1,
+     "why_uz": "Burun o'rnida oddiy jun fufayka va o'n yildan beri osig'liq turgan rasm bor edi."
+    }
+   ],
+   "recap_uz": "Kovalyov Podtochinaga ayblov xati yozadi, u esa hech narsani tushunmay, qiziga uylansangiz roziman, deb javob beradi. Kovalyov uning aybsizligiga ishonadi. Shu orada shaharda burun sayr qilib yurgani haqida mish-mish tarqaladi, odamlar uni ko'rgani yig'iladi. Voqea yana tuman bilan qoplanadi.",
+   "note_uz": "Ruscha «оставить с носом» (burun bilan qoldirmoq) — aldab, quruq qo'l bilan qoldirmoq degani. Podtochina «burun»ni shu ma'noda tushunadi, hazil shunda. Ilgari Palageya deb atalgan Podtochinaning bu yerda Aleksandra bo'lib qolishi Gogolning o'z matnida shunday. Xusrav Mirzo — 1829-yilda Peterburgga kelgan Eron shahzodasi."
+  },
+  {
+   "part": 3,
+   "title": "The Seventh of April",
+   "title_uz": "Yettinchi aprel",
+   "paras": [
+    {
+     "en": "Perfect nonsense goes on in the world. Sometimes there is no plausibility in it at all: suddenly the very same nose which had driven about in the rank of a state councillor and made such a stir in the city found itself again, as if nothing had happened, in its own place, that is, precisely between the two cheeks of Major Kovalyov.",
+     "uz": "Dunyoda g'irt bema'niliklar bo'lib turadi. Ba'zan unda haqiqatga o'xshash hech narsa bo'lmaydi: statskiy sovetnik martabasida kezib yurgan va shaharda shuncha shov-shuv ko'targan o'sha burun birdan, go'yo hech narsa bo'lmagandek, yana o'z joyida, ya'ni aynan mayor Kovalyovning ikki yuzi orasida paydo bo'lib qoldi."
+    },
+    {
+     "en": "This happened on the seventh of April. Waking up and looking by chance into the mirror, he saw: the nose! He grabbed it with his hand: it really was the nose! “Aha!” said Kovalyov, and in his joy he almost broke into a barefoot dance all around the room, but Ivan came in and prevented him. He ordered water at once to wash with and, while washing, looked into the mirror once again: the nose! Drying himself with a towel, he again looked into the mirror: the nose!",
+     "uz": "Bu yettinchi aprelda yuz berdi. Uyg'onib, tasodifan ko'zguga qarasa: burun! Qo'li bilan ushlab ko'rdi: chindan ham burun! «Ehe!» — dedi Kovalyov va quvonganidan butun xona bo'ylab yalangoyoq raqsga tushib ketayozdi, lekin kirib kelgan Ivan xalaqit berdi. U darhol yuvinishga suv keltirishni buyurdi va yuvinayotib yana bir marta ko'zguga qaradi: burun! Sochiqqa artinayotib, yana ko'zguga qaradi: burun!"
+    },
+    {
+     "en": "“Have a look, Ivan, I think there's a pimple on my nose,” he said, and meanwhile he was thinking, “What a disaster if Ivan says, ‘Why no, sir, there's not only no pimple, there's no nose either!’”",
+     "uz": "«Qara-chi, Ivan, burnimda husnbuzarga o'xshash narsa borga o'xshaydi», — dedi u va shu orada o'yladi: «Ivan ‹Yo'q, janob, husnbuzar u yoqda tursin, burunning o'zi ham yo'q!› desa-ya, sho'rim quriydi!»"
+    },
+    {
+     "en": "But Ivan said, “It's nothing, sir, there's no pimple at all: the nose is clean!”",
+     "uz": "Lekin Ivan: «Hech narsa yo'q, janob, hech qanday husnbuzar yo'q: burun top-toza!» — dedi."
+    },
+    {
+     "en": "“Good, devil take it!” said the major to himself and snapped his fingers. At that moment the barber Ivan Yakovlevich peeped in at the door, but as timidly as a cat that has just been whipped for stealing lard.",
+     "uz": "«Yaxshi, shayton olsin!» — dedi mayor o'ziga o'zi va barmoqlarini qirsillatdi. Shu payt eshikdan sartarosh Ivan Yakovlevich mo'raladi, lekin yog' o'g'irlagani uchun endigina savalangan mushukdek hadiksirab."
+    },
+    {
+     "en": "“Tell me first: are your hands clean?” Kovalyov shouted to him while he was still far off.",
+     "uz": "«Avval ayt-chi: qo'llaring tozami?» — deb qichqirdi unga Kovalyov uzoqdanoq."
+    },
+    {
+     "en": "“They are.”",
+     "uz": "«Toza»."
+    },
+    {
+     "en": "“You're lying!”",
+     "uz": "«Yolg'on!»"
+    },
+    {
+     "en": "“By God, they're clean, sir.”",
+     "uz": "«Xudo haqi, toza, janob»."
+    },
+    {
+     "en": "“Well, mind now.”",
+     "uz": "«Xo'p, ehtiyot bo'l»."
+    },
+    {
+     "en": "Kovalyov sat down. Ivan Yakovlevich covered him with a napkin and in one instant, with the help of a brush, turned his whole beard and part of his cheek into the kind of cream that is served at merchants' name-day parties. “Well, look at that!” said Ivan Yakovlevich to himself, glancing at the nose, and then he bent his head to the other side and looked at it from the side. “There it is! Really, when you come to think of it,” he went on, and looked at the nose for a long time.",
+     "uz": "Kovalyov o'tirdi. Ivan Yakovlevich uning ustiga sochiq yopdi va cho'tka yordamida bir zumda butun iyagi va yuzining bir qismini savdogarlarning ism kuni ziyofatida dasturxonga tortiladigan kremga aylantirdi. «Voy, buni qara! — dedi o'ziga o'zi Ivan Yakovlevich burunga ko'z tashlab, keyin boshini boshqa tomonga egib, unga yon tomondan qaradi. — Ana xolos! Rosti, o'ylab qarasang», — deb davom etdi u va burunga uzoq tikilib turdi."
+    },
+    {
+     "en": "At last, lightly, with all the care one can imagine, he raised two fingers in order to catch it by the tip. Such was Ivan Yakovlevich's system. “Hey, hey, hey, watch out!” shouted Kovalyov.",
+     "uz": "Nihoyat, uchidan ushlamoqchi bo'lib, tasavvur qilsa bo'ladigan eng katta ehtiyotkorlik bilan sekingina ikki barmog'ini ko'tardi. Ivan Yakovlevichning usuli shunday edi. «Hoy, hoy, hoy, ehtiyot bo'l!» — deb qichqirdi Kovalyov."
+    },
+    {
+     "en": "Ivan Yakovlevich's arms dropped; he was taken aback and embarrassed as he had never been before. At last he began to tickle him carefully with the razor under the beard; and although it was quite awkward and difficult for him to shave without holding on to the smelling part of the body, still, somehow pressing his rough thumb against his cheek and lower gum, he finally overcame all obstacles and finished shaving him.",
+     "uz": "Ivan Yakovlevichning qo'llari shalvirab tushdi; u hech qachon bunchalik gangib, xijolat bo'lmagan edi. Nihoyat u ustarasi bilan iyak ostini ehtiyotkorlik bilan qitiqlay boshladi; tananing hid biladigan qismidan ushlab turmay soqol olish unga juda noqulay va qiyin bo'lsa ham, g'adir-budir bosh barmog'ini bir amallab uning yuzi va pastki milkiga tirab, oxiri hamma to'siqlarni yengdi va soqolini olib bo'ldi."
+    },
+    {
+     "en": "When everything was ready, Kovalyov hurried to dress at once, took a cab and drove straight to the confectioner's. As he came in, he shouted from afar, “Boy, a cup of chocolate!”, and that very minute went to the mirror: the nose was there! He turned round cheerfully and, screwing up his eyes a little, looked with a satirical air at two military men, one of whom had a nose no bigger than a waistcoat button.",
+     "uz": "Hammasi tayyor bo'lgach, Kovalyov shu zahoti shoshib kiyindi, izvosh oldi va to'g'ri qandolatxonaga jo'nadi. Kirar ekan, uzoqdanoq: «Bola, bir piyola shokolad!» — deb qichqirdi, o'zi esa shu daqiqada ko'zgu oldiga bordi: burun bor! U xursand bo'lib orqaga o'girildi va ko'zlarini sal qisib, istehzoli qiyofada ikki harbiyga qaradi; ulardan birining burni nimcha tugmasidan katta emasdi."
+    },
+    {
+     "en": "After that he set off for the office of the department where he was seeking the post of vice-governor or, in case of failure, that of administrator. Passing through the reception room, he glanced into the mirror: the nose was there! Then he drove to another collegiate assessor, or major, a great mocker, to whom he would often say in answer to various prickly remarks, “Oh, you, I know you, you're as sharp as a pin!” On the way he thought, “If even the major doesn't burst with laughter when he sees me, then it's a sure sign that everything there is sits in its place.”",
+     "uz": "Shundan keyin u vitse-gubernatorlik, omadi kelmasa, ish boshqaruvchilik o'rnini so'rab yurgan departament mahkamasiga yo'l oldi. Qabulxonadan o'tayotib, ko'zguga qaradi: burun bor! Keyin u boshqa bir kollej assessori, ya'ni mayor, katta masxarabozning oldiga jo'nadi; uning har xil nashtarli gaplariga ko'pincha: «Eh, sen-ey, bilaman seni, to'g'nag'ichdek sanchasan!» — deb javob berardi. Yo'lda o'yladi: «Meni ko'rib mayor ham kulgidan yorilib ketmasa, demak, hamma narsa o'z joyida turganining aniq belgisi bo'ladi»."
+    },
+    {
+     "en": "But the collegiate assessor said nothing. “Good, good, devil take it!” thought Kovalyov to himself. On the way he met Podtochina, the staff officer's wife, together with her daughter; he bowed to them and was greeted with joyful exclamations, which meant that all was well and there was nothing missing in him. He talked with them for a very long time and, taking out his snuffbox on purpose, spent a very long time stuffing his nose in front of them from both entrances, saying to himself, “There you are, you women, you hen folk! And I won't marry the daughter all the same. Just so, for love's sake, by all means!”",
+     "uz": "Lekin kollej assessori hech narsa demadi. «Yaxshi, yaxshi, shayton olsin!» — deb o'yladi Kovalyov ichida. Yo'lda shtab-ofitserning xotini Podtochinani qizi bilan uchratdi, ularga ta'zim qildi va quvonchli xitoblar bilan kutib olindi: demak, hammasi joyida, unda hech qanday kamchilik yo'q. U ular bilan juda uzoq gaplashdi, ataylab tamakidonini chiqarib, ularning oldida burnini ikkala teshigidan juda uzoq tamakiga to'ldirdi va ichida: «Mana sizlarga, xotinlar, tovuq xalqi! Qizingga baribir uylanmayman. Shunchaki, muhabbat uchun bo'lsa, marhamat!» — deb qo'ydi."
+    },
+    {
+     "en": "And from then on Major Kovalyov strolled about as if nothing had happened, on Nevsky Avenue, in the theatres and everywhere. And his nose too sat on his face as if nothing had happened, not even showing a sign that it had ever gone off anywhere. And after that Major Kovalyov was always seen in good humour, smiling, pursuing absolutely all the pretty ladies, and even stopping once in front of a little shop in Gostiny Dvor and buying the ribbon of some order, nobody knows for what reason, because he himself was not a knight of any order.",
+     "uz": "Shundan buyon mayor Kovalyov go'yo hech narsa bo'lmagandek Nevskiy prospektida ham, teatrlarda ham, hamma joyda sayr qilib yurdi. Burni ham go'yo hech narsa bo'lmagandek yuzida o'tirar, qayergadir ketib qolganini hatto sezdirmasdi ham. Shundan keyin mayor Kovalyovni doim xushchaqchaq, jilmaygan, barcha chiroyli xonimlarning orqasidan yurgan holda ko'rishardi; hatto bir marta Gostiniy Dvordagi do'koncha oldida to'xtab, allaqanday orden lentasini sotib olayotganini ham ko'rishgan, nima sababdan ekani noma'lum, chunki o'zi hech qanday orden sohibi emas edi."
+    },
+    {
+     "en": "Such was the story that happened in the northern capital of our vast state! Only now, on thinking it all over, do we see that there is much in it that is improbable. Not to mention that the supernatural separation of the nose and its appearance in various places in the shape of a state councillor are certainly strange, how is it that Kovalyov did not realise that one cannot advertise about a nose through a newspaper office? I don't mean here that I think it expensive to pay for an advertisement: that's nonsense, and I am not at all one of those greedy people. But it's improper, awkward, not nice!",
+     "uz": "Bizning bepoyon davlatimizning shimoliy poytaxtida mana shunday voqea bo'lib o'tdi! Hammasini o'ylab ko'rib, endigina unda haqiqatga to'g'ri kelmaydigan ko'p narsa borligini ko'ryapmiz. Burunning g'ayritabiiy ajralishi va turli joylarda statskiy sovetnik qiyofasida paydo bo'lishi haqiqatan g'alati ekanini aytmasak ham, Kovalyov qanday qilib gazeta idorasi orqali burun haqida e'lon berib bo'lmasligini tushunmadi? Men bu yerda e'longa pul to'lash menga qimmat tuyuladi, degan ma'noda gapirmayapman: bu bema'nilik, men ochko'z odamlardan emasman. Lekin bu uyat, noqulay, yaxshi emas!"
+    },
+    {
+     "en": "And then again, how did the nose come to be in a baked loaf, and how did Ivan Yakovlevich himself..? No, this I don't understand at all, I absolutely don't understand it! But what is stranger, what is more incomprehensible than anything, is how authors can choose such subjects. I confess, this is quite beyond understanding, this is really... no, no, I don't understand it at all. In the first place, there is absolutely no benefit to the fatherland; in the second place... but in the second place too there is no benefit. I simply don't know what this is...",
+     "uz": "Yana bir narsa: burun qanday qilib yopilgan nonning ichiga kirib qoldi va Ivan Yakovlevichning o'zi qanday qilib..? Yo'q, buni hech tushunmayman, mutlaqo tushunmayman! Lekin hammasidan g'alatirog'i, hammasidan tushunarsizrog'i shuki, mualliflar bunday mavzularni qanday tanlay oladi? Tan olaman, buni sira aqlga sig'dirib bo'lmaydi, bu haqiqatan... yo'q, yo'q, hech tushunmayman. Birinchidan, vatanga mutlaqo foydasi yo'q; ikkinchidan... ikkinchidan ham foydasi yo'q. Shunchaki, bu nimaligini bilmayman..."
+    },
+    {
+     "en": "And yet, for all that, although, of course, one may admit this, and that, and the other, and perhaps even... well, and where are there no absurdities? And yet, when you think it over, there really is something in all this. Whatever anyone may say, such events do happen in the world; rarely, but they do happen.",
+     "uz": "Shunga qaramay, albatta, unga ham, bunga ham, uchinchisiga ham yo'l qo'yish mumkin bo'lsa ham, balki hatto... xo'sh, bema'nilik qayerda bo'lmaydi deysiz?.. Baribir, o'ylab qarasang, rostdan ham bularning hammasida nimadir bor. Kim nima desa desin, bunday voqealar dunyoda bo'lib turadi, — kamdan kam, lekin bo'lib turadi."
+    }
+   ],
+   "gloss": [
+    {
+     "t": "nonsense",
+     "uz": "bema'nilik",
+     "ex": "Perfect nonsense goes on in the world."
+    },
+    {
+     "t": "plausibility",
+     "uz": "haqiqatga o'xshashlik",
+     "ex": "Sometimes there is no plausibility in it at all."
+    },
+    {
+     "t": "made such a stir",
+     "uz": "shov-shuv ko'tarmoq (make a stir)",
+     "ex": "The nose had made such a stir in the city."
+    },
+    {
+     "t": "as if nothing had happened",
+     "uz": "go'yo hech narsa bo'lmagandek",
+     "ex": "He strolled about as if nothing had happened."
+    },
+    {
+     "t": "taken aback",
+     "uz": "gangib qolgan",
+     "ex": "The barber was taken aback and embarrassed."
+    },
+    {
+     "t": "overcame",
+     "uz": "yengib o'tmoq (overcome)",
+     "ex": "He finally overcame all obstacles."
+    },
+    {
+     "t": "mocker",
+     "uz": "masxaraboz, mazax qiluvchi",
+     "ex": "His friend the major was a great mocker."
+    },
+    {
+     "t": "supernatural",
+     "uz": "g'ayritabiiy",
+     "ex": "The supernatural separation of the nose is strange."
+    },
+    {
+     "t": "awkward",
+     "uz": "noqulay",
+     "ex": "It is improper and awkward to advertise about a nose."
+    },
+    {
+     "t": "benefit",
+     "uz": "foyda",
+     "ex": "There is absolutely no benefit to the fatherland."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "How does the nose come back?",
+     "o": [
+      "The doctor sews it on",
+      "Podtochina returns it",
+      "It is simply in its place one morning, with no explanation",
+      "The barber brings it"
+     ],
+     "a": 2,
+     "why_uz": "Yettinchi aprelda burun hech qanday sababsiz yana joyida paydo bo'ladi."
+    },
+    {
+     "q": "Why does Kovalyov ask Ivan about a pimple?",
+     "o": [
+      "To make sure, without saying so, that the nose is there",
+      "To make Ivan laugh",
+      "To find a reason to call the doctor",
+      "To test whether Ivan can see well"
+     ],
+     "a": 0,
+     "why_uz": "U burun borligini to'g'ridan-to'g'ri so'rashga uyalib, ayyorona tekshiradi."
+    },
+    {
+     "q": "What does the narrator find strangest of all?",
+     "o": [
+      "That the police found the nose",
+      "That Kovalyov did not get married",
+      "That bread can be baked with a nose",
+      "That authors can choose such subjects"
+     ],
+     "a": 3,
+     "why_uz": "Hikoyachi mualliflar bunday mavzularni qanday tanlashiga hammasidan ko'p hayron bo'ladi."
+    }
+   ],
+   "recap_uz": "7-aprel kuni burun hech qanday izohsiz Kovalyovning yuziga qaytadi. Sartarosh uni endi burnidan ushlamay, qiynalib soqolini oladi. Kovalyov yana sayr qiladi, xonimlarning orqasidan yuradi, uylanmaydi, xullas, hech narsani o'rganmaydi. Oxirida hikoyachining o'zi ham bu voqeani tushunmasligini tan oladi.",
+   "note_uz": "Odatda hikoya oxirida sir ochiladi, Gogol esa ataylab hech narsani tushuntirmaydi va o'quvchi bermoqchi bo'lgan savollarni o'zi beradi. Kovalyov o'zgarmagani, hatto o'ziniki bo'lmagan orden lentasini sotib olgani — asosiy kinoya. Burun yo'qolgan va qaytgan sanalar orasidagi 12–13 kunni ba'zi tadqiqotchilar eski va yangi taqvim farqiga bog'laydi, ya'ni hammasi bir kechalik tush bo'lishi ham mumkin."
+  }
+ ]
+}
