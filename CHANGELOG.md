@@ -4,6 +4,12 @@
 
 December entries group changes by date. The earlier version numbers below are preserved from the original release log.
 
+## Next release · Weather for every district
+
+- The review scene now follows the weather of your own district: all 175 districts and the main cities of Uzbekistan, picked from a list or found by location. Only the district name is kept, never the exact point.
+- Until you choose a place the scene no longer assumes Tashkent.
+- Place coordinates: GeoNames (CC BY 4.0) and Wikipedia.
+
 ## 2026-12-24 · Every word has its own path
 
 - Review now guides each word through five steps: meaning, ear, spelling, sentence, recall. The next exercise comes from the first unproven step, and no single exercise type fills more than a third of a session.

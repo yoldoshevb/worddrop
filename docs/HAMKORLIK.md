@@ -1036,3 +1036,7 @@ Egasining talablari: hammasi 100% LaTeX bo'lsin, joy keng va tartibli bo'lsin, i
 - 1-bob bepul, `sort` = 21. Janr: «Roman», «Klassika», «Gotika» (JS o'zgarmadi).
 - Muqova: egasi yuborgan rasm, `fronted/lit-covers/hugo-the-hunchback-of-notre-dame.v1.jpg` / `.webp`, 600×923.
 - lit-sync faqat shu id bilan ishga tushiriladi (Muqaddas Kitob I–VII bazada yashirilgan, ularni sinxronlamang).
+## 2026-12-24 — Ob-havo tumangacha (tosh.v7.js, HALI CHIQARILMAGAN)
+- `VIL`/`REG`: 14 hudud, 175 tuman va viloyatga bo'ysunuvchi shaharlar (203 joy). Koordinatalar: GeoNames (CC BY 4.0), Vikipediya; bir necha tuman markazi taxminiy (Angor, Muzrabot, Oltinsoy, Qiziriq, Uzun, Termiz tumani, Sirdaryoning kichik tumanlari, Mingbuloq, Ko'kdala, Samarqand tumani, Yuqori Chirchiq, Zangiota, Bo'ston, Farg'ona tumani, Taxiatosh).
+- `T.reg` = `viloyat:nom`; eski qiymat (faqat viloyat) viloyat markaziga tushadi. Joy tanlanmagan bo'lsa ob-havo so'ralmaydi (ilgari jimgina Toshkent edi), hub'da «Tumanimni tanlash» chiqadi.
+- «Joylashuvimni aniqlash»: brauzer nuqtasidan eng yaqin markaz (`near`), nuqta saqlanmaydi va hech qayerga yuborilmaydi. Shu uchun `_headers` da `geolocation=(self "https://web.telegram.org")`.
