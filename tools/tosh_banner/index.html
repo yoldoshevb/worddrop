@@ -1,0 +1,26 @@
+<!doctype html><meta charset="utf8"><title>Tosh bannerlari</title><style>@font-face{font-family:Grandstander;src:url(../../fronted/tosh1/f.woff2);font-weight:100 900}body{margin:0;background:#888}canvas{display:block}</style><canvas id="c" width="1280" height="800"></canvas>
+<script src="../../fronted/tosh.art.v6.js"></script><script src="../../fronted/tosh.panels.v6.js"></script><script src="list.js"></script><script>
+/* Banner chizuvchi: list.js dagi har yozuv {id,l:joylashuv,a:[kadrlar],h:sarlavha qatorlari,...} → 1280×800 */
+const A=ToshArt, INK='#2A1230', PG='#FFFEFA', W=1280, H=800, c=document.getElementById('c'), g=c.getContext('2d');
+const poly=q=>{ g.beginPath(); q.forEach((p,i)=>i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1])); g.closePath(); };
+/* kadr: [spec, manzara, vaqt, masshtab, siljish x, y, t] — ko'pburchak ichida */
+function shot(q,p,b){ const X=q.map(z=>z[0]), Y=q.map(z=>z[1]), x0=Math.min(...X), y0=Math.min(...Y), w=Math.max(...X)-x0, h=Math.max(...Y)-y0, k=(p[3]||1)*Math.max(h/420,w/760)*1.35; g.save(); poly(q); g.clip(); g.translate(x0+(p[4]||0),y0+(p[5]||0)); g.scale(k,k); A.panel(g,w/k,h/k,p[0],{t:p[6]||2.45,bio:p[1]||'town',tod:p[2]||'day',words:b.w||[],s:b.pos||p[7]||700,name:'',three:0}); g.restore(); g.save(); poly(q); g.lineJoin='miter'; g.lineWidth=11; g.strokeStyle=INK; g.stroke(); g.restore(); }
+const F=(z,wt=850)=>{ g.font=`${wt} ${z}px Grandstander`; };
+const wd=(L,z)=>{ F(z); return Math.max(...L.map(l=>g.measureText(l).width)); };
+function lines(L,x,y,z,col,al='left'){ F(z); g.fillStyle=col; g.textAlign=al; g.textBaseline='alphabetic'; L.forEach((l,i)=>g.fillText(l,x,y+i*z*1.04)); }
+/* izoh qutisi: burchakka yopishgan, biroz qiyshiq */
+function cap(L,at,z,bg,fg){ const w=wd(L,z)+72, h=L.length*z*1.04+46, x=at.includes('r')?W-w:0, y=at.includes('t')?0:H-h, k=9; const q=at.includes('t')?[[x-9,-9],[x+w+9,-9],[x+w+(at.includes('r')?9:-k),h],[x+(at.includes('r')?k:-9),h-6]]:[[x+(at.includes('r')?k:-9),y+6],[x+w+(at.includes('r')?9:-k),y],[x+w+9,H+9],[x-9,H+9]]; g.fillStyle=bg||PG; poly(q); g.fill(); g.lineWidth=11; g.strokeStyle=INK; g.stroke(); lines(L,x+36+(at.includes('r')?4:0),y+z*.86+26,z,fg||INK); }
+/* gap pufagi */
+function bub(L,x,y,z,tx,ty){ z=Math.min(z,z*620/wd(L,z)); const w=wd(L,z)*.5+78, h=L.length*z*.52+58; const tail=(d,col)=>{ const a=Math.atan2(ty-y,tx-x), n=a+Math.PI/2, bx=x+Math.cos(a)*w*.55, by=y+Math.sin(a)*h*.55; g.beginPath(); g.moveTo(bx+Math.cos(n)*d,by+Math.sin(n)*d); g.quadraticCurveTo((bx+tx)/2+14,(by+ty)/2-10,tx,ty); g.quadraticCurveTo((bx+tx)/2-4,(by+ty)/2+6,bx-Math.cos(n)*d,by-Math.sin(n)*d); g.closePath(); g.fillStyle=col; g.fill(); if(col===INK){ g.lineWidth=20; g.lineJoin='round'; g.strokeStyle=INK; g.stroke(); } }; const el=(p,col)=>{ g.beginPath(); for(let i=0;i<=64;i++){ const a=i/64*Math.PI*2, e=.72, X=Math.sign(Math.cos(a))*Math.abs(Math.cos(a))**e, Y=Math.sign(Math.sin(a))*Math.abs(Math.sin(a))**e; g.lineTo(x+X*(w+p),y+Y*(h+p)); } g.closePath(); g.fillStyle=col; g.fill(); }; tail(26,INK); el(10,INK); tail(26,PG); el(0,PG); lines(L,x,y-(L.length-1)*z*.52+z*.33,z,INK,'center'); }
+const mark=(x,y,col,al='right')=>{ lines(['WordDrop'],x,y,30,col,al); };
+const LY={
+ kadr:b=>{ shot([[6,6],[W-6,6],[W-6,H-6],[6,H-6]],b.a[0],b); cap(b.h,b.at||'bl',b.z||78,b.bg,b.fg); },
+ qiya:b=>{ const r=b.r||.6; shot([[6,6],[W*r+58,6],[W*r-62,H-6],[6,H-6]],b.a[0],b); shot([[W*r+86,6],[W-6,6],[W-6,H-6],[W*r-34,H-6]],b.a[1],b); cap(b.h,b.at||'bl',b.z||74,b.bg,b.fg); },
+ uch:b=>{ const z=b.z||84, th=b.h.length*z*1.04+58, y=H-th; [[[6,6],[438,6],[402,y-6],[6,y-6]],[[466,6],[846,6],[882,y-6],[430,y-6]],[[874,6],[W-6,6],[W-6,y-6],[910,y-6]]].forEach((q,i)=>shot(q,b.a[i],b)); lines(b.h,30,y+z*.86+22,z,INK); mark(W-30,H-30,INK); },
+ muqova:b=>{ g.fillStyle=b.bg; g.fillRect(0,0,W,H); const z=Math.min(b.z||128,128*1160/wd(b.h,128)), top=66+b.h.length*z*1.14; lines(b.h,52,40+z*.84,z,b.fg||INK); shot([[-20,top+34],[W+20,top-22],[W+20,H+20],[-20,H+20]],b.a[0],b); },
+ gap:b=>{ const q=b.a[0], o=b.o||230; g.save(); g.beginPath(); g.rect(0,0,W,H); g.clip(); shot([[6-2*o,6],[W-6,6],[W-6,H-6],[6-2*o,H-6]],[q[0],q[1],q[2],(W-12)/(W-12+2*o)],b); g.lineWidth=11; g.strokeStyle=INK; g.strokeRect(6,6,W-12,H-12); g.restore(); const p=b.p||[900,215,640,470]; bub(b.h,p[0],p[1],b.z||70,p[2],p[3]); },
+ yol:b=>{ const n=b.a.length, z=b.z||84, th=z*1.04*b.h.length+56, y=H-th, w=(W-12-(n-1)*16)/n; b.a.forEach((p,i)=>{ const x=6+i*(w+16), up=i*22; shot([[x,150-up],[x+w,150-up-14],[x+w,y-10],[x,y-10]],p,b); lines([b.n[i]],x+4,150-up-24,44,INK); }); lines(b.h,30,y+z*.86+18,z,INK); mark(W-30,H-30,INK); }
+};
+async function draw(b){ await document.fonts.load('850 80px Grandstander'); await document.fonts.load('600 80px Grandstander'); g.setTransform(1,0,0,1,0,0); g.fillStyle=PG; g.fillRect(0,0,W,H); LY[b.l](b); if(!['uch','yol'].includes(b.l)&&!b.nm){ const l=(b.at||'bl').includes('l')&&b.l!=='gap'; g.save(); g.lineJoin='round'; g.lineWidth=9; F(30); g.textAlign='right'; g.strokeStyle=INK; g.strokeText('WordDrop',l?W-34:W-34,b.mt?58:H-34); mark(W-34,b.mt?58:H-34,PG); g.restore(); } }
+window.jpg=async i=>{ await draw(BN[i]); return c.toDataURL('image/jpeg',.87); };
+</script>

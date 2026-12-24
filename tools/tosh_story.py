@@ -1,6 +1,6 @@
 # WordDrop — «Tosh»: asosiy takrorlash o'yinining hikoyasi (original matn).
-# Hikoyachi inglizcha (Kokoro), o'zbekchasi komiks yozuvida. python3 tools/tosh_story.py → fronted/tosh1/story.v1.json
-# Kadr: (rasm, inglizcha, o'zbekcha[, ovoz]). Ovoz: n hikoyachi, s Samir, v Vera, i nazoratchi, k qorovul, c bola, h qahramon.
+# Hikoyachi inglizcha (Kokoro), o'zbekchasi komiks yozuvida. python3 tools/tosh_story.py → fronted/tosh1/story.v2.json
+# Kadr: (rasm, inglizcha, o'zbekcha[, ovoz]). Ovoz: n hikoyachi, s Samir, v Vera, i nazoratchi, a Arsen, r Remi, m Mila, l Leo, t Teo, o Nino, c bola, h qahramon.
 # at — balandlik (m). tw=1 — burilish. ch — tanlov: [matn, natija kaliti, oqibat kadri].
 ACTS = [("Shahar", "town", 0), ("Zaytunzor", "olive", 900), ("Cho'l", "desert", 2400), ("Dovon", "snow", 4300), ("Bulut ustida", "cloud", 6500), ("Narigi yonbag'ir", "down", 8400)]
 B = [
@@ -39,17 +39,17 @@ B = [
  dict(id="olive", at=900, t="Zaytunzor", p=[
   ("road:push:dog", "After the last house came the olive trees. They were older than the road, and they knew it.", "Oxirgi uydan keyin zaytun daraxtlari boshlandi. Ular yo'ldan ham keksa edi va buni bilardi."),
   ("face:dog:calm", "The dog needed a name. A dog cannot be called Dog forever.", "Itga ism kerak edi. It umrbod «It» deb atalmaydi."),
-  ("face:hero:up", "Perhaps, he said. And the dog came.", "«Balki», dedi u. It yugurib keldi. Shu ism bo'lib qoldi.")]),
+  ("face:hero:up", "Argos, he said. And the dog came, as if it had been waiting for years.", "«Argos», dedi u. It yugurib keldi, go'yo yillab shuni kutgandek.", "n", "r1")]),
  dict(id="rain", at=1120, t="Yomg'ir", p=[
   ("road:push:dog:rain", "It rained for three days. Rain does nothing to stone. It takes about ten thousand years.", "Uch kun yomg'ir yog'di. Yomg'ir toshga hech narsa qilolmaydi. Buning uchun o'n ming yilcha kerak."),
   ("obj:chalk", "But it washed the chalk away. Every word.", "Lekin bo'rni yuvib ketdi. Bitta ham so'z qolmadi."),
   ("face:hero:push", "So he said them aloud instead, one by one, all the way up.", "Shunda u so'zlarni birma-bir, ovoz chiqarib aytib chiqdi. Yo'l bo'yi.")]),
- dict(id="keeper", at=1330, t="Mayoq", p=[
-  ("two:karim:hero", "There was a lighthouse in the olive grove. The nearest sea was two hours away.", "Zaytunzor o'rtasida mayoq bor edi. Eng yaqin dengizgacha ikki soatlik yo'l."),
-  ("face:karim:up", "Ships? No, no. It is for people. People are much worse at finding their way.", "Kemalarmi? Yo'q, yo'q. Bu odamlar uchun. Ular yo'lni ancha yomonroq topadi.", "k"),
-  ("obj:lamp", "He gave them an old lamp. Point it at someone, he said, and wait.", "U eski chiroq berdi. Buni birovga qaratgin-u, kut, dedi.")], g="lamp"),
+ dict(id="keeper", at=1330, t="Nino", p=[
+  ("two:nino:hero", "There was a lighthouse in the olive grove. A boy was polishing the glass with his sleeve.", "Zaytunzor o'rtasida mayoq bor edi. Bir bola uning oynasini yengi bilan artardi.", "n", "r3"),
+  ("face:nino:up", "Ships? No, no. It is for people. People are much worse at finding their way.", "Kemalarmi? Yo'q, yo'q. Bu odamlar uchun. Ular yo'lni ancha yomonroq topadi.", "o", "r4"),
+  ("obj:lamp", "His name was Nino. He gave them an old lamp. Point it at someone, he said, and wait.", "Uning ismi Nino edi. U eski chiroq berdi. Buni birovga qaratgin-u, kut, dedi.", "n", "r5")], g="lamp"),
  dict(id="nightwriter", at=1700, t="Kim yozadi", tw=1, p=[
-  ("road:sit:dog:nig", "Perhaps the dog does not sleep much. So I know what he saw that night.", "Balki kam uxlaydi. Shuning uchun men o'sha kecha u nimani ko'rganini bilaman."),
+  ("road:sit:dog:nig", "Argos does not sleep much. So I know what he saw that night.", "Argos kam uxlaydi. Shuning uchun men o'sha kecha u nimani ko'rganini bilaman.", "n", "r2"),
   ("face:dog:up", "Someone stood up in the dark, took the chalk and began to write.", "Qorong'ida kimdir o'rnidan turdi, bo'rni oldi va yoza boshladi."),
   ("obj:hand", "Slowly. Carefully. With his eyes closed.", "Sekin. Ehtiyotkorlik bilan. Ko'zi yumuq holda."),
   ("face:hero:sleep", "It was him. It had always been him.", "Bu uning o'zi edi. Har doim uning o'zi bo'lgan.")]),
@@ -192,7 +192,7 @@ B = [
 # Kichik uchrashuvlar: katta voqealar orasida, takrorlanmasdan. pl — faqat shu joyda (bo'sh — hamma joyda)
 E = [
  ("", "road:push", "A snail overtook them. It did not look proud. That made it worse.", "Ularni shilliqqurt quvib o'tdi. Maqtanmadi ham. Shunisi alam qildi."),
- ("", "face:dog:up", "Perhaps found a stick. For ten minutes he also pushed something uphill.", "Balki tayoq topib oldi. O'n daqiqa u ham nimanidir tepaga sudradi."),
+ ("", "face:dog:up", "Argos found a stick. For ten minutes he also pushed something uphill.", "Argos tayoq topib oldi. O'n daqiqa u ham nimanidir tepaga sudradi.", "n", "r6"),
  ("", "obj:cup", "The tea was cold. He drank it with dignity.", "Choy sovib qolgan edi. U uni qadr-qimmatini saqlab ichdi."),
  ("", "face:hero:up", "He tried to whistle. Even the wind stopped to listen, and then regretted it.", "U hushtak chalmoqchi bo'ldi. Shamol ham quloq solib, keyin afsuslandi."),
  ("", "obj:pebble", "There was a pebble in his shoe. He pushed one stone and carried another.", "Poyabzaliga tosh kirib qolibdi. Bir toshni itarib, ikkinchisini olib yurgan ekan."),
@@ -204,7 +204,7 @@ E = [
  ("town", "road:push:dog", "A cat watched them from a window, as a judge watches a long trial.", "Derazadan mushuk ularga uzoq sud majlisini kuzatayotgan sudyadek qarab turdi."),
  ("town", "obj:boat", "Children had left a paper boat in the fountain. It was waiting for a wind.", "Bolalar favvorada qog'oz qayiqcha qoldirishibdi. U shamol kutardi."),
  ("olive", "road:push:dog:rain", "Under the oldest tree it was not raining. He thanked the tree. The tree was busy.", "Eng keksa daraxt ostida yomg'ir yo'q edi. U daraxtga rahmat aytdi. Daraxt band edi."),
- ("olive", "face:karim:calm", "The keeper of the lighthouse waved. It is possible he was cleaning a window.", "Mayoq qorovuli qo'l silkidi. Balki deraza artayotgandir."),
+ ("olive", "face:nino:calm", "Nino waved from the lighthouse. It is possible he was cleaning a window.", "Nino mayoqdan qo'l silkidi. Ehtimol, deraza artayotgandir.", "n", "r7"),
  ("olive", "obj:notebook", "He counted olives until he forgot the number. Then he had to laugh.", "U zaytunlarni sanab, oxiri sonini unutdi. Kulishdan boshqa iloji qolmadi."),
  ("olive", "face:dog:calm", "A goat looked at the dog. The dog looked at the goat. History was not made.", "Echki itga qaradi. It echkiga. Tarixiy voqea sodir bo'lmadi."),
  ("desert", "vista:desert", "He saw water in the distance. It was the sky, practising.", "U uzoqda suv ko'rdi. Bu osmon ekan, mashq qilayotgan."),
@@ -224,19 +224,21 @@ E = [
  ("down", "face:kid:up", "A boy asked me my name. Nobody asks a stone. I said nothing, but I was pleased.", "Bir bola mendan ismimni so'radi. Toshdan hech kim ism so'ramaydi. Indamadim, lekin xursand bo'ldim."),
  ("down", "face:vera:calm", "Vera corrected his pronunciation. He forgot the word again, to be corrected twice.", "Vera uning talaffuzini to'g'riladi. U yana to'g'rilasin deb, so'zni yana unutdi."),
 ]
-VO = dict(n=("bm_george", .92), s=("bm_fable", .95), v=("bf_emma", .92), i=("bm_lewis", .95), k=("bm_daniel", .88), c=("bf_lily", 1.02), h=("am_michael", .88))
+VO = dict(n=("bm_george", .92), s=("bm_fable", .95), v=("bf_emma", .92), i=("bm_lewis", .95), c=("bf_lily", 1.02),
+  # yo'ldagi odamlar: har biriga alohida ovoz (ovoz yoki aralashma, tezlik, balandlik)
+  a=("am_puck", 1.0), r=("am_michael*.62+am_echo*.38", .84), m=("af_heart", 1.08, 1.05), l=("am_liam", 1.0, 1.2), t=("am_eric", .96, 1.27), o=("af_sky", .98, 1.16), h=("am_michael", .88))
 if __name__ == "__main__":
     import json, sys, re
     bad = [x for b in B for x in b["p"] if re.search("[ıʻ‘]", x[2])] + [e for e in E if re.search("[ıʻ‘]", e[3])]
     if bad: print("harf xatosi:", bad)
     out = dict(v=1, acts=[dict(n=a, k=k, at=z) for a, k, z in ACTS], b=[], e=[]); n = 0; seen = []
     for b in B:
-        q = dict(id=b["id"], at=b["at"], t=b["t"], p=[[x[0], x[1], x[2], x[3] if len(x) > 3 else "n"] for x in b["p"]])
+        q = dict(id=b["id"], at=b["at"], t=b["t"], p=[[x[0], x[1], x[2], x[3] if len(x) > 3 else "n", *x[4:]] for x in b["p"]])
         for k in ("tw", "g"):
             if b.get(k): q[k] = b[k]
         if b.get("ch"): q["ch"] = dict(q=b["ch"][0], o=[dict(t=t, k=k, p=[c[0], c[1], c[2], "n"]) for t, k, c in b["ch"][1]])
         out["b"].append(q)
-    for i, (pl, s, en, uz) in enumerate(E): out["e"].append(dict(id="e%d" % i, pl=pl, p=[s, en, uz, "n"]))
-    json.dump(out, open("fronted/tosh1/story.v1.json", "w"), ensure_ascii=False, separators=(",", ":"))
+    for i, (pl, s, en, uz, *q) in enumerate(E): out["e"].append(dict(id="e%d" % i, pl=pl, p=[s, en, uz, *(q or ["n"])]))
+    json.dump(out, open("fronted/tosh1/story.v2.json", "w"), ensure_ascii=False, separators=(",", ":"))
     A = [b["at"] for b in B]; assert A == sorted(A) and len({b["id"] for b in B}) == len(B)
     print(len(B), "voqea,", sum(len(b["p"]) for b in B), "kadr,", len(E), "uchrashuv, burilish:", sum(b.get("tw", 0) for b in B)); print(sorted({x[0].split(":")[0] + ":" + x[0].split(":")[1] for b in B for x in b["p"] if ":" in x[0]} | {e[1].split(":")[0] + ":" + e[1].split(":")[1] for e in E}))

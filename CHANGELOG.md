@@ -4,6 +4,26 @@
 
 December entries group changes by date. The earlier version numbers below are preserved from the original release log.
 
+## 2026-12-24 · Every word has its own path
+
+- Review now guides each word through five steps: meaning, ear, spelling, sentence, recall. The next exercise comes from the first unproven step, and no single exercise type fills more than a third of a session.
+- New exercises: hear a word and pick its meaning, build a long word from its parts, type the missing word in a sentence, and compare two words you mixed up.
+- Wrong options are chosen by look, topic and past mix-ups instead of at random. A mistake leads to a matching remedy, and spelling mistakes show the exact letters that differ.
+- New words arrive without look-alikes in the same session. Words whose root you know come first.
+- The walker no longer pushes one way. A known word is a light walk, a hard word needs his full stretch, a mistake throws him against the stone and he then holds it with his back, and the last words go up by shoulder. The stone shrinks as words are remembered, and steeper routes look steeper.
+- Characters speak with mouth shapes taken from the sounds of each recording, brows move with the voice, and hands come from Noto Emoji (Apache 2.0), recoloured to fit: flat against the stone with a bent wrist, waving, pointing, offering, holding a cup. Small comic signs (stars, sweat, sparks) appear only when something causes them.
+- The mountain now shares your sky. In the real mode the sun, the moon and its phase, the season and the weather follow your region (MET Norway data), with snow, rain, fog, heat, wind, bare winter trees and spring blossom. New Year trees and lights appear from 15 December to 10 January. The usual story scenery stays one tap away in settings.
+- New trees, bushes, flowers, grass and snowflakes, all drawn by code. A caption teaches a weather word that fits what is outside.
+- Arsen the magpie and Argos the dog are redrawn. Argos now sits, scratches, bows, begs, lies down and howls.
+- Drop AI sends review reminders and group posts with 45 original comic banners, matched to the situation and rotated per chat. Reminders thin out after a week away and stop after 90 days.
+
+## 2026-12-23 · Tosh: people on the road
+
+- Six recurring characters now visit the walker, one a day at most: Arsen steals fading words, Viktor inspects strong ones, Mila sends letters that unfold with your words, the twins Leo and Teo argue over look-alikes, Nino ties hard words to silly images, and Remi walks at last week's pace.
+- Each has a distinct voice, a job that trains memory in a different way, and small stories that open with repeat visits.
+- The art is redrawn as clean cel-shaded cartoon animation: bold ink lines, flat colour with one hard shadow, large expressive eyes, moving mouths while characters speak, and full screen resolution.
+- The dog is now called Argos, and Nino replaces the lighthouse keeper.
+
 ## 2026-12-23 · Tosh, the review adventure
 
 - The main review section is now a comic-book idle adventure. A man pushes a stone up a mountain; every word you remember moves it. It replaces the review observatory.

@@ -983,3 +983,27 @@ Egasining talablari: hammasi 100% LaTeX bo'lsin, joy keng va tartibli bo'lsin, i
 - Syujet: 44 voqea (0–10 800 m), 32 kichik uchrashuv takrorlanmaydi; uchrashuvlar tugasa keyingi voqea yaqinlashadi. 10 800 m dan keyingi davomi hali yozilmagan.
 - Ovozlar `.gitignore` dagi `*.mp3` qoidasidan istisno. Yangi faylni sayt yangilanmasidan OLDIN so'ramang: Cloudflare o'rniga qaytgan HTML'ni bir yilga keshlaydi (v1 nomlari shu sabab tashlandi).
 - Yo'l: `#takror`. QA: `python3 scripts/qa/tosh.py ph|sm|ls|pc` (begona uslub to'qnashuvini ham tekshiradi: `.xs`, `.card` kabi nomlar ilovada band).
+
+## 2026-12-23 — «Tosh»: yo'ldagi odamlar (tosh.v5.js, tosh.art.v5.js, tosh.panels.v5.js, tosh1/people.v1.json)
+- Ismlar: it **Argos** (Balki emas), mayoqdagi bola **Nino** (Karim o'rniga). «Balki, Vergul, Nuqta» kabi so'z-ismlarni va kasb nomlarini egasi rad etgan, jonli odam ismlari ishlatiladi.
+- Mehmonlar: Arsen (unutilayotgan 3 so'zni o'g'irlaydi, 24 soat), Viktor (haftada 5 mustahkam so'z), Mila (8 qismli xat, har buklam bitta so'z), Leo va Teo (o'xshash so'zlar), Nino (qiyin so'zga o'xshatish, `it.mn`), Remi (so'nggi 7 kun oldingi 7 kunga qarshi). Kuniga ko'pi bilan bitta mehmon.
+- Holat: `T.pp[k]={n,at,s,l,w}`, `T.vc` hozirgi mehmon, `T.vd` oxirgi mehmon kuni. Hech bir so'z o'chmaydi. Muddati kelmagan so'zga faqat yozma sinovda (Arsen, Nino) baho qo'yiladi: `start('vis',…,{g})`.
+- Har 2 tashrifda bittadan kichik hikoya ochiladi (Hikoya sahifasi, «Yo'ldagi odamlar»).
+- Yasash: `python3 tools/tosh_people.py` → `tools/tosh_audio.py people` (`tosh1/p`). Bolalar ovozi balandligi ko'tarilgan, Remi ovozi qahramon ovozidan aralashtirilgan. Hikoya: `story.v2.json`, o'zgargan kadr ovozi 5-maydonda (`r1`…).
+- Rasm uslubi (v5, egasi namunalar bilan tasdiqlagan yo'nalish): toza multfilm. Qalin aniq kontur, tekis rang, bitta qirrali soya (`vol`, `cel`), katta oq ko'zlar, siluetli soch (`HR`), keng shim va krossovka. Foto-tekstura, don, yumshoq xiralik va tolali soch ISHLATILMAYDI (v4 shu sabab rad etilgan). Personajlar original, namunadagi qahramonlardan nusxa olinmaydi.
+- Bosh 3/4 burilgan (`face0`, keshi `face`), gavda `stand`, `man`, yaqin kadr `bust`; kayfiyat: calm, up, sad, push, sleep; `tk` 0–2 gapirayotgan og'iz (ovoz chalinayotganda). Tezlik uchun kesh: `spr`, `road` bo'laklari, `bg`. Rasm ekran zichligida, 3x gacha.
+
+## 2026-12-24 — So'z yo'li, Arsen va Argos, bannerlar (tosh.v6.js, tosh.art.v6.js, tosh.panels.v6.js)
+- Har so'zda `it.k=[ma'no,quloq,imlo,gap,yod]` (0–3), `it.cf` (adashtirilgan so'zlar, ko'pi 3), `it.er` (oxirgi xato bosqichi), `it.pd` (yo'l tugagan, mukofot bir marta). Jadval FSRS'da o'zgarmagan, bu faqat QAYSI mashqni tanlaydi: `step` → `task1` → `pick`.
+- Bir yo'lda bitta bosqich uchdan biridan oshmaydi (`start` ichida `pk`). Xato davosi `cure`, chalg'ituvchi javoblar `foes`, yangi so'z tanlash `fresh`.
+- So'z bo'laklari: `tosh1/mind.v1.json` (848 so'z), `python3 tools/tosh_mind.py lex.tsv tools/tosh_mind_no.txt`. Yolg'on bo'linish topilsa, `tosh_mind_no.txt` ga so'z qo'shiladi.
+- Argos holatlari: `o.pose` sit, scratch, beg, bow, lie, howl. Berilmasa har 6 soniyada almashadi. Kadr: `face:dog:bow` va h.k.
+- Bannerlar: `tools/tosh_banner/list.js` (matn, kadr, joylashuv) → `python3 tools/tosh_banner/render.py` → `fronted/tosh1/ban/<id>.v1.jpg`. Yangi banner qo'shilsa, `tg-bot/tosh.ts` dagi `N` soni ham oshadi. Rasm o'zgarsa, versiyani (`v1`) oshirish shart: Cloudflare bir yil saqlaydi.
+- Bot matni `tg-bot/tosh.ts` (sof funksiyalar): vaziyat due, streak, back, new, promo. Har chatning oxirgi 24 tanlovi `wd_tg_kv` da `tosh-ban:<chat>`. Rasm ketmasa, matn o'zi boradi.
+- Havola: `app.html?takror=1` Takrorlashni ochadi.
+- Chiqarish tartibi: avval sayt (bannerlar), u tayyor bo'lgach bot.
+- Surish holatlari (`POS`: lean, walk, strain, shoulder, hug, back; `mixP` silliq o'tkazadi). Sabab `tosh.v6.js` dagi `poz()` da: mustahkam so'z yoki 5+ ketma-ket → walk, qiyin so'z yoki yomg'ir/shamol → strain, xato → hug, so'ng to'g'ri javobgacha back, oxirgi 2 so'z → shoulder. Tosh hajmi `load2()` (qolgan so'zlar), nishablik yo'lga qarab. Kadrda: `road:push:back`.
+- Og'iz: `tosh1/lips.v1.json` (14 kadr/s, 0–7 shakl), `python3 tools/tosh_lips.py`. Yangi ovoz qo'shilsa, qayta yasaladi. Ijro: `mouth()` → `tk`.
+- Komiks belgilari `emo()`: bang, stars, vein, sweat, spark, puff, faqat sababi bor joyda.
+- Muhit (`T.env`: 'std' odatiy, aks holda haqiqiy; `T.reg` hudud): `envNow()` quyosh va oy o'rnini, fazasini (`astro`), faslni va MET Norway ob-havosini (`wxGet`, 40 daqiqa kesh, `localStorage wd_wx_<hudud>`) yig'ib, `A.env(e)` ga beradi. Ranglar `envPal`, ob-havo `weather`, o'simliklar `tree0/bush0/flow0/tuft0`, yangi yil `elka0`, `lights`. Hikoya kadrlari doim odatiy. Open-Meteo ishlatilmaydi: bepul rejimi tijoriy emas. MET Norway manbasi sozlamada ko'rsatiladi (shart).
+- Qo'llar Noto Emoji'dan (Google, Apache 2.0; `tosh1/NOTICE.txt` saqlanishi shart), rangi va konturi moslangan: `HND` push, wave, point, fist, offer, thumb. Qo'lda chizilgan variantlar uch marta rad etilgan, qaytarilmasin. `push` rasmidan faqat kaft olinadi (bilak bo'lagi kesiladi): qo'lda bitta tirsak va bitta kaft bo'g'imi bo'ladi, ikkinchi bukilish xato. Og'iz bitta markazdagi silliq egri chiziqlar.

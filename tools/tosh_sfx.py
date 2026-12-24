@@ -93,3 +93,7 @@ for i,(bs,c) in enumerate(CH):
     for j,k in enumerate([0,2,1,3,2,1,3,2]): add(mus,pl(N(c[k]),1.7)*(.5 if j%2 else .62)*R.uniform(.85,1.05),(i*4+j*.5+(.045 if j%2 else 0))*b+R.uniform(0,.012))
     for q,m in mel.get(i,[]): add(mus,pl(N(m),2.4,.7)*.55,(i*4+q)*b)
 w=np.zeros_like(mus); d=fftconvolve(np.tile(mus,2),ir)[len(mus):2*len(mus)]; mus=bp(np.tile(mus+.4*d,2),70,5200,1)[len(mus):]; loop("music",mus,"72k",.6); print("L",L)
+
+def caw(d,f0):
+    t=T(d); f=f0*(1+.12*np.sin(2*np.pi*34*t)); s=np.sign(np.sin(2*np.pi*np.cumsum(f)/SR))*.5+R.normal(size=len(t))*.5; return bp(s,1300,4200)*np.sin(np.pi*np.minimum(1,t/d))**.5
+out("bird",wet(np.concatenate([np.concatenate([caw(.07,900+60*i),np.zeros(int(.035*SR))]) for i in range(5)]),.12),"56k",.45)

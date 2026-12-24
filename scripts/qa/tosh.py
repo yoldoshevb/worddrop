@@ -10,7 +10,8 @@ async def main():
   async with async_playwright() as p:
     b=await p.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--autoplay-policy=no-user-gesture-required']); c=await b.new_context(viewport=dict(width=w,height=h),device_scale_factor=s,has_touch=w<900); pg=await c.new_page(); pg.set_default_timeout(5000)
     pg.on('pageerror',lambda e:(er.append(str(e)[:200]),print('ERR',str(e)[:300])))
-    await c.route('**/*supabase*/**',lambda r:r.abort()); await c.route('**/onboarding.html*',lambda r:r.fulfill(status=204,body=''))
+    WX='{"properties":{"timeseries":[{"time":"2020-01-01T00:00:00Z","data":{"instant":{"details":{"air_temperature":-4,"cloud_area_fraction":80,"wind_speed":3}},"next_1_hours":{"summary":{"symbol_code":"snow"},"details":{"precipitation_amount":0.6}}}}]}}'
+    await c.route('**/api.met.no/**',lambda r:r.fulfill(status=200,content_type='application/json',headers={'access-control-allow-origin':'*'},body=WX)); await c.route('**/*supabase*/**',lambda r:r.abort()); await c.route('**/onboarding.html*',lambda r:r.fulfill(status=204,body=''))
     await pg.add_init_script("localStorage.setItem('wd_onb_done_v3','1');if(!localStorage.wd_profile_v3)localStorage.setItem('wd_profile_v3',JSON.stringify({done:true,name:{firstName:'Test'},goal:{value:'exam'},level:{value:'b1'},daily:{value:15}}))")
     bad404=[]; pg.on('response',lambda r:bad404.append(r.url) if r.status>=400 and 'localhost' in r.url else None)
     async def sh(k,d=700):
@@ -40,16 +41,16 @@ async def main():
         wr=q%bad==0
         if e['m']=='meet': await pg.click('#nx')
         elif e['m']=='flip': await pg.click('#sh'); await pg.click('[data-n="3"]')
-        elif e['m'] in('let','hear'):
+        elif e['m'] in('let','hear','mor'):
           if wr:
             try: await pg.click('#dk')
             except Exception: await sh('STUCK'); print(await pg.evaluate("document.querySelector('.pan').outerHTML")); raise
           else:
-            T=await pg.evaluate("t=>/\\s/.test(t)?t.split(/\\s+/):[...t]",e['t'].strip())
+            T=await pg.evaluate("t=>WDTosh._.S.Q[WDTosh._.S.i].m==='mor'?WDTosh._.mor(WDTosh._.S.Q[WDTosh._.S.i].it).map(m=>m[0]):/\\s/.test(t)?t.split(/\\s+/):[...t]",e['t'].strip())
             for i,t in enumerate(T):
               await pg.evaluate("t=>[...document.querySelectorAll('.pl button:not(.u)')].find(b=>b.dataset.t.toLowerCase()===t.toLowerCase()).click()",t)
               if i==len(T)//2 and 'half' not in seen: seen.add('half'); await sh('half',250)
-        elif e['m']=='type': await pg.fill('.ty input','zzz' if wr else e['t']); await pg.click('.ty .go')
+        elif e['m'] in('type','gapt'): await pg.fill('.ty input',(e['t'][:-1]+'zz' if q%2 else 'zzz') if wr else e['t']); await pg.click('.ty .go')
         else: await pg.evaluate("([a,t,r])=>{const B=[...document.querySelectorAll('.op button')],g=B.find(b=>b.textContent===r||b.textContent===t);(a?B.find(b=>b!==g):g).click()}",[wr,e['t'],e['tr']])
         if wr and ('w_'+e['m']) not in seen: seen.add('w_'+e['m']); await sh('wrong_'+e['m'],500)
         elif 'right' not in seen: seen.add('right'); await sh('right',350)
@@ -71,6 +72,27 @@ async def main():
     for m0,b0,nm in [(4500,22,'snow'),(7000,31,'cloud'),(8700,38,'down')]:
       await pg.evaluate("([m,b])=>{Object.assign(__wdTosh,{m,b,g:5,inv:['dog','lamp','notebook','vera']});WDTosh._.hub()}",[m0,b0]); await sh('hub_'+nm,2600)
     await pg.evaluate("WDTosh._.beat(WDTosh._.D.b.find(b=>b.id==='summit'))"); await comic('summit'); await pg.evaluate("WDTosh._.lager()"); await sh('lager2')
+    # odamlar
+    async def talk():
+      if await pg.query_selector('#cN'): await comic()
+    await pg.evaluate("(()=>{const d=new Date();for(let i=0;i<14;i++){const x=new Date(d);x.setDate(d.getDate()-i);__wdSrsLog[srsDayKey(x)]={r:12,c:i<7?11:8,n:1,t:60}}})()")
+    for k in ['arsen','viktor','mila','nino','leoteo','remi']:
+      ok=await pg.evaluate("k=>{Object.assign(__wdTosh,{m:3000,b:16,g:2,ses:9,vd:0,vc:null,pp:{}});for(const z of WDTosh._.KP)WDTosh._.PQ(z).at=z===k?0:Date.now();WDTosh._.hub();return __wdTosh.vc&&__wdTosh.vc.k}",k); await sh('kim_'+k+'_hub',1500)
+      if ok!=k: print('KELMADI',k,ok); er.append(k); continue
+      await pg.click('#hV'); await sh('kim_'+k+'_i'); await comic(); await sh('kim_'+k+'_task'); await pg.click('#vG')
+      if k=='mila':
+        for i in range(3):
+          await sh('mila_xat') if i==1 else None
+          await pg.evaluate("i=>{const w=__wdSrs[__wdTosh.vc.w[i].toLowerCase()].t;[...document.querySelectorAll('.fo button')].find(b=>b.textContent===w).click()}",i); await pg.wait_for_timeout(1300)
+        await sh('mila_oxir'); await pg.click('#xN')
+      elif k=='nino':
+        await sh('nino_soz')
+        for i in range(3): await pg.fill('.ta','Eshakka minib ketayotgan qoshiq'); await pg.click('#lG'); await pg.wait_for_timeout(200)
+        await play(bad=99)
+      elif k=='leoteo': await sh('leoteo_savol'); await play(bad=5)
+      elif k!='remi': await play(bad=99 if k=='viktor' else 3)
+      await pg.wait_for_selector('#vN'); await sh('kim_'+k+'_done',1200); await pg.click('#vN'); await pg.wait_for_selector('#hG')
+    await pg.evaluate("(()=>{__wdTosh.pp.arsen.n=3;__wdTosh.pp.arsen.s=1;__wdTosh.pp.mila.n=2;for(const z of WDTosh._.KP)WDTosh._.PQ(z).n=WDTosh._.PQ(z).n||1})()"); await pg.click('#hS'); await sh('hikoya_odam'); await pg.click('[data-pk=arsen]'); await sh('arsen_sahifa'); await pg.click('.ts [data-s="0"]'); await sh('arsen_hikoya',1500); await pg.click('[data-b]'); await pg.click('[data-b]'); await pg.click('[data-pk=mila]'); await sh('mila_sahifa'); await pg.click('[data-l="0"]'); await sh('mila_qayta')
     await pg.evaluate("WDTosh._.hub()"); f=await pg.evaluate("new Promise(r=>{let n=0,a=performance.now();const f=()=>{n++;performance.now()-a>2500?r([Math.round(n/2.5),WDTosh._.q]):requestAnimationFrame(f)};f()})"); print('fps, sifat',f)
     print('404:',sorted(set(bad404))[:6]); await b.close()
   print('XATO',er); 
