@@ -1021,3 +1021,10 @@ Egasining talablari: hammasi 100% LaTeX bo'lsin, joy keng va tartibli bo'lsin, i
 - 1-bob bepul, `sort` = 20. Janr: «Hikoya», «Klassika», «Gotika» («Klassik nasr» javoni, JS o'zgarmadi).
 - Muqova: egasi yuborgan rasm, `fronted/lit-covers/poe-the-tell-tale-heart.v1.jpg` / `.webp`, 600×960.
 - lit-sync faqat shu id bilan ishga tushiriladi (Muqaddas Kitob I–VII bazada yashirilgan, ularni sinxronlamang).
+
+## 2026-12-24 — Yangi asar: Gaston Leroux, «The Phantom of the Opera» / «Opera sharpasi» (to'liq matn) (egasi: «Phantom ni qo'shing»)
+- `content/adabiyot/leroux-phantom-of-the-opera.json`: to'liq matn (`edition: full`), daraja B2–C1. Asosi 1911-yilgi inglizcha tarjima (Gutenberg #175, Standard Ebooks bilan so'zma-so'z solishtirilgan). U fransuzcha asl matnga (1910, Gutenberg #62215) nisbatan beshdan biriga yaqin qisqa edi: tushib qolgan ~19 ming so'z fransuzchadan WordDrop tarjimasida qo'shildi, bir nechta ma'no xatosi tuzatildi.
+- 29 bob (muqaddima, I–XXVII, epilog; 1911-yilgi nashr IV va V boblarni qo'shib yuborgan edi, ajratildi): 2631 xatboshi, ~102 ming so'z, har bobda 10 lug'at va 3 savol, xulosa va izoh. She'r va ariyalar qatorma-qator (`\n`).
+- 1-bob (muqaddima) bepul, `sort` = 20. Janr: «Roman», «Klassika», «Gotika» («Klassik nasr» javoni, JS o'zgarmadi).
+- Muqova: egasi yuborgan rasm, `fronted/lit-covers/leroux-phantom-of-the-opera.v1.jpg` / `.webp`, 600×923.
+- lit-sync faqat shu id bilan ishga tushiriladi (Muqaddas Kitob I–VII bazada yashirilgan, ularni sinxronlamang).
