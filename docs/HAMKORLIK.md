@@ -1071,3 +1071,10 @@ Egasining talablari: hammasi 100% LaTeX bo'lsin, joy keng va tartibli bo'lsin, i
 - 1-bob bepul, `sort` = 17. Janr: «Hikoya», «Klassika», «Ekzistensializm» (JS o'zgarmadi).
 - Muqova: egasi yuborgan rasm, `fronted/lit-covers/kafka-the-judgment.v1.jpg` / `.webp`, 600×900.
 - lit-sync faqat shu id bilan ishga tushiriladi (Muqaddas Kitob I–VII bazada yashirilgan, ularni sinxronlamang).
+## 2026-12-25 — Yangi asar: Karel Čapek, «R.U.R.» (to'liq matn) (egasi: «1. ni tanlaymiz»)
+- `content/adabiyot/capek-rur.json`: to'liq pyesa (`edition: full`), daraja B2–C1. Inglizchasi WordDrop'ning chexchadan o'z tarjimasi (Project Gutenberg #13083; u yerda qaysi bosma nashrdan olingani yozilmagan), o'zbekcha tarjima ham WordDrop'niki. So'zlovchilar ketma-ketligi chexcha matn bilan solishtirilgan, o'zbekchasi boshidan oxirigacha qayta o'qilgan: tushib qolgan gap yo'q.
+- Muqaddima va uch pardani WordDrop 17 bobga ajratdi, bob nomlari ham bizniki (`part` yo'q): 282 xatboshi, ~24,9 ming so'z, har bobda 10 lug'at va 3 savol, xulosa va izoh.
+- Pyesa ko'rinishi: `meta.verse_lines: true`, har bir gap o'z qatorida (`\n`), so'zlovchi nomi boshida, remarkalar qavsda.
+- 1-bob bepul, `sort` = 17. Janr: «Pyesalar», «Distopiya», «Ilmiy fantastika», «Klassika» (JS o'zgarmadi).
+- Muqova: egasi yuborgan rasm (asli 405×648), `fronted/lit-covers/capek-rur.v1.jpg` / `.webp`, 600×960.
+- lit-sync faqat shu id bilan ishga tushiriladi (Muqaddas Kitob I–VII bazada yashirilgan, ularni sinxronlamang).
