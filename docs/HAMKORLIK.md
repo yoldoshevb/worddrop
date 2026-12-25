@@ -1085,3 +1085,10 @@ Egasining talablari: hammasi 100% LaTeX bo'lsin, joy keng va tartibli bo'lsin, i
 - Mehmonlar: Rosa — `shop()`, so'z juftlari `C` (noto'g'ri variant inglizchada aytilmaydigan bo'lsin); Otto — `tune()`, `[to'g'ri|o'xshash|o'xshash]`, qayta tinglaganda `NZ` pasayadi; Emil — `aloud()`: nutqni tanish → yozib olib solishtirish → shunchaki aytish. Aytilgan so'zlar `T.em` da, uning toshida ko'rinadi.
 - Xarita: 44-voqeadan keyin `mapArt2`.
 - Izlar (`trackA`): perspektivada; tosh izi, uning ichida oyoq izi, yonida it panjasi. Bir marta chizilib, tayyor rasm qayta ishlatiladi.
+## 2026-12-25 — Yangi asar: Max Stirner, «The Ego and Its Own» / «Yagona va uning mulki» (to'liq matn) (egasi: «Ha qo'shing»)
+- `content/adabiyot/stirner-the-ego-and-its-own.json`: to'liq matn (`edition: full`), daraja C1. Inglizchasi WordDrop'ning nemischadan o'z tarjimasi («Der Einzige und sein Eigentum», Projekt Gutenberg-DE matni; shubhali joylar va muallifning 10 ta izohi birinchi nashr, Leypsig, Otto Wigand, 1845, bo'yicha Deutsches Textarchiv'da tekshirilgan), o'zbekcha tarjima ham WordDrop'niki. Bayington tarjimasi (1907, Gutenberg #34580) faqat ma'noni solishtirish uchun ishlatilgan. Hamma bob ikkinchi marta o'qib chiqilgan: tushib qolgan xatboshi yo'q.
+- 55 bob, `part` = kitobning o'z bo'limlari (`parts_are_sections`), uzun bo'limlarni WordDrop kichik boblarga ajratdi: 1555 xatboshi, ~139,8 ming so'z, har bobda lug'at va 3 savol, xulosa va izoh. Muallif izohlari matn ichida `[Stirner's note: …]` / `[Shtirner izohi: …]`.
+- She'riy parchalar `\n` bilan alohida qatorlarda (`meta.verse_lines: true`).
+- 1-bob bepul, `sort` = 54. Janr: «Falsafa», «Klassika», «Ekzistensializm» («Falsafa» javoni, JS o'zgarmadi). Din, xalqlar va yahudiylar haqidagi davrga xos keskin gaplar `warn_uz` da ogohlantirilgan.
+- Muqova: egasi yuborgan rasm (736×1103), `fronted/lit-covers/stirner-the-ego-and-its-own.v1.jpg` / `.webp`, 600×899. Undagi «A new translation for modern readers» yozuvi boshqa nashrniki, nashr izohida aytilgan.
+- lit-sync faqat shu id bilan ishga tushiriladi (Muqaddas Kitob I–VII bazada yashirilgan, ularni sinxronlamang).
