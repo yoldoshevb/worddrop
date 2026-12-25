@@ -1,0 +1,1204 @@
+{
+ "id": "kafka-the-judgment",
+ "title": "The Judgment",
+ "author": "Franz Kafka",
+ "year": 1913,
+ "orig_lang": "de",
+ "edition": "full",
+ "level": "B2–C1",
+ "genres": [
+  "Hikoya",
+  "Klassika",
+  "Ekzistensializm"
+ ],
+ "sort": 17,
+ "free_chapters": 1,
+ "published": true,
+ "cover": {
+  "bg": "#1E0C09",
+  "ink": "#F6EC24",
+  "accent": "#F15022",
+  "motif": "none",
+  "img": "/lit-covers/kafka-the-judgment.v1.webp"
+ },
+ "meta": {
+  "title_uz": "Hukm",
+  "orig_title": "Das Urteil",
+  "blurb_uz": "Bahorgi yakshanba tongida yosh savdogar Georg uzoqdagi do'stiga unashtirilgani haqida xat yozadi. Xatni jo'natishdan oldin bu haqda keksa otasiga aytgani uning qorong'i xonasiga kiradi. Oddiygina suhbat boshlanadi, lekin otaning birgina savoli hammasini ostin-ustun qilib yuboradi.",
+  "why_uz": "Kafka bir kechada yozib tugatgan va o'zi eng yaxshi ko'rgan hikoyalaridan biri, taxminan 20–25 daqiqada o'qiladi. Sokin boshlanib, dahshatli tugaydi. Oila, xat, savdo va janjalga oid so'zlar ko'p, gaplari uzun, lekin aniq. B2–C1 darajaga mos.",
+  "author_uz": "Frans Kafka (1883–1924) — Pragada tug'ilgan, nemis tilida yozgan yozuvchi. Kunduzi sug'urta idorasida ishlab, kechalari yozgan. «Hukm»ni 1912-yil 22-sentabrdan 23-sentabrga o'tar kechasi bir o'tirishda yozgan; ko'pchilik uni Kafkaning chinakam o'z ovozini topgan asari deb hisoblaydi.",
+  "edition_uz": "To'liq matn. Hikoya birinchi marta 1913-yilda chiqqan, Kafka 1924-yilda vafot etgan — asar jamoat mulki. Inglizcha matn — WordDrop'ning nemischa asl nusxadan (1916-yilgi alohida kitob nashri) qilgan yangi tarjimasi; o'zbekcha parallel tarjima ham WordDrop'niki. Asl hikoya boblarga bo'linmagan; o'qish qulay bo'lishi uchun WordDrop uni 8 bobga ajratdi, bob nomlari ham bizniki. Uzun xatboshilar bo'lingan, matn qisqartirilmagan.",
+  "source_uz": "Manba: «Das Urteil. Eine Geschichte», Kurt Wolff Verlag, Leypsig, 1916 (Project Gutenberg #21593).",
+  "warn_uz": "Hikoyada ota bilan o'g'ilning shafqatsiz janjali, bir necha qo'pol ibora va oxirida qahramonning o'z joniga qasd qilishi bor. Bu badiiy timsol, namuna yoki yechim emas. Agar bunday mavzular sizga shaxsan og'ir bo'lsa, ishongan odamingiz yoki mutaxassis bilan gaplashing.",
+  "characters": [
+   {
+    "name": "Georg Bendemann",
+    "uz": "Georg Bendeman — yosh savdogar, ishi gullagan, yaqinda unashtirilgan. Do'stiga ham, otasiga ham hammasini ochiq aytmaydi."
+   },
+   {
+    "name": "The Father",
+    "uz": "Ota — keksa, beva qolgan savdogar. Avval zaif chol bo'lib ko'rinadi, keyin birdan kuchga kiradi."
+   },
+   {
+    "name": "The Friend in Petersburg",
+    "uz": "Peterburgdagi do'st — Rossiyaga ketgan, ishi yurishmagan, yolg'iz odam. Hikoyada o'zi ko'rinmaydi va ismi aytilmaydi."
+   },
+   {
+    "name": "Frieda Brandenfeld",
+    "uz": "Frida Brandenfeld — Georgning qallig'i, badavlat oila qizi. Do'stdan sir tutilgani unga og'ir botadi."
+   },
+   {
+    "name": "The Mother",
+    "uz": "Ona — ikki yil oldin vafot etgan. Uning xotirasi ota-bola janjalida muhim o'rin tutadi."
+   }
+  ],
+  "themes": [
+   {
+    "t": "Fathers and sons",
+    "uz": "Ota va o'g'il — kim kimga g'amxo'rlik qilyapti va uydagi hokimiyat kimning qo'lida? Bir suhbat ichida javob butunlay o'zgaradi."
+   },
+   {
+    "t": "Guilt and judgment",
+    "uz": "Ayb va hukm — sud ham, dalil ham yo'q, lekin Georg otasining hukmini so'zsiz qabul qiladi."
+   },
+   {
+    "t": "What we hide",
+    "uz": "Yashirilgan gaplar — Georg do'stiga «ayab» yozmaydi, ota esa buni aldov deb ataydi."
+   },
+   {
+    "t": "Loneliness and connection",
+    "uz": "Yolg'izlik va aloqa — uzoqdagi do'st ham, uydagi ota ham, Georgning o'zi ham yolg'iz."
+   },
+   {
+    "t": "Dream logic",
+    "uz": "Tush mantig'i — kundalik voqea sezdirmasdan tushga o'xshab ketadi va endi hech narsa kutilgandek bo'lmaydi."
+   }
+  ]
+ },
+ "chapters": [
+  {
+   "part": null,
+   "title": "The Letter",
+   "title_uz": "Xat",
+   "paras": [
+    {
+     "en": "It was a Sunday morning at the loveliest time of spring. Georg Bendemann, a young merchant, was sitting in his private room on the first floor of one of the low, lightly built houses that ran along the river in a long row, differing from one another in little more than height and colour. He had just finished a letter to a friend of his youth who was now living abroad; he sealed it with playful slowness and then, his elbow propped on the desk, looked out of the window at the river, the bridge and the hills on the far bank with their pale green.",
+     "uz": "Bahorning eng go'zal pallasi, yakshanba kuni ertalab edi. Yosh savdogar Georg Bendeman daryo bo'ylab uzun qator bo'lib cho'zilgan, bir-biridan deyarli faqat balandligi va rangi bilan farq qiladigan pastak, yengil qurilgan uylardan birining ikkinchi qavatida, o'z xonasida o'tirardi. U hozirgina chet elda yashaydigan yoshlik do'stiga xat yozib tugatgan edi; konvertni xuddi o'ynayotgandek shoshilmay yelimladi, so'ng tirsagini yozuv stoliga tirab, derazadan daryoga, ko'prikka va narigi qirg'oqdagi och yashil tusga kirgan tepaliklarga qaradi."
+    },
+    {
+     "en": "He was thinking about how this friend, dissatisfied with the way he was getting on at home, had years ago positively fled to Russia. Now he ran a business in Petersburg, which had started off very well but for a long time had seemed to be stagnating, as the friend complained on his visits, which were becoming rarer and rarer. So there he was, wearing himself out to no purpose in a foreign land; the strange full beard did little to hide the face so well known since childhood, whose yellow skin seemed to point to some developing illness.",
+     "uz": "U shu do'sti haqida o'ylardi: vatanida ishi yurishmaganidan norozi bo'lib, bir necha yil oldin Rossiyaga chinakamiga qochib ketgan edi. Endi u Peterburgda savdo ishini yuritardi; bu ish avvaliga juda yaxshi boshlangan, lekin anchadan beri, do'stining tobora siyraklashib borayotgan kelishlarida nolishicha, bir joyda to'xtab qolgandek edi. Shunday qilib, u begona yurtda behuda o'zini qiynab yurardi; g'alati qalin soqoli bolalikdan tanish yuzini zo'rg'a yashirar, bu yuzning sarg'ish tusi esa boshlanayotgan qandaydir kasallikdan darak berayotgandek edi."
+    },
+    {
+     "en": "By his own account he had no real connection with the colony of his fellow countrymen there, but hardly any social contact with local families either, and so he was settling down to being a bachelor for good.",
+     "uz": "O'zining aytishicha, u yerdagi vatandoshlari jamoasi bilan durustroq aloqasi yo'q, mahalliy oilalar bilan ham deyarli bordi-keldi qilmas, shu tariqa umrbod bo'ydoq bo'lib qolishga hozirlanayotgan edi."
+    },
+    {
+     "en": "What was one to write to such a man, who had obviously taken a wrong road and got stuck, whom one could pity but not help? Should one perhaps advise him to come home again, to move his life back here, to take up all the old friendships once more (there was, after all, nothing to prevent it) and for the rest to rely on the help of his friends?",
+     "uz": "Ochiq-oydin noto'g'ri yo'lga kirib, tiqilib qolgan, achinish mumkin-u, lekin yordam berib bo'lmaydigan bunday odamga nima ham yozasan? Balki unga uyga qaytishni, hayotini yana shu yerga ko'chirishni, barcha eski do'stlik aloqalarini tiklashni (axir bunga hech qanday to'siq yo'q edi), qolganida esa do'stlarining yordamiga ishonishni maslahat berish kerakmidi?"
+    },
+    {
+     "en": "But that meant nothing less than telling him at the same time, and the more gently it was done the more it would hurt, that all his attempts so far had failed, that he should finally give them up, that he must come back and let everyone stare at him wide-eyed as a man who had returned for ever, that only his friends understood anything, and that he was an old child who simply had to do as he was told by those friends who had stayed at home and been successful.",
+     "uz": "Lekin bu ayni paytda unga shunday deyish bilan barobar edi, qanchalik ehtiyotlab aytilsa, shunchalik og'ir botardi: shu paytgacha qilgan barcha urinishlaring puchga chiqdi, ulardan nihoyat voz kech, qaytib kel va butunlay qaytgan odam sifatida hammaning senga ko'zini katta ochib qarashiga chida; faqat do'stlaring nimanidir tushunadi, sen esa qari bir bolasan va uyda qolib muvaffaqiyat qozongan do'stlaringning aytganini qilishing kerak, xolos."
+    },
+    {
+     "en": "And was it even certain that all the pain one would have to cause him would serve any purpose? Perhaps one would not manage to bring him home at all (he said himself that he no longer understood how things were in his native country), and then he would stay on in his foreign land in spite of everything, embittered by the advice and a little further estranged from his friends.",
+     "uz": "Buning ustiga, unga yetkaziladigan shuncha azobning biror foydasi bo'lishi aniqmidi? Ehtimol, uni uyga umuman qaytarib bo'lmasdi (axir o'zi ham vatanidagi ahvolni endi tushunmasligini aytardi), shunda u hamma narsaga qaramay o'z g'urbatida qolaverardi — maslahatlardan dili og'rigan, do'stlaridan yana bir qadam uzoqlashgan holda."
+    },
+    {
+     "en": "But if he really did follow the advice and were then crushed here, not on purpose, of course, but by the facts; if he could not find his way either with his friends or without them, if he suffered from shame and now truly had neither a home nor friends any more, was it not far better for him to stay abroad just as he was? Under such circumstances, could one really suppose that he would get ahead here?",
+     "uz": "Agar u rostdan ham maslahatga quloq solib kelsa-yu, bu yerda ezilib qolsa-chi — albatta, kimdir ataylab qilgani uchun emas, vaziyat tufayli; do'stlari bilan ham, ularsiz ham o'zini topa olmasa, uyatdan qiynalsa va endi chindan ham na vatani, na do'sti qolsa — unda qanday bo'lsa, shundayligicha begona yurtda qolgani uning uchun ancha yaxshi emasmidi? Shunday sharoitda uning bu yerda haqiqatan ham oyoqqa turib ketishiga ishonish mumkinmidi?"
+    }
+   ],
+   "gloss": [
+    {
+     "t": "merchant",
+     "uz": "savdogar, tijoratchi",
+     "ex": "Georg Bendemann was a young merchant."
+    },
+    {
+     "t": "first floor",
+     "uz": "(Britaniya inglizchasida) ikkinchi qavat",
+     "ex": "His private room was on the first floor."
+    },
+    {
+     "t": "propped",
+     "uz": "tiralgan, suyangan",
+     "ex": "He sat with his elbow propped on the desk."
+    },
+    {
+     "t": "positively",
+     "uz": "chinakamiga, rosmana",
+     "ex": "He had positively fled to Russia."
+    },
+    {
+     "t": "stagnating",
+     "uz": "bir joyda to'xtab qolmoq, rivojlanmaslik",
+     "ex": "The business had seemed to be stagnating for a long time."
+    },
+    {
+     "t": "to no purpose",
+     "uz": "behuda, foydasiz",
+     "ex": "He was wearing himself out to no purpose."
+    },
+    {
+     "t": "fellow countrymen",
+     "uz": "vatandoshlar",
+     "ex": "He had no connection with his fellow countrymen there."
+    },
+    {
+     "t": "bachelor",
+     "uz": "bo'ydoq",
+     "ex": "He was settling down to being a bachelor for good."
+    },
+    {
+     "t": "embittered",
+     "uz": "dili og'rigan, alamzada",
+     "ex": "He would stay there, embittered by the advice."
+    },
+    {
+     "t": "estranged",
+     "uz": "begonalashgan, uzoqlashgan",
+     "ex": "He would be further estranged from his friends."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "Why had Georg's friend gone to Russia?",
+     "o": [
+      "He had inherited a business there",
+      "He was unhappy with how he was getting on at home",
+      "He wanted to marry a Russian woman",
+      "A doctor had told him to travel"
+     ],
+     "a": 1,
+     "why_uz": "Matnda aytilishicha, u uyda ishi yurishmaganidan norozi bo'lib, Rossiyaga «qochib ketgan»."
+    },
+    {
+     "q": "How is the friend's business in Petersburg doing?",
+     "o": [
+      "It has doubled its staff",
+      "It has just been opened",
+      "It has been sold to a rival",
+      "It began well but no longer seems to grow"
+     ],
+     "a": 3,
+     "why_uz": "Ish avvaliga juda yaxshi boshlangan, keyin esa bir joyda to'xtab qolgandek edi («stagnating»)."
+    },
+    {
+     "q": "Why does Georg not simply advise him to come home?",
+     "o": [
+      "The advice would hurt him and might make things worse",
+      "The friend owes him a lot of money",
+      "Georg's father has forbidden it",
+      "Travel from Russia is not allowed"
+     ],
+     "a": 0,
+     "why_uz": "Georgning o'yicha, bunday maslahat do'stiga «hamma urinishing puchga chiqdi» degandek eshitiladi va uni yolg'izlatib qo'yishi mumkin."
+    }
+   ],
+   "recap_uz": "Bahorgi yakshanba tongi. Yosh savdogar Georg Bendeman Peterburgda yashaydigan yoshlik do'stiga xat yozib tugatadi va derazadan daryoga qarab o'yga toladi. Do'stining ishlari yurishmayapti, sog'lig'i ham yaxshi emasga o'xshaydi, u yolg'iz. Georg unga nima yozishni bilmaydi: qaytishni maslahat bersa, do'sti ranjiydi; qaytib kelsa, bu yerda ham baxtsiz bo'lishi mumkin.",
+   "note_uz": "Kafka bu hikoyani 1912-yil 22-sentabrdan 23-sentabrga o'tar kechasi, bir o'tirishda, taxminan sakkiz soatda yozgan. Kitobga «F. uchun» degan bag'ishlov qo'yilgan: bu Felitsa Bauer, keyinchalik Kafkaning qallig'i. E'tibor bering: do'sti haqida faqat Georgning fikrini eshitamiz. Uning bunchalik uzun g'amxo'rligi ortida nima bor — mehrmi yoki ustunlik hissimi?"
+  },
+  {
+   "part": null,
+   "title": "Three Years",
+   "title_uz": "Uch yil",
+   "paras": [
+    {
+     "en": "For these reasons, if one wanted to keep up the correspondence at all, one could not tell him any real news of the kind one would give without hesitation to even the most distant acquaintance. The friend had not been home for more than three years now, and explained this very lamely by the uncertainty of the political situation in Russia, which apparently did not permit even the briefest absence of a small businessman, while hundreds of thousands of Russians were calmly travelling about the world.",
+     "uz": "Shu sabablarga ko'ra, agar xat yozishib turishni umuman saqlab qolmoqchi bo'lsang, unga hatto eng uzoq tanishga ham tortinmay aytiladigan haqiqiy yangiliklarni yozib bo'lmasdi. Do'sti uch yildan oshibdiki vatanida bo'lmagan va buni Rossiyadagi siyosiy ahvolning beqarorligi bilan juda no'noq tushuntirardi: go'yo bu ahvol kichik bir savdogarning eng qisqa muddatga ketishiga ham yo'l qo'ymas ekan; vaholanki, yuz minglab ruslar bemalol dunyo kezib yurardi."
+    },
+    {
+     "en": "In the course of these three years, however, a great deal had changed, and for Georg in particular. Of the death of Georg's mother, which had occurred about two years before and since which Georg had been sharing a household with his old father, the friend had indeed been informed; and he had expressed his sympathy in a letter with a dryness that could only be explained by the fact that grief over such an event becomes quite unimaginable in a foreign country.",
+     "uz": "Lekin shu uch yil ichida, ayniqsa Georgning hayotida ko'p narsa o'zgardi. Taxminan ikki yil burun Georgning onasi vafot etgan, shundan beri Georg keksa otasi bilan bir ro'zg'orda yashardi; bundan do'sti xabar topgan va xat yozib, ta'ziya bildirgan edi. Bu ta'ziyaning quruqligini faqat shu bilan izohlash mumkin ediki, bunday voqeaning qayg'usini begona yurtda turib tasavvur qilib bo'lmay qoladi."
+    },
+    {
+     "en": "Since that time, however, Georg had tackled his business, like everything else, with greater determination. Perhaps while his mother was alive his father, by insisting that only his own view should count in the business, had kept him from any real activity of his own; perhaps since her death his father, although he still worked in the business, had become more reserved; perhaps, and this was even very probable, lucky accidents had played a far more important part.",
+     "uz": "Shundan beri esa Georg hamma narsa qatori savdo ishiga ham qat'iyroq kirishgan edi. Balki onasi tirikligida otasi ishda faqat o'z fikri o'tishini istab, Georgning chinakam mustaqil ishlashiga xalaqit bergandir; balki onasi o'lganidan keyin otasi, hali ham ishda qatnashsa-da, ancha o'zini chetga tortgandir; balki — buning ehtimoli hatto juda katta edi — baxtli tasodiflar ancha muhimroq rol o'ynagandir."
+    },
+    {
+     "en": "In any case, the business had developed quite unexpectedly in these two years; the staff had had to be doubled, the turnover had increased fivefold, and further progress was without doubt just ahead.",
+     "uz": "Nima bo'lganda ham, shu ikki yil ichida ish mutlaqo kutilmagan darajada rivojlandi: xodimlar sonini ikki barobar ko'paytirishga to'g'ri keldi, savdo aylanmasi besh barobar oshdi va oldinda, shubhasiz, yana yuksalish turardi."
+    },
+    {
+     "en": "The friend, though, had no idea of this change. Earlier, for the last time perhaps in that letter of condolence, he had tried to talk Georg into emigrating to Russia, and had gone on at length about the prospects that Petersburg offered precisely in Georg's line of business. The figures were tiny compared with the scale that Georg's business had now taken on. But Georg had felt no wish to write to his friend about his commercial successes, and if he had done so now, after the event, it would really have looked odd.",
+     "uz": "Do'sti esa bu o'zgarishdan mutlaqo bexabar edi. Ilgari, oxirgi marta, chamasi, o'sha ta'ziya xatida, u Georgni Rossiyaga ko'chib borishga ko'ndirmoqchi bo'lgan va Peterburgda aynan Georgning savdo sohasi uchun qanday imkoniyatlar borligini uzundan uzoq ta'riflagan edi. U keltirgan raqamlar Georgning hozirgi ishi ko'lami oldida arzimas edi. Lekin Georg o'zining savdodagi yutuqlarini do'stiga yozishni xohlamagan; endi, oradan vaqt o'tib yozsa, bu rostdan ham g'alati ko'rinardi."
+    },
+    {
+     "en": "So Georg confined himself to writing to his friend only ever about unimportant incidents, such as pile up in the memory without any order when one sits thinking on a quiet Sunday. All he wanted was to leave undisturbed the picture of the home town which the friend had no doubt formed during the long interval and with which he had come to terms.",
+     "uz": "Shu bois Georg do'stiga doim faqat ahamiyatsiz voqealar haqida, sokin yakshanba kuni o'yga tolganingda xotirada betartib to'planib qoladigan mayda-chuyda gaplar haqida yozish bilan cheklanardi. U faqat bir narsani istardi: do'sti shu uzoq vaqt ichida ona shahri haqida, shubhasiz, o'zicha chizib olgan va ko'nikib qolgan tasavvur buzilmasin."
+    },
+    {
+     "en": "And so it happened that three times, in letters fairly far apart, Georg announced to his friend the engagement of some indifferent person to some equally indifferent girl, until the friend, it must be said, quite contrary to Georg's intention, began to take an interest in this remarkable event.",
+     "uz": "Shunday qilib, Georg bir-biridan ancha uzoq vaqtda yozilgan uchta xatida do'stiga allaqanday ahamiyatsiz bir odamning xuddi shunday ahamiyatsiz bir qizga unashtirilganini uch marta xabar qildi; oxiri do'sti, to'g'ri, Georgning niyatiga butunlay zid ravishda, bu g'aroyib voqeaga qiziqa boshladi."
+    }
+   ],
+   "gloss": [
+    {
+     "t": "correspondence",
+     "uz": "xat yozishish, yozishma",
+     "ex": "Georg wanted to keep up the correspondence."
+    },
+    {
+     "t": "lamely",
+     "uz": "no'noq, ishonarsiz tarzda",
+     "ex": "He explained his absence very lamely."
+    },
+    {
+     "t": "household",
+     "uz": "ro'zg'or, xonadon",
+     "ex": "Georg was sharing a household with his old father."
+    },
+    {
+     "t": "determination",
+     "uz": "qat'iyat",
+     "ex": "He had tackled his business with greater determination."
+    },
+    {
+     "t": "reserved",
+     "uz": "o'zini tortgan, kamgap",
+     "ex": "His father had become more reserved."
+    },
+    {
+     "t": "turnover",
+     "uz": "savdo aylanmasi",
+     "ex": "The turnover had increased fivefold."
+    },
+    {
+     "t": "letter of condolence",
+     "uz": "ta'ziya xati",
+     "ex": "He had mentioned it in that letter of condolence."
+    },
+    {
+     "t": "prospects",
+     "uz": "istiqbol, imkoniyatlar",
+     "ex": "He described the prospects that Petersburg offered."
+    },
+    {
+     "t": "confined himself to",
+     "uz": "faqat ... bilan cheklandi",
+     "ex": "Georg confined himself to writing about unimportant incidents."
+    },
+    {
+     "t": "come to terms",
+     "uz": "ko'nikmoq, murosaga kelmoq",
+     "ex": "He had come to terms with this picture of the home town."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "What has happened to Georg's business in the last two years?",
+     "o": [
+      "It has lost most of its customers",
+      "His father has closed it",
+      "It has grown far more than expected",
+      "It has moved to Russia"
+     ],
+     "a": 2,
+     "why_uz": "Xodimlar ikki barobar, savdo aylanmasi besh barobar oshgan."
+    },
+    {
+     "q": "How did the friend react to the death of Georg's mother?",
+     "o": [
+      "He came home for the funeral",
+      "He sent a rather dry letter",
+      "He never replied",
+      "He invited Georg's father to Petersburg"
+     ],
+     "a": 1,
+     "why_uz": "U xat bilan ta'ziya bildirgan, lekin xati quruq edi."
+    },
+    {
+     "q": "What does Georg write about to his friend?",
+     "o": [
+      "Only unimportant matters",
+      "His success in business",
+      "His father's illness",
+      "Politics in Russia"
+     ],
+     "a": 0,
+     "why_uz": "U faqat ahamiyatsiz voqealarni yozadi va muhim yangiliklarni yashiradi."
+    }
+   ],
+   "recap_uz": "Do'sti uch yildan beri vatanida bo'lmagan. Shu orada Georgning onasi vafot etdi, u otasi bilan yashay boshladi va savdo ishi kutilmaganda gullab ketdi. Lekin Georg bularning hech birini do'stiga ochiq yozmaydi. U faqat mayda gaplar haqida yozadi, hatto begona bir odamning unashtirilganini uch marta xabar qiladi.",
+   "note_uz": "«Perhaps» («balki») so'zi bir gapda uch marta takrorlanadi: Georg muvaffaqiyatining sababini o'zi ham aniq aytolmaydi. Otasining ishdagi o'rni haqidagi bu gaplar bejiz emas — keyinroq ota xuddi shu masalaga qaytadi. Begona odamning unashtirilgani haqidagi uch xat ham kulgili belgi: Georg o'zining sirini o'zi bilmagan holda oshkor qilyapti."
+  },
+  {
+   "part": null,
+   "title": "The Good News",
+   "title_uz": "Xushxabar",
+   "paras": [
+    {
+     "en": "Yet Georg much preferred to write to him about such things than to admit that he himself had become engaged a month ago to a Miss Frieda Brandenfeld, a girl from a well-to-do family. He often talked to his fiancée about this friend and about the peculiar relationship by letter in which he stood to him. “So he won't be coming to our wedding at all,” she said, “and yet I have a right to get to know all your friends.”",
+     "uz": "Lekin Georg o'zining bir oy oldin badavlat oiladan bo'lgan Frida Brandenfeld degan qizga unashtirilganini tan olishdan ko'ra, unga shunaqa narsalar haqida yozishni ancha afzal ko'rardi. U qallig'i bilan bu do'sti haqida, ular orasidagi g'alati yozishma haqida tez-tez gaplashardi. «Demak, u to'yimizga umuman kelmas ekan-da, — derdi qiz, — axir hamma do'stlaring bilan tanishishga haqqim bor-ku»."
+    },
+    {
+     "en": "“I don't want to disturb him,” Georg answered. “Understand me rightly: he would probably come, at least I believe he would, but he would feel forced and wronged, would perhaps envy me, and would certainly be dissatisfied; and, unable ever to get rid of this dissatisfaction, he would travel back again alone. Alone: do you know what that means?”",
+     "uz": "«Uni bezovta qilgim kelmaydi, — deb javob berdi Georg. — Meni to'g'ri tushun: u kelardi, har holda, men shunday deb o'ylayman, lekin o'zini majburlangan, kamsitilgan his qilardi, balki menga hasad qilardi va, shubhasiz, norozi bo'lardi; bu norozilikdan hech qachon qutula olmay, yana yolg'iz qaytib ketardi. Yolg'iz — bu nima ekanini bilasanmi?»"
+    },
+    {
+     "en": "“Yes, but can't he hear of our marriage in some other way?” “That, admittedly, I cannot prevent, but with his way of life it is unlikely.” “If you have friends like that, Georg, you should never have got engaged at all.” “Yes, we are both to blame for that; but even now I wouldn't want it any other way.”",
+     "uz": "«Xo'p, lekin u turmush qurishimiz haqida boshqa yo'l bilan eshitib qolishi mumkin emasmi?» «To'g'ri, bunga to'sqinlik qila olmayman, lekin uning yashash tarzida bu ehtimoldan yiroq». «Shunaqa do'stlaring bor ekan, Georg, umuman unashtirilmasliging kerak edi». «Ha, bunda ikkalamiz aybdormiz; lekin hozir ham boshqacha bo'lishini istamasdim»."
+    },
+    {
+     "en": "And when, breathing quickly under his kisses, she still managed to say: “All the same, it does hurt me,” he really thought it harmless to write and tell his friend everything. “That is how I am, and that is how he must take me,” he said to himself. “I can't cut out of myself a person who might perhaps be better suited to a friendship with him than I am.”",
+     "uz": "Qiz uning bo'salari ostida tez-tez nafas olib, baribir: «Shunday bo'lsa ham, bu menga og'ir botadi», — deganida, Georg do'stiga hammasini yozib yuborishning hech zarari yo'q, deb chindan ishondi. «Men shundayman va u meni shundayligimcha qabul qilishi kerak, — dedi u o'ziga o'zi. — Men o'z ichimdan u bilan do'stlikka mendan ko'ra munosibroq bo'lgan boshqa bir odamni kesib chiqara olmayman-ku»."
+    },
+    {
+     "en": "And indeed, in the long letter that he wrote on this Sunday morning, he reported his engagement to his friend in the following words: “I have saved the best news for the end. I have become engaged to a Miss Frieda Brandenfeld, a girl from a well-to-do family that settled here only long after you left, so that you can hardly know them. There will be other opportunities to tell you more about my fiancée; for today let it be enough for you that I am truly happy, and that the only thing that has changed between you and me is that, instead of a quite ordinary friend, you will now have in me a happy friend.",
+     "uz": "Va haqiqatan ham, shu yakshanba tongida yozgan uzun xatida u do'stiga unashtirilganini quyidagi so'zlar bilan ma'lum qildi: «Eng yaxshi yangilikni oxiriga saqlab qo'ydim. Men Frida Brandenfeld degan qizga unashtirildim. U badavlat oiladan; bu oila bu yerga sen ketganingdan ancha keyin ko'chib kelgan, shuning uchun ularni tanimasang kerak. Qallig'im haqida batafsilroq yozishga hali fursat topiladi; bugun esa senga shu kifoya qilsin: men juda baxtliman va o'rtamizdagi munosabatda faqat bir narsa o'zgardi — endi sening oddiygina do'sting emas, baxtli do'sting bor."
+    },
+    {
+     "en": "“Besides, in my fiancée, who sends you her warm regards and will soon write to you herself, you are gaining a sincere friend, which is not quite without importance for a bachelor. I know that all sorts of things keep you from paying us a visit, but wouldn't my wedding be just the right occasion to throw all the obstacles overboard for once? But however that may be, act without any consideration for us and only as you yourself think best.”",
+     "uz": "«Bundan tashqari, qallig'im — u senga samimiy salom yo'llayapti va yaqinda o'zi ham xat yozadi — senga sidqidil do'st bo'ladi, bu esa bo'ydoq odam uchun ahamiyatsiz narsa emas. Bilaman, biznikiga mehmonga kelishingga turli narsalar xalaqit beradi, lekin mening to'yim barcha to'siqlarni bir marta chetga uloqtirib tashlash uchun ayni bahona emasmi? Lekin nima bo'lganda ham, bizning andishamizni qilma, faqat o'zingga ma'qul bo'lganicha ish tut»."
+    },
+    {
+     "en": "With this letter in his hand, Georg had sat for a long time at his desk, his face turned to the window. An acquaintance who had greeted him from the street in passing he had barely answered, with an absent smile.",
+     "uz": "Georg shu xatni qo'lida ushlab, yuzini derazaga burgancha yozuv stoli yonida uzoq o'tirib qoldi. O'tib ketayotib ko'chadan salom bergan bir tanishiga ham parishon jilmayib, zo'rg'a javob qaytardi."
+    }
+   ],
+   "gloss": [
+    {
+     "t": "well-to-do",
+     "uz": "badavlat, o'ziga to'q",
+     "ex": "She was a girl from a well-to-do family."
+    },
+    {
+     "t": "fiancée",
+     "uz": "qalliq (qiz)",
+     "ex": "He often talked to his fiancée about this friend."
+    },
+    {
+     "t": "peculiar",
+     "uz": "g'alati, o'ziga xos",
+     "ex": "There was a peculiar relationship by letter between them."
+    },
+    {
+     "t": "wronged",
+     "uz": "nohaqlik ko'rgan, kamsitilgan",
+     "ex": "He would feel forced and wronged."
+    },
+    {
+     "t": "envy",
+     "uz": "havas qilmoq, ichi qoralik qilmoq",
+     "ex": "He would perhaps envy me."
+    },
+    {
+     "t": "admittedly",
+     "uz": "to'g'ri, tan olish kerakki",
+     "ex": "That, admittedly, I cannot prevent."
+    },
+    {
+     "t": "harmless",
+     "uz": "zararsiz",
+     "ex": "He thought it harmless to write everything."
+    },
+    {
+     "t": "sincere",
+     "uz": "samimiy, sidqidil",
+     "ex": "You are gaining a sincere friend."
+    },
+    {
+     "t": "obstacles",
+     "uz": "to'siqlar",
+     "ex": "Throw all the obstacles overboard for once."
+    },
+    {
+     "t": "absent smile",
+     "uz": "parishon tabassum",
+     "ex": "He answered with an absent smile."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "What has Georg been hiding from his friend?",
+     "o": [
+      "That he is ill",
+      "That his mother has died",
+      "That he has sold the business",
+      "That he is engaged"
+     ],
+     "a": 3,
+     "why_uz": "Georg bir oy oldin unashtirilgan, lekin buni do'stiga yozmagan edi."
+    },
+    {
+     "q": "What does Frieda feel about the friend not being told?",
+     "o": [
+      "It hurts her",
+      "It amuses her",
+      "She has not noticed it",
+      "She thinks it is wise"
+     ],
+     "a": 0,
+     "why_uz": "Frida: «Shunday bo'lsa ham, bu menga og'ir botadi», — deydi."
+    },
+    {
+     "q": "What does Georg finally say in his letter?",
+     "o": [
+      "That he will move to Petersburg",
+      "That he is engaged and happy",
+      "That his friend must not come",
+      "That the wedding is off"
+     ],
+     "a": 1,
+     "why_uz": "U unashtirilganini, baxtli ekanini yozadi va do'stini to'yga chaqiradi."
+    }
+   ],
+   "recap_uz": "Georg bir oy oldin badavlat oilaning qizi Frida Brandenfeldga unashtirilgan, lekin do'stiga buni aytmagan. Frida bundan ranjiydi. Georg do'stining hasad qilishidan, o'zini yolg'iz his qilishidan qo'rqadi, ammo oxiri hammasini yozishga qaror qiladi. Yakshanba tongidagi xatda u baxtli ekanini ma'lum qilib, do'stini to'yga taklif etadi.",
+   "note_uz": "Kafka kundaligida ismlar haqida o'zi yozgan: «Georg» bilan «Franz» harflari soni bir xil, «Bendemann»dagi «Bende» ham «Kafka»ga o'xshash qurilgan; «Frieda Brandenfeld»ning bosh harflari esa Felitsa Bauernikidek — F. B. Do'stining yolg'izligiga ham e'tibor bering: u haqda gapirarkan, Georg «alone» so'zini alohida ta'kidlaydi."
+  },
+  {
+   "part": null,
+   "title": "The Dark Room",
+   "title_uz": "Qorong'i xona",
+   "paras": [
+    {
+     "en": "At last he put the letter in his pocket and went from his room straight across a little passage into his father's room, where he had not been for months. There was normally no need for it either, for he was in constant contact with his father at the business; they had their midday meal at the same time in an eating house, and in the evening, it is true, each saw to himself as he pleased, but then they would usually sit for a little while, each with his newspaper, in their shared living room, unless Georg, as most often happened, was out with friends or, these days, visiting his fiancée.",
+     "uz": "Nihoyat u xatni cho'ntagiga solib, xonasidan chiqdi va kichik yo'lakni kesib o'tib, otasining xonasiga kirdi; bu yerga bir necha oydan beri qadam bosmagan edi. Odatda bunga hojat ham yo'q edi, chunki u otasi bilan doim ishda ko'rishib turardi; tushlikni bir vaqtda bir oshxonada qilishardi; kechqurun esa har kim o'zicha ovqatlanardi-yu, keyin ko'pincha umumiy mehmonxonada har biri o'z gazetasini o'qib, yana biroz birga o'tirishardi — agar Georg, odatda ko'proq shunday bo'lardi, do'stlari bilan ketmagan yoki, endilikda, qallig'inikiga bormagan bo'lsa."
+    },
+    {
+     "en": "Georg was astonished at how dark his father's room was even on this sunny morning. So that was the shadow cast by the high wall that rose beyond the narrow courtyard. His father was sitting by the window in a corner decorated with various mementoes of Georg's late mother, reading the newspaper, which he held up sideways before his eyes to make up for some weakness of sight. On the table stood the remains of breakfast, of which not much seemed to have been eaten.",
+     "uz": "Georg shunday quyoshli tongda ham otasining xonasi buncha qorong'i ekaniga hayron qoldi. Demak, tor hovlining narigi tomonida qad ko'targan baland devor shunchalik soya tashlar ekan-da. Otasi deraza yonida, marhuma onadan qolgan turli esdaliklar bilan bezatilgan burchakda o'tirib, gazeta o'qirdi; ko'zi biroz xiraroq bo'lgani uchun gazetani yonboshlatib tutib olgan edi. Stolda nonushta qoldiqlari turar, undan ko'p yeyilmaganga o'xshardi."
+    },
+    {
+     "en": "“Ah, Georg!” said his father, and came to meet him at once. His heavy dressing gown fell open as he walked, its ends fluttering around him. “My father is still a giant,” Georg said to himself.",
+     "uz": "«E, Georg!» — dedi otasi va darhol unga peshvoz chiqdi. Yurganida og'ir xalati ochilib ketdi, etaklari atrofida hilpirardi. «Otam hali ham pahlavon», — dedi Georg o'ziga o'zi."
+    },
+    {
+     "en": "“It's unbearably dark in here,” he said then.",
+     "uz": "«Bu yer chidab bo'lmas darajada qorong'i-ku», — dedi u keyin."
+    },
+    {
+     "en": "“Yes, dark it certainly is,” answered his father.",
+     "uz": "«Ha, qorong'ilikka qorong'i», — deb javob berdi otasi."
+    },
+    {
+     "en": "“You've shut the window too?”",
+     "uz": "«Derazani ham yopib qo'yibsizmi?»"
+    },
+    {
+     "en": "“I prefer it like that.”",
+     "uz": "«Menga shunisi yoqadi»."
+    },
+    {
+     "en": "“It's quite warm outside, you know,” said Georg, as if adding to what he had said before, and sat down.",
+     "uz": "«Tashqari juda iliq-ku», — dedi Georg avvalgi gapiga qo'shimcha qilgandek va o'tirdi."
+    },
+    {
+     "en": "His father cleared away the breakfast things and put them on a chest.",
+     "uz": "Otasi nonushta idishlarini yig'ishtirib, sandiq ustiga qo'ydi."
+    },
+    {
+     "en": "“I really only wanted to tell you,” Georg went on, following the old man's movements quite lost in thought, “that I have now sent word of my engagement to Petersburg after all.” He drew the letter a little way out of his pocket and let it drop back again.",
+     "uz": "«Men sizga faqat bir narsani aytmoqchi edim, — deb davom etdi Georg keksa odamning harakatlarini xayolga cho'mib kuzatarkan, — baribir Peterburgga unashtirilganimni yozdim». U xatni cho'ntagidan sal chiqarib, yana qaytarib solib qo'ydi."
+    },
+    {
+     "en": "“To Petersburg?” asked his father.",
+     "uz": "«Peterburgga?» — so'radi otasi."
+    },
+    {
+     "en": "“To my friend, of course,” said Georg, and sought his father's eyes. “At the business he's quite different,” he thought. “How broadly he sits here, with his arms crossed over his chest.”",
+     "uz": "«Do'stimga-da», — dedi Georg va otasining ko'ziga qarashga urindi. «Ishda u butunlay boshqacha-ku, — deb o'yladi u. — Bu yerda esa qo'llarini ko'kragida chalishtirib, yastanib o'tirishini qarang»."
+    },
+    {
+     "en": "“Yes. To your friend,” said his father with emphasis.",
+     "uz": "«Ha. Do'stingga», — dedi otasi ta'kidlab."
+    },
+    {
+     "en": "“You know, Father, that at first I wanted to keep my engagement from him. Out of consideration, for no other reason. You know yourself that he is a difficult person. I said to myself: he may well hear of my engagement from someone else, though with his lonely way of life that's hardly likely, and I can't prevent it; but from me he simply isn't to hear of it.”",
+     "uz": "«Bilasiz-ku, ota, avvaliga unashtirilganimni undan yashirmoqchi edim. Uni ayaganimdan, boshqa hech qanday sababi yo'q. O'zingiz bilasiz, u og'ir odam. O'zimcha o'yladimki, u bu haqda boshqalardan eshitishi mumkin, garchi uning yolg'iz hayotida bunga ishonish qiyin bo'lsa ham — bunga to'sqinlik qila olmayman; lekin mening o'zimdan eshitmasin»."
+    },
+    {
+     "en": "“And now you've changed your mind again?” asked his father, and laid the big newspaper on the window sill, and on the newspaper his spectacles, which he covered with his hand.",
+     "uz": "«Endi esa yana fikringdan qaytdingmi?» — so'radi otasi va katta gazetani deraza tokchasiga, gazeta ustiga esa ko'zoynagini qo'yib, uni qo'li bilan berkitdi."
+    },
+    {
+     "en": "“Yes, now I've thought it over again. If he is a good friend of mine, I said to myself, then my happy engagement is a happiness for him too. And so I no longer hesitated to let him know of it. But before I posted the letter, I wanted to tell you.”",
+     "uz": "«Ha, endi yana o'ylab ko'rdim. Agar u mening yaxshi do'stim bo'lsa, dedim o'zimga, unda mening baxtli unashtirilishim u uchun ham baxt. Shuning uchun unga xabar berishga ortiq ikkilanmadim. Lekin xatni pochta qutisiga tashlashdan oldin sizga aytmoqchi bo'ldim»."
+    }
+   ],
+   "gloss": [
+    {
+     "t": "passage",
+     "uz": "yo'lak, dahliz",
+     "ex": "He went across a little passage into his father's room."
+    },
+    {
+     "t": "eating house",
+     "uz": "oshxona, ovqatlanish joyi",
+     "ex": "They had their midday meal in an eating house."
+    },
+    {
+     "t": "mementoes",
+     "uz": "esdaliklar",
+     "ex": "The corner was decorated with mementoes of his mother."
+    },
+    {
+     "t": "late mother",
+     "uz": "marhuma ona",
+     "ex": "These things had belonged to Georg's late mother."
+    },
+    {
+     "t": "dressing gown",
+     "uz": "uy xalati",
+     "ex": "His heavy dressing gown fell open as he walked."
+    },
+    {
+     "t": "unbearably",
+     "uz": "chidab bo'lmas darajada",
+     "ex": "It's unbearably dark in here."
+    },
+    {
+     "t": "with emphasis",
+     "uz": "ta'kidlab",
+     "ex": "His father said the words with emphasis."
+    },
+    {
+     "t": "Out of consideration",
+     "uz": "andisha qilib, ayab",
+     "ex": "Out of consideration, he kept it from him."
+    },
+    {
+     "t": "window sill",
+     "uz": "deraza tokchasi",
+     "ex": "He laid the newspaper on the window sill."
+    },
+    {
+     "t": "hesitated",
+     "uz": "ikkilandi",
+     "ex": "He no longer hesitated to let him know."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "What surprises Georg when he enters the room?",
+     "o": [
+      "How cold it is",
+      "How dark it is",
+      "How many guests are there",
+      "How clean everything is"
+     ],
+     "a": 1,
+     "why_uz": "Quyoshli tong bo'lishiga qaramay, baland devor soyasi tufayli xona qorong'i edi."
+    },
+    {
+     "q": "How does the father seem to Georg as he walks towards him?",
+     "o": [
+      "Weak and small",
+      "Drunk",
+      "Still like a giant",
+      "Completely changed by illness"
+     ],
+     "a": 2,
+     "why_uz": "Georg ichida: «Otam hali ham pahlavon», — deydi."
+    },
+    {
+     "q": "What does Georg want to do before posting the letter?",
+     "o": [
+      "Tell his father about it",
+      "Show it to Frieda",
+      "Copy it out again",
+      "Ask his father for money"
+     ],
+     "a": 0,
+     "why_uz": "U otasiga xabar berib, keyin xatni jo'natmoqchi."
+    }
+   ],
+   "recap_uz": "Georg xatni olib, bir necha oydan beri kirmagan otasining xonasiga kiradi. Xona qorong'i, deraza yopiq, burchakda onadan qolgan esdaliklar turibdi. Otasi keksa bo'lsa-da, unga hali ham pahlavondek ko'rinadi. Georg Peterburgdagi do'stiga unashtirilgani haqida yozganini aytadi. Otasi esa «do'stingga» degan so'zni g'alati ta'kidlab takrorlaydi.",
+   "note_uz": "Yorug' xonadan qorong'i xonaga o'tish hikoyaning burilish nuqtasi. Shu paytgacha hammasi Georgning tinch o'ylari edi, endi esa ota gapira boshlaydi. Nemis tilida Georg otasini «sen»lab gapiradi, bu nemis oilasida oddiy hol. O'zbekcha tarjimada odatimizga ko'ra «siz» deb berildi."
+  },
+  {
+   "part": null,
+   "title": "A Friend in Petersburg",
+   "title_uz": "Peterburgdagi do'st",
+   "paras": [
+    {
+     "en": "“Georg,” said his father, stretching his toothless mouth wide, “listen to me! You have come to me about this matter in order to talk it over with me. That does you credit, no doubt. But it is nothing, it is worse than nothing, if you don't now tell me the whole truth. I don't want to stir up things that don't belong here. Since the death of our dear mother certain ugly things have happened. Perhaps the time will come for them too, and perhaps it will come sooner than we think.",
+     "uz": "«Georg, — dedi otasi tishsiz og'zini keng cho'zib, — quloq sol! Sen shu masalada men bilan maslahatlashgani oldimga kelding. Bu, shubhasiz, senga hurmat keltiradi. Lekin hozir menga butun haqiqatni aytmasang, bu hech narsa emas, hech narsadan ham battar. Bu yerga aloqasi yo'q gaplarni qo'zg'amoqchi emasman. Aziz onamiz o'lganidan beri ba'zi xunuk ishlar bo'ldi. Balki ularning ham vaqti kelar, balki biz o'ylagandan ertaroq kelar."
+    },
+    {
+     "en": "“In the business a good deal escapes me; perhaps it isn't being hidden from me (I won't go so far now as to suppose that it is being hidden from me); I'm no longer strong enough, my memory is failing, I no longer have an eye for all those many things. That is, first, the course of nature, and secondly the death of our dear little mother has struck me down much more than you.",
+     "uz": "«Ishda ko'p narsa nazarimdan chetda qolyapti; balki uni mendan yashirishmayotgandir — hozir yashirishyapti, deb da'vo qilmoqchi ham emasman, — endi kuchim yetmaydi, xotiram susayyapti, shuncha ko'p narsani ko'zdan qochirmay turolmayman. Bu, birinchidan, tabiatning yo'li, ikkinchidan esa, onajonimizning o'limi sendan ko'ra meni ancha qattiq ezib qo'ydi."
+    },
+    {
+     "en": "“But since we are just on this matter, on this letter, I beg you, Georg, don't deceive me. It's a trifle, it isn't worth the breath, so don't deceive me. Do you really have this friend in Petersburg?”",
+     "uz": "«Lekin gap aynan shu ish, shu xat ustida ketayotgan ekan, o'tinaman, Georg, meni aldama. Bu arzimas narsa, og'iz ochishga ham arzimaydi, shuning uchun meni aldama. Peterburgda rostdan ham shunday do'sting bormi?»"
+    },
+    {
+     "en": "Georg stood up in embarrassment. “Let's leave my friends out of it. A thousand friends wouldn't replace my father for me. Do you know what I think? You don't take enough care of yourself. But age demands its rights. I can't do without you in the business, you know that very well; but if the business should threaten your health, I would close it for ever tomorrow. This won't do. We must bring in a different way of life for you. And from the ground up.",
+     "uz": "Georg xijolat bo'lib o'rnidan turdi. «Do'stlarimni qo'ya turaylik. Mingta do'st ham menga otamning o'rnini bosolmaydi. Bilasizmi, men nima deb o'ylayman? Siz o'zingizni yetarlicha ayamayapsiz. Keksalik esa o'z haqini talab qiladi. Ishda sizsiz hech iloj yo'q, buni juda yaxshi bilasiz, lekin agar ish sog'lig'ingizga xavf soladigan bo'lsa, uni ertagayoq butunlay yopib qo'yaman. Bunday yurmaydi. Siz uchun boshqacha turmush tartibi joriy qilishimiz kerak. Boshdan-oyoq boshqacha."
+    },
+    {
+     "en": "“You sit here in the dark, and in the living room you would have lovely light. You pick at your breakfast instead of building up your strength properly. You sit with the window closed, and the air would do you so much good. No, Father! I'll fetch the doctor, and we'll follow his orders. We'll change rooms; you'll move into the front room, and I'll move in here. It won't be any change for you, everything will be carried across with you.",
+     "uz": "«Bu yerda qorong'ida o'tiribsiz, mehmonxonada esa yorug'lik naqadar yaxshi. Yaxshilab quvvat olish o'rniga nonushtani shunchaki cho'qib qo'yasiz. Derazani yopib o'tirasiz, toza havo esa sizga juda foyda qilardi. Yo'q, otajon! Men doktorni chaqirib kelaman, biz uning aytganlarini qilamiz. Xonalarni almashtiramiz: siz oldingi xonaga ko'chasiz, men bu yerga. Siz uchun hech narsa o'zgarmaydi, hamma narsangizni birga olib o'tamiz."
+    },
+    {
+     "en": "“But there's time for all that; now lie down in bed for a little, you absolutely need rest. Come, I'll help you undress; you'll see, I can do it. Or if you'd like to go to the front room straight away, you can lie down in my bed for the time being. That would be very sensible, in fact.”",
+     "uz": "«Lekin bularning hammasiga ulguramiz, hozir esa o'ringa biroz yoting, sizga albatta dam kerak. Keling, yechinishingizga yordam beraman, ko'rasiz, buni eplayman. Yoki hoziroq oldingi xonaga o'tasizmi, unda hozircha mening o'rnimga yotib turasiz. Aytgancha, bu juda oqilona ish bo'lardi»."
+    },
+    {
+     "en": "Georg stood close beside his father, who had let his head with its shaggy white hair sink onto his chest.",
+     "uz": "Georg otasining shundoq yonida turardi; otasi hurpaygan oq sochli boshini ko'kragiga solintirgan edi."
+    },
+    {
+     "en": "“Georg,” said his father softly, without moving.",
+     "uz": "«Georg», — dedi otasi qimirlamay, sekin."
+    },
+    {
+     "en": "Georg knelt down at once beside his father; in his father's tired face he saw the pupils, enormously large, staring at him from the corners of the eyes.",
+     "uz": "Georg darhol otasining yoniga tiz cho'kdi va otasining horg'in yuzida haddan tashqari kattalashgan qorachiqlar ko'z burchaklaridan o'ziga tikilib turganini ko'rdi."
+    },
+    {
+     "en": "“You have no friend in Petersburg. You've always been a joker, and you haven't held back even with me. How could you have a friend there, of all places! I can't believe that at all.”",
+     "uz": "«Peterburgda hech qanday do'sting yo'q. Sen doim hazilkash bo'lgansan, meni ham ayab o'tirmagansan. Kelib-kelib o'sha yerda sening do'sting nima qilsin! Bunga hech ishona olmayman»."
+    },
+    {
+     "en": "“Just think back once more, Father,” said Georg, lifting his father from the armchair and, as he now stood there really quite weak, taking off his dressing gown. “It will soon be three years ago that my friend was here on a visit to us. I still remember that you didn't particularly like him. At least twice I denied to you that he was there, although he was sitting in my room at that very moment. I could understand your dislike of him quite well; my friend has his peculiarities.",
+     "uz": "«Yana bir eslab ko'ring, ota, — dedi Georg otasini kreslodan turg'izib va endi chindan ham ancha holsiz turgan otasining xalatini yechib, — do'stim biznikiga mehmon bo'lib kelganiga yaqinda uch yil to'ladi. Uni uncha yoqtirmaganingiz hali ham esimda. Kamida ikki marta u xuddi o'sha payt xonamda o'tirgan bo'lsa ham, sizga uni yo'q deb aytganman. Uni yoqtirmasligingizni juda yaxshi tushunardim, do'stimning o'ziga yarasha g'alati tomonlari bor."
+    },
+    {
+     "en": "“But then, after all, you got on quite well with him in conversation. I was so proud at the time that you listened to him, nodded and asked questions. If you think back, you must remember. He was telling unbelievable stories about the Russian Revolution. How, for example, on a business trip to Kiev, in the middle of a riot, he had seen a priest on a balcony who cut a broad cross of blood into the palm of his hand, raised that hand and called out to the crowd. You've retold that story yourself now and then.”",
+     "uz": "«Lekin keyin u bilan baribir juda yaxshi suhbatlashgansiz. Siz unga quloq solganingiz, bosh irg'aganingiz, savol berganingizdan men o'shanda qanchalik faxrlangan edim. O'ylab ko'rsangiz, albatta eslaysiz. U o'shanda rus inqilobi haqida aql bovar qilmas voqealarni aytib bergan edi. Masalan, xizmat safari bilan Kiyevga borganida, to'polon paytida balkonda bir ruhoniyni ko'rgan ekan: u kaftiga keng qonli xoch o'yib, o'sha qo'lini ko'tarib, olomonga xitob qilgan. Bu voqeani o'zingiz ham goh-goh aytib yurgansiz-ku»."
+    }
+   ],
+   "gloss": [
+    {
+     "t": "does you credit",
+     "uz": "senga hurmat keltiradi, tahsinga loyiq",
+     "ex": "That does you credit, no doubt."
+    },
+    {
+     "t": "stir up",
+     "uz": "qo'zg'amoq",
+     "ex": "I don't want to stir up things that don't belong here."
+    },
+    {
+     "t": "deceive",
+     "uz": "aldamoq",
+     "ex": "I beg you, Georg, don't deceive me."
+    },
+    {
+     "t": "trifle",
+     "uz": "arzimas narsa",
+     "ex": "It's a trifle, it isn't worth the breath."
+    },
+    {
+     "t": "in embarrassment",
+     "uz": "xijolat bo'lib",
+     "ex": "Georg stood up in embarrassment."
+    },
+    {
+     "t": "from the ground up",
+     "uz": "boshdan-oyoq, tag-tubidan",
+     "ex": "We must change your way of life from the ground up."
+    },
+    {
+     "t": "pick at",
+     "uz": "istar-istamas yemoq, cho'qilamoq",
+     "ex": "You pick at your breakfast."
+    },
+    {
+     "t": "shaggy",
+     "uz": "hurpaygan, paxmoq",
+     "ex": "His father had shaggy white hair."
+    },
+    {
+     "t": "peculiarities",
+     "uz": "g'alati odatlar, o'ziga xos tomonlar",
+     "ex": "My friend has his peculiarities."
+    },
+    {
+     "t": "riot",
+     "uz": "to'polon, g'alayon",
+     "ex": "He saw a priest in the middle of a riot."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "What question does the father suddenly ask?",
+     "o": [
+      "Whether Georg has really posted the letter",
+      "Whether Frieda is rich",
+      "Whether Georg wants to close the business",
+      "Whether the friend in Petersburg really exists"
+     ],
+     "a": 3,
+     "why_uz": "Otasi: «Peterburgda rostdan ham shunday do'sting bormi?» — deb so'raydi."
+    },
+    {
+     "q": "How does Georg react to the question?",
+     "o": [
+      "He laughs loudly",
+      "He talks about his father's health instead",
+      "He leaves the room",
+      "He shows a photograph of his friend"
+     ],
+     "a": 1,
+     "why_uz": "U to'g'ri javob bermay, otasining sog'lig'i, xonasi va nonushtasi haqida gapira boshlaydi."
+    },
+    {
+     "q": "What had the friend seen in Kiev?",
+     "o": [
+      "A priest with a bloody cross cut into his palm",
+      "A burning theatre",
+      "Georg's father in a crowd",
+      "A flooded river"
+     ],
+     "a": 0,
+     "why_uz": "To'polon paytida ruhoniy kaftiga qonli xoch o'yib, olomonga xitob qilgan."
+    }
+   ],
+   "recap_uz": "Otasi Georgdan butun haqiqatni talab qiladi va kutilmaganda Peterburgda rostdan ham do'sti bor-yo'qligini so'raydi. Georg xijolat bo'lib, gapni otasining sog'lig'iga buradi: doktor chaqiramiz, xonalarni almashtiramiz, deydi. Otasi do'st borligiga ishonmasligini aytadi. Georg esa uch yil oldingi mehmondorchilikni va do'sti aytgan Kiyev voqeasini eslatadi.",
+   "note_uz": "Bu yerda kuchlar muvozanati qo'zg'aladi: Georg otasiga bolaga qaragandek qaray boshlaydi, ota esa bir savol bilan butun birinchi qismni shubha ostiga oladi. «Rus inqilobi» — 1905-yil voqealari, chunki hikoya 1912-yilda yozilgan. Georg do'stini otasidan yashirganini o'zi tan olib qo'yganiga ham e'tibor bering."
+  },
+  {
+   "part": null,
+   "title": "Am I Well Covered?",
+   "title_uz": "Ustim yopildimi?",
+   "paras": [
+    {
+     "en": "Meanwhile Georg had managed to sit his father down again and carefully to take off the knitted trousers that he wore over his linen underpants, as well as his socks. At the sight of the underwear, which was not particularly clean, he reproached himself for having neglected his father. It would surely have been his duty too to see that his father had fresh linen.",
+     "uz": "Shu orada Georg otasini yana o'tqizib, zig'ir matoli ichki kiyimi ustidan kiyib yuradigan trikotaj ishtonini va paypoqlarini ehtiyotlab yechib olishga ulgurdi. Uncha toza bo'lmagan ichki kiyimni ko'rib, otasiga beparvo bo'lib qo'ygani uchun o'zini koyidi. Otasining kiyimi almashtirilib turishiga qarash ham, albatta, uning burchi edi."
+    },
+    {
+     "en": "He had not yet talked expressly with his fiancée about how they meant to arrange his father's future, for they had tacitly assumed that his father would stay on alone in the old flat. But now, on the spot, he firmly decided to take his father with him into his future household. It almost seemed, if one looked more closely, that the care which was to be given to his father there might come too late.",
+     "uz": "U otasining kelajagini qanday tashkil qilishlari haqida qallig'i bilan hali ochiq gaplashmagan edi, chunki ikkalasi ham ota eski uyda yolg'iz qoladi, deb indamay taxmin qilishgan edi. Lekin endi u shu zahoti otasini bo'lajak ro'zg'origa birga olib ketishga qat'iy qaror qildi. Yaqindan qaralsa, otasiga u yerda ko'rsatiladigan g'amxo'rlik deyarli kechikib qolishi mumkindek tuyulardi."
+    },
+    {
+     "en": "He carried his father to bed in his arms. A terrible feeling came over him when, during the few steps to the bed, he noticed that his father was playing with the watch chain on his chest. He could not put him to bed straight away, so firmly did he hold on to this watch chain.",
+     "uz": "U otasini qo'lida ko'tarib o'ringa olib bordi. Karavotgacha bo'lgan bir necha qadam yo'lda ko'ksiga suyangan otasi uning soat zanjirini o'ynayotganini sezib, uni dahshatli bir his chulg'ab oldi. Otasini darrov o'ringa yotqiza olmadi, u soat zanjiriga shunchalik mahkam yopishib olgan edi."
+    },
+    {
+     "en": "But hardly was he in bed when all seemed well. He covered himself up and then drew the blanket especially high over his shoulders. He looked up at Georg in a not unfriendly way.",
+     "uz": "Lekin o'ringa yotishi bilanoq hammasi joyiga tushgandek bo'ldi. U ustini o'zi yopdi, keyin ko'rpani yelkasidan ham ancha yuqoriga tortdi. Georgga pastdan qarashi ham sovuq emas edi."
+    },
+    {
+     "en": "“You do remember him now, don't you?” asked Georg, and nodded to him encouragingly.",
+     "uz": "«Endi uni esladingiz, to'g'rimi?» — so'radi Georg va unga dalda berib bosh irg'adi."
+    },
+    {
+     "en": "“Am I well covered up now?” asked his father, as if he could not check whether his feet were sufficiently covered.",
+     "uz": "«Endi ustim yaxshi yopildimi?» — so'radi otasi, go'yo oyoqlari yetarlicha yopilgan-yopilmaganini o'zi ko'ra olmayotgandek."
+    },
+    {
+     "en": "“So you like it in bed already,” said Georg, and tucked the bedclothes more snugly round him.",
+     "uz": "«O'ringa yotish sizga yoqib qoldi-ya», — dedi Georg va ko'rpani uning atrofiga yaxshiroq qistirib qo'ydi."
+    },
+    {
+     "en": "“Am I well covered up?” his father asked once more, and seemed to be waiting for the answer with special attention.",
+     "uz": "«Ustim yaxshi yopildimi?» — deb yana so'radi otasi va javobga alohida diqqat bilan quloq tutgandek bo'ldi."
+    },
+    {
+     "en": "“Just be calm, you're well covered up.”",
+     "uz": "«Xotirjam bo'ling, ustingiz yaxshi yopilgan»."
+    },
+    {
+     "en": "“No!” shouted his father, so that the answer collided with the question, threw back the blanket with such force that for a moment it opened out completely in flight, and stood upright in the bed. With only one hand he held himself lightly against the ceiling.",
+     "uz": "«Yo'q!» — deb baqirdi otasi shunday tezki, javob savol bilan to'qnashib ketdi; u ko'rpani shunday kuch bilan uloqtirdiki, ko'rpa bir lahza havoda butunlay yoyilib ketdi, o'zi esa karavotda tik turib oldi. Faqat bir qo'lini yengilgina shiftga tirab turardi."
+    },
+    {
+     "en": "“You wanted to cover me up, I know that, my fine little fellow, but I'm not covered up yet. And even if it's my last strength, it's enough for you, too much for you. Of course I know your friend. He would have been a son after my own heart. That's why you have been deceiving him all these years. Why else?",
+     "uz": "«Sen meni yopib qo'ymoqchi eding, bilaman, shumtaka, lekin men hali yopilganim yo'q. Bu so'nggi kuchim bo'lsa ham, senga yetadi, senga ortib ham qoladi. Do'stingni, albatta, taniyman. U ko'nglimdagidek o'g'il bo'lardi. Shuning uchun ham sen uni shuncha yil aldab kelding. Bo'lmasa nima uchun?"
+    },
+    {
+     "en": "“Do you think I haven't wept for him? That's why you lock yourself in your office, nobody is to disturb you, the boss is busy: just so that you can write your false little letters to Russia. But luckily nobody has to teach a father to see through his son. And now, when you believed you had got him down, so far down that you could sit on him with your backside and he wouldn't stir, now my fine son has decided to get married!”",
+     "uz": "«Men uning uchun yig'lamagan deb o'ylaysanmi? Shuning uchun ham o'zingni idorangga qamab olasan, hech kim xalaqit bermasin, xo'jayin band — faqat Rossiyaga yolg'on xatchalaringni yozish uchun. Lekin, xayriyatki, otaga o'g'lining ichini ko'rishni hech kim o'rgatishi shart emas. Mana endi uni yiqitdim, shunday yiqitdimki, ustiga ketim bilan o'tirib olsam ham qimirlamaydi, deb ishonganingda, janob o'g'lim uylanishga ahd qilibdi!»"
+    },
+    {
+     "en": "Georg looked up at the terrifying image of his father. The friend in Petersburg, whom his father suddenly knew so well, touched him as never before. He saw him lost in the vastness of Russia. He saw him at the door of his empty, plundered shop. Among the wreckage of the shelves, the torn goods, the falling gas brackets, he was only just still standing. Why had he had to go so far away!",
+     "uz": "Georg otasining dahshatli qiyofasiga pastdan qarab turardi. Otasi birdan shunchalik yaxshi tanib qolgan Peterburgdagi do'sti uni hech qachon bunchalik larzaga solmagan edi. Uni bepoyon Rossiya qa'rida yo'qolib qolgan holda ko'rdi. Uni bo'm-bo'sh, talangan do'konining eshigi oldida ko'rdi. U tokchalarning siniqlari, yirtilib-titilgan mollar, qulab tushayotgan gaz chiroqlari orasida zo'rg'a oyoqda turardi. Nega u shunchalik uzoqqa ketishi kerak edi!"
+    }
+   ],
+   "gloss": [
+    {
+     "t": "neglected",
+     "uz": "qarovsiz qoldirgan, e'tiborsiz qolgan",
+     "ex": "He reproached himself for having neglected his father."
+    },
+    {
+     "t": "tacitly",
+     "uz": "indamay, so'zsiz (kelishib)",
+     "ex": "They had tacitly assumed that he would stay alone."
+    },
+    {
+     "t": "watch chain",
+     "uz": "(cho'ntak) soat zanjiri",
+     "ex": "His father was playing with the watch chain."
+    },
+    {
+     "t": "encouragingly",
+     "uz": "dalda berib",
+     "ex": "Georg nodded to him encouragingly."
+    },
+    {
+     "t": "covered up",
+     "uz": "yopilgan; yashirilgan, bosdi-bosdi qilingan",
+     "ex": "Am I well covered up now?"
+    },
+    {
+     "t": "snugly",
+     "uz": "qulay va zich qilib",
+     "ex": "He tucked the bedclothes snugly round him."
+    },
+    {
+     "t": "collided",
+     "uz": "to'qnashdi",
+     "ex": "The answer collided with the question."
+    },
+    {
+     "t": "after my own heart",
+     "uz": "ko'nglimdagidek",
+     "ex": "He would have been a son after my own heart."
+    },
+    {
+     "t": "see through",
+     "uz": "niyatini fosh qilmoq, ichini ko'rmoq",
+     "ex": "Nobody has to teach a father to see through his son."
+    },
+    {
+     "t": "plundered",
+     "uz": "talangan",
+     "ex": "He saw him at the door of his plundered shop."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "What gives Georg a terrible feeling while he carries his father?",
+     "o": [
+      "His father is crying",
+      "His father is very heavy",
+      "His father plays with his watch chain",
+      "His father calls him by another name"
+     ],
+     "a": 2,
+     "why_uz": "Otasi yosh boladek uning soat zanjirini o'ynaydi va qo'yib yubormaydi."
+    },
+    {
+     "q": "What does the father do when Georg says he is well covered up?",
+     "o": [
+      "He jumps up and shouts “No!”",
+      "He falls asleep",
+      "He thanks his son",
+      "He asks for the doctor"
+     ],
+     "a": 0,
+     "why_uz": "U «Yo'q!» deb baqirib, ko'rpani uloqtiradi va karavotda tik turadi."
+    },
+    {
+     "q": "What does the father now say about the friend?",
+     "o": [
+      "That he has never existed",
+      "That he is a criminal",
+      "That he owes the family money",
+      "That he would have been a son after his own heart"
+     ],
+     "a": 3,
+     "why_uz": "Endi u do'stni tanishini va uni o'ziga ko'ngildagidek o'g'il deb bilishini aytadi."
+    }
+   ],
+   "recap_uz": "Georg otasini yechintirib, o'ringa ko'tarib olib boradi va uni o'z ro'zg'origa olib ketishga qaror qiladi. Otasi ikki marta «Ustim yaxshi yopildimi?» deb so'raydi. Georg «ha» degan zahoti u ko'rpani uloqtirib, karavotda tik turadi. Endi u do'stni tanishini, Georg uni yillar davomida aldab kelganini aytadi. Georg do'stini xarob do'koni oldida turgandek tasavvur qiladi.",
+   "note_uz": "Butun hikoya bitta so'z o'yiniga tayanadi. Nemischa «zudecken», inglizcha «cover up» ham «ustini ko'rpa bilan yopish», ham «yashirish, bosdi-bosdi qilish» degani; ota buni «meni tiriklay ko'mib qo'ymoqchi eding» degandek eshitadi. O'zbekcha «yopib qo'ymoq» ham shunga yaqin. Shu lahzadan boshlab zaif chol yana «pahlavon»ga aylanadi."
+  },
+  {
+   "part": null,
+   "title": "The Stronger One",
+   "title_uz": "Kim kuchliroq",
+   "paras": [
+    {
+     "en": "“But look at me!” cried his father, and Georg ran, almost absent-mindedly, towards the bed in order to take everything in, but stopped short halfway.",
+     "uz": "«Menga qarasang-chi!» — deb qichqirdi otasi va Georg hammasini anglab olish uchun, deyarli parishonxotir holda, karavot tomon yugurdi, lekin yarim yo'lda taqqa to'xtadi."
+    },
+    {
+     "en": "“Because she lifted her skirts,” his father began in a fluting voice, “because she lifted her skirts like this, the disgusting goose,” and to act it out he raised his nightshirt so high that one could see on his thigh the scar from his war years,",
+     "uz": "«Etagini ko'targani uchun, — deb ingichka ovozda sayray boshladi otasi, — o'sha jirkanch g'oz etagini mana bunday ko'targani uchun, — va buni ko'rsatish maqsadida ko'ylagini shunday baland ko'tardiki, sonidagi urush yillaridan qolgan chandiq ko'rinib ketdi, —"
+    },
+    {
+     "en": "“because she lifted her skirts like this and like this and like this, you made up to her; and so that you can take your pleasure with her undisturbed, you have dishonoured our mother's memory, betrayed your friend and stuck your father into bed so that he can't move. But can he move, or can't he?”",
+     "uz": "«etagini mana bunday, mana bunday, mana bunday ko'targani uchun unga ilashib olding; u bilan bemalol maishatingni qilish uchun esa onamizning xotirasini haqorat qilding, do'stingga xiyonat qilding, otangni esa qimirlay olmasin deb o'ringa tiqib qo'yding. Xo'sh, u qimirlay oladimi yoki yo'qmi?»"
+    },
+    {
+     "en": "And he stood quite free, without holding on, and kicked out his legs. He was radiant with insight.",
+     "uz": "Va u hech qayerga tayanmay, bemalol turar, oyoqlarini irg'itardi. Hammasini anglab yetganidan yuzi porlardi."
+    },
+    {
+     "en": "Georg stood in a corner, as far from his father as possible. A long while ago he had firmly resolved to observe everything with perfect exactness, so that he could not somehow be taken by surprise in a roundabout way, from behind or from above. Now he remembered again this long-forgotten resolution, and forgot it, as one draws a short thread through the eye of a needle.",
+     "uz": "Georg otasidan iloji boricha uzoqda, burchakda turardi. Ancha oldin u birorta aylanma yo'l bilan, orqadan yoki tepadan g'aflatda qolmaslik uchun hamma narsani nihoyatda aniq kuzatib borishga qat'iy ahd qilgan edi. Hozir u bu allaqachon unutilgan qarorini yana esladi-yu, xuddi kalta ipni igna teshigidan o'tkazib yuborgandek, yana unutdi."
+    },
+    {
+     "en": "“But your friend hasn't been betrayed after all!” cried his father, and his forefinger, wagging to and fro, confirmed it. “I was his representative here on the spot.”",
+     "uz": "«Lekin do'stingga baribir xiyonat qilinmagan! — deb qichqirdi otasi va u yoqdan bu yoqqa silkinayotgan ko'rsatkich barmog'i buni tasdiqladi. — Bu yerda uning vakili men edim»."
+    },
+    {
+     "en": "“You comedian!” Georg could not help calling out; he saw the harm at once and, only too late, his eyes frozen, bit his tongue so hard that he doubled up with pain.",
+     "uz": "«Masxaraboz!» — deb qichqirib yuborishdan Georg o'zini tiyib qololmadi; shu zahoti qanday zarar qilganini angladi va, afsuski, kech bo'lsa ham, ko'zlari qotib, tilini shunday tishladiki, og'riqdan bukchayib qoldi."
+    },
+    {
+     "en": "“Yes, of course I've been playing a comedy! Comedy! A good word! What other comfort was left to the old widowed father? Tell me, and for the moment of your answer be my living son still: what else was left to me, in my back room, persecuted by a disloyal staff, old to the marrow of my bones?",
+     "uz": "«Ha, albatta, men masxarabozlik qildim! Masxarabozlik! Yaxshi so'z! Beva qolgan qari otaga bundan boshqa qanday ovunchoq qolgan edi? Ayt — va javob beradigan lahzangda hali ham mening tirik o'g'lim bo'lib tur, — menga nima qolgan edi, orqadagi xonamda, bevafo xodimlar ta'qibida, suyak-suyagimgacha qarib qolgan holimda?"
+    },
+    {
+     "en": "“And my son went through the world rejoicing, closed deals that I had prepared, turned somersaults with pleasure, and walked away from his father with the closed face of a man of honour! Do you think I didn't love you, I, from whom you came?”",
+     "uz": "«O'g'lim esa dunyo bo'ylab shodlanib yurdi, men tayyorlab qo'ygan bitimlarni tuzdi, quvonchdan o'mbaloq oshdi va otasining yonidan oriyatli odamning tund yuzi bilan o'tib ketaverdi! Seni sevmagan deb o'ylaysanmi — men-a, sen o'zi mendan bo'lgansan-ku?»"
+    },
+    {
+     "en": "“Now he'll lean forward,” thought Georg. “If only he would fall and smash to pieces!” These words went hissing through his head.",
+     "uz": "«Hozir u oldinga engashadi, — deb o'yladi Georg. — Qani endi yiqilib, parcha-parcha bo'lsa!» Bu so'z miyasidan vishillab o'tdi."
+    },
+    {
+     "en": "His father leaned forward, but did not fall. As Georg did not come closer, as he had expected, he straightened up again.",
+     "uz": "Otasi oldinga engashdi, lekin yiqilmadi. Georg u kutganidek yaqinlashmagach, yana qaddini rostladi."
+    },
+    {
+     "en": "“Stay where you are, I don't need you! You think you still have the strength to come over here, and that you're holding back only because you choose to. Don't be so sure! I am still by far the stronger one. On my own I might perhaps have had to give way, but as it is, your mother has passed her strength on to me, I have formed a splendid alliance with your friend, and I have your customers here in my pocket!”",
+     "uz": "«Turgan joyingda tur, menga keraging yo'q! Sen bu yerga kelishga hali kuching bor, faqat o'zing xohlaganing uchungina kelmayapman, deb o'ylaysan. Adashib qolma! Men hali ham sendan ancha kuchliman. Yolg'iz bo'lganimda, balki chekinishimga to'g'ri kelardi, lekin onang menga o'z kuchini bergan, do'sting bilan esa ajoyib ittifoq tuzganman, mijozlaring ham mana bu yerda, cho'ntagimda!»"
+    },
+    {
+     "en": "“He even has pockets in his nightshirt!” Georg said to himself, and believed that with this remark he could make him look impossible in the eyes of the whole world. He thought so only for a moment, for he kept forgetting everything.",
+     "uz": "«Hatto ko'ylagida ham cho'ntagi bor-a!» — dedi Georg o'ziga o'zi va shu gapi bilan otasini butun dunyo oldida sharmanda qilib qo'ya olishiga ishondi. U shunday deb faqat bir lahza o'yladi, chunki hamma narsani to'xtovsiz unutib turardi."
+    },
+    {
+     "en": "“Just take your bride on your arm and come and face me! I'll sweep her from your side, you don't know how!”",
+     "uz": "«Qani, qallig'ingni qo'ltiqlab, qarshimga chiqib ko'r-chi! Uni yoningdan shunday supurib tashlayki, qandayligini bilmay qolasan!»"
+    },
+    {
+     "en": "Georg pulled faces as if he did not believe it. His father merely nodded towards Georg's corner, affirming the truth of what he said.",
+     "uz": "Georg bunga ishonmagandek aft-basharasini burishtirdi. Otasi esa aytganlarining rostligini ta'kidlab, Georg turgan burchak tomonga shunchaki bosh irg'ab qo'ydi."
+    }
+   ],
+   "gloss": [
+    {
+     "t": "absent-mindedly",
+     "uz": "parishonxotirlik bilan",
+     "ex": "Georg ran almost absent-mindedly towards the bed."
+    },
+    {
+     "t": "scar",
+     "uz": "chandiq",
+     "ex": "One could see the scar from his war years."
+    },
+    {
+     "t": "betrayed",
+     "uz": "xiyonat qildi",
+     "ex": "You have betrayed your friend."
+    },
+    {
+     "t": "radiant",
+     "uz": "porlab turgan",
+     "ex": "He was radiant with insight."
+    },
+    {
+     "t": "eye of a needle",
+     "uz": "igna teshigi",
+     "ex": "One draws a short thread through the eye of a needle."
+    },
+    {
+     "t": "representative",
+     "uz": "vakil",
+     "ex": "I was his representative here on the spot."
+    },
+    {
+     "t": "marrow",
+     "uz": "ilik, suyak iligi",
+     "ex": "He was old to the marrow of his bones."
+    },
+    {
+     "t": "turned somersaults",
+     "uz": "o'mbaloq oshdi",
+     "ex": "My son turned somersaults with pleasure."
+    },
+    {
+     "t": "alliance",
+     "uz": "ittifoq",
+     "ex": "I have formed a splendid alliance with your friend."
+    },
+    {
+     "t": "pulled faces",
+     "uz": "aft-basharasini burishtirdi",
+     "ex": "Georg pulled faces as if he did not believe it."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "What does the father accuse Georg of?",
+     "o": [
+      "Stealing the watch chain",
+      "Losing the family's customers",
+      "Betraying his friend and his mother's memory",
+      "Writing to the police"
+     ],
+     "a": 2,
+     "why_uz": "Ota: «onamizning xotirasini haqorat qilding, do'stingga xiyonat qilding», — deydi."
+    },
+    {
+     "q": "What does the father say he has been for the friend?",
+     "o": [
+      "A teacher",
+      "His representative here",
+      "A business rival",
+      "His banker"
+     ],
+     "a": 1,
+     "why_uz": "«Bu yerda uning vakili men edim», — deydi ota."
+    },
+    {
+     "q": "Why does the father believe he is stronger than Georg?",
+     "o": [
+      "He has the mother's strength, the friend and the customers behind him",
+      "He exercises every day",
+      "He owns the house",
+      "He has hired new staff"
+     ],
+     "a": 0,
+     "why_uz": "U onaning kuchi, do'st bilan ittifoq va mijozlar o'zi tomonda ekanini aytadi."
+    }
+   ],
+   "recap_uz": "Otasi karavotda turib Georgni fosh qiladi: u qallig'i deb onasining xotirasini haqorat qilgan, do'stiga xiyonat qilgan, otasini esa o'ringa tiqib qo'ygan. U do'stning bu yerdagi vakili bo'lganini aytadi. Georg uni «masxaraboz» deb yuboradi va darrov pushaymon bo'ladi. Otasi yiqilmaydi, aksincha, o'zini hali ham kuchliroq deb e'lon qiladi.",
+   "note_uz": "Georgning zaifligi harakatlarida ko'rinadi: u burchakka tisariladi, tilini tishlaydi, hamma narsani unutadi. «Cho'ntak» hazili ham shundan: u otasini ichida masxara qiladi, lekin bir lahzadan keyin buni ham esidan chiqaradi. Ota «our mother» deydi, bu eski nemis oilalarida o'z xotini haqida bolalari oldida gapirganda uchraydigan ibora."
+  },
+  {
+   "part": null,
+   "title": "Ten Thousand Times",
+   "title_uz": "O'n ming marta",
+   "paras": [
+    {
+     "en": "“How you amused me today, when you came and asked whether you should write to your friend about the engagement! He knows everything, you stupid boy, he knows everything! I've been writing to him, because you forgot to take my writing things away from me. That's why he hasn't come for years; he knows everything a hundred times better than you do yourself. Your letters he crumples up unread in his left hand, while in his right he holds my letters up before him to read!”",
+     "uz": "«Bugun kelib, do'stimga unashtirilganimni yozaymi, deb so'raganingda meni rosa kuldirding-da! Axir u hammasini biladi, ahmoq bola, hammasini biladi! Unga men yozib turganman, chunki sen mendan qog'oz-qalamimni olib qo'yishni unutgansan. Shuning uchun ham u necha yildan beri kelmaydi, hammasini sening o'zingdan yuz marta yaxshi biladi; sening xatlaringni o'qimay chap qo'lida g'ijimlaydi, o'ng qo'lida esa mening xatlarimni ko'ziga tutib o'qiydi!»"
+    },
+    {
+     "en": "In his enthusiasm he swung his arm above his head. “He knows everything a thousand times better!” he cried.",
+     "uz": "U zavqlanib ketganidan qo'lini boshi uzra silkitdi. «U hammasini ming marta yaxshi biladi!» — deb qichqirdi u."
+    },
+    {
+     "en": "“Ten thousand times!” said Georg, to laugh at his father, but in his very mouth the words took on a deadly serious sound.",
+     "uz": "«O'n ming marta!» — dedi Georg otasini masxara qilish uchun, lekin bu so'z hali og'zidan chiqmasidanoq o'ta jiddiy ohang kasb etdi."
+    },
+    {
+     "en": "“For years I've been waiting for you to come with this question! Do you think I care about anything else? Do you think I read newspapers? There!” and he threw Georg a sheet of newspaper which had somehow been carried into bed with him. An old newspaper, with a name that was already quite unknown to Georg.",
+     "uz": "«Necha yildan beri shu savol bilan kelishingni poylab yotibman! Meni boshqa narsa qiziqtiradi deb o'ylaysanmi? Meni gazeta o'qiydi deb o'ylaysanmi? Mana!» — va u qandaydir yo'l bilan o'ringa birga kelib qolgan bir varaq gazetani Georgga uloqtirdi. Eski gazeta, nomi Georgga endi mutlaqo notanish edi."
+    },
+    {
+     "en": "“How long you hesitated before you grew ripe! Your mother had to die, she could not live to see the day of joy; your friend is going to ruin in his Russia, three years ago he was already yellow enough to be thrown away; and I, well, you can see how things stand with me. You do have eyes for that!”",
+     "uz": "«Yetilguningcha qancha paysalga solding! Onang o'lib ketdi, bu xursandchilik kunini ko'rolmadi; do'sting o'zining Rossiyasida xarob bo'lyapti, uch yil oldinoq tashlab yuborsa bo'ladigan darajada sarg'ayib ketgan edi; men esa — ahvolimni ko'rib turibsan-ku. Bunga ko'zing yetadi-ku, axir!»"
+    },
+    {
+     "en": "“So you've been lying in wait for me!” cried Georg.",
+     "uz": "«Demak, siz meni pistirmada poylab yotgan ekansiz-da!» — deb qichqirdi Georg."
+    },
+    {
+     "en": "Pityingly, in an offhand way, his father said: “You probably wanted to say that earlier. Now it's no longer fitting at all.”",
+     "uz": "Otasi achinib, yo'l-yo'lakay gapirgandek dedi: «Buni, ehtimol, oldinroq aytmoqchi bo'lgandirsan. Endi bu gap sira o'rniga tushmaydi»."
+    },
+    {
+     "en": "And louder: “So now you know what there was besides you; until now you knew only of yourself! You were an innocent child, really, but still more really you were a devilish human being! And therefore know this: I sentence you now to death by drowning!”",
+     "uz": "Va balandroq ovozda: «Mana endi o'zingdan boshqa yana nimalar borligini bilib olding, shu paytgacha faqat o'zingni bilarding! Aslida-ku sen begunoh bola eding, lekin aslining aslida iblissifat odam eding! Shuning uchun bilib qo'y: men seni hozir suvga cho'kib o'lishga hukm qilaman!»"
+    },
+    {
+     "en": "Georg felt himself driven from the room; the crash with which his father fell onto the bed behind him he still carried away in his ears. On the staircase, down whose steps he raced as if down a slope, he ran into his charwoman, who was just about to go up to tidy the flat after the night. “Jesus!” she cried, and covered her face with her apron, but he was already gone.",
+     "uz": "Georg o'zini xonadan quvib chiqarilgandek his qildi; orqasida otasi karavotga gursillab yiqilgan tovush hali ham qulog'ida jaranglardi. U zinapoyadan qiya tekislikdan tushayotgandek yugurib borarkan, tungi uyqudan keyin uyni yig'ishtirgani endi yuqoriga chiqayotgan xizmatkor ayolga to'qnash keldi. «Yo Iso!» — deb qichqirdi ayol va peshbandi bilan yuzini berkitdi, lekin u allaqachon g'oyib bo'lgan edi."
+    },
+    {
+     "en": "Out of the gate he leapt, across the roadway he was driven, towards the water. Already he was holding the railing tight, as a hungry man holds food. He swung himself over, like the excellent gymnast he had been in his youth, to the pride of his parents.",
+     "uz": "U darvozadan otilib chiqdi, uni allaqanday kuch yo'lning narigi tomoniga, suv sari haydardi. Mana, u och odam ovqatga yopishgandek, panjarani mahkam ushlab oldi. Yoshligida ota-onasining faxri bo'lgan ajoyib gimnastchi singari uning ustidan oshib o'tdi."
+    },
+    {
+     "en": "He was still holding on with hands that were growing weaker; between the bars of the railing he caught sight of a motor bus which would easily drown out the sound of his fall; he called softly: “Dear parents, I have always loved you, all the same,” and let himself drop.",
+     "uz": "U tobora kuchsizlanib borayotgan qo'llari bilan hali ham osilib turardi; panjara temirlari orasidan yiqilish tovushini bemalol bosib ketadigan avtobusni ko'rib qoldi, sekingina: «Aziz ota-onam, axir men sizlarni doim sevganman-ku», — dedi va o'zini pastga qo'yib yubordi."
+    },
+    {
+     "en": "At that moment an almost endless stream of traffic was going over the bridge.",
+     "uz": "Shu lahzada ko'prik ustidan deyarli cheksiz qatnov o'tib borardi."
+    }
+   ],
+   "gloss": [
+    {
+     "t": "crumples up",
+     "uz": "g'ijimlaydi",
+     "ex": "He crumples up your letters unread."
+    },
+    {
+     "t": "deadly serious",
+     "uz": "o'ta jiddiy",
+     "ex": "The words took on a deadly serious sound."
+    },
+    {
+     "t": "going to ruin",
+     "uz": "xarob bo'lyapti",
+     "ex": "Your friend is going to ruin in his Russia."
+    },
+    {
+     "t": "lying in wait",
+     "uz": "pistirmada poylab yotmoq",
+     "ex": "So you've been lying in wait for me!"
+    },
+    {
+     "t": "offhand",
+     "uz": "beparvo, yo'l-yo'lakay",
+     "ex": "He said it in an offhand way."
+    },
+    {
+     "t": "devilish",
+     "uz": "iblissifat, shaytoniy",
+     "ex": "You were a devilish human being."
+    },
+    {
+     "t": "sentence",
+     "uz": "(sud) hukm qilmoq",
+     "ex": "I sentence you now to death by drowning."
+    },
+    {
+     "t": "charwoman",
+     "uz": "farrosh ayol, uy yig'ishtiruvchi",
+     "ex": "On the staircase he ran into his charwoman."
+    },
+    {
+     "t": "railing",
+     "uz": "(ko'prik) panjarasi",
+     "ex": "He was holding the railing tight."
+    },
+    {
+     "t": "drown out",
+     "uz": "(tovushni) bosib ketmoq",
+     "ex": "The bus would easily drown out the sound."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "What has the father been doing for years?",
+     "o": [
+      "Hiding Georg's letters",
+      "Learning Russian",
+      "Planning to sell the business",
+      "Writing to the friend himself"
+     ],
+     "a": 3,
+     "why_uz": "Ota: «Unga men yozib turganman», — deydi. Do'st hammasidan xabardor ekan."
+    },
+    {
+     "q": "What happens to Georg's joke “Ten thousand times!”?",
+     "o": [
+      "His father laughs at it",
+      "It sounds deadly serious",
+      "Nobody hears it",
+      "It ends the quarrel"
+     ],
+     "a": 1,
+     "why_uz": "U masxara qilmoqchi edi, lekin so'z og'zidayoq o'ta jiddiy ohang oldi."
+    },
+    {
+     "q": "What are Georg's last words?",
+     "o": [
+      "That he hates his friend",
+      "That his father is wrong",
+      "That he has always loved his parents",
+      "That Frieda must be told"
+     ],
+     "a": 2,
+     "why_uz": "U: «Aziz ota-onam, axir men sizlarni doim sevganman-ku», — deydi."
+    }
+   ],
+   "recap_uz": "Ota do'stga yillar davomida o'zi xat yozib turganini, do'st hammasini Georgdan yaxshi bilishini aytadi. Georgning hazili ham og'zida jiddiy tortib qoladi. Ota uni faqat o'zini o'ylagan odam deb ayblaydi va suvga cho'kib o'lishga hukm qiladi. Georg uydan yugurib chiqadi va ko'prik panjarasidan oshib, ota-onasini doim sevganini aytib, o'zini pastga tashlaydi. Ko'prikda esa qatnov davom etadi.",
+   "note_uz": "Bu realistik voqea emas, tushga o'xshash qissa: hech qanday sud yo'q, lekin otaning bir so'zi hukmga aylanadi va Georg unga qarshi chiqa olmaydi. Kafka uni qahramon qilib ham, oqlab ham ko'rsatmaydi. Oxirgi gapdagi «Verkehr» so'zi nemischada ham «qatnov», ham «odamlar orasidagi aloqa» degani: aloqasi uzilgan odam ortida dunyo hech narsa bo'lmagandek harakatda davom etadi. Agar bu yakun sizga og'ir ta'sir qilsa yoki shunga o'xshash o'ylar sizni ham bezovta qilsa, ishongan odamingiz yoki mutaxassis bilan gaplashing."
+  }
+ ]
+}

@@ -1065,3 +1065,9 @@ Egasining talablari: hammasi 100% LaTeX bo'lsin, joy keng va tartibli bo'lsin, i
 - 15-dekabr–10-yanvar (`newY`): kadr tepasida chiroqlar (`festoon`), tosh atrofida chiroqlar (`wreath`, to'g'ri javobda hammasi yonadi), dam olish joyida katta archa va sovg'alar (`o.nx` — turgan joy), yo'l bo'ylab archalar ikki barobar tez, qor bo'lsa qor odam, qalpoqlar (Nazo va Remi'dan tashqari), it bug'u shoxida, qahramon sovg'a qutisida o'tiradi. Tunda mushak (`salute`), 31-dekabr 18:00 dan 1-yanvar 05:00 gacha ko'p (`EV.eve`).
 - «Haqiqiy» rejimda ob-havo haqiqiyligicha qoladi (qor faqat rostdan yog'sa), «Odatiy» rejimda bayram kunlari doim qorli.
 - `nySay()`: sahnadagi narsaga bog'langan bayram so'zlari. Miltillash 3 holatli tayyor rasm bilan, kadrga ortiqcha yuk yo'q. Chiroqlar toshdagi so'zni yopmasin.
+## 2026-12-25 — Yangi asar: Franz Kafka, «The Judgment» / «Hukm» (to'liq matn) (egasi: «Kafka ni tanlayman»)
+- `content/adabiyot/kafka-the-judgment.json`: to'liq matn (`edition: full`), daraja B2–C1. Inglizchasi WordDrop'ning nemischadan o'z tarjimasi («Das Urteil», Kurt Wolff, 1916, Gutenberg #21593), har xatboshiga o'zbekcha tarjima ham WordDrop'niki. Nemischa matn ikkinchi nusxa bilan solishtirilgan: tushib qolgan joy yo'q.
+- WordDrop hikoyani 8 bobga ajratdi, bob nomlari ham bizniki (`part` yo'q): 89 xatboshi, ~4,5 ming so'z, har bobda 10 lug'at va 3 savol, xulosa va izoh.
+- 1-bob bepul, `sort` = 17. Janr: «Hikoya», «Klassika», «Ekzistensializm» (JS o'zgarmadi).
+- Muqova: egasi yuborgan rasm, `fronted/lit-covers/kafka-the-judgment.v1.jpg` / `.webp`, 600×900.
+- lit-sync faqat shu id bilan ishga tushiriladi (Muqaddas Kitob I–VII bazada yashirilgan, ularni sinxronlamang).
