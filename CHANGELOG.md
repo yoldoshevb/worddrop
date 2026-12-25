@@ -4,7 +4,7 @@
 
 December entries group changes by date. The earlier version numbers below are preserved from the original release log.
 
-## Next release · A New Year you can see
+## 2026-12-25 · A New Year you can see
 
 - The review game dresses up from 15 December to 10 January: lights across the frame and around the stone, a large tree with presents where the hero rests, holiday hats, antlers for the dog, a snowman when it snows and fireworks at night.
 - Captions teach holiday words tied to what is on screen.
