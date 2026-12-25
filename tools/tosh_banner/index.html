@@ -1,5 +1,5 @@
 <!doctype html><meta charset="utf8"><title>Tosh bannerlari</title><style>@font-face{font-family:Grandstander;src:url(../../fronted/tosh1/f.woff2);font-weight:100 900}body{margin:0;background:#888}canvas{display:block}</style><canvas id="c" width="1280" height="800"></canvas>
-<script src="../../fronted/tosh.art.v8.js"></script><script src="../../fronted/tosh.panels.v6.js"></script><script src="list.js"></script><script>
+<script src="../../fronted/tosh.art.v9.js"></script><script src="../../fronted/tosh.panels.v7.js"></script><script src="list.js"></script><script>
 /* Banner chizuvchi: list.js dagi har yozuv {id,l:joylashuv,a:[kadrlar],h:sarlavha qatorlari,...} → 1280×800 */
 const A=ToshArt, INK='#2A1230', PG='#FFFEFA', W=1280, H=800, c=document.getElementById('c'), g=c.getContext('2d');
 const poly=q=>{ g.beginPath(); q.forEach((p,i)=>i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1])); g.closePath(); };

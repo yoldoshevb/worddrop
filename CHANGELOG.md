@@ -4,6 +4,12 @@
 
 December entries group changes by date. The earlier version numbers below are preserved from the original release log.
 
+## 2026-12-25 · The Stone, book two
+
+- The review game's story continues past the school: 37 new chapters and 24 small encounters about a gate on the next hill, a man with an empty stone, and what is left when the answer turns out to be missing. Five new landscapes, one of which slowly loses its colour. The story darkens, the game never punishes: words and metres stay.
+- Three new visitors with their own voices and exercises. Rosa sells words only in pairs (collocations), Otto reads the news through radio noise that fades with every replay (listening), Emil asks you to say your words aloud and keeps them on his stone (pronunciation, with a fallback where speech recognition is missing).
+- The story page draws a second map for book two.
+
 ## 2026-12-25 · A New Year you can see
 
 - The review game dresses up from 15 December to 10 January: lights across the frame and around the stone, a large tree with presents where the hero rests, holiday hats, antlers for the dog, a snowman when it snows and fireworks at night.

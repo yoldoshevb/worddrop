@@ -1078,3 +1078,9 @@ Egasining talablari: hammasi 100% LaTeX bo'lsin, joy keng va tartibli bo'lsin, i
 - 1-bob bepul, `sort` = 17. Janr: «Pyesalar», «Distopiya», «Ilmiy fantastika», «Klassika» (JS o'zgarmadi).
 - Muqova: egasi yuborgan rasm (asli 405×648), `fronted/lit-covers/capek-rur.v1.jpg` / `.webp`, 600×960.
 - lit-sync faqat shu id bilan ishga tushiriladi (Muqaddas Kitob I–VII bazada yashirilgan, ularni sinxronlamang).
+## 2026-12-25 — «Tosh», ikkinchi kitob (tosh.v9.js, tosh.art.v9.js, tosh.panels.v7.js, tosh1/story.v3.json, people.v2.json, lips.v2.json) (egasi: «Camusdek»)
+- Reja: umid → shubha → absurd → jimlik → isyon. 37 voqea (10840–19340 m), 24 kichik uchrashuv. Qoida: hikoya qorayadi, o'yin jazolamaydi (so'z ham, metr ham yo'qolmaydi); hazil quruq; oxiri tanlov, umidsizlik emas. O'ziga zarar mavzusi yo'q va qo'shilmaydi.
+- Matn: `tools/tosh_book2.py` (tosh_story.py o'zi ulaydi, `e<N>` raqamlari o'zgarmasligi uchun yangisi faqat oxiriga). Odamlar: `tools/tosh_people2.py`. Ovoz: `tosh_audio.py story|people` (Otto `radio()` suzgichidan o'tadi), so'ng `tosh_lips.py`. Shovqin: `s/static.mp3` (`tosh_sfx.py`).
+- Joylar: `hope, tracks, gate, still, dawn`. Palitra o'ziniki, relyef `AL` orqali eskisidan (down, snow, desert, cloud, olive). Kodda qor yoki tovush tekshirilsa `bk()` ishlatiladi, `act().k` emas. «still» — `pal()` rangni oladi, faqat odam va it rangda (`keepC`); u yerda mehmon ham, ob-havo ham, bayram bezagi ham yo'q. `quietday` voqeasi ataylab matnsiz va tovushsiz (`QT`).
+- Mehmonlar: Rosa — `shop()`, so'z juftlari `C` (noto'g'ri variant inglizchada aytilmaydigan bo'lsin); Otto — `tune()`, `[to'g'ri|o'xshash|o'xshash]`, qayta tinglaganda `NZ` pasayadi; Emil — `aloud()`: nutqni tanish → yozib olib solishtirish → shunchaki aytish. Aytilgan so'zlar `T.em` da, uning toshida ko'rinadi.
+- Xarita: 44-voqeadan keyin `mapArt2`.

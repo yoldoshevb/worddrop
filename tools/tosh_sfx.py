@@ -97,3 +97,8 @@ w=np.zeros_like(mus); d=fftconvolve(np.tile(mus,2),ir)[len(mus):2*len(mus)]; mus
 def caw(d,f0):
     t=T(d); f=f0*(1+.12*np.sin(2*np.pi*34*t)); s=np.sign(np.sin(2*np.pi*np.cumsum(f)/SR))*.5+R.normal(size=len(t))*.5; return bp(s,1300,4200)*np.sin(np.pi*np.minimum(1,t/d))**.5
 out("bird",wet(np.concatenate([np.concatenate([caw(.07,900+60*i),np.zeros(int(.035*SR))]) for i in range(5)]),.12),"56k",.45)
+# Otto radiosi: qor aralash shovqin (o'yinda har takrorda pasayadi)
+sta=nz(ns(P,500,5200))*(.62+.22*per(P,3)+.16*per(P,7,1)); cr=np.zeros(int(P*SR))
+for _ in range(90): add(cr,np.exp(-T(.012)*500)*R.choice([-1,1])*R.uniform(.5,1.6),R.uniform(0,P))
+whi=np.sin(2*np.pi*np.cumsum(1250+520*per(P,1)+160*per(P,5,2))/SR)*.16*np.clip(per(P,2),0,1)
+loop("static",sta*.5+cr*2+whi)

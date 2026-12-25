@@ -1,4 +1,4 @@
-"""Og'iz harakati: har ovoz fayli uchun soniyasiga 14 ta og'iz shakli → fronted/tosh1/lips.v1.json
+"""Og'iz harakati: har ovoz fayli uchun soniyasiga 14 ta og'iz shakli → fronted/tosh1/lips.v2.json
   Tovush balandligi qachon gapirayotganini, fonemalar qaysi shakl kerakligini aytadi. python3 tools/tosh_lips.py
   0 yopiq (m b p, jimlik) · 1 tishlar (s z t d n k) · 2 katta (a) · 3 dumaloq (o) · 4 kichik (u w) · 5 yoyiq (e i) · 6 til (l th) · 7 lab tishda (f v)"""
 import json, re, subprocess, os, numpy as np
@@ -19,11 +19,11 @@ def line(f, t):
         z = [q for q in z if q[0] != last] or z; last = r[j] = max(z, key=lambda q: q[1] + (.75 if q[0] in "07" else 0))[0]   # bir shakl ketma-ket turib qolmaydi
     return "".join(r)
 J = {}
-D = json.load(open(O + "story.v2.json"))
+D = json.load(open(O + "story.v3.json"))
 for i, j, p in [(b["id"], i, p) for b in D["b"] for i, p in enumerate(b["p"])] + [(b["id"] + "_" + o["k"], 0, o["p"]) for b in D["b"] if "ch" in b for o in b["ch"]["o"]] + [(e["id"], 0, e["p"]) for e in D["e"]]:
     if len(p) > 3 and p[3] != "n": J["v/" + (p[4] if len(p) > 4 else f"{i}_{j}")] = p[1]
-for k, z in json.load(open(O + "people.v1.json")).items():
+for k, z in json.load(open(O + "people.v2.json")).items():
     for n, t, c in [(f"i{j}", a[1], a[3]) for j, a in enumerate(z["i"])] + [(f"s{q}{j}", a[1], a[3]) for q, x in enumerate(z["s"]) for j, a in enumerate(x[1])] + [(f"{c}{j}", a[0], "") for c in "vwl" for j, a in enumerate(z.get(c, []))]:
         if c != "n": J[f"p/{k}_{n}"] = t
 R = {f: line(O + f + ".mp3", t) for f, t in J.items() if os.path.exists(O + f + ".mp3")}
-json.dump(R, open(O + "lips.v1.json", "w"), separators=(",", ":")); print(len(R), "/", len(J), sum(map(len, R.values())), {c: sum(r.count(c) for r in R.values()) for c in "01234567"})
+json.dump(R, open(O + "lips.v2.json", "w"), separators=(",", ":")); print(len(R), "/", len(J), sum(map(len, R.values())), {c: sum(r.count(c) for r in R.values()) for c in "01234567"})

@@ -1,4 +1,4 @@
-# «Tosh»: yo'ldagi odamlar. Har birining vazifasi (tosh.v8.js, ODAMLAR), kichik hikoyasi va gaplari.
+# «Tosh»: yo'ldagi odamlar. Har birining vazifasi (tosh.v9.js, ODAMLAR), kichik hikoyasi va gaplari.
 # i tanishuv, s kichik hikoyalar, v kelganda, w uddalasa, l uddalamasa. Kadr: (rasm, inglizcha, o'zbekcha, ovoz)
 import json
 P = {
@@ -88,8 +88,10 @@ P = {
  v=[("Close your eyes. Now imagine this word wearing a hat.", "Ko'zingizni yuming. Endi shu so'zni shlyapada tasavvur qiling."), ("I have a spoon that looks exactly like this word.", "Menda xuddi shu so'zga o'xshaydigan qoshiq bor."), ("The sillier it is, the longer it stays. That is science.", "Qancha bema'ni bo'lsa, shuncha uzoq turadi. Bu fan.")],
  w=[("See? Now you can never forget it. Sorry.", "Ko'rdingizmi? Endi hech qachon unutolmaysiz. Uzr.")], l=[("Then it was not silly enough. We will find a worse one.", "Demak, yetarlicha bema'ni emas ekan. Battarini topamiz.")]),
 }
+from tosh_people2 import P2
+P.update(P2)
 if __name__ == "__main__":
     for k, z in P.items():
         for q in [z["i"]] + [x[1] for x in z["s"]]:
             for j, a in enumerate(q): q[j] = list(a) + (["n"] if len(a) == 3 else [])
-    t = json.dumps(P, ensure_ascii=False, separators=(",", ":")); assert not set("ʻ‘ʼ’ı—") & set(t), set("ʻ‘ʼ’ı—") & set(t); open("fronted/tosh1/people.v1.json", "w").write(t); print(len(t))
+    t = json.dumps(P, ensure_ascii=False, separators=(",", ":")); assert not set("ʻ‘ʼ’ı—") & set(t), set("ʻ‘ʼ’ı—") & set(t); open("fronted/tosh1/people.v2.json", "w").write(t); print(len(t))

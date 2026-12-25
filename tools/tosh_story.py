@@ -1,5 +1,5 @@
 # WordDrop — «Tosh»: asosiy takrorlash o'yinining hikoyasi (original matn).
-# Hikoyachi inglizcha (Kokoro), o'zbekchasi komiks yozuvida. python3 tools/tosh_story.py → fronted/tosh1/story.v2.json
+# Hikoyachi inglizcha (Kokoro), o'zbekchasi komiks yozuvida. python3 tools/tosh_story.py → fronted/tosh1/story.v3.json
 # Kadr: (rasm, inglizcha, o'zbekcha[, ovoz]). Ovoz: n hikoyachi, s Samir, v Vera, i nazoratchi, a Arsen, r Remi, m Mila, l Leo, t Teo, o Nino, c bola, h qahramon.
 # at — balandlik (m). tw=1 — burilish. ch — tanlov: [matn, natija kaliti, oqibat kadri].
 ACTS = [("Shahar", "town", 0), ("Zaytunzor", "olive", 900), ("Cho'l", "desert", 2400), ("Dovon", "snow", 4300), ("Bulut ustida", "cloud", 6500), ("Narigi yonbag'ir", "down", 8400)]
@@ -226,12 +226,17 @@ E = [
 ]
 VO = dict(n=("bm_george", .92), s=("bm_fable", .95), v=("bf_emma", .92), i=("bm_lewis", .95), c=("bf_lily", 1.02),
   # yo'ldagi odamlar: har biriga alohida ovoz (ovoz yoki aralashma, tezlik, balandlik)
-  a=("am_puck", 1.0), r=("am_michael*.62+am_echo*.38", .84), m=("af_heart", 1.08, 1.05), l=("am_liam", 1.0, 1.2), t=("am_eric", .96, 1.27), o=("af_sky", .98, 1.16), h=("am_michael", .88))
+  a=("am_puck", 1.0), r=("am_michael*.62+am_echo*.38", .84), m=("af_heart", 1.08, 1.05), l=("am_liam", 1.0, 1.2), t=("am_eric", .96, 1.27), o=("af_sky", .98, 1.16), h=("am_michael", .88),
+  # ikkinchi kitob: Emil (keksa, sekin), Rosa (qat'iy, past), Otto (radio orqali: "radio" suzgichi tosh_audio.py da)
+  e=("am_santa", .84), q=("bf_isabella", 1.0, .94), w=("am_onyx", .9, 1.03, "radio"))
+from tosh_book2 import ACTS2, B2, E2
+ACTS += ACTS2; B += B2; E += E2   # e<N> raqamlari o'zgarmasligi uchun yangilari faqat oxiriga
 if __name__ == "__main__":
     import json, sys, re
+    assert not [x for x in B2 for y in x['p'] if set('—ʻ‘ʼ’') & set(y[2]+y[1])]
     bad = [x for b in B for x in b["p"] if re.search("[ıʻ‘]", x[2])] + [e for e in E if re.search("[ıʻ‘]", e[3])]
     if bad: print("harf xatosi:", bad)
-    out = dict(v=1, acts=[dict(n=a, k=k, at=z) for a, k, z in ACTS], b=[], e=[]); n = 0; seen = []
+    out = dict(v=2, acts=[dict(n=a, k=k, at=z) for a, k, z in ACTS], b=[], e=[]); n = 0; seen = []
     for b in B:
         q = dict(id=b["id"], at=b["at"], t=b["t"], p=[[x[0], x[1], x[2], x[3] if len(x) > 3 else "n", *x[4:]] for x in b["p"]])
         for k in ("tw", "g"):
@@ -239,6 +244,6 @@ if __name__ == "__main__":
         if b.get("ch"): q["ch"] = dict(q=b["ch"][0], o=[dict(t=t, k=k, p=[c[0], c[1], c[2], "n"]) for t, k, c in b["ch"][1]])
         out["b"].append(q)
     for i, (pl, s, en, uz, *q) in enumerate(E): out["e"].append(dict(id="e%d" % i, pl=pl, p=[s, en, uz, *(q or ["n"])]))
-    json.dump(out, open("fronted/tosh1/story.v2.json", "w"), ensure_ascii=False, separators=(",", ":"))
+    json.dump(out, open("fronted/tosh1/story.v3.json", "w"), ensure_ascii=False, separators=(",", ":"))
     A = [b["at"] for b in B]; assert A == sorted(A) and len({b["id"] for b in B}) == len(B)
     print(len(B), "voqea,", sum(len(b["p"]) for b in B), "kadr,", len(E), "uchrashuv, burilish:", sum(b.get("tw", 0) for b in B)); print(sorted({x[0].split(":")[0] + ":" + x[0].split(":")[1] for b in B for x in b["p"] if ":" in x[0]} | {e[1].split(":")[0] + ":" + e[1].split(":")[1] for e in E}))
