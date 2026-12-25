@@ -4,7 +4,7 @@
 
 December entries group changes by date. The earlier version numbers below are preserved from the original release log.
 
-## Next release · Lighter on phones, weather for every district
+## 2026-12-25 · Lighter on phones, weather for every district
 
 - The library and the review game no longer stall on ordinary phones. The page behind them sleeps while they are open, shelf glass and scenery are drawn once and reused, and long chapters open with a fraction of the page elements. The look stays the same.
 - The review game measures the phone and picks a steady frame rate for it.
