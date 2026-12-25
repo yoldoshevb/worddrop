@@ -1092,3 +1092,11 @@ Egasining talablari: hammasi 100% LaTeX bo'lsin, joy keng va tartibli bo'lsin, i
 - 1-bob bepul, `sort` = 54. Janr: «Falsafa», «Klassika», «Ekzistensializm» («Falsafa» javoni, JS o'zgarmadi). Din, xalqlar va yahudiylar haqidagi davrga xos keskin gaplar `warn_uz` da ogohlantirilgan.
 - Muqova: egasi yuborgan rasm (736×1103), `fronted/lit-covers/stirner-the-ego-and-its-own.v1.jpg` / `.webp`, 600×899. Undagi «A new translation for modern readers» yozuvi boshqa nashrniki, nashr izohida aytilgan.
 - lit-sync faqat shu id bilan ishga tushiriladi (Muqaddas Kitob I–VII bazada yashirilgan, ularni sinxronlamang).
+## 2026-12-25 — Yangi asar: Jean Webster, «Daddy-Long-Legs» / «Uzunoyoq dadajon» (to'liq matn) (egasi: «1. ni tanlaylikchi?»)
+- `content/adabiyot/webster-daddy-long-legs.json`: to'liq matn (`edition: full`), daraja B1–B2. Muallifning asl inglizchasi (1912, Project Gutenberg #157, ingliz imlosi), o'zbekcha tarjima WordDrop'niki. Inglizcha matn manba bilan so'zma-so'z solishtirilgan, o'zbekchasi boshidan oxirigacha inglizchasi bilan qayta o'qilgan: tushib qolgan joy yo'q.
+- Kitobda bob yo'q: muqaddima va xatlar 24 bobga jamlangan, bob nomlari WordDrop'niki (`part` yo'q): 1031 xatboshi, ~37,3 ming so'z, har bobda 10 lug'at va 3 savol, xulosa va izoh.
+- Xat sanasi, murojaati, imzosi va P.S. o'z qatorida (`\n`, `meta.verse_lines: true`), she'rlar ham qatorma-qator. Judi chizgan rasmlar o'rnida `[Drawing: …]` / `[Rasm: …]` tavsifi bor (1912-yilgi nashrga qarab yozilgan).
+- Doimiy nomlar: Daddy-Long-Legs = Uzunoyoq dadajon, Daddy dear = dadajonginam, Master Jervie = janob Jervi, Trustee = Homiy, John Grier Home = Jon Grier Uyi, Lock Willow = Lok-Uillou.
+- 1-bob bepul, `sort` = 22. Janr: «Roman», «Klassika», «Ulg'ayish romani» («Klassik nasr» javoni, JS o'zgarmadi). Oxiridagi sir blurb va qahramonlar ro'yxatida ochilmagan: shundayligicha qolsin.
+- Muqova: egasi yuborgan rasm (735×1137), `fronted/lit-covers/webster-daddy-long-legs.v1.jpg` / `.webp`, 600×928.
+- lit-sync faqat shu id bilan ishga tushiriladi (Muqaddas Kitob I–VII bazada yashirilgan, ularni sinxronlamang).
