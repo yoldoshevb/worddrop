@@ -1,0 +1,940 @@
+{
+ "id": "poe-the-cask-of-amontillado",
+ "title": "The Cask of Amontillado",
+ "author": "Edgar Allan Poe",
+ "year": 1846,
+ "orig_lang": "en",
+ "edition": "full",
+ "level": "C1",
+ "genres": [
+  "Hikoya",
+  "Klassika",
+  "Gotika"
+ ],
+ "sort": 20,
+ "free_chapters": 1,
+ "published": true,
+ "cover": {
+  "bg": "#000000",
+  "ink": "#FDA90A",
+  "accent": "#3FA99A",
+  "motif": "none",
+  "img": "/lit-covers/poe-the-cask-of-amontillado.v1.webp"
+ },
+ "meta": {
+  "title_uz": "Amontilyado bochkasi",
+  "orig_title": "The Cask of Amontillado",
+  "blurb_uz": "Italiya, karnaval kechasi. Montresor o'zini haqorat qilgan Fortunatodan qasos olmoqchi, lekin buni hech kim bilmasligi kerak. U tahdid qilmaydi, janjallashmaydi. Shunchaki jilmayib, do'stini bir bochka noyob sharobni tatib ko'rishga taklif qiladi va yerto'laga boshlaydi.",
+  "why_uz": "Poning eng mashhur hikoyalaridan biri: qotil mukammal qasosini xotirjam va xushmuomalalik bilan aytib beradi, deyarli har bir gapida yashirin ma'no bor. 15–20 daqiqada o'qib chiqsa bo'ladi. Katta qismi qisqa suhbatlardan iborat, lekin eskirgan va kitobiy so'zlar ham uchraydi.",
+  "author_uz": "Edgar Allan Po (1809–1849) — amerikalik yozuvchi, shoir va tanqidchi. Qo'rqinchli va ruhiy hikoyalar ustasi, detektiv janrining asoschilaridan. «Qarg'a» she'ri, «Fosh etuvchi yurak», «Asherlar uyining qulashi» va «Morg ko'chasidagi qotillik» asarlari bilan mashhur.",
+  "warn_uz": "Hikoyada oldindan o'ylangan shafqatsiz qotillik bor va uni qotilning o'zi pushaymonsiz aytib beradi. Qahramonlar ko'p ichadi. Oxirgi bob og'ir tuyulishi mumkin.",
+  "edition_uz": "To'liq matn. Hikoya 1846-yilda chiqqan, Po 1849-yilda vafot etgan — asar jamoat mulki. Inglizcha matn Poning o'ziniki, qisqartirilmagan. Faqat kursiv belgilari olib tashlangan, uzun xatboshilar gap chegarasida bo'lingan va eski nashrdagi bitta bosma xato (Montressor) to'g'rilangan. Lotincha va fransuzcha iboralar Po yozganidek qoldirilgan, ma'nosi tarjima va izohlarda berilgan. Asl hikoya boblarga bo'linmagan: o'qish qulay bo'lishi uchun WordDrop uni 5 bobga ajratdi, bob nomlari ham bizniki. O'zbekcha parallel tarjima WordDrop'niki.",
+  "source_uz": "Manba: Edgar Allan Poe, «The Cask of Amontillado» (1846). Standard Ebooks matni olindi va Project Gutenberg #1063 bilan so'zma-so'z solishtirildi: farqlar yigirmatacha, asosan imlo va ayrim so'zlarda.",
+  "characters": [
+   {
+    "name": "Montresor",
+    "uz": "Montresor — hikoyachi, eski va boy xonadon vakili. Xushmuomala, sabrli va qasoskor."
+   },
+   {
+    "name": "Fortunato",
+    "uz": "Fortunato — hurmatli va boy odam, o'zini sharob bilimdoni deb biladi. Ismi italyanchada «omadli» degani."
+   },
+   {
+    "name": "Luchesi",
+    "uz": "Luchesi — sharobni yaxshi biladigan yana bir odam. O'zi hikoyada ko'rinmaydi, faqat nomi tilga olinadi."
+   }
+  ],
+  "themes": [
+   {
+    "t": "Revenge",
+    "uz": "Qasos — hikoyachi uni san'at asaridek rejalaydi, lekin qasos unga tinchlik berganmi, noma'lum."
+   },
+   {
+    "t": "Pride",
+    "uz": "Mag'rurlik — biri haqoratni kechira olmaydi, ikkinchisi bilimi bilan maqtanadi. Tuzoq ikkalasining mag'rurligiga qurilgan."
+   },
+   {
+    "t": "Irony",
+    "uz": "Kinoya — «uzoq umringiz uchun» kabi gaplar bir narsani aytadi, boshqasini bildiradi."
+   },
+   {
+    "t": "The unreliable narrator",
+    "uz": "Ishonchsiz hikoyachi — «mingta ozor» nima ekanini u hech qachon tushuntirmaydi. Unga ishonish-ishonmaslik o'zimizga bog'liq."
+   }
+  ]
+ },
+ "chapters": [
+  {
+   "part": null,
+   "title": "A Pipe of Amontillado",
+   "title_uz": "Bir bochka amontilyado",
+   "paras": [
+    {
+     "en": "The thousand injuries of Fortunato I had borne as I best could; but when he ventured upon insult, I vowed revenge. You, who so well know the nature of my soul, will not suppose, however, that I gave utterance to a threat. At length I would be avenged; this was a point definitively settled—but the very definitiveness with which it was resolved, precluded the idea of risk.",
+     "uz": "Fortunatoning mingta ozoriga qo'limdan kelgancha chidadim, lekin u meni haqorat qilishga jur'at etganda qasos olishga qasam ichdim. Ammo siz, ko'nglim tabiatini shunchalik yaxshi biladigan odam, og'zimdan biror tahdid chiqqan deb o'ylamassiz. Vaqti kelib qasosimni olaman, bu uzil-kesil hal qilingan edi. Lekin qarorning aynan shu qat'iyligi tavakkal haqidagi fikrga o'rin qoldirmasdi."
+    },
+    {
+     "en": "I must not only punish, but punish with impunity. A wrong is unredressed when retribution overtakes its redresser. It is equally unredressed when the avenger fails to make himself felt as such to him who has done the wrong.",
+     "uz": "Men nafaqat jazolashim, balki jazolab, o'zim jazosiz qolishim kerak edi. Agar qasoskorning o'zi jazoga yo'liqsa, yomonlikning o'chi olinmagan bo'ladi. Qasoskor yomonlik qilgan odamga undan kim o'ch olayotganini his qildira olmasa ham, o'ch xuddi shunday olinmay qoladi."
+    },
+    {
+     "en": "It must be understood, that neither by word nor deed had I given Fortunato cause to doubt my good will. I continued, as was my wont, to smile in his face, and he did not perceive that my smile now was at the thought of his immolation.",
+     "uz": "Shuni tushunish kerakki, men na so'zim, na ishim bilan Fortunatoga yaxshi niyatimga shubha qilish uchun sabab berdim. Odatimga ko'ra, yuziga qarab jilmayishda davom etdim, u esa endi uning halokatini o'ylab jilmayayotganimni sezmasdi."
+    },
+    {
+     "en": "He had a weak point—this Fortunato—although in other regards he was a man to be respected and even feared. He prided himself on his connoisseurship in wine. Few Italians have the true virtuoso spirit. For the most part their enthusiasm is adopted to suit the time and opportunity—to practise imposture upon the British and Austrian millionaires.",
+     "uz": "Bu Fortunatoning bitta zaif joyi bor edi, garchi boshqa jihatlardan u hurmat qilsa, hatto qo'rqsa arziydigan odam bo'lsa ham. U sharobning nozik bilimdoni ekani bilan faxrlanardi. Italiyaliklarning kamdan-kamida san'atning haqiqiy shinavandasiga xos ruh bo'ladi. Ularning ishtiyoqi ko'pincha vaqt va imkoniyatga moslangan, ingliz va avstriyalik millionerlarni aldash uchun o'ylab topilgan bo'ladi."
+    },
+    {
+     "en": "In painting and gemmary, Fortunato, like his countrymen, was a quack—but in the matter of old wines he was sincere. In this respect I did not differ from him materially: I was skilful in the Italian vintages myself, and bought largely whenever I could.",
+     "uz": "Rassomlik va qimmatbaho toshlar borasida Fortunato ham, yurtdoshlari kabi, soxta bilimdon edi, lekin eski sharoblar masalasida u samimiy edi. Bu jihatdan men undan unchalik farq qilmasdim: o'zim ham italyan sharoblarini yaxshi ajratardim va imkon bo'ldi deguncha ko'plab sotib olardim."
+    },
+    {
+     "en": "It was about dusk, one evening during the supreme madness of the carnival season, that I encountered my friend. He accosted me with excessive warmth, for he had been drinking much. The man wore motley. He had on a tight-fitting parti-striped dress, and his head was surmounted by the conical cap and bells. I was so pleased to see him, that I thought I should never have done wringing his hand.",
+     "uz": "Bir oqshom, karnaval mavsumining eng quturgan pallasida, g'ira-shira qorong'ida do'stimni uchratib qoldim. U ko'p ichgan ekan, men bilan haddan ziyod iliq so'rashdi. Ustida masxaraboz kiyimi bor edi: badaniga yopishib turgan ola-bula libos, boshida esa qo'ng'iroqchali uchli qalpoq. Uni ko'rganimdan shunchalik xursand edimki, qo'lini siqib hech qo'yib yubormasam kerak, deb o'yladim."
+    },
+    {
+     "en": "I said to him: “My dear Fortunato, you are luckily met. How remarkably well you are looking today! But I have received a pipe of what passes for Amontillado, and I have my doubts.”",
+     "uz": "Men unga dedim: «Aziz Fortunato, sizni uchratganim ayni muddao bo'ldi. Bugun juda ajoyib ko'rinyapsiz! Men amontilyado deb berilgan bir katta bochka sharob oldim, lekin shubham bor»."
+    },
+    {
+     "en": "“How?” said he. “Amontillado? A pipe? Impossible! And in the middle of the carnival!”",
+     "uz": "«Qanday qilib? — dedi u. — Amontilyado? Bochkasi bilan-a? Bo'lishi mumkin emas! Yana karnavalning qoq o'rtasida!»"
+    },
+    {
+     "en": "“I have my doubts,” I replied; “and I was silly enough to pay the full Amontillado price without consulting you in the matter. You were not to be found, and I was fearful of losing a bargain.”",
+     "uz": "«Shubham bor, — deb javob berdim. — Siz bilan maslahatlashmay, amontilyadoning to'liq narxini to'lab yuborib, ahmoqlik qildim. Sizni topib bo'lmadi, foydali savdoni qo'ldan chiqarishdan esa qo'rqdim»."
+    },
+    {
+     "en": "“Amontillado!”",
+     "uz": "«Amontilyado!»"
+    },
+    {
+     "en": "“I have my doubts.”",
+     "uz": "«Shubham bor»."
+    },
+    {
+     "en": "“Amontillado!”",
+     "uz": "«Amontilyado!»"
+    },
+    {
+     "en": "“And I must satisfy them.”",
+     "uz": "«Shubhamni tarqatishim ham kerak»."
+    },
+    {
+     "en": "“Amontillado!”",
+     "uz": "«Amontilyado!»"
+    },
+    {
+     "en": "“As you are engaged, I am on my way to Luchesi. If anyone has a critical turn, it is he. He will tell me—”",
+     "uz": "«Siz band ekansiz, men Luchesining oldiga ketyapman. Sharobni sinchiklab baholay oladigan odam bo'lsa, o'sha. U menga aytadi...»"
+    },
+    {
+     "en": "“Luchesi cannot tell Amontillado from Sherry.”",
+     "uz": "«Luchesi amontilyadoni xeresdan ajrata olmaydi»."
+    },
+    {
+     "en": "“And yet some fools will have it that his taste is a match for your own.”",
+     "uz": "«Shunga qaramay, ba'zi ahmoqlar uning didi siznikidan qolishmaydi, deb turib olishadi»."
+    },
+    {
+     "en": "“Come, let us go.”",
+     "uz": "«Qani, ketdik»."
+    },
+    {
+     "en": "“Whither?”",
+     "uz": "«Qayoqqa?»"
+    },
+    {
+     "en": "“To your vaults.”",
+     "uz": "«Yerto'lalaringizga»."
+    },
+    {
+     "en": "“My friend, no; I will not impose upon your good nature. I perceive you have an engagement. Luchesi—”",
+     "uz": "«Yo'q, do'stim, yaxshiligingizdan foydalanib, sizni ovora qilmayman. Ko'rib turibman, ishingiz bor ekan. Luchesi...»"
+    },
+    {
+     "en": "“I have no engagement;—come.”",
+     "uz": "«Hech qanday ishim yo'q. Yuring»."
+    },
+    {
+     "en": "“My friend, no. It is not the engagement, but the severe cold with which I perceive you are afflicted. The vaults are insufferably damp. They are encrusted with nitre.”",
+     "uz": "«Yo'q, do'stim. Gap ishingizda emas, ko'rib turibman, qattiq shamollabsiz. Yerto'lalar chidab bo'lmas darajada zax. Devorlarini selitra qoplagan»."
+    },
+    {
+     "en": "“Let us go, nevertheless. The cold is merely nothing. Amontillado! You have been imposed upon. And as for Luchesi, he cannot distinguish Sherry from Amontillado.”",
+     "uz": "«Baribir ketdik. Shamollash arzimagan narsa. Amontilyado! Sizni aldashibdi. Luchesiga kelsak, u xeresni amontilyadodan ajrata olmaydi»."
+    },
+    {
+     "en": "Thus speaking, Fortunato possessed himself of my arm. Putting on a mask of black silk, and drawing a roquelaire closely about my person, I suffered him to hurry me to my palazzo.",
+     "uz": "Shunday deb, Fortunato qo'ltig'imdan oldi. Men qora ipak niqobni taqib, plashimga yaxshilab o'randim-da, meni saroyim tomon shoshiltirib olib ketishiga yo'l qo'yib berdim."
+    }
+   ],
+   "gloss": [
+    {
+     "t": "injuries",
+     "uz": "ozorlar, yetkazilgan yomonliklar (injury)",
+     "ex": "I had borne the thousand injuries of Fortunato as I best could."
+    },
+    {
+     "t": "vowed revenge",
+     "uz": "qasos olishga qasam ichmoq (vow revenge)",
+     "ex": "When he ventured upon insult, I vowed revenge."
+    },
+    {
+     "t": "with impunity",
+     "uz": "jazosiz qolib",
+     "ex": "I must not only punish, but punish with impunity."
+    },
+    {
+     "t": "prided himself on",
+     "uz": "biror narsa bilan faxrlanmoq (pride oneself on)",
+     "ex": "He prided himself on his connoisseurship in wine."
+    },
+    {
+     "t": "quack",
+     "uz": "soxta bilimdon",
+     "ex": "In painting and gemmary, Fortunato was a quack."
+    },
+    {
+     "t": "dusk",
+     "uz": "g'ira-shira payt, oqshom",
+     "ex": "It was about dusk when I encountered my friend."
+    },
+    {
+     "t": "what passes for",
+     "uz": "go'yo ... deb hisoblanadigan narsa",
+     "ex": "I have received a pipe of what passes for Amontillado."
+    },
+    {
+     "t": "bargain",
+     "uz": "foydali savdo",
+     "ex": "I was fearful of losing a bargain."
+    },
+    {
+     "t": "vaults",
+     "uz": "yerto'lalar",
+     "ex": "“Whither?” “To your vaults.”"
+    },
+    {
+     "t": "damp",
+     "uz": "zax, nam",
+     "ex": "The vaults are insufferably damp."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "What kind of revenge does the narrator want?",
+     "o": [
+      "A quick fight in the street",
+      "One in which he is never punished and Fortunato knows who did it",
+      "One that makes Fortunato lose his money",
+      "One carried out by hired men"
+     ],
+     "a": 1,
+     "why_uz": "U ikki shart qo'yadi: o'zi jazosiz qolishi va qurbon kim o'ch olayotganini bilishi kerak."
+    },
+    {
+     "q": "What is Fortunato's weak point?",
+     "o": [
+      "He is afraid of the dark",
+      "He loves painting",
+      "He is proud of his knowledge of wine",
+      "He never trusts his friends"
+     ],
+     "a": 2,
+     "why_uz": "U o'zini sharobning nozik bilimdoni deb faxrlanadi va aynan shu faxri uni tuzoqqa tortadi."
+    },
+    {
+     "q": "Why does the narrator keep mentioning Luchesi?",
+     "o": [
+      "To make Fortunato jealous, so that he insists on coming",
+      "Because Luchesi is waiting at the palazzo",
+      "Because Luchesi sold him the wine",
+      "To warn Fortunato about an enemy"
+     ],
+     "a": 0,
+     "why_uz": "Raqibining nomini eshitgan Fortunato o'zi borishga qistaydi, hikoyachi esa uni go'yo qaytarayotgandek ko'rinadi."
+    }
+   ],
+   "recap_uz": "Hikoyachi Fortunatodan qattiq xafa bo'lgan va o'zi jazosiz qoladigan qasos o'ylagan. Karnaval oqshomida u mast Fortunatoni uchratib, shubhali bir bochka amontilyado olganini aytadi. Raqibi Luchesining nomini eshitgan Fortunato sharobni o'zi tatib ko'rmoqchi bo'ladi va hikoyachining yerto'lasiga shoshiladi.",
+   "note_uz": "Hikoyachi Fortunato aynan nima yomonlik qilganini aytmaydi, buni o'zingiz o'ylab ko'ring. «Amontillado» Ispaniyada tayyorlanadigan qimmat xeres (sherry) turi, shuning uchun Fortunatoning «amontilyadoni xeresdan ajrata olmaydi» degan gapi kulgili: bilimdonning o'zi yanglishyapti. «Pipe» bu yerda trubka emas, taxminan 500 litrli katta bochka. «Roquelaire» tizzagacha keladigan plash, «palazzo» esa italyancha saroy yoki katta uy."
+  },
+  {
+   "part": null,
+   "title": "The Vaults of the Montresors",
+   "title_uz": "Montresorlar yerto'lalari",
+   "paras": [
+    {
+     "en": "There were no attendants at home; they had absconded to make merry in honor of the time. I had told them that I should not return until the morning, and had given them explicit orders not to stir from the house. These orders were sufficient, I well knew, to insure their immediate disappearance, one and all, as soon as my back was turned.",
+     "uz": "Uyda xizmatkorlar yo'q edi: bayram sharafiga xursandchilik qilgani qochib ketishgan ekan. Men ularga ertalabgacha qaytmasligimni aytgan va uydan bir qadam ham jilmaslikni qat'iy buyurgan edim. Yaxshi bilardimki, orqamni o'girishim bilan hammasi darhol g'oyib bo'lishi uchun shu buyruqning o'zi yetarli edi."
+    },
+    {
+     "en": "I took from their sconces two flambeaux, and giving one to Fortunato, bowed him through several suites of rooms to the archway that led into the vaults. I passed down a long and winding staircase, requesting him to be cautious as he followed. We came at length to the foot of the descent, and stood together on the damp ground of the catacombs of the Montresors.",
+     "uz": "Devordagi tutqichlaridan ikkita mash'ala oldim, birini Fortunatoga berdim va uni ta'zim bilan bir necha xonalar orqali yerto'lalarga olib boradigan ravoqqa boshladim. Uzun aylanma zinadan tushar ekanman, ortimdan kelayotgan Fortunatodan ehtiyot bo'lishni so'radim. Nihoyat pastga yetdik va Montresorlar katakombalarining zax yerida yonma-yon turdik."
+    },
+    {
+     "en": "The gait of my friend was unsteady, and the bells upon his cap jingled as he strode.",
+     "uz": "Do'stim chayqalib yurar, har qadamida qalpog'idagi qo'ng'iroqchalar jiringlardi."
+    },
+    {
+     "en": "“The pipe,” said he.",
+     "uz": "«Bochka qani?» — dedi u."
+    },
+    {
+     "en": "“It is farther on,” said I; “but observe the white web-work which gleams from these cavern walls.”",
+     "uz": "«U nariroqda, — dedim men, — lekin mana bu g'or devorlarida yaltirayotgan oq to'rga qarang»."
+    },
+    {
+     "en": "He turned towards me, and looked into my eyes with two filmy orbs that distilled the rheum of intoxication.",
+     "uz": "U menga o'girildi va mastlikdan yoshlanib turgan ikki xira ko'zi bilan ko'zlarimga tikildi."
+    },
+    {
+     "en": "“Nitre?” he asked, at length.",
+     "uz": "«Selitrami?» — deb so'radi u nihoyat."
+    },
+    {
+     "en": "“Nitre,” I replied. “How long have you had that cough?”",
+     "uz": "«Selitra, — deb javob berdim. — Qachondan beri bunday yo'talasiz?»"
+    },
+    {
+     "en": "“Ugh! ugh! ugh!—ugh! ugh! ugh!—ugh! ugh! ugh!—ugh! ugh! ugh!—ugh! ugh! ugh!”",
+     "uz": "«O'hu! o'hu! o'hu! O'hu! o'hu! o'hu! O'hu! o'hu! o'hu! O'hu! o'hu! o'hu! O'hu! o'hu! o'hu!»"
+    },
+    {
+     "en": "My poor friend found it impossible to reply for many minutes.",
+     "uz": "Sho'rlik do'stim uzoq daqiqalar davomida javob bera olmadi."
+    },
+    {
+     "en": "“It is nothing,” he said, at last.",
+     "uz": "«Hechqisi yo'q», — dedi u oxiri."
+    },
+    {
+     "en": "“Come,” I said, with decision, “we will go back; your health is precious. You are rich, respected, admired, beloved; you are happy, as once I was. You are a man to be missed. For me it is no matter. We will go back; you will be ill, and I cannot be responsible. Besides, there is Luchesi—”",
+     "uz": "«Yuring, — dedim men qat'iy ohangda, — orqaga qaytamiz, sog'lig'ingiz qimmatli. Siz boysiz, sizni hurmat qilishadi, sizga havas qilishadi, sizni yaxshi ko'rishadi. Siz baxtlisiz, bir paytlar men ham shunday edim. Siz yo'qligi bilinadigan odamsiz. Men-ku, mayli. Qaytamiz, bo'lmasa kasal bo'lib qolasiz, men esa bunga javobgar bo'la olmayman. Buning ustiga, Luchesi ham bor...»"
+    },
+    {
+     "en": "“Enough,” he said; “the cough is a mere nothing; it will not kill me. I shall not die of a cough.”",
+     "uz": "«Bas, — dedi u, — yo'tal arzimagan narsa, u meni o'ldirmaydi. Men yo'taldan o'lmayman»."
+    },
+    {
+     "en": "“True—true,” I replied; “and, indeed, I had no intention of alarming you unnecessarily—but you should use all proper caution. A draught of this Medoc will defend us from the damps.”",
+     "uz": "«To'g'ri, to'g'ri, — deb javob berdim, — rostdan ham sizni bekordan bekorga xavotirga solmoqchi emasdim, lekin yaxshilab ehtiyot bo'lishingiz kerak. Mana bu medokdan bir qultum ichsak, bizni zaxdan saqlaydi»."
+    },
+    {
+     "en": "Here I knocked off the neck of a bottle which I drew from a long row of its fellows that lay upon the mould.",
+     "uz": "Shunday deb, tuproq ustida uzun qator bo'lib yotgan shishalardan birini oldim-da, bo'g'zini urib sindirdim."
+    },
+    {
+     "en": "“Drink,” I said, presenting him the wine.",
+     "uz": "«Iching», — dedim sharobni unga uzatib."
+    },
+    {
+     "en": "He raised it to his lips with a leer. He paused and nodded to me familiarly, while his bells jingled.",
+     "uz": "U ayyorona tirjayib, uni labiga olib bordi. So'ng to'xtab, menga yaqin do'stlardek bosh irg'adi, qo'ng'iroqchalari esa jiringladi."
+    },
+    {
+     "en": "“I drink,” he said, “to the buried that repose around us.”",
+     "uz": "«Atrofimizda orom olib yotgan marhumlar uchun ichaman», — dedi u."
+    },
+    {
+     "en": "“And I to your long life.”",
+     "uz": "«Men esa sizning uzoq umringiz uchun»."
+    }
+   ],
+   "gloss": [
+    {
+     "t": "attendants",
+     "uz": "xizmatkorlar",
+     "ex": "There were no attendants at home."
+    },
+    {
+     "t": "explicit",
+     "uz": "aniq, qat'iy aytilgan",
+     "ex": "I had given them explicit orders not to stir from the house."
+    },
+    {
+     "t": "one and all",
+     "uz": "hammasi, bittasi ham qolmay",
+     "ex": "They would disappear, one and all, as soon as my back was turned."
+    },
+    {
+     "t": "winding",
+     "uz": "aylanma, buralib ketgan",
+     "ex": "I passed down a long and winding staircase."
+    },
+    {
+     "t": "cautious",
+     "uz": "ehtiyotkor",
+     "ex": "I requested him to be cautious as he followed."
+    },
+    {
+     "t": "gait",
+     "uz": "yurish, qadam tashlash",
+     "ex": "The gait of my friend was unsteady."
+    },
+    {
+     "t": "gleams",
+     "uz": "yaltiramoq, miltillamoq (gleam)",
+     "ex": "Observe the white web-work which gleams from these cavern walls."
+    },
+    {
+     "t": "a man to be missed",
+     "uz": "yo'qligi bilinadigan odam",
+     "ex": "You are a man to be missed."
+    },
+    {
+     "t": "draught",
+     "uz": "qultum (o'qilishi: «draft»)",
+     "ex": "A draught of this Medoc will defend us from the damps."
+    },
+    {
+     "t": "leer",
+     "uz": "ayyorona tirjayish",
+     "ex": "He raised it to his lips with a leer."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "Why are there no servants in the house?",
+     "o": [
+      "They are asleep",
+      "They have gone out to enjoy the carnival",
+      "They have been sent to buy wine",
+      "They are ill"
+     ],
+     "a": 1,
+     "why_uz": "Hikoyachi «ertalabgacha kelmayman, uydan chiqmanglar» deydi va hammasi bayramga qochib ketishini oldindan biladi."
+    },
+    {
+     "q": "What does the narrator suggest when Fortunato coughs?",
+     "o": [
+      "That they should go back for the sake of his health",
+      "That he should take off his cap",
+      "That they should call a doctor",
+      "That he should walk faster"
+     ],
+     "a": 0,
+     "why_uz": "U qaytishni taklif qiladi, lekin shu zahoti Luchesini eslatadi, shuning uchun Fortunato qaytmaydi."
+    },
+    {
+     "q": "To whom does Fortunato drink?",
+     "o": [
+      "To the narrator's health",
+      "To Luchesi",
+      "To the carnival",
+      "To the dead who are buried around them"
+     ],
+     "a": 3,
+     "why_uz": "U atrofda dafn etilgan marhumlar uchun ichadi, hikoyachi esa uning «uzoq umri» uchun."
+    }
+   ],
+   "recap_uz": "Xizmatkorlar bayramga ketgan, uy bo'm-bo'sh. Hikoyachi Fortunatoni mash'ala bilan zax yerto'laga, Montresorlar oilasi dafn etilgan katakombalarga olib tushadi. Fortunato qattiq yo'taladi, hikoyachi esa g'amxo'r do'stdek qaytishni taklif qiladi, lekin Luchesini ham eslatib qo'yadi. Ular medok ichib, yo'lda davom etishadi.",
+   "note_uz": "Bu bobdagi gaplarning ko'pi ikki ma'noli. Fortunato «yo'taldan o'lmayman» deydi, hikoyachi esa «to'g'ri, to'g'ri» deb qo'shiladi: nimadan o'lishini u biladi. «Sizning uzoq umringiz uchun» degan qadah so'zi ham shunday. Buni adabiyotda dramatik kinoya (dramatic irony) deyishadi: o'quvchi qahramondan ko'proq biladi. «Nitre» (selitra) zax devorlarda oq qatlam bo'lib chiqadigan tuz, «Medoc» esa Fransiyaning Medok hududidan chiqadigan qizil sharob."
+  },
+  {
+   "part": null,
+   "title": "The Sign of the Mason",
+   "title_uz": "Mason belgisi",
+   "paras": [
+    {
+     "en": "He again took my arm, and we proceeded.",
+     "uz": "U yana qo'ltig'imdan oldi va yo'limizda davom etdik."
+    },
+    {
+     "en": "“These vaults,” he said, “are extensive.”",
+     "uz": "«Bu yerto'lalar juda katta ekan», — dedi u."
+    },
+    {
+     "en": "“The Montresors,” I replied, “were a great and numerous family.”",
+     "uz": "«Montresorlar ulug' va odami ko'p xonadon bo'lgan», — deb javob berdim."
+    },
+    {
+     "en": "“I forget your arms.”",
+     "uz": "«Gerbingiz esimda yo'q»."
+    },
+    {
+     "en": "“A huge human foot d'or, in a field azure; the foot crushes a serpent rampant whose fangs are imbedded in the heel.”",
+     "uz": "«Moviy maydonda ulkan tilla inson oyog'i. Oyoq boshini ko'targan ilonni ezib turibdi, ilonning tishlari esa tovonga botgan»."
+    },
+    {
+     "en": "“And the motto?”",
+     "uz": "«Shiori-chi?»"
+    },
+    {
+     "en": "“Nemo me impune lacessit.”",
+     "uz": "«Nemo me impune lacessit» (Menga tekkan jazosiz qolmaydi)."
+    },
+    {
+     "en": "“Good!” he said.",
+     "uz": "«Yaxshi!» — dedi u."
+    },
+    {
+     "en": "The wine sparkled in his eyes and the bells jingled. My own fancy grew warm with the Medoc. We had passed through walls of piled bones, with casks and puncheons intermingling, into the inmost recesses of the catacombs. I paused again, and this time I made bold to seize Fortunato by an arm above the elbow.",
+     "uz": "Uning ko'zlarida sharob chaqnar, qo'ng'iroqchalari jiringlardi. Medok mening xayolimni ham qizdirdi. Biz uyulgan suyaklar orasida katta-kichik bochkalar aralashib yotgan devorlardan o'tib, katakombalarning eng ichkari burchaklariga yetgan edik. Men yana to'xtadim va bu safar Fortunatoning qo'lidan, tirsagining yuqorisidan ushlashga jur'at etdim."
+    },
+    {
+     "en": "“The nitre!” I said: “see, it increases. It hangs like moss upon the vaults. We are below the river's bed. The drops of moisture trickle among the bones. Come, we will go back ere it is too late. Your cough—”",
+     "uz": "«Selitra! — dedim men. — Qarang, u ko'payyapti. Yerto'la shiftlarida yo'sindek osilib turibdi. Biz daryo tubining ostidamiz. Suv tomchilari suyaklar orasidan sizib oqyapti. Yuring, kech bo'lmasdan qaytamiz. Yo'talingiz...»"
+    },
+    {
+     "en": "“It is nothing,” he said; “let us go on. But first, another draught of the Medoc.”",
+     "uz": "«Hechqisi yo'q, — dedi u, — yuravering. Lekin avval medokdan yana bir qultum»."
+    },
+    {
+     "en": "I broke and reached him a flagon of De Grâve. He emptied it at a breath. His eyes flashed with a fierce light. He laughed and threw the bottle upwards with a gesticulation I did not understand.",
+     "uz": "Men bir shisha De Gravning bo'g'zini sindirib, unga uzatdim. U shishani bir nafasda bo'shatdi. Ko'zlarida yovvoyi olov chaqnadi. U kulib, men tushunmagan bir imo bilan shishani yuqoriga otdi."
+    },
+    {
+     "en": "I looked at him in surprise. He repeated the movement—a grotesque one.",
+     "uz": "Men unga hayron bo'lib qaradim. U o'sha harakatni takrorladi, juda g'alati harakat edi."
+    },
+    {
+     "en": "“You do not comprehend?” he said.",
+     "uz": "«Tushunmayapsizmi?» — dedi u."
+    },
+    {
+     "en": "“Not I,” I replied.",
+     "uz": "«Yo'q», — deb javob berdim."
+    },
+    {
+     "en": "“Then you are not of the brotherhood.”",
+     "uz": "«Demak, siz birodarlikdan emassiz»."
+    },
+    {
+     "en": "“How?”",
+     "uz": "«Qanaqasiga?»"
+    },
+    {
+     "en": "“You are not of the masons.”",
+     "uz": "«Siz masonlardan emassiz»."
+    },
+    {
+     "en": "“Yes, yes,” I said, “yes, yes.”",
+     "uz": "«Ha, ha, — dedim men, — ha, ha»."
+    },
+    {
+     "en": "“You? Impossible! A mason?”",
+     "uz": "«Sizmi? Bo'lishi mumkin emas! Masonmisiz?»"
+    },
+    {
+     "en": "“A mason,” I replied.",
+     "uz": "«Masonman», — deb javob berdim."
+    },
+    {
+     "en": "“A sign,” he said.",
+     "uz": "«Belgisini ko'rsating», — dedi u."
+    },
+    {
+     "en": "“It is this,” I answered, producing a trowel from beneath the folds of my roquelaire.",
+     "uz": "«Mana u», — deb javob berdim va plashim burmalari ostidan andava chiqardim."
+    },
+    {
+     "en": "“You jest,” he exclaimed, recoiling a few paces. “But let us proceed to the Amontillado.”",
+     "uz": "«Hazillashyapsiz! — deb xitob qildi u bir necha qadam orqaga tisarilib. — Mayli, amontilyado tomon yuraveraylik»."
+    },
+    {
+     "en": "“Be it so,” I said, replacing the tool beneath the cloak, and again offering him my arm. He leaned upon it heavily. We continued our route in search of the Amontillado. We passed through a range of low arches, descended, passed on, and descending again, arrived at a deep crypt, in which the foulness of the air caused our flambeaux rather to glow than flame.",
+     "uz": "«Shunday bo'la qolsin», — dedim men, asbobni plashim ostiga qaytarib solib, yana unga qo'limni tutdim. U qo'limga og'ir suyandi. Amontilyadoni izlab yo'limizda davom etdik. Bir qator past ravoqlar ostidan o'tdik, pastga tushdik, yurdik, yana pastga tushdik va chuqur bir sag'anaga yetib keldik. Bu yerning havosi shunchalik buzuq ediki, mash'alalarimiz alangalanmay, faqat cho'g'lanib turardi."
+    }
+   ],
+   "gloss": [
+    {
+     "t": "arms",
+     "uz": "gerb (coat of arms)",
+     "ex": "“I forget your arms.”"
+    },
+    {
+     "t": "fangs",
+     "uz": "ilonning zaharli tishlari",
+     "ex": "The serpent's fangs are imbedded in the heel."
+    },
+    {
+     "t": "motto",
+     "uz": "shior",
+     "ex": "“And the motto?” he asked."
+    },
+    {
+     "t": "sparkled",
+     "uz": "chaqnamoq (sparkle)",
+     "ex": "The wine sparkled in his eyes."
+    },
+    {
+     "t": "made bold to",
+     "uz": "biror ishga jur'at etmoq (make bold to)",
+     "ex": "I made bold to seize Fortunato by the arm."
+    },
+    {
+     "t": "moss",
+     "uz": "yo'sin",
+     "ex": "The nitre hangs like moss upon the vaults."
+    },
+    {
+     "t": "trickle",
+     "uz": "tomchilab sizib oqmoq",
+     "ex": "The drops of moisture trickle among the bones."
+    },
+    {
+     "t": "grotesque",
+     "uz": "g'alati, beo'xshov",
+     "ex": "He repeated the movement, a grotesque one."
+    },
+    {
+     "t": "trowel",
+     "uz": "andava, g'isht teruvchining kurakchasi",
+     "ex": "He produced a trowel from beneath his cloak."
+    },
+    {
+     "t": "recoiling",
+     "uz": "orqaga tisarilmoq (recoil)",
+     "ex": "“You jest,” he exclaimed, recoiling a few paces."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "What does the family motto of the Montresors mean?",
+     "o": [
+      "Wine brings truth",
+      "The family comes first",
+      "No one attacks me without being punished",
+      "Peace to the dead"
+     ],
+     "a": 2,
+     "why_uz": "Lotincha shior «menga tekkan jazosiz qolmaydi» degani, ya'ni hikoyachining o'yini oldindan aytib turibdi."
+    },
+    {
+     "q": "Why does Fortunato make a strange movement with the bottle?",
+     "o": [
+      "It is a secret sign of the Freemasons",
+      "He is trying to hit the narrator",
+      "The bottle is too heavy",
+      "He wants more wine"
+     ],
+     "a": 0,
+     "why_uz": "Bu masonlarning yashirin belgisi, hikoyachi uni tushunmagani uchun Fortunato «siz birodarlikdan emassiz» deydi."
+    },
+    {
+     "q": "What does the narrator show as his \"sign\"?",
+     "o": [
+      "A ring",
+      "A key",
+      "A mask",
+      "A trowel"
+     ],
+     "a": 3,
+     "why_uz": "U plashi ostidan andava chiqaradi. Fortunato buni hazil deb o'ylaydi."
+    }
+   ],
+   "recap_uz": "Ikkalasi katakombalarning ichkarisiga kirib boradi. Fortunato hikoyachining oilaviy gerbi va shiorini so'raydi. Keyin u masonlarning yashirin belgisini qiladi, hikoyachi esa «men ham masonman» deb andava ko'rsatadi. Fortunato bundan kuladi va ular havosi buzuq chuqur sag'anaga yetib kelishadi.",
+   "note_uz": "Bu yerda so'z o'yini bor: inglizchada «mason» ham masonlar yashirin jamiyatining a'zosi, ham tosh teruvchi usta degani. Fortunato birinchisini so'raydi, hikoyachi ikkinchisini ko'rsatadi va andava nimaga kerakligi tez orada ma'lum bo'ladi. Shior lotincha: «Nemo me impune lacessit». Uni Shotlandiya qirollari ham ishlatgan. «D'or» fransuzcha «tilla» degani, «rampant» esa gerbda old qismini ko'tarib turgan jonivor. «De Grâve» Fransiyaning Grav hududi sharobi, nomi inglizcha «grave» (qabr) so'ziga o'xshaydi."
+  },
+  {
+   "part": null,
+   "title": "The Niche",
+   "title_uz": "Tokcha",
+   "paras": [
+    {
+     "en": "At the most remote end of the crypt there appeared another less spacious. Its walls had been lined with human remains, piled to the vault overhead, in the fashion of the great catacombs of Paris. Three sides of this interior crypt were still ornamented in this manner.",
+     "uz": "Sag'ananing eng uzoq chetida undan torroq yana bir sag'ana ko'rindi. Uning devorlari bo'ylab, Parijning mashhur katakombalaridagi kabi, odam suyaklari to tepadagi gumbazgacha terilgan edi. Bu ichki sag'ananing uch tomoni hamon shu tarzda bezalgan edi."
+    },
+    {
+     "en": "From the fourth the bones had been thrown down, and lay promiscuously upon the earth, forming at one point a mound of some size. Within the wall thus exposed by the displacing of the bones, we perceived a still interior recess, in depth about four feet, in width three, in height six or seven. It seemed to have been constructed for no especial use in itself, but formed merely the interval between two of the colossal supports of the roof of the catacombs, and was backed by one of their circumscribing walls of solid granite.",
+     "uz": "To'rtinchi tomondagi suyaklar esa ag'darib tashlangan, yerda betartib sochilib yotar, bir joyda ancha katta uyum hosil qilgan edi. Suyaklar olingach ochilib qolgan devorda yana bir ichki tokchani ko'rdik: chuqurligi to'rt futcha, eni uch fut, balandligi olti yoki yetti fut. Aftidan, u biror maxsus maqsadda qurilmagan, shunchaki katakombalar shiftini ko'tarib turgan ikkita ulkan ustun orasidagi bo'shliq edi. Orqasini esa katakombalarni o'rab turgan yaxlit granit devorlardan biri to'sib turardi."
+    },
+    {
+     "en": "It was in vain that Fortunato, uplifting his dull torch, endeavored to pry into the depths of the recess. Its termination the feeble light did not enable us to see.",
+     "uz": "Fortunato xira mash'alasini ko'tarib, tokchaning ichkarisiga ko'z tashlashga urindi, lekin behuda. Zaif yorug'likda uning oxirini ko'ra olmasdik."
+    },
+    {
+     "en": "“Proceed,” I said; “herein is the Amontillado. As for Luchesi—”",
+     "uz": "«Kiravering, — dedim men, — amontilyado shu yerda. Luchesiga kelsak...»"
+    },
+    {
+     "en": "“He is an ignoramus,” interrupted my friend, as he stepped unsteadily forward, while I followed immediately at his heels. In an instant he had reached the extremity of the niche, and finding his progress arrested by the rock, stood stupidly bewildered.",
+     "uz": "«U nodonning o'zi», — deb gapimni bo'ldi do'stim va gandiraklab oldinga yurdi, men esa izma-iz ergashdim. Bir zumda u tokchaning oxiriga yetdi va yo'lini qoya to'sganini ko'rib, esankirab, ahmoqona turib qoldi."
+    },
+    {
+     "en": "A moment more and I had fettered him to the granite. In its surface were two iron staples, distant from each other about two feet, horizontally. From one of these depended a short chain, from the other a padlock. Throwing the links about his waist, it was but the work of a few seconds to secure it. He was too much astounded to resist. Withdrawing the key I stepped back from the recess.",
+     "uz": "Yana bir lahza o'tib, men uni granitga zanjirband qilgan edim. Devorda bir xil balandlikda, bir-biridan ikki futcha uzoqlikda ikkita temir halqa bor edi. Biridan kalta zanjir, ikkinchisidan qulf osilib turardi. Zanjirni beliga aylantirib, qulflab qo'yish bir necha soniyalik ish bo'ldi. U shunchalik hayratda ediki, qarshilik ko'rsata olmadi. Kalitni sug'urib olib, tokchadan orqaga chekindim."
+    },
+    {
+     "en": "“Pass your hand,” I said, “over the wall; you cannot help feeling the nitre. Indeed it is very damp. Once more let me implore you to return. No? Then I must positively leave you. But I must first render you all the little attentions in my power.”",
+     "uz": "«Qo'lingizni devor ustidan yurgizib ko'ring, — dedim men, — selitrani sezmay iloji yo'q. Rostdan ham juda zax. Sizdan yana bir bor o'tinib so'rayman: qaytaylik. Yo'qmi? Unda sizni tashlab ketishga majburman. Lekin avval qo'limdan kelgan barcha kichik iltifotlarni ko'rsatishim kerak»."
+    },
+    {
+     "en": "“The Amontillado!” ejaculated my friend, not yet recovered from his astonishment.",
+     "uz": "«Amontilyado!» — deb qichqirdi hali hayratidan o'ziga kelmagan do'stim."
+    },
+    {
+     "en": "“True,” I replied; “the Amontillado.”",
+     "uz": "«To'g'ri, — deb javob berdim, — amontilyado»."
+    },
+    {
+     "en": "As I said these words I busied myself among the pile of bones of which I have before spoken. Throwing them aside, I soon uncovered a quantity of building stone and mortar. With these materials and with the aid of my trowel, I began vigorously to wall up the entrance of the niche.",
+     "uz": "Shu so'zlarni aytib, boya aytganim suyaklar uyumini titkilashga tushdim. Ularni chetga uloqtirdim va tez orada ostidan ancha qurilish toshi bilan qorishma chiqdi. Shu ashyolar va andavam yordamida tokchaning og'ziga g'ayrat bilan devor tera boshladim."
+    }
+   ],
+   "gloss": [
+    {
+     "t": "remote",
+     "uz": "olis, uzoq",
+     "ex": "At the most remote end of the crypt there appeared another."
+    },
+    {
+     "t": "lined with",
+     "uz": "bo'ylab ... bilan qoplangan",
+     "ex": "Its walls had been lined with human remains."
+    },
+    {
+     "t": "recess",
+     "uz": "devordagi chuqurcha, tokcha",
+     "ex": "We perceived a still interior recess."
+    },
+    {
+     "t": "feeble",
+     "uz": "zaif, kuchsiz",
+     "ex": "The feeble light did not enable us to see."
+    },
+    {
+     "t": "ignoramus",
+     "uz": "nodon, johil",
+     "ex": "“He is an ignoramus,” interrupted my friend."
+    },
+    {
+     "t": "bewildered",
+     "uz": "esankiragan, gangib qolgan",
+     "ex": "He stood stupidly bewildered."
+    },
+    {
+     "t": "fettered",
+     "uz": "kishanlamoq, zanjirband qilmoq (fetter)",
+     "ex": "A moment more and I had fettered him to the granite."
+    },
+    {
+     "t": "padlock",
+     "uz": "osma qulf",
+     "ex": "From one staple hung a chain, from the other a padlock."
+    },
+    {
+     "t": "astounded",
+     "uz": "qattiq hayratda qolgan",
+     "ex": "He was too much astounded to resist."
+    },
+    {
+     "t": "mortar",
+     "uz": "qurilish qorishmasi",
+     "ex": "I uncovered a quantity of building stone and mortar."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "What does the narrator do to Fortunato in the niche?",
+     "o": [
+      "He gives him the wine",
+      "He chains him to the wall",
+      "He leaves him alone in the dark",
+      "He takes his mask"
+     ],
+     "a": 1,
+     "why_uz": "Fortunato gangib turganida uni zanjir bilan granit devorga qulflab qo'yadi."
+    },
+    {
+     "q": "Why does Fortunato not fight back?",
+     "o": [
+      "He thinks that the police are coming",
+      "He is asleep",
+      "His arm is broken",
+      "He is too surprised to resist"
+     ],
+     "a": 3,
+     "why_uz": "Matnda «he was too much astounded to resist» deyilgan: u hayratdan qarshilik ko'rsata olmaydi."
+    },
+    {
+     "q": "What has the narrator hidden under the bones?",
+     "o": [
+      "Stones and mortar for a wall",
+      "The cask of Amontillado",
+      "A sword",
+      "The key of the house"
+     ],
+     "a": 0,
+     "why_uz": "Suyaklar ostida qurilish toshi va qorishma bor: hammasi oldindan tayyorlab qo'yilgan."
+    }
+   ],
+   "recap_uz": "Ichki sag'ananing devorida tor va qorong'i tokcha bor. Hikoyachi «amontilyado shu yerda» deydi va Fortunato ichkariga kiradi. Hikoyachi uni bir zumda granit devorga zanjirband qiladi. So'ng suyaklar ostiga yashirilgan tosh va qorishmani chiqarib, tokchaning og'ziga devor tera boshlaydi.",
+   "note_uz": "Hikoyachi hatto hozir ham muloyim gapiradi: «o'tinib so'rayman, qaytaylik», «kichik iltifotlar». Uning xushmuomalaligi qo'pol so'zdan ham qo'rqinchliroq eshitiladi. To'rt fut taxminan 1,2 metr, olti-yetti fut esa 1,8–2,1 metr: joy bir odam tik turadigancha. Parij katakombalarida haqiqatan ham millionlab odamning suyaklari terib qo'yilgan. «Promiscuously» bu yerda eski ma'noda: betartib, aralash-quralash."
+  },
+  {
+   "part": null,
+   "title": "For the Love of God",
+   "title_uz": "Xudo haqi",
+   "paras": [
+    {
+     "en": "I had scarcely laid the first tier of my masonry when I discovered that the intoxication of Fortunato had in a great measure worn off. The earliest indication I had of this was a low moaning cry from the depth of the recess. It was not the cry of a drunken man.",
+     "uz": "Devorimning birinchi qatorini terib bo'lar-bo'lmas, Fortunatoning mastligi ancha tarqalib qolganini payqadim. Buning ilk belgisi tokchaning ichkarisidan eshitilgan past, ingroqqa o'xshash faryod bo'ldi. Bu mast odamning faryodi emas edi."
+    },
+    {
+     "en": "There was then a long and obstinate silence. I laid the second tier, and the third, and the fourth; and then I heard the furious vibrations of the chain. The noise lasted for several minutes, during which, that I might hearken to it with the more satisfaction, I ceased my labors and sat down upon the bones.",
+     "uz": "Keyin uzoq va o'jar sukunat cho'kdi. Men ikkinchi qatorni terdim, uchinchisini, to'rtinchisini ham. Shunda zanjirning g'azab bilan silkitilayotganini eshitdim. Shovqin bir necha daqiqa davom etdi. Uni ko'proq rohatlanib tinglash uchun ishimni to'xtatib, suyaklar ustiga o'tirdim."
+    },
+    {
+     "en": "When at last the clanking subsided, I resumed the trowel, and finished without interruption the fifth, the sixth, and the seventh tier. The wall was now nearly upon a level with my breast. I again paused, and holding the flambeaux over the mason-work, threw a few feeble rays upon the figure within.",
+     "uz": "Nihoyat sharaqlash tingach, yana andavani qo'lga oldim va beshinchi, oltinchi, yettinchi qatorlarni to'xtamay tugatdim. Devor endi deyarli ko'ksimga yetgan edi. Men yana to'xtadim va mash'alani terilgan devor ustidan tutib, ichkaridagi gavdaga bir necha zaif nur tushirdim."
+    },
+    {
+     "en": "A succession of loud and shrill screams, bursting suddenly from the throat of the chained form, seemed to thrust me violently back. For a brief moment I hesitated—I trembled. Unsheathing my rapier, I began to grope with it about the recess; but the thought of an instant reassured me.",
+     "uz": "Zanjirband gavdaning bo'g'zidan to'satdan otilib chiqqan ketma-ket baland, chiyildoq qichqiriqlar meni go'yo kuch bilan orqaga itarib yubordi. Bir lahza ikkilandim, titradim. Shamshirimni qinidan sug'urib, u bilan tokcha ichini paypaslay boshladim, lekin bir onlik o'y meni tinchlantirdi."
+    },
+    {
+     "en": "I placed my hand upon the solid fabric of the catacombs, and felt satisfied. I reapproached the wall. I replied to the yells of him who clamored. I reechoed—I aided—I surpassed them in volume and in strength. I did this, and the clamorer grew still.",
+     "uz": "Qo'limni katakombalarning mustahkam devoriga qo'ydim va ko'nglim joyiga tushdi. Devorga yana yaqinlashdim. Baqirayotgan odamning faryodlariga javob qaytardim. Unga aks sado bo'ldim, jo'r bo'ldim, ovozimning balandligi va kuchi bilan undan o'tib tushdim. Shunday qildim va baqirayotgan odam jim bo'ldi."
+    },
+    {
+     "en": "It was now midnight, and my task was drawing to a close. I had completed the eighth, the ninth, and the tenth tier. I had finished a portion of the last and the eleventh; there remained but a single stone to be fitted and plastered in. I struggled with its weight; I placed it partially in its destined position.",
+     "uz": "Yarim tun bo'lgan, ishim ham oxirlab qolgan edi. Sakkizinchi, to'qqizinchi va o'ninchi qatorlarni tugatgandim. Oxirgi, o'n birinchi qatorning ham bir qismini terib bo'lgandim; joyiga qo'yib, suvaydigan bittagina tosh qolgan edi. Uning og'irligi bilan olishib, uni mo'ljaldagi joyiga yarim-yorti o'rnatdim."
+    },
+    {
+     "en": "But now there came from out the niche a low laugh that erected the hairs upon my head. It was succeeded by a sad voice, which I had difficulty in recognising as that of the noble Fortunato. The voice said—",
+     "uz": "Shu payt tokchadan past kulgi eshitildi va sochlarim tikka bo'lib ketdi. Ortidan g'amgin ovoz keldi. Bu olijanob Fortunatoning ovozi ekanini zo'rg'a tanidim. Ovoz shunday dedi:"
+    },
+    {
+     "en": "“Ha! ha! ha!—he! he!—a very good joke indeed—an excellent jest. We will have many a rich laugh about it at the palazzo—he! he! he!—over our wine—he! he! he!”",
+     "uz": "«Ha-ha-ha! He-he! Juda yaxshi hazil bo'ldi-da, ajoyib hazil. Saroyda buni eslab hali ko'p maza qilib kulamiz, he-he-he! Sharob ichib o'tirib, he-he-he!»"
+    },
+    {
+     "en": "“The Amontillado!” I said.",
+     "uz": "«Amontilyado!» — dedim men."
+    },
+    {
+     "en": "“He! he! he!—he! he! he!—yes, the Amontillado. But is it not getting late? Will not they be awaiting us at the palazzo, the Lady Fortunato and the rest? Let us be gone.”",
+     "uz": "«He-he-he! He-he-he! Ha, amontilyado. Lekin kech bo'lib qolmayaptimi? Saroyda bizni Fortunato xonim va boshqalar kutib o'tirishgandir? Ketdik endi»."
+    },
+    {
+     "en": "“Yes,” I said, “let us be gone.”",
+     "uz": "«Ha, — dedim men, — ketdik»."
+    },
+    {
+     "en": "“For the love of God, Montresor!”",
+     "uz": "«Xudo haqi, Montresor!»"
+    },
+    {
+     "en": "“Yes,” I said, “for the love of God!”",
+     "uz": "«Ha, — dedim men, — Xudo haqi!»"
+    },
+    {
+     "en": "But to these words I hearkened in vain for a reply. I grew impatient. I called aloud:",
+     "uz": "Lekin bu so'zlarga javobni behuda kutdim. Sabrim tugadi. Baland ovozda chaqirdim:"
+    },
+    {
+     "en": "“Fortunato!”",
+     "uz": "«Fortunato!»"
+    },
+    {
+     "en": "No answer. I called again:",
+     "uz": "Javob yo'q. Yana chaqirdim:"
+    },
+    {
+     "en": "“Fortunato!”",
+     "uz": "«Fortunato!»"
+    },
+    {
+     "en": "No answer still. I thrust a torch through the remaining aperture and let it fall within. There came forth in return only a jingling of the bells.",
+     "uz": "Hamon javob yo'q. Qolgan tirqishdan bir mash'alani tiqib, ichkariga tashlab yubordim. Javoban faqat qo'ng'iroqchalarning jiringlashi eshitildi."
+    },
+    {
+     "en": "My heart grew sick—on account of the dampness of the catacombs. I hastened to make an end of my labor. I forced the last stone into its position; I plastered it up. Against the new masonry I re-erected the old rampart of bones. For the half of a century no mortal has disturbed them. In pace requiescat!",
+     "uz": "Yuragim behuzur bo'ldi, katakombalarning zaxligidan. Ishimni tugatishga shoshildim. Oxirgi toshni zo'rlab joyiga kirgizdim, atrofini suvadim. Yangi devor oldiga suyaklardan iborat eski to'siqni qayta tikladim. Yarim asrdan beri ularni hech bir inson bezovta qilgani yo'q. In pace requiescat! (Tinch yotsin!)"
+    }
+   ],
+   "gloss": [
+    {
+     "t": "tier",
+     "uz": "qator, qavat",
+     "ex": "I had scarcely laid the first tier of my masonry."
+    },
+    {
+     "t": "worn off",
+     "uz": "tarqalmoq, ta'siri o'tib ketmoq (wear off)",
+     "ex": "The intoxication of Fortunato had in a great measure worn off."
+    },
+    {
+     "t": "moaning",
+     "uz": "ingragan",
+     "ex": "I heard a low moaning cry from the depth of the recess."
+    },
+    {
+     "t": "ceased",
+     "uz": "to'xtatmoq (cease)",
+     "ex": "I ceased my labors and sat down upon the bones."
+    },
+    {
+     "t": "subsided",
+     "uz": "tinmoq, pasaymoq (subside)",
+     "ex": "When at last the clanking subsided, I resumed the trowel."
+    },
+    {
+     "t": "shrill",
+     "uz": "chiyildoq",
+     "ex": "There came a succession of loud and shrill screams."
+    },
+    {
+     "t": "grope",
+     "uz": "paypaslamoq",
+     "ex": "I began to grope with my rapier about the recess."
+    },
+    {
+     "t": "drawing to a close",
+     "uz": "oxirlab qolmoq (draw to a close)",
+     "ex": "It was midnight, and my task was drawing to a close."
+    },
+    {
+     "t": "jest",
+     "uz": "hazil",
+     "ex": "It was a very good joke indeed, an excellent jest."
+    },
+    {
+     "t": "aperture",
+     "uz": "tirqish, teshik",
+     "ex": "I thrust a torch through the remaining aperture."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "Why does the narrator stop working when he hears the chain?",
+     "o": [
+      "He feels sorry for Fortunato",
+      "He is tired",
+      "He wants to enjoy the sound",
+      "He is afraid of the servants"
+     ],
+     "a": 2,
+     "why_uz": "U tovushni ko'proq rohatlanib tinglash uchun suyaklar ustiga o'tiradi."
+    },
+    {
+     "q": "What does Fortunato say when only one stone is left?",
+     "o": [
+      "That he will call the police",
+      "That it is all an excellent joke",
+      "That he will pay for the wine",
+      "That Luchesi will find him"
+     ],
+     "a": 1,
+     "why_uz": "U buni ajoyib hazil deb, saroyda birga kulishlarini aytadi va ketishni so'raydi."
+    },
+    {
+     "q": "How long has Fortunato's body been behind the wall?",
+     "o": [
+      "For one night",
+      "For ten years",
+      "For a hundred years",
+      "For half a century"
+     ],
+     "a": 3,
+     "why_uz": "«For the half of a century no mortal has disturbed them»: hikoyachi voqeani ellik yil o'tib aytib beryapti."
+    }
+   ],
+   "recap_uz": "Fortunato hushyor tortib, ingraydi, zanjirni silkitadi, qichqiradi, lekin hikoyachi devorni qatorma-qator teraveradi. Oxirgi tosh qolganda Fortunato hammasini hazilga burmoqchi bo'ladi va Xudo haqi yolvoradi. So'ng u jim bo'ladi, faqat qo'ng'iroqchalari jiringlaydi. Hikoyachi oxirgi toshni qo'yadi va ellik yildan beri buni hech kim bilmaydi.",
+   "note_uz": "Yuragi behuzur bo'lganda hikoyachi darrov sababini aytadi: «zaxlikdan». Balki bu vijdondir, Po buni bizga qoldiradi. Birinchi bobdagi shartni ham eslang: qasoskor jazosiz qolishi va qurbon buni kim qilayotganini bilishi kerak edi. Ikkalasi ham bajarildi, lekin u nega ellik yildan keyin ham bu haqda gapiryapti? «In pace requiescat» lotincha «tinch yotsin» degani, marhumlar haqida aytiladi. Bu so'z Fortunatogami yoki hikoyachining o'zigami?"
+  }
+ ]
+}

@@ -1046,3 +1046,10 @@ Egasining talablari: hammasi 100% LaTeX bo'lsin, joy keng va tartibli bo'lsin, i
 - `lit.v130.js` (`lit.v129.js` o'rnida; keyingi tuzatishlar faqat v130+ ga, v129 eski ochiq sahifalar uchun bir nashr turadi): javon shishasida `backdrop-filter` yo'q, o'rniga har kitobning pastki qismida bir marta chiziladigan xira nusxa (`.lj-bl`); bobda so'zlar faqat ekranga yaqin xatboshilarda bosiladigan qilinadi (`live`, birinchi 8 tasi darhol); xatcho'p lentasi SVG emas canvas; o'qish chizig'i `transform`; qidiruv faqat javonni yangilaydi (140 ms). Siljiyotgan element ustiga `backdrop-filter` qaytarilmasin.
 - `tosh.art.v7.js`: jonli sahna (`canvas.__lv`) `liveBg` bilan chiziladi: osmon va dengiz 8 kadr/s, `mid1`/`mid2` qatlamlari 240 px li tayyor bo'laklar (`strips`), kir va chiroqlar alohida (`wires`), mayda toshlar yo'l bo'lagida (`peb`), jihozlar `spr`. Hikoya kadrlari eski `bg` yo'lida. Ko'rinish v6 bilan solishtirilgan, farq 1% dan kam.
 - `tosh.v7.js` `pace()`: tezlik darajasi (to'liq, 2x, 2x + 30 kadr, 1.5x + 30 kadr) o'lchanib, `wd_ts_pace` da saqlanadi.
+
+## 2026-12-25 — Yangi asar: Edgar Allan Poe, «The Cask of Amontillado» / «Amontilyado bochkasi» (to'liq matn) (egasi: «3. Ni tanlayman»)
+- `content/adabiyot/poe-the-cask-of-amontillado.json`: to'liq matn (`edition: full`), daraja C1. Inglizchasi Poning asl matni (Standard Ebooks, Gutenberg #1063 bilan so'zma-so'z solishtirilgan; kursiv olib tashlangan, «Montressor» bosma xatosi to'g'rilangan), har xatboshiga o'zbekcha tarjima WordDrop'niki.
+- WordDrop hikoyani 5 bobga ajratdi, bob nomlari ham bizniki (`part` yo'q): 98 xatboshi, ~2,3 ming so'z, har bobda 10 lug'at va 3 savol, xulosa va izoh.
+- 1-bob bepul, `sort` = 20. Janr: «Hikoya», «Klassika», «Gotika» («Klassik nasr» javoni, JS o'zgarmadi).
+- Muqova: egasi yuborgan rasm, `fronted/lit-covers/poe-the-cask-of-amontillado.v1.jpg` / `.webp`, 600×958.
+- lit-sync faqat shu id bilan ishga tushiriladi (Muqaddas Kitob I–VII bazada yashirilgan, ularni sinxronlamang).
