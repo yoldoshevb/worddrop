@@ -1053,3 +1053,10 @@ Egasining talablari: hammasi 100% LaTeX bo'lsin, joy keng va tartibli bo'lsin, i
 - 1-bob bepul, `sort` = 20. Janr: «Hikoya», «Klassika», «Gotika» («Klassik nasr» javoni, JS o'zgarmadi).
 - Muqova: egasi yuborgan rasm, `fronted/lit-covers/poe-the-cask-of-amontillado.v1.jpg` / `.webp`, 600×958.
 - lit-sync faqat shu id bilan ishga tushiriladi (Muqaddas Kitob I–VII bazada yashirilgan, ularni sinxronlamang).
+
+## 2026-12-25 — Yangi asar: E. T. A. Hoffmann, «The Sandman» / «Qumchi» (to'liq matn) (egasi: «Mana muqovasi»)
+- `content/adabiyot/hoffmann-the-sandman.json`: to'liq matn (`edition: full`), daraja C1. Inglizchasi J. T. Bealby tarjimasi (1885, «Weird Tales», Gutenberg #31377), nemischa asli (Gutenberg #6341) bilan solishtirilgan: tushib qolgan xatboshi yo'q, besh joy asliga qarab tuzatildi (nashr izohida yozilgan). Har xatboshiga o'zbekcha tarjima WordDrop'niki.
+- WordDrop hikoyani 18 bobga ajratdi, bob nomlari ham bizniki (`part` yo'q): 204 xatboshi, ~14,6 ming so'z, har bobda 9–10 lug'at va 3 savol, xulosa va izoh.
+- 1-bob bepul, `sort` = 20. Janr: «Hikoya», «Klassika», «Gotika» («Klassik nasr» javoni, JS o'zgarmadi).
+- Muqova: egasi yuborgan rasm (asli 259×400), `fronted/lit-covers/hoffmann-the-sandman.v1.jpg` / `.webp`, 600×927. Rasmda ism «Hoffman» deb yozilgan, kutubxonada to'g'risi «Hoffmann».
+- lit-sync faqat shu id bilan ishga tushiriladi (Muqaddas Kitob I–VII bazada yashirilgan, ularni sinxronlamang).
