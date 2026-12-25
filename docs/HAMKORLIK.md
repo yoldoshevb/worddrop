@@ -1060,3 +1060,8 @@ Egasining talablari: hammasi 100% LaTeX bo'lsin, joy keng va tartibli bo'lsin, i
 - 1-bob bepul, `sort` = 20. Janr: «Hikoya», «Klassika», «Gotika» («Klassik nasr» javoni, JS o'zgarmadi).
 - Muqova: egasi yuborgan rasm (asli 259×400), `fronted/lit-covers/hoffmann-the-sandman.v1.jpg` / `.webp`, 600×927. Rasmda ism «Hoffman» deb yozilgan, kutubxonada to'g'risi «Hoffmann».
 - lit-sync faqat shu id bilan ishga tushiriladi (Muqaddas Kitob I–VII bazada yashirilgan, ularni sinxronlamang).
+## 2026-12-25 — Yangi yil bezagi ko'zga tashlanadigan bo'ldi (tosh.art.v8.js, tosh.v8.js) (egasi: «Nimaga yangi yil mavzusi juda pas va sezilmas»)
+- Sabab: archa har ~1240 birlikda bitta edi, chiroqlar faqat `town` da uylar orasida, qahramonlarda bezak yo'q edi.
+- 15-dekabr–10-yanvar (`newY`): kadr tepasida chiroqlar (`festoon`), tosh atrofida chiroqlar (`wreath`, to'g'ri javobda hammasi yonadi), dam olish joyida katta archa va sovg'alar (`o.nx` — turgan joy), yo'l bo'ylab archalar ikki barobar tez, qor bo'lsa qor odam, qalpoqlar (Nazo va Remi'dan tashqari), it bug'u shoxida, qahramon sovg'a qutisida o'tiradi. Tunda mushak (`salute`), 31-dekabr 18:00 dan 1-yanvar 05:00 gacha ko'p (`EV.eve`).
+- «Haqiqiy» rejimda ob-havo haqiqiyligicha qoladi (qor faqat rostdan yog'sa), «Odatiy» rejimda bayram kunlari doim qorli.
+- `nySay()`: sahnadagi narsaga bog'langan bayram so'zlari. Miltillash 3 holatli tayyor rasm bilan, kadrga ortiqcha yuk yo'q. Chiroqlar toshdagi so'zni yopmasin.

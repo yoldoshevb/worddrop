@@ -4,6 +4,11 @@
 
 December entries group changes by date. The earlier version numbers below are preserved from the original release log.
 
+## Next release · A New Year you can see
+
+- The review game dresses up from 15 December to 10 January: lights across the frame and around the stone, a large tree with presents where the hero rests, holiday hats, antlers for the dog, a snowman when it snows and fireworks at night.
+- Captions teach holiday words tied to what is on screen.
+
 ## 2026-12-25 · Lighter on phones, weather for every district
 
 - The library and the review game no longer stall on ordinary phones. The page behind them sleeps while they are open, shelf glass and scenery are drawn once and reused, and long chapters open with a fraction of the page elements. The look stays the same.
