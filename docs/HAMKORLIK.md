@@ -1084,3 +1084,4 @@ Egasining talablari: hammasi 100% LaTeX bo'lsin, joy keng va tartibli bo'lsin, i
 - Joylar: `hope, tracks, gate, still, dawn`. Palitra o'ziniki, relyef `AL` orqali eskisidan (down, snow, desert, cloud, olive). Kodda qor yoki tovush tekshirilsa `bk()` ishlatiladi, `act().k` emas. «still» — `pal()` rangni oladi, faqat odam va it rangda (`keepC`); u yerda mehmon ham, ob-havo ham, bayram bezagi ham yo'q. `quietday` voqeasi ataylab matnsiz va tovushsiz (`QT`).
 - Mehmonlar: Rosa — `shop()`, so'z juftlari `C` (noto'g'ri variant inglizchada aytilmaydigan bo'lsin); Otto — `tune()`, `[to'g'ri|o'xshash|o'xshash]`, qayta tinglaganda `NZ` pasayadi; Emil — `aloud()`: nutqni tanish → yozib olib solishtirish → shunchaki aytish. Aytilgan so'zlar `T.em` da, uning toshida ko'rinadi.
 - Xarita: 44-voqeadan keyin `mapArt2`.
+- Izlar (`trackA`): perspektivada; tosh izi, uning ichida oyoq izi, yonida it panjasi. Bir marta chizilib, tayyor rasm qayta ishlatiladi.
