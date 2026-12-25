@@ -4,8 +4,10 @@
 
 December entries group changes by date. The earlier version numbers below are preserved from the original release log.
 
-## Next release · Weather for every district
+## Next release · Lighter on phones, weather for every district
 
+- The library and the review game no longer stall on ordinary phones. The page behind them sleeps while they are open, shelf glass and scenery are drawn once and reused, and long chapters open with a fraction of the page elements. The look stays the same.
+- The review game measures the phone and picks a steady frame rate for it.
 - The review scene now follows the weather of your own district: all 175 districts and the main cities of Uzbekistan, picked from a list or found by location. Only the district name is kept, never the exact point.
 - Until you choose a place the scene no longer assumes Tashkent.
 - Place coordinates: GeoNames (CC BY 4.0) and Wikipedia.
