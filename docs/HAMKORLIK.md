@@ -1100,3 +1100,11 @@ Egasining talablari: hammasi 100% LaTeX bo'lsin, joy keng va tartibli bo'lsin, i
 - 1-bob bepul, `sort` = 22. Janr: «Roman», «Klassika», «Ulg'ayish romani» («Klassik nasr» javoni, JS o'zgarmadi). Oxiridagi sir blurb va qahramonlar ro'yxatida ochilmagan: shundayligicha qolsin.
 - Muqova: egasi yuborgan rasm (735×1137), `fronted/lit-covers/webster-daddy-long-legs.v1.jpg` / `.webp`, 600×928.
 - lit-sync faqat shu id bilan ishga tushiriladi (Muqaddas Kitob I–VII bazada yashirilgan, ularni sinxronlamang).
+## 2026-12-26 — Yangi asar: L. M. Montgomery, «The Blue Castle» / «Moviy qasr» (to'liq matn) (egasi: «1. ni qo'ldan yasalgan muqova bilan qo'shib tursangiz»)
+- `content/adabiyot/montgomery-the-blue-castle.json`: to'liq matn (`edition: full`), daraja B2–C1. Muallifning asl inglizchasi (1926, Project Gutenberg #67979), yigirmaga yaqin terish xatosi Standard Ebooks nashri bilan solishtirib tuzatilgan; o'zbekcha tarjima WordDrop'niki.
+- Kitobdagidek 45 bob (`part` yo'q), 1541 xatboshi, ~68 ming so'z, har bobda 10 lug'at va 3 savol, xulosa va izoh. Bob nomlari WordDrop'niki (asl nusxada faqat raqam).
+- She'riy satrlar o'z qatorida (`\n`, `meta.verse_lines: true`): 11- va 38-boblar.
+- Doimiy nomlar: Valancy = Valansi (Doss), Barney Snaith = Barni Sneyt, Roaring Abel = Guldurak Abel, Cissy = Sissi, Mistawis = Mistavis, Deerwood = Dirvud, Moonlight = Oydinim, Bluebeard's Chamber = Ko'ksoqol xonasi. Valansi bilan Barni 26-bobdan «sen»lashadi.
+- 1-bob bepul, `sort` = 23. Janr: «Roman», «Klassika», «Sevgi» («Klassik nasr» javoni, JS o'zgarmadi). Syujet burilishlari blurb va qahramonlar ro'yxatida ochilmagan: shundayligicha qolsin.
+- Muqova VAQTINCHALIK, WordDrop chizgan: `fronted/lit-covers/montgomery-the-blue-castle.v1.jpg` / `.webp`, 600×900. Egasi o'zinikini yuborsa: `.v2.jpg` / `.v2.webp` qo'shiladi, JSON'da `cover.img` va ranglar yangilanadi, `edition_uz` oxiridagi muqova haqidagi gap olib tashlanadi, so'ng lit-sync.
+- lit-sync faqat shu id bilan ishga tushiriladi (Muqaddas Kitob I–VII bazada yashirilgan, ularni sinxronlamang).
