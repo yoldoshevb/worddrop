@@ -1108,3 +1108,9 @@ Egasining talablari: hammasi 100% LaTeX bo'lsin, joy keng va tartibli bo'lsin, i
 - 1-bob bepul, `sort` = 23. Janr: «Roman», «Klassika», «Sevgi» («Klassik nasr» javoni, JS o'zgarmadi). Syujet burilishlari blurb va qahramonlar ro'yxatida ochilmagan: shundayligicha qolsin.
 - Muqova VAQTINCHALIK, WordDrop chizgan: `fronted/lit-covers/montgomery-the-blue-castle.v1.jpg` / `.webp`, 600×900. Egasi o'zinikini yuborsa: `.v2.jpg` / `.v2.webp` qo'shiladi, JSON'da `cover.img` va ranglar yangilanadi, `edition_uz` oxiridagi muqova haqidagi gap olib tashlanadi, so'ng lit-sync.
 - lit-sync faqat shu id bilan ishga tushiriladi (Muqaddas Kitob I–VII bazada yashirilgan, ularni sinxronlamang).
+## 2026-12-26 — So'z ovozi butun ilovada (voice.v1.js, voice/, lit.v131.js, sat.v10.js, mlwords.v2.js, mlwr.v12.js) (egasi: «Telegramda jim-jit bo'lib qoladi»)
+- Sabab: Telegram ichki brauzerida `speechSynthesis` yo'q; Kokoro so'zlari (4595) faqat Tosh'ga ulangan edi.
+- `window.__wdVoice`: `say(matn)`, `speak(matn)` (Kokoro → qurilma → server), `warm([...])`, `has`. Yangi joyda so'z o'qitilsa `speechSynthesis` emas, shu ishlatiladi. Uzun matn (bob, test) bunga kirmaydi.
+- Ro'yxat `voice/words.v1.txt`: qator raqami = id; id < 4595 — `tosh1/w/<id>.mp3`, qolgani 8 tadan `voice/<n>.bin` (Cloudflare 20 000 fayl chegarasi uchun; bir bob so'zlari bir to'plamga tushadi).
+- Yangi so'z: kutubxonaga asar qo'shilgach yoki `tools/voice_extra.txt` ga yozib, `tools/word_audio.py list`, `gen`, `pack`. Ro'yxat faqat oxiridan o'sadi. Ro'yxat keshi 1 yil: fayl nomini `words.v2.txt` qiling (voice.v1.js → v2 va asbobda ham), eski `.bin` larga tegmang.
+- `key()` JS va Python'da bir xil bo'lsin. Muqaddas Kitob lug'ati kirmagan (bazada yashirilgan). Fransuz tili o'zgarmadi.

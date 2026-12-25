@@ -4,6 +4,11 @@
 
 December entries group changes by date. The earlier version numbers below are preserved from the original release log.
 
+## 2026-12-26 · Every word can be heard, inside Telegram too
+
+- Word audio no longer depends on the browser's own voice, which Telegram's in-app browser does not have. More than 16,000 words and phrases now play a recorded Kokoro voice: Multilevel and IELTS vocabulary, the most frequent English words, the SAT list and the glossary of every published library chapter.
+- The same voice is used across word cards, the review game, the library, the word garden and SAT. Adding a library word plays it once. Words outside the list fall back to the device voice, then to the server voice.
+
 ## 2026-12-25 · The Stone, book two
 
 - The review game's story continues past the school: 37 new chapters and 24 small encounters about a gate on the next hill, a man with an empty stone, and what is left when the answer turns out to be missing. Five new landscapes, one of which slowly loses its colour. The story darkens, the game never punishes: words and metres stay.

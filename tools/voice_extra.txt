@@ -1,0 +1,700 @@
+contemplate
+devastating
+absurd
+elaborate
+predicament
+transform
+meticulous
+articulate
+captivate
+hypothesis
+phenomenal
+crucial
+deadline
+negotiate
+delegate
+achievement
+anxious
+content
+loser
+proficient
+relieved
+capable
+resilient
+initiative
+insane
+effective
+harvest
+apartment
+basis
+sustainable
+profound
+assertive
+proud
+clearly
+encourage
+genre
+brookhaven
+endemic
+milestone
+assume
+advantage
+entertainment
+canvas
+consistency
+currently
+disability
+concise
+renewable
+alone
+justify
+sequel
+cognitive
+except
+attach
+forbid
+consequently
+expertise
+cast
+setback
+definite
+perspective
+overwhelmed
+deforestation
+company
+persuade
+significant
+fiction
+chapter
+double
+contradict
+budget
+biodiversity
+cotton
+ecosystem
+cool‑down
+could i have it with milk and sugar?
+counteroffer
+critic
+cryptocurrency
+curiosity
+current
+custom
+customs declaration
+daredevil
+dawn
+debug
+decarbonise
+delay
+delve
+detour
+dialectic
+dietary fiber
+diplomacy
+direction
+director
+disagreeable
+discernment
+discount
+discourse
+do you have any vegetarian snacks?
+dominate
+drizzle
+drowsy
+dusk
+earthquake
+electoral
+eloquent
+empower
+encryption
+energy storage
+enlighten
+entropy
+epistemology
+eruption
+eternal
+evacuate
+excess
+exfiltration
+expedition
+exploratory
+falter
+fascination
+feedback
+festive
+firewall
+flabbergasted
+flawless
+flexibility
+flight manifest
+floodplain
+flourish
+folklore
+forecast
+freight train
+friction
+gap
+gerrymander
+gestation
+gladly
+glare
+glycemic index
+grasped
+grid
+grid parity
+haggle
+harsh
+have a go
+hazardous
+heatwave
+heritage
+hesitation
+high-quality
+horizon
+humidity
+hustle
+hydropower
+hypnagogic
+i would like to order a coffee, please.
+i’d like it toasted, please.
+immediately
+impeachment
+imply
+in good shape
+incumbent
+indescribable
+indifference
+influence
+inquisitive
+insight
+insomnia
+insufficiency
+insulation
+interlocutor
+intrepid
+intrigued
+intrusion
+intuition
+itinerary
+jaw‑dropping
+jet bridge
+justified
+kinetic energy
+landmark
+landslide
+layover
+legislation
+leverage
+lobbyist
+lullaby
+luxury
+machine learning
+macronutrient
+magnitude
+malware
+mandate
+marine reserve
+markup
+marvel
+masking
+medium
+metabolism
+metaphysics
+micronutrient
+midwife
+misstep
+mnemonic
+mulch
+muscle
+nap
+navigate
+neighborly
+net-zero
+neural network
+nostalgic
+nuance
+nutrient‑dense
+obey
+oblivion
+outraged
+overcast
+overcome
+overthink
+palette
+panorama
+parade
+paradox
+password
+perceptive
+perennial
+perilous
+philosophy
+phishing
+photon
+photovoltaic
+pigment
+pique interest
+pivotal
+plankton
+plasma
+platform
+plurality
+poaching
+positive
+postpartum
+precaution
+predictably
+premiere
+prenatal
+preponderance
+price tag
+privacy
+probe
+probiotic
+procession
+profile
+programming
+prune
+psychiatric
+quantum
+radiant
+rainforest
+ransomware
+rationale
+recollection
+reef
+referendum
+regeneration
+rejuvenate
+relevant
+repetition
+resident association
+restless
+rhetorical
+risk‑averse
+ritual
+route
+routine
+runway
+sage
+saline
+satiate
+scale
+schedule
+scholarship
+scorched
+screenplay
+seedling
+self‑assured
+self‑doubt
+sensor
+shade
+zero‑day
+actuator
+adrenaline
+aftershock
+against
+air traffic control
+algorithm
+amber
+amnesia
+amniotic fluid
+anonymity
+antioxidant
+astonish
+authenticate
+authority
+autonomous
+awe‑inspiring
+axiom
+baggage claim
+ballot
+ballot initiative
+bargain
+bargaining chip
+baroque
+be addicted to
+believe in oneself
+bioavailability
+biodegradable
+birth plan
+block party
+blurred
+boarding pass
+botnet
+box office
+breach
+breakthrough
+breathtaking
+breeze
+brushstroke
+bureaucracy
+burn a lot of calories
+can i pay by card?
+candidacy
+canopy
+captivation
+cardio
+catalyst
+celestial
+ceremony
+cesarean
+check‑in counter
+chiaroscuro
+cinematography
+circadian rhythm
+circular economy
+civic engagement
+clarify
+clout
+coalition
+coast
+coerce
+cognition
+collaborative robot
+commemorate
+community garden
+compass
+composition
+compost
+concerned
+conductor
+constituted
+contaminated
+contraction
+convey
+wonderment
+workout
+worthy
+a sedentary lifestyle
+silhouette
+simulation
+skepticism
+sketch
+sleep hygiene
+snapshot
+snowfall
+soil
+solitude
+solstice
+somnolent
+soundtrack
+spark curiosity
+spectator
+spoofing
+spotlight
+staggering
+stall
+station
+stormy
+strength training
+stretch
+stun
+stupidity
+suffrage
+suffragist
+surveillance
+sustainable development
+sway
+swell
+sylvan
+terrified
+that will be all, thank you.
+thaw
+thrill
+ticket
+tide
+to anchor
+to blend
+to dive
+to flourish
+to forgetful
+to foster
+to keep an eye on
+to lend a hand
+to mediate
+to outline
+to reminisce
+to resolve a dispute
+to retain
+to suppress
+to take up sport
+tocolytic
+toleration
+tormenting
+tornado
+track
+tracking
+trowel
+tsunami
+turbulence
+turnout
+twilight
+two‑factor authentication
+ultrasound
+underperform
+understory
+unforeseen
+unquenchable
+vary
+vendor
+venture
+violence
+voltage
+vulnerable
+warm‑up
+waypoint
+wind turbine
+wisdom
+score
+portrait
+boulder
+slope
+acquire practical skills
+rote learning
+a well-rounded education
+academic pressure
+assess students fairly
+lifelong learning
+work-life balance
+job security
+career prospects
+a long commute
+flexible working hours
+boost productivity
+screen time
+rely heavily on
+access information instantly
+the digital divide
+online privacy
+be addicted to
+reduce carbon emissions
+single-use plastic
+raise public awareness
+a sustainable lifestyle
+take drastic measures
+air quality
+traffic congestion
+the public transport network
+a pedestrian zone
+affordable housing
+the historic centre
+urban sprawl
+a sedentary lifestyle
+mental well-being
+processed food
+regular physical activity
+access to healthcare
+a balanced diet
+preserve traditions
+cultural heritage
+public funding
+broaden your horizons
+local craftsmanship
+a sense of identity
+low-income families
+equal opportunities
+community spirit
+the younger generation
+social inequality
+have a positive impact on
+abundant
+accurate
+adapt
+advocate
+ambiguous
+anticipate
+arbitrary
+assert
+benevolent
+candid
+coherent
+compelling
+comprehensive
+concise
+conventional
+crucial
+diminish
+discern
+elaborate
+emphasize
+empirical
+enhance
+evident
+explicit
+feasible
+fluctuate
+hypothesis
+implicit
+inevitable
+inherent
+integrity
+meticulous
+mitigate
+notion
+novel
+obscure
+plausible
+pragmatic
+prevalent
+profound
+provoke
+refute
+reluctant
+resilient
+scrutinize
+skeptical
+subtle
+sufficient
+tentative
+undermine
+valid
+vary
+vital
+yield
+alleviate
+apathy
+bolster
+cautious
+coincide
+commend
+complacent
+concede
+contend
+corroborate
+deter
+detrimental
+dismiss
+disparity
+diverse
+dubious
+eloquent
+endorse
+exacerbate
+frugal
+hinder
+indifferent
+innovative
+lucid
+mundane
+negligible
+objective
+ominous
+paradox
+perpetuate
+pertinent
+precedent
+preliminary
+proponent
+reconcile
+redundant
+rigorous
+scarce
+speculate
+substantial
+superficial
+tenacious
+trivial
+ubiquitous
+unprecedented
+vindicate
+acknowledge
+adverse
+aesthetic
+affluent
+allocate
+analogous
+articulate
+attain
+bias
+catalyst
+chronological
+collaborate
+consensus
+constrain
+contemporary
+convey
+depict
+derive
+devise
+diverge
+dormant
+elusive
+erode
+erratic
+facilitate
+fragment
+futile
+genuine
+hostile
+illuminate
+impartial
+incentive
+incompatible
+inconsistent
+indispensable
+infer
+intricate
+intuitive
+irony
+lament
+legitimate
+malleable
+mediocre
+nostalgia
+obsolete
+omit
+optimal
+partisan
+persevere
+pivotal
+precarious
+prolific
+prudent
+replicate
+reverence
+sparse
+spontaneous
+stagnant
+subsequent
+substantiate
+suppress
+sustainable
+terse
+transient
+unanimous
+venerable
+verify
+volatile
+wary
+zealous
+aberration
+ambivalent
+austere
+belie
+capricious
+conjecture
+deference
+didactic
+disdain
+eclectic
+enigmatic
+ephemeral
+equivocal
+exemplary
+fastidious
+galvanize
+gregarious
+heed
+iconoclast
+impetus
+incisive
+innocuous
+juxtapose
+laconic
+meager
+nuance
+pervasive
+placate
+pretentious
+wane

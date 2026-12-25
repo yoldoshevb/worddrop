@@ -302,3 +302,4 @@ __pycache__/
 
 # «Tosh» ovozlari
 !fronted/tosh1/**/*.mp3
+.va/
