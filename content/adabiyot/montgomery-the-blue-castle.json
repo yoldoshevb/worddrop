@@ -15,11 +15,11 @@
  "free_chapters": 1,
  "published": true,
  "cover": {
-  "bg": "#2F7FB8",
+  "bg": "#021156",
   "ink": "#FFFFFF",
-  "accent": "#FBE3B5",
+  "accent": "#85A580",
   "motif": "none",
-  "img": "/lit-covers/montgomery-the-blue-castle.v1.webp"
+  "img": "/lit-covers/montgomery-the-blue-castle.v2.webp"
  },
  "meta": {
   "title_uz": "Moviy qasr",
@@ -27,7 +27,7 @@
   "blurb_uz": "Valansi Stirling yigirma to'qqiz yoshda. U umr bo'yi onasi va katta urug'ining aytganini qilib kelgan: nima kiyishi, qayerda o'tirishi, hatto nima o'qishini ham boshqalar hal qiladi. Uning yagona ovunchog'i xayolidagi Moviy Qasrdir. Bir kuni kutilmagan xat keladi va Valansi birinchi marta o'ziga savol beradi: endi qo'rqadigan nima qoldi? Shu kundan boshlab u o'ylaganini ochiq aytadi va o'zi xohlagandek yashay boshlaydi.",
   "why_uz": "Kulgili, iliq va juda jonli kitob: jim yurgan ayolning birdan rostini gapira boshlashi oilaviy kechki ovqatni ham komediyaga aylantiradi. Suhbatlar tez va hazilkash, B2 darajasida bemalol o'qiladi; o'rmon va ko'l tasvirlari esa boyroq, C1 ga yaqin. Oila, xarakter, his-tuyg'u va tabiatga oid so'zlar ko'p uchraydi.",
   "author_uz": "Lyusi Mod Montgomeri (1874–1942) — kanadalik yozuvchi, Shahzoda Eduard orolida o'sgan. Uni butun dunyoga 1908-yilda chiqqan «Yashil Tomli Enn» («Anne of Green Gables») tanitgan. «Moviy qasr» uning kattalar uchun yozgan kam sonli romanlaridan biri; voqealar Ontario o'rmonlari va ko'llari orasida kechadi.",
-  "edition_uz": "To'liq matn: 1926-yilgi roman boshidan oxirigacha, qisqartirilmagan. Asl inglizcha matn jamoat mulki (Project Gutenberg #67979), yigirmaga yaqin terish xatosi tuzatilgan. O'zbekcha parallel tarjima WordDrop'niki. Boblar kitobdagidek 45 ta; asl nusxada ular faqat raqamlangan, bob nomlarini biz qo'ydik. Bir nechta uzun xatboshi o'qish qulay bo'lsin deb ikkiga bo'lingan. Muqovani ham WordDrop chizgan.",
+  "edition_uz": "To'liq matn: 1926-yilgi roman boshidan oxirigacha, qisqartirilmagan. Asl inglizcha matn jamoat mulki (Project Gutenberg #67979), yigirmaga yaqin terish xatosi tuzatilgan. O'zbekcha parallel tarjima WordDrop'niki. Boblar kitobdagidek 45 ta; asl nusxada ular faqat raqamlangan, bob nomlarini biz qo'ydik. Bir nechta uzun xatboshi o'qish qulay bo'lsin deb ikkiga bo'lingan.",
   "progress_uz": "45 bobning barchasi inglizcha va o'zbekcha tayyor.",
   "source_uz": "Project Gutenberg #67979; terish xatolari Standard Ebooks nashri bilan solishtirib tuzatilgan.",
   "warn_uz": "Kitob 1926-yilda yozilgan: turmushga chiqmagan ayollar, nikohsiz tug'ilgan bola, ruhiy kasallik, hindular va lo'lilar haqida o'sha davrga xos, bugun kamsituvchi eshitiladigan so'zlar uchraydi. Og'ir kasallik va o'lim mavzusi bor, bir bobda ichkilikbozlik va mast odamning ayolga tegajog'lik qilishi, yana bir joyda qattiq tushkunlik lahzasi tasvirlangan. Matn asliday qoldirilgan.",

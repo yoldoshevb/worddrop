@@ -1106,7 +1106,7 @@ Egasining talablari: hammasi 100% LaTeX bo'lsin, joy keng va tartibli bo'lsin, i
 - She'riy satrlar o'z qatorida (`\n`, `meta.verse_lines: true`): 11- va 38-boblar.
 - Doimiy nomlar: Valancy = Valansi (Doss), Barney Snaith = Barni Sneyt, Roaring Abel = Guldurak Abel, Cissy = Sissi, Mistawis = Mistavis, Deerwood = Dirvud, Moonlight = Oydinim, Bluebeard's Chamber = Ko'ksoqol xonasi. Valansi bilan Barni 26-bobdan «sen»lashadi.
 - 1-bob bepul, `sort` = 23. Janr: «Roman», «Klassika», «Sevgi» («Klassik nasr» javoni, JS o'zgarmadi). Syujet burilishlari blurb va qahramonlar ro'yxatida ochilmagan: shundayligicha qolsin.
-- Muqova VAQTINCHALIK, WordDrop chizgan: `fronted/lit-covers/montgomery-the-blue-castle.v1.jpg` / `.webp`, 600×900. Egasi o'zinikini yuborsa: `.v2.jpg` / `.v2.webp` qo'shiladi, JSON'da `cover.img` va ranglar yangilanadi, `edition_uz` oxiridagi muqova haqidagi gap olib tashlanadi, so'ng lit-sync.
+- Muqova: egasi yuborgan rasm (736×1103), `fronted/lit-covers/montgomery-the-blue-castle.v2.jpg` / `.v2.webp`, 600×899 (2026-12-26 dan). Birinchi kechadagi vaqtinchalik muqova `.v1.*` bo'lib qolgan, endi ishlatilmaydi.
 - lit-sync faqat shu id bilan ishga tushiriladi (Muqaddas Kitob I–VII bazada yashirilgan, ularni sinxronlamang).
 ## 2026-12-26 — So'z ovozi butun ilovada (voice.v1.js, voice/, lit.v131.js, sat.v10.js, mlwords.v2.js, mlwr.v12.js) (egasi: «Telegramda jim-jit bo'lib qoladi»)
 - Sabab: Telegram ichki brauzerida `speechSynthesis` yo'q; Kokoro so'zlari (4595) faqat Tosh'ga ulangan edi.
