@@ -4,6 +4,12 @@
 
 December entries group changes by date. The earlier version numbers below are preserved from the original release log.
 
+## 2026-12-26 · A shop that belongs to the story
+
+- WordCoin now lives inside the review game. Arsen the magpie runs a roadside stall of lost things: supplies for one road (a sandwich that stops the stone from slipping once, chalk for hints, a bag of wind), permanent tools, 24 outfits for the traveller, his dog and the stone, and profile extras. Outfits are tried on before buying, appear in every scene, and new ones arrive as the road goes on.
+- Once a day the price can be argued down by recalling three known words. After a session the game says when a new outfit is within reach.
+- The shop opens for everyone, without a league. The mystery box, the wheel of fortune and the duel wager are no longer sold; anything bought earlier keeps working.
+
 ## 2026-12-26 · One voice at a time
 
 - On a slow connection several word and sentence recordings could arrive late and play over each other. Every new request now cancels the earlier one, including those still loading, and a recording that comes too late stays silent and is ready for the next tap.

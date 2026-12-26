@@ -24,6 +24,13 @@ if sys.argv[1] == "story":
         f = f"{O}v/{p[4] if len(p) > 4 else f'{i}_{j}'}.mp3"
         if p[1] and not os.path.exists(f): mp3(say(p[1], p[3]), f, "56k"); n += 1
     print("yozildi", n, len(P))
+elif sys.argv[1] == "shop":   # Arsenning rastasi (tosh_shop.py): sh/<kalit>.mp3 — hikoyachi, sh/<g|b|p|h|y|n><i>.mp3 — Arsen
+    D = json.load(open(O + "shop.v1.json")); os.makedirs(O + "sh", exist_ok=True)
+    J = [(x[0], x[4], "n") for v in D["S"].values() for x in v] + [(f"i{i}", x[1], x[3]) for i, x in enumerate(D["i"])] + [(f"{c}{i}", x[0], "a") for c in "gbphykn" for i, x in enumerate(D[c])]
+    for n, t, c in J:
+        f = f"{O}sh/{n}.mp3"
+        if not os.path.exists(f): mp3(say(t, c), f, "56k")
+    print(len(J))
 elif sys.argv[1] == "people":
     D = json.load(open(O + "people.v2.json")); os.makedirs(O + "p", exist_ok=True)
     for k0, z in D.items():
