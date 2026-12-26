@@ -4,6 +4,10 @@
 
 December entries group changes by date. The earlier version numbers below are preserved from the original release log.
 
+## 2026-12-26 · The shop no longer stutters
+
+- The stall scenery is drawn once and reused, picture pages rest between frames in proportion to how slow the phone is, and nothing is redrawn while a finger is scrolling.
+
 ## 2026-12-26 · A shop that belongs to the story
 
 - WordCoin now lives inside the review game. Arsen the magpie runs a roadside stall of lost things: supplies for one road (a sandwich that stops the stone from slipping once, chalk for hints, a bag of wind), permanent tools, 24 outfits for the traveller, his dog and the stone, and profile extras. Outfits are tried on before buying, appear in every scene, and new ones arrive as the road goes on.
