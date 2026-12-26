@@ -8,8 +8,8 @@ def page(pw):
     b = pw.chromium.launch(); g = b.new_page(viewport=dict(width=400, height=400)); f = base64.b64encode(open(FR + "tosh1/f.woff2", "rb").read()).decode()
     g.on("pageerror", lambda e: print("XATO", e)); g.set_content(f'<style>@font-face{{font-family:Grandstander;font-weight:100 900;src:url(data:font/woff2;base64,{f})}}</style><p style="font:800 20px Grandstander">a the o\'</p><canvas id=c width=1080 height=1920></canvas>')
     a = open(FR + top("tosh.art.v")).read(); q = "rocks.size>5"; assert q in a; a = a.replace(q, "rocks.size>60")
-    for q, w in [("const api={wear,", "const api={wear,tube,shoe,ik,scarf,"), ("hop=sad?0:", "hop=sad||o.fly!==undefined?0:"), ("fl=o.up?1:up?", "fl=o.fly!==undefined?o.fly:o.up?1:up?"), ("at(X,Y,()=>{ SH(-6,2,42,7,.22*3.4);", "at(X,Y,()=>{ if(o.fly===undefined) SH(-6,2,42,7,.22*3.4);")]: assert a.count(q) == 1, q; a = a.replace(q, w)
-    q = "rd=tn('#D9493C');"; assert q in a; a = a.replace(q, "rd=tn(o.sc||'#D9493C');")
+    q = "const api={wear,"; assert a.count(q) == 1; a = a.replace(q, "const api={wear,tube,shoe,ik,scarf,flap,FD,")
+    i = a.index("function bird(X,Y"); j = a.index("/* Argos. o.pose"); a = a[:i] + open(H + "/magpie.js").read() + a[j:]
     p = open(FR + top("tosh.panels.v")).read(); q = "at(W*.5+84*k,g-26*k,()=>{ A.SH(0,28,52,7,.3*3); A.boulder"; assert q in p; i = p.index(q); j = p.index("},0,k);", i) + 7; p = p[:i] + "if(o.rk) o.rk(W,Hh,g,k); else " + p[i:j] + p[j:]; q = "stall1(o.noar?0:"; assert q in p; p = p.replace(q, "stall1(o.noar||o.nob?0:")
     for s in (a, p, open(H + "/kit.js").read() + open(os.environ.get("JS") or f"{H}/{K}.js").read()): g.add_script_tag(content=s)
     g.evaluate("document.fonts.ready.then(()=>0)"); P = g.evaluate("d=>{ init(document.getElementById('c')); return plan(d); }", D); return b, g, P
