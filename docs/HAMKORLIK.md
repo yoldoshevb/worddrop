@@ -1114,3 +1114,11 @@ Egasining talablari: hammasi 100% LaTeX bo'lsin, joy keng va tartibli bo'lsin, i
 - Ro'yxat `voice/words.v1.txt`: qator raqami = id; id < 4595 — `tosh1/w/<id>.mp3`, qolgani 8 tadan `voice/<n>.bin` (Cloudflare 20 000 fayl chegarasi uchun; bir bob so'zlari bir to'plamga tushadi).
 - Yangi so'z: kutubxonaga asar qo'shilgach yoki `tools/voice_extra.txt` ga yozib, `tools/word_audio.py list`, `gen`, `pack`. Ro'yxat faqat oxiridan o'sadi. Ro'yxat keshi 1 yil: fayl nomini `words.v2.txt` qiling (voice.v1.js → v2 va asbobda ham), eski `.bin` larga tegmang.
 - `key()` JS va Python'da bir xil bo'lsin. Muqaddas Kitob lug'ati kirmagan (bazada yashirilgan). Fransuz tili o'zgarmadi.
+## 2026-12-26 — Yangi asar: Jane Austen, «Persuasion» / «Ishontirish» (to'liq matn) (egasi: «3. Ni qo'shing»)
+- `content/adabiyot/austen-persuasion.json`: to'liq matn (`edition: full`), daraja B2–C1. Muallifning asl inglizchasi (1817, Project Gutenberg #105), Standard Ebooks tekshirgan nusxasi bo'yicha; o'zbekcha tarjima WordDrop'niki.
+- Kitobdagidek 24 bob (`part` yo'q), 1083 xatboshi, ~83 ming so'z, har bobda 10 lug'at va 3 savol, xulosa va izoh. Bob nomlari WordDrop'niki (asl nusxada faqat raqam). She'riy parcha yo'q.
+- Doimiy nomlar: Anne = Enn, Wentworth = Uentvort, Sir Walter = ser Uolter, Lady Russell = ledi Rassel, Musgrove = Masgrouv, Kellynch Hall = Kellinch Xoll, Uppercross = Apperkross, Lyme = Laym, Cobb = Kobb, Bath = Bat, Baronetage = «Baronetlar kitobi», West Indies = Vest-Indiya.
+- 1-bob bepul, `sort` = 24. Janr: «Roman», «Klassika», «Sevgi» («Klassik nasr» javoni, JS o'zgarmadi). Syujet burilishlari blurb va qahramonlar ro'yxatida ochilmagan: shundayligicha qolsin.
+- Muqova: egasi yuborgan rasm (731×1080), `fronted/lit-covers/austen-persuasion.v1.jpg` / `.v1.webp`, 600×886; `cover.accent` #EFB0B6 (javondagi kitob mato rangi, muqova pushtisidan).
+- Bu asar lug'ati Kokoro ro'yxatiga (`voice/words.v1.txt`) hali qo'shilmagan: ro'yxatda yo'q so'zlar qurilma yoki server ovozi bilan o'qiladi.
+- lit-sync faqat shu id bilan ishga tushiriladi (Muqaddas Kitob I–VII bazada yashirilgan, ularni sinxronlamang).
