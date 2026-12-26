@@ -57,6 +57,8 @@
 # Writing moduli ma'lumoti (versiyali)
 /voice/*
   Cache-Control: public, max-age=31536000, immutable
+/dars/*
+  Cache-Control: public, max-age=31536000, immutable
 /tosh1/*.json
   Cache-Control: public, max-age=31536000, immutable
 /ml-wr/*.json

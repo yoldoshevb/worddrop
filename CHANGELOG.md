@@ -4,6 +4,13 @@
 
 December entries group changes by date. The earlier version numbers below are preserved from the original release log.
 
+## 2026-12-27 · Lessons: a, an, the
+
+- A new Lessons section teaches grammar through a story. Lesson 1 is a 3:49 animated video about a stolen stone: nine article rules, each explained right after the event that needs it. The timeline marks every rule, and tapping a rule opens its moment in the video.
+- Four exercises belong to the lesson: tap the stone the sentence means, fill the gap, find the wrong article in the magpie's notices, and complete a new ten-sentence story that is then read aloud. A wrong answer explains why and links to the scene in the video.
+- Each rule returns for review after 1, 3, 7, 16 and 35 days, sooner if it was missed.
+- Arsen the magpie is redrawn in the review game and its story: layered wing feathers, jointed legs with claws, a graduated tail.
+
 ## 2026-12-26 · The shop no longer stutters
 
 - The stall scenery is drawn once and reused, picture pages rest between frames in proportion to how slow the phone is, and nothing is redrawn while a finger is scrolling.

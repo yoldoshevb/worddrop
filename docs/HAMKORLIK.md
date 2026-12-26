@@ -1135,3 +1135,12 @@ Egasining talablari: hammasi 100% LaTeX bo'lsin, joy keng va tartibli bo'lsin, i
 ## 2026-12-26 — Rasta qotishi tuzatildi (tosh.v12.js, tosh.panels.v9.js, tosh1/its.v1.webp, app.html) (egasi: «Judayam qotyabdi»)
 - Sabab: `vista:stall` osmon, tog' va peshtaxtani har kadrda boshidan chizardi, `pace()` esa `pg`/`com` sahifalarida ishlamaydi. Endi fon bir marta (`stBg`), sahifadagi jonli rasm oralig'i kadr narxiga qarab uzayadi (`pgc`), aylantirish paytida chizilmaydi (`scT`).
 - Qoida: sahifada doim turadigan jonli `vista:` rasmning fonini keshlang. Yangi sahifani 6x sekinlashtirilgan protsessorda, 2,6x zichlikda, jim turganda ham, aylantirganda ham o'lchang. Topilmagan buyum soyasi tayyor atlas, `filter` ishlatmang.
+## 2026-12-27 — Darslar bo'limi va 1-dars; yangi olashaqshaq (dars.v1.js, dars/, tosh.art.v11.js, tosh.v13.js, app.1-boshi.75a69217.js, app.svg-ikonkalar.fb696c5a.js, sw.js, app.html) (egasi: «maxsus o'sha tizimga … 1 chi dars sifatida, maxsus mashqlari bilan, tartibli qilib»)
+- `window.WDDars`: ro'yxat → dars sahifasi (video, 4 mashq, qoidalar) → mashq. Bosh sahifadagi karta `WDDars.home()`, havola `app.html#darslar`. Fransuz tilida ko'rinmaydi.
+- Yangi dars qo'shish: video sahnasi `tools/dars/d0N.js` va matni `d0N.py`, `python3 tools/dars/render.py d0N`; mashqlar `tools/dars/l0N.py` (matn, ovoz, qoidalarning videodagi soniyalari) → `dars/N.v1.json`, `Na…d.v1.bin`; muqova `k0N.js`; so'ng `dars.v1.js` dagi `LS` ga qator. Chiqqan faylning nomi (versiyasi) oshiriladi.
+- Ko'rish tili o'zgarmasin: sariq a/an, qizil the, uzuq chiziqli bo'sh katak — artikl yo'q.
+- Video ikki xil: 1080 (~20 MB) va 720 (~13 MB). Cloudflare Pages'da bitta fayl 25 MiB dan oshmasin. `sw.js` mp4 ga aralashmaydi (Range).
+- Har xato javobda sabab va «Videodagi joyini ko'rish» (qoidaning bo'lagi) bor. O'tish chegarasi 70%, birinchi urinish hisoblanadi; mukofot faqat birinchi marta.
+- Holat `window.__wdDars` (saveState → `dars`): `p` video joyi, `s` ko'rildi, `e` mashq foizlari, `r` qoida takrori (quti va muddat, 1/3/7/16/35 kun).
+- Olashaqshaq: `bird()` art v11 ichida, tik turgani qatlam-qatlam keshlanadi (`spr`), uchishi `o.fly` bilan (qanot uch o'lchamda hisoblanadi). Egasi sun'iy qanot, oyoq va teskari mushtni rad etgan: `tools/dars/kit.js` dagi `fist`, `palm`, `cart`, `snail` tasdiqlangan namuna.
+- Sinov: `python3 scripts/qa/dars.py ph|sm|pc`. Bot bannerlaridagi (`tosh1/ban`) olashaqshaq hali eski.

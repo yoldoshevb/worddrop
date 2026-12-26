@@ -113,6 +113,9 @@ self.addEventListener('fetch', (event) => {
     return; // Brauzer to'g'ridan-to'g'ri tarmoqqa yuboradi
   }
 
+  // Video darslar: brauzer bo'lak-bo'lak (Range) o'zi oladi, keshga ham tushmaydi
+  if (url.pathname.endsWith('.mp4')) return;
+
   // 3) HTML sahifalar uchun: "Network First" strategiyasi
   if (request.headers.get('accept')?.includes('text/html')) {
     event.respondWith(
