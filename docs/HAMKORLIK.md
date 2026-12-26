@@ -1122,3 +1122,7 @@ Egasining talablari: hammasi 100% LaTeX bo'lsin, joy keng va tartibli bo'lsin, i
 - Muqova: egasi yuborgan rasm (731×1080), `fronted/lit-covers/austen-persuasion.v1.jpg` / `.v1.webp`, 600×886; `cover.accent` #EFB0B6 (javondagi kitob mato rangi, muqova pushtisidan).
 - Bu asar lug'ati Kokoro ro'yxatiga (`voice/words.v1.txt`) hali qo'shilmagan: ro'yxatda yo'q so'zlar qurilma yoki server ovozi bilan o'qiladi.
 - lit-sync faqat shu id bilan ishga tushiriladi (Muqaddas Kitob I–VII bazada yashirilgan, ularni sinxronlamang).
+## 2026-12-26 — Ovozlar aralashib ketishi tuzatildi (voice.v2.js, tosh.v10.js, app.svg-ikonkalar.46cfd1d5.js, app.html) (egasi: «keyinroq hammasi birdan aralashib chiqdi»)
+- Sabab: server ovozida navbat yo'q edi, sekin tarmoqda bir nechta so'rov birga kelib ustma-ust yangrardi; Tosh'ning o'z pleyeri umumiysidan bexabar edi; WebAudio tovushlari tizim uyg'onguncha yig'ilib qolardi.
+- Qoida: so'z va gap faqat `speak()` yoki `__wdVoice.speak()` orqali. Har so'rov oldingisini bekor qiladi (`run`, `__sRun`), kechikkani (4 s, server 8 s) yangramaydi. O'z pleyeri bor modul `__wdVoice.on(f)` bilan o'zini to'xtatadi va boshlashdan oldin `__wdVoice.stop()` chaqiradi. Keyingi so'zlar `warm()` bilan oldindan yuklanadi.
+- Tekshirishda: sekin tarmoqda (3 s) 4 ta gap ketma-ket so'ralsa, faqat oxirgisi yangrashi kerak.

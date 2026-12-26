@@ -1,4 +1,4 @@
-# «Tosh»: yo'ldagi odamlar. Har birining vazifasi (tosh.v9.js, ODAMLAR), kichik hikoyasi va gaplari.
+# «Tosh»: yo'ldagi odamlar. Har birining vazifasi (tosh.v10.js, ODAMLAR), kichik hikoyasi va gaplari.
 # i tanishuv, s kichik hikoyalar, v kelganda, w uddalasa, l uddalamasa. Kadr: (rasm, inglizcha, o'zbekcha, ovoz)
 import json
 P = {

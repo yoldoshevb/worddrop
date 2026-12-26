@@ -6,7 +6,7 @@ id < BASE — eski fayllar (tosh1/w/<id>.mp3); id ≥ BASE — to'plamda. Yangi 
 Manbalar: tools/voice_extra.txt (qo'lda), kutubxona lug'atlari (bob tartibida), eng ko'p ishlatiladigan so'zlar (tools/voice_top.txt)."""
 import json, sys, os, re, glob, struct, subprocess
 R = os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."); V = R + "/fronted/voice/"; T = R + "/.va/"; N = 8
-def key(t):   # voice.v1.js dagi key() bilan aynan bir xil bo'lsin
+def key(t):   # voice.v2.js dagi key() bilan aynan bir xil bo'lsin
     t = re.sub(r"\(.*?\)", " ", str(t)).lower(); t = re.sub("[’ʼ‘`]", "'", t); t = re.sub("[‐‑–—]", "-", t); t = re.sub(r"[“”\"«»…]", " ", t)
     return re.sub(r"\s+", " ", t).strip(" .,!?;:")
 OLD = list(json.load(open(R + "/fronted/tosh1/words.v1.json"))); BASE = len(OLD)

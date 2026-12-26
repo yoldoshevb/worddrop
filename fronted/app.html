@@ -607,8 +607,8 @@
 <script src="learnlang.v1.js"></script>
 <script src="fr-audio.v2.js"></script>
 <script src="tglogin.v2.js"></script>
-<script src="voice.v1.js"></script>
-<script src="app.svg-ikonkalar.6e06c017.js"></script>
+<script src="voice.v2.js"></script>
+<script src="app.svg-ikonkalar.46cfd1d5.js"></script>
 <link rel="stylesheet" href="access-control.v3.css">
 <script src="access-control.v4.js"></script>
 <script src="app.kitobcha-studiyasi-v95.f71bc924.js"></script>
@@ -1102,7 +1102,7 @@ window.__wdOpenPro=openPro;
 
 </script>
 
-<script src="tosh.v9.js"></script>
+<script src="tosh.v10.js"></script>
 <script src="app.1-boshi.0f75a882.js"></script>
 
 <script src="app.2-shablonlar.6052af76.js"></script>
@@ -1774,7 +1774,8 @@ function __sDiag(reason){
   }catch(e){}
   try{ if(typeof showToast==='function') showToast(msg, IC.sound); }catch(e){}
 }
-function __wdServerStop(){ if(__sAudio){ try{ __sAudio.pause(); }catch(e){} __sAudio=null; } }
+let __sRun=0; // har so'rov yoki to'xtatish raqamni oshiradi: kechikib kelgan eski ovoz yangramaydi
+function __wdServerStop(){ __sRun++; if(__sAudio){ const a=__sAudio; __sAudio=null; try{ a.pause(); }catch(e){} } }
 /* --- Doimiy audio kesh (IndexedDB): bir marta yaratilgan audio qurilmada
    qoladi — qayta eshitish internetsiz, limitsiz va bepul. Kalit — matnning
    o'zi: AI har safar yangi test tuzaveradi, kesh faqat takror matnlarga
@@ -1833,7 +1834,7 @@ async function __wdServerSpeak(text,opts={}){
   text=String(text||'').trim();
   if(!text) return false;
   try{
-    __wdServerStop();
+    __wdServerStop(); const me=__sRun, t0=Date.now();
     try{ if(typeof speechSynthesis!=='undefined') speechSynthesis.cancel(); }catch(e){}
     let url=__sCache.get(text);
     const key=__sKey(text);
@@ -1847,6 +1848,7 @@ async function __wdServerSpeak(text,opts={}){
       __sCoolUntil=0; __sDiagShown=false;
       try{ localStorage.removeItem('wd_tts_cool'); }catch(e){}
     }
+    if(me!==__sRun) return true; // bu orada yangisi so'raldi
     if(!url && Date.now()<__sCoolUntil) return false; // limit sovutish davrida — keshsiz urinmaymiz
     if(!url){
       if(typeof aiRequest!=='function' || !navigator.onLine){ __sDiag('internet yo\'q'); return false; }
@@ -1862,8 +1864,9 @@ async function __wdServerSpeak(text,opts={}){
       __sCachePut(text,url);
       __sIdbPut(key,blob,d.mime||'audio/mpeg'); // fonda doimiy keshga
     }
+    if(me!==__sRun || Date.now()-t0>8000) return true; // kechikdi: keshda qoladi, keyingi bosishda darrov chiqadi
     return await new Promise(res=>{
-      const a=new Audio(url); __sAudio=a;
+      const a=new Audio(url); __sAudio=a; a.onpause=()=>{ if(__sAudio!==a) res(true); };
       if(opts.rate) try{ a.playbackRate=opts.rate; }catch(e){}
       a.onended=()=>{ if(__sAudio===a) __sAudio=null; res(true); };
       a.onerror =()=>{ if(__sAudio===a) __sAudio=null; res(false); };

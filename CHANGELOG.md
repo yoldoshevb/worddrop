@@ -4,6 +4,11 @@
 
 December entries group changes by date. The earlier version numbers below are preserved from the original release log.
 
+## 2026-12-26 · One voice at a time
+
+- On a slow connection several word and sentence recordings could arrive late and play over each other. Every new request now cancels the earlier one, including those still loading, and a recording that comes too late stays silent and is ready for the next tap.
+- The review game loads the voices of its words before the session starts, and sound effects that miss their moment are dropped.
+
 ## 2026-12-26 · Every word can be heard, inside Telegram too
 
 - Word audio no longer depends on the browser's own voice, which Telegram's in-app browser does not have. More than 16,000 words and phrases now play a recorded Kokoro voice: Multilevel and IELTS vocabulary, the most frequent English words, the SAT list and the glossary of every published library chapter.
