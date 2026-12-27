@@ -1148,8 +1148,9 @@ Egasining talablari: hammasi 100% LaTeX bo'lsin, joy keng va tartibli bo'lsin, i
 - Voqea: idora ro'yxatida tosh ham, it ham bor, odam esa rasman yo'q. O'nta darcha, bitta xodim (Vera, har darchada boshqa bosh kiyim), navbatda oldinda shilliqqurt, soatning millari yo'q. Arsendan olingan hujjat bo'yicha odam kursi bo'lib chiqadi, Viktor ustiga o'tiradi. Yakun: tepalik baland, tosh og'ir, demak odam shu yerda. 10 qoida.
 - Ohang: hech kim hazil qilayotganini bilmaydi, hamma jiddiy. O'lim va yo'qotish haqida hazil qilinmaydi.
 - Rang tili shu darsda: sariq — be, ko'k — have, qizil — not (`KBL`, `KRD`; ilovada JSON dagi `bl`, `rd`).
-- `props.js`: 3-darsdan boshlab umumiy buyumlar (render.py yuklaydi). `d04.js`: `office`, `win`, `clerk`, `hst` (qo'li ik bilan), `bench`, `pass`, `idc`, `hill`.
+- `props.js`: 3-darsdan boshlab umumiy buyumlar (render.py yuklaydi). `d04.js`: `office`, `win`, `clerk`, `hst` (qo'li ik bilan), `rig` (turgan holatdan kursiga silliq o'tadi), `wave`, `flatH`, `pass`, `idc`, `hill`.
 - `dars.v4.js`: yangi mashq `exD` («Hujjat to'ldiring», `cd`). Klasslari `hj-` bilan: `.dt` kabi qisqa nomlar ilova uslubi bilan to'qnashadi.
+- Egasi «qo'llar harakati, stol, sifati yoqmadi» degach: qo'llar yoy bo'ylab yuradi va ushlagan narsasini harakatlantiradi (qalam belgini o'zi chizadi, arqon pardani tortadi), odam to'rt oyoqda emas, haqiqiy kursi shaklida, peshtaxta hajmli, `clerk` ikki bosqichda chiziladi (`STG`). Video: manba crf 18, 1080 ikki o'tishda 690k (25 MiB chegarasi).
 - Sinov: `python3 scripts/qa/dars.py ph 4`.
 
 ## 2026-12-27 — 3-dars: bitta va ko'p (dars.v3.js, dars/3*, tools/dars/d03.*, l03.py, k03.*, kit.js, lines.py, app.html) (egasi: «3-darsni boshlang, buni o'zingizdan bilib sifatli qilib qiling»)

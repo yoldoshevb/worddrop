@@ -85,7 +85,7 @@ async def main():
     print('savollar',i); await sh('natija2',700); await g.evaluate("WDDars._.run(2)"); await g.wait_for_selector('.tb')
     for i in range(8):
       if i==0: await sh('xato0')
-      await g.evaluate("i=>{const B=[...document.querySelectorAll('.tb')];(i===1?B.find(b=>!b.dataset.x):B.find(b=>b.dataset.x)).click()}",i); await g.wait_for_selector('#fn')
+      await g.evaluate("i=>{const B=[...document.querySelectorAll('.tb')];(i===1&&B.find(b=>!b.dataset.x)||B.find(b=>b.dataset.x)).click()}",i); await g.wait_for_selector('#fn')
       if i<2: await sh(f'xato{i}_javob',500)
       await g.click('#fn'); await g.wait_for_timeout(60)
     await sh('natija3',500); await g.evaluate("WDDars._.run(3)")

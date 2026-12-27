@@ -13,8 +13,8 @@ def page(pw):
     g.evaluate("document.fonts.ready.then(()=>0)"); P = g.evaluate("d=>{ init(document.getElementById('c')); return plan(d); }", D); return b, g, P
 def part(i, n0, n1):
     with sync_playwright() as pw:
-        b, g, P = page(pw); t = O + f"p{i}.tmp.mp4"; ff = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "image2pipe", "-c:v", "mjpeg", "-framerate", str(FPS), "-i", "-", "-c:v", "libx264", "-preset", "slow", "-tune", "animation", "-crf", "25", "-pix_fmt", "yuv420p", "-g", "60", "-threads", "1", t], stdin=subprocess.PIPE)
-        for n in range(n0, n1): ff.stdin.write(base64.b64decode(g.evaluate("t=>{ F(t); return document.getElementById('c').toDataURL('image/jpeg',.93).slice(23); }", n / FPS)))
+        b, g, P = page(pw); t = O + f"p{i}.tmp.mp4"; ff = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "image2pipe", "-c:v", "mjpeg", "-framerate", str(FPS), "-i", "-", "-c:v", "libx264", "-preset", "slow", "-tune", "animation", "-crf", "18", "-pix_fmt", "yuv420p", "-g", "60", "-threads", "1", t], stdin=subprocess.PIPE)
+        for n in range(n0, n1): ff.stdin.write(base64.b64decode(g.evaluate("t=>{ F(t); return document.getElementById('c').toDataURL('image/jpeg',.97).slice(23); }", n / FPS)))
         ff.stdin.close(); assert ff.wait() == 0; os.rename(t, O + f"p{i}.mp4"); b.close()
 def audio(P):
     SR = 44100; N = int(P["END"] * SR); load = lambda f: np.frombuffer(subprocess.run(["ffmpeg", "-loglevel", "error", "-i", f, "-f", "f32le", "-ac", "1", "-ar", str(SR), "-"], capture_output=True).stdout, np.float32)
