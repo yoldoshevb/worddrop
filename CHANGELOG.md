@@ -4,6 +4,11 @@
 
 December entries group changes by date. The earlier version numbers below are preserved from the original release log.
 
+## 2026-12-27 · Lesson 4: to be and to have
+
+- The office has the stone and the dog on its list, but not the man. The four-minute video teaches am, is and are, not, questions, there is, age and hunger, have and has, don't have, do you have, have a seat, and short forms.
+- A new exercise, Fill in the document: turn each fact about a character into a sentence, then watch the document get its stamp.
+
 ## 2026-12-27 · Lesson 3: one and many
 
 - A new law taxes everything that can be counted, so the traveller turns his stone into sand. The 4:31 video teaches plurals, irregular nouns, uncountable nouns, many and much, some and any, a few and a little.

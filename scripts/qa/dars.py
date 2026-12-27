@@ -1,4 +1,4 @@
-# «Darslar» QA, haqiqiy app.html ichida: python3 scripts/qa/dars.py [ph|sm|pc] [2|3]  → /tmp/dr  (2 — xarita, 3 — Viktorning daftari)
+# «Darslar» QA, haqiqiy app.html ichida: python3 scripts/qa/dars.py [ph|sm|pc] [2|3|4]  → /tmp/dr  (2 — xarita, 3 — Viktorning daftari)
 import asyncio, sys, os, re, threading, http.server
 from playwright.async_api import async_playwright
 FR=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','..','fronted'); OUT='/tmp/dr'; os.makedirs(OUT,exist_ok=True)
@@ -43,6 +43,14 @@ async def main():
         await g.click(f'.pt [data-w="{w0 if i!=2 else [x for x in q[2] if x!=w0][0]}"]'); await g.wait_for_selector('#fn')
         if i<3: await sh(f'daftar{i}_javob',500)
         await g.click('#fn'); await g.wait_for_timeout(60)
+    if N==4:
+      for i in range(4):
+        for j in range(4):
+          await g.wait_for_function("j=>document.querySelectorAll('.hj-dl .k').length===j&&document.querySelector('.hj-dt .pt')",arg=j); w0=await g.evaluate("([i,j])=>WDDars._.L.cd[i][4][j][3].match(/\\{(.*?)\\}/)[1]",[i,j])
+          if j==0 or (i==3 and m=='sm'): await sh(f'hujjat{i}_{j}',300)
+          if j==1 and i in (0,2): await g.evaluate("w=>[...document.querySelectorAll('.pt button')].find(b=>b.dataset.w!==w).click()",w0); await sh(f'hujjat{i}_xato',300)
+          await g.click(f'.pt [data-w="{w0}"]')
+        await g.wait_for_selector('.hj-dm'); await sh(f'hujjat{i}_muhr',500); await g.click('#fn')
     if N==2:
       for i in range(8):
         await g.wait_for_selector('.ht'); await g.wait_for_timeout(1100); ok=await g.evaluate("(()=>{const z=WDDars._.Z;return z.Q[z.j][3]})()"); B=await g.evaluate("[...document.querySelectorAll('.ht')].map(b=>b.dataset.s)"); bad=[b for b in B if b not in ok]
@@ -85,8 +93,8 @@ async def main():
       await g.wait_for_selector('.pt:not([hidden])'); W=await g.evaluate("[...WDDars._.L.y[WDDars._.Z.Q[WDDars._.Z.j]][0].matchAll(/\\{(.*?)\\}/g)].map(m=>m[1])")
       if i in (0,5): await sh(f'hikoya{i}')
       for j,x in enumerate(W):
-        if i==1 and j==1 and N==3: await sh('hikoya_ikki')
-        if i==(5 if N==3 else 2) and j==(0 if N==3 else 1): await g.evaluate("x=>[...document.querySelectorAll('.pt button')].find(b=>b.dataset.w!==x).click()",x); await sh('hikoya_xato',400)
+        if i==1 and j==1 and N>2: await sh('hikoya_ikki')
+        if i==(5 if N>2 else 2) and j==(0 if N>2 else 1): await g.evaluate("x=>[...document.querySelectorAll('.pt button')].find(b=>b.dataset.w!==x).click()",x); await sh('hikoya_xato',400)
         await g.click(f'.pt [data-w="{x}"]'); await g.wait_for_timeout(120)
       if i==2: await sh('hikoya_toldi')
       await g.click('#fn')

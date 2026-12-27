@@ -1144,6 +1144,14 @@ Egasining talablari: hammasi 100% LaTeX bo'lsin, joy keng va tartibli bo'lsin, i
 - Holat `window.__wdDars` (saveState → `dars`): `p` video joyi, `s` ko'rildi, `e` mashq foizlari, `r` qoida takrori (quti va muddat, 1/3/7/16/35 kun).
 - Olashaqshaq: `bird()` art v11 ichida, tik turgani qatlam-qatlam keshlanadi (`spr`), uchishi `o.fly` bilan (qanot uch o'lchamda hisoblanadi). Egasi sun'iy qanot, oyoq va teskari mushtni rad etgan: `tools/dars/kit.js` dagi `fist`, `palm`, `cart`, `snail` tasdiqlangan namuna.
 - Sinov: `python3 scripts/qa/dars.py ph|sm|pc`. Bot bannerlaridagi (`tosh1/ban`) olashaqshaq hali eski.
+## 2026-12-27 — 4-dars: to be va to have (dars.v4.js, dars/4*, tools/dars/d04.*, l04.py, k04.py, props.js, kit.js, app.html) (egasi: «shu zaylda davom eting, o'sha absurdlik hissi, surbetlik, har hikoyada sezilar-sezilmas kinoya»)
+- Voqea: idora ro'yxatida tosh ham, it ham bor, odam esa rasman yo'q. O'nta darcha, bitta xodim (Vera, har darchada boshqa bosh kiyim), navbatda oldinda shilliqqurt, soatning millari yo'q. Arsendan olingan hujjat bo'yicha odam kursi bo'lib chiqadi, Viktor ustiga o'tiradi. Yakun: tepalik baland, tosh og'ir, demak odam shu yerda. 10 qoida.
+- Ohang: hech kim hazil qilayotganini bilmaydi, hamma jiddiy. O'lim va yo'qotish haqida hazil qilinmaydi.
+- Rang tili shu darsda: sariq — be, ko'k — have, qizil — not (`KBL`, `KRD`; ilovada JSON dagi `bl`, `rd`).
+- `props.js`: 3-darsdan boshlab umumiy buyumlar (render.py yuklaydi). `d04.js`: `office`, `win`, `clerk`, `hst` (qo'li ik bilan), `bench`, `pass`, `idc`, `hill`.
+- `dars.v4.js`: yangi mashq `exD` («Hujjat to'ldiring», `cd`). Klasslari `hj-` bilan: `.dt` kabi qisqa nomlar ilova uslubi bilan to'qnashadi.
+- Sinov: `python3 scripts/qa/dars.py ph 4`.
+
 ## 2026-12-27 — 3-dars: bitta va ko'p (dars.v3.js, dars/3*, tools/dars/d03.*, l03.py, k03.*, kit.js, lines.py, app.html) (egasi: «3-darsni boshlang, buni o'zingizdan bilib sifatli qilib qiling»)
 - Voqea: yangi qonun, bitta narsaga bitta tanga. Viktor hamma narsani sanaydi, tosh ikkiga bo'linadi, Arsen maslahati bilan yigit toshni qumga aylantiradi (qumni sanab bo'lmaydi), shamol uchiradi, odamlar qoplarda qaytaradi, yomg'ir va sement yana bitta tosh qiladi. 10 qoida: -s, -es, -ies/-ves, men/children, sheep, sanalmaydigan, many/much, some/any, a few/a little, a bag of.
 - Rang tili: sariq — sanaladigan va ko'plik, ko'k — sanalmaydigan (much, a little, is). `kit.js`: belgi so'zning ichida ham turadi (`stone[s]`), `~` belgi ichidagi bo'shliq, qoida sahifasida bir nechta plitka (`p="many|much"`).
