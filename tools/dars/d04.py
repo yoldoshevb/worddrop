@@ -28,7 +28,7 @@ L = [("c1", "n", "This man is not here.", "This man [is] [not] here.", "Bu odam 
  ("s4", "n", "It is official. The man is a chair.", "It [is] official. The man [is] a chair.", "Rasman tasdiqlandi. Odam kursi ekan."),
  ("v11", "v", "Congratulations. You are on the list.", "Congratulations. You [are] on the list.", "Tabriklayman. Siz ro'yxatdasiz."),
  ("v12", "v", "Mister Viktor, please have a seat.", "Mister Viktor, please [have~a~seat].", "Janob Viktor, marhamat, o'tiring."),
- ("i1", "i", "Thank you. It is warm.", "Thank you. It [is] warm.", "Rahmat. Iliqqina ekan."),
+ ("i1", "i", "Thank you. You are a very tall chair.", "Thank you. You [are] a very tall chair.", "Rahmat. Siz juda baland kursi ekansiz."),
  ("h8", "h", "I'm not a chair!", "I['m] [not] a chair!", "Men kursi emasman!"),
  ("v13", "v", "Do you have a document?", "[Do] you [have] a document?", "Buni tasdiqlaydigan hujjatingiz bormi?"),
  ("s5", "n", "The hill is high. The stone is heavy.", "The hill [is] high. The stone [is] heavy.", "Tepalik baland. Tosh og'ir."),
