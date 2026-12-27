@@ -1146,7 +1146,8 @@ Egasining talablari: hammasi 100% LaTeX bo'lsin, joy keng va tartibli bo'lsin, i
 - Sinov: `python3 scripts/qa/dars.py ph|sm|pc`. Bot bannerlaridagi (`tosh1/ban`) olashaqshaq hali eski.
 ## 2026-12-27 — 2-dars: the yoki hech narsa, dunyo xaritasi (dars.v2.js, dars/2*, tools/dars/d02.*, l02.py, k02.py, joy.js, world.js, app.html) (egasi: «2-qismni tuzing, shunday kayfiyatda», «mashhur joylarni xaritasi bilan qo'shing»)
 - Voqea: Arsen toshga chipta sotadi, tosh otkritka yuboradi, yigit uni xaritadagi yo'l bo'ylab quvadi; muzeyda guldon sinadi, yigit qamaladi. 10 qoida, har biri o'z joyida.
-- `tools/dars/joy.js`: mashhur joylar (`JOY`), xarita `wmap({lon,lat,z,pins,rt,p,hi})`, otkritka `card`, ko'zoynakli tosh `cool`. `world.js`: Natural Earth 1:110m (ommaviy mulk). Joylar haqiqiy koordinatada (`XY`).
+- `tools/dars/joy.js`: mashhur joylar (`JOY`), xarita `wmap({lon,lat,z,pins,rt,p,hi})`, otkritka `card`, ko'zoynakli tosh `cool`. `world.js`: Natural Earth 1:50m (ommaviy mulk; generatori `world.py`): qirg'oq, ko'l, daryo, tog', cho'l, chegaralar. Joylar haqiqiy koordinatada (`XY`).
 - `kit.js` ga dvigatel ko'chdi (`F`, `init`, `fade`, `when`, `slam`), `lines.py`: ovoz dvigateli. Yangi dars faqat `d0N.py` (L, RU), `d0N.js` (SC, plan), `l0N.py`, `k0N.py` dan iborat. Tartib: `d0N.py`, `render.py d0N plan`, `l0N.py`, `k0N.py`, `render.py d0N`.
 - `dars.v2.js`: darsning o'z mashqlari JSON dagi `ex` da (`m` — xarita), artikl tanlovlari `op` da. 1-dars fayllari o'zgarmadi. Xarita — tayyor webp, CSS bilan siljiydi.
 - Sinov: `python3 scripts/qa/dars.py ph 2` (nuqta ko'rinishi va ustini boshqasi yopmagani ham tekshiriladi).
+- Egasi «Zo'r, faqat…» degach qayta chizildi: hamma mashhur joylar, xarita, qayiq (eshkakchi orqasi bilan yuradi, eshkak tutqichi ikki musht orasida), gitara va ikki qo'l, amfora, to'lqin (ko'pikli suv), shilliqurt (qayiq tagida, keyin bargli yelkanda o'zib ketadi). Yakunda WordDrop tarjima o'chgandan keyin yolg'iz chiqadi.
