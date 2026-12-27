@@ -4,6 +4,12 @@
 
 December entries group changes by date. The earlier version numbers below are preserved from the original release log.
 
+## 2026-12-27 · Lesson 2: the, or nothing
+
+- The second article lesson is a 4:10 animated journey. The stone buys a ticket and sends postcards, and the traveller follows it across a real world map: Samarkand, the Atlantic, Mount Everest, the British Museum. Ten rules cover place names, transport, parts of the day, meals, sports and "in prison" against "at the prison".
+- A new map exercise: find the place on a world map with hand-drawn landmarks, then choose its article. Tapping another place names it. Gap filling, error hunting and a new ten-sentence story follow.
+- The home card opens on the first unfinished lesson and counts rules due for review across lessons.
+
 ## 2026-12-27 · Lessons: a, an, the
 
 - A new Lessons section teaches grammar through a story. Lesson 1 is a 3:49 animated video about a stolen stone: nine article rules, each explained right after the event that needs it. The timeline marks every rule, and tapping a rule opens its moment in the video.

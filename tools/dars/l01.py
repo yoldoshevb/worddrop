@@ -50,6 +50,14 @@ S = [("Last week, Arsen bought {an} old clock.", "O'tgan hafta Arsen bitta eski 
 WHO = {"o": "nino", "h": "hero", "a": "arsen"}
 def plain(t, right=True):
     t = re.sub(r"\[([^\]>]*)>([^\]]*)\]", r"[\2]", t); t = re.sub(r"[\[{](0)[\]}] ?", "", t); t = re.sub(r"[\[{]([^\]}]*)[\]}]", r"\1", t); return re.sub(r"(^|[.!?] )([a-z])", lambda m: m[1] + m[2].upper(), t)
+def pack_audio(n, out, J, V):
+    """Gaplarni ovozlashtirib, to'plamlarga (n + a…d .bin) yig'adi va <n>.<V>.json ni yozadi"""
+    sys.path[:0] = ["tools"]; a0 = sys.argv; sys.argv = ["x", "words", "0", "1", "/dev/null"]; G = {"__name__": "x"}; exec(open("tools/tosh_audio.py").read().split('if sys.argv[1] == "story"')[0].replace("os.path.dirname(__file__)", "'tools'"), G); VO, tts, mp3 = G["VO"], G["tts"], G["mp3"]; C = f"/tmp/dars/l{n:02}/"; os.makedirs(C, exist_ok=True); B = {}; A = []
+    for (f, t, c) in J:
+        p = C + hashlib.md5((t + c).encode()).hexdigest()[:12] + ".mp3"
+        if not os.path.exists(p): v, s, *q = VO[c]; mp3(tts(t, v, s * .93, pt=q[0] if q else 1), p, "48k")
+        d = open(p, "rb").read(); b = B.setdefault(f, bytearray()); A.append([f, len(b), len(d)]); b += d
+    out["a"] = A; [open(f"fronted/dars/{n}{f}.{V}.bin", "wb").write(b) for f, b in B.items()]; json.dump(out, open(f"fronted/dars/{n}.{V}.json", "w"), ensure_ascii=False, separators=(",", ":")); print(len(J), {f: len(b) // 1024 for f, b in B.items()})
 if __name__ == "__main__":
     J = {}; pk = lambda f, t, c: J.setdefault((f, t, c), len(J))
     out = dict(n=1, t="a, an, the", s="Eng kichik so'zlar, eng katta janjal", len=229.4, vid=dict(h=f"dars/1-1080.{V}.mp4", l=f"dars/1-720.{V}.mp4"), im=f"dars/1.{V}.webp", ru=RU,
@@ -57,9 +65,4 @@ if __name__ == "__main__":
       q={r: [[z[0], z[1], z[2] if len(z) > 2 else "", pk("b", plain(z[0]), "nvoh"[(i + int(r[1])) % 4]), ["dog", "vera", "nino", "hero"][(i + int(r[1])) % 4]] for i, z in enumerate(L)] for r, L in Q.items()},
       x=[[z[0], z[1], z[2], z[3] if len(z) > 3 else "", pk("c", plain(z[1]), "a")] for z in X], y=[[a, b, c, d.split(), pk("d", plain(a), "n")] for a, b, c, d in S])
     if "check" in sys.argv: [print(k) for k in J]; sys.exit()
-    sys.path[:0] = ["tools"]; a0 = sys.argv; sys.argv = ["x", "words", "0", "1", "/dev/null"]; exec(open("tools/tosh_audio.py").read().split('if sys.argv[1] == "story"')[0].replace("os.path.dirname(__file__)", "'tools'")); C = "/tmp/dars/l01/"; os.makedirs(C, exist_ok=True); B = {}; A = []
-    for (f, t, c) in J:
-        p = C + hashlib.md5((t + c).encode()).hexdigest()[:12] + ".mp3"
-        if not os.path.exists(p): v, s, *q = VO[c]; mp3(tts(t, v, s * .93, pt=q[0] if q else 1), p, "48k")
-        d = open(p, "rb").read(); b = B.setdefault(f, bytearray()); A.append([f, len(b), len(d)]); b += d
-    out["a"] = A; [open(f"fronted/dars/1{f}.{V}.bin", "wb").write(b) for f, b in B.items()]; json.dump(out, open(f"fronted/dars/1.{V}.json", "w"), ensure_ascii=False, separators=(",", ":")); print(len(J), {f: len(b) // 1024 for f, b in B.items()})
+    pack_audio(1, out, J, V)

@@ -247,6 +247,7 @@ datasets/
 
 # Katta media fayllar (Git LFS ishlatish tavsiya etiladi)
 *.mp4
+!fronted/dars/*.mp4
 *.mov
 *.avi
 *.mkv

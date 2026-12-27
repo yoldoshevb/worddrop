@@ -1,8 +1,8 @@
-# «Darslar» QA, haqiqiy app.html ichida: python3 scripts/qa/dars.py [ph|sm|pc]  → /tmp/dr
+# «Darslar» QA, haqiqiy app.html ichida: python3 scripts/qa/dars.py [ph|sm|pc] [2]  → /tmp/dr  (2 — 2-dars, xarita)
 import asyncio, sys, os, re, threading, http.server
 from playwright.async_api import async_playwright
 FR=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','..','fronted'); OUT='/tmp/dr'; os.makedirs(OUT,exist_ok=True)
-m=sys.argv[1] if len(sys.argv)>1 else 'ph'; w,h,s={'ph':(390,800,2),'sm':(360,600,2),'pc':(1280,800,1)}[m]; PORT={'ph':8791,'sm':8792,'pc':8793}[m]
+m=sys.argv[1] if len(sys.argv)>1 else 'ph'; N=int(sys.argv[2]) if len(sys.argv)>2 else 1; w,h,s={'ph':(390,800,2),'sm':(360,600,2),'pc':(1280,800,1)}[m]; PORT={'ph':8791,'sm':8792,'pc':8793}[m]
 class H(http.server.SimpleHTTPRequestHandler):   # video uchun Range
   def __init__(z,*a): super().__init__(*a,directory=FR)
   def log_message(z,*a): pass
@@ -24,17 +24,31 @@ async def main():
     await c.route('**/*supabase*/**',lambda r:r.abort()); await c.route('**/onboarding.html*',lambda r:r.fulfill(status=204,body=''))
     await g.add_init_script("localStorage.setItem('wd_onb_done_v3','1');if(!localStorage.wd_profile_v3)localStorage.setItem('wd_profile_v3',JSON.stringify({done:true,name:{firstName:'Test'},goal:{value:'exam'},level:{value:'b1'},daily:{value:15}}))")
     async def sh(k,d=600):
-      nonlocal n; n+=1; await g.wait_for_timeout(d); await g.screenshot(path=f'{OUT}/{m}_{n:02d}_{k}.png')
+      nonlocal n; n+=1; await g.wait_for_timeout(d); await g.screenshot(path=f'{OUT}/{m}{N if N>1 else ""}_{n:02d}_{k}.png')
       o=await g.evaluate("""(()=>{const R=document.querySelector('.dr');if(!R)return[];const f=R.matches('.exr,.vid');return [...R.querySelectorAll('button,.bb,.sn,.uz,.an,.go,h1,small')].filter(e=>{const r=e.getBoundingClientRect();return r.width&&!e.closest('.st')&&(r.right>innerWidth+1||r.left<-1||(f&&r.bottom>innerHeight+1))}).slice(0,3).map(e=>e.className+'|'+e.textContent.slice(0,24))})()""")
       sm=await g.evaluate("(()=>{const R=document.querySelector('.dr');if(!R)return[];return [...R.querySelectorAll('button,[role=button]')].filter(e=>{const r=e.getBoundingClientRect();return r.width&&(r.height<34)}).slice(0,3).map(e=>e.className+'|'+e.textContent.slice(0,20)+'|'+Math.round(e.getBoundingClientRect().height))})()")
       if o: print('CHIQIB KETGAN',k,o); er.append(k)
       if sm: print('kichik tugma',k,sm)
     await g.goto(f'http://localhost:{PORT}/app.html',wait_until='domcontentloaded'); await g.wait_for_timeout(5500); await g.add_style_tag(content='.ptz,#welcome,#modal-root{display:none!important}')
-    await g.evaluate("document.querySelector('#darsHome').scrollIntoView({block:'center'})"); await sh('home'); await g.click('#darsHome'); await g.wait_for_selector('.ls'); await sh('royxat'); await g.click('.ls'); await g.wait_for_selector('#pv'); await sh('dars',900); await g.evaluate("document.querySelector('.dr').scrollTop=1e4"); await sh('qoidalar'); await g.evaluate("document.querySelector('.dr').scrollTop=0")
+    await g.evaluate("document.querySelector('#darsHome').scrollIntoView({block:'center'})"); await sh('home'); await g.click('#darsHome'); await g.wait_for_selector('.ls'); await sh('royxat'); await g.click(f'[data-l="{N}"]'); await g.wait_for_selector('#pv'); await sh('dars',900); await g.evaluate("document.querySelector('.dr').scrollTop=1e4"); await sh('qoidalar'); await g.evaluate("document.querySelector('.dr').scrollTop=0")
     await g.click('#ct'); await g.wait_for_timeout(2500); print('video',await g.evaluate("(()=>{const v=document.querySelector('.dr video');return [v.currentTime,v.videoWidth,v.paused]})()")); await sh('video',300)
-    await g.evaluate("document.querySelector('.dr video').currentTime=227"); await g.wait_for_selector('.ve',timeout=9000); await sh('video_oxiri',300); print('holat',await g.evaluate("JSON.stringify(__wdDars)")); await g.click('#e1')
+    await g.evaluate("document.querySelector('.dr video').currentTime=WDDars._.L.len-2"); await g.wait_for_selector('.ve',timeout=9000); await sh('video_oxiri',300); print('holat',await g.evaluate("JSON.stringify(__wdDars)")); await g.click('#e1')
     # 1-mashq
-    for i in range(8):
+    if N>1:
+      for i in range(8):
+        await g.wait_for_selector('.ht'); await g.wait_for_timeout(1100); ok=await g.evaluate("(()=>{const z=WDDars._.Z;return z.Q[z.j][3]})()"); B=await g.evaluate("[...document.querySelectorAll('.ht')].map(b=>b.dataset.s)"); bad=[b for b in B if b not in ok]
+        if not any(o in B for o in ok): print('NUQTA KO`RINMAYDI',ok,B); er.append('nuqta')
+        # haqiqiy bosish: to'g'ri nuqta ustini boshqasi yopmaganmi
+        T=await g.evaluate("k=>{const b=[...document.querySelectorAll('.ht')].find(b=>k.includes(b.dataset.s)),r=b.getBoundingClientRect(),e=document.elementFromPoint(r.x+r.width/2,r.y+r.height/2);return e&&e.dataset.s}",ok)
+        if T not in ok: print('YOPILGAN',ok,T); er.append('yopilgan')
+        if i<3: await sh(f'xarita{i}',100)
+        if i==0 and bad: await g.evaluate("k=>document.querySelector(`.ht[data-s=${k}]`).click()",bad[0]); await sh('xarita_xato',300)
+        await g.evaluate("k=>[...document.querySelectorAll('.ht')].find(b=>k.includes(b.dataset.s)).click()",ok); await g.wait_for_selector('.pt')
+        if i<2: await sh(f'xarita{i}_artikl',500)
+        w0=await g.evaluate("(()=>{const z=WDDars._.Z;return z.Q[z.j][2].match(/\\{(.*?)\\}/)[1]})()"); await g.click(f'.pt [data-w="{w0 if i!=1 else ("a")}"]'); await g.wait_for_selector('#fn')
+        if i<2: await sh(f'xarita{i}_javob',500)
+        await g.click('#fn'); await g.wait_for_timeout(60)
+    for i in range(0 if N>1 else 8):
       await g.wait_for_selector('.ht'); 
       if i in (0,4,6,7): await sh(f'tosh{i}',300)
       ok=await g.evaluate("(()=>{const z=WDDars._.Z,o=WDDars._.L.f[z.Q[z.j]][4];return o.ok[0]})()"); lab='Quyosh' if ok=='sun' else f'{ok+1}-tosh'
@@ -67,7 +81,7 @@ async def main():
       if i==2: await sh('hikoya_toldi')
       await g.click('#fn')
     await sh('yakun',1200); print('holat',await g.evaluate("JSON.stringify(__wdDars)")); await g.click('#r1'); await sh('dars_tugadi',700)
-    await g.evaluate("Object.values(__wdDars.l[1].r).forEach(r=>r.d=1);WDDars._.lesson(1)"); await sh('takror_vaqti'); await g.click('#ct'); await sh('takror'); await g.click('[data-b]'); await g.click('[data-b]'); await g.click('[data-b]'); await g.wait_for_timeout(500); print('yopildi',await g.evaluate("[!document.querySelector('.dr'),location.hash,document.body.className]")); await g.evaluate("document.querySelector('#darsHome').scrollIntoView({block:'center'})"); await sh('home2')
-    await g.wait_for_timeout(400); await g.reload(wait_until='domcontentloaded'); await g.wait_for_timeout(5000); print('saqlandi',await g.evaluate("Object.keys(((window.__wdDars||{}).l||{})[1].r).length"))
+    await g.evaluate(f"Object.values(__wdDars.l[{N}].r).forEach(r=>r.d=1);WDDars._.lesson({N})"); await sh('takror_vaqti'); await g.click('#ct'); await sh('takror'); await g.click('[data-b]'); await g.click('[data-b]'); await g.click('[data-b]'); await g.wait_for_timeout(500); print('yopildi',await g.evaluate("[!document.querySelector('.dr'),location.hash,document.body.className]")); await g.evaluate("document.querySelector('#darsHome').scrollIntoView({block:'center'})"); await sh('home2')
+    await g.wait_for_timeout(400); await g.reload(wait_until='domcontentloaded'); await g.wait_for_timeout(5000); print('saqlandi',await g.evaluate("n=>Object.keys(((window.__wdDars||{}).l||{})[n].r).length",N))
     await b.close(); print('XATO',er)
 asyncio.run(main())

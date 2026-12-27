@@ -1144,3 +1144,9 @@ Egasining talablari: hammasi 100% LaTeX bo'lsin, joy keng va tartibli bo'lsin, i
 - Holat `window.__wdDars` (saveState → `dars`): `p` video joyi, `s` ko'rildi, `e` mashq foizlari, `r` qoida takrori (quti va muddat, 1/3/7/16/35 kun).
 - Olashaqshaq: `bird()` art v11 ichida, tik turgani qatlam-qatlam keshlanadi (`spr`), uchishi `o.fly` bilan (qanot uch o'lchamda hisoblanadi). Egasi sun'iy qanot, oyoq va teskari mushtni rad etgan: `tools/dars/kit.js` dagi `fist`, `palm`, `cart`, `snail` tasdiqlangan namuna.
 - Sinov: `python3 scripts/qa/dars.py ph|sm|pc`. Bot bannerlaridagi (`tosh1/ban`) olashaqshaq hali eski.
+## 2026-12-27 — 2-dars: the yoki hech narsa, dunyo xaritasi (dars.v2.js, dars/2*, tools/dars/d02.*, l02.py, k02.py, joy.js, world.js, app.html) (egasi: «2-qismni tuzing, shunday kayfiyatda», «mashhur joylarni xaritasi bilan qo'shing»)
+- Voqea: Arsen toshga chipta sotadi, tosh otkritka yuboradi, yigit uni xaritadagi yo'l bo'ylab quvadi; muzeyda guldon sinadi, yigit qamaladi. 10 qoida, har biri o'z joyida.
+- `tools/dars/joy.js`: mashhur joylar (`JOY`), xarita `wmap({lon,lat,z,pins,rt,p,hi})`, otkritka `card`, ko'zoynakli tosh `cool`. `world.js`: Natural Earth 1:110m (ommaviy mulk). Joylar haqiqiy koordinatada (`XY`).
+- `kit.js` ga dvigatel ko'chdi (`F`, `init`, `fade`, `when`, `slam`), `lines.py`: ovoz dvigateli. Yangi dars faqat `d0N.py` (L, RU), `d0N.js` (SC, plan), `l0N.py`, `k0N.py` dan iborat. Tartib: `d0N.py`, `render.py d0N plan`, `l0N.py`, `k0N.py`, `render.py d0N`.
+- `dars.v2.js`: darsning o'z mashqlari JSON dagi `ex` da (`m` — xarita), artikl tanlovlari `op` da. 1-dars fayllari o'zgarmadi. Xarita — tayyor webp, CSS bilan siljiydi.
+- Sinov: `python3 scripts/qa/dars.py ph 2` (nuqta ko'rinishi va ustini boshqasi yopmagani ham tekshiriladi).

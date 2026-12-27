@@ -9,7 +9,7 @@ def page(pw):
     g.on("pageerror", lambda e: print("XATO", e)); g.set_content(f'<style>@font-face{{font-family:Grandstander;font-weight:100 900;src:url(data:font/woff2;base64,{f})}}</style><p style="font:800 20px Grandstander">a the o\'</p><canvas id=c width=1080 height=1920></canvas>')
     a = open(FR + top("tosh.art.v")).read(); q = "rocks.size>5"; assert q in a; a = a.replace(q, "rocks.size>60")
     p = open(FR + top("tosh.panels.v")).read(); q = "at(W*.5+84*k,g-26*k,()=>{ A.SH(0,28,52,7,.3*3); A.boulder"; assert q in p; i = p.index(q); j = p.index("},0,k);", i) + 7; p = p[:i] + "if(o.rk) o.rk(W,Hh,g,k); else " + p[i:j] + p[j:]; q = "stall1(o.noar?0:"; assert q in p; p = p.replace(q, "stall1(o.noar||o.nob?0:")
-    for s in (a, p, open(H + "/kit.js").read() + open(os.environ.get("JS") or f"{H}/{K}.js").read()): g.add_script_tag(content=s)
+    for s in (a, p, open(H + "/kit.js").read() + open(H + "/world.js").read() + open(H + "/joy.js").read() + open(os.environ.get("JS") or f"{H}/{K}.js").read()): g.add_script_tag(content=s)
     g.evaluate("document.fonts.ready.then(()=>0)"); P = g.evaluate("d=>{ init(document.getElementById('c')); return plan(d); }", D); return b, g, P
 def part(i, n0, n1):
     with sync_playwright() as pw:
@@ -31,6 +31,8 @@ if len(sys.argv) > 2 and sys.argv[2] == "still":
             if ":" in t: k, u = t.split(":"); k, _, m = k.partition("@"); a = [z for z in P["TL"] if z[0] == k][int(m or 0)]; t = a[1] + float(u) if float(u) >= 0 else a[2] + float(u)
             open(O + f"s{i:02}.jpg", "wb").write(base64.b64decode(g.evaluate("t=>{ F(t); return document.getElementById('c').toDataURL('image/jpeg',.9).slice(23); }", float(t))))
         b.close()
+elif len(sys.argv) > 2 and sys.argv[2] == "plan":   # sahna vaqtlari → <dars>.tl.json (l0N.py uchun)
+    with sync_playwright() as pw: b, g, P = page(pw); json.dump(P["TL"], open(O + K + ".tl.json", "w")); b.close(); print(round(P["END"], 1))
 elif __name__ == "__main__":
     t0 = time.time()
     with sync_playwright() as pw: b, g, P = page(pw); b.close()

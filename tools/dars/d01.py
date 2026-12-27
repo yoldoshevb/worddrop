@@ -1,10 +1,6 @@
 """1-dars: a / the. Gaplar va ovoz → /tmp/dars/d01/*.wav, d01.json (davomiylik, og'iz harakati, artikl aytilgan payt)
   python3 tools/dars/d01.py   (tools/tosh_audio.py dagi ovozlar bilan bir xil)"""
-import sys, os, json, re, importlib.util, numpy as np, soundfile as sf
-R = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."); os.chdir(R); sys.path[:0] = ["tools"]; sys.argv = ["x", "words", "0", "1", "/dev/null"]
-src = open("tools/tosh_audio.py").read().split('if sys.argv[1] == "story"')[0].replace("os.path.dirname(__file__)", "'tools'"); exec(src)
-s2 = open("tools/tosh_lips.py").read().split("J = {}")[0]; exec(s2)
-O2 = "/tmp/dars/d01/"; os.makedirs(O2, exist_ok=True)
+import sys, os; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from lines import build
 # kalit, ovoz, aytiladigani, ekrandagi yozuv ([a], [the] — ajratilgan artikl, [0] — artikl yo'q), o'zbekchasi
 L = [("c1", "n", "A bird stole a stone. A man wants it back.", "[A] bird stole [a] stone. [A] man wants it back.", "Bir qush bitta tosh o'g'irladi. Bir odam uni qaytarib olmoqchi."),
  ("c2", "n", "All of this happened because of one very small word.", "All of this happened because of one very small word.", "Bularning hammasi bitta juda kichkina so'z tufayli bo'ldi."),
@@ -55,13 +51,4 @@ RU = dict(
  r8=dict(p="a", uz="«Har bir» ma'nosida: kuniga, haftasiga, kilosiga.", x=[("once [a] day", "kuniga bir marta"), ("twice [a] week", "haftasiga ikki marta"), ("two coins [a] kilo", "kilosi ikki tanga")]),
  r9=dict(p="", uz="Umuman gapirganda artikl yo'q: ko'plikda ham, sanalmaydigan narsada ham.", x=[("[0] Birds love [0] coins.", "Qushlar tangani yaxshi ko'radi."), ("[0] Stones are heavy.", "Toshlar og'ir bo'ladi."), ("[0] Water is free.", "Suv tekin.")]))
 SAY = {"[a] morning": "A morning."}
-for r, q in RU.items():
-    for i, (en, uz) in enumerate(q["x"]):
-        t = re.sub(r"\[0\] ?", "", en); t = re.sub(r"[\[\]]", "", t); t = t[0].upper() + t[1:] + ("" if t[-1] in ".!" else "."); L.append((f"{r}{i}", "n", t, en, uz))
-out = {}
-for k0, c, t, en, uz in L:
-    assert not set("—ʻ‘ʼ’") & set(uz + en); f = O2 + k0 + ".wav"; a = tts(t, VO[c][0], {"n": .85, "h": .83, "a": .86, "o": .9}[c], pt=(VO[c] + (1,))[2]); sf.write(f, a, SR); d = len(a) / SR
-    lip = line(f, t.replace("hee ", "he ")) if c != "n" else ""
-    out[k0] = dict(c=c, en=en, uz=uz, d=round(d, 3), lip=lip); print(k0, round(d, 2), t)
-out['RU'] = {k: dict(p=q['p'], uz=q['uz'], x=[dict(en=a, uz=b) for a, b in q['x']]) for k, q in RU.items()}
-json.dump(out, open(O2 + "d01.json", "w"), ensure_ascii=False)
+build("d01", L, RU, SAY)
