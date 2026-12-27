@@ -4,6 +4,11 @@
 
 December entries group changes by date. The earlier version numbers below are preserved from the original release log.
 
+## 2026-12-27 · Lesson 3: one and many
+
+- A new law taxes everything that can be counted, so the traveller turns his stone into sand. The 4:31 video teaches plurals, irregular nouns, uncountable nouns, many and much, some and any, a few and a little.
+- A new exercise, Viktor's notebook: decide whether a thing can be counted, then give its plural or its container.
+
 ## 2026-12-27 · Lesson 2: the, or nothing
 
 - The second article lesson is a 4:10 animated journey. The stone buys a ticket and sends postcards, and the traveller follows it across a real world map: Samarkand, the Atlantic, Mount Everest, the British Museum. Ten rules cover place names, transport, parts of the day, meals, sports and "in prison" against "at the prison".

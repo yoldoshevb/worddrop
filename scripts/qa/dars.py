@@ -1,4 +1,4 @@
-# «Darslar» QA, haqiqiy app.html ichida: python3 scripts/qa/dars.py [ph|sm|pc] [2]  → /tmp/dr  (2 — 2-dars, xarita)
+# «Darslar» QA, haqiqiy app.html ichida: python3 scripts/qa/dars.py [ph|sm|pc] [2|3]  → /tmp/dr  (2 — xarita, 3 — Viktorning daftari)
 import asyncio, sys, os, re, threading, http.server
 from playwright.async_api import async_playwright
 FR=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','..','fronted'); OUT='/tmp/dr'; os.makedirs(OUT,exist_ok=True)
@@ -34,7 +34,16 @@ async def main():
     await g.click('#ct'); await g.wait_for_timeout(2500); print('video',await g.evaluate("(()=>{const v=document.querySelector('.dr video');return [v.currentTime,v.videoWidth,v.paused]})()")); await sh('video',300)
     await g.evaluate("document.querySelector('.dr video').currentTime=WDDars._.L.len-2"); await g.wait_for_selector('.ve',timeout=9000); await sh('video_oxiri',300); print('holat',await g.evaluate("JSON.stringify(__wdDars)")); await g.click('#e1')
     # 1-mashq
-    if N>1:
+    if N==3:
+      for i in range(8):
+        await g.wait_for_selector('.sb'); q=await g.evaluate("(()=>{const z=WDDars._.Z,q=z.Q[z.j];return [q[4],q[5].match(/\\{(.*?)\\}/)[1],q[6],q[2]]})()"); w0=q[1]; c=q[0] if i!=1 else 1-q[0]
+        if i<3 or m=='sm': await sh(f'daftar{i}',650)
+        await g.click(f'.sb [data-c="{c}"]'); await g.wait_for_selector('.mb .sn')
+        if i<3: await sh(f'daftar{i}_soz',400)
+        await g.click(f'.pt [data-w="{w0 if i!=2 else [x for x in q[2] if x!=w0][0]}"]'); await g.wait_for_selector('#fn')
+        if i<3: await sh(f'daftar{i}_javob',500)
+        await g.click('#fn'); await g.wait_for_timeout(60)
+    if N==2:
       for i in range(8):
         await g.wait_for_selector('.ht'); await g.wait_for_timeout(1100); ok=await g.evaluate("(()=>{const z=WDDars._.Z;return z.Q[z.j][3]})()"); B=await g.evaluate("[...document.querySelectorAll('.ht')].map(b=>b.dataset.s)"); bad=[b for b in B if b not in ok]
         if not any(o in B for o in ok): print('NUQTA KO`RINMAYDI',ok,B); er.append('nuqta')
@@ -76,7 +85,8 @@ async def main():
       await g.wait_for_selector('.pt:not([hidden])'); W=await g.evaluate("[...WDDars._.L.y[WDDars._.Z.Q[WDDars._.Z.j]][0].matchAll(/\\{(.*?)\\}/g)].map(m=>m[1])")
       if i in (0,5): await sh(f'hikoya{i}')
       for j,x in enumerate(W):
-        if i==2 and j==1: await g.click('.pt [data-w="0"]'); await sh('hikoya_xato',400)
+        if i==1 and j==1 and N==3: await sh('hikoya_ikki')
+        if i==(5 if N==3 else 2) and j==(0 if N==3 else 1): await g.evaluate("x=>[...document.querySelectorAll('.pt button')].find(b=>b.dataset.w!==x).click()",x); await sh('hikoya_xato',400)
         await g.click(f'.pt [data-w="{x}"]'); await g.wait_for_timeout(120)
       if i==2: await sh('hikoya_toldi')
       await g.click('#fn')

@@ -1144,6 +1144,12 @@ Egasining talablari: hammasi 100% LaTeX bo'lsin, joy keng va tartibli bo'lsin, i
 - Holat `window.__wdDars` (saveState → `dars`): `p` video joyi, `s` ko'rildi, `e` mashq foizlari, `r` qoida takrori (quti va muddat, 1/3/7/16/35 kun).
 - Olashaqshaq: `bird()` art v11 ichida, tik turgani qatlam-qatlam keshlanadi (`spr`), uchishi `o.fly` bilan (qanot uch o'lchamda hisoblanadi). Egasi sun'iy qanot, oyoq va teskari mushtni rad etgan: `tools/dars/kit.js` dagi `fist`, `palm`, `cart`, `snail` tasdiqlangan namuna.
 - Sinov: `python3 scripts/qa/dars.py ph|sm|pc`. Bot bannerlaridagi (`tosh1/ban`) olashaqshaq hali eski.
+## 2026-12-27 — 3-dars: bitta va ko'p (dars.v3.js, dars/3*, tools/dars/d03.*, l03.py, k03.*, kit.js, lines.py, app.html) (egasi: «3-darsni boshlang, buni o'zingizdan bilib sifatli qilib qiling»)
+- Voqea: yangi qonun, bitta narsaga bitta tanga. Viktor hamma narsani sanaydi, tosh ikkiga bo'linadi, Arsen maslahati bilan yigit toshni qumga aylantiradi (qumni sanab bo'lmaydi), shamol uchiradi, odamlar qoplarda qaytaradi, yomg'ir va sement yana bitta tosh qiladi. 10 qoida: -s, -es, -ies/-ves, men/children, sheep, sanalmaydigan, many/much, some/any, a few/a little, a bag of.
+- Rang tili: sariq — sanaladigan va ko'plik, ko'k — sanalmaydigan (much, a little, is). `kit.js`: belgi so'zning ichida ham turadi (`stone[s]`), `~` belgi ichidagi bo'shliq, qoida sahifasida bir nechta plitka (`p="many|much"`).
+- `dars.v3.js`: yangi mashq `exS` («Viktorning daftari»: sanaladimi, keyin ko'pligi yoki idishi; rasmlari `3s.v1.webp`, chizmasi `k03.js`), savolning o'z variantlari (`q[5]`, `y[5]`), `xn`, `dbl`. 1- va 2-dars fayllari o'zgarmadi. CSS da `.b`, `.on` band: ko'k belgi `.bl`.
+- Sinov: `python3 scripts/qa/dars.py ph 3`.
+
 ## 2026-12-27 — 2-dars: the yoki hech narsa, dunyo xaritasi (dars.v2.js, dars/2*, tools/dars/d02.*, l02.py, k02.py, joy.js, world.js, app.html) (egasi: «2-qismni tuzing, shunday kayfiyatda», «mashhur joylarni xaritasi bilan qo'shing»)
 - Voqea: Arsen toshga chipta sotadi, tosh otkritka yuboradi, yigit uni xaritadagi yo'l bo'ylab quvadi; muzeyda guldon sinadi, yigit qamaladi. 10 qoida, har biri o'z joyida.
 - `tools/dars/joy.js`: mashhur joylar (`JOY`), xarita `wmap({lon,lat,z,pins,rt,p,hi})`, otkritka `card`, ko'zoynakli tosh `cool`. `world.js`: Natural Earth 1:50m (ommaviy mulk; generatori `world.py`): qirg'oq, ko'l, daryo, tog', cho'l, chegaralar. Joylar haqiqiy koordinatada (`XY`).
