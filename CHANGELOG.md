@@ -4,6 +4,11 @@
 
 December entries group changes by date. The earlier version numbers below are preserved from the original release log.
 
+## 2026-12-27 · Lesson 5: present simple
+
+- A radio host decides that a man who pushes the same stone every day must be successful, and the whole town copies him. The four-minute video teaches I work and he works, -es and -ies, don't and doesn't, do and does, always and never, question words, every day, and facts.
+- A new exercise, Otto on air: a character says something about themselves, and you report it on the radio as he, she, it or they.
+
 ## 2026-12-27 · Lesson 4: to be and to have
 
 - The office has the stone and the dog on its list, but not the man. The four-minute video teaches am, is and are, not, questions, there is, age and hunger, have and has, don't have, do you have, have a seat, and short forms.
