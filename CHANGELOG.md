@@ -4,6 +4,11 @@
 
 December entries group changes by date. The earlier version numbers below are preserved from the original release log.
 
+## 2026-12-29 · Lesson 7: past simple
+
+- The stone is gone. The man asks everyone what happened yesterday, and each answer teaches one step: -ed, spelling, the three sounds of -ed, irregular verbs, was and were, time words, didn't, did you, where did, and who.
+- A new exercise, Detective: look at today's clue, build the sentence in two steps, and yesterday's scene opens.
+
 ## 2026-12-28 · Lesson 6: present continuous
 
 - An old friend calls, makes tea and takes two cups. The four-minute video moves between their phone call and a board that builds each sentence step by step: am, is, are with -ing, spelling, questions and short answers, negatives, question words, works and is working, know and want, getting, plans, and now.

@@ -1144,6 +1144,15 @@ Egasining talablari: hammasi 100% LaTeX bo'lsin, joy keng va tartibli bo'lsin, i
 - Holat `window.__wdDars` (saveState → `dars`): `p` video joyi, `s` ko'rildi, `e` mashq foizlari, `r` qoida takrori (quti va muddat, 1/3/7/16/35 kun).
 - Olashaqshaq: `bird()` art v11 ichida, tik turgani qatlam-qatlam keshlanadi (`spr`), uchishi `o.fly` bilan (qanot uch o'lchamda hisoblanadi). Egasi sun'iy qanot, oyoq va teskari mushtni rad etgan: `tools/dars/kit.js` dagi `fist`, `palm`, `cart`, `snail` tasdiqlangan namuna.
 - Sinov: `python3 scripts/qa/dars.py ph|sm|pc`. Bot bannerlaridagi (`tosh1/ban`) olashaqshaq hali eski.
+## 2026-12-29 — 7-dars: Past Simple (dars.v7.js, dars/7*, tools/dars/d07.*, osh.js, l07.py, k07.py) (egasi: «ikki martadan qilmasdan o'zingizdan bilib, mayda-chuyda narsalarga e'tibor berib qiling»)
+- Voqea 6-darsdan davom etadi: tosh joyida yo'q, yigit guvohlardan so'raydi (Vera, Samir, Viktor, Otto, Arsen, Mila, Emil). Hammaning kaftida, etagida yoki kitobida siyohrang chang bor, lekin buni hech kim aytmaydi. Tepada hammaning kafti ko'tariladi: tunda toshni birga itarishgan. Yashirin ma'no so'z bilan tushuntirilmaydi.
+- O'n qoida: ed, yozilishi, uch xil o'qilishi, o'zgaradigan fe'llar, was va were, vaqt so'zlari, didn't, did you, where did, who (did kerak emas).
+- Rang tili: sariq — o'tgan zamon shakli; ko'k — did, didn't, was, were va savol so'zi; qizil — vaqt so'zlari.
+- `osh.js`: 6-darsning umumiy qismi (choy, qo'llar, telefon, oshxona, stol, kursi, suhbat, doska plitkalari) alohida faylga chiqdi, `render.py` uni 6-darsdan boshlab yuklaydi.
+- `d07.js`: `KOY` (joylar: kitob do'koni, qahvaxona, bank, Otto derazasi, chipta rastasi, pochta), `ODAM` (o'sha joydagi odam), `duo` sahnasi, `kaft`, `chang`, `taxlam`, `fonar`, `tun` (arqon tortib, itarib chiqish), `tepa`, `yuruv` (tinch yurish), `kaftlar`. Kamera pastga tushganda yer chizilgan joydan chiqmasin (`arsen`, `h1`).
+- `dars.v7.js`: yangi mashq `exZ` («Izquvar», `iz`): bugungi iz ko'rinadi, gap ikki qadamda yig'ilgach kechagi manzara ochiladi. Rasmlari `python3 tools/dars/l07.py img`.
+- Sinov: `python3 scripts/qa/dars.py ph 7`.
+
 ## 2026-12-28 — 6-dars: Present Continuous, eski darslarda matn oralig'i va toza tosh (dars.v6.js, dars/6*, dars/1*–5*.v2, tools/dars/d06.*, l06.py, k06.py, props.js, kit.js, app.html) (egasi: «ma'nosiz tomosha, darslik emas», keyin yangi namunaga: «ota-o'g'il suhbati aniq shart emas, lekin shu uslubda davom eting»)
 - **Yangi dars uslubi (keyingi darslar ham shunday):** ikki kishining oddiy, hayotiy suhbati → doska (gap qanday yig'iladi, bo'laklari ko'z oldida siljiydi) → qisqa savol. Har gap kundalik hayotda aytiladigan gap bo'lsin. Birinchi varianti (navbat va TOMORROW oynasi) rad etilgan: gaplari hayotiy emas edi, qoidasi tushuntirilmagan edi.
 - Voqea: eski do'sti Emil yigitga qo'ng'iroq qiladi, choy damlaydi va ikkita piyola oladi. Yigit ishlayapti, «ertaga boraman» deydi. Choy soviydi. Yigit toshni qo'yib yuboradi va yuguradi: eshik taqillaydi, ikkalasi choy ichadi, tosh kutadi. Yashirin ma'no aytilmaydi.

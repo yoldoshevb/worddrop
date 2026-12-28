@@ -70,6 +70,18 @@ async def main():
         await g.wait_for_selector('#fn')
         if i in (0,1,4,7): await sh(f'kam{i}_javob',1300)
         await g.click('#fn'); await g.wait_for_timeout(60)
+    if N==7:
+      for i in range(8):
+        await g.wait_for_selector('.iz-st'); W=await g.evaluate("i=>[...WDDars._.L.iz[i][3].matchAll(/\\{(.*?)\\}/g)].map(m=>m[1])",i)
+        if i in (0,2,4) or m=='sm': await sh(f'iz{i}',650)
+        for k,wd in enumerate(W):
+          bad=i==1 and k==0; await g.evaluate("([w,x])=>[...document.querySelectorAll('.pt button')].find(b=>x?b.dataset.w!==w:b.dataset.w===w).click()",[wd,bad])
+          if k==0:
+            await g.wait_for_timeout(1100 if bad else 450)
+            if i in (0,2): await sh(f'iz{i}_2',100)
+        await g.wait_for_selector('#fn')
+        if i in (0,1,4,7): await sh(f'iz{i}_javob',1300)
+        await g.click('#fn'); await g.wait_for_timeout(60)
     if N==2:
       for i in range(8):
         await g.wait_for_selector('.ht'); await g.wait_for_timeout(1100); ok=await g.evaluate("(()=>{const z=WDDars._.Z;return z.Q[z.j][3]})()"); B=await g.evaluate("[...document.querySelectorAll('.ht')].map(b=>b.dataset.s)"); bad=[b for b in B if b not in ok]
