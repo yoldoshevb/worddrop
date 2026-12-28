@@ -4,6 +4,11 @@
 
 December entries group changes by date. The earlier version numbers below are preserved from the original release log.
 
+## 2026-12-29 · Lesson 8: past continuous
+
+- Nino took one photo of the town at five o'clock, and now everyone stands in front of it and finds themselves. The four-minute video zooms into each person to teach was and were with -ing, at five, when, while, wasn't, was he, what were you doing, wrote and was writing, knew and wanted, and was going to.
+- A new exercise, The photo: move around the big picture, find the person in the question, then build the sentence about them in two steps.
+
 ## 2026-12-29 · Lesson 7: past simple
 
 - The stone is gone. The man asks everyone what happened yesterday, and each answer teaches one step: -ed, spelling, the three sounds of -ed, irregular verbs, was and were, time words, didn't, did you, where did, and who.

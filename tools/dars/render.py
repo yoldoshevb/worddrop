@@ -17,7 +17,7 @@ def page(pw):
     # yigitning otasi: o'sha soch va burun, sochi oqargan, mo'ylovli, ajinli
     for u, w in [("PP={hero:", "PP={dad:{sk:'#DE9C6C',hair:'#A9A3B4',coat:'#A8563C',leg:'#4A4560',shoe:'#5A3B2E',ns:'sharp',lid:.24,bt:3.2,roll:1},hero:"), ("h=press(W)?HR.heroH:HR[W]", "h=press(W)?HR.heroH:HR[W==='dad'?'remi':W]")]: assert a.count(u) == 1, u; a = a.replace(u, w)
     for u in ["if(W==='emil') for(const q of [[[-14,-19]", "if(W==='emil'||W==='rosa')", "if(W==='emil'){ const q=J([[-3,14.500]"]: assert a.count(u) == 1, u; a = a.replace(u, u.replace("W==='emil'", "(W==='emil'||W==='dad')", 1))
-    for s in (a, p, open(H + "/kit.js").read() + open(H + "/world.js").read() + open(H + "/joy.js").read() + ("" if K in ("d01", "d02") else open(H + "/props.js").read()) + (open(H + "/osh.js").read() if K >= "d06" else "") + open(os.environ.get("JS") or f"{H}/{K}.js").read()): g.add_script_tag(content=s)
+    for s in (a, p, open(H + "/kit.js").read() + open(H + "/world.js").read() + open(H + "/joy.js").read() + ("" if K in ("d01", "d02") else open(H + "/props.js").read()) + (open(H + "/osh.js").read() if K >= "d06" else "") + (open(H + "/osh2.js").read() if K >= "d07" else "") + open(os.environ.get("JS") or f"{H}/{K}.js").read()): g.add_script_tag(content=s)
     g.evaluate("document.fonts.ready.then(()=>0)"); P = g.evaluate("d=>{ init(document.getElementById('c')); return plan(d); }", D); return b, g, P
 def part(i, n0, n1):
     with sync_playwright() as pw:

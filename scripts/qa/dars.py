@@ -25,7 +25,7 @@ async def main():
     await g.add_init_script("localStorage.setItem('wd_onb_done_v3','1');if(!localStorage.wd_profile_v3)localStorage.setItem('wd_profile_v3',JSON.stringify({done:true,name:{firstName:'Test'},goal:{value:'exam'},level:{value:'b1'},daily:{value:15}}))")
     async def sh(k,d=600):
       nonlocal n; n+=1; await g.wait_for_timeout(d); await g.screenshot(path=f'{OUT}/{m}{N if N>1 else ""}_{n:02d}_{k}.png')
-      o=await g.evaluate("""(()=>{const R=document.querySelector('.dr');if(!R)return[];const f=R.matches('.exr,.vid');return [...R.querySelectorAll('button,.bb,.sn,.uz,.an,.go,h1,small')].filter(e=>{const r=e.getBoundingClientRect();return r.width&&!e.closest('.st')&&(r.right>innerWidth+1||r.left<-1||(f&&r.bottom>innerHeight+1))}).slice(0,3).map(e=>e.className+'|'+e.textContent.slice(0,24))})()""")
+      o=await g.evaluate("""(()=>{const R=document.querySelector('.dr');if(!R)return[];const f=R.matches('.exr,.vid');return [...R.querySelectorAll('button,.bb,.sn,.uz,.an,.go,h1,small')].filter(e=>{const r=e.getBoundingClientRect();return r.width&&!e.closest('.st')&&!e.closest('.su-w')&&(r.right>innerWidth+1||r.left<-1||(f&&r.bottom>innerHeight+1))}).slice(0,3).map(e=>e.className+'|'+e.textContent.slice(0,24))})()""")
       sm=await g.evaluate("(()=>{const R=document.querySelector('.dr');if(!R)return[];return [...R.querySelectorAll('button,[role=button]')].filter(e=>{const r=e.getBoundingClientRect();return r.width&&(r.height<34)}).slice(0,3).map(e=>e.className+'|'+e.textContent.slice(0,20)+'|'+Math.round(e.getBoundingClientRect().height))})()")
       if o: print('CHIQIB KETGAN',k,o); er.append(k)
       if sm: print('kichik tugma',k,sm)
@@ -81,6 +81,26 @@ async def main():
             if i in (0,2): await sh(f'iz{i}_2',100)
         await g.wait_for_selector('#fn')
         if i in (0,1,4,7): await sh(f'iz{i}_javob',1300)
+        await g.click('#fn'); await g.wait_for_timeout(60)
+    if N==8:
+      for i in range(8):
+        await g.wait_for_selector('.su-h'); W=await g.evaluate("i=>[...WDDars._.L.su[i][4].matchAll(/\\{(.*?)\\}/g)].map(m=>m[1])",i); who=await g.evaluate("i=>WDDars._.L.su[i][1]",i)
+        # to'g'ri odam ustini boshqasi yopmaganmi va u ko'rinadigan joyga suriladimi
+        T=await g.evaluate("k=>{const s=document.querySelector('.su-sc'),b=document.querySelector(`.su-h[data-k=${k}]`);s.scrollLeft=b.offsetLeft+b.offsetWidth/2-s.clientWidth/2;const r=b.getBoundingClientRect(),e=document.elementFromPoint(r.x+r.width/2,r.y+r.height/2);return [e&&e.dataset.k,Math.round(r.width),Math.round(r.height)]}",who); print('nishon',who,T)
+        if T[0]!=who: er.append('nishon '+who)
+        if i==0:   # sichqoncha bilan sudrash va g'ildirak
+          B=await g.evaluate("(()=>{const s=document.querySelector('.su-sc'),r=s.getBoundingClientRect();s.scrollLeft=0;return [r.x+r.width*.75,r.y+r.height*.3]})()"); await g.mouse.move(*B); await g.mouse.down(); await g.mouse.move(B[0]-60,B[1],steps=4); await g.mouse.move(B[0]-150,B[1],steps=4); await g.mouse.up(); a=await g.evaluate("document.querySelector('.su-sc').scrollLeft"); await g.mouse.wheel(0,80); await g.wait_for_timeout(300); print('surish',a,await g.evaluate("[document.querySelector('.su-sc').scrollLeft,document.querySelectorAll('.lb').length]"))
+        if i in (0,1,4) or m=='sm': await sh(f'surat{i}',500)
+        if i==1:
+          for k in ('hero','otto'): await g.evaluate("k=>document.querySelector(`.su-h[data-k=${k}]`).click()",k)
+          await sh('surat1_xato',700)
+        await g.evaluate("k=>document.querySelector(`.su-h[data-k=${k}]`).click()",who); await g.wait_for_selector('.pt')
+        await sh(f'surat{i}_topildi',500)
+        for k,wd in enumerate(W):
+          bad=i==1 and k==0; await g.evaluate("([w,x])=>[...document.querySelectorAll('.pt button')].find(b=>x?b.dataset.w!==w:b.dataset.w===w).click()",[wd,bad])
+          if k==0: await g.wait_for_timeout(1100 if bad else 450)
+        await g.wait_for_selector('#fn')
+        if i in (0,1,4,7): await sh(f'surat{i}_javob',1300)
         await g.click('#fn'); await g.wait_for_timeout(60)
     if N==2:
       for i in range(8):

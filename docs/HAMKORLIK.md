@@ -1144,6 +1144,15 @@ Egasining talablari: hammasi 100% LaTeX bo'lsin, joy keng va tartibli bo'lsin, i
 - Holat `window.__wdDars` (saveState → `dars`): `p` video joyi, `s` ko'rildi, `e` mashq foizlari, `r` qoida takrori (quti va muddat, 1/3/7/16/35 kun).
 - Olashaqshaq: `bird()` art v11 ichida, tik turgani qatlam-qatlam keshlanadi (`spr`), uchishi `o.fly` bilan (qanot uch o'lchamda hisoblanadi). Egasi sun'iy qanot, oyoq va teskari mushtni rad etgan: `tools/dars/kit.js` dagi `fist`, `palm`, `cart`, `snail` tasdiqlangan namuna.
 - Sinov: `python3 scripts/qa/dars.py ph|sm|pc`. Bot bannerlaridagi (`tosh1/ban`) olashaqshaq hali eski.
+## 2026-12-29 — 8-dars: Past Continuous (dars.v8.js, dars/8*, tools/dars/d08.*, osh2.js, l08.py, k08.py) (egasi: «Ha let's go»)
+- Hikoya: Nino kecha soat beshda shaharni bir marta suratga olgan. Hamma zalda o'sha surat oldida turib o'zini topadi. Yashirin ma'no aytilmaydi: tosh itarayotgan odam «hech kim menga qaramayotgan edi, men faqat ishlayotgan edim» deydi, suratda esa hamma unga qarab turibdi va u jilmayayapti. Tushuntirish qo'shilmasin.
+- `d08.js`: `shahar()` 900 × 474 qotgan surat, `surat(z,x,y)` uni yaqinlashtiradi, `zal()` ko'rgazma zali. 7-darsdan umumiy qismlar `osh2.js` ga ko'chdi, `render.py` uni d07 dan boshlab yuklaydi.
+- Qoidalar: was/were + ing, at five, when, while, wasn't, was he, what were, wrote yoki was writing, knew/wanted, was going to.
+- Yangi mashq «Surat» (`t`, `exT`, `L.su`, `L.sp`, `L.si`): savoldagi odam katta suratdan topiladi, keyin gapi ikki bosqichda yig'iladi. Rasm bitta tayyor webp, yaqinlashish faqat CSS transform. Noto'g'ri odam bosilsa ismi chiqadi va xato hisoblanmaydi, ikkinchisidan keyin to'g'ri odam belgilanadi. Kompyuterda sudrash va g'ildirak ishlaydi.
+- Egasi belgilagan xatolar chiqarishdan oldin tuzatildi: qoshiq qozon ichida turadi, telefon kaftda ushlanadi (`ushla`, `phC`), gaz plita, qozon va sho'rva qaytadan chizildi (`plita`, `panjara`, `qozon`). Keyingi darslarda shu buyumlar shu sifatda olinsin.
+- Chiqarish: egasi «full tuzatib, avtomatik chiqaring» deb saytga ruxsat berdi.
+- QA: `scripts/qa/dars.py ph|sm|pc 8`.
+
 ## 2026-12-29 — 7-dars: Past Simple (dars.v7.js, dars/7*, tools/dars/d07.*, osh.js, l07.py, k07.py) (egasi: «ikki martadan qilmasdan o'zingizdan bilib, mayda-chuyda narsalarga e'tibor berib qiling»)
 - Voqea 6-darsdan davom etadi: tosh joyida yo'q, yigit guvohlardan so'raydi (Vera, Samir, Viktor, Otto, Arsen, Mila, Emil). Hammaning kaftida, etagida yoki kitobida siyohrang chang bor, lekin buni hech kim aytmaydi. Tepada hammaning kafti ko'tariladi: tunda toshni birga itarishgan. Yashirin ma'no so'z bilan tushuntirilmaydi.
 - O'n qoida: ed, yozilishi, uch xil o'qilishi, o'zgaradigan fe'llar, was va were, vaqt so'zlari, didn't, did you, where did, who (did kerak emas).
