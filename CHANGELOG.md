@@ -4,6 +4,12 @@
 
 December entries group changes by date. The earlier version numbers below are preserved from the original release log.
 
+## 2026-12-28 · Lesson 6: present continuous
+
+- An old friend calls, makes tea and takes two cups. The four-minute video moves between their phone call and a board that builds each sentence step by step: am, is, are with -ing, spelling, questions and short answers, negatives, question words, works and is working, know and want, getting, plans, and now.
+- A new exercise, Live camera: look at what is happening right now and build the sentence in two steps.
+- Lessons 1 to 5: captions no longer show a gap inside a word before it is highlighted. Lessons 4 and 5 no longer show the bowl and spoon left over from lesson 3.
+
 ## 2026-12-27 · Lesson 5: present simple
 
 - A radio host decides that a man who pushes the same stone every day must be successful, and the whole town copies him. The four-minute video teaches I work and he works, -es and -ies, don't and doesn't, do and does, always and never, question words, every day, and facts.
@@ -103,7 +109,7 @@ December entries group changes by date. The earlier version numbers below are pr
 
 - The main review section is rebuilt as a night sky. Every saved word is a star in a real constellation; its brightness follows how well you currently remember the word.
 - New exercises: connect the letters, match pairs, connect what you hear, fill the gap, and a proper introduction for new words. A quick meteor game is separate from the schedule.
-- Saved words, progress and the scheduling algorithm are unchanged. 
+- Saved words, progress and the scheduling algorithm are unchanged.
 
 ## 2026-12-22 · Writing samples and word garden
 

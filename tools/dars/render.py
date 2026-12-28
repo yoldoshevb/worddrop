@@ -14,6 +14,9 @@ def page(pw):
         ("F(q,w); cel(q,shd(w),2,-5); clip(q,()=>{ N([[a[0]-5,a[1]+6]", "if(p.fat) for(const i of [4,5,6,7]) q[i]=[q[i][0]+(i===5||i===6?8:3),q[i][1]+(i===5||i===6?9:3)]; F(q,w); cel(q,shd(w),2,-5); if(p.apron) clip(q,()=>F([[b[0]+2,b[1]-2],[b[0]+40,b[1]+4],[a[0]+40,a[1]+30],[a[0]+1,a[1]+14],[a[0]+4,a[1]-6]],tn(p.apron),1.7)); if(p.sus) clip(q,()=>{ N([[a[0]-5,a[1]+6]"),
         ("tn('#F6B93B'),1.200); },(M.atan2(dy,dx)-g0)*.86);", "tn('#F6B93B'),1.200); if(p.long){ const v=S(ph*TAU)*3; const z=[[a[0]-13,a[1]-1],[a[0]+16,a[1]+4],[a[0]+12+v,a[1]+31],[a[0]-3,a[1]+36],[a[0]-22+v*.6,a[1]+23],[a[0]-13,a[1]-1]]; F(z,w); cel(z,shd(w),4,-2); F(z,null,2); } },(M.atan2(dy,dx)-g0)*.86);"),
         ("headAt('hero',sho[0]+Z.hd[0],sho[1]+Z.hd[1]+bob*.5", "headAt(PW,sho[0]+Z.hd[0],sho[1]+Z.hd[1]+bob*.5")]: assert a.count(u) == 1, u; a = a.replace(u, w)
+    # yigitning otasi: o'sha soch va burun, sochi oqargan, mo'ylovli, ajinli
+    for u, w in [("PP={hero:", "PP={dad:{sk:'#DE9C6C',hair:'#A9A3B4',coat:'#A8563C',leg:'#4A4560',shoe:'#5A3B2E',ns:'sharp',lid:.24,bt:3.2,roll:1},hero:"), ("h=press(W)?HR.heroH:HR[W]", "h=press(W)?HR.heroH:HR[W==='dad'?'remi':W]")]: assert a.count(u) == 1, u; a = a.replace(u, w)
+    for u in ["if(W==='emil') for(const q of [[[-14,-19]", "if(W==='emil'||W==='rosa')", "if(W==='emil'){ const q=J([[-3,14.500]"]: assert a.count(u) == 1, u; a = a.replace(u, u.replace("W==='emil'", "(W==='emil'||W==='dad')", 1))
     for s in (a, p, open(H + "/kit.js").read() + open(H + "/world.js").read() + open(H + "/joy.js").read() + ("" if K in ("d01", "d02") else open(H + "/props.js").read()) + open(os.environ.get("JS") or f"{H}/{K}.js").read()): g.add_script_tag(content=s)
     g.evaluate("document.fonts.ready.then(()=>0)"); P = g.evaluate("d=>{ init(document.getElementById('c')); return plan(d); }", D); return b, g, P
 def part(i, n0, n1):

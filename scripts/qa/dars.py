@@ -1,4 +1,4 @@
-# «Darslar» QA, haqiqiy app.html ichida: python3 scripts/qa/dars.py [ph|sm|pc] [2|3|4|5]  → /tmp/dr  (2 — xarita, 3 — Viktorning daftari)
+# «Darslar» QA, haqiqiy app.html ichida: python3 scripts/qa/dars.py [ph|sm|pc] [2|3|4|5|6]  → /tmp/dr  (2 — xarita, 3 — Viktorning daftari)
 import asyncio, sys, os, re, threading, http.server
 from playwright.async_api import async_playwright
 FR=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','..','fronted'); OUT='/tmp/dr'; os.makedirs(OUT,exist_ok=True)
@@ -57,6 +57,18 @@ async def main():
         if i in (0,3,6,7) or m=='sm': await sh(f'efir{i}',650)
         await g.evaluate("([w,x])=>[...document.querySelectorAll('.pt button')].find(b=>x?b.dataset.w!==w:b.dataset.w===w).click()",[w0,i==1]); await g.wait_for_selector('#fn')
         if i in (0,1,3,7): await sh(f'efir{i}_javob',1300)
+        await g.click('#fn'); await g.wait_for_timeout(60)
+    if N==6:
+      for i in range(8):
+        await g.wait_for_selector('.kv-st'); W=await g.evaluate("i=>[...WDDars._.L.lv[i][2].matchAll(/\\{(.*?)\\}/g)].map(m=>m[1])",i)
+        if i in (0,2,4) or m=='sm': await sh(f'kam{i}',650)
+        for k,wd in enumerate(W):
+          bad=i==1 and k==0; await g.evaluate("([w,x])=>[...document.querySelectorAll('.pt button')].find(b=>x?b.dataset.w!==w:b.dataset.w===w).click()",[wd,bad])
+          if k==0:
+            await g.wait_for_timeout(1100 if bad else 450)
+            if i in (0,2): await sh(f'kam{i}_2',100)
+        await g.wait_for_selector('#fn')
+        if i in (0,1,4,7): await sh(f'kam{i}_javob',1300)
         await g.click('#fn'); await g.wait_for_timeout(60)
     if N==2:
       for i in range(8):
