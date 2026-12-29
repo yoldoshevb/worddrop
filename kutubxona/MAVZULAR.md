@@ -20,7 +20,7 @@ Har kitobning o'z joyi, o'qigan sari o'zgaradigan o'z narsasi va o'z yakuni bor.
 
 ## Sizif afsonasi
 
-`camus-myth-of-sisyphus`: yunon ibodatxonasining bronza eshigi. Ortida marmar ayvon, undan qoyali tog', ilonizi so'qmoq va dengiz ko'rinadi. Katta tosh bob sayin yuqoriroqda turadi, oxirgi bobda cho'qqida. So'zlar to'rt xil sopol idish: ochilganda qora yoki qizil surati chiqadi. Mushuk yunoncha kiyinib, toshni o'zi itaradi.
+`camus-myth-of-sisyphus`: qadimgi yunon dunyosi. Ibodatxona ayvonidan qoyali tog', so'qmoq va dengiz ko'rinadi, tosh bob sayin yuqoriroqda turadi, oxirida cho'qqiga chiqadi. So'zlar loy ko'zalar: ochilganda qora va qizil naqshi paydo bo'ladi. Gul va shox yo'q. Tepada yunoncha kiyingan mushuk toshni itarib boradi.
 
 ## Qulash
 
@@ -136,7 +136,7 @@ Har kitobning o'z joyi, o'qigan sari o'zgaradigan o'z narsasi va o'z yakuni bor.
 
 ## Ishontirish
 
-`austen-persuasion`: Bat shahridagi oq ustunli eshik. Ortida dengizga qaragan yozuv xonasi, stolda Uentvortning xati. So'zlar o'rmon yong'oqlari: po'chog'i ochilib, ichidan kichik xotira chiqadi.
+`austen-persuasion`: Laym Rejisdagi dengizga qaragan yozuv xonasi. Bat uslubidagi yelpig'ichsimon derazali ko'k eshik ortida: Kobb to'lqinqaytargichi, langardagi fregat, yozuv stolida Uentvortning xati. So'zlar yong'oq qutichalar: tasmasi yechilib, qopqog'i ko'tariladi, atlas ustida kichik xotira turadi. Tepada kapitan kiyimidagi mushuk yuradi.
 
 ## G'urur va xurofot
 
@@ -160,7 +160,7 @@ Har kitobning o'z joyi, o'qigan sari o'zgaradigan o'z narsasi va o'z yakuni bor.
 
 ## Zardusht shunday dedi
 
-`nietzsche-thus-spoke-zarathustra`: tog' g'orining eman eshigi. Ortida qorli cho'qqilar, ikki g'ishtin minora orasidagi arqon va bob sayin ko'tariladigan quyosh. So'zlar to'rt xil asal idishi: matosi ochilib, asali nur sochadi. Matnda burgut va ilon. Mushuk sayyoh kiyimida.
+`nietzsche-thus-spoke-zarathustra`: baland tog'lar dunyosi. G'or eshigi ortidan tosh supa, qorli cho'qqilar, ikki minora orasidagi arqon va bob sayin ko'tariladigan quyosh ko'rinadi. So'zlar asal idishlari: bog'ichi yechilib, asali, qoshig'i va asalarisi chiqadi. Gullar bor, lekin mayda va orqa fonda. Burgut bilan ilon matn ichida. Tepada sayyoh kiyimidagi mushuk hassasi bilan yuradi.
 
 ## Yaxshilik va yomonlikdan narida
 

@@ -1157,6 +1157,13 @@ Egasining talablari: hammasi 100% LaTeX bo'lsin, joy keng va tartibli bo'lsin, i
 - Egasi belgilagan buyumlar noldan chizildi: tepadagi tasma, qandil, kamin va olov, kartina, yelpig'ichlar, butun xona. Tunda qandil, sham va olov yonib turadi (`nurlar`).
 - Tekshirildi: haqiqiy brauzerda telefon va kompyuter kengligida, kunduz va tunda; 45 kitobning sinovi. Tekshirilmadi: haqiqiy telefon.
 
+## 2026-12-29 — Kutubxona: Ishontirish noldan chizildi (tarmoq `kutubxona`, main'da emas) (egasi: «belgilangan qismlarini sifatliroq va aniqligini 5x dan oshirib, nafis va o'ziga xos qiling», «eshikga kalit to'g'ri kirsin»)
+- Joy: Laym portiga qaragan yozuv xonasi. Oval suratlar (kema, guldon), shokilali parda, stolda ochiq turgan xat, tugmali kreslo, gilam. Buyum: tasma bog'langan yong'oq quticha, ichida kemacha, yurak, gul, xat yoki chig'anoq. Derazadagi kema bobma-bob suzib o'tadi.
+- Eshik: Bat shahri toshidan uy oldi, yelpig'ich oyna, ko'k ikki tabaqali eshik. Bosh harf naqshli yozuv qutichasi ustida turadi, uni hech narsa yopmaydi.
+- Mushuk: dengiz kapitani (ko'k kamzul, epolet, ikki qirrali shlyapa, durbin).
+- Umumiy kod (`49f-joy.js`): `kalit` uchinchi element (soya) bilan berilsa, kalit teshik chizig'idan kesiladi va uchi haqiqatan ichkariga kirib ketadi. Ikki elementli eski kitoblar o'zgarmaydi. Keyingi kitoblarda shu usul ishlatiladi.
+- Tekshirildi: 45 kitob sinovi, brauzerda 500 va 1280 kenglik, kunduz va tun, eshik ochilishi. Haqiqiy telefonda sinalmadi.
+
 ## 2026-12-29 — Kutubxona: Zardusht shunday dedi noldan chizildi (tarmoq `kutubxona`, main'da emas) (egasi: «Belgilangan joylarni sifatini 5x oshirib, aniqligini oshiring», «Gullar turaversin, ammo sifatli, asosiy emas»)
 - `src/mavzu/nietzsche-thus-spoke-zarathustra.js`: tosh g'or va eman eshik, qorli cho'qqilar, ikki g'ishtin minora va arqon (ustida odam yo'q), hech narsaga berkilmaydigan quyosh, to'rt xil asal idishi, qoshiq, asalari, bo'yniga ilon o'ralgan burgut. Gullar mayda va chetda: bu kitobda qoladi.
 - Mushuk sayyoh kiyimida: patli shlyapa, qizil sharf, plash, hassa va tuguncha.

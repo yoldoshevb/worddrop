@@ -11,6 +11,7 @@ December entries group changes by date. The earlier version numbers below are pr
 - In Pride and Prejudice the library's own cat now walks with you, dressed for the period. It sits and watches when you stop scrolling for five seconds and gets up when you go on. The room, chandelier, fireplace, painting and fans were redrawn.
 - Frankenstein was redrawn as a Gothic laboratory: a stone tower door, a traceried window on the stormy Alps and a copper lightning coil. Words are now glass vessels that light up with a spark, and the cat wears brass goggles and a leather apron.
 - The Myth of Sisyphus was redrawn as a marble porch looking out on the mountain and the sea. The cat, in Greek dress, pushes the boulder along the top of the page and leans on it when you stop. The large stone in the scene climbs a little higher with every chapter, and words are painted Greek vases.
+- Persuasion was redrawn as a writing room above Lyme harbour behind a blue Bath stone door. Words are walnut boxes tied with ribbon that open on a ship, a heart, flowers, a letter or a shell, the key now slides into the keyhole, and the cat walks along as a naval captain.
 - Thus Spoke Zarathustra was redrawn as a mountain cave with an oak door, two stone towers joined by a rope, snowy peaks and a sun that nothing covers. Words are clay honey jars whose cloth lids open, an eagle carries a serpent as a friend, and the cat walks along in a traveller's hat and cloak.
 
 ## 2026-12-29 · Lesson 8: past continuous
