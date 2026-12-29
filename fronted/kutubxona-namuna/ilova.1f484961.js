@@ -716,7 +716,7 @@ return{n1:n1,p:p,c:c,el:el,r:r,l:l,g:g,k:k,w:w,x:x,f:f,sc:sc,ov:ov,st:st,wk:wk,m
 
 /* ===== O'qish: hamma kitob uchun bitta mexanizm. Ko'rinishni kitobning o'z mavzusi beradi (src/mavzu/<id>.js). =====
    Mavzu nima berishi mumkinligi README.md dagi "Mavzu yozish" bo'limida. */
-var T={},MV={"burnett-secret-garden":"m/burnett-secret-garden.b5299520.js","gogol-the-nose":"m/gogol-the-nose.cb11d3da.js","mary-shelley-frankenstein":"m/mary-shelley-frankenstein.7ed57d02.js","orwell-animal-farm":"m/orwell-animal-farm.adeee92b.js","poe-the-tell-tale-heart":"m/poe-the-tell-tale-heart.81e7a478.js","pride-and-prejudice":"m/pride-and-prejudice.79136939.js","webster-daddy-long-legs":"m/webster-daddy-long-legs.1877f702.js"};
+var T={},MV={"burnett-secret-garden":"m/burnett-secret-garden.b5299520.js","gogol-the-nose":"m/gogol-the-nose.cb11d3da.js","leroux-phantom-of-the-opera":"m/leroux-phantom-of-the-opera.a5389e68.js","mary-shelley-frankenstein":"m/mary-shelley-frankenstein.7ed57d02.js","orwell-animal-farm":"m/orwell-animal-farm.adeee92b.js","poe-the-tell-tale-heart":"m/poe-the-tell-tale-heart.81e7a478.js","pride-and-prejudice":"m/pride-and-prejudice.79136939.js","webster-daddy-long-legs":"m/webster-daddy-long-legs.1877f702.js"};
 window.KX={mavzu:function(id,f){T[id]=f}};
 function theme(id){if(T[id])return Promise.resolve(T[id]);if(!MV[id])return Promise.resolve(T.oddiy);
  return new Promise(function(ok){var s=document.createElement('script'),d=0,f=function(){if(d)return;d=1;ok(T[id]||T.oddiy)};s.src=MV[id];s.onload=f;s.onerror=f;setTimeout(f,9000);document.head.appendChild(s)})}
@@ -786,8 +786,10 @@ function fill(){var ps=bd.paras||[],M;P=K.prog(id);if(P.cur!==ix){P.cur=ix;P.pos
  seek();upd();var y=window.pageYOffset,n=no;if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){if(on&&n===no&&Math.abs(window.pageYOffset-y)<3){seek();want()}});idle()}
 
 /* ---- tepadagi manzara ---- */
-function strip0(){W=Math.max(280,root.clientWidth||window.innerWidth||360);if(H&&H.strip){Z=H.strip(W);$('.wl').innerHTML=Z.html||''}}
-function wall(){var w=Math.max(280,root.clientWidth||window.innerWidth||360);if(w===W&&Z)return;W=w;Z=(H.strip?H.strip(W):{})||{};$('.wl').innerHTML=Z.html||'';
+/* Yuruvchi hamroh burchakdagi ikki tugma orqasiga kirib qolmasin */
+function yon(z){if(z&&z.a!=null){z.a=Math.max(z.a,86);z.z=Math.min(z.z,W-86)}return z}
+function strip0(){W=Math.max(280,root.clientWidth||window.innerWidth||360);if(H&&H.strip){Z=yon(H.strip(W));$('.wl').innerHTML=Z.html||''}}
+function wall(){var w=Math.max(280,root.clientWidth||window.innerWidth||360);if(w===W&&Z)return;W=w;Z=yon((H.strip?H.strip(W):{})||{});$('.wl').innerHTML=Z.html||'';
  sgs=all('.wl [data-x]').map(function(e){return[+e.getAttribute('data-x'),e]}).sort(function(a,b){return a[0]-b[0]});lit8=0;
  C.w.forEach(function(i){var e=slot(i);if(e)e.classList.add('on')});
  var k=H.walk;wa.hidden=!k;if(k){if(!wa.firstChild){wa.innerHTML='<span class="fc">'+k.html+'</span>';wa.setAttribute('aria-label',k.name||'Yo\'ldosh')}wa.style.width=k.w+'px';wa.style.height=k.h+'px'}
