@@ -16,7 +16,9 @@ Hamma `src/js` fayl bitta funksiya ichida birlashadi, shuning uchun yuqori daraj
 
 ## Mavzu yozish
 
-`KX.mavzu('kitob-id', function(X){ return {...} })`. Bitta shablonga rang berish emas: har kitobda o'z joyi, o'qigan sari o'zgaradigan o'z narsasi va o'z yakuni bo'ladi.
+`KX.mavzu('kitob-id', function(X){ return X.z.joy(X,{...}) })`.
+
+**Egasi qo'ygan qoida:** sahnada odam bo'lmaydi, joy va buyumlar o'zi gapiradi. Tuzilishi hamma kitobda bir xil: kitobning **eshigi**, ortida **joyi**, joyda esa so'z soniga teng **buyumlar**. Bob tugaganda eshik kalit bilan ochiladi, shu bobning buyumlari bittalab ochiladi, avvalgi boblarniki orqada turadi. Eshik, joy, buyum va nuqta har kitobda boshqa.
 
 X: `i` bob, `n` boblar, `N` so'zlar, `C` bob holati (`w` o'rganilgan so'zlar, `d` tugagan, `q` savollar), `all` kitob bo'yicha so'zlar, `p` progress, `b` kitob, `ch` bob, `bob(i)`, `n1`, `rng(urug')`, `sv(w,h)`, `$`, `all$`, `fx`, `later`, `art()`, `RM`, `walker()`, `W()`.
 
@@ -38,11 +40,12 @@ Har mavzuning bitta gaplik g'oyasi `MAVZULAR.md` da (`node tools/mavzular.mjs` y
 ### Tayyor asboblar (`X.z`)
 
 - `49-chizgi.js`: shakllar `p c el r l g k f sc st rep mix pal`.
-- `49b-odam.js`: odam: `od` (oldidan), `yu` (yonidan yuradi), `bosh`, `oti` (o'tirgan). Qo'l holati `n` bo'lsa, qo'l chizilmaydi va uni o'zingiz yelkadan chizasiz.
-- `49c-xona.js`: xona: `xon der sto yst lam kar mum kit gul day esh`, gap pufagi `gap` (ekran chetidan chiqmaydi).
+- `49d-buyum.js`, `49e-jihoz.js`: buyumlar va jihozlar (kitob, sham, deraza, daraxt, mebel). `49g-jonivor.js`: qush, mushuk, sigir va boshqalar.
+- `49f-joy.js`: umumiy tuzilish `joy(X,{...})`: eshik tavaqalari `EB`, hoshiyalari `RM`, ichkari va buyumlarning ochilishi.
+- Chizma qoidasi: chetidan chiqadigan narsa `z.kes` bilan kesiladi, chunki ochilgan sahifada matn ustiga tushib qoladi.
 - `k2(sinf, svg, kechikish)` bilan sahna harakatlari: `zpu` pufak, `zko` paydo bo'lish, `zyo` yo'qolish, `zch`/`zon` chapdan/o'ngdan kirish, `zoc`/`zoo` chiqish, `zte` tepadan, `zpa` pastdan, `zka` kattalashish, `zos` o'sish, `zes` eshik. Bular `.s1` da ishlaydi.
 
 ### Sahnalarni ko'rish
 
 - Brauzersiz: `JSDOM=... node test/rasm.cjs <kitob-id> <bob> chiqish.svg`. Animatsiya va `transform-box` xatolarini ko'rsatmaydi.
-- Haqiqiy brauzerda: sinov nusxasida `korik?k=<kitob-id>/<bob>/<nechta>` (tun uchun oxiriga `/tun`). Yakuniy sahnalar ilovaning o'zida ochilib, yonma-yon o'ynaydi; progress saqlanmaydi.
+- Haqiqiy brauzerda: sinov nusxasida `korik?k=<kitob-id>/<bob>/<nechta>` (tun uchun oxiriga `/tun`). `&hol=1` yopiq eshik, `&bet=1` bob boshi, `&bet=1&vg=1` matn ichidagi rasmlar, `&lenta=1` tepadagi tasma. Yakuniy sahnalar ilovaning o'zida ochilib, yonma-yon o'ynaydi; progress saqlanmaydi.

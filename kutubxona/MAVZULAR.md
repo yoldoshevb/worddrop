@@ -4,115 +4,115 @@ Har kitobning o'z joyi, o'qigan sari o'zgaradigan o'z narsasi va o'z yakuni bor.
 
 ## 1984
 
-`orwell-1984`: ko'cha bo'ylab ko'z plakatlari. So'z yig'ilsa, bitta ko'z yumiladi. Yakunda ekran, marjonli shisha yoki o'chmaydigan ekran.
+`orwell-1984`: janob Charringtonning eski buyumlar do'koni. Eshik ortida, ikkinchi qavatdagi yashirin xona: gulli gulqog'oz, karavot, kashtan daraxti ko'rinadigan deraza. So'zlar shisha press-papye: chang artilsa, ichida pushti marjon ochiladi.
 
 ## Begona
 
-`the-stranger`: jazirama plyaj. Quyosh bob davomida osmonda suriladi, soyalar shunga qarab cho'ziladi. Har so'z bitta soyabonni ochadi. Yakunda quyosh botadi va hamma narsa salqinlashadi, oxirgi bobda esa tong otadi.
+`the-stranger`: Jazoir yaqinidagi plyaj. Yog'och eshik ortida oftobda qizigan qum, dengiz va cho'milish uychasi. So'zlar yig'ilgan soyabonlar: ochilganda har biri o'z rangida soya tashlaydi. Quyosh bobdan bobga kattalashadi.
 
 ## Kaligula va yana uchta pyesa
 
-`camus-caligula-and-three-other-plays`: haqiqiy teatr. Har bob bitta parda, har so'z bitta projektorni yoqadi. Yakunda parda ochiladi va o'sha sahna ko'rinadi.
+`camus-caligula-and-three-other-plays`: teatr. Parda ochilsa, ortida bo'sh sahna turibdi: katta ko'zgu, arqonda osilgan karton oy, chizilgan ustunlar. So'zlar sahna chiroqlari, har biri yonganda sahna yorishib boradi.
 
 ## Surgun va saltanat
 
-`camus-exile-and-the-kingdom`: rassom Ionaning ustaxonasi. Cho'l avval qalamda chizilgan, tuya o'tgan joy bo'yaladi, har so'z bitta xurmo daraxtini ko'kartiradi. Yakunda oq mato ustida hikoyaning rasmi chiqadi.
+`camus-exile-and-the-kingdom`: sahro qal'asining naqshli darvozasi. Ortida qumtepalar orasidagi voha: quduq, chodir, uzoqda qal'a. So'zlar qumdagi yosh nihollar, har biri xurmo daraxtiga aylanadi va cho'l yashil bo'ladi.
 
 ## Sizif afsonasi
 
-`camus-myth-of-sisyphus`: qadimgi yunon ko'zasi uslubi, qora qomatlar va loy rang. Sizif tosh bilan qiyalikdan chiqadi, har so'z bitta gulni ochadi. Yakunda tosh cho'qqiga yetadi, pastga dumalaydi, Sizif esa kuladi.
+`camus-myth-of-sisyphus`: yunon ibodatxonasining bronza eshigi. Ortida tog', so'qmoq va o'sha katta tosh: bob sayin yuqoriroqda turadi, oxirida cho'qqiga chiqadi. So'zlar loy ko'zalar: ochilganda qora-qizil naqshi paydo bo'lib, og'zidan zaytun shoxi chiqadi.
 
 ## Qulash
 
-`camus-the-fall`: Amsterdamdagi bar. Shisha peshtaxta bo'ylab sirpanib, har so'zda bitta qadahni to'ldiradi. Yakunda terlagan oyna artiladi va Klamans yashirgan narsa ko'rinadi.
+`camus-the-fall`: Amsterdamdagi «Mexico City» bari. Eshik ortida iliq yog'och bar, derazada kanal va qiyshiq uylar, burchakda qulflangan shkaf. So'zlar qadahlar, har biri to'lganda chiroqda yiltiraydi. Bob sayin shkaf eshigi ochilib, o'g'irlangan rasm ko'rinadi.
 
 ## Vabo
 
-`camus-the-plague`: Oran shahri. Har so'z bitta darchani ochib, chirog'ini yoqadi. Kalamush sakrab yuradi. Shahar darvozasi 2-bobda yopiladi, oxirgi bobda dengizga ochiladi.
+`camus-the-plague`: Oran shahrining darvozasi. Ortida maydon, chinorlar va ko'cha oxirida dengiz. So'zlar yopiq derazalar: darparda ochilib, ichida chiroq yonadi, tokchasida gul ochiladi. Shahar bobma-bob qaytadan jonlanadi.
 
 ## Isyonkor inson
 
-`camus-the-rebel`: «Men isyon qilaman, demak biz mavjudmiz». Devor tagida boshi egik odamlar turadi, har so'z bittasini uyg'otadi. Yakunda zanjir uziladi.
+`camus-the-rebel`: qamoqning temir eshigi. Ortida toshloq hovli va keksa zaytun, unga bog'langan zanjir uzilgan. So'zlar tosh orasidagi yoriqlar: har biridan qizil lolaqizg'aldoq ochiladi. Bob sayin devorning o'rnida ufq kengayadi.
 
 ## Jasur yangi dunyo
 
-`huxley-brave-new-world`: konveyerdagi bir xil kulrang egizaklar. So'z ochilsa, biri uyg'onib o'z yuziga ega bo'ladi. Tasma to'xtasa, orasidan yovvoyi gullar o'sadi: bobdan bobga ko'payadi.
+`huxley-brave-new-world`: Inkubatoriyning germetik eshigi. Ortida oppoq bankalar zali, dumaloq derazada dengiz bo'yidagi mayoq. So'zlar shisha kolbalar: kulrang tamg'ali kolba ochilganda ichida yovvoyi gul o'sadi, tartibli zal gulzorga aylanadi.
 
 ## Mirza Bartlbi
 
-`melville-bartleby`: Uoll-stritdagi idora. So'zlar Jinjer Nat tashiydigan zanjabilli pecheniyelar: qog'oz xaltasi ochilsa, har birining shakli boshqa. Bartlbi esa yashil to'siq ortida qimirlamaydi. Deraza oldidagi devor har bobda balandlaydi.
+`melville-bartleby`: Uoll-strit idorasi. Eshik ortida yashil to'siq, xatlar javoni va g'isht devorga qaragan deraza. So'zlar egasini topmagan xatlar: ochilsa ichidan gul chiqadi. Oxirgi bobda deraza ortida maysa ko'karadi.
 
 ## Yer osti qaydlari
 
-`dostoevsky-notes-from-underground`: tepada ko'chadan etiklar o'tadi, pastda sichqon sham qoldiqlari orasida yuradi. Yakunda ikki karra ikki besh bo'ladi.
+`dostoevsky-notes-from-underground`: ko'cha tagidagi past yerto'la eshigi. Ortida quvurli burchak, oyoq bo'yidagi derazada ho'l qor, stolda billur saroyning kichkina maketi. So'zlar shamlar: har biri yongan sari yerto'la iliydi.
 
 ## Gödel, Escher, Bach: abadiy oltin o'rim
 
-`hofstadter-godel-escher-bach`: oltin o'rim sahna atrofida bobdan bobga uzayadi va oxirgi bobda boshiga ulanib, g'alati halqa bo'ladi. So'zlar g'iloflardagi plastinkalar, yo'lda Toshbaqa.
+`hofstadter-godel-escher-bach`: eshik ichida eshik, ichida yana eshik. Ortida musiqa xonasi: royal, imkonsiz uchburchak va o'zi o'zini chizayotgan rasm. So'zlar plastinkalar: g'ilofidan chiqib, notalari ko'rinadi.
 
 ## Ivan Ilichning o'limi
 
-`tolstoy-death-of-ivan-ilyich`: xona har bobda qorong'ilashadi. So'zlar pardali kichik derazalar: parda surilsa, bolalik bog'i ko'rinadi. Oxirgi bobda butun xona yorug'lik. Hamroh: sham ko'targan Gerasim.
+`tolstoy-death-of-ivan-ilyich`: Peterburgdagi kvartiraning naqshli eshigi. Ortida u o'zi bezatgan mehmonxona: baland deraza, soat, kursi. So'zlar vint o'yinining qartalari: yopiq dasta ochilib, yelpig'ichdek yoyiladi. Bob sayin deraza yorishadi, oxirida xona nurga to'ladi.
 
 ## Qasr
 
-`kafka-the-castle`: qorga ko'milgan qishloq. So'zlar uychalar: ochilganda derazasi yonadi. Yer o'lchovchi yo'l yuradi, tepadagi Qasr esa u bilan birga uzoqlashib boradi.
+`kafka-the-castle`: qorga ko'milgan qishloq. Musofirxona eshigi ortida tepalikka chiqadigan ko'cha bor, so'z ochilganda bitta uyning chirog'i yonadi. Qasr esa har bobda bir oz uzoqlashadi.
 
 ## Jarayon
 
-`kafka-the-trial`: tugamaydigan idora yo'lagi. So'z yig'ilsa, bitta qulf ochiladi. Yakunda eshik ochiladi, orqasida yana eshik.
+`kafka-the-trial`: chordoqdagi sud eshigi. Ortida qonun oldidagi eshiklar qatori: biri ichida biri, eng narida nur. So'zlar qulflar: har biri ochilganda kaliti yaltiraydi. Bob sayin yana bitta eshik ochilib, nur yaqinlashadi.
 
 ## R.U.R. (Rossum Universal Robotlari)
 
-`capek-rur`: R.U.R.: Rossum qo'lyozmasi. So'zlar o'ralgan chizma varaqlari: ochilganda bitta a'zo yoki narsa chizmasi ko'rinadi. Boblar o'tgan sari yo'lakda robotlar ko'payadi, oxirida ularning o'rnida gullar ochiladi.
+`capek-rur`: R.U.R.: orol zavodining katta darvozasi. Ortida ustaxona: dastgoh, tishli g'ildiraklar, derazada dengiz va kun chiqishi. So'zlar temir g'unchalar: ochilganda tunukadan yasalgan rangli gul bo'ladi, bob sayin tirik barglar ko'payadi.
 
 ## Inson sifatida yaroqsiz
 
-`dazai-no-longer-human`: Yozo hammaga kulib turadigan niqob taqadi. So'zlar bayram rastasidagi niqoblar, yakunda uning niqobi ko'tariladi.
+`dazai-no-longer-human`: yapon uyining shoji eshigi. Ortida ayvon, olcha daraxti, tosh fonar va qizil to'siqli bog'. So'zlar qog'oz fonuslar: yig'ma holatidan ko'tarilib, naqshi bilan yonadi. Bob sayin olcha gullari to'kiladi.
 
 ## Ochlik san'atkori
 
-`kafka-a-hunger-artist`: sirk chodiri. So'zlar chiroqlar shodasida yonadi, o'rindiqlardagi odamlar bobdan bobga kamayadi, oxirida esa hamma qoplonni ko'rgani qaytadi.
+`kafka-a-hunger-artist`: sirk chodirining kirish pardasi. Ortida arena: poxolli bo'sh qafas, kunlar sanaladigan taxta, bayroqchalar. So'zlar sharlar: puflanmagan shar to'lib, ipida ko'tariladi. Oxirgi bobda qafas eshigi ochiq, arena quvonchga to'ladi.
 
 ## Hukm
 
-`kafka-the-judgment`: do'stga yozilgan xat, ko'prikdan o'tayotgan omnibus. So'zlar pochta markalari: ochilganda rasmi chiqadi. Otaning derazadagi soyasi bobdan bobga kattalashadi.
+`kafka-the-judgment`: yakshanba tongi, Georgning xonasi. Eshik ortida yozuv stoli va derazada ko'prik. Stolda katta marka albomi. So'zlar markalar: bo'sh kataklarga bittadan yopishib, uzoqdagi do'stga yo'l ko'rsatadi.
 
 ## Aka-uka Karamazovlar
 
-`dostoevsky-brothers-karamazov`: qorli yo'lda troyka yeladi, har so'z uning bir qo'ng'irog'i. Bobda aynan o'sha uchrashuv chizilgan, yakunda troyka uchib keladi.
+`dostoevsky-brothers-karamazov`: naqshinkor rus uyining eshigi. Ortida qayinzor hovli, uzoqda soborning gumbazlari, stolda samovar. So'zlar sopol ko'zadagi qayin novdalari: kurtagi yorilib, Ivan sevgan yopishqoq yaproqchalar chiqadi.
 
 ## Jazo koloniyasida
 
-`kafka-in-the-penal-colony`: qumloq vodiyda katta tishli mashina. So'zlar zanglagan g'ildiraklar, ochilsa yaltirab aylanadi. Har bobda mashinadan bitta g'ildirak tushib qoladi, oxirida u to'kilib ketadi.
+`kafka-in-the-penal-colony`: qumli vodiyga olib chiqadigan panjarali darvoza. O'rtada eski mashina turibdi va bob sayin qiyshayib, parchalanib boradi. So'zlar qumga ko'milgan zanglagan g'ildiraklar: tozalanib yaltiraydi, ichidan gul o'sib chiqadi.
 
 ## Yosh Verterning iztiroblari
 
-`goethe-sorrows-of-young-werther`: maktublardan iborat kitob. Jo'ka xiyoboni fasldan faslga o'tadi, kanareyka sakraydi, har so'z muhrlangan maktubni ochadi, yakunda pushti lenta bog'lanadi.
+`goethe-sorrows-of-young-werther`: ikki jo'ka ostidagi bog' eshikchasi. Boblar bahordan qishgacha boradi: daraxt yashil, tilla, keyin qorli bo'ladi. So'zlar kichik kitoblar: ochilganda ichidan qog'oz manzara ko'tariladi.
 
 ## Burun
 
-`gogol-the-nose`: Nevskiy ko'chasida mundirli burun sayr qiladi. Yakunda uni yuzga qo'yib ko'riladi, lekin u faqat oxirgi bobda turib qoladi.
+`gogol-the-nose`: Ivan Yakovlevichning sartaroshxonasi. Eshik ortida katta oyna, aylanma kursi va bug'langan samovar. So'zlar issiq non: yorilsa, ichidan burun chiqadi, har safar boshqacha shlyapada.
 
 ## Qumchi
 
-`hoffmann-the-sandman`: tungi shahar, Qumchining boyo'g'lisi, ko'zoynaklar. So'z yig'ilsa, ko'zoynakda ko'z ochiladi. Yakunda durbin ko'zi ochilib, bob manzarasi ko'rinadi.
+`hoffmann-the-sandman`: Koppolaning ko'zoynak do'koni. Eshik ortida jez durbin, linza va shisha asboblar. So'zlar charm g'iloflar: ochilganda ichidan rangli shishali ko'zoynak chiqadi.
 
 ## Opera sharpasi
 
-`leroux-phantom-of-the-opera`: loja va gaz chiroqlari yonidan niqobli odam o'tadi. Yakunda parda ochiladi, ichida har qismda boshqa sahna.
+`leroux-phantom-of-the-opera`: beshinchi loja eshigi. Ortida opera zali: katta qandil, uch qavat loja, qizil parda. So'zlar lojalar: pardasi ikki yonga ochilib, ichida chiroq yonadi va gul ko'rinadi.
 
 ## Evrilish
 
-`metamorphosis`: Gregor xonasi. Mebel boblar sari yo'qolib boradi, gulqog'oz shoxida olmalar pishadi. Yakunda eshik ochiladi.
+`metamorphosis`: Gregor Zamzaning yotoqxonasi. U mato sotuvchi edi, shuning uchun so'zlar namuna matolar: kulrang o'ram yoyilib, naqshi ochiladi. Bob sayin derazadagi yomg'ir tinib, oxirida bahor kiradi.
 
 ## Amontilyado bochkasi
 
-`poe-the-cask-of-amontillado`: karnavaldan yerto'lagacha. So'z yig'ilsa, devorga bitta g'isht teriladi. Har bobning o'z sahnasi bor.
+`poe-the-cask-of-amontillado`: yerto'laning temir eshigi. Ortida toshli mayxona, bochkalar va bo'sh tokcha: har bobda tokcha oldiga bir necha qator g'isht teriladi. So'zlar chang bosgan shishalar: artilib, rangi va muhri ko'rinadi.
 
 ## Fosh etuvchi yurak
 
-`poe-the-tell-tale-heart`: tunda chiroq bilan oyoq uchida yurish, pol tagida yuraklar uradi. Har bobda polning yana bitta taxtasi ko'tariladi.
+`poe-the-tell-tale-heart`: qiya ochiq yotoqxona eshigi, tirqishidan nur tushadi. Ortida eski xona, pol taxtasi ostida yurak yorishib boradi. So'zlar cho'ntak soatlar: qopqog'i ochilib, yura boshlaydi.
 
 ## Maxfiy bog'
 
@@ -120,64 +120,64 @@ Har kitobning o'z joyi, o'qigan sari o'zgaradigan o'z narsasi va o'z yakuni bor.
 
 ## Notr-Dam bukrisi
 
-`hugo-the-hunchback-of-notre-dame`: ibodatxona galereyasi, Jali echki. So'z yig'ilsa, kichik qo'ng'iroq oltinlanadi. Yakunda Kvazimodo katta qo'ng'iroqni chaladi.
+`hugo-the-hunchback-of-notre-dame`: soborning gotik eshigi. Ortida qo'ng'iroqxona: katta qo'ng'iroq va Parij ko'rinishi. So'zlar vitraj gulnoralar: kul rang shisha bo'yalib, quyoshda yonadi.
 
 ## Demian
 
-`hesse-demian`: "Qush tuxumni yorib chiqadi". Katta ko'k tuxum bobdan bobga darz ketadi, oxirida sariq lochin uchib ketadi. So'zlar shoxdagi inlarda turgan tuxumlar, manzaraning yarmi yorug', yarmi qorong'i.
+`hesse-demian`: eski uyning eshigi, tepasida lochin gerbi. Ortida bog', katta daraxt va uya. So'zlar tuxumlar: yorilib, ichidan rangli qush chiqadi. Uya ustidagi oltin lochin bob sayin balandlaydi.
 
 ## Uzunoyoq dadajon
 
-`webster-daddy-long-legs`: Judining xat varag'ida uzunoyoq yuradi, izidan siyoh yozuvlari chiqadi. Yakunda xat qutiga tashlanadi.
+`webster-daddy-long-legs`: Uzun oyoqli amakivachcha... Oyoqlari uzun dadajon: pechak o'ralgan yotoqxona eshigi. Ortida Judining xonasi: yozuv stoli, kitoblar, derazada kollej bog'i. So'zlar sovg'a qutilar: lentasi yechilib, ichidan yangi narsa chiqadi.
 
 ## Moviy qasr
 
-`montgomery-the-blue-castle`: kulrang shaharcha, keyin qarag'ayzor va ko'l. Har so'z qasrning bitta minorasini tiklaydi. Yakunda qasr chiroqlari yonadi.
+`montgomery-the-blue-castle`: o'rmon kulbasining eshigi. Ortida Mistavis ko'li, qarag'ayli orol va bulutlar orasida moviy qasr. So'zlar shisha sharlar: xira qor bosgan shar tiniqlashib, ichida kichik qasr ko'rinadi.
 
 ## Ishontirish
 
-`austen-persuasion`: Uentvort xatini yozayotgan pat, dengiz bayroqchalari. Har so'z bitta bayroqchani yoyadi. Bobdan bobga ikkovining orasi yaqinlashadi, yakunda xat muhrlanadi.
+`austen-persuasion`: Bat shahridagi oq ustunli eshik. Ortida dengizga qaragan yozuv xonasi, stolda Uentvortning xati. So'zlar o'rmon yong'oqlari: po'chog'i ochilib, ichidan kichik xotira chiqadi.
 
 ## G'urur va xurofot
 
-`pride-and-prejudice`: Netherfield bali. Elizabet zal bo'ylab kitob o'qib yuradi, shamlar yonadi. Yakunda ikki qora qog'oz siluet: avval teskari qaraydi, kitob o'rtasidan bir-biriga buriladi, oxirida bitta romga tushadi.
+`pride-and-prejudice`: Pemberlining ustunli eshigi. Ortida bal zali: billur qandil, kamin va fortepiano. So'zlar yelpig'ichlar: yig'ig'i yozilib, rasmi ko'rinadi.
 
 ## Biz
 
-`zamyatin-we`: shisha shahar va Yashil Devor. So'z ochilganda devorning bitta oynasidan barg yorib chiqadi. Bob sayin devorga yashil o'sadi, 36-da devor yiqiladi. Hamroh: D-503 qaydlari bilan.
+`zamyatin-we`: Yashil Devorning shisha darvozasi. Bir tomonda shisha shahar, ikkinchi tomonda yovvoyi o'tloq. So'zlar shisha kubiklar: bo'm-bo'sh kubik ichida sariq gul o'sadi. Integral raketasi bob sayin tayyor bo'ladi.
 
 ## Bahsda yengish san'ati
 
-`schopenhauer-art-of-controversy`: ikki bahschi, shaxmat taxtasi. So'zlar piyodalar: oxirgi qatorga yetgani figuraga aylanadi. Hamroh: ot, L yo'li bilan sakraydi. Har bobda qora donalar kamayadi.
+`schopenhauer-art-of-controversy`: munozara zalining eshigi. Ortida katta shaxmat taxtasi, minbar va kitoblar. So'zlar piyodalar: ochilganda farzin, ruh, ot va shohga aylanadi.
 
 ## Pessimizm haqida tadqiqotlar
 
-`schopenhauer-studies-in-pessimism`: qishki o'rmonda jayralar isinish uchun bir-biriga yaqinlashadi. So'zlar qarag'ay g'uddalari: iliqda ochiladi. Boblar o'tgan sari qor eriydi.
+`schopenhauer-studies-in-pessimism`: Frankfurtdagi kabinet eshigi. Ortida koshinli pechka, qishki deraza va nay. So'zlar piyolalar: sovuq bo'sh piyola choyga to'lib, bug' ko'taradi. Jayralar haqidagi masaldagidek: iliqlik kerak, lekin masofa bilan.
 
 ## Quvnoq ilm
 
-`nietzsche-joyful-wisdom`: kitob "erigan shamol tili"da yozilgan. Boshida o'tloqda qor bor, bob sayin erib yoz bo'ladi. So'zlar o'ralgan barglar: ochilsa ichidan hasharot sozandalar chiqadi, oxirgi bobda butun orkestr chaladi.
+`nietzsche-joyful-wisdom`: Genuyadagi oq terasaning eshigi. Ortida gullagan bodom, dengiz va quyosh. So'zlar qush uychalari: eshikchasi ochilib, ichidan rangli qushcha chiqadi.
 
 ## Zardusht shunday dedi
 
-`nietzsche-thus-spoke-zarathustra`: g'orlar tog'i. Har so'z qorong'i g'or og'zi, ichida faqat ko'zlar yiltiraydi; so'z ochilsa g'orga quyosh tushib, Zardushtning hayvonlaridan biri boshini chiqaradi. Oxirgi qismda Zardushtning sochi oqaradi, chunki orada yillar o'tgan.
+`nietzsche-thus-spoke-zarathustra`: tog' g'orining eshigi. Ortida cho'qqilar, ikki minora orasidagi arqon va bob sayin ko'tariladigan quyosh. So'zlar asal ko'zachalari: matosi ochilib, asali nur sochadi.
 
 ## Yaxshilik va yomonlikdan narida
 
-`nietzsche-beyond-good-and-evil`: niqoblar teatri. "Har chuqur ruh niqobni sevadi": lojadagi har bir tomoshabin niqobda, so'z ochilsa niqob tushadi va ostidan kutilmagan yuz chiqadi. Bob sayin parda ortidagi yorug'lik tongdan tush chog'iga o'tadi.
+`nietzsche-beyond-good-and-evil`: yarmi qora, yarmi oq eshik. Ortida ikki rangli bog' va o'rtada yarmi qora, yarmi oq ayvon. So'zlar pillalar: ochilib, bir qanoti oq, bir qanoti rangli kapalak chiqadi.
 
 ## Sof aql tanqidi
 
-`kant-critique-of-pure-reason`: Kyonigsberg ko'chasi. Kant sayrga chiqqanda qo'shnilar soatini unga qarab to'g'rilagan: so'z ochilganda bitta deraza ochilib, soat ko'rinadi. Bob sayin soat 5:00 dan 22:00 gacha yuradi.
+`kant-critique-of-pure-reason`: Kyonigsbergdagi uyning eshigi. Ortida katta soat va yetti ko'prikli daryoga qaragan deraza. So'zlar yoyilgan qog'oz andazalar: buklanib, shaklga aylanadi.
 
 ## Yagona va uning mulki
 
-`stirner-the-ego-and-its-own`: choyshabli sharpalar uyi. Har so'z choyshab yopingan sharpa; so'z ochilsa choyshab tushadi va tagidan oddiy buyum chiqadi: torsher, stul, kaktus, choynak... Pijamali qahramon qo'lida fonar bilan uyni kezadi. Birinchi qismda uy g'ira-shira, ikkinchi qismda deraza ochilib, uy yorug'. Yakunda choyshablar dorda quriydi.
+`stirner-the-ego-and-its-own`: o'z uyingning darvozasi. Ortida taxt kursi va toj turgan xona. So'zlar choyshabli arvohlar: choyshab ko'tarilsa, ostidan o'zingga tegishli oltin narsa chiqadi.
 
 ## Hayvonlar fermasi
 
-`orwell-animal-farm`: cho'chqa to'rt oyoqlab yuradi, oxirgi bobda ikki oyoqlab. Tegirmon quriladi va quladi. Yakunda kechasi devordagi yozuv o'zgaradi.
+`orwell-animal-farm`: qizil omborning eshigi. Ortida pichanxona va katta ochiq darchadan ko'ringan shamol tegirmoni. Yetti qoida taxtada bob sayin o'chib boradi. So'zlar qog'oz parraklar: buklangan qog'oz ochilib, shamolda aylanadi.
 
 ## Frankenshteyn
 
-`mary-shelley-frankenstein`: igna o'qigan sari chokni tikib boradi. Yakunda richag tortiladi: avval choyshab ostida, 8-bobdan keyin ko'zlar ochiladi.
+`mary-shelley-frankenstein`: Ingolshtadtdagi chordoqning eshigi. Ortida mis g'altakli laboratoriya va Alp tog'lariga qaragan katta deraza. So'zlar kolbalar: xira suyuqlik yorishib, ichidan tirik novda o'sadi.

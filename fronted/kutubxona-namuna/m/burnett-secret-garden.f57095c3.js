@@ -174,7 +174,7 @@ var CSS='body[data-pp]{--lf:#5FA657;--lf2:#3F8752;--lfv:#CDE8A8;--rs:#FF9DB8;--r
  '@keyframes fl1{0%{visibility:visible}50%{visibility:hidden}}\n'+
  '@keyframes fl2{0%{visibility:hidden}50%{visibility:visible}}\n'+
  '.dc svg{position:absolute;left:-.25em;bottom:.34em;width:3.600em;height:auto;overflow:visible}\n'+
- '.v1 svg{width:min(250px,76%)}.v2 svg{width:min(190px,58%)}\n'+
+ '.v1 svg{width:min(250px,76%)}.v2 svg{width:min(190px,58%)}.v3 svg{width:104px;padding-top:18px}.v3 .hw,.v3 .bct,.v3 .bcr{transform:none}.v3 .pt,.v3 .tq,.v3 .sb{transform:rotate(var(--a))}.v3 .sf,.v3 .bc{opacity:0}\n'+
  '.gs{background:var(--gr2);cursor:pointer}.dn .gs{cursor:auto}\n'+
  '.g1,.g3{position:absolute;inset:0}\n'+
  '.g1{transform-origin:0 0;transform:translate(25%,31.800%) scale(.5)}\n'+
@@ -267,7 +267,8 @@ KX.mavzu('burnett-secret-garden',function(X){
  function wave(){arch();var L=all('.gs .on').filter(function(e){return(e.classList.contains('flb')&&e.hasAttribute('data-f'))||e.classList.contains('qb')});L.forEach(function(e,i){e.style.setProperty('--w',(e.classList.contains('qb')?500+i*160:120+i*75)+'ms')});void X.gt().offsetWidth;L.forEach(function(e){e.classList.add('oc')});clearTimeout(wvT);wvT=setTimeout(function(){L.forEach(function(e){e.style.removeProperty('--w')})},X.RM?0:4200)}
  return{css:CSS+FS[SE],defs:RDEFS(),
   cap:function(f){return '<b>'+f+'</b><svg viewBox="-24 -26 78 34" aria-hidden="true" stroke="#2B1B3D" stroke-width="3" stroke-linejoin="round"><path d="M-16 0C0 6 24 6 46 -4" fill="none" stroke-width="5"/><path d="M-16 0C0 6 24 6 46 -4" fill="none" stroke-width="2.200" style="stroke:var(--vn)"/><use href="#iv2" transform="translate(-12 0) rotate(-40) scale(.72)"/><use href="#iv" transform="translate(6 3) rotate(12) scale(.8)"/><use href="#iv2" transform="translate(24 3) rotate(-14) scale(.68)"/>'+(SE?'<use href="#rs" transform="translate(41 -7) scale(.7)"/>':'<use href="#iv" transform="translate(41 -3) rotate(30) scale(.7)"/>')+'</svg>'},
-  vig:X.i===7?{22:'<div class="v1">'+vRope()+'</div>',45:'<div class="v2">'+vKey()+'</div>'}:{},
+  vig:X.i===7?{22:'<div class="v1">'+vRope()+'</div>',45:'<div class="v2">'+vKey()+'</div>'}:(function(){var o={},q=X.i%5;function gl(k){return '<div class="v3">'+flw(k)+'</div>'}
+   o[2+X.i%3]=gl(q);o[9+X.i%3]=X.i%2?'<div class="v2">'+vKey()+'</div>':gl((q+2)%5);o[16+X.i%3]=gl((q+3)%5);return o})(),
   strip:function(W){return strip(W,X.N)},
   walk:{gait:'hop',w:50,h:50,cy:.98,html:robin(),name:'Qizilto\'sh'},
   tok:function(){return '<use href="#cl"/>'},mark:function(){return W8?'<g transform="translate(0 -12) scale(1.300)">'+ptl(34,'M0 0C-6.500 5 -6.500 13 0 18.500C6.500 13 6.500 5 0 0Z',2,'fill:#FFFDF6')+ptl(-34,'M0 0C-6.500 5 -6.500 13 0 18.500C6.500 13 6.500 5 0 0Z',2,'fill:#FFFDF6')+ptl(4,'M0 0C-5.800 4 -5.800 10 0 15C5.800 10 5.800 4 0 0Z',2,'fill:#fff')+'<path d="M-3.600 0C-3.800 -4 -2 -6 0 -6S3.800 -4 3.600 0C2 1.800 -2 1.800 -3.600 0Z" stroke-width="1.800" style="fill:var(--lf)"/></g>':bloomer(0)},
