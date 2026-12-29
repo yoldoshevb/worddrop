@@ -20,7 +20,7 @@ function sc(s){return '<svg viewBox="0 0 360 440" aria-hidden="true" stroke="#2B
 function ov(s,cl){return '<svg class="oz'+(cl?' '+cl:'')+'" viewBox="0 0 360 440" aria-hidden="true" stroke="#2B1B3D" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">'+s+'</svg>'}
 function st(W,s){return '<svg viewBox="0 0 '+W+' 112" width="'+W+'" height="112" aria-hidden="true" stroke="#2B1B3D" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">'+s+'</svg>'}
 function wk(vb,s,cl){return '<svg'+(cl?' class="'+cl+'"':'')+' viewBox="'+vb+'" aria-hidden="true" stroke="#2B1B3D" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">'+s+'</svg>'}
-function mix(h,q,t){function H(z){return[1,3,5].map(function(i){return parseInt(z.substr(i,2),16)})}var a=H(h),b=H(q);return'#'+a.map(function(v,i){v=Math.round(v+(b[i]-v)*t).toString(16);return v.length<2?'0'+v:v}).join('')}
+function mix(h,q,t){function H(z){if(z.length===4)z='#'+z[1]+z[1]+z[2]+z[2]+z[3]+z[3];return[1,3,5].map(function(i){return parseInt(z.substr(i,2),16)})}var a=H(h),b=H(q);return'#'+a.map(function(v,i){v=Math.round(v+(b[i]-v)*t).toString(16);return v.length<2?'0'+v:v}).join('')}
 /* ranglar: {nom:'#och'} yoki {nom:['#och','#tun']}. Tungi rang berilmasa, o'zi to'qartiriladi */
 function pal(o){var a='',b='',n;for(n in o){var v=o[n],z=typeof v==='string';a+='--'+n+':'+(z?v:v[0])+';';b+='--'+n+':'+(z?mix(v,'#1E1830',.5):v[1])+';'}return 'body[data-pp]{'+a+'}body[data-pp=tun]{'+b+'}\n'}
 /* W kenglikda takror: oraliq g atrofida bir tekis */
