@@ -8,7 +8,7 @@ const ls=(d,e)=>fs.readdirSync(path.join(root,d)).filter(f=>f.endsWith(e)).sort(
 if(fs.existsSync(out)){if(out===root||!fs.existsSync(path.join(out,'.kutubxona')))throw new Error('Bu papka yig\'uvchiniki emas: '+out);fs.rmSync(out,{recursive:true})}
 fs.mkdirSync(path.join(out,'m'),{recursive:true});fs.writeFileSync(path.join(out,'.kutubxona'),'');
 fs.cpSync(path.join(root,'public'),out,{recursive:true});
-import {takror} from './tools/takror.mjs';{const t=takror(path.join(import.meta.dirname,'src/js'));if(t.length){console.error('Bir nom ikki joyda:\n'+t.join('\n'));process.exit(1)}}
+import {takror} from './tools/takror.mjs';import {sinflar} from './tools/sinflar.mjs';{const t=sinflar(import.meta.dirname);if(t.length){console.error('Mavzu sinfi umumiy CSS bilan bir xil:\n'+t.join('\n'));process.exit(1)}}{const t=takror(path.join(import.meta.dirname,'src/js'));if(t.length){console.error('Bir nom ikki joyda:\n'+t.join('\n'));process.exit(1)}}
 /* mavzular alohida fayl: faqat o'sha kitob ochilganda yuklanadi */
 const MV={};for(const f of ls('src/mavzu','.js')){const s=rd('src/mavzu/'+f),id=f.slice(0,-3),n=id+'.'+h8(s)+'.js';fs.writeFileSync(path.join(out,'m',n),s);MV[id]='m/'+n}
 let js=ls('src/js','.js').map(f=>rd('src/js/'+f)).join('\n');
