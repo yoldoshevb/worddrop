@@ -720,7 +720,7 @@ return{n1:n1,p:p,c:c,el:el,r:r,l:l,g:g,k:k,w:w,x:x,f:f,sc:sc,ov:ov,st:st,wk:wk,m
 function limb(d,w,col){return l(d,INK,w+5.4)+l(d,col,w)}
 function hand(x,y,a,sk){return g(x,y,p('M-5 -3C-6.500 3 -5 9 -1 10.500C3 11.500 6 8 6 3L5 -3Z',sk,2.400)+p('M-4 0C-8 1 -9.500 5 -7.500 7C-6 8 -4 5.500 -3 3.500',sk,2.200),a)}
 var ARM={d:[27,-95,26,-70,0],u:[40,-122,36,-152,180],o:[42,-106,62,-120,-115],f:[32,-92,12,-88,95],h:[44,-94,25,-78,60],w:[42,-108,54,-140,-165],p:[37,-100,56,-92,-80],c:[31,-96,6,-104,130]};
-function arm(s,q,o,sk){var a=ARM[q]||ARM.d,sl=o.sl||o.t,sx=o.fem?16:20,m=limb('M'+sx+' -118L'+a[0]+' '+a[1]+'L'+a[2]+' '+a[3],o.fem?8.500:10,o.bare?sk:sl)+(o.bare?'':'')+hand(a[2],a[3],a[4],sk);return s<0?'<g transform="scale(-1 1)">'+m+'</g>':m}
+function arm(s,q,o,sk){if(q==='n')return'';var a=ARM[q]||ARM.d,sl=o.sl||o.t,sx=o.fem?16:20,m=limb('M'+sx+' -118L'+a[0]+' '+a[1]+'L'+a[2]+' '+a[3],o.fem?8.500:10,o.bare?sk:sl)+(o.bare?'':'')+hand(a[2],a[3],a[4],sk);return s<0?'<g transform="scale(-1 1)">'+m+'</g>':m}
 /* yuz: ko'z oqi, qorachiq qaragan tomoni lx, ly */
 function face(o,sk){var ex=o.e||'n',lx=o.lx||0,ly=o.ly||0,s='',H=o.h||'#4A3130';
  if(ex==='z')s+=l('M-11 -1C-9 2 -5 2 -3 -1M3 -1C5 2 9 2 11 -1',null,2.300);
@@ -785,7 +785,7 @@ CZ.limb=limb;CZ.hand=hand})();
 
 /* ===== O'qish: hamma kitob uchun bitta mexanizm. Ko'rinishni kitobning o'z mavzusi beradi (src/mavzu/<id>.js). =====
    Mavzu nima berishi mumkinligi README.md dagi "Mavzu yozish" bo'limida. */
-var T={},MV={"burnett-secret-garden":"m/burnett-secret-garden.b5299520.js","gogol-the-nose":"m/gogol-the-nose.cb11d3da.js","leroux-phantom-of-the-opera":"m/leroux-phantom-of-the-opera.ca542fd1.js","mary-shelley-frankenstein":"m/mary-shelley-frankenstein.7ed57d02.js","orwell-animal-farm":"m/orwell-animal-farm.adeee92b.js","poe-the-tell-tale-heart":"m/poe-the-tell-tale-heart.81e7a478.js","pride-and-prejudice":"m/pride-and-prejudice.79136939.js","webster-daddy-long-legs":"m/webster-daddy-long-legs.1877f702.js"};
+var T={},MV={"burnett-secret-garden":"m/burnett-secret-garden.b5299520.js","gogol-the-nose":"m/gogol-the-nose.cb11d3da.js","leroux-phantom-of-the-opera":"m/leroux-phantom-of-the-opera.ca542fd1.js","mary-shelley-frankenstein":"m/mary-shelley-frankenstein.7ed57d02.js","metamorphosis":"m/metamorphosis.15fdf1f4.js","orwell-animal-farm":"m/orwell-animal-farm.adeee92b.js","poe-the-tell-tale-heart":"m/poe-the-tell-tale-heart.81e7a478.js","pride-and-prejudice":"m/pride-and-prejudice.79136939.js","webster-daddy-long-legs":"m/webster-daddy-long-legs.1877f702.js"};
 window.KX={mavzu:function(id,f){T[id]=f}};
 function theme(id){if(T[id])return Promise.resolve(T[id]);if(!MV[id])return Promise.resolve(T.oddiy);
  return new Promise(function(ok){var d=0,f=function(){if(d)return;d=1;ok(T[id]||T.oddiy)};function ol(q){var s=document.createElement('script');s.src=MV[id]+(q?'?q='+q:'');s.onload=f;s.onerror=function(){if(q)f();else setTimeout(function(){ol(1)},500)};document.head.appendChild(s)}setTimeout(f,9000);ol(0)})}

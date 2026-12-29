@@ -410,6 +410,7 @@ img{display:block;height:auto}
  .cont{padding:18px 28px 0;justify-content:center}.cont .d{flex:0 1 340px}
  :root{--u:calc((min(100vw - 73px,1024px) - 34px)/656)}
  .wallgrid{display:flex;flex-wrap:wrap;justify-content:center;gap:42px 34px;box-sizing:content-box;max-width:1024px}
+ .wallgrid.wallgrid{padding-top:30px}.wallgrid .head{gap:4px}
  .wallgrid>*+*{margin-top:0}
  .wallgrid>*{flex:0 0 calc(50% - 17px)}
  .wallgrid>.full{flex-basis:100%}
