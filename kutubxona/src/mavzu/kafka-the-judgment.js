@@ -12,5 +12,5 @@ KX.mavzu('kafka-the-judgment',function(X){var z=X.z,{p,c,el,r,l,g,v,R,O,D,L,k,ke
   joy:J,nar:function(k){return{y:marka(k,0),o:marka(k,1)}},yor:1,
   lenta:{ny:52,nh:42,or:function(W,t){return z.gulq(0,0,W,62,'#DCE4D0','#C6D2B6',1,28)+z.panel(0,58,W,38,'#F0E6D2')+v(R(-4,54,W-52,7),'#8A5E48',{w:2.400,s:[0,-2.500]})+r(-3,92,W+6,26,'#A8764E',2.600)+l('M0 103H'+W,D('#A8764E',.3),1.600)}},
   yol:{gait:'hop',w:42,h:40,cy:.96,v:78,jump:13,html:z.wk('-58 -104 112 108',z.qush({t:'#5E7FA8',q:'#F6EAD2',b:'#F2A05A',w:'#3E5E8A',w2:'#8FB4D8',u:'#4A3A44'}),'jyl'),name:'Xat tashuvchi qush'},
-  vig:[['-28 -64 56 66',marka(0,1)],['0 0 136 150',kopr(136,1)],['-36 -24 72 48',z.xat(0,0,1,0)]],
+  vig:[['-28 -64 56 66',marka(0,1)],['-2 -2 140 136',z.kes(z.R(0,0,136,132,9),kopr(136,1))+p(z.R(0,0,136,132,9),null,3)],['-36 -24 72 48',z.xat(0,0,1,0)]],
   act:AC[I]||'Xona eshigini ochish',fin:FN[I]||FN[0],finl:'Ko\'prikdan esa to\'xtovsiz qatnov o\'tardi',count:function(a,N){return a<N?N+' markadan '+a+' tasi joyiga yopishdi.':'Albom to\'ldi, xat yo\'lga tayyor.'}})});

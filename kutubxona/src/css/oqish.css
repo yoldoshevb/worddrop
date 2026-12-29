@@ -29,7 +29,7 @@ body.rding>.top,body.rding>.nav{display:none}
 .tx header{font:400 17px/1.45 "Atkinson Hyperlegible Next",system-ui,sans-serif;color:var(--mu);margin-bottom:30px}
 .tx h1{font-size:33px;line-height:1.08;color:var(--ik);margin:3px 0 7px}
 .tx .hn{margin-top:18px}
-.pa{margin:0 0 1em;cursor:pointer;-webkit-tap-highlight-color:transparent;overflow-wrap:break-word;hanging-punctuation:first}
+.pa{position:relative;z-index:1;margin:0 0 1em;cursor:pointer;-webkit-tap-highlight-color:transparent;overflow-wrap:break-word;hanging-punctuation:first}
 .dc{float:left;position:relative;width:3.150em;height:4.600em;margin-right:.42em}
 .dc b{display:block;font:800 5.150em/.8 Grandstander,sans-serif;color:var(--ac);padding-top:.07em}
 .dc svg{position:absolute;left:-.25em;bottom:.34em;width:3.600em;height:auto;overflow:visible}
