@@ -1,0 +1,15 @@
+<!doctype html><html lang="uz"><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width"><title>Sahnalar ko'rigi</title>
+<!-- Faqat sinov nusxasida: #kitob-id/bob/nechta[/tun]. Har sahna haqiqiy ilovaning o'zida o'ynaydi, progress saqlanmaydi, matn yuklanmaydi. -->
+<style>body{margin:0;background:#888;font:14px sans-serif}#g{display:flex;flex-wrap:wrap;gap:4px}iframe{border:0;width:360px;height:440px;background:#fff}p{margin:4px}</style><div id="g"></div><p id="s">...</p>
+<script>
+var N=/*SONLAR*/{},g=document.getElementById('g'),s=document.getElementById('s'),er=[],tayyor=0,run=0;
+function bir(id,i,tun){var f=document.createElement('iframe'),my=run;f.src='index.html?korik#hisob';g.appendChild(f);f.onload=function(){var w=f.contentWindow,X=w.__X,K=X.K,n=(N[id]||[])[i]||10,u=[];w.onerror=function(m){er.push(id+'/'+i+' '+m);xol()};
+  for(var j=0;j<n;j++)u.push('word'+String.fromCharCode(97+j)+'x');var b=X.by()[id],toc=[];for(j=0;j<b.n;j++)toc.push({idx:j,free:true,title:'Chapter',title_uz:'Bob',words:300});
+  K.work=function(){return w.Promise.resolve({id:id,toc:toc,meta:{},updated_at:'x'})};K.chapter=function(){return w.Promise.resolve({paras:[{en:u.join(' ')+'.'}],gloss:u.map(function(t){return{t:t,uz:t,def:t}}),quiz:[]})};
+  K.keep=function(){};K.done=function(){};var c=K.ch(id,i);c.w=u.map(function(_,j){return j});c.d=0;c.q=0;if(tun){X.st.pp='tun';X.st.o={f:1,pp:'tun'}}else X.st.o={f:1,pp:'oq'};
+  var y=w.document.createElement('style');y.textContent='.gs{position:fixed!important;left:0;top:0;width:360px;height:440px;z-index:99999}';w.document.head.appendChild(y);w.location.hash='#o-'+id+'/'+i;
+  var k=0,t=setInterval(function(){k++;var R=X.RD.t();if(w.document.querySelector('.gs')&&R.H){clearInterval(t);if(my!==run)return;tayyor++;xol();w.scrollTo(0,9e6);setTimeout(function(){try{R=X.RD.t();R.play();setTimeout(function(){X.RD.t().play();tayyor+=1000;xol()},1500)}catch(e){er.push(id+'/'+i+' '+e.message);xol()}},600)}else if(k>150){clearInterval(t);er.push(id+'/'+i+' ochilmadi');xol()}},100)}}
+function xol(){s.textContent='ochildi '+tayyor%1000+', o\'ynadi '+(tayyor/1000|0)+(er.length?' XATO: '+er.join(' | '):' xato yo\'q')}
+function bosh(){run++;g.innerHTML='';er=[];tayyor=0;var a=location.hash.slice(1).split('/'),i=+a[1]||0,n=+a[2]||10;for(var j=0;j<n;j++)if(!N[a[0]]||i+j<N[a[0]].length)bir(a[0],i+j,a[3])}
+addEventListener('hashchange',bosh);bosh();
+</script></html>
