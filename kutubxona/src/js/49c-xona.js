@@ -3,6 +3,8 @@
 function n1(v){return Math.round(v*10)/10}
 CZ.tx=function(x,y,s,t,f,a){return'<text x="'+n1(x)+'" y="'+n1(y)+'" font-size="'+s+'" font-weight="800" text-anchor="'+(a||'middle')+'" fill="'+(f||IN)+'" stroke="none" font-family="inherit">'+t+'</text>'};
 /* pufak: markazi x,y, eni w (0 bo'lsa matndan), qatorlar t, dumcha d (markazdan siljish), harf fs; o'zi chiqib keladi, kech = kechikish */
+/* gap: gapiruvchining bosh nuqtasi (x,y) ustida pufak; chetdan chiqib ketmasligi uchun o'zi suriladi, dumi boshga qarab turadi. d = pufakni yonga surish */
+CZ.gap=function(x,y,t,d,o){o=o||{};var fs=o.fs||15,q=(Math.max.apply(0,t.map(function(s){return s.length}))*fs*.58+27)/2,h=t.length*(fs+5)+16,m=Math.max(q+4,Math.min(356-q,x+(d||0)));o.fs=fs;return CZ.puf(m,y-(o.q||15)+1-h/2,t,Math.max(20-q,Math.min(q-20,x-m)),o)};
 CZ.puf=function(x,y,t,d,o){o=o||{};var fs=o.fs||15,w=o.w||Math.max.apply(0,t.map(function(q){return q.length}))*fs*.58+26,h=t.length*(fs+5)+16,B=y+h/2,m=(o.q||15),up=o.up?-1:1,L=w/2-20,Y=o.up?y-h/2:B;o.e=(o.e||0)+(d>L?Math.min(20,d-L):d<-L?Math.max(-20,d+L):0);d=Math.max(-L,Math.min(L,d||0));
  return k(o.cls||'zpu',r(x-w/2,y-h/2,w,h,o.f||OQ,2.900,12)+p('M'+n1(x+d-7)+' '+n1(Y-2*up)+'L'+n1(x+d+(o.e||0))+' '+n1(Y+m*up)+'L'+n1(x+d+9)+' '+n1(Y-2*up)+'Z',o.f||OQ,2.500)+l('M'+n1(x+d-5.500)+' '+n1(Y-1.500*up)+'H'+n1(x+d+7.500),o.f||OQ,4.500)+t.map(function(q,i){return CZ.tx(x,y+(i-(t.length-1)/2)*(fs+5)+fs*.36,fs,q,o.c)}).join(''),o.kech?'--k:'+o.kech+'s':'')};
 /* xona: devor, pol, chiziq (yo'l-yo'l gulqog'oz), pol boshlanishi Y */
