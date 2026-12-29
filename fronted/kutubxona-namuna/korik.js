@@ -12,4 +12,4 @@ function bir(j){if(j>=n||i0+j>=B.n)return de('tayyor '+j);var i=i0+j,m=(N[id]||[
   var s=document.querySelector('.rd:not(.kc) .thm').innerHTML,c=document.createElement('div');if(css.indexOf(s)<0){css.push(s);var e=document.createElement('div');e.innerHTML=s;o.appendChild(e)}
   c.className='rd kc';c.innerHTML='<section class="'+g.className+'">'+g.querySelector('.gs').outerHTML.replace(/ id="([\w-]+)"/g,' id="$1_k'+i+'"').replace(/url\((&quot;)?#([\w-]+)/g,function(x,k,d){return g.querySelector('.gs #'+d)?'url('+(k||'')+'#'+d+'_k'+i:x}).replace(/href="#([\w-]+)"/g,function(x,d){return g.querySelector('.gs #'+d)?'href="#'+d+'_k'+i+'"':x})+'</section>';
   o.appendChild(c);de('ochildi '+(j+1));setTimeout(function(){bir(j+1)},10)})()}
-setTimeout(function(){bir(0)},+(new URLSearchParams(location.search).get("d"))||300)})();
+setTimeout(function(){bir(0)},+(new URLSearchParams(location.search).get("d"))||2500)})();
