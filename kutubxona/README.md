@@ -30,3 +30,19 @@ Qaytadigan narsa:
 - `count(n,N)`, `ask`, `fin`, `finl` matnlari.
 
 SVG qoidasi: `transform` atributi bor elementga CSS transform berilmaydi. Joylashtirish tashqi `<g transform>`, harakat ichki `<g class>`.
+
+CSS o'zgaruvchisi: mavzu rangi ilovaning o'z o'zgaruvchisini (`--pg`, `--ink`, `--line` va boshqalar) bosib qo'ymasin. `z.pal({...})` kalitlari uch harfli va o'ziga xos bo'lsin. Sinf nomlarini `tools/sinflar.mjs` yig'ishda tekshiradi.
+
+Har mavzuning bitta gaplik g'oyasi `MAVZULAR.md` da (`node tools/mavzular.mjs` yasaydi).
+
+### Tayyor asboblar (`X.z`)
+
+- `49-chizgi.js`: shakllar `p c el r l g k f sc st rep mix pal`.
+- `49b-odam.js`: odam: `od` (oldidan), `yu` (yonidan yuradi), `bosh`, `oti` (o'tirgan). Qo'l holati `n` bo'lsa, qo'l chizilmaydi va uni o'zingiz yelkadan chizasiz.
+- `49c-xona.js`: xona: `xon der sto yst lam kar mum kit gul day esh`, gap pufagi `gap` (ekran chetidan chiqmaydi).
+- `k2(sinf, svg, kechikish)` bilan sahna harakatlari: `zpu` pufak, `zko` paydo bo'lish, `zyo` yo'qolish, `zch`/`zon` chapdan/o'ngdan kirish, `zoc`/`zoo` chiqish, `zte` tepadan, `zpa` pastdan, `zka` kattalashish, `zos` o'sish, `zes` eshik. Bular `.s1` da ishlaydi.
+
+### Sahnalarni ko'rish
+
+- Brauzersiz: `JSDOM=... node test/rasm.cjs <kitob-id> <bob> chiqish.svg`. Animatsiya va `transform-box` xatolarini ko'rsatmaydi.
+- Haqiqiy brauzerda: sinov nusxasida `korik?k=<kitob-id>/<bob>/<nechta>` (tun uchun oxiriga `/tun`). Yakuniy sahnalar ilovaning o'zida ochilib, yonma-yon o'ynaydi; progress saqlanmaydi.

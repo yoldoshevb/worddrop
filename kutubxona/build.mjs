@@ -18,8 +18,8 @@ const css=ls('src/css','.css').map(f=>rd('src/css/'+f)).join('\n');
 const J='ilova.'+h8(js)+'.js',C='ilova.'+h8(css)+'.css';fs.writeFileSync(path.join(out,J),js);fs.writeFileSync(path.join(out,C),css);
 const esc=s=>s.replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
 fs.writeFileSync(path.join(out,'index.html'),rd('src/index.html').replace('"ilova.js"','"'+J+'"').replace('"ilova.css"','"'+C+'"').replace(/\/\*NOM\*\//g,()=>esc(NOM)).replace('<!--ROBOTS-->',demo?'<meta name="robots" content="noindex,nofollow">':'<link rel="canonical" href="./">'));
-/* sinov nusxasida sahnalar ko'rigi: korik.html#kitob-id/bob/nechta */
-if(demo){const lit=path.join(root,'../content/adabiyot'),N={};for(const id of Object.keys(MV)){const f=path.join(lit,id+'.json');if(fs.existsSync(f))N[id]=JSON.parse(fs.readFileSync(f,'utf8')).chapters.map(c=>(c.gloss||[]).length)}fs.writeFileSync(path.join(out,'korik.html'),rd('test/korik.html').replace('/*SONLAR*/{}',()=>JSON.stringify(N)))}
+/* sinov nusxasida sahnalar ko'rigi: korik?k=kitob-id/bob/nechta */
+if(demo){const lit=path.join(root,'../content/adabiyot'),N={};for(const id of Object.keys(MV)){const f=path.join(lit,id+'.json');if(fs.existsSync(f))N[id]=JSON.parse(fs.readFileSync(f,'utf8')).chapters.map(c=>(c.gloss||[]).length)}fs.writeFileSync(path.join(out,'korik.js'),rd('test/korik.js').replace('/*SONLAR*/{}',()=>JSON.stringify(N)));fs.writeFileSync(path.join(out,'korik.html'),fs.readFileSync(path.join(out,'index.html'),'utf8').replace('</body>',()=>'<script src="korik.js"></script></body>'))}
 if(!demo){fs.writeFileSync(path.join(out,'_headers'),`/ilova.*
   Cache-Control: public, max-age=31536000, immutable
 /m/*
