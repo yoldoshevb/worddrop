@@ -151,7 +151,7 @@ KX.mavzu('mary-shelley-frankenstein',function(X){var z=X.z,{p,c,el,r,l,g,v,R,O,D
  function eshikcha(x,y){var K=kam(0,14.500,38),K2=kam(0,20.500,37),W0='#8A4E3C';return g(x,y,v(K2.d,TO,{w:2,s:[-2,-2],i:l('M-21 -10H-14M-21 -22H-14M-21 -34H-14M21 -10H14M21 -22H14M21 -34H14M-17 -47L-11 -43M17 -47L11 -43M-10 -57L-7 -51M10 -57L7 -51',D(TO,.4),1.100)})+v(K.d,W0,{w:1.800,s:[-2,-1],i:l('M-9.500 0V-60M-4.800 0V-60M4.800 0V-60M9.500 0V-60',D(W0,.35),1.100)})+l('M0 0V'+n1(-K.t+1),null,1.500)+[-12,-32].map(function(q){return[-1,1].map(function(m){return'<g transform="scale('+m+' 1)">'+l('M14 '+q+'H5M8 '+q+'C6 '+(q-4)+' 4 '+(q-4)+' 3.500 '+(q-2)+'M8 '+q+'C6 '+(q+4)+' 4 '+(q+4)+' 3.500 '+(q+2),'#2E2A48',1.900)+'</g>'}).join('')}).join('')+c(-3,-22,1.700,JZ,1)+c(3,-22,1.700,JZ,1)+v(R(-25,-3.500,50,4,1),L(TO,.1),{w:1.500,s:[0,-1.500]})+'<path class="jtn" d="M-25 0V-3.500H25V0ZM-20.500 -3.500V-37A31.800 31.800 0 0 1 0 '+n1(-K2.t)+'A31.800 31.800 0 0 1 20.500 -37V-3.500Z" fill="#1A1238" stroke="none"/>')}
  function tasma(W){var N0=Math.max(1,X.N),a=60,b=W-112,d=(b-a)/N0,o='',i,yb=52,q0=Math.min(d,46),c1=TO,Qa='',Qi='';
   o+=z.tosh(0,8,W,90,TS,15);
-  var n0=Math.max(N0,Math.round((b-a)/46)),e=(b-a)/n0,j0=-Math.ceil(a/e),j1=n0+Math.ceil((W-b)/e),H0=Math.min(26,e*.62);
+  var n0=N0*Math.max(1,2*Math.round((d/50-1)/2)+1),e=(b-a)/n0,j0=-Math.ceil(a/e),j1=n0+Math.ceil((W-b)/e),H0=Math.min(28,e*.62);
   function bay(j){var x=a+e*(j+.5),w=e/2-2.200;return'M'+n1(x-w)+' '+yb+'V'+n1(12+H0)+'C'+n1(x-w)+' '+n1(12+H0*.5)+' '+n1(x-w*.5)+' '+n1(12+H0*.14)+' '+n1(x)+' 12C'+n1(x+w*.5)+' '+n1(12+H0*.14)+' '+n1(x+w)+' '+n1(12+H0*.5)+' '+n1(x+w)+' '+n1(12+H0)+'V'+yb}
   for(i=j0;i<j1;i++){Qa+=bay(i)}
   o+=p(Qa.replace(/M/g,'ZM').slice(1)+'Z','#6E668C',0);
