@@ -1153,6 +1153,7 @@ Egasining talablari: hammasi 100% LaTeX bo'lsin, joy keng va tartibli bo'lsin, i
 ## 2026-12-29 — Kutubxona: G'urur va xurofot mushuk bilan, xona qayta chizildi (tarmoq `kutubxona`, main'da emas) (egasi: «bittalab, faqat men topgan kamchiliklarni tuzatamiz»)
 - **Qoida: kamchiliklar bittalab, faqat egasi ko'rsatgani tuzatiladi.** Ko'pini birdan chiqarish aniqlikni tushirgan. Nomi va manzili keyinga qoldi.
 - It o'rnida kutubxonaning o'z mushugi (`48-hamroh.js`): silindr, bo'yinbog' va frakda. O'qish siljisa yuradi, 5 soniya to'xtasa o'tirib qaraydi, siljisa turib davom etadi, orqaga siljisa orqaga buriladi. Boshqa kitoblarning mushugi egasiga shu yoqqandan keyin kiyintiriladi.
+- «Zo'r, endi Frankenstein … gotik va ilmiy fantastik», «gul == olib tashlash», «apparat juda sifatli va aniq bo'lsin»: mavzu noldan chizildi. Gul umuman yo'q; so'zlar besh xil idish (kolba, shar kolba, Leyden bankasi, shisha qalpoq, razryad naychasi), ochilganda ichida uchqun yonadi. Mis g'altakli apparat, o'yma derazada momaqaldiroqli Alp tog'lari, tosh minora eshigi. Mushuk mis ko'zoynak, yashil palto va charm peshbandda. Belgidagi X: yo olib tashlash, yo o'ta sifatli qilish.
 - Egasi belgilagan buyumlar noldan chizildi: tepadagi tasma, qandil, kamin va olov, kartina, yelpig'ichlar, butun xona. Tunda qandil, sham va olov yonib turadi (`nurlar`).
 - Tekshirildi: haqiqiy brauzerda telefon va kompyuter kengligida, kunduz va tunda; 45 kitobning sinovi. Tekshirilmadi: haqiqiy telefon.
 

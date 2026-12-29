@@ -140,7 +140,7 @@ Har kitobning o'z joyi, o'qigan sari o'zgaradigan o'z narsasi va o'z yakuni bor.
 
 ## G'urur va xurofot
 
-`pride-and-prejudice`: Pemberlining ustunli eshigi. Ortida bal zali: billur qandil, kamin va fortepiano. So'zlar yelpig'ichlar: yig'ig'i yozilib, rasmi ko'rinadi.
+`pride-and-prejudice`: Pemberlining ustunli eshigi. Ortida bal zali: billur qandil, marmar kamin va Pemberli manzarasi. So'zlar yelpig'ichlar: yig'ig'i yozilib, rasmi ko'rinadi.
 
 ## Biz
 
@@ -180,4 +180,4 @@ Har kitobning o'z joyi, o'qigan sari o'zgaradigan o'z narsasi va o'z yakuni bor.
 
 ## Frankenshteyn
 
-`mary-shelley-frankenstein`: Ingolshtadtdagi chordoqning eshigi. Ortida mis g'altakli laboratoriya va Alp tog'lariga qaragan katta deraza. So'zlar kolbalar: xira suyuqlik yorishib, ichidan tirik novda o'sadi.
+`mary-shelley-frankenstein`: Ingolshtadtdagi gotik minora. Ortida galvanik laboratoriya: chaqmoqli g'altak, momaqaldiroqli Alp tog'lariga qaragan o'yma derazali xona. So'zlar shisha idishlar: xira turadi, ochilganda ichida jonli uchqun yonadi.
