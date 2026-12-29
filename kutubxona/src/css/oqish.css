@@ -10,7 +10,7 @@ body.rding>.top,body.rding>.nav{display:none}
 .wl{position:absolute;inset:0}
 .wl::before{transition:opacity .3s;content:"";position:absolute;left:0;right:0;top:108px;height:40px;background:linear-gradient(var(--pg) 50%,transparent)}
 .wl.dn::before{opacity:0}
-.wl svg{position:absolute;left:0;top:0;overflow:visible;display:block}
+.wl svg{position:absolute;left:0;top:0;overflow:hidden;display:block}
 .rd .pop{transform:scale(0);transform-box:fill-box;transform-origin:center;transition:transform .28s ease-in}
 .rd .sg.on .pop,.rd .pop.on{transform:none;transition:transform .5s cubic-bezier(.3,1.7,.5,1) var(--d,0ms)}
 .bd{position:absolute;left:0;top:0;width:50px;height:50px;padding:0;border:0;background:none;pointer-events:auto}
