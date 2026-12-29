@@ -781,11 +781,14 @@ CZ.yu=function(o){var sk=o.k||'#F2C7A2',t=o.t||'#5C6FB5',u=o.u||'#3A3352',H=o.h|
  if(a==='kep')hd+=p('M-17 -8C-21 -28 14 -32 15 -13C6 -15 -8 -13 -17 -8Z',o.hc||'#6B5A4A',2.700)+p('M6 -14C14 -16 22 -13 24 -9C18 -9 12 -10 8 -11Z',mix(o.hc||'#6B5A4A',INK,.4),2.300);
  if(a==='shl')hd+=p('M-15 8C-23 -28 14 -34 15 -14C8 -14 2 -10 1 -4C0 6 -2 14 -6 20C-12 20 -14 14 -15 8Z',o.hc||'#7A9C6B',2.700);
  s+=g(1,-150,B+hd,o.ha0||0,1.160)+arm2('yq1',t);return s};
-CZ.limb=limb;CZ.hand=hand})();
+CZ.limb=limb;CZ.hand=hand;
+/* shaxmat oti (chapga qaragan) va piyoda: tagi 0,0, bo'yi 66 va 44 */
+CZ.ot=function(f){var d=mix(f,INK,.22);return p('M-14 -10C-14 -22 1 -27 0 -37C-5 -33 -12 -32 -18 -28C-23 -25 -28 -30 -25 -35L-13 -52C-12 -57 -9 -60 -5 -61L-5 -67L2 -60C15 -57 21 -44 19 -31C18 -22 14 -17 14 -10Z',f,3)+p('M2 -60C15 -57 21 -44 19 -31C18 -22 14 -17 14 -10H7C7 -20 12 -26 12 -37C12 -47 8 -54 2 -60Z',d,0)+l('M4 -55C11 -50 14 -42 13 -33',null,2)+c(-9,-48,2.100,INK,0)+l('M-23 -31L-18 -34',null,2)+r(-17,-12,34,6,f,2.700,2)+p('M-21 0C-21 -5 -17 -7 -14 -7H14C17 -7 21 -5 21 0Z',f,3)};
+CZ.pn=function(f){var d=mix(f,INK,.22);return p('M-9 -8C-8 -18 -5 -20 -5 -28H5C5 -20 8 -18 9 -8Z',f,2.800)+p('M2 -28H5C5 -20 8 -18 9 -8H4C4 -18 2 -20 2 -28Z',d,0)+el(0,-28,10,3,f,2.600)+c(0,-37,8.500,f,2.800)+p('M3 -44A8 8 0 0 1 1 -30A10 10 0 0 0 3 -44Z',d,0)+p('M-15 0C-15 -5 -12 -8 -9 -8H9C12 -8 15 -5 15 0Z',f,2.800)}})();
 
 /* ===== O'qish: hamma kitob uchun bitta mexanizm. Ko'rinishni kitobning o'z mavzusi beradi (src/mavzu/<id>.js). =====
    Mavzu nima berishi mumkinligi README.md dagi "Mavzu yozish" bo'limida. */
-var T={},MV={"burnett-secret-garden":"m/burnett-secret-garden.b5299520.js","gogol-the-nose":"m/gogol-the-nose.cb11d3da.js","leroux-phantom-of-the-opera":"m/leroux-phantom-of-the-opera.ca542fd1.js","mary-shelley-frankenstein":"m/mary-shelley-frankenstein.7ed57d02.js","metamorphosis":"m/metamorphosis.15fdf1f4.js","orwell-animal-farm":"m/orwell-animal-farm.adeee92b.js","poe-the-tell-tale-heart":"m/poe-the-tell-tale-heart.81e7a478.js","pride-and-prejudice":"m/pride-and-prejudice.79136939.js","webster-daddy-long-legs":"m/webster-daddy-long-legs.1877f702.js"};
+var T={},MV={"burnett-secret-garden":"m/burnett-secret-garden.b5299520.js","gogol-the-nose":"m/gogol-the-nose.cb11d3da.js","kafka-the-trial":"m/kafka-the-trial.4d3c96da.js","leroux-phantom-of-the-opera":"m/leroux-phantom-of-the-opera.ca542fd1.js","mary-shelley-frankenstein":"m/mary-shelley-frankenstein.7ed57d02.js","metamorphosis":"m/metamorphosis.15fdf1f4.js","orwell-1984":"m/orwell-1984.a9cfe55b.js","orwell-animal-farm":"m/orwell-animal-farm.adeee92b.js","poe-the-tell-tale-heart":"m/poe-the-tell-tale-heart.81e7a478.js","pride-and-prejudice":"m/pride-and-prejudice.79136939.js","webster-daddy-long-legs":"m/webster-daddy-long-legs.1877f702.js"};
 window.KX={mavzu:function(id,f){T[id]=f}};
 function theme(id){if(T[id])return Promise.resolve(T[id]);if(!MV[id])return Promise.resolve(T.oddiy);
  return new Promise(function(ok){var d=0,f=function(){if(d)return;d=1;ok(T[id]||T.oddiy)};function ol(q){var s=document.createElement('script');s.src=MV[id]+(q?'?q='+q:'');s.onload=f;s.onerror=function(){if(q)f();else setTimeout(function(){ol(1)},500)};document.head.appendChild(s)}setTimeout(f,9000);ol(0)})}
