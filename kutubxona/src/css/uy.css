@@ -50,7 +50,7 @@ img{display:block;height:auto}
 .wallgrid{padding-top:32px;padding-bottom:30px}
 .wallgrid>*+*{margin-top:34px}
 .head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}
-.head h2{font-size:24px}
+.head h2{font-size:clamp(19px,5.4vw,24px);white-space:nowrap}@media (min-width:900px) and (max-width:1500px){.head h2{font-size:20px}}
 .arch{background:var(--ganch);border:3px solid var(--line);border-radius:54px 54px 10px 10px;padding:9px 9px 9px}
 .hole{background:var(--niche);border:3px solid var(--line);border-radius:44px 44px 5px 5px;overflow:hidden;position:relative}
 .row{display:flex;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;padding-top:26px;-webkit-overflow-scrolling:touch}

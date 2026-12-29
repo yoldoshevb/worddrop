@@ -132,3 +132,8 @@ body.rding>.top,body.rding>.nav{display:none}
 .fz::before{content:"";position:absolute;inset:-5px}
 .fz svg{overflow:visible;position:relative}
 .gs .oz{position:absolute;inset:0;pointer-events:none}
+.gs .fz{pointer-events:auto}
+/* yuruvchi odam (CZ.yu) qadami */
+.wk .yu1{animation:yuA .72s ease-in-out infinite alternate}.wk .yu2{animation:yuA .72s ease-in-out infinite alternate-reverse}
+.wk .yq1{animation:yuB .72s ease-in-out infinite alternate-reverse}.wk .yq2{animation:yuB .72s ease-in-out infinite alternate}
+@keyframes yuA{from{transform:rotate(-21deg)}to{transform:rotate(21deg)}}@keyframes yuB{from{transform:rotate(-15deg)}to{transform:rotate(17deg)}}

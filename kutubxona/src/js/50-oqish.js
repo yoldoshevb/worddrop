@@ -3,7 +3,7 @@
 var T={},MV=/*MAVZU*/{};
 window.KX={mavzu:function(id,f){T[id]=f}};
 function theme(id){if(T[id])return Promise.resolve(T[id]);if(!MV[id])return Promise.resolve(T.oddiy);
- return new Promise(function(ok){var s=document.createElement('script'),d=0,f=function(){if(d)return;d=1;ok(T[id]||T.oddiy)};s.src=MV[id];s.onload=f;s.onerror=f;setTimeout(f,9000);document.head.appendChild(s)})}
+ return new Promise(function(ok){var d=0,f=function(){if(d)return;d=1;ok(T[id]||T.oddiy)};function ol(q){var s=document.createElement('script');s.src=MV[id]+(q?'?q='+q:'');s.onload=f;s.onerror=function(){if(q)f();else setTimeout(function(){ol(1)},500)};document.head.appendChild(s)}setTimeout(f,9000);ol(0)})}
 var TTS='speechSynthesis' in window&&typeof SpeechSynthesisUtterance!=='undefined';
 function utter(w){try{speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(w);u.lang='en-GB';u.rate=.88;speechSynthesis.speak(u)}catch(e){}}
 var RD=(function(){
