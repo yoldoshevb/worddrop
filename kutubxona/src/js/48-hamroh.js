@@ -10,7 +10,7 @@ function hamroh(el,o,x0,put){
  /* tosh: joyi sx, radiusi R. Dumalashi yurgan yo'liga teng */
  var TS=o.tosh,sx=0,bx=0,ts,tg0,R=TS?TS.r:0,q=R*K0/26;
  function toshU(){if(!TS)return;ts=el.querySelector('.tsh');if(!ts){ts=document.createElement('span');ts.className='tsh';ts.innerHTML='<svg viewBox="-34 -34 68 68" stroke="#2B1B3D" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><ellipse cx="2" cy="25.500" rx="21" ry="3" fill="#1E0A28" opacity=".26" stroke="none"/><g>'+TS.ich+'</g>'+TS.usti+'</svg>';ts.style.width=ts.style.height=(68*q).toFixed(1)+'px';el.insertBefore(ts,el.firstChild)}tg0=ts.querySelector('g')}
- function tirak(){return W.x+(W.on?R+101:R+40)}
+ function tirak(){return W.x+R+(W.on?101-(W.d>0?31:91)*W.fold:40)}
  function dumala(dt){var g=tirak();if(dt<0)sx=g;else{sx+=(g-sx)*(1-Math.exp(-dt*(W.on?9:5)));if(W.on&&W.d>0&&sx<g)sx=g;var b=W.on&&W.d>0&&sp>8?.34:0;if(!act.length&&!(ac&&ac.k==='bow'))W.bow+=(b-W.bow)*Math.min(1,dt*6);tg.hr=W.d>0?W.on?(sp>8?11:5):6:0}
   ts.style.transform='translate('+((86+sx-W.x)*K0-34*q).toFixed(1)+'px,'+(202*K0-59.500*q).toFixed(1)+'px)';tg0.setAttribute('transform','rotate('+(sx/R*57.300%360).toFixed(1)+')')}
  function joy(dt){if(W.on||dt<0)bx=W.x;put(W.x*K0,bx*K0);if(TS)dumala(dt||0)}
