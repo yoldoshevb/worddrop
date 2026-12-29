@@ -11,5 +11,5 @@ KX.mavzu('camus-the-fall',function(X){var z=X.z,{p,c,el,r,l,g,v,R,O,D,L,k,kes,so
   joy:J,nar:function(k){return{y:qadah(k,0),o:qadah(k,1)}},yor:1,
   lenta:{ny:50,nh:40,or:function(W,t){return z.gulq(0,0,W,60,'#C98A5A','#BE7E4E',0,28)+z.panel(0,56,W,38,'#7A4632')+r(-3,91,W+6,26,'#A8623C',2.6)+l('M0 102H'+W,D('#A8623C',.3),1.6)+v(R(-4,50,W-52,7),'#6A3E2C',{w:2.4,s:[0,-2.5]})}},
   yol:{gait:'hop',w:42,h:40,cy:.96,v:76,jump:13,html:z.wk('-58 -104 112 108',z.qush({t:'#F6F3EE',q:OQ,b:OQ,w:'#DDD8DE',w2:'#C9C2CE',u:'#E89A3C'}),'jyl'),name:'Kaptar'},
-  vig:[['-28 -66 56 70',qadah(1,1)],['-20 -84 40 88',z.shisha(0,0,1,'#4F8F6A')],['0 0 130 150',uylar()]],
+  vig:[['-28 -66 56 70',qadah(1,1)],['-20 -84 40 88',z.shisha(0,0,1,'#4F8F6A')],['-2 -2 134 116',z.kes(z.R(0,0,130,112,9),uylar())+p(z.R(0,0,130,112,9),null,3)]],
   act:'Bar eshigini ochish',fin:FN[I]||FN[0],finl:'Rasm topildi, qor yog\'yapti, gap esa tugamadi',count:function(a,N){return a<N?N+' qadahdan '+a+' tasi to\'ldi.':'Hamma qadah to\'ldi, bar iliq bo\'lib qoldi.'}})});
