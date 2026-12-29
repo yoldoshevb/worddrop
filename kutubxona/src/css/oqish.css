@@ -127,3 +127,8 @@ body.rding>.top,body.rding>.nav{display:none}
 @media (min-width:760px){.tx{padding-top:52px}.tx h1{font-size:42px}.gs{border-width:3px;border-radius:20px}.wc{bottom:26px}.as{right:14px;top:62px}.rb.l{left:14px}.rb.r{right:14px}}
 @media (max-height:430px){.rt{position:relative}.rb{position:fixed}}
 @media (prefers-reduced-motion:reduce){.rd *{transition:none!important;animation:none!important}}
+/* mavzular uchun umumiy: yakuniy sahnadagi so'z tugmasi va ustki qatlam */
+.fz{position:absolute;padding:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.fz::before{content:"";position:absolute;inset:-5px}
+.fz svg{overflow:visible;position:relative}
+.gs .oz{position:absolute;inset:0;pointer-events:none}

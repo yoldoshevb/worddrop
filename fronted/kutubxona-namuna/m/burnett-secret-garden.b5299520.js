@@ -71,11 +71,11 @@ var CUP='<path class="sf" d="M-6 1.500C-8.800 -2 -9.500 -6 -8.500 -9.500C-6 -7.8
 var FL=[
  /* atirgul */
  function(){return sbk([36,108,180,-108,-36],'M0 0C-5.500 -6 -4 -12.500 0 -17.800C4 -12.500 5.500 -6 0 0Z',1.7)+fan(5,0).map(function(a){return ptl(a,'M0 1C-6 -1 -10 -6 -8.500 -10.500C-7 -14.500 -2.500 -15.500 0 -13.500C2.500 -15.500 7 -14.500 8.500 -10.500C10 -6 6 -1 0 1Z',2.2,'fill:var(--rs)')}).join('')+
-  '<g class="cr"><path d="M0 -8C4.800 -8.500 8.400 -4.700 8 0C8 4.700 4.300 8 0 8C-4.700 8 -8.200 4.300 -8 0C-8 -4.300 -4.700 -7.800 0 -8Z" stroke-width="1.700" style="fill:var(--rs2)"/><path d="M-4.800 1C-4.300 4.200 1.600 5.300 4.200 2.100C6.300 -1 3.200 -5.300 0 -4.800C-3.200 -4.300 -3.200 0 -0.500 0.900C1.600 1.300 2.100 -1.100 1 -1.900M7.900 -1.500C7 -3.500 5.500 -5 4 -5.300M-7.500 2.700C-6.500 4.800 -4.500 6 -2.500 6.200" fill="none" stroke-width="1.500"/></g>'+
+  '<g class="bcr"><path d="M0 -8C4.800 -8.500 8.400 -4.700 8 0C8 4.700 4.300 8 0 8C-4.700 8 -8.200 4.300 -8 0C-8 -4.300 -4.700 -7.800 0 -8Z" stroke-width="1.700" style="fill:var(--rs2)"/><path d="M-4.800 1C-4.300 4.200 1.600 5.300 4.200 2.100C6.300 -1 3.200 -5.300 0 -4.800C-3.200 -4.300 -3.200 0 -0.500 0.900C1.600 1.300 2.100 -1.100 1 -1.900M7.900 -1.500C7 -3.500 5.500 -5 4 -5.300M-7.500 2.700C-6.500 4.800 -4.500 6 -2.500 6.200" fill="none" stroke-width="1.500"/></g>'+
   '<g class="bc" style="fill:var(--rs)"><path d="M-6.500 0C-8.500 -6 -5.500 -13.500 .8 -18.500C6.500 -13.500 8.500 -6 6.500 0Z" stroke-width="2.200"/><path d="M.8 -18.500C-2.500 -13 -2 -8 3.500 -4M.8 -18.500C4.500 -14 4.800 -9.500 1.500 -6" fill="none" stroke-width="1.500"/></g>'+CUP},
  /* anemona: beshta keng gulbarg, qora o'rtasi */
  function(){return fan(5,0).map(function(a){return ptl(a,'M0 0C-8 -3 -10 -10.500 -5 -14.500C-3.200 -15.600 -1.200 -14.800 0 -13.800C1.200 -14.800 3.200 -15.600 5 -14.500C10 -10.500 8 -3 0 0Z',2,'fill:var(--an)')}).join('')+
-  '<g class="ct"><path d="M0 -7.300V7.300M-7.300 0H7.300M-5.200 -5.200L5.200 5.200M-5.200 5.200L5.200 -5.200M-2.800 -6.800L2.800 6.800M2.800 -6.800L-2.800 6.800M-6.800 -2.800L6.800 2.800M-6.800 2.800L6.800 -2.800" stroke-width="1.300"/><circle r="4.200" fill="#2B1B3D" stroke="none"/><circle r="2" fill="#8E7BD6" stroke="none"/></g>'+
+  '<g class="bct"><path d="M0 -7.300V7.300M-7.300 0H7.300M-5.200 -5.200L5.200 5.200M-5.200 5.200L5.200 -5.200M-2.800 -6.800L2.800 6.800M2.800 -6.800L-2.800 6.800M-6.800 -2.800L6.800 2.800M-6.800 2.800L6.800 -2.800" stroke-width="1.300"/><circle r="4.200" fill="#2B1B3D" stroke="none"/><circle r="2" fill="#8E7BD6" stroke="none"/></g>'+
   '<g class="bc" style="fill:var(--an)"><path d="M-7 0C-9.500 -6 -7 -13.500 0 -17C7 -13.500 9.500 -6 7 0Z" stroke-width="2.200"/><path d="M0 -17C-4 -12 -4 -6 -2 -1M0 -17C4.500 -12.500 5 -7 3.500 -2" fill="none" stroke-width="1.500"/></g>'+
   '<path class="sf" d="M-7 1.500C-10 -1 -10.500 -5 -9.500 -8L-6.800 -5.200L-6 -9.500L-3.300 -5.500L-1.800 -9.800L0 -5.800L1.800 -9.800L3.300 -5.500L6 -9.500L6.800 -5.200L9.500 -8C10.500 -5 10 -1 7 1.500C3.500 4.500 -3.500 4.500 -7 1.500Z" stroke-width="2" style="fill:var(--lf2)"/>'},
  /* lola: yonidan ko'rinadi, gulkosachasi yo'q; tashqi gulbarglar ikki yonga og'adi */
@@ -83,11 +83,11 @@ var FL=[
   return '<g class="tq" style="--a:-21deg;--sx:.5"><path d="'+P+'" stroke-width="2" style="fill:var(--tp2)"/></g><g class="tq" style="--a:21deg;--sx:.5"><path d="'+P+'" stroke-width="2" style="fill:var(--tp2)"/></g><g class="tq" style="--a:0deg;--sx:.6"><path d="'+P+'" stroke-width="2" style="fill:var(--tp)"/></g><g class="tq" style="--a:-19deg;--sx:.66"><path d="'+L+'" stroke-width="2.100" style="fill:var(--tp)"/></g><g class="tq" style="--a:19deg;--sx:.66"><path d="'+R+'" stroke-width="2.100" style="fill:var(--tp)"/><path d="M7.500 -5C8.200 -1 7 3.500 4.500 6" fill="none" stroke="#fff" stroke-width="1.600" opacity=".45"/></g>'},
  /* nargis: oltita gulbarg va to'q sariq karnaycha */
  function(){return fan(6,0).map(function(a){return ptl(a,'M0 0C-6.500 -4 -6 -11 0 -15.500C6 -11 6.500 -4 0 0Z',2,'fill:'+(Math.round(a/60)%2?'#FFD85C':'#FFE88F'))}).join('')+
-  '<g class="ct"><path d="M5.800 0L7 2.500L4.500 3.800L4 6.500L1.200 5.900L-1.200 7L-3 5L-5.700 4.400L-5.400 1.600L-7 -0.700L-4.900 -2.600L-4.500 -5.400L-1.700 -5.300L0.500 -7L2.600 -5.100L5.400 -4.900L5.300 -2.100Z" stroke-width="1.900" fill="#F28C3A"/><circle r="2.600" stroke-width="1.200" fill="#C95F1E"/></g>'+
+  '<g class="bct"><path d="M5.800 0L7 2.500L4.500 3.800L4 6.500L1.200 5.900L-1.200 7L-3 5L-5.700 4.400L-5.400 1.600L-7 -0.700L-4.900 -2.600L-4.500 -5.400L-1.700 -5.300L0.500 -7L2.600 -5.100L5.400 -4.900L5.300 -2.100Z" stroke-width="1.900" fill="#F28C3A"/><circle r="2.600" stroke-width="1.200" fill="#C95F1E"/></g>'+
   '<g class="bc"><path d="M-4.500 1C-6.500 -5 -4.500 -12 .5 -17.500C5 -12 6.500 -5 4.500 1Z" stroke-width="2.100" fill="#FFE88F"/><path d="M.5 -17.500C5 -12 6.500 -5 4.500 1L1.500 1C3 -5 2.500 -11 .5 -17.500Z" stroke-width="1.500" fill="#FFD85C"/></g><path class="sf" d="M-4.500 3C-6.800 -1 -6.300 -6.500 -4.200 -10C-2.500 -7 -.5 -4.500 2 -2.500C3.500 -3.500 4.500 -4.800 5.200 -6C6.500 -3 6 .5 4.500 3C2 5.500 -2 5.500 -4.500 3Z" stroke-width="1.900" style="fill:var(--gr2)"/>'},
  /* moychechak */
  function(){return fan(11,0).map(function(a){return ptl(a.toFixed(1),'M0 0C-3.400 -5 -3.700 -11.500 -1.600 -14.300C-.8 -15.200 -.3 -14.600 0 -14.100C.3 -14.600 .8 -15.200 1.600 -14.300C3.700 -11.500 3.400 -5 0 0Z',1.6,'--sx:.75;--sy:.76;fill:#fff')}).join('')+
-  '<g class="ct"><circle r="5" stroke-width="1.900" fill="#FFC83D"/><path d="M-1.800 -2h.01M1.600 -1.500h.01M0 .8h.01M-2.300 1.400h.01M2.300 1.700h.01" stroke-width="1.500" stroke="#C9801E"/></g>'+
+  '<g class="bct"><circle r="5" stroke-width="1.900" fill="#FFC83D"/><path d="M-1.800 -2h.01M1.600 -1.500h.01M0 .8h.01M-2.300 1.400h.01M2.300 1.700h.01" stroke-width="1.500" stroke="#C9801E"/></g>'+
   '<g class="bc"><path d="M-6 0C-6.800 -5 -6 -9.500 -4.200 -12C-3 -11.200 -2.500 -11.500 -1.500 -13.200C-.6 -12.200 .6 -12.200 1.500 -13.200C2.500 -11.500 3 -11.200 4.200 -12C6 -9.500 6.800 -5 6 0Z" stroke-width="2.100" fill="#fff"/><path d="M-2.600 -10V-3M0 -10.500V-3M2.600 -10V-3" fill="none" stroke-width="1.300"/></g><path class="sf" d="M-6.800 .5C-7.800 -2 -7.500 -4.500 -6.500 -6.500L-4.200 -4.600L-2.100 -7L0 -4.800L2.100 -7L4.200 -4.600L6.500 -6.500C7.500 -4.500 7.800 -2 6.800 .5C5.800 4.800 -5.800 4.800 -6.800 .5Z" stroke-width="2" style="fill:var(--lf)"/><path class="sf" d="M-3.500 -2.500V1.500M0 -2.800V2M3.500 -2.500V1.500" fill="none" stroke-width="1.200"/>'}];
 function bloomer(k){return '<g class="hw">'+FL[k]()+'</g>'}
 function flw(i){var c=(i*7%5-2)*1.3,k=(i*3+(i/5|0))%5,t='M22 53C'+n1(22+c)+' 44 '+n1(22-c)+' 32 22 20';
@@ -112,7 +112,7 @@ function garden(){var r=rng(41),o='',i,x,A='',y;
  var pts=[];for(y=210;y>118;y-=11)pts.push([133,y,-1]);for(i=0;i<=12;i++){var t=Math.PI*(1-i/12);pts.push([180+50*Math.cos(t),118-39*Math.sin(t),0])}for(y=124;y<212;y+=11)pts.push([227,y,1]);
  A='';pts.forEach(function(p){for(var k=0;k<2;k++)A+='<use href="#'+(k?'iv':'iv2')+'" transform="translate('+n1(p[0]+(r()-.5)*17)+' '+n1(p[1]+(r()-.5)*9)+') rotate('+Math.round(r()*360)+') scale('+(.55+r()*.2).toFixed(2)+')"/>'});
  [[130,190],[136,160],[226,196],[231,150],[162,86],[202,88]].forEach(function(p){A+='<use href="#rs" transform="translate('+p+') scale(.62)"/>'});
- [[133,122],[182,78],[229,120]].forEach(function(p,i){A+='<g transform="translate('+p+')"><g class="qb q'+i+'"><g transform="scale(1.300)">'+bloomer(0)+'</g></g></g>'});
+ [[133,122],[182,78],[229,120]].forEach(function(p,i){A+='<g transform="translate('+p+')"><g class="qb qb'+i+'"><g transform="scale(1.300)">'+bloomer(0)+'</g></g></g>'});
  return SV(360,440)+o+A+'</svg>'}
 function SV(w,h){return '<svg viewBox="0 0 '+w+' '+h+'" aria-hidden="true" stroke="#2B1B3D" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">'}
 /* eman eshik: taxtalar, temir oshiq-moshiqlar, yumaloq tutqich, to'rtburchak qulf */
@@ -183,6 +183,7 @@ var CSS='body[data-pp]{--lf:#5FA657;--lf2:#3F8752;--lfv:#CDE8A8;--rs:#FF9DB8;--r
  '.g3>svg{position:relative}\n'+
  '.stn{transition:transform 1s cubic-bezier(.35,0,.25,1) var(--d)}\n'+
  '.s1 .stn{transform:translateX(var(--dx)) rotate(var(--r))}\n'+
+ '.s1 .qsh .stn{transform:none}\n'+
  '.kin{transform:translateX(74px);opacity:0;transition:transform .5s ease-out 1.050s,opacity .2s 1.050s}\n'+
  '.s1 .kin{transform:none;opacity:1}\n'+
  '.ktu{transition:transform .5s cubic-bezier(.5,0,.3,1)}\n'+
@@ -203,28 +204,28 @@ var CSS='body[data-pp]{--lf:#5FA657;--lf2:#3F8752;--lfv:#CDE8A8;--rs:#FF9DB8;--r
  '.sf{transform:scale(1,1)}\n'+
  '.bc{transform:scale(1,1)}\n'+
  '.sb{transform:rotate(calc(var(--a)*.3)) scale(.2)}\n'+
- '.ct{transform:translate(0px,-5px) scale(0)}\n'+
- '.cr{transform:translate(0px,-5px) rotate(-150deg) scale(.42)}\n'+
+ '.bct{transform:translate(0px,-5px) scale(0)}\n'+
+ '.bcr{transform:translate(0px,-5px) rotate(-150deg) scale(.42)}\n'+
  '.tq{transform:translate(0px,2px) rotate(calc(var(--a)*0)) scale(var(--sx),.82)}\n'+
  '.gt .oc .hw{transform:translate(0px,0px) scale(1);transition:transform 1.3s cubic-bezier(.3,1.4,.5,1) var(--w,0ms)}\n'+
  '.gt .oc .pt{transform:rotate(var(--a)) scale(1,1);transition:transform 1.05s cubic-bezier(.4,.1,.35,1.12) calc(var(--w,0ms) + 160ms)}\n'+
  '.gt .oc .sf{transform:scale(1.35,.12);opacity:0;transition:transform .5s ease-in var(--w,0ms),opacity .14s calc(var(--w,0ms) + 340ms)}\n'+
  '.gt .oc .bc{transform:scale(1.3,.82);opacity:0;transition:transform .4s ease-in calc(var(--w,0ms) + 60ms),opacity .16s calc(var(--w,0ms) + 230ms)}\n'+
  '.gt .oc .sb{transform:rotate(var(--a)) scale(1);transition:transform .7s ease-out calc(var(--w,0ms) + 620ms)}\n'+
- '.gt .oc .ct{transform:translate(0px,0px) scale(1);transition:transform .6s cubic-bezier(.3,1.6,.5,1) calc(var(--w,0ms) + 640ms)}\n'+
- '.gt .oc .cr{transform:translate(0px,0px) rotate(0deg) scale(1);transition:transform 1.150s cubic-bezier(.35,0,.3,1.1) calc(var(--w,0ms) + 140ms)}\n'+
+ '.gt .oc .bct{transform:translate(0px,0px) scale(1);transition:transform .6s cubic-bezier(.3,1.6,.5,1) calc(var(--w,0ms) + 640ms)}\n'+
+ '.gt .oc .bcr{transform:translate(0px,0px) rotate(0deg) scale(1);transition:transform 1.150s cubic-bezier(.35,0,.3,1.1) calc(var(--w,0ms) + 140ms)}\n'+
  '.gt .oc .tq{transform:translate(0px,0px) rotate(var(--a)) scale(1,1);transition:transform 1.050s cubic-bezier(.35,.1,.35,1.150) calc(var(--w,0ms) + 100ms)}\n'+
  '.nt svg{width:17px;height:22px}\n'+
  '.lv svg{width:30px;height:30px}\n'+
  '@media (min-width:760px){.flb:hover .fw{transform:rotate(3deg)}}\n'+
- '.wn .fls{pointer-events:auto}\n'+
- '.wn .ovl{position:absolute;inset:0;pointer-events:none}\n'+
+ '.qsh .fls{pointer-events:auto}\n'+
+ '.qsh .ovl{position:absolute;inset:0;pointer-events:none}\n'+
  '.mst{transition:opacity 1.600s}\n'+
  '.s2 .mst{opacity:0}\n'+
  '.dl{transform-origin:0 0;transition:transform 1.300s cubic-bezier(.5,0,.8,.5) var(--d),opacity .3s linear calc(var(--d) + 1s)}\n'+
  '.s2 .dl{transform:translate(var(--x),var(--y)) rotate(620deg);opacity:0}\n'+
- '.wn .flb .fw{transform:scale(.72);transition:transform .8s cubic-bezier(.3,1.400,.5,1) var(--w,0ms)}\n'+
- '.wn .oc .fw{transform:none}\n'+
+ '.qsh .flb .fw{transform:scale(.72);transition:transform .8s cubic-bezier(.3,1.400,.5,1) var(--w,0ms)}\n'+
+ '.qsh .oc .fw{transform:none}\n'+
  '.kyw{transform:translate(0px,34px) rotate(-64deg);transition:transform 1.100s cubic-bezier(.3,1.300,.5,1)}\n'+
  '.s3 .kyw{transform:translate(0px,-58px) rotate(0deg)}\n'+
  '.shn{opacity:0;transition:opacity .3s .8s}\n'+
@@ -244,9 +245,9 @@ function soil(){var r=rng(61),o='<path d="M-5 372C40 352 90 350 150 356S290 362 
 function dry(){var r=rng(97),o='',i,C=['#C98A4B','#B26A3A','#D9A45C','#9E5B3C'];
  for(i=0;i<38;i++){var x=n1(8+r()*344),y=n1(368+r()*60);o+='<g transform="translate('+x+' '+y+')"><g class="dl" style="--d:'+Math.round((1-x/360)*420+r()*160)+'ms;--x:'+Math.round(260+r()*160)+'px;--y:'+Math.round(-60-r()*150)+'px"><path d="M-15 3C-9 -8 5 -11 15 -4C12 7 -3 11 -15 3Z" transform="rotate('+Math.round(r()*300)+')" stroke-width="2.200" fill="'+C[i%4]+'"/></g></g>'}
  return o}
-function winter(X){var F='',i,n=X.N,k=1.32,w=44*k,o=gate();o=o.replace('</svg>',soil()+(X.i===6?'<g transform="translate(180 398)"><g class="kyw"><path d="M-3.500 -4V46H3.500V-4ZM3 28H15V34H10V39H15V45H3Z" fill="#C98F48" stroke-width="2.600"/><path fill-rule="evenodd" d="M0 -4C-11 -4 -17 -11 -16 -20S-7 -34 0 -34S15 -29 16 -20S11 -4 0 -4ZM0 -11C6 -11 9 -15 8.500 -20S5 -27 0 -27S-8 -25 -8.500 -20S-6 -11 0 -11Z" fill="#C98F48" stroke-width="2.600"/><g class="shn"><path d="M26 -34L33 -42M30 -20H41M-26 -34L-33 -42M-30 -20H-41M0 -44V-55" fill="none" stroke-width="3.400"/></g></g></g><path d="M130 446C134 424 150 414 180 414S226 424 230 446Z" style="fill:var(--so2)"/><path d="M146 428q5 -5 11 0M196 432q5 -5 11 0" fill="none" stroke-width="2"/>':'')+'</svg>');
+function winter(X){var F='',i,n=X.N,k=1.32,w=44*k,o=gate();o=o.slice(0,o.indexOf('<g class="key"'))+'</svg>';o=o.replace('</svg>',soil()+(X.i===6?'<g transform="translate(180 398)"><g class="kyw"><path d="M-3.500 -4V46H3.500V-4ZM3 28H15V34H10V39H15V45H3Z" fill="#C98F48" stroke-width="2.600"/><path fill-rule="evenodd" d="M0 -4C-11 -4 -17 -11 -16 -20S-7 -34 0 -34S15 -29 16 -20S11 -4 0 -4ZM0 -11C6 -11 9 -15 8.500 -20S5 -27 0 -27S-8 -25 -8.500 -20S-6 -11 0 -11Z" fill="#C98F48" stroke-width="2.600"/><g class="shn"><path d="M26 -34L33 -42M30 -20H41M-26 -34L-33 -42M-30 -20H-41M0 -44V-55" fill="none" stroke-width="3.400"/></g></g></g><path d="M130 446C134 424 150 414 180 414S226 424 230 446Z" style="fill:var(--so2)"/><path d="M146 428q5 -5 11 0M196 432q5 -5 11 0" fill="none" stroke-width="2"/>':'')+'</svg>');
  for(i=0;i<n;i++){var c=X.i===6?(i<n/2?20+i*32:360-20-(n-1-i)*32):26+i*(308/Math.max(1,n-1)),y=X.i===6?352+(i%2)*22:350+(i%3)*17;F+=bud(X,i,c,y,k,w,drop(i),'Boychechak')}
- return '<div class="wn"><div>'+o+'</div><div class="fls">'+F+'</div><svg class="ovl" viewBox="0 0 360 440" stroke="#2B1B3D" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">'+dry()+'<rect class="mst" width="360" height="440" stroke="none" fill="#E9EDF0" opacity="'+(.42-X.i*.06).toFixed(2)+'"/></svg></div>'}
+ return '<div class="qsh"><div>'+o+'</div><div class="fls">'+F+'</div><svg class="ovl" viewBox="0 0 360 440" stroke="#2B1B3D" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">'+dry()+'<rect class="mst" width="360" height="440" stroke="none" fill="#E9EDF0" opacity="'+(.42-X.i*.06).toFixed(2)+'"/></svg></div>'}
 function bud(X,i,x,y,k,w,h,nm){return '<button class="flb" data-f="'+i+'" style="left:'+n1((x-w/2)/3.6)+'%;top:'+n1(y/4.4)+'%;width:'+n1(w/3.6)+'%" aria-label="'+nm+'">'+h+'</button>'}
 /* bog': shu bobning so'zlari oldinda, avvalgi boblarniki orqada ochilib turadi */
 function inside(X){var sp=spots(28),n=X.N,i,F='',mine=X.C.w.length+(X.C.x||[]).length,E=Math.max(0,Math.min(sp.length-n,X.all-mine,X.i===7?0:Math.round(3+(X.i-7)*1.6)));

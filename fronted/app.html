@@ -2816,6 +2816,8 @@ try{
     p=new Promise((res,rej)=>{ const s=document.createElement('script'); s.src='sat.v10.js'; s.async=true; s.onload=()=>res(); s.onerror=()=>{ p=null; rej(); }; document.head.appendChild(s); }); return p; }
   window.__wdOpenSAT=async function(o){ try{ await load(); window.WDSAT.open(o||{}); }catch(e){ try{ showToast("SAT bo'limi yuklanmadi. Internetni tekshiring.",IC.info); }catch(_){} } };
   window.addEventListener('load',()=>{ if(location.hash==='#sat') setTimeout(()=>window.__wdOpenSAT(),1200); });
+  /* Kutubxona saytidan Pro sahifasiga to'g'ridan-to'g'ri kirish */
+  window.addEventListener('load',()=>{ if(location.hash==='#pro') setTimeout(()=>{ try{ window.__wdOpenPro&&window.__wdOpenPro(); }catch(e){} },1200); });
 })();
 /* v108: Adabiyot (kitob javoni) — alohida fayl, faqat ochilganda yuklanadi */
 (function(){
