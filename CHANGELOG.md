@@ -4,6 +4,11 @@
 
 December entries group changes by date. The earlier version numbers below are preserved from the original release log.
 
+## 2026-12-29 · Standalone library, preview only
+
+- The library is being built as its own app on the same accounts, progress and Pro as WordDrop. It is on a preview branch and is not live.
+- Each of the 45 books has its own door, its own place behind it and its own objects that open as you learn words. The scenes hold places and things, not people, and all books share one structure.
+
 ## 2026-12-29 · Lesson 8: past continuous
 
 - Nino took one photo of the town at five o'clock, and now everyone stands in front of it and finds themselves. The four-minute video zooms into each person to teach was and were with -ing, at five, when, while, wasn't, was he, what were you doing, wrote and was writing, knew and wanted, and was going to.

@@ -1144,6 +1144,12 @@ Egasining talablari: hammasi 100% LaTeX bo'lsin, joy keng va tartibli bo'lsin, i
 - Holat `window.__wdDars` (saveState → `dars`): `p` video joyi, `s` ko'rildi, `e` mashq foizlari, `r` qoida takrori (quti va muddat, 1/3/7/16/35 kun).
 - Olashaqshaq: `bird()` art v11 ichida, tik turgani qatlam-qatlam keshlanadi (`spr`), uchishi `o.fly` bilan (qanot uch o'lchamda hisoblanadi). Egasi sun'iy qanot, oyoq va teskari mushtni rad etgan: `tools/dars/kit.js` dagi `fist`, `palm`, `cart`, `snail` tasdiqlangan namuna.
 - Sinov: `python3 scripts/qa/dars.py ph|sm|pc`. Bot bannerlaridagi (`tosh1/ban`) olashaqshaq hali eski.
+## 2026-12-29 — Alohida kutubxona ilovasi: asosi va 45 kitobning o'z joyi (kutubxona/, tarmoq `kutubxona`, main'da emas) (egasi: «full tizimni boshlang, endi haqiqiy, SAT kabi», keyin: «har xil jonsiz odamlardan to'ldirib tashlamang… sifatli dizaynda qilingan, lekin tuzilma o'xshash bo'lishi kerak»)
+- `kutubxona/`: SAT kabi alohida ilova, paketsiz (`node build.mjs`). Baza, hisob, Pro va progress WordDrop bilan bitta. Kitoblar `wd_lit_works` dan o'zi keladi, yashirilganlari ko'rinmaydi.
+- Birinchi 45 mavzu rad etildi: sahnalar odamlar bilan to'lgan va sifati past edi. Hammasi noldan qayta chizildi. **Qoida: kitob sahnalarida odam bo'lmaydi.** Tuzilish bitta (`49f-joy.js`): eshik, ortida kitobning joyi, so'zlar o'sha joydagi buyumlarni bittalab ochadi. Ro'yxati: `kutubxona/MAVZULAR.md`.
+- Tekshirildi: 45 kitobning eshigi, ichi, bob boshi va matn ichidagi rasmlari haqiqiy brauzerda ko'rildi; `test/sinov.cjs` hammasida o'tdi. Tekshirilmadi: haqiqiy telefon, hisobga kirish.
+- Kutilyapti: nomi va manzili (taklif: «Kutubxona», kutubxona.worddrop.uz), jonli chiqarishga ruxsat. WordDrop ichidagi kutubxona o'zgarmadi. `main` ga qo'shishdan oldin `fronted/kutubxona-namuna/` o'chiriladi.
+
 ## 2026-12-29 — 8-dars: Past Continuous (dars.v8.js, dars/8*, tools/dars/d08.*, osh2.js, l08.py, k08.py) (egasi: «Ha let's go»)
 - Hikoya: Nino kecha soat beshda shaharni bir marta suratga olgan. Hamma zalda o'sha surat oldida turib o'zini topadi. Yashirin ma'no aytilmaydi: tosh itarayotgan odam «hech kim menga qaramayotgan edi, men faqat ishlayotgan edim» deydi, suratda esa hamma unga qarab turibdi va u jilmayayapti. Tushuntirish qo'shilmasin.
 - `d08.js`: `shahar()` 900 × 474 qotgan surat, `surat(z,x,y)` uni yaqinlashtiradi, `zal()` ko'rgazma zali. 7-darsdan umumiy qismlar `osh2.js` ga ko'chdi, `render.py` uni d07 dan boshlab yuklaydi.
