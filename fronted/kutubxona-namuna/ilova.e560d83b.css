@@ -140,6 +140,19 @@ body.rding>.top,body.rding>.nav{display:none}
 /* to'rt oyoqli yo'ldosh qadami */
 .wk .yt1{animation:ytA .46s ease-in-out infinite alternate}.wk .yt2{animation:ytA .46s ease-in-out infinite alternate-reverse}
 @keyframes ytA{from{transform:rotate(-17deg)}to{transform:rotate(17deg)}}
+/* Sahna harakatlari: boshlanishi yashirin yoki chetda, .s1 qo'yilganda joyiga keladi. --k kechikish */
+.zpu{opacity:0;transform:translateY(12px)}.s1 .zpu{opacity:1;transform:none;transition:opacity .25s var(--k,.4s),transform .5s var(--k,.4s) cubic-bezier(.3,1.5,.5,1)}
+.zko{opacity:0}.s1 .zko{opacity:1;transition:opacity .5s var(--k,.2s)}
+.zyo{opacity:1}.s1 .zyo{opacity:0;transition:opacity .5s var(--k,0s)}
+.zch{transform:translateX(-400px)}.s1 .zch{transform:none;transition:transform 1.5s var(--k,0s) cubic-bezier(.2,.7,.3,1)}
+.zon{transform:translateX(400px)}.s1 .zon{transform:none;transition:transform 1.5s var(--k,0s) cubic-bezier(.2,.7,.3,1)}
+.zoc{transition:transform 1.5s var(--k,0s) cubic-bezier(.6,0,.8,.4)}.s1 .zoc{transform:translateX(-420px)}
+.zoo{transition:transform 1.5s var(--k,0s) cubic-bezier(.6,0,.8,.4)}.s1 .zoo{transform:translateX(420px)}
+.zte{transform:translateY(-440px)}.s1 .zte{transform:none;transition:transform .9s var(--k,0s) cubic-bezier(.4,.1,.4,1.2)}
+.zpa{transform:translateY(440px)}.s1 .zpa{transform:none;transition:transform 1.1s var(--k,0s) cubic-bezier(.2,.8,.3,1)}
+.zka{transform:scale(.01);opacity:0}.s1 .zka{transform:none;opacity:1;transition:transform .6s var(--k,.1s) cubic-bezier(.3,1.6,.5,1),opacity .1s var(--k,.1s)}
+.zos{transform:scaleY(.02);opacity:0}.s1 .zos{transform:none;opacity:1;transition:transform .8s var(--k,0s) cubic-bezier(.3,1.3,.5,1),opacity .1s var(--k,0s)}
+.zes{transition:transform .9s var(--k,0s) cubic-bezier(.5,0,.3,1)}.s1 .zes{transform:scaleX(.14)}
 
 :root{--h1:#A9D98F;--h2:#7CC36A;--h3:#F3D9A0;--fb:#FFC24A;--wn:#A8623A;--wn2:#6E3B24;--lt:#3F8A5C;--sf:#4479D2;--go:#7A3E5C;--go2:#3A1D38;--pn:#EBBF7E;--pn2:#C08A4C;--st:#A9BFCD;--st2:#7C97A9;--st3:#3E5A6B;--cu:#D9824A;--mb:#F7EEDD;--mb2:#D5C4A6;--pr:#B4473A;--wall:#BDE4D4;--wall2:#9FD3BF;--ganch:#FFFFFF;--niche:#5E9F8E;--nicheS:#4A8676;--text:#2B1B3D;--muted:#4F4160;--ink:#2B1B3D;--paper:#FFFFFF;--wood:#F0A848;--wood2:#D98527;--red:#E23B4E;--violet:#6F45C9;--fur:#8E7BD6;--fur2:#6F5DB4;--w2:#D8CFE6;--sky:#AEE3FA;--leaf:#4FAE5B;--clay:#E9B984;--blue:#2F5FD0;--floor:#E58A5B;--floor2:#CF7144;--rug:#C62F55;--line:#2B1B3D;--on:#fff;--cab:#B8622C;--cabt:#D07A3B;--slot:#F4D199;--slotS:#D79F5E;--front:#D98A45;--brass:#FFCF5A;--brass2:#E0A02E;--card:#FFF5DC;--f1:#E4573F;--f2:#3F9C93;--f3:#F07F96;--f4:#7F63C4;--f5:#4479D2;--f6:#6BA94A;--rule:#E9E0EE;--onf:#2B1B3D}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]){--h1:#4E7F5A;--h2:#3A6B47;--h3:#A97F52;--fb:#C98A2C;--wn:#7A4327;--wn2:#4A2717;--lt:#275A3D;--sf:#34589E;--go:#5A2C47;--go2:#2A1430;--pn:#B98A52;--pn2:#7F5630;--st:#6B8496;--st2:#4C6374;--st3:#263B49;--cu:#A55C32;--mb:#CDBFA8;--mb2:#A08F76;--pr:#7E2F2C;--wall:#24504C;--wall2:#1C423F;--ganch:#3C6E68;--niche:#17322F;--nicheS:#0F2523;--text:#FBF4E8;--muted:#CFE0D8;--ink:#140B1F;--paper:#34284A;--wood:#C98230;--wood2:#A5651E;--violet:#8D63EA;--sky:#F29E6B;--leaf:#357D47;--clay:#A97249;--floor:#8C4A35;--floor2:#743A29;--rug:#96274A;--line:#140B1F;--cab:#7C4226;--cabt:#965434;--slot:#B48457;--slotS:#8A5C38;--front:#9A5A32;--brass:#D9A440;--brass2:#AD7A22;--card:#EBD9B4;--f1:#A83C2B;--f2:#2C7570;--f3:#B9536B;--f4:#5D459B;--f5:#305BA6;--f6:#4B7B34;--rule:#4B3C66;--onf:#FFF4E6}}

@@ -140,3 +140,16 @@ body.rding>.top,body.rding>.nav{display:none}
 /* to'rt oyoqli yo'ldosh qadami */
 .wk .yt1{animation:ytA .46s ease-in-out infinite alternate}.wk .yt2{animation:ytA .46s ease-in-out infinite alternate-reverse}
 @keyframes ytA{from{transform:rotate(-17deg)}to{transform:rotate(17deg)}}
+/* Sahna harakatlari: boshlanishi yashirin yoki chetda, .s1 qo'yilganda joyiga keladi. --k kechikish */
+.zpu{opacity:0;transform:translateY(12px)}.s1 .zpu{opacity:1;transform:none;transition:opacity .25s var(--k,.4s),transform .5s var(--k,.4s) cubic-bezier(.3,1.5,.5,1)}
+.zko{opacity:0}.s1 .zko{opacity:1;transition:opacity .5s var(--k,.2s)}
+.zyo{opacity:1}.s1 .zyo{opacity:0;transition:opacity .5s var(--k,0s)}
+.zch{transform:translateX(-400px)}.s1 .zch{transform:none;transition:transform 1.5s var(--k,0s) cubic-bezier(.2,.7,.3,1)}
+.zon{transform:translateX(400px)}.s1 .zon{transform:none;transition:transform 1.5s var(--k,0s) cubic-bezier(.2,.7,.3,1)}
+.zoc{transition:transform 1.5s var(--k,0s) cubic-bezier(.6,0,.8,.4)}.s1 .zoc{transform:translateX(-420px)}
+.zoo{transition:transform 1.5s var(--k,0s) cubic-bezier(.6,0,.8,.4)}.s1 .zoo{transform:translateX(420px)}
+.zte{transform:translateY(-440px)}.s1 .zte{transform:none;transition:transform .9s var(--k,0s) cubic-bezier(.4,.1,.4,1.2)}
+.zpa{transform:translateY(440px)}.s1 .zpa{transform:none;transition:transform 1.1s var(--k,0s) cubic-bezier(.2,.8,.3,1)}
+.zka{transform:scale(.01);opacity:0}.s1 .zka{transform:none;opacity:1;transition:transform .6s var(--k,.1s) cubic-bezier(.3,1.6,.5,1),opacity .1s var(--k,.1s)}
+.zos{transform:scaleY(.02);opacity:0}.s1 .zos{transform:none;opacity:1;transition:transform .8s var(--k,0s) cubic-bezier(.3,1.3,.5,1),opacity .1s var(--k,0s)}
+.zes{transition:transform .9s var(--k,0s) cubic-bezier(.5,0,.3,1)}.s1 .zes{transform:scaleX(.14)}
