@@ -1150,6 +1150,12 @@ Egasining talablari: hammasi 100% LaTeX bo'lsin, joy keng va tartibli bo'lsin, i
 - Tekshirildi: 45 kitobning eshigi, ichi, bob boshi va matn ichidagi rasmlari haqiqiy brauzerda ko'rildi; `test/sinov.cjs` hammasida o'tdi. Tekshirilmadi: haqiqiy telefon, hisobga kirish.
 - Kutilyapti: nomi va manzili (taklif: «Kutubxona», kutubxona.worddrop.uz), jonli chiqarishga ruxsat. WordDrop ichidagi kutubxona o'zgarmadi. `main` ga qo'shishdan oldin `fronted/kutubxona-namuna/` o'chiriladi.
 
+## 2026-12-29 — Kutubxona: G'urur va xurofot mushuk bilan, xona qayta chizildi (tarmoq `kutubxona`, main'da emas) (egasi: «bittalab, faqat men topgan kamchiliklarni tuzatamiz»)
+- **Qoida: kamchiliklar bittalab, faqat egasi ko'rsatgani tuzatiladi.** Ko'pini birdan chiqarish aniqlikni tushirgan. Nomi va manzili keyinga qoldi.
+- It o'rnida kutubxonaning o'z mushugi (`48-hamroh.js`): silindr, bo'yinbog' va frakda. O'qish siljisa yuradi, 5 soniya to'xtasa o'tirib qaraydi, siljisa turib davom etadi, orqaga siljisa orqaga buriladi. Boshqa kitoblarning mushugi egasiga shu yoqqandan keyin kiyintiriladi.
+- Egasi belgilagan buyumlar noldan chizildi: tepadagi tasma, qandil, kamin va olov, kartina, yelpig'ichlar, butun xona. Tunda qandil, sham va olov yonib turadi (`nurlar`).
+- Tekshirildi: haqiqiy brauzerda telefon va kompyuter kengligida, kunduz va tunda; 45 kitobning sinovi. Tekshirilmadi: haqiqiy telefon.
+
 ## 2026-12-29 — 8-dars: Past Continuous (dars.v8.js, dars/8*, tools/dars/d08.*, osh2.js, l08.py, k08.py) (egasi: «Ha let's go»)
 - Hikoya: Nino kecha soat beshda shaharni bir marta suratga olgan. Hamma zalda o'sha surat oldida turib o'zini topadi. Yashirin ma'no aytilmaydi: tosh itarayotgan odam «hech kim menga qaramayotgan edi, men faqat ishlayotgan edim» deydi, suratda esa hamma unga qarab turibdi va u jilmayayapti. Tushuntirish qo'shilmasin.
 - `d08.js`: `shahar()` 900 × 474 qotgan surat, `surat(z,x,y)` uni yaqinlashtiradi, `zal()` ko'rgazma zali. 7-darsdan umumiy qismlar `osh2.js` ga ko'chdi, `render.py` uni d07 dan boshlab yuklaydi.
