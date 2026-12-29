@@ -1157,6 +1157,11 @@ Egasining talablari: hammasi 100% LaTeX bo'lsin, joy keng va tartibli bo'lsin, i
 - Egasi belgilagan buyumlar noldan chizildi: tepadagi tasma, qandil, kamin va olov, kartina, yelpig'ichlar, butun xona. Tunda qandil, sham va olov yonib turadi (`nurlar`).
 - Tekshirildi: haqiqiy brauzerda telefon va kompyuter kengligida, kunduz va tunda; 45 kitobning sinovi. Tekshirilmadi: haqiqiy telefon.
 
+## 2026-12-29 — Kutubxona: Sizif afsonasi noldan chizildi, mushuk tosh itaradi (tarmoq `kutubxona`, main'da emas) (egasi: «Sizif Afsonasini ham shu kabi, sifatli, aniq va o‘ziga xos qiling»)
+- `src/mavzu/camus-myth-of-sisyphus.js`: marmar ayvon, qoyali tog' va so'qmoq (tosh bobma-bob ko'tariladi), olti ustunli ibodatxona, to'rt xil sopol idish, bosh harf ochiq turadi va naqshli marmar poydevorda.
+- `48-hamroh.js`: `yol.tosh` bilan mushuk oldida dumalaydigan tosh. To'xtaganda mushuk unga suyanib o'tiradi. Boshqa kitoblarda o'zgarish yo'q, 45 kitob sinovi o'tdi.
+- Brauzerda ko'rildi: 500 va 1280 px, kunduz va tun, 1, 9 va 17-boblar to'liq ochilgan holda. Haqiqiy telefonda sinalmadi.
+
 ## 2026-12-29 — 8-dars: Past Continuous (dars.v8.js, dars/8*, tools/dars/d08.*, osh2.js, l08.py, k08.py) (egasi: «Ha let's go»)
 - Hikoya: Nino kecha soat beshda shaharni bir marta suratga olgan. Hamma zalda o'sha surat oldida turib o'zini topadi. Yashirin ma'no aytilmaydi: tosh itarayotgan odam «hech kim menga qaramayotgan edi, men faqat ishlayotgan edim» deydi, suratda esa hamma unga qarab turibdi va u jilmayayapti. Tushuntirish qo'shilmasin.
 - `d08.js`: `shahar()` 900 × 474 qotgan surat, `surat(z,x,y)` uni yaqinlashtiradi, `zal()` ko'rgazma zali. 7-darsdan umumiy qismlar `osh2.js` ga ko'chdi, `render.py` uni d07 dan boshlab yuklaydi.

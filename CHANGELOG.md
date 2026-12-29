@@ -10,6 +10,7 @@ December entries group changes by date. The earlier version numbers below are pr
 - Each of the 45 books has its own door, its own place behind it and its own objects that open as you learn words. The scenes hold places and things, not people, and all books share one structure.
 - In Pride and Prejudice the library's own cat now walks with you, dressed for the period. It sits and watches when you stop scrolling for five seconds and gets up when you go on. The room, chandelier, fireplace, painting and fans were redrawn.
 - Frankenstein was redrawn as a Gothic laboratory: a stone tower door, a traceried window on the stormy Alps and a copper lightning coil. Words are now glass vessels that light up with a spark, and the cat wears brass goggles and a leather apron.
+- The Myth of Sisyphus was redrawn as a marble porch looking out on the mountain and the sea. The cat, in Greek dress, pushes the boulder along the top of the page and leans on it when you stop. The large stone in the scene climbs a little higher with every chapter, and words are painted Greek vases.
 
 ## 2026-12-29 · Lesson 8: past continuous
 

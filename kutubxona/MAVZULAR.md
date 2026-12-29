@@ -20,7 +20,7 @@ Har kitobning o'z joyi, o'qigan sari o'zgaradigan o'z narsasi va o'z yakuni bor.
 
 ## Sizif afsonasi
 
-`camus-myth-of-sisyphus`: yunon ibodatxonasining bronza eshigi. Ortida tog', so'qmoq va o'sha katta tosh: bob sayin yuqoriroqda turadi, oxirida cho'qqiga chiqadi. So'zlar loy ko'zalar: ochilganda qora-qizil naqshi paydo bo'lib, og'zidan zaytun shoxi chiqadi.
+`camus-myth-of-sisyphus`: yunon ibodatxonasining bronza eshigi. Ortida marmar ayvon, undan qoyali tog', ilonizi so'qmoq va dengiz ko'rinadi. Katta tosh bob sayin yuqoriroqda turadi, oxirgi bobda cho'qqida. So'zlar to'rt xil sopol idish: ochilganda qora yoki qizil surati chiqadi. Mushuk yunoncha kiyinib, toshni o'zi itaradi.
 
 ## Qulash
 
