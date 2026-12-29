@@ -160,7 +160,7 @@ Har kitobning o'z joyi, o'qigan sari o'zgaradigan o'z narsasi va o'z yakuni bor.
 
 ## Zardusht shunday dedi
 
-`nietzsche-thus-spoke-zarathustra`: tog' g'orining eshigi. Ortida cho'qqilar, ikki minora orasidagi arqon va bob sayin ko'tariladigan quyosh. So'zlar asal ko'zachalari: matosi ochilib, asali nur sochadi.
+`nietzsche-thus-spoke-zarathustra`: tog' g'orining eman eshigi. Ortida qorli cho'qqilar, ikki g'ishtin minora orasidagi arqon va bob sayin ko'tariladigan quyosh. So'zlar to'rt xil asal idishi: matosi ochilib, asali nur sochadi. Matnda burgut va ilon. Mushuk sayyoh kiyimida.
 
 ## Yaxshilik va yomonlikdan narida
 
