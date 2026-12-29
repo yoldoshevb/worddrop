@@ -1,0 +1,34 @@
+/* Kutubxona yig'uvchisi. Paketsiz ishlaydi: node build.mjs [--out papka] [--namuna]
+   --namuna: qidiruv tizimlari ko'rmaydigan sinov nusxasi. */
+import fs from 'node:fs';import path from 'node:path';import crypto from 'node:crypto';import {fileURLToPath} from 'node:url';
+const root=path.dirname(fileURLToPath(import.meta.url)),a=process.argv,out=path.resolve(a.includes('--out')?a[a.indexOf('--out')+1]:path.join(root,'dist')),demo=a.includes('--namuna');
+const NOM=process.env.NOM||'Kutubxona';
+const rd=f=>fs.readFileSync(path.join(root,f),'utf8'),h8=s=>crypto.createHash('sha256').update(s).digest('hex').slice(0,8);
+const ls=(d,e)=>fs.readdirSync(path.join(root,d)).filter(f=>f.endsWith(e)).sort();
+if(fs.existsSync(out)){if(out===root||!fs.existsSync(path.join(out,'.kutubxona')))throw new Error('Bu papka yig\'uvchiniki emas: '+out);fs.rmSync(out,{recursive:true})}
+fs.mkdirSync(path.join(out,'m'),{recursive:true});fs.writeFileSync(path.join(out,'.kutubxona'),'');
+fs.cpSync(path.join(root,'public'),out,{recursive:true});
+import {takror} from './tools/takror.mjs';{const t=takror(path.join(import.meta.dirname,'src/js'));if(t.length){console.error('Bir nom ikki joyda:\n'+t.join('\n'));process.exit(1)}}
+/* mavzular alohida fayl: faqat o'sha kitob ochilganda yuklanadi */
+const MV={};for(const f of ls('src/mavzu','.js')){const s=rd('src/mavzu/'+f),id=f.slice(0,-3),n=id+'.'+h8(s)+'.js';fs.writeFileSync(path.join(out,'m',n),s);MV[id]='m/'+n}
+let js=ls('src/js','.js').map(f=>rd('src/js/'+f)).join('\n');
+js=js.replace('/*KATALOG*/[]',()=>rd('src/katalog.json').trim().replace(/\n/g,'')).replace('/*MAVZU*/{}',()=>JSON.stringify(MV)).replace(/\/\*NOM\*\//g,()=>NOM.replace(/'/g,"\\'"));
+js='(function(){\n'+js+'\n})();\n';
+const css=ls('src/css','.css').map(f=>rd('src/css/'+f)).join('\n');
+const J='ilova.'+h8(js)+'.js',C='ilova.'+h8(css)+'.css';fs.writeFileSync(path.join(out,J),js);fs.writeFileSync(path.join(out,C),css);
+const esc=s=>s.replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
+fs.writeFileSync(path.join(out,'index.html'),rd('src/index.html').replace('"ilova.js"','"'+J+'"').replace('"ilova.css"','"'+C+'"').replace(/\/\*NOM\*\//g,()=>esc(NOM)).replace('<!--ROBOTS-->',demo?'<meta name="robots" content="noindex,nofollow">':'<link rel="canonical" href="./">'));
+if(!demo){fs.writeFileSync(path.join(out,'_headers'),`/ilova.*
+  Cache-Control: public, max-age=31536000, immutable
+/m/*
+  Cache-Control: public, max-age=31536000, immutable
+/c/*
+  Cache-Control: public, max-age=604800
+/v/*
+  Cache-Control: public, max-age=604800
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Content-Security-Policy: frame-ancestors 'self' https://web.telegram.org https://*.telegram.org
+`);fs.writeFileSync(path.join(out,'robots.txt'),'User-agent: *\nAllow: /\n')}
+console.log(path.relative(process.cwd(),out)||'.',J,Math.round(js.length/1024)+' KB',C,Math.round(css.length/1024)+' KB',Object.keys(MV).length+' mavzu');

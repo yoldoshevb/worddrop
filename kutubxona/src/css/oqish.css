@@ -1,0 +1,129 @@
+/* ===== O'qish sahifasi: hamma kitobga umumiy qismi. Kitobning o'z ranglari va manzarasi mavzusida (src/mavzu) ===== */
+body[data-pp]{--pg:#FFFBF2;--ik:#2B1B3D;--mu:#5C4C6E;--card:#FFFFFF;--soft:#F3EADB;--line:#2B1B3D;--ink:#2B1B3D;--ganch:#FFFFFF;--violet:#6F45C9;--ok:#D9F0CF;--ac:#6F45C9;--vu:#D9577F;--vo:#A583EE;background:var(--pg);color:var(--ik);--text:var(--ik)}
+body[data-pp=pushti]{--pg:#FFECF1;--soft:#FBD9E3;--mu:#6B4660}
+body[data-pp=kok]{--pg:#E8F1FB;--soft:#D3E3F5;--mu:#45526F}
+body[data-pp=tun]{--pg:#1E1830;--ik:#EAE2F3;--mu:#B6A9CC;--card:#34284A;--soft:#2C2342;--line:#0F0918;--ganch:#34284A;--violet:#8D63EA;--ok:#2F5A45}
+body.rding{padding-bottom:0}
+body.rding>.top,body.rding>.nav{display:none}
+.thm svg{position:absolute;width:0;height:0}
+.rt{position:sticky;top:0;z-index:4;height:112px;pointer-events:none;-webkit-user-select:none;user-select:none}
+.wl{position:absolute;inset:0}
+.wl::before{transition:opacity .3s;content:"";position:absolute;left:0;right:0;top:108px;height:40px;background:linear-gradient(var(--pg) 50%,transparent)}
+.wl.dn::before{opacity:0}
+.wl svg{position:absolute;left:0;top:0;overflow:visible;display:block}
+.rd .pop{transform:scale(0);transform-box:fill-box;transform-origin:center;transition:transform .28s ease-in}
+.rd .sg.on .pop,.rd .pop.on{transform:none;transition:transform .5s cubic-bezier(.3,1.7,.5,1) var(--d,0ms)}
+.bd{position:absolute;left:0;top:0;width:50px;height:50px;padding:0;border:0;background:none;pointer-events:auto}
+.bd::before{content:"";position:absolute;inset:-4px -3px 0}
+.fc{display:block}
+.rb{position:absolute;top:7px;width:44px;height:44px;border:2.500px solid #2B1B3D;border-radius:50%;background:var(--card);color:var(--ik);display:grid;place-items:center;padding:0;pointer-events:auto}
+.rb.l{left:8px}.rb.r{right:8px}
+.rb svg{width:22px;height:22px}
+.rb span{font:800 18px/1 Grandstander,sans-serif;padding-top:3px}
+.ln{display:none}
+.noart .rt{height:56px;background:var(--pg);border-bottom:2.500px solid var(--line)}
+.noart .wl,.noart .bd{display:none}
+.noart .ln{display:block;position:absolute;left:66px;right:66px;top:25px;height:8px;border-radius:5px;background:var(--soft);overflow:hidden}
+.ln b{display:block;height:100%;border-radius:5px;background:var(--ac);transform:scaleX(0);transform-origin:left}
+.tx{max-width:calc(36em + 44px);margin:0 auto;padding:38px 22px 26px;font:400 var(--fs)/1.64 Literata,Georgia,serif;font-variant-numeric:oldstyle-nums}
+.tx header{font:400 17px/1.45 "Atkinson Hyperlegible Next",system-ui,sans-serif;color:var(--mu);margin-bottom:30px}
+.tx h1{font-size:33px;line-height:1.08;color:var(--ik);margin:3px 0 7px}
+.tx .hn{margin-top:18px}
+.pa{margin:0 0 1em;cursor:pointer;-webkit-tap-highlight-color:transparent;overflow-wrap:break-word;hanging-punctuation:first}
+.dc{float:left;position:relative;width:3.150em;height:4.600em;margin-right:.42em}
+.dc b{display:block;font:800 5.150em/.8 Grandstander,sans-serif;color:var(--ac);padding-top:.07em}
+.dc svg{position:absolute;left:-.25em;bottom:.34em;width:3.600em;height:auto;overflow:visible}
+.vw{cursor:pointer;text-decoration:underline dotted 2.500px var(--vu);text-underline-offset:.24em;text-decoration-skip-ink:none;border-radius:5px;-webkit-tap-highlight-color:transparent}
+.vw.on{text-decoration-style:solid;text-decoration-color:var(--vo)}
+.vw.sel{background:var(--soft);box-shadow:0 0 0 3px var(--soft)}
+.tb{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);border:0;padding:0}
+.tb:focus-visible{position:static;width:auto;height:auto;clip-path:none;min-height:44px;margin:-.6em 0 1em;padding:0 14px;border:2.500px solid var(--line);border-radius:12px;background:var(--card);font:700 16px/1.2 "Atkinson Hyperlegible Next",sans-serif}
+.uz{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .24s ease,opacity .24s ease;font:400 .92em/1.55 "Atkinson Hyperlegible Next",system-ui,sans-serif;color:var(--mu)}
+.uz.yo{grid-template-rows:1fr;opacity:1}
+.uz>div{overflow:hidden;min-height:0}
+.uz p{background:var(--soft);border-radius:12px;padding:12px 15px 13px;margin:-.2em 0 1.300em}
+.vg{margin:6px 0 1.300em}
+.vg svg{display:block;margin:0 auto;height:auto;overflow:visible}
+/* so'z yorlig'i */
+.wc{position:fixed;left:14px;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:6;max-width:440px;margin:0 auto;display:flex;align-items:center;gap:13px;background:var(--card);border:3px solid var(--line);border-radius:18px;padding:11px 18px 11px 12px;animation:up .2s ease-out;cursor:pointer}
+.wc[hidden],.as[hidden]{display:none}
+.wc>svg{width:46px;height:46px;flex:none}
+.wc b{display:block;font:800 23px/1.15 Grandstander,sans-serif}
+.wc span{display:block;line-height:1.3;margin-top:1px}
+@keyframes up{from{transform:translateY(16px);opacity:0}}
+/* sozlama */
+.as{position:fixed;right:8px;left:auto;top:58px;width:min(330px,calc(100vw - 16px));z-index:7;background:var(--card);border:3px solid var(--line);border-radius:18px;padding:14px;animation:dn .16s ease-out}
+@keyframes dn{from{transform:translateY(-8px);opacity:0}}
+.sz,.pp{display:flex;gap:8px}
+.sz button{flex:1;height:50px;border:2.500px solid var(--line);border-radius:12px;background:none;font-family:Literata,Georgia,serif;font-weight:500;padding:0;line-height:1}
+.sz button[aria-pressed=true]{background:var(--violet);color:#fff}
+.pp{margin:15px 0 8px}
+.pp button{flex:1;border:0;background:none;padding:0;font-size:15px;min-height:70px;line-height:1.3}
+.pp i{display:block;width:44px;height:44px;border-radius:50%;border:2.500px solid var(--line);margin:0 auto 5px}
+.pp [aria-pressed=true]{font-weight:700}
+.pp [aria-pressed=true] i{box-shadow:0 0 0 3px var(--card),0 0 0 6px var(--violet)}
+.p-oq{background:#FFFBF2}.p-pushti{background:#FFCBD9}.p-kok{background:#BBD6F2}.p-tun{background:#1E1830}
+.sw8{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:48px;border:0;background:none;padding:0 2px;text-align:left}
+.sw8 i{position:relative;width:52px;height:30px;border:2.500px solid var(--line);border-radius:16px;background:var(--soft);transition:background .16s}
+.sw8 i::after{content:"";position:absolute;left:2px;top:2px;width:21px;height:21px;border-radius:50%;background:#fff;border:2px solid var(--line);box-sizing:border-box;transition:transform .16s}
+.sw8[aria-checked=true] i{background:#5FA657}
+.sw8[aria-checked=true] i::after{transform:translateX(22px)}
+/* bob oxiri */
+.gt{max-width:560px;margin:0 auto;padding-bottom:44px}
+.gs{position:relative;aspect-ratio:360/440;overflow:hidden;border:solid var(--line);border-width:3px 0;background:var(--soft);isolation:isolate}
+.gs svg{display:block;width:100%;height:100%}
+.gk{padding:22px 22px 0;text-align:center}
+.gk .btn{max-width:100%}
+.gc{margin:-4px auto 26px;max-width:27em}
+.qz h2{font-size:23px;outline:0}
+.r3{display:flex;justify-content:center;gap:6px;margin-bottom:10px}
+.r3 svg{width:46px;height:46px}
+.qs{display:grid;gap:9px;margin:16px 0 13px;text-align:left}
+.qs button{min-height:52px;padding:9px 16px;border:2.500px solid var(--line);border-radius:14px;background:var(--card);text-align:left;line-height:1.3;color:inherit}
+.qs .no{text-decoration:line-through;opacity:.55}
+.qs .ok{background:var(--ok);font-weight:700}
+.qs button:disabled{cursor:default}
+.qw{min-height:48px}
+.qw p{margin-bottom:14px}
+.qz .link{margin-top:14px}
+.qz h2+.btn{margin-top:18px}
+.qz h2{overflow-wrap:break-word}
+.nx8{margin:9px 0 0;color:var(--mu)}
+.rc8{text-align:left;margin:30px 0 0}
+.rc8 h3{font-size:19px;margin:18px 0 4px}
+.rc8 p{margin:0}
+.wd8{list-style:none;margin:4px 0 0;padding:0}
+.wd8 button{display:block;width:100%;min-height:46px;padding:8px 0;border:0;border-bottom:2px solid var(--soft);background:none;text-align:left;color:inherit;line-height:1.35;opacity:.72}
+.wd8 .on{opacity:1}
+.wd8 .on b{text-decoration:underline solid 2.500px var(--vo);text-underline-offset:.22em}
+.qs button b,.wd8 b{font-weight:700}
+/* she'r va boshqa mayda qismlar */
+.vl{display:block;padding-left:1.4em;text-indent:-1.4em}
+.vs{hanging-punctuation:none}
+.sp8{flex:none;width:46px;height:46px;margin:-2px -8px -2px auto;border:0;background:none;color:var(--ik);display:grid;place-items:center;padding:0}
+.sp8 svg{width:27px;height:27px}
+.wc>div{min-width:0;flex:1;overflow-wrap:break-word}
+.wc.wt span{color:var(--mu)}
+.fw8{width:20px;height:20px;transform:scaleX(-1)}
+.wt8{font:400 17px/1.5 "Atkinson Hyperlegible Next",system-ui,sans-serif;color:var(--mu);padding-top:86px}
+.wr8{font:400 17px/1.55 "Atkinson Hyperlegible Next",system-ui,sans-serif;max-width:34em}
+.wr8 h2{font-size:25px;margin:0 0 8px}
+.wr8 p{margin:0 0 14px}
+.wr8 .btn{margin:6px 0 4px}
+.wr8 .link{display:block;min-height:46px}
+.pr8 img{display:block;width:118px;height:auto;border:3px solid var(--line);border-radius:3px 7px 7px 3px;margin:0 0 20px;box-shadow:4px 5px 0 var(--soft)}
+.sh8{position:fixed;inset:0;z-index:8;overflow-y:auto;background:rgba(20,10,32,.55);-webkit-overflow-scrolling:touch}
+.sh8[hidden]{display:none}
+.in8{background:var(--pg);max-width:600px;min-height:100%;margin:0 auto;padding:0 18px 40px;box-sizing:border-box}
+.hd8{position:sticky;top:0;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--pg);padding:10px 0;border-bottom:3px solid var(--line);margin-bottom:6px}
+.hd8 h2{font-size:21px;margin:0;line-height:1.15}
+.hd8 .rb{position:static;flex:none}
+/* uchadigan narsalar */
+.fx{position:fixed;z-index:5;pointer-events:none;display:block}
+.fx svg{display:block;overflow:visible}
+.ff{margin:-21px 0 0 -21px}
+.ff b{display:block}
+.ff svg{width:42px;height:42px}
+@media (min-width:760px){.tx{padding-top:52px}.tx h1{font-size:42px}.gs{border-width:3px;border-radius:20px}.wc{bottom:26px}.as{right:14px;top:62px}.rb.l{left:14px}.rb.r{right:14px}}
+@media (max-height:430px){.rt{position:relative}.rb{position:fixed}}
+@media (prefers-reduced-motion:reduce){.rd *{transition:none!important;animation:none!important}}

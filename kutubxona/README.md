@@ -1,0 +1,32 @@
+# Kutubxona
+
+WordDrop bilan bitta hisob, bitta baza va bitta Pro'da ishlaydigan alohida kutubxona ilovasi. Paketsiz: oddiy JS, CSS va o'z yig'uvchisi.
+
+    node build.mjs                 # dist/ ga yig'adi
+    node build.mjs --out X --namuna  # qidiruvga chiqmaydigan sinov nusxasi
+    JSDOM=/yo'l/jsdom node test/sinov.cjs dist [kitob-id]   # HAMMA=1: shu kitobning har bobi
+
+- `src/js/00-tarmoq.js`: baza, hisob (Telegram, email, Google), progress. Progress shakli WordDrop bilan bir xil, qo'shimchasi `k` ichida.
+- `src/js/10..40`: kitoblar ro'yxati, mebel, sahifalar, mushuk. `90-ilova.js`: yo'llar.
+- `src/js/50-oqish.js`: o'qish mexanizmi, hamma kitobga bitta. `51-oddiy.js`: o'z mavzusi hali chizilmagan kitob ko'rinishi.
+- `src/mavzu/<kitob-id>.js`: kitobning o'z mavzusi. Faqat o'sha kitob ochilganda yuklanadi.
+- `src/katalog.json`: `tools/katalog.mjs` yasaydi. Yangi kitob bazadan o'zi qo'shiladi.
+
+Hamma `src/js` fayl bitta funksiya ichida birlashadi, shuning uchun yuqori darajadagi nomlar takrorlanmasligi kerak (yig'uvchi tekshiradi).
+
+## Mavzu yozish
+
+`KX.mavzu('kitob-id', function(X){ return {...} })`. Bitta shablonga rang berish emas: har kitobda o'z joyi, o'qigan sari o'zgaradigan o'z narsasi va o'z yakuni bo'ladi.
+
+X: `i` bob, `n` boblar, `N` so'zlar, `C` bob holati (`w` o'rganilgan so'zlar, `d` tugagan, `q` savollar), `all` kitob bo'yicha so'zlar, `p` progress, `b` kitob, `ch` bob, `bob(i)`, `n1`, `rng(urug')`, `sv(w,h)`, `$`, `all$`, `fx`, `later`, `art()`, `RM`, `walker()`, `W()`.
+
+Qaytadigan narsa:
+- `css`, `defs`: ranglar `body[data-pp]` va `body[data-pp=tun]` da. `--ac` urg'u, `--vu` so'z tagi, `--vo` o'rganilgan so'z tagi.
+- `strip(W)` → `{html, y, a, z}` yoki sakraydiganlar uchun `{html, y, sp:[x...]}`. Balandligi 112. `[data-w=i]` i-so'z joyi, `[data-x]` yo'ldosh o'tganda `.on` bo'ladi. `.pop` ichidagi narsa `.on` da kattalashib chiqadi.
+- `walk`: `{gait:'hop'|'glide', w, h, cx, cy, v, face, html, name}`. Yurganda `.wk` (orqaga `.rev`), sakraganda `.hop`, uzoqqa `.fly`.
+- `cap(harf)`, `vig:{xatboshi:html}`, `tok(i)` (34x34, o'rtasi 0,0), `mark(i)` (40x40), `fly:{r1,r2}`.
+- `end()` yakuniy sahna (360x440), `[data-f=i]` tugmalar so'zniki. `act` tugma matni, `steps:[[sinf,ms]]`, `rest`, `wait`, `see()`, `play()`, `opened(yangi)`, `right(n)`, `all()`, `poke()`.
+- `ready()`, `prog(p)`, `beat(i)`, `idle(r)`, `pet()`, `got(i)`, `land()`, `arrive()`, `paper()`, `off()`.
+- `count(n,N)`, `ask`, `fin`, `finl` matnlari.
+
+SVG qoidasi: `transform` atributi bor elementga CSS transform berilmaydi. Joylashtirish tashqi `<g transform>`, harakat ichki `<g class>`.
