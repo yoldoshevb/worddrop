@@ -71,7 +71,7 @@ function fill(){var ps=bd.paras||[],M;P=K.prog(id);if(P.cur!==ix){P.cur=ix;P.pos
 
 /* ---- tepadagi manzara ---- */
 /* Yuruvchi hamroh burchakdagi ikki tugma orqasiga kirib qolmasin */
-function yon(z){if(z&&z.a!=null){z.a=Math.max(z.a,86);z.z=Math.min(z.z,W-86)}return z}
+function yon(z){if(z&&z.a!=null){z.a=Math.max(z.a,86);z.z=Math.min(z.z,W-86);var k=H&&H.walk;if(k&&k.tosh){z.a=78;z.z=W-166}}return z}
 function strip0(){W=Math.max(280,root.clientWidth||window.innerWidth||360);if(H&&H.strip){Z=yon(H.strip(W));$('.wl').innerHTML=Z.html||''}}
 function wall(){var w=Math.max(280,root.clientWidth||window.innerWidth||360);if(w===W&&Z)return;W=w;Z=yon((H.strip?H.strip(W):{})||{});$('.wl').innerHTML=Z.html||'';
  sgs=all('.wl [data-x]').map(function(e){return[+e.getAttribute('data-x'),e]}).sort(function(a,b){return a[0]-b[0]});lit8=0;
@@ -81,7 +81,7 @@ function wall(){var w=Math.max(280,root.clientWidth||window.innerWidth||360);if(
 function slot(i){return $('.wl [data-w="'+i+'"]')}
 function at(p){var k=H.walk;if(!k)return p*W;if(k.gait==='hop')return Z.sp[bi];return Z.a+(Z.z-Z.a)*p}
 function ty(x){return((Z.yy?Z.yy(x):Z.y)-H.walk.h*(H.walk.cy||1)).toFixed(1)}
-function put(x){bx=x;var k=H.walk;if(k)wa.style.transform='translate('+(x-k.w*(k.cx||.5)).toFixed(1)+'px,'+ty(x)+'px)'+(k.roll?' rotate('+k.roll(x).toFixed(1)+'deg)':'');bloom(x)}
+function put(x,b){bx=x;var k=H.walk;if(k)wa.style.transform='translate('+(x-k.w*(k.cx||.5)).toFixed(1)+'px,'+ty(x)+'px)'+(k.roll?' rotate('+k.roll(x).toFixed(1)+'deg)':'');bloom(k&&k.tosh&&b!=null?54+(b-Z.a)/(Z.z-Z.a)*(W-160):x)}
 function bloom(x){x+=6;while(lit8<sgs.length&&sgs[lit8][0]<=x)sgs[lit8++][1].classList.add('on');while(lit8&&sgs[lit8-1][0]>x)sgs[--lit8][1].classList.remove('on')}
 function face(d){var f=wa.firstChild;if(f)f.style.transform=d<0?'scaleX(-1)':''}
 function pose(c){wa.className='bd'+(c?' '+c:'')}
