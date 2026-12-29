@@ -25,7 +25,7 @@ KX.mavzu('camus-the-plague',function(X){var z=X.z,p=z.p,c=z.c,r=z.r,l=z.l,g=z.g,
   case 7:return g(96,Y,taru({e:'s',L:'d',R:'p',lx:1}),0,.86)+g(262,Y,riy({e:'s',L:'c',R:'d',lx:-1}),0,.84);
   case 8:return g(92,Y,gran({e:'g',L:'d',R:'o',lx:1}),0,.82)+g(290,Y,riy({e:'g',L:'d',R:'d',lx:-1}),0,.84);
   default:return g(94,Y,ramb({e:'g',L:'d',R:'p',lx:1}),0,.84)+g(152,Y,z.od({fem:1,t:'#D8685A',u:'#D8685A',h:'#5A3A2A',hs:2,e:'g',L:'p',R:'d',lx:-1}),0,.78)+g(300,Y,riy({e:'s',L:'d',R:'d',lx:-1}),0,.82)}}
- function end(){var i,N=X.N,B='',o=r(0,0,360,440,'--vs',0),n2=Math.ceil(N/2),xs,lf='M0 0H54V120H0Z';
+ function end(){var i,N=X.N,B='',o=r(-6,0,372,440,'--vs',0),n2=Math.ceil(N/2),xs,lf='M0 0H54V120H0Z';
   o+=c(292,58,24,'--vq',2.800)+p('M-6 170V64H56V44H104V170ZM256 170V52H306V76H366V170Z','--vc',2.800);
   o+=p('M-6 330V112H112V330ZM248 330V112H366V330Z','--va',3.200)+l('M-6 126H112M248 126H366',null,2.500)+p('M104 330V104C104 84 134 66 180 66S256 84 256 104V330Z','--vb',3.500)+p('M124 330V176C124 140 150 122 180 122S236 140 236 176V330Z','--vh',3.200)
    +'<g>'+p('M124 246H236V286H124Z','#4FA3C4',0)+l('M124 246H236',null,2.500)+l('M136 258h22M178 264h26M206 252h18','#CDEBF2',2.500)+g(186,246,p('M-16 -2H16L11 6H-11Z','#8A5434',2.300)+p('M0 -4V-34L16 -7ZM-3 -4V-28L-14 -7Z',OQ,2.300))+p('M124 286H236V330H124Z','#E3CB98',0)+p('M124 330V176C124 140 150 122 180 122S236 140 236 176V330Z',null,3.200)+'</g>'
@@ -36,7 +36,7 @@ KX.mavzu('camus-the-plague',function(X){var z=X.z,p=z.p,c=z.c,r=z.r,l=z.l,g=z.g,
   o+=kisi();
   if(KAL)o+=[0,1,2].map(function(a){return '<g transform="translate('+(150+a*44)+' '+(352+a*24)+')">'+k('vkl vk'+a,g(0,0,kal(),0,.72))+'</g>'}).join('');
   if(OCH)o+=[[40,24],[96,54],[150,30],[214,40],[250,16],[330,36]].map(function(q,j){return p('M'+q[0]+' '+q[1]+'c-7 -9 -16 -8 -20 -2c7 -2 13 1 20 8c7 -7 13 -10 20 -8c-4 -6 -13 -7 -20 2z',OQ,2.300)}).slice(0,5).map(function(s,j){return k('vch',s)}).join('');
-  o=k('vsn',o)+k('vky',r(0,0,360,440,'#2E2450',0))+g(YOP||OCH||KAL?142:180,YOP||OCH||KAL?196:108,k('vlm',c(0,8,26,'#FFE08A',0))+l('M-14 -10H0V-2',null,3)+k('vl0',p('M-6 0H6L8 16H-8Z','#7A7684',2.300))+k('vlo',p('M-6 0H6L8 16H-8Z','#FFD23E',2.300))+p('M-8 0L0 -6L8 0Z','#4A4658',2.300));
+  o=k('vsn',o)+k('vky',r(-6,0,372,440,'#2E2450',0))+g(YOP||OCH||KAL?142:180,YOP||OCH||KAL?196:108,k('vlm',c(0,8,26,'#FFE08A',0))+l('M-14 -10H0V-2',null,3)+k('vl0',p('M-6 0H6L8 16H-8Z','#7A7684',2.300))+k('vlo',p('M-6 0H6L8 16H-8Z','#FFD23E',2.300))+p('M-8 0L0 -6L8 0Z','#4A4658',2.300));
   for(i=0;i<N;i++){var a=i%n2,s=i<n2?0:1,x=s?278+(a%2)*52:30+(a%2)*52,y=(I===1||1?166:0)+((a/2)|0)*70;B+=z.f(i,x,y,48,'-21 -20 42 42',k('gop',dar(0))+k('gcl',dar(1)),'Darcha')}
   return z.sc(o)+B}
  var ACT=KAL?(I?'Tirik kalamushni kutib olish':'Kechki shovqinga quloq solish'):YOP?'Darvozani yopish':OCH?'Darvozani ochish':'Kechki chiroqni yoqish',

@@ -42,7 +42,7 @@ KX.mavzu('dostoevsky-notes-from-underground',function(X){var z=X.z,p=z.p,c=z.c,r
   case 18:return der()+G(112,yosh({e:'a',L:'u',R:'p',lx:1,t:'#7E6A8A',coat:2}))+G(258,z.od({t:'#5A5468',u:'#4A4658',coat:1,v:OQ,tie:OQ,h:'#D9D2C4',b:1,e:'n',L:'h',R:'d',lx:-1,ly:-1.500}),1);
   case 19:return der()+G(206,liza({e:'s',L:'p',R:'d',lx:-1,ly:1}))+G(146,yosh({e:'x',L:'d',R:'p',lx:1,t:'#7E6A8A',coat:2}));
   default:return kocha('#8F9DB2')+qor()+G(286,liza({e:'n',L:'d',R:'d',lx:1}),.62)+r(-4,138,212,236,'--c3',0)+'<svg x="0" y="138" width="208" height="236" viewBox="0 138 208 236" overflow="hidden">'+toshd(208,120,374,42,2)+'</svg>'+r(206,138,10,238,'#5A3A2C',2.700)+G(74,yosh({e:'x',L:'d',R:'d',lx:1,t:'#7E6A8A',coat:2}))+stol(156,66,52,g(0,-6,p('M-22 5L-16 -11L-6 -8L4 -13L20 -9L22 4L10 7L0 4Z','#8FB0C9',2.500)+'<text class="nte" x="1" y="2" text-anchor="middle" font-size="13">5</text>'))}}
- function end(){var i,N=X.N,B='',o=r(0,0,360,440,'--c3',0)+r(-6,374,372,72,'--c4',3.200)+l('M0 406H360',null,2,' opacity=".4"');
+ function end(){var i,N=X.N,B='',o=r(-6,0,372,440,'--c3',0)+r(-6,374,372,72,'--c4',3.200)+l('M0 406H360',null,2,' opacity=".4"');
   o+=toshd(360,-6,360,42,2.200)+sah();
   /* devordagi hisob: yakunda to'rtning g'ishti ag'darilib, besh chiqadi */
   function gi(x,w,t,cl){return g(x,96,r(-w/2,-30,w,60,cl||'#D9CDBE',3,4)+l('M'+(-w/2+7)+' 23H'+(w/2-7),'#B8A896',3)+'<text class="nte" x="0" y="15" text-anchor="middle" font-size="42">'+t+'</text>')}

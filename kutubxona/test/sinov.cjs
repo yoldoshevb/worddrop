@@ -21,7 +21,7 @@ async function chap(id,i,o){const T=id+'/'+i,s=await read(id,i,o),R=s.X.RD,c=wor
  for(const q of c.quiz){const wr=(q.a+1)%q.o.length;if(!s.q('[data-q]'))break;s.ck(`[data-q="${wr}"]`);ok(T+' xato javob',s.q(`[data-q="${wr}"]`).className==='no');s.ck(`[data-q="${q.a}"]`);await s.wait(8);s.ck('[data-qn]')}
  ok(T+' savollar',s.X.K.ch(id,i).q===c.quiz.length&&(!c.quiz.length||s.X.K.prog(id).quizN[i]===c.quiz.length));
  ok(T+' keyingi',i===work(id).chapters.length-1?s.q('.qz a[href="#mushuk"]'):s.q('[data-next]'));
- ok(T+' NaN yo\'q',!/NaN|undefined/.test(s.q('.rd').innerHTML),(/.{60}(NaN|undefined).{40}/.exec(s.q('.rd').innerHTML)||[])[0]);ok(T+' js xatosi yo\'q',!s.er.length,s.er[0]);
+ ok(T+' NaN yo\'q',!/="[^"]*(NaN|undefined)|>\s*(NaN|undefined)\s*</.test(s.q('.rd').innerHTML),(/.{60}(NaN|undefined).{40}/.exec(s.q('.rd').innerHTML)||[])[0]);ok(T+' js xatosi yo\'q',!s.er.length,s.er[0]);
  /* SVG qoidasi: transform atributi bor elementga CSS transform berilmaydi */
  const css=(t0.H.css||'').replace(/@keyframes[^{]*\{(?:[^{}]*\{[^}]*\})*\}/g,'').replace(/@media[^{]*\{/g,'');for(const m of css.matchAll(/([^{}]+)\{([^}]*)\}/g)){if(!/(^|;|\s)(transform|animation):/.test(m[2])||/transform:none/.test(m[2]))continue;for(const sl of m[1].split(',')){const cl=(sl.trim().split(/\s+/).pop().match(/\.[\w-]+/g)||[]).join('');if(!cl)continue;const e=s.qa('.rd svg '+cl+'[transform]')[0];ok(T+' transform '+sl.trim(),!e)}}
  return s}

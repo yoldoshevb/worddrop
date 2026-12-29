@@ -30,7 +30,7 @@ KX.mavzu('orwell-animal-farm',function(X){var z=X.z,p=z.p,c=z.c,r=z.r,l=z.l,g=z.
   return{a:58,z:W-52,y:109,html:z.st(W,o+l('M0 111H'+W,null,3))}}
  function boxP(){return''}
  function tx(a,y,cl,w){return'<g class="'+cl+'">'+a.map(function(s,i){return'<text x="180" y="'+(y+i*33)+'" text-anchor="middle" stroke="none" style="font:800 '+(s.length>20?21:s.length>17?24:27)+'px Grandstander,sans-serif;fill:#FFFDF6">'+s+'</text>'}).join('')+'</g>'}
- function end(){var i,o=r(0,0,360,440,'--bn',0),N=X.N,B='',a=T[0],b=T[1],y0=158-((a.length+b.length)*33+(b.length?8:0))/2,y1=y0+a.length*33+8;
+ function end(){var i,o=r(-6,0,372,440,'--bn',0),N=X.N,B='',a=T[0],b=T[1],y0=158-((a.length+b.length)*33+(b.length?8:0))/2,y1=y0+a.length*33+8;
   for(i=0;i<=9;i++)o+=l('M'+(i*42-8)+' 34V356','--bn2',2.400);
   for(i=0;i<9;i++)o+=c(i*42+13,48,1.600,INK,0)+c(i*42+13,344,1.600,INK,0);
   o+=p('M-5 -5H365V34H-5Z','--rf',3.600)+l('M0 14H360','--bd',2.400)+p('M24 46H336V270H24Z','#2A2433',3.600)+p('M30 52H330V58H30Z','#3A3345',0);
@@ -39,7 +39,7 @@ KX.mavzu('orwell-animal-farm',function(X){var z=X.z,p=z.p,c=z.c,r=z.r,l=z.l,g=z.
   o+=r(-5,354,370,92,'--g2',0)+l('M0 354H360',null,3.400);for(i=0;i<12;i++)o+=l('M'+(i*31+8)+' '+(372+(i%3)*24)+'l3 -8l3 8','--g3',2.300);
   var CO=['#D2485E','#F0B53C','#4F8FC2','#5DAF6A','#8A6BC8'];
   /* kecha */
-  var ni=z.ov(r(0,0,360,440,'#161033',0,'opacity=".46"'),'fni');
+  var ni=z.ov(r(-6,0,372,440,'#161033',0,'opacity=".46"'),'fni');
   var pg=z.ov(g(262,352,k('fsq',g(0,0,'<g transform="scale(-1,1)">'+p('M-15 2L-13 -30H1L3 2Z',PD,3)+p('M1 2L3 -30H15L16 2Z',PK,3)+p('M-24 -28C-32 -66 -18 -86 0 -86C20 -86 30 -64 24 -28C14 -18 -14 -18 -24 -28Z',PK,3.400)+p('M12 -84C28 -74 28 -48 24 -28C20 -24 14 -22 8 -21.500C18 -40 20 -64 12 -84Z',PD,0)+p('M-24 -28C-32 -66 -18 -86 0 -86C20 -86 30 -64 24 -28C14 -18 -14 -18 -24 -28Z',null,3.400)+g(4,-94,pigHead(),-12,1.300)+'</g>')+k('fbr',l('M14 -66L-22 -86',null,13)+l('M14 -66L-22 -86',PK,7.500)+l('M-18 -88L-34 -110','#8A5A34',5)+l('M-18 -88L-34 -110',null,1.400)+p('M-30 -106L-40 -112L-46 -128C-40 -126 -34 -124 -28 -116Z','#FFFDF6',2.800)))));
   for(i=0;i<N;i++)B+=z.f(i,180+(i-(N-1)/2)*66,388,56,'-28 -30 56 60',l('M-17 -6C-16 -28 16 -28 17 -6',null,2.700)+p('M-18 -7L-14 24H14L18 -7Z','--pl',3)+p('M8 -7L6 24H14L18 -7Z','--pl2',0)+p('M-18 -7L-14 24H14L18 -7Z',null,3)+el(0,-7,18,5.500,'#3A3345',2.700)+k('fpt',el(0,-7,15,4,CO[i%5],0)+p('M-11 -5C-12 8 -7 10 -7 3C-6 -1 -4 4 -4 14C-3 19 1 18 1 12L1 -4Z',CO[i%5],2.300)+p('M4 -9L16 -34L20 -32L9 -7Z','#C08A52',2.300)),'Bo\'yoq chelagi');
   return z.sc(o)+B+ni+pg}

@@ -22,7 +22,7 @@ KX.mavzu('gogol-the-nose',function(X){var z=X.z,p=z.p,c=z.c,r=z.r,l=z.l,g=z.g,k=
   o+=z.rep(W,150,function(q,j){return g(q+30,98,p('M-2.500 0L-1.500 -40H1.500L2.500 0Z','#3A2A4C',2)+z.k('sg','','')+p('M-6 -40H6L4 -52H-4Z','--gl',2.400)+p('M-6 -52H6L0 -59Z','#3A2A4C',2)+'<g class="sg" data-x="'+n1(q+30)+'"><g class="pop">'+p('M-6 -40H6L4 -52H-4Z','#FFD75E',2.400)+'</g></g>')});
   return{a:48,z:W-46,y:111,html:z.st(W,o+p('M0 110.500H'+W))}}
  /* ko'zgudagi mayor */
- function end(){var o=r(0,0,360,440,'--wl',0),i,G='',N=X.N;for(i=0;i<9;i++)o+=r(i*42-8,0,18,440,'--wl2',0);
+ function end(){var o=r(-6,0,372,440,'--wl',0),i,G='',N=X.N;for(i=0;i<9;i++)o+=r(i*42-8,0,18,440,'--wl2',0);
   o+=p('M-5 392H365V445H-5Z','--wd')+l('M0 404H360',null,2.400);
   o+='<defs><clipPath id="nmr"><ellipse cx="180" cy="200" rx="133" ry="168"/></clipPath></defs>'+el(186,207,160,196,'#1E0A28',0,'opacity=".18"')+el(180,200,158,193,'#E9A93A',4)+el(180,200,146,181,'#C98327',3)+el(180,200,133,168,'--mr',3.600);
   o+='<g clip-path="url(#nmr)">'+p('M70 60L130 20H170L60 150ZM290 330L210 400H250L310 350Z','#fff',0,'opacity=".35"')+

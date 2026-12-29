@@ -42,7 +42,7 @@ KX.mavzu('camus-the-rebel',function(X){var z=X.z,p=z.p,c=z.c,r=z.r,l=z.l,g=z.g,k
   o+=r(-4,86,W+8,30,'--c2',2.700)+l('M0 98H'+W,'--c3',2,' stroke-dasharray="18 14"');
   for(i=0;i<N;i++)o+=g(e*(i+.5),95,'<g data-w="'+i+'">'+k('gop',odam(i,0))+k('gcl',odam(i,1))+'</g>',0,.44);
   return{a:-14,z:W-14,y:108,html:z.st(W,o)}}
- function end(){var i,N=X.N,B='',e=340/N,Y=372,o=r(0,0,360,440,'--c1',0);
+ function end(){var i,N=X.N,B='',e=340/N,Y=372,o=r(-6,0,372,440,'--c1',0);
   o+=k('iya',c(180,120,90,'#FFE9A8',0)+[0,1,2,3,4,5,6,7,8,9,10,11].map(function(j){return g(180,120,p('M-14 -96L0 -210L14 -96Z','#FFE9A8',0),j*30+15)}).join(''),'transform-origin:180px 120px');
   o+=devor(360,300,30)+l('M0 322H360',null,3.200)+r(-4,323,368,120,'--c2',0)+l('M0 404H360','--c3',2.500,' stroke-dasharray="26 18"');
   o+=g(180,122,g(5,6,r(-74,-80,148,160,'--c3',0,2))+r(-74,-80,148,160,['#F2E2BE','#F5D9C0','#DCE3E6','#F2E2BE','#FFF0C4'][BO],3.200,2)+r(-64,-70,128,140,null,2,1)+g(0,0,BE[I]?BE[I]():BE[0](),0,1.250)+c(-66,-72,3,QZ,2)+c(66,-72,3,QZ,2)+c(-66,72,3,QZ,2)+c(66,72,3,QZ,2));

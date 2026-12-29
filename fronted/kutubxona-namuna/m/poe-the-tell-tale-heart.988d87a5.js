@@ -28,7 +28,7 @@ KX.mavzu('poe-the-tell-tale-heart',function(X){var z=X.z,p=z.p,c=z.c,r=z.r,l=z.l
  var nP=5,Hp=66,Y0=54;function py(j){return Y0+j*Hp}
  var OUT=[[2],[1,2],[1,2,3],[1,2,3,4],[0,1,2,3,4]][Math.min(4,X.i)];
  function grain(j){var R=X.rng(60+j),s='',i;for(i=0;i<3;i++){var x=20+R()*200,y=14+i*17+R()*6;s+='M'+n1(x)+' '+n1(y)+'q30 '+n1(R()*6-3)+' 70 0t60 0'}return l(s,'--gr',2.400)+(j%2?el(250-j*20,34,13,7,null,2,'style="stroke:var(--gr)"')+el(250-j*20,34,5,2.500,'--gr',0):'')}
- function end(){var i,o=r(0,0,360,440,'--un',0),N=X.N,B='';
+ function end(){var i,o=r(-6,0,372,440,'--un',0),N=X.N,B='';
   for(i=0;i<3;i++)o+=r(22+i*146,0,24,440,'--jo',3);
   o+=c(180,212,150,'#FF5A4A',0,'opacity=".16"')+c(180,212,112,'#FF7A4A',0,'opacity=".22"')+g(180,214,k('tbg',g(0,0,big(),8,1.160)));
   for(i=0;i<2;i++)o+=r(-6,i?py(nP):-12,372,Hp,'--fl',3.600)+g(0,i?py(nP):-12,grain(i+7));
