@@ -174,5 +174,5 @@ KX.mavzu('camus-myth-of-sisyphus',function(X){var z=X.z,{p,c,el,r,l,g,v,R,O,D,L,
   joy:J,nar:function(k){return{y:koza(k,0,1),o:koza(k,1,1)}},yor:1,bosh:1,
   lenta:{ny:53,nh:40,x0:60,x1:-112,dy:8,or:tasma,och:function(i){return koza(i,1,0)},yop:function(i){return koza(i,0,0)},eshik:function(W){return eshikcha(W-83,97)}},
   yol:{gait:'mushuk',name:'Mushuk, tosh itaradi',libos:LB,tosh:{r:64,ich:kes(TK,toshich())+p(TK,null,3.400),usti:kes(TK,toshy())}},
-  vig:[['-34 -86 68 92',koza(I%4,1,2)],['-108 -186 216 194',ibod(0,0,1,2)],['20 58 212 200',kes(R(23,61,206,194,14),manzara((I%17)/16))+p(R(23,61,206,194,14),null,3)]],
+  vig:[['-34 -86 68 92',koza(I%4,1,2)],['-108 -186 216 194',ibod(0,0,1,2)],['11 36 222 242',kes(R(14,39,216,236,14),manzara((I%17)/16))+p(R(14,39,216,236,14),null,3)]],
   act:'Bronza eshikni ochish',fin:['Savol berildi: buncha urinishga arziydimi?','Tosh yerda turibdi, tog\' esa joyida','Bir qadam yuqoriga, yarim qadam pastga','So\'qmoq burildi, tosh ham','Yarim yo\'lda manzara ochildi','Soya qisqardi, ish davom etadi','Cho\'qqi yaqin, shoshilishga hojat yo\'q'][I%7],finl:'Tosh cho\'qqida. Sizifni baxtli deb tasavvur qilish kerak',count:function(a,N){return a<N?N+' ko\'zadan '+a+' tasining naqshi ochildi.':'Hamma ko\'za naqshlandi, tosh ham bir qadam yuqoriroq.'}})});
