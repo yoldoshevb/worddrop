@@ -87,11 +87,11 @@ z.joy=function(X,S){var i=X.i,n=X.n,N=X.N,t=n>1?i/(n-1):1,H={},T=S.tesh||{},E=S.
   return'<div class="jw">'+tav(T,E,w,h)+z.sc(s)+'</div>'}
  function wave(){var g0=X.gt(),d=0,L0=X.all$('.fz',g0);L0.forEach(function(e){if(!e.classList.contains('oc')&&e.classList.contains('on')){e.style.setProperty('--w',d+'ms');e.classList.add('oc');d+=170}});return d}
  /* ---- tepadagi lenta ---- */
- H.strip=function(W){var Y=S.lenta,yer=Y.y||92,s=Y.or(W,t),x0=54,x1=W-98,i2,w='',d='',e;
+ H.strip=function(W){var Y=S.lenta,yer=Y.y||92,s=Y.or(W,t),x0=Y.x0||54,x1=W+(Y.x1||-98),i2,w='',d='',e;
   s+='<rect class="jtn" width="'+W+'" height="112" fill="'+TUN+'" stroke="none"/>'+l('M0 111H'+W,null,3);
   if(Y.bez){var m=Math.max(4,Math.round((W-110)/(Y.or1||52))),dd=(W-118)/m;for(i2=0;i2<m;i2++){var bx=26+dd*(i2+.5);d+=g(bx,Y.by==null?yer:Y.by,'<g class="sg" data-x="'+n1(bx)+'"><g class="pop">'+Y.bez(i2,t)+'</g></g>')}}
-  for(i2=0;i2<N;i2++){var X0=x0+(x1-x0)*(i2+.5)/N,q2=Math.min((Y.nh||26)/nb[3],(x1-x0)/N*.92/nb[2]);w+=g(X0,Y.ny||34,z.k('pop','<g>'+och(i2)+'</g>').replace('class="pop"','class="pop" data-w="'+i2+'"')+'<g class="jyp">'+yop(i2)+'</g>',0,+q2.toFixed(3))}
-  return{html:z.st(W,s+d+w+mini(W-78,Y.ey||yer,T,E,S.rom?S.rom[1]:D(E.f,.2))+(Y.old?Y.old(W,t):'')),y:yer+(Y.dy==null?8:Y.dy),a:60,z:W-114,sp:S.yol&&S.yol.gait==='hop'?function(){var q3=[],m3=Math.max(10,Math.round(W/22)),k3;for(k3=0;k3<=m3;k3++)q3.push(n1(84+(W-198)*k3/m3));return q3}():null}};
+  for(i2=0;i2<N;i2++){var X0=x0+(x1-x0)*(i2+.5)/N,q2=Math.min((Y.nh||26)/nb[3],(x1-x0)/N*.92/nb[2]);w+=g(X0,Y.ny||34,z.k('pop','<g>'+(Y.och?Y.och(i2):och(i2))+'</g>').replace('class="pop"','class="pop" data-w="'+i2+'"')+'<g class="jyp">'+yop(i2)+'</g>',0,+q2.toFixed(3))}
+  return{html:z.st(W,s+d+w+(Y.eshik?Y.eshik(W):mini(W-78,Y.ey||yer,T,E,S.rom?S.rom[1]:D(E.f,.2)))+(Y.old?Y.old(W,t):'')),y:yer+(Y.dy==null?8:Y.dy),a:60,z:W-114,sp:S.yol&&S.yol.gait==='hop'?function(){var q3=[],m3=Math.max(10,Math.round(W/22)),k3;for(k3=0;k3<=m3;k3++)q3.push(n1(84+(W-198)*k3/m3));return q3}():null}};
  H.walk=S.yol;
  H.cap=S.cap||function(f){return'<b>'+f+'</b>'+z.wk(nb.join(' '),och(i).replace(/<text[^>]*>[^<]*<\/text>/g,''),'jbh')};
  H.tok=S.tok||function(k){return kich(k,[0,0],33,33)};

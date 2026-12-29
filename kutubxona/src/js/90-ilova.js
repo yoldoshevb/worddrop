@@ -39,7 +39,7 @@ place();if(mq.addEventListener)mq.addEventListener('change',place);else mq.addLi
 /* hisob ochilsa yoki boshqa qurilmadan progress kelsa, ochiq sahifa jimgina yangilanadi */
 function calm(){if(!cur||cur==='mushuk'||cur.indexOf('o-')===0||cur==='katalog'||L0.s!=='choose')return;var y=window.pageYOffset;draw();window.scrollTo(0,y)}
 K.on(function(w){if(w==='ses'){RD.ses&&RD.ses();calm()}else calm()});
-window.__X={K:K,RD:RD,by:function(){return by},S:function(){return S},st:st};
+window.__X={K:K,RD:RD,by:function(){return by},S:function(){return S},st:st,YH:function(){return YH}};
 (function(){var tg0=/tgWebAppData=|access_token=|error_description=/.test(location.hash),p=K.boot();try{if(!history.state)history.replaceState({v:1},'')}catch(e){}
  draw();if(cur==='mushuk'){enter(mq.matches?0:C.off)}
  p.catch(function(e){if(tg0){L0.e=K.msg(e);if(!K.user())location.hash='#hisob';else calm()}});

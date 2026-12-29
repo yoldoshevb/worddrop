@@ -42,5 +42,11 @@ async function chap(id,i,o){const T=id+'/'+i,s=await read(id,i,o),R=s.X.RD,c=wor
  ok('js xatosi yo\'q',!s.er.length,s.er[0]);s.w.close();
  for(const id of ['pride-and-prejudice','capek-rur','webster-daddy-long-legs','poe-the-tell-tale-heart','kant-critique-of-pure-reason','nietzsche-thus-spoke-zarathustra'])if(!MV.includes(id)){s=await chap(id,0);s.w.close()}
  s=await chap('poe-the-tell-tale-heart',4);s.w.close();}
+ /* kitobdagi mushuk: surganda turib yuradi, 5 soniya to'xtasa o'tiradi, kitob yopilsa kutubxonaga qaytadi */
+ if(!only||/hamroh|pride/.test(only)){let T=1000,Q=[];const id='pride-and-prejudice',tick=n=>{for(let i=0;i<n;i++){T+=16;const q=Q;Q=[];q.forEach(f=>f(T))}};
+  s=await read(id,0,{pre:w=>{w.innerWidth=360;w.requestAnimationFrame=f=>Q.push(f);w.cancelAnimationFrame=()=>{};Object.defineProperty(w.performance,'now',{value:()=>T})}});for(let i=0;i<6;i++){tick(4);await s.wait(20)}if(s.q('[data-wok]')){s.ck('[data-wok]');await s.wait(40)}tick(20);
+  const y=()=>s.X.YH().t();ok('mushuk bor',!!s.X.YH()&&!!s.q('.bd .kat [data-p=ch]').innerHTML);if(s.X.YH()){ok('mushuk o\'tiribdi',!y().on);const a=y().x;s.w.scrollTo(0,1500);tick(40);ok('mushuk turdi',y().on===1);let far=0,p=null;for(let i=0;i<160;i++){tick(1);const f=y().f;if(!y().sp){p=null;continue}if(p)f.forEach((e,k)=>{if(!e.s&&!p[k][1])far=Math.max(far,Math.abs(e.p-p[k][0]))});p=f.map(e=>[e.p,e.s])}
+   ok('mushuk yurdi',y().x>a+20,y().x,a);ok('panja sirpanmadi',far<.01,far);tick(220);tick(200);ok('5 soniyadan keyin o\'tirdi',!y().on);const b=y().x;s.w.scrollTo(0,200);tick(300);ok('orqaga burildi',y().d===-1&&y().x<b);tick(600);ok('yana o\'tirdi',!y().on);ok('mushuk NaN yo\'q',!/NaN|undefined/.test(s.q('.bd').innerHTML));
+   await s.go('#mushuk');tick(10);ok('mushuk xonasiga qaytdi',!s.X.YH()&&!s.er.length,s.er[0])}s.w.close();if(only==='hamroh'){console.log(bad?bad+' ta xato':'hammasi joyida');process.exit(bad?1:0)}}
  for(const id of only?[only]:MV){const n=work(id).chapters.length;const L=only&&process.env.HAMMA?[...Array(n).keys()]:[...new Set([0,Math.floor(n/4),Math.floor(n/2),n-1])];if(id==='burnett-secret-garden')L.push(7,8,20);for(const i of L){s=await chap(id,i);s.w.close()}}
  console.log(bad?bad+' ta xato':'hammasi joyida');process.exit(bad?1:0)})();
