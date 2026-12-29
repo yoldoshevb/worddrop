@@ -1157,6 +1157,12 @@ Egasining talablari: hammasi 100% LaTeX bo'lsin, joy keng va tartibli bo'lsin, i
 - Egasi belgilagan buyumlar noldan chizildi: tepadagi tasma, qandil, kamin va olov, kartina, yelpig'ichlar, butun xona. Tunda qandil, sham va olov yonib turadi (`nurlar`).
 - Tekshirildi: haqiqiy brauzerda telefon va kompyuter kengligida, kunduz va tunda; 45 kitobning sinovi. Tekshirilmadi: haqiqiy telefon.
 
+## 2026-12-29 — Kutubxona: Zardusht shunday dedi noldan chizildi (tarmoq `kutubxona`, main'da emas) (egasi: «Belgilangan joylarni sifatini 5x oshirib, aniqligini oshiring», «Gullar turaversin, ammo sifatli, asosiy emas»)
+- `src/mavzu/nietzsche-thus-spoke-zarathustra.js`: tosh g'or va eman eshik, qorli cho'qqilar, ikki g'ishtin minora va arqon (ustida odam yo'q), hech narsaga berkilmaydigan quyosh, to'rt xil asal idishi, qoshiq, asalari, bo'yniga ilon o'ralgan burgut. Gullar mayda va chetda: bu kitobda qoladi.
+- Mushuk sayyoh kiyimida: patli shlyapa, qizil sharf, plash, hassa va tuguncha.
+- `49f-joy.js`: `S.kalit=[svg,burchak]` bilan kitob o'z kalitini chizishi mumkin. Berilmasa, eski kalit qoladi.
+- Brauzerda ko'rildi: 500 va 1280 px, kunduz va tun, eshik ochilishi, savolga javob, idishlar to'lgan holat. 45 kitob sinovi o'tdi. Haqiqiy telefonda sinalmadi.
+
 ## 2026-12-29 — Kutubxona: Sizif afsonasi noldan chizildi, mushuk tosh itaradi (tarmoq `kutubxona`, main'da emas) (egasi: «Sizif Afsonasini ham shu kabi, sifatli, aniq va o‘ziga xos qiling»)
 - `src/mavzu/camus-myth-of-sisyphus.js`: marmar ayvon, qoyali tog' va so'qmoq (tosh bobma-bob ko'tariladi), olti ustunli ibodatxona, to'rt xil sopol idish, bosh harf ochiq turadi va naqshli marmar poydevorda.
 - `48-hamroh.js`: `yol.tosh` bilan mushuk oldida dumalaydigan tosh. To'xtaganda mushuk unga suyanib o'tiradi. Boshqa kitoblarda o'zgarish yo'q, 45 kitob sinovi o'tdi.
