@@ -70,7 +70,7 @@ body.rding>.top,body.rding>.nav{display:none}
 .sw8[aria-checked=true] i::after{transform:translateX(22px)}
 /* bob oxiri */
 .gt{max-width:560px;margin:0 auto;padding-bottom:44px}
-.gs{position:relative;aspect-ratio:360/440;overflow:hidden;border:solid var(--line);border-width:3px 0;background:var(--soft);isolation:isolate}
+.gs{position:relative;box-sizing:content-box;aspect-ratio:360/440;overflow:hidden;border:solid var(--line);border-width:3px 0;background:var(--soft);isolation:isolate}
 .gs svg{display:block;width:100%;height:100%}
 .gk{padding:22px 22px 0;text-align:center}
 .gk .btn{max-width:100%}
