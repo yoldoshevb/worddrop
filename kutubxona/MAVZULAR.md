@@ -60,7 +60,7 @@ Har kitobning o'z joyi, o'qigan sari o'zgaradigan o'z narsasi va o'z yakuni bor.
 
 ## Jarayon
 
-`kafka-the-trial`: chordoqdagi sud eshigi. Ortida qonun oldidagi eshiklar qatori: biri ichida biri, eng narida nur. So'zlar qulflar: har biri ochilganda kaliti yaltiraydi. Bob sayin yana bitta eshik ochilib, nur yaqinlashadi.
+`kafka-the-trial`: chordoqdagi sud idorasi. § belgili eman eshik ortida "Qonun oldida"gi eshiklar: har biri boshqacha, bob sayin yana bittasi ochilib, narigi nur yaqinlashadi. So'zlar qulflar: sakkiztasi sakkiz xil, kalitsiz. Kalit faqat bitta: tashqi eshikniki, uchi bilan teshik ichiga kiradi. Tepada qora kostyum va kotelok kiygan mushuk yuradi.
 
 ## R.U.R. (Rossum Universal Robotlari)
 
