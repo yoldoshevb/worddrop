@@ -1013,11 +1013,11 @@ z.joy=function(X,S){var i=X.i,n=X.n,N=X.N,t=n>1?i/(n-1):1,H={},T=S.tesh||{},E=S.
   return'<div class="jw">'+tav(T,E,w,h)+z.sc(s)+'</div>'}
  function wave(){var g0=X.gt(),d=0,L0=X.all$('.fz',g0);L0.forEach(function(e){if(!e.classList.contains('oc')&&e.classList.contains('on')){e.style.setProperty('--w',d+'ms');e.classList.add('oc');d+=170}});return d}
  /* ---- tepadagi lenta ---- */
- H.strip=function(W){var Y=S.lenta,yer=Y.y||92,s=Y.or(W,t),x0=30,x1=W-78,i2,w='',d='',e;
+ H.strip=function(W){var Y=S.lenta,yer=Y.y||92,s=Y.or(W,t),x0=54,x1=W-98,i2,w='',d='',e;
   s+='<rect class="jtn" width="'+W+'" height="112" fill="'+TUN+'" stroke="none"/>'+l('M0 111H'+W,null,3);
   if(Y.bez){var m=Math.max(4,Math.round((W-110)/(Y.or1||52))),dd=(W-118)/m;for(i2=0;i2<m;i2++){var bx=26+dd*(i2+.5);d+=g(bx,Y.by==null?yer:Y.by,'<g class="sg" data-x="'+n1(bx)+'"><g class="pop">'+Y.bez(i2,t)+'</g></g>')}}
   for(i2=0;i2<N;i2++){var X0=x0+(x1-x0)*(i2+.5)/N,q2=Math.min((Y.nh||26)/nb[3],(x1-x0)/N*.92/nb[2]);w+=g(X0,Y.ny||34,z.k('pop','<g>'+och(i2)+'</g>').replace('class="pop"','class="pop" data-w="'+i2+'"')+'<g class="jyp">'+yop(i2)+'</g>',0,+q2.toFixed(3))}
-  return{html:z.st(W,s+d+w+mini(W-32,Y.ey||yer,T,E,S.rom?S.rom[1]:D(E.f,.2))+(Y.old?Y.old(W,t):'')),y:yer+(Y.dy==null?8:Y.dy),a:60,z:W-62,sp:S.yol&&S.yol.gait==='hop'?function(){var q3=[],m3=Math.max(10,Math.round(W/22)),k3;for(k3=0;k3<=m3;k3++)q3.push(n1(84+(W-172)*k3/m3));return q3}():null}};
+  return{html:z.st(W,s+d+w+mini(W-78,Y.ey||yer,T,E,S.rom?S.rom[1]:D(E.f,.2))+(Y.old?Y.old(W,t):'')),y:yer+(Y.dy==null?8:Y.dy),a:60,z:W-114,sp:S.yol&&S.yol.gait==='hop'?function(){var q3=[],m3=Math.max(10,Math.round(W/22)),k3;for(k3=0;k3<=m3;k3++)q3.push(n1(84+(W-198)*k3/m3));return q3}():null}};
  H.walk=S.yol;
  H.cap=S.cap||function(f){return'<b>'+f+'</b>'+z.wk(nb.join(' '),och(i).replace(/<text[^>]*>[^<]*<\/text>/g,''),'jbh')};
  H.tok=S.tok||function(k){return kich(k,[0,0],33,33)};
@@ -1120,7 +1120,7 @@ function open(a,i){id=a;ix=i;b=by[a];on=1;no++;var n=no;opt();root=m.querySelect
  .catch(function(e){if(n!==no)return;if(e&&!e.status&&e.message!=='network')setTimeout(function(){throw e});art.innerHTML='<div class="wt8"><p>Bob ochilmadi. Internetni tekshirib, qayta urinib ko\'ring.</p><button class="btn" data-re>Qayta urinish</button></div>'})}
 function hd(){var c=wk.toc[ix],t=Math.max(1,Math.round((c.words||0)/170));return '<header lang="uz"><p>'+label()+'</p><h1 lang="en">'+esc(c.title)+'</h1><p>'+esc(c.title_uz||'')+(t?', '+t+' daqiqa':'')+'</p>'}
 /* asar haqida ogohlantirish: har asarda bir marta */
-function warn(t){art.innerHTML=hd()+'</header><div class="wr8" lang="uz"><h2>O\'qishdan oldin</h2><p>'+esc(clean(t))+'</p><p>Asar o\'z davrining mahsuli. Unda bugun noto\'g\'ri yoki og\'ir hisoblanadigan qarashlar va sahnalar uchrashi mumkin, ular muallif va uning davriga tegishli. Matn o\'zgartirilmagan.</p><button class="btn" data-wok>Tushundim, o\'qiyman</button><button class="link" data-out>Hozircha emas</button></div>'}
+function warn(t){art.innerHTML=hd()+'</header><div class="wr8" lang="uz"><h2>O\'qishdan oldin</h2><p>'+esc(clean(t))+'</p><p>Asar o\'z davrining mahsuli. Unda bugun noto\'g\'ri yoki og\'ir hisoblanadigan qarashlar va sahnalar uchrashi mumkin, ular muallif va uning davriga tegishli. Matn o\'zgartirilmagan.</p><button class="btn" data-wok>Tushundim, o\'qiyman</button><button class="link" data-out>Hozircha emas</button></div>';strip0();W=0;Z=null}
 /* Pro bobi */
 function shut(){lock=1;var u=K.user();art.innerHTML=hd()+'</header><div class="wr8 pr8" lang="uz">'+img(b)+'<h2>Bu bob Pro bilan ochiladi</h2><p>Kitobning boshi bepul edi. Pro bilan shu kitobning va kutubxonadagi hamma kitobning davomi ochiladi. Pro WordDrop bilan bitta.</p><a class="btn" href="'+PROU+'" target="_blank" rel="noopener">Pro\'ni ko\'rish</a>'+(u?'<button class="link" data-re>Pro oldim, qayta tekshirish</button>':'<button class="link" data-in>Menda Pro bor, hisobga kirish</button>')+'</div>';strip0()}
 function ses(){if(on&&lock)K.canRead(1).then(function(r){if(r&&on&&lock)draw()})}
