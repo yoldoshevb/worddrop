@@ -1144,6 +1144,11 @@ Egasining talablari: hammasi 100% LaTeX bo'lsin, joy keng va tartibli bo'lsin, i
 - Holat `window.__wdDars` (saveState → `dars`): `p` video joyi, `s` ko'rildi, `e` mashq foizlari, `r` qoida takrori (quti va muddat, 1/3/7/16/35 kun).
 - Olashaqshaq: `bird()` art v11 ichida, tik turgani qatlam-qatlam keshlanadi (`spr`), uchishi `o.fly` bilan (qanot uch o'lchamda hisoblanadi). Egasi sun'iy qanot, oyoq va teskari mushtni rad etgan: `tools/dars/kit.js` dagi `fist`, `palm`, `cart`, `snail` tasdiqlangan namuna.
 - Sinov: `python3 scripts/qa/dars.py ph|sm|pc`. Bot bannerlaridagi (`tosh1/ban`) olashaqshaq hali eski.
+## 2026-12-29 — «Darslar» bo'limi qayta tuzildi: Veraning komiks do'koni (dars.v9.js) (egasi: «darsliklar joylashuvi, tizimi dizayni juda och, sifatli va tartibli qilib joylang»)
+- Ro'yxat: tepada navbatdagi dars va bitta tugma (to'g'ridan-to'g'ri keyingi qismga olib boradi), ostida takrorlash vaqti kelgan qoidalar, pastda javon. Tokcha = bob: 1. Kichik so'zlar (1–3), 2. Hozirgi zamon (4–6), 3. O'tgan zamon (7–9). Har bobning rangi bor, dars sahifasi ham shu rangda.
+- Yangi dars qo'shilganda: `LS` ga yozuv, `CH` da bobiga raqami, `tools/dars/kroyxat.sh` da muqova (`dars/c<n>`) va yangi mashq turi bo'lsa `TILE` harfi hamda `mt` rasmiga katak (rasm nomiga yangi versiya).
+- Rasmlar bor dars rasmlaridan kesilgan. Ro'yxat 760 KB o'rniga taxminan 300 KB rasm yuklaydi. Yopiq dars yo'q, hammasi ochiq.
+
 ## 2026-12-29 — 8-dars: Past Continuous (dars.v8.js, dars/8*, tools/dars/d08.*, osh2.js, l08.py, k08.py) (egasi: «Ha let's go»)
 - Hikoya: Nino kecha soat beshda shaharni bir marta suratga olgan. Hamma zalda o'sha surat oldida turib o'zini topadi. Yashirin ma'no aytilmaydi: tosh itarayotgan odam «hech kim menga qaramayotgan edi, men faqat ishlayotgan edim» deydi, suratda esa hamma unga qarab turibdi va u jilmayayapti. Tushuntirish qo'shilmasin.
 - `d08.js`: `shahar()` 900 × 474 qotgan surat, `surat(z,x,y)` uni yaqinlashtiradi, `zal()` ko'rgazma zali. 7-darsdan umumiy qismlar `osh2.js` ga ko'chdi, `render.py` uni d07 dan boshlab yuklaydi.

@@ -4,6 +4,11 @@
 
 December entries group changes by date. The earlier version numbers below are preserved from the original release log.
 
+## 2026-12-29 · Lessons section: Vera's comic shop
+
+- The list of lessons is now a comic shop. The lesson to continue is on top with one button, rules that are due for review come right under it, and all lessons stand on shelves in three chapters: Small words, Present, Past.
+- The lesson page has a colour per chapter, a picture for every part, scores, and links to the previous and next lesson.
+
 ## 2026-12-29 · Lesson 8: past continuous
 
 - Nino took one photo of the town at five o'clock, and now everyone stands in front of it and finds themselves. The four-minute video zooms into each person to teach was and were with -ing, at five, when, while, wasn't, was he, what were you doing, wrote and was writing, knew and wanted, and was going to.
