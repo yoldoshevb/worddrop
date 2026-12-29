@@ -26,6 +26,7 @@ Qaytadigan narsa:
 - `css`, `defs`: ranglar `body[data-pp]` va `body[data-pp=tun]` da. `--ac` urg'u, `--vu` so'z tagi, `--vo` o'rganilgan so'z tagi.
 - `strip(W)` → `{html, y, a, z}` yoki sakraydiganlar uchun `{html, y, sp:[x...]}`. Balandligi 112. `[data-w=i]` i-so'z joyi, `[data-x]` yo'ldosh o'tganda `.on` bo'ladi. `.pop` ichidagi narsa `.on` da kattalashib chiqadi.
 - `walk`: `{gait:'hop'|'glide', w, h, cx, cy, v, face, html, name}`. Yurganda `.wk` (orqaga `.rev`), sakraganda `.hop`, uzoqqa `.fly`.
+- `walk:{gait:'mushuk', name, libos:{ch,cf,nk,cn,cb,cs,cw,L,yeng}}`: yo'ldosh o'rnida kutubxonaning o'z mushugi (`48-hamroh.js`), `libos` kitob davrining kiyimi. O'qish siljisa yuradi, 5 soniya to'xtasa o'tirib qaraydi, yana siljisa turib ketadi. Sinovi: `node test/sinov.cjs dist hamroh`. Hozircha faqat Pride and Prejudice'da.
 - `cap(harf)`, `vig:{xatboshi:html}`, `tok(i)` (34x34, o'rtasi 0,0), `mark(i)` (40x40), `fly:{r1,r2}`.
 - `end()` yakuniy sahna (360x440), `[data-f=i]` tugmalar so'zniki. `act` tugma matni, `steps:[[sinf,ms]]`, `rest`, `wait`, `see()`, `play()`, `opened(yangi)`, `right(n)`, `all()`, `poke()`.
 - `ready()`, `prog(p)`, `beat(i)`, `idle(r)`, `pet()`, `got(i)`, `land()`, `arrive()`, `paper()`, `off()`.
@@ -41,7 +42,7 @@ Har mavzuning bitta gaplik g'oyasi `MAVZULAR.md` da (`node tools/mavzular.mjs` y
 
 - `49-chizgi.js`: shakllar `p c el r l g k f sc st rep mix pal`.
 - `49d-buyum.js`, `49e-jihoz.js`: buyumlar va jihozlar (kitob, sham, deraza, daraxt, mebel). `49g-jonivor.js`: qush, mushuk, sigir va boshqalar.
-- `49f-joy.js`: umumiy tuzilish `joy(X,{...})`: eshik tavaqalari `EB`, hoshiyalari `RM`, ichkari va buyumlarning ochilishi.
+- `49f-joy.js`: umumiy tuzilish `joy(X,{...})`: eshik tavaqalari `EB`, hoshiyalari `RM`, ichkari va buyumlarning ochilishi. `nurlar:` tungi qoplama ustida yonib turadigan chiroqlar (sham, olov).
 - Chizma qoidasi: chetidan chiqadigan narsa `z.kes` bilan kesiladi, chunki ochilgan sahifada matn ustiga tushib qoladi.
 - `k2(sinf, svg, kechikish)` bilan sahna harakatlari: `zpu` pufak, `zko` paydo bo'lish, `zyo` yo'qolish, `zch`/`zon` chapdan/o'ngdan kirish, `zoc`/`zoo` chiqish, `zte` tepadan, `zpa` pastdan, `zka` kattalashish, `zos` o'sish, `zes` eshik. Bular `.s1` da ishlaydi.
 
