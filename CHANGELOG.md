@@ -4,6 +4,11 @@
 
 December entries group changes by date. The earlier version numbers below are preserved from the original release log.
 
+## 2026-12-30 · WordDrop password reset
+
+- "Forgot password?" now sends the reset link through the WordDrop bot to the Telegram linked to the account, as on SATScholar. The old button asked for an email that never arrived.
+- The link opens the new password window with a working session. An expired link opens sign-in with a short explanation. The FAQ says what to do when no Telegram is linked.
+
 ## 2026-12-29 · Lessons section: Vera's comic shop
 
 - The list of lessons is now a comic shop. The lesson to continue is on top with one button, rules that are due for review come right under it, and all lessons stand on shelves in three chapters: Small words, Present, Past.

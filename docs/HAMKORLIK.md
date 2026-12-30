@@ -1211,3 +1211,9 @@ Egasining talablari: hammasi 100% LaTeX bo'lsin, joy keng va tartibli bo'lsin, i
 - `dars.v2.js`: darsning o'z mashqlari JSON dagi `ex` da (`m` — xarita), artikl tanlovlari `op` da. 1-dars fayllari o'zgarmadi. Xarita — tayyor webp, CSS bilan siljiydi.
 - Sinov: `python3 scripts/qa/dars.py ph 2` (nuqta ko'rinishi va ustini boshqasi yopmagani ham tekshiriladi).
 - Egasi «Zo'r, faqat…» degach qayta chizildi: hamma mashhur joylar, xarita, qayiq (eshkakchi orqasi bilan yuradi, eshkak tutqichi ikki musht orasida), gitara va ikki qo'l, amfora, to'lqin (ko'pikli suv), shilliqurt (qayiq tagida, keyin bargli yelkanda o'zib ketadi). Yakunda WordDrop tarjima o'chgandan keyin yolg'iz chiqadi.
+
+## 2026-12-30 — WordDrop'da parol tiklash tuzatildi (app.svg-ikonkalar.4083055d.js, app.html, faq.html) (egasi: «Hozir chiqaring»)
+- Sabab: tugma pochtaga xat so'rardi, pochta xizmati (SMTP) esa yo'q. Bot havolasi ham ishlamasdi: Supabase tokenni `#type=recovery` ortidan ikkinchi `#` bilan qo'shadi, supabase-js buni o'qiy olmaydi.
+- Endi `__wdResetPass` SATScholar kabi `tg-bot` ga `pw_reset_tg` yuboradi: havola hisobga ulangan Telegram'ga boradi. Telegram ulanmagan bo'lsa hech narsa kelmaydi, server buni aytmaydi. Shuning uchun matn doim ikkala holatni aytsin (`__wdResetSentMsg`).
+- `app.html` boshidagi birinchi skript ortiqcha `#type=recovery` ni oladi, `window.__wdRecovery` (`ok`/`eski`) ni qo'yadi va bo'sh brauzerda `domain.v1.js` ni to'xtatadi (u tokenni eski domenga olib ketardi). U `domain.v1.js` dan oldin tursin.
+- Eskirgan havola: kirish oynasi izoh bilan ochiladi. Bot o'zgarmadi. Haqiqiy havola va telefonda sinalmagan.
