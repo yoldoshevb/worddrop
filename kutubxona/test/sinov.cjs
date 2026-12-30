@@ -43,6 +43,17 @@ async function chap(id,i,o){const T=id+'/'+i,s=await read(id,i,o),R=s.X.RD,c=wor
  ok('js xatosi yo\'q',!s.er.length,s.er[0]);s.w.close();
  for(const id of ['pride-and-prejudice','capek-rur','webster-daddy-long-legs','poe-the-tell-tale-heart','kant-critique-of-pure-reason','nietzsche-thus-spoke-zarathustra'])if(!MV.includes(id)){s=await chap(id,0);s.w.close()}
  s=await chap('poe-the-tell-tale-heart',4);s.w.close();}
+ /* hisob sahifasi: kirmagan, yangi, uzun ismli va ko'p o'qigan odam */
+ if(!only||only==='hisob'||only==='hamroh'){
+  s=start(dist,'#xona');await s.wait(60);const K=s.X.K,odam=(n,D,o={})=>{K.all=()=>D;K.peek=i=>D[i];K.keep=K.shelf=()=>{};K.user=()=>o.m?null:{id:n||'y',created_at:'2026-06-14T08:00:00Z',user_metadata:{}};K.name=()=>o.m?'':n;K.isPro=()=>!!o.pro;K.face=()=>o.f||''},bor=()=>{const h=s.q('.hb').innerHTML;return!/NaN|undefined|null/.test(h)&&!s.er.length};
+  odam('',{},{m:1});await s.go('#hisob');ok('hisob: kirmagan',s.q('#lg [data-tg],#lg button')&&!s.q('[data-exit]')&&!s.q('.hb-qu')&&bor(),s.er[0]);
+  await s.go('#xona');odam('',{});await s.go('#hisob');ok('hisob: yangi odam',/Kitobxon kartasi/.test(s.q('.hb-ka h1').textContent)&&s.q('.hb-tx')&&s.q('[data-exit]')&&!s.q('[data-soz]')&&bor(),s.er[0]);
+  const D={'pride-and-prejudice':{cur:3,pos:.2,done:[0,1,2],quiz:{},t:Date.now(),k:{0:{w:[0,1,2],x:[['wistful','sog\'inchli']]}}},'kafka-the-trial':{cur:1,pos:0,done:[0],quiz:{},t:Date.now()-9e8,k:{}}};
+  await s.go('#xona');odam('Muhammadabdulloh <b>Abdurahmonov</b>',D);await s.go('#hisob');await s.wait(60);ok('hisob: ism xavfsiz',s.q('.hb-ka h1').textContent==='Muhammadabdulloh <b>Abdurahmonov</b>'&&s.q('.hb-ka h1.u3'));
+  ok('hisob: raqamlar',/4 ta so'z/.test(s.q('.hb-qu').textContent)&&/2 ta kitob, 4 ta bob/.test(s.q('.hb-la').textContent)&&s.qa('.hb-ki').length===2&&s.qa('.hb-ql a').length===2,s.q('.hb-la').textContent);
+  ok('hisob: so\'z ko\'rindi',s.q('.hb-sz b')&&s.q('.hb-sz b').textContent.length>1&&bor());const L=new Set();for(let i=0;i<4;i++){L.add(s.q('.hb-sz b').textContent);s.ck('[data-soz]');await s.wait(290)}ok('hisob: qutidagi hamma so\'z aylanadi',L.size===4,[...L].join());
+  ok('hisob: Pro g\'aladoni',/Pro'ni ko'rish/.test(s.q('.hb-gl').textContent));await s.go('#xona');odam('Dilnoza',D,{pro:1});await s.go('#hisob');ok('hisob: Pro karta',s.q('.hb-ka.olt')&&!/Pro'ni ko'rish/.test(s.q('.hb-gl').textContent)&&bor());let ch=0;K.out=()=>{ch++};s.w.confirm=()=>true;s.ck('[data-exit]');await s.wait(20);ok('hisob: chiqish',ch===1);s.w.close();
+  if(only==='hisob'){console.log(bad?bad+' ta xato':'hammasi joyida');process.exit(bad?1:0)}}
  /* bosilganda to'rtburchak chiqmasin: umumiy qoida bor, uni hech bir mavzu qaytarmagan, :active da fon bo'yalmaydi */
  {const F=require('fs'),P=require('path'),S=P.join(__dirname,'../src'),A=['css','js','mavzu'].flatMap(d=>F.readdirSync(P.join(S,d)).map(f=>[f,F.readFileSync(P.join(S,d,f),'utf8')]));
   ok('bosish izi o\'chirilgan',/\*,\*::before,\*::after\{[^}]*-webkit-tap-highlight-color:transparent/.test(A.find(x=>x[0]==='uy.css')[1]));

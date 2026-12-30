@@ -332,13 +332,8 @@ img{display:block;height:auto}
 .who1 li{padding:5px 0}
 .txt .sm{font-size:15.5px;color:var(--muted)}
 .lst8{margin-top:10px;max-width:720px}
-.acc{max-width:620px}
-.acc #lg{margin-top:22px}
 .lgb{display:grid;gap:12px;margin-bottom:16px}
-.acc .btn{width:100%;gap:11px}
-.acc .btn svg{width:23px;height:23px;flex:none}
 .tg1{background:#2481CC}
-.acc .link{display:flex;margin:6px auto 0}
 .er1{background:#FFE1DF;color:#8E1B2A;border-radius:12px;padding:10px 14px;margin:0 0 14px}
 .fl1{display:block;font-weight:700;margin-bottom:14px}
 .fl1 input{display:block;width:100%;min-height:52px;margin-top:5px;border:3px solid var(--line);border-radius:14px;background:var(--paper);padding:0 15px;font-weight:400;outline:0}
@@ -347,10 +342,7 @@ img{display:block;height:auto}
 .stp{padding-left:22px;margin:0 0 18px}
 .stp li{padding:4px 0}
 .cod{display:block;font:800 54px/1 Grandstander,sans-serif;margin:12px 0 2px;color:var(--red)}
-.st1{margin-bottom:6px}
-.pro1{display:flex;align-items:center;gap:9px;font-weight:700;margin-top:18px}
-.pro1 svg{width:22px;height:22px;color:#3F8A5C}
-@media(min-width:760px){#btoc .btn,.ask2 .btn{width:auto}.acc .btn{width:100%}}
+@media(min-width:760px){#btoc .btn,.ask2 .btn{width:auto}}
 /* Bosilish: narsaning o'zi qimirlaydi, atrofida quti chizilmaydi. scale va translate alohida xossa, shuning uchun animatsiyadagi transform buzilmaydi */
 .kb,.bk,.dr,.nav,.brand,.ib,.snd,.cr{-webkit-user-select:none;user-select:none}
 a img{-webkit-user-drag:none}
