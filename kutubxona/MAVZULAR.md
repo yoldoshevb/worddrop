@@ -104,7 +104,7 @@ Har kitobning o'z joyi, o'qigan sari o'zgaradigan o'z narsasi va o'z yakuni bor.
 
 ## Evrilish
 
-`metamorphosis`: Gregor Zamzaning yotoqxonasi. U mato sotuvchi edi, shuning uchun so'zlar namuna matolar: kulrang o'ram yoyilib, naqshi ochiladi. Bob sayin derazadagi yomg'ir tinib, oxirida bahor kiradi.
+`metamorphosis`: Gregor Zamzaning yotoqxonasi. U mato sotuvchi edi, shuning uchun so'zlar namuna matolar: qog'ozga o'ralgan o'ram ochiladi, har biri boshqa shakl va boshqa naqsh. Bob sayin derazadagi yomg'ir tinib, oxirida bahor kiradi, ikkala soat esa doim bir xil vaqtni ko'rsatadi. Tepada qo'ng'iz qalqoni va mo'ylovli mushuk yuradi.
 
 ## Amontilyado bochkasi
 
@@ -132,7 +132,7 @@ Har kitobning o'z joyi, o'qigan sari o'zgaradigan o'z narsasi va o'z yakuni bor.
 
 ## Moviy qasr
 
-`montgomery-the-blue-castle`: o'rmon kulbasining eshigi. Ortida Mistavis ko'li, qarag'ayli orol va bulutlar orasida moviy qasr. So'zlar shisha sharlar: xira qor bosgan shar tiniqlashib, ichida kichik qasr ko'rinadi.
+`montgomery-the-blue-castle`: o'rmon kulbasining moviy eshigi. Ortida Mistavis ko'li, archali orol va bulut ustida bobma-bob tiniqlashadigan moviy qasr; fasllar kitobdagidek almashadi. So'zlar shisha sharlar: o'ntasi o'n xil, ichida qasr, kulba, Ledi Jeyn, ikki mushuk, atirgul, qayiq, zarang, yashil tufli, kitob va bayram archasi. Tepada Barnidek kiyingan mushuk yuradi.
 
 ## Ishontirish
 

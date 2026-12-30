@@ -1157,6 +1157,14 @@ Egasining talablari: hammasi 100% LaTeX bo'lsin, joy keng va tartibli bo'lsin, i
 - Egasi belgilagan buyumlar noldan chizildi: tepadagi tasma, qandil, kamin va olov, kartina, yelpig'ichlar, butun xona. Tunda qandil, sham va olov yonib turadi (`nurlar`).
 - Tekshirildi: haqiqiy brauzerda telefon va kompyuter kengligida, kunduz va tunda; 45 kitobning sinovi. Tekshirilmadi: haqiqiy telefon.
 
+## 2026-12-30 — Kutubxona: Evrilish noldan chizildi (tarmoq `kutubxona`, main'da emas) (egasi: «sifatini oshirib, aniqligini ancha, juda anchagina kuchaytiring», besh belgili rasm)
+- Faqat `src/mavzu/metamorphosis.js` o'zgardi. So'zlar o'n bir xil mato: o'ram, taxlam, yelpig'ich namunalar, yostiq, kashta gardishi, g'altak va boshqalar. Yopig'i to'rt xil o'ram, burchagida ichidagi matoning parchasi bor.
+- Joylar soni bobdagi so'z soniga teng (`NJ`): ortiqcha buyum turmasin, sanoq rasmga mos kelsin.
+- Xona: jez karavot to'liq polda turadi, devor soati va budilnik bir vaqtni ko'rsatadi, bob sayin yomg'ir tinib bahor kiradi. Matndagi budilnik roppa-rosa yettida.
+- Qo'ng'iz: olti bo'g'imli oyoq, bo'g'imli mo'ylov, jo'yakli qalqon. Faqat matndagi rasmda va eshik oynasidagi soyada.
+- Eshik: `Samsa` lavhasi, jez qulf, kalit uchi teshik ichida. Mushuk qo'ng'iz qalqoni va mo'ylovida.
+- Ko'rilgan: haqiqiy brauzerda telefon va kompyuter kengligida, kunduz va tunda. Haqiqiy telefonda sinalmagan.
+
 ## 2026-12-30 — Kutubxona: Moviy qasr noldan chizildi (tarmoq `kutubxona`, main'da emas) (egasi: «Jarayondan 10 daqiqa o'tib, Blue Castle asariga o'tasizda», besh belgili rasm)
 - Faqat `src/mavzu/montgomery-the-blue-castle.js` o'zgardi. O'n so'z o'n xil shisha shar: ichi (qasr, kulba, Ledi Jeyn mashinasi, ikki mushuk, atirgul, qayiq, zarang, tufli, kitob, archa), shishasi va tagligi boshqa. Yopig'ida ichi tuman ortida bilinib turadi, ochilganda tiniqlashadi.
 - Manzara: qasr endi bulut ustida to'liq ko'rinadi, orolda yog'och kulba, qarag'ay, iskala va qizil qayiq. Fasl kitobdagi bobga qarab o'zgaradi (`FS`): bahor, yoz, 31-bob kuz, 32-bob qish. Qishda gul, gagara va nilufar yo'q.
