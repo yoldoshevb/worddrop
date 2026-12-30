@@ -787,7 +787,7 @@ a img{-webkit-user-drag:none}
 .og .hb-su i{font-size:54px;padding-top:8px;text-shadow:0 3px 0 rgba(20,40,60,.4)}
 .og .hb-kr{margin-top:26px}.og .hb-kr b{margin-top:2px}
 .og .hb-kr .lg-n{left:50%;top:55px;width:44px;translate:-50% -50%}
-.og .hb-bl,.og .hb-bl.k{top:65px;font-size:17px;color:#FFF3DC}
+.og .hb-bl,.og .hb-bl.k{top:65px;font-size:17px;color:#FFF3DC}.og .hb-bl.k{top:66px;font-size:14px}
 .og-st{transform:rotate(var(--st));transform-origin:46px 54px}
 @media(prefers-reduced-motion:no-preference){.yg .og-st{animation:strel 1.500s cubic-bezier(.3,1.500,.5,1)}@keyframes strel{0%,12%{transform:rotate(-120deg)}}
  .og-pr{animation:parrak 2.600s cubic-bezier(.1,.6,.3,1)}@keyframes parrak{from{transform:rotate(-1440deg)}}}
@@ -817,8 +817,8 @@ a img{-webkit-user-drag:none}
 .og-oq{position:absolute;left:38px;right:38px;top:36px;height:5px;border:2.500px solid var(--line);background:linear-gradient(#E4DDEC 40%,#8D84A3 40%)}
 .og .hb-om{left:0;right:0;height:13px;background:linear-gradient(rgba(255,255,255,.25) 3px,transparent 3px),var(--og-tr)}
 .og .hb-tq2{width:124px}
-@media(min-width:420px){.og .hb-kr .lg-n{top:61px;width:49px}.og .hb-bl,.og .hb-bl.k{top:72px;font-size:19px}}
-@media(min-width:760px){.og .hb-kr .lg-n{top:67px;width:54px}.og .hb-bl,.og .hb-bl.k{top:80px;font-size:20px}
+@media(min-width:420px){.og .hb-kr .lg-n{top:61px;width:49px}.og .hb-bl,.og .hb-bl.k{top:72px;font-size:19px}.og .hb-bl.k{top:73px;font-size:15.500px}}
+@media(min-width:760px){.og .hb-kr .lg-n{top:67px;width:54px}.og .hb-bl,.og .hb-bl.k{top:80px;font-size:20px}.og .hb-bl.k{top:81px;font-size:17px}
  .og .hb-qu,.og .hb-ic:not(.bir) .hb-qu{--mw:min(100%,336px);padding:22px 14px 9px}.og .hb-ic:not(.bir) .hb-or{height:200px}.og .hb-sz{padding:15px 14px 52px}.og .hb-ic:not(.bir) .hb-bs{font-size:17px;padding:5px 12px 2px}.og .hb-ic:not(.bir) .hb-sz b{font-size:27px}}
 @media(prefers-reduced-motion:reduce){.og .hb-sz,.og-kl{transition:none}}
 /* ism va ko'rinishni o'zgartirish */
@@ -829,6 +829,8 @@ a img{-webkit-user-drag:none}
 .oy::backdrop{background:rgba(30,14,44,.56)}
 .oy::-webkit-scrollbar{display:none}
 html.oy-on{overflow:hidden}
+/* mushuk bitta: oynaga sakraganda sahifadagi joyi bo'sh turadi */
+html.oy-on body>:not(.oy) .kb{visibility:hidden}
 .oy svg{display:block;overflow:visible}
 .oy-m{display:flex;justify-content:center;position:relative;z-index:1;margin-bottom:-9px;padding-top:4px;pointer-events:none}
 .oy-m .kb{pointer-events:auto;margin:0}.oy-m .ks{width:136px;height:auto}
@@ -842,7 +844,7 @@ html.oy-on{overflow:hidden}
 .oy-h{position:absolute;left:50%;bottom:14px;margin-left:-12px}
 .oy-h circle:first-child{fill:#4A3658}
 /* ikki narsa bitta javonda turadi */
-.oy-t{position:relative;display:flex;justify-content:space-around;margin:12px -22px 0;padding:0 14px}
+.oy-t{position:relative;display:flex;align-items:flex-end;justify-content:space-around;margin:12px -22px 0;padding:0 14px}
 .oy-t::before{content:"";position:absolute;left:-1px;right:-1px;bottom:0;height:46px;border:solid var(--line);border-width:2.500px 0;background:linear-gradient(rgba(255,255,255,.4) 3px,transparent 3px 38px,rgba(60,20,20,.24) 38px),var(--wood)}
 .oy-t button{position:relative;flex:0 1 150px;min-width:0;padding:0 0 9px;border:0;background:none;color:#2B1B3D;-webkit-user-select:none;user-select:none}
 .oy-t button>span{display:block;transform-origin:50% 100%;transition:scale .16s cubic-bezier(.3,1.700,.5,1),translate .2s cubic-bezier(.3,1.700,.5,1),filter .2s}
