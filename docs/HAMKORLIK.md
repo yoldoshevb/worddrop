@@ -1306,3 +1306,14 @@ Egasining talablari: hammasi 100% LaTeX bo'lsin, joy keng va tartibli bo'lsin, i
 - Ism tartibi: kirish ma'lumoti, keyin odamning o'z `wd_profiles`/`profiles` yozuvi (`kim()`, faqat o'z qatori, qurilmada saqlanadi, chiqqanda o'chadi), keyin email boshi. Rasm faqat o'z profil rasmi yoki Google rasmi (`K.face()`).
 - Pro belgisi: qizil muhr o'rniga tilla muhr va lenta. Birinchi kirganda muhr bosiladi (`HB.yangi()`).
 - Ko'rik (faqat sinov nusxasida, haqiqiy hisobsiz): `profil.html?h=yangi|uzun|kop|pro|mehmon[&tun=1][&rasm=1]`. Sinov: `node test/sinov.cjs dist hisob`.
+
+## 2026-12-30 — Kutubxona: profil qayta chizildi, profil rasmi, liga, kirish, tovushlar, kitob qalinligi (tarmoq `kutubxona`, main'da emas) (egasi: «birozgina zerikarliroq, guldon orqasiga gul, va biroz rough», «ball asosida liga bo'lsin», «kitoblarni ham biroz vaznli qiling»)
+- Profil: kunning sanasi gulchambarda, guldonda dasta, zarhal ramka, ismli lenta, so'zlar bankasi va yonida so'z varag'i, tokchada ochilgan kitoblarning yoni. `35-hisob.js`, `36-*.js`, `src/css/xisob.css`.
+- Profil rasmi: tanlash, surish, kattalashtirish, saqlash. Kichik kvadrat bo'lib `profiles.avatar` ga yoziladi, WordDrop bilan umumiy. WordDrop sinxronlashi uni ustidan yozishi mumkin.
+- Ball: tugatilgan har bob uchun `max(3, round(asar so'zlari / boblar / 100))`. Olti liga: Varaq, Daftar (40), Risola (200), Jild (800), Devon (2 500), Qomus (7 000). `37-liga.js`, sahifa `#liga`. Haftalik uyum Toshkent vaqti bilan dushanbadan.
+- Reyting bazasi: `backend/supabase/migrations/20261230130000_lit_league.sql` yozildi va sinov Postgres'ida tekshirildi, JONLI BAZAGA QO'YILMAGAN. Faqat qo'shimcha: bitta jadval, bitta funksiya. Anonim hisob kira olmaydi, email va id chiqmaydi, bir kunda 60 ming so'zdan ko'pi sanalmaydi. Qo'yilmaguncha liga «Umumiy reyting hali ochilmadi» deydi.
+- Kirish va hisob ochish kutubxonaning o'zida: Telegram va Google. Google yangi manzilda ishlashi uchun Supabase Auth Redirect URLs ga `https://kutubxona.worddrop.uz/**` qo'shiladi (egasining «ha» si bilan).
+- Tovushlar: `public/t/` da 9 ta qisqa fayl, balandligi `src/tovush.json` da. Musiqa qutisi hammasini o'chiradi. Fon musiqasi yo'q. ElevenLabs bilan bir marta yaratilgan, qayta yaratilmasin. Mushukning «Maxfiy bog'» gapi ham yozildi, endi 85 ta.
+- Kitob qalinligi boblar sonidan: muqova yonida va tepasida varaqlar ko'rinadi, hamma tokchada.
+- Tanlangan manzil: kutubxona.worddrop.uz. Hali ulanmagan.
+- Tekshirilmagan: haqiqiy telefon, haqiqiy hisob bilan kirish, Telegram ichi. Tovushlarni hech kim quloq bilan eshitmagan.
