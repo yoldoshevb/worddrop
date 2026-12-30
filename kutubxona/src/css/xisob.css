@@ -135,6 +135,7 @@
  .hb-gl.ik{grid-template-columns:1fr 1fr;gap:18px}
  .hb-no.b{display:flex;flex-direction:column;justify-content:flex-end}
  .hb-ka{margin:24px 20px 18px}
+ .hb-ic:not(.bir) .hb-kp{height:214px}.hb-ic:not(.bir) .hb-sz{height:240px;padding-top:15px;background:linear-gradient(transparent 58px,#E5A09A 58px 60px,transparent 60px) var(--card)}.hb-ic:not(.bir) .hb-sz b{font-size:31px;height:45px}.hb-ic:not(.bir) .hb-sz span{font-size:20px;-webkit-line-clamp:3}.hb-ic:not(.bir) .hb-sz small{font-size:16px;margin-top:6px}.hb-ic:not(.bir) .hb-sz .yo{margin-top:52px;font-size:18px}.hb-ic:not(.bir) .hb-sz.tu{translate:0 226px}
  .hb-qt{padding-left:22px}
  .hb-pl{flex-basis:170px}
 }
