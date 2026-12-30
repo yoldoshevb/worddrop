@@ -1,8 +1,10 @@
 {
-  // Kutubxona: statik sayt, SATScholar bilan bir xil tuzilish. Manzil (routes) Bexruz tanlagach qo'shiladi.
+  // Kutubxona: statik sayt, SATScholar bilan bir xil tuzilish. Paketsiz: root /kutubxona, build `node build.mjs`, deploy `npx wrangler deploy`.
   "name": "kutubxona",
   "compatibility_date": "2026-12-01",
   "assets": { "directory": "./dist", "not_found_handling": "404-page", "html_handling": "auto-trailing-slash" },
-  "workers_dev": true,
-  "preview_urls": true
+  // Asosiy manzil. Birinchi deploy sayt manzilini hammaga ochadi, shuning uchun faqat Bexruzning aniq «ha» sidan keyin.
+  "routes": [{ "pattern": "kutubxona.worddrop.uz", "custom_domain": true }],
+  "workers_dev": false,
+  "preview_urls": false
 }
