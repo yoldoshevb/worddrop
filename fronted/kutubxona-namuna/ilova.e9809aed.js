@@ -373,8 +373,8 @@ function kun(t){var d=new Date(t);return ('0'+d.getDate()).slice(-2)+'.'+('0'+(d
 function ochil(){var A=K.all();return Object.keys(A).filter(function(i){return by[i]&&A[i].t}).sort(function(a,b){return A[b].t-A[a].t})}
 function qator(L){var o='',A=K.all(),i;for(i=0;i<3;i++){var b=by[L[i]];o+=b?'<li><a href="#k-'+b.i+'"><time class="tq'+(hs(b.i)%3)+'">'+kun(A[b.i].t)+'</time><span><b>'+esc(short(b))+'</b><small>'+(fin(b.i)?'oxirigacha o\'qilgan':(nowCh(b.i)+1)+'-bob')+'</small></span></a></li>':'<li class="bo">'+(i||L.length?'':'<span>Birinchi kitobingiz shu yerga yoziladi.</span>')+'</li>'}return '<ol class="hb-ql">'+o+'</ol>'}
 function karta(u,L){var n=K.name(),d=u.created_at&&new Date(u.created_at),pro=K.isPro(),z=n.length>24?' u3':n.length>15?' u2':'';
- return '<div class="hb-ka'+(pro?' olt':'')+(fresh>Date.now()-900?' yg':'')+'"><div class="hb-kb"><div>'+(n?'<p>Kitobxon kartasi</p>':'')+'<h1 class="'+z+'">'+(n?esc(n):'Kitobxon kartasi')+'</h1>'+(d&&!isNaN(d)?'<p class="sm">'+d.getFullYear()+'-yil '+d.getDate()+'-'+OYL[d.getMonth()]+'dan beri</p>':'')+'</div><span class="hb-mj'+(K.face()?' ra':'')+'">'+face()+muhr(n?n.trim().charAt(0).toUpperCase():'',pro)+'</span></div>'+
-  (pro?'<p class="hb-po">Pro yoniq, hamma bob ochiq</p>':'')+qator(L)+'<i class="hb-te"></i></div>'}
+ return '<div class="hb-ka'+(pro?' olt':'')+(fresh>Date.now()-900?' yg':'')+'"><div class="hb-kb"><div>'+(n?'<p>Kitobxon kartasi</p>':'')+'<h1 class="'+z+'">'+(n?esc(n):'Kitobxon kartasi')+'</h1>'+(d&&!isNaN(d)?'<p class="sm">'+d.getFullYear()+'-yil '+d.getDate()+'-'+OYL[d.getMonth()]+'dan beri</p>':'')+(pro?'<p class="hb-po">Pro yoniq, hamma bob ochiq</p>':'')+'</div><span class="hb-mj'+(K.face()?' ra':'')+'">'+face()+muhr(n?n.trim().charAt(0).toUpperCase():'',pro)+'</span></div>'+
+  qator(L)+'<i class="hb-te"></i></div>'}
 function varaq(){return '<div class="hb-ka kir"><h1>Hisobga kirish</h1><p class="hb-iz">WordDrop hisobingiz shu yerda ham ishlaydi. Qaysi usul bilan ochgan bo\'lsangiz, o\'shani tanlang.</p><div id="lg">'+lgn()+'</div><i class="hb-te"></i></div>'}
 
 /* ---- so'zlar qutisi ---- */
@@ -410,7 +410,7 @@ function html(){var u=K.user(),L=ochil(),n=yig(),pro=K.isPro(),bor=u||L.length||
  return '<div class="hb'+(u?'':' me')+'"><div class="hb-xo"><div class="hb-us0">'+taqvim()+'<button class="kb" data-cat aria-label="Mushukka tegish">'+kat()+'</button>'+koza()+'</div>'+tepa()+
   '<div class="hb-ta">'+ustun('l')+ustun('r')+'<div class="hb-ic'+(bor?'':' bir')+'"><div class="hb-no a">'+(u?karta(u,L):varaq())+'</div>'+
   (bor?'<div class="hb-no b">'+quti(n)+'</div><div class="hb-no c">'+tokcha(L)+'</div>':'')+
-  '<div class="hb-gl'+(u&&!pro?' ik':'')+'">'+(u&&!pro?galadon(PROU,'Pro\'ni ko\'rish','Hamma kitobning hamma bobi ochiladi',' target="_blank" rel="noopener"'):'')+galadon('https://worddrop.uz/app.html','WordDrop\'ni ochish','Tokchangiz va Pro u yerda ham shu hisobda')+'</div></div></div>'+oyoq()+'</div>'+
+  '<div class="hb-gl'+(u&&!pro?' ik':'')+'">'+(u&&!pro?galadon(PROU,'Pro\'ni ko\'rish','Hamma kitobning hamma bobi ochiladi',' target="_blank" rel="noopener"'):'')+galadon('https://worddrop.uz/app.html','WordDrop\'ni ochish','Xuddi shu hisob, tokcha va Pro')+'</div></div></div>'+oyoq()+'</div>'+
   '<div class="hb-pl">'+(u?'<button class="hb-gi" data-exit aria-label="Hisobdan chiqish">'+gilam()+'</button>':'')+'</div></div>'}
 /* eshik oldidagi to'qilgan gilamcha: chiqish */
 function gilam(){var i,o='',q='';for(i=0;i<13;i++){o+='M'+(27-i*1.25)+' '+(6+i*4)+'l-8 1.500';q+='M'+(233+i*1.25)+' '+(6+i*4)+'l8 1.500'}

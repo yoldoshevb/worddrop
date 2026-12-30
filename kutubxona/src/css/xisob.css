@@ -38,7 +38,8 @@
 .hb-ra .hb-qs{position:absolute;left:8px;top:-13px}
 .hb-mj.ra .hb-mu{position:absolute;left:-13px;top:58px;width:50px}
 .olt .hb-mj.ra{min-height:122px}
-.hb-po{font-weight:700;font-size:15.500px;padding:8px 0 0;color:#7A4A0C}
+.hb-kb p.hb-po{color:#7A4A0C;margin-top:3px}
+.hb-mh{font:800 32px/1 Grandstander,sans-serif}
 .hb-ql{list-style:none;margin:0;padding:0;position:relative}
 .hb-ql::before{content:"";position:absolute;left:78px;top:0;bottom:0;border-left:2px solid #E5A09A}
 .hb-ql li{min-height:52px;border-bottom:2px solid #B9CDE2;display:flex}
@@ -113,9 +114,9 @@
 .hb-ga:active .hb-gf{scale:1.03;translate:0 4px}
 /* oyoqlar, pol va gilamcha */
 .hb-oy2{position:relative;height:72px;margin:0 9px;z-index:0}
-.hb .hb-oo{position:absolute;left:0;top:-3px;overflow:hidden}.hb .hb-oo.r{left:auto;right:0;transform:scaleX(-1)}
-.hb-om{position:absolute;left:60px;right:60px;top:-1.500px;height:12px;background:var(--lq);border:solid var(--line);border-width:3px 0}
-.hb-ox{position:absolute;left:50%;margin-left:-58px;top:6px}
+.hb .hb-oo{position:absolute;left:0;top:-2.500px;overflow:hidden}.hb .hb-oo.r{left:auto;right:0;transform:scaleX(-1)}
+.hb-om{position:absolute;left:60px;right:60px;top:-1px;height:12px;background:var(--lq);border:solid var(--line);border-width:3px 0}
+.hb-ox{position:absolute;left:50%;margin-left:-58px;top:6.500px}
 .hb-sy{position:absolute;left:6px;right:-4px;bottom:-4px;height:17px;border-radius:50%;background:#1E0A28;opacity:.25}
 .hb-pl{position:relative;flex:1 0 150px;margin-top:-44px;padding:62px 0 30px;border-top:3px solid var(--line);background:linear-gradient(var(--floor2),var(--floor2)) 0 36px/100% 3px no-repeat,linear-gradient(var(--floor2),var(--floor2)) 0 84px/100% 3px no-repeat,linear-gradient(var(--floor2),var(--floor2)) 0 148px/100% 3px no-repeat,var(--floor)}
 .hb-pl::before{content:"";position:absolute;left:0;right:0;top:-20px;height:17px;background:var(--wall2);border-top:3px solid var(--line)}
