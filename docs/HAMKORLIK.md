@@ -1291,5 +1291,6 @@ Egasining talablari: hammasi 100% LaTeX bo'lsin, joy keng va tartibli bo'lsin, i
 - Sabab: `.gitignore` dagi `*.mp3` tufayli 84 ta ovoz fayli saytga yuklanmagan edi, o'rniga HTML qaytardi. Endi `kutubxona/public/v/` va `fronted/kutubxona-namuna/v/` istisno; sinov fayllar git ichida ekanini tekshiradi, yig'ish har gapning fayli borligini.
 - Ovoz manzilida nusxa belgisi bor (`v/hi.mp3?<belgi>`): mp3 bir yil keshlanadi, fayl almashsa belgi o'zi o'zgaradi.
 - Xabar asl sababni aytadi: internet yo'q, sekin, fayl topilmadi yoki brauzer ijro eta olmadi. Telefon va Telegram ovozni faqat bosishdan keyin ochadi, shuning uchun birinchi bosishda pleyer jim tovush bilan ochib qo'yiladi.
-- Ko'rik (faqat sinov nusxasida): `ovoz.html#mushuk`, pleyer holati va hamma faylni ijro qilib ko'rish.
+- Server mp3 ni bo'laklab bermaydi (Range so'roviga 200): iPhone chala olmasa, fayl to'liq olinib (blob) shu pleyerda qayta chalinadi.
+- Ko'rik (faqat sinov nusxasida): `ovoz.html#mushuk`, pleyer holati va hamma faylni ijro qilib ko'rish; `?buz` va `?yoq` xato holatlarini sinaydi.
 - `…q` bilan tugagan gaplar (kayfiyat va rad javoblari) ovozsiz yozilgan: ovoz yoniqda ular berilmaydi (`deal`). «Sirli bog'» tavsiyasining ovozi hali yozilmagan.

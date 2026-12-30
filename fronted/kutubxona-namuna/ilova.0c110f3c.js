@@ -672,11 +672,12 @@ document.addEventListener('pointermove',function(e){if(e.pointerType==='mouse'){
 /* ---- gapirish: og'iz ovozning o'z kuchi bilan yuradi ---- */
 var aud=null,ovz=0,ovt={},VV='650390b2',JIM='data:audio/wav;base64,UklGRiwAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQgAAACAgICAgICAgA==';
 function vurl(id){return 'v/'+vsrc(id)+'.mp3?'+VV}
-/* ovoz chiqmasa, asl sababi aytiladi: internet, fayl yoki brauzer */
-function nega(e,u){if(e&&e.name==='AbortError')return;var T1='Internetga ulanib bo\'lmadi. Ulanishni tekshirib, qayta bosib ko\'ring.';
- if(e&&e.name==='NotAllowedError'){if(!ovt.r){ovt.r=1;toast('Brauzer ovozni to\'xtatib qoldi. Ekranga bir bosing, keyingi gap ovozli chiqadi.')}return}
- if(navigator.onLine===false||!window.fetch)return toast(T1);
- fetch(u,{cache:'no-store'}).then(function(r){toast(r.ok&&/audio/.test(r.headers.get('content-type')||'')?'Bu brauzer mushuk ovozini ijro eta olmadi. Boshqa brauzerda ochib ko\'ring.':'Mushukning bu gapi saytda topilmadi. Internetingiz joyida, xato bizda.')},function(){toast(T1)})}
+/* ovoz chiqmasa: avval fayl to'liq olinib qayta chalinadi (ayrim iPhone'lar bo'laklab bermaydigan serverdan chala olmaydi), bo'lmasa asl sababi aytiladi */
+function nega(e,u,T,go2,mute){if(e&&e.name==='AbortError')return mute();var T1='Internetga ulanib bo\'lmadi. Ulanishni tekshirib, qayta bosib ko\'ring.';function de(s){if(talk===T)toast(s);mute()}
+ if(e&&e.name==='NotAllowedError'){mute();if(!ovt.r){ovt.r=1;toast('Brauzer ovozni to\'xtatib qoldi. Ekranga bir bosing, keyingi gap ovozli chiqadi.')}return}
+ if(navigator.onLine===false||!window.fetch)return de(T1);
+ fetch(u,{cache:'no-store'}).then(function(r){if(!r.ok||!/audio/.test(r.headers.get('content-type')||''))return de('Mushukning bu gapi saytda topilmadi. Internetingiz joyida, xato bizda.');
+  return r.blob().then(function(b){if(talk!==T||T.on)return;if(ovt.b)URL.revokeObjectURL(ovt.b);aud.src=ovt.b=URL.createObjectURL(b);return aud.play().then(go2,function(x){if(x&&x.name==='AbortError')return mute();de('Bu brauzer mushuk ovozini ijro eta olmadi. Boshqa brauzerda ochib ko\'ring.')})})}).catch(function(){de(T1)})}
 /* telefon va Telegram faqat bosishdan keyin ovozga ruxsat beradi: birinchi bosishda pleyer jim tovush bilan ochib qo'yiladi */
 document.addEventListener('click',function(){if(ovz||!st.v||talk&&(!talk.on||talk.a))return;aud=aud||new Audio();try{aud.src=JIM;var p=aud.play();if(p&&p.then)p.then(function(){ovz=1},function(){})}catch(e){}},true);
 function vsrc(id){return id==='qayta'?'open':id}
@@ -686,7 +687,8 @@ function say(id,end){hush();var L=VO[vsrc(id)];if(!L){setTimeout(function(){if(e
  L[0].split(' ').forEach(function(w,i){T.w.push([L[1][i]/100,w.toLowerCase().replace(/[^aeiouy]/g,'')])});
  function mute(){if(talk===T&&!T.on){T.on=1;T.t0=performance.now();lit(fr)}}
  if(st.v){aud=aud||new Audio();var u=vurl(id);aud.src=u;try{var p=aud.play();if(fr)try{aud.currentTime=fr}catch(e){}
-   if(p&&p.then)p.then(function(){ovz=1;if(talk===T){T.on=1;T.a=1}else if(!talk)aud.pause()},function(e){if(talk===T&&!T.on){nega(e,u);mute()}});else T.on=T.a=1}catch(e){mute()}
+   function go2(){ovz=1;if(talk===T){T.on=1;T.a=1}else if(!talk)aud.pause()}
+   if(p&&p.then)p.then(go2,function(e){if(talk===T&&!T.on)nega(e,u,T,go2,mute)});else T.on=T.a=1}catch(e){mute()}
    setTimeout(function(){if(talk===T&&!T.on){aud.pause();mute();toast('Internet sekin, ovoz yetib kelmadi. Gapni matnda o\'qib turing.')}},6000)}else mute();
  if(RM&&!st.v)hush();else if(RM){lit(1e9);aud.onended=function(){if(talk===T)hush()}}
  lastIn=performance.now();go()}
