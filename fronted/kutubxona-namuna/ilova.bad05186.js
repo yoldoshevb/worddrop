@@ -1729,7 +1729,7 @@ function draw(n){var h=(location.hash||'#xona').slice(1),t='xona',o,r=rt1(h);
  else if(h==='katalog'){o=katalog();t='katalog'}else if(h==='meniki'){o=mine();t='meniki'}else if(h==='mushuk'){o=cat()}else if(h==='hisob'){o=HB.html();t='hisob'}else if(h==='liga'){o=LP.html();t='hisob'}else{h='xona';o=home()}
  RD.close();RS.reset();m.innerHTML=o;cur=h;document.title=title(h,r);if(r)RD.open(r.id,r.i);if(h==='katalog')find();else lay(),bind(h==='mushuk'?mind():'idle');if(h.indexOf('k-')===0)more(h.slice(2));if(h==='hisob')HB.go();if(h==='liga')LP.go();
  [].forEach.call(document.querySelectorAll('[data-n]'),function(a){if(a.getAttribute('data-n')===t)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')})}
-var NOM='Kutubxona';
+var NOM='Bookshelf';
 function title(h,r){var b=r?by[r.id]:h.indexOf('k-')===0?by[h.slice(2)]:null;return(b?short(b)+(r?', '+(r.i+1)+'-bob':''):h==='katalog'?'Katalog':h==='meniki'?'Mening tokcham':h==='mushuk'?'Mushuk maslahati':h==='hisob'?'Hisob':h==='liga'?'Kitobxonlar ligasi':h.indexOf('j-')===0&&S[h.slice(2)]?S[h.slice(2)][0]:'')+(h==='xona'?NOM:' | '+NOM)}
 var tt;function toast(s){var e=document.getElementById('toast');e.textContent=s;e.hidden=false;clearTimeout(tt);tt=setTimeout(function(){e.hidden=true},4200)}
 var seen=0,pos={},wantQ=0;

@@ -2,7 +2,7 @@
    --namuna: qidiruv tizimlari ko'rmaydigan sinov nusxasi. */
 import fs from 'node:fs';import path from 'node:path';import crypto from 'node:crypto';import {fileURLToPath} from 'node:url';
 const root=path.dirname(fileURLToPath(import.meta.url)),a=process.argv,out=path.resolve(a.includes('--out')?a[a.indexOf('--out')+1]:path.join(root,'dist')),demo=a.includes('--namuna');
-const NOM=process.env.NOM||'Kutubxona';
+const NOM=process.env.NOM||'Bookshelf';
 const rd=f=>fs.readFileSync(path.join(root,f),'utf8'),h8=s=>crypto.createHash('sha256').update(s).digest('hex').slice(0,8);
 const ls=(d,e)=>fs.readdirSync(path.join(root,d)).filter(f=>f.endsWith(e)).sort();
 if(fs.existsSync(out)){if(out===root||!fs.existsSync(path.join(out,'.kutubxona')))throw new Error('Bu papka yig\'uvchiniki emas: '+out);fs.rmSync(out,{recursive:true})}

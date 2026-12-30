@@ -6,7 +6,7 @@ December entries group changes by date. The earlier version numbers below are pr
 
 ## 2026-12-29 · Standalone library, preview only
 
-- The library is being built as its own app on the same accounts, progress and Pro as WordDrop. It is on a preview branch and is not live.
+- The library is being built as its own app on the same accounts, progress and Pro as WordDrop. It is on a preview branch and is not live. It is named Bookshelf.
 - Each of the 45 books has its own door, its own place behind it and its own objects that open as you learn words. The scenes hold places and things, not people, and all books share one structure.
 - In Pride and Prejudice the library's own cat now walks with you, dressed for the period. It sits and watches when you stop scrolling for five seconds and gets up when you go on. The room, chandelier, fireplace, painting and fans were redrawn.
 - Frankenstein was redrawn as a Gothic laboratory: a stone tower door, a traceried window on the stormy Alps and a copper lightning coil. Words are now glass vessels that light up with a spark, and the cat wears brass goggles and a leather apron.

@@ -1,6 +1,6 @@
-# Kutubxona
+# Bookshelf
 
-WordDrop bilan bitta hisob, bitta baza va bitta Pro'da ishlaydigan alohida kutubxona ilovasi. Paketsiz: oddiy JS, CSS va o'z yig'uvchisi.
+Saytdagi nomi Bookshelf (`build.mjs` dagi `NOM`), papka va tarmoq nomi `kutubxona`. WordDrop bilan bitta hisob, bitta baza va bitta Pro'da ishlaydigan alohida kutubxona ilovasi. Paketsiz: oddiy JS, CSS va o'z yig'uvchisi.
 
     node build.mjs                 # dist/ ga yig'adi
     node build.mjs --out X --namuna  # qidiruvga chiqmaydigan sinov nusxasi
