@@ -964,7 +964,7 @@ html.oy-on body>:not(.oy) .kb{visibility:hidden}
 .bq summary{cursor:pointer;font:700 19px/1.2 Grandstander,sans-serif;padding:12px 0}
 .bq-x{padding-top:18px}
 .bq-o .oy-m{margin-bottom:-13px;pointer-events:auto}.bq-o .oy-m .sg{width:132px}
-.bq-o .oy-k{padding-bottom:50px}.bq-o .oy-k::after{content:"";position:absolute;left:50%;bottom:16px;width:15px;height:15px;margin-left:-10px;border:2.500px solid var(--line);border-radius:50%;background:#4A3658}
+.bq-o .oy-k{padding-bottom:24px}.bq-o .oy-k:has(.btn:disabled){padding-bottom:46px}
 .bq-o .oy-k.ke{padding-left:12px;padding-right:12px}
 .bq-o .bq-m{justify-content:center;margin-top:8px}.bq-o .bq-m input{width:4.300em;margin:0;height:50px;padding:6px 4px 0}
 .bq-o .btn{color:#fff}.bq-o .btn:disabled,.bq .btn:disabled{filter:saturate(.4);opacity:.75}
