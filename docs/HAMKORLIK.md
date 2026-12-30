@@ -1338,3 +1338,8 @@ Egasining talablari: hammasi 100% LaTeX bo'lsin, joy keng va tartibli bo'lsin, i
 - Ruxsat etilgan manzillar: Supabase Auth Redirect URLs ga `https://bookshelf.worddrop.uz/**` kerak (Google bilan kirish uchun, egasi qo'shadi). Telegram orqali kirish va funksiyalarda ro'yxat yo'q (CORS `*`). Parolni Telegram orqali tiklash WordDrop manziliga qaytaradi (`tg-bot` dagi `PWR_ORIGINS`): WordDrop yopiq payt buni ko'rib chiqish kerak.
 - WordDrop'ni yopish ishi (`tamir-yopilish` tarmog'i) hali eski manzilni ishlatadi: `tg-v101/tamir.ts`, `migrations/20261230010000_wd_tamir.sql`, `fronted/tamir/index.html`, `satscholar/public/tamir/index.html`, `docs/TAMIR.md`. Yoqishdan oldin almashtiriladi.
 - Egasi Cloudflare'da tarmoqni `kutubxona` ga o'tkazgandan keyin bu tarmoqqa har push saytni ochadi, shuning uchun aniq «ha» siz push qilinmaydi.
+
+## 2026-12-30 — Bookshelf hammaga ochiladi (egasi, 19:06 UTC: «ha hammaga oching»)
+- Bu push bilan `bookshelf` Worker'i birinchi marta deploy bo'ladi va `bookshelf.worddrop.uz` ochiladi. Cloudflare build sozlamalarini va Supabase Redirect URLs ni egasi o'zi kiritgan.
+- Bundan keyin `kutubxona` tarmog'iga har push jonli saytni yangilaydi: har safar alohida «ha» kerak. Sinov ishlari boshqa tarmoqda qilinadi.
+- WordDrop ichidagi kutubxona o'zgarmadi, `main` ga tegilmadi.
