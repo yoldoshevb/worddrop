@@ -1157,6 +1157,13 @@ Egasining talablari: hammasi 100% LaTeX bo'lsin, joy keng va tartibli bo'lsin, i
 - Egasi belgilagan buyumlar noldan chizildi: tepadagi tasma, qandil, kamin va olov, kartina, yelpig'ichlar, butun xona. Tunda qandil, sham va olov yonib turadi (`nurlar`).
 - Tekshirildi: haqiqiy brauzerda telefon va kompyuter kengligida, kunduz va tunda; 45 kitobning sinovi. Tekshirilmadi: haqiqiy telefon.
 
+## 2026-12-30 — Kutubxona: Jarayon noldan chizildi (tarmoq `kutubxona`, main'da emas) (egasi: «takroriy jismlar ko'p bo'lmasin, kalit, bir xil ko'rinishli kitoblar, bir xil portret suratlari», «eshikga kalit to'g'ri kirsin»)
+- Faqat `src/mavzu/kafka-the-trial.js` o'zgardi. Sahnada bir xil buyum ikki marta turmasin: sakkiz qulfning har biri boshqa (jez, yurak, harfli, baliq, qalqon, seyf diski, qo'ng'iz, gotik), javon kataklari har xil, kartina, soat va chiroq bittadan. Qulflarda kalit yo'q, yagona kalit tashqi eshikniki.
+- Eshiklar qatori (`qator()`): eman, tosh ravoq, peshtoqli, gotik, so'nggi nur. Taxminan har ikki bobda yana biri ochiladi, oxirgi bobda hammasi ochiq.
+- `joy.J` da aynan sakkiz joy (bobdagi so'z soni). Bosh harf (`cap`) ichida SVG matn ishlatilmaydi: u xatboshi matniga qo'shilib ketadi, belgi `path` bilan chiziladi.
+- Tungi chiroqlar: `nurlar` xona ichida, `oldi` tashqi eshik oldida. Ikkalasining joyi boshqa.
+- Ko'rilgan: haqiqiy brauzerda telefon va kompyuter kengligida, kunduz va tunda. Haqiqiy telefonda sinalmagan.
+
 ## 2026-12-29 — Kutubxona: Ishontirish noldan chizildi (tarmoq `kutubxona`, main'da emas) (egasi: «belgilangan qismlarini sifatliroq va aniqligini 5x dan oshirib, nafis va o'ziga xos qiling», «eshikga kalit to'g'ri kirsin»)
 - Joy: Laym portiga qaragan yozuv xonasi. Oval suratlar (kema, guldon), shokilali parda, stolda ochiq turgan xat, tugmali kreslo, gilam. Buyum: tasma bog'langan yong'oq quticha, ichida kemacha, yurak, gul, xat yoki chig'anoq. Derazadagi kema bobma-bob suzib o'tadi.
 - Eshik: Bat shahri toshidan uy oldi, yelpig'ich oyna, ko'k ikki tabaqali eshik. Bosh harf naqshli yozuv qutichasi ustida turadi, uni hech narsa yopmaydi.
