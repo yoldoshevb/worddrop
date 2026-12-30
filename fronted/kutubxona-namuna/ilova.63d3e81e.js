@@ -526,7 +526,7 @@ function farq(a,b){a=lum(a);b=lum(b);return (Math.max(a,b)+.05)/(Math.min(a,b)+.
 /* kitobning qalinligi boblar soniga qarab: 5 bobli hikoya yupqa, 96 bobli roman qalin */
 function qal(b){return Math.round(17+45*Math.pow(Math.min(1,Math.max(0,b.n-4)/92),.62))}
 function kitob(i){var b=by[i],k=b.k||[],f=/^#[0-9a-f]{6}$/i.test(k[0]||'')?k[0]:'#6F45C9',a=/^#[0-9a-f]{6}$/i.test(k[1]||'')?k[1]:'',s=hs(i),
-  t=a&&farq(f,a)>=4.5?a:lum(f)>.34?'#2B1B3D':'#FFF5DC',z=a&&farq(f,a)>=1.7?a:lum(f)>.34?'#2B1B3D':'#E9C46A',n=short(b),h=Math.round(136+(b.h-1.33)*110+(s%9)),w=qal(b),h=Math.max(h,n.indexOf(' ')<0||w<46?Math.min(184,Math.round(n.length*8+68)):0),fs=Math.min(16.5,(h-64)/(n.length*.66)),two=fs<12.5&&n.indexOf(' ')>0,p=part(i),fn=fin(i);
+  t=a&&farq(f,a)>=4.5?a:lum(f)>.34?'#2B1B3D':'#FFF5DC',z=a&&farq(f,a)>=1.7?a:lum(f)>.34?'#2B1B3D':'#E9C46A',n=short(b),h=Math.round(136+(b.h-1.33)*110+(s%9)),w=n.length>20&&n.indexOf(' ')>0?Math.max(48,qal(b)):qal(b),h=Math.max(h,n.indexOf(' ')<0||w<46?Math.min(184,Math.round(n.length*8+68)):0),fs=Math.min(16.5,(h-64)/(n.length*.66)),two=fs<12.5&&n.indexOf(' ')>0,p=part(i),fn=fin(i);
  if(two){fs=Math.min(14.5,(h-54)/(Math.max(n.length*.61,8)*.56));if(w<fs*2.3+10){two=0;fs=Math.max(10,Math.min(16.5,(h-64)/(n.length*.66)))}}
  return '<a class="hb-ki n'+(s%4)+(fn?' tm':'')+'" href="#k-'+i+'" style="--bh:'+h+'px;--bw:'+w+'px;--bg:'+f+';--bt:'+t+';--bz:'+z+'" aria-label="'+esc(b.t)+', '+(fn?'o\'qib bo\'lingan':(nowCh(i)+1)+'-bobda')+'">'+(!fn&&p>0?'<i class="le" style="--le:'+Math.round(7+p*17)+'px"></i>':'')+'<span class="mu"><em style="font-size:'+Math.max(10,fs).toFixed(1)+'px"'+(two?' class="ik"':'')+'>'+esc(n)+'</em></span></a>'}
 /* kitob kam bo'lsa ularni ushlab turadigan mis tirgak: chinor bargi */
