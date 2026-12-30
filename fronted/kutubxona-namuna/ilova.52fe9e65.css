@@ -763,3 +763,6 @@ a img{-webkit-user-drag:none}
 @media(min-width:760px){.lp{max-width:720px}.lp-j{margin-top:30px}.lp-j .lg-n{width:86px}.lp-r{padding-left:18px}.lp-r>b{font-size:21px}}
 .lp-pl{box-shadow:0 60px 0 var(--floor)}
 @media(min-width:760px){.hb-ox3{margin-top:58px}}
+.lp{position:relative;z-index:1}
+/* mushuk havoda kutmaydi: kitoblar taxlanib bo'lgach, ustiga sakrab tushadi */
+@media(prefers-reduced-motion:no-preference){.lp-m.u{animation:sakra .38s cubic-bezier(.45,0,.8,.6) .62s both}@keyframes sakra{from{translate:0 -54px;opacity:0}35%{opacity:1}}}
