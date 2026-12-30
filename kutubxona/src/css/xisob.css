@@ -221,7 +221,7 @@
 .lp-y img{width:100%;height:100%;object-fit:cover}.lp-y i{font-style:normal;padding-top:3px}
 .lp-n{flex:1;min-width:0;line-height:1.12;padding-top:3px}.lp-n b{font:700 19px/1.12 Grandstander,sans-serif;overflow-wrap:anywhere}.lp-n.u2 b{font-size:16.500px}
 .lp-n em{font:700 15px/1 Grandstander,sans-serif;color:#B8264A;white-space:nowrap}
-.lp-b{flex:none;font:700 19px/1 Grandstander,sans-serif;padding-top:4px;font-variant-numeric:tabular-nums}
+.lp-b{flex:none;font:700 19px/1 Grandstander,sans-serif;padding-top:4px}
 .lp-g{height:16px;border-top:1.500px solid var(--qt);background:radial-gradient(circle,#8C7F98 1.800px,transparent 2.300px) center/11px 100% no-repeat,radial-gradient(circle,#8C7F98 1.800px,transparent 2.300px) calc(50% - 11px)/11px 100% no-repeat,radial-gradient(circle,#8C7F98 1.800px,transparent 2.300px) calc(50% + 11px)/11px 100% no-repeat}
 .lp-g+.lp-r{border:0}
 .lp-e{padding:24px 22px 24px 30px;text-align:center;line-height:1.4}.lp-e p{text-wrap:balance}.lp-e .btn{margin-top:14px;color:#fff}.lp-e .btn.two{color:var(--text)}

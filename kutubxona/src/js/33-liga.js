@@ -40,7 +40,7 @@ function uy(p){var D=dar(p),o='',i,y,z;
  for(i=0;i<6;i++)o+=umurtqa(i,i===D);
  return '<svg class="uy-s" viewBox="0 0 390 '+BA+'" aria-hidden="true" stroke-linejoin="round" stroke-linecap="round"><radialGradient id="uyg"><stop offset="0" stop-color="#FFF3A8" stop-opacity=".85"/><stop offset=".5" stop-color="#FFE58A" stop-opacity=".34"/><stop offset="1" stop-color="#FFE58A" stop-opacity="0"/></radialGradient>'+o+'</svg>'}
 /* yig'iq holatda ko'rinadigan bo'lak: o'z xonasi va keyingisining bir chekkasi */
-function oyna(D){return D===5?[0,164]:[FL(D)-122,152]}
+function oyna(D){return D===5?[0,155]:[FL(D)-122,147]}
 /* hisob sahifasidagi nishon: o'sha xonadan bitta kichkina uycha */
 var KX=[[104,92],[194,62],[246,56],[175,96],[159,84],[195,60]];
 function nish(d){var k=KX[d],w=k[1],h=w*.68;return '<svg class="lg-n" viewBox="0 0 64 62" width="64" height="62" aria-hidden="true" stroke-linejoin="round" stroke-linecap="round"><svg x="9" y="17" width="46" height="34" viewBox="'+(k[0]-w/2)+' '+(d===5?-94:-h)+' '+w+' '+h+'" preserveAspectRatio="xMidYMid slice">'+(d===5?UYX[5]:UYX[d]).replace(/uyg/g,'uyn')+'</svg><path d="M9 18V51M55 18V51" fill="none" stroke-width="2.200"/>'+
