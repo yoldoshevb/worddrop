@@ -217,7 +217,7 @@ var CSS='body[data-pp]{--lf:#5FA657;--lf2:#3F8752;--lfv:#CDE8A8;--rs:#FF9DB8;--r
  '.gt .oc .tq{transform:translate(0px,0px) rotate(var(--a)) scale(1,1);transition:transform 1.050s cubic-bezier(.35,.1,.35,1.150) calc(var(--w,0ms) + 100ms)}\n'+
  '.nt svg{width:17px;height:22px}\n'+
  '.lv svg{width:30px;height:30px}\n'+
- '@media (min-width:760px){.flb:hover .fw{transform:rotate(3deg)}}\n'+
+ '@media (min-width:760px) and (hover:hover){.flb:hover .fw{transform:rotate(3deg)}}\n'+
  '.qsh .fls{pointer-events:auto}\n'+
  '.qsh .ovl{position:absolute;inset:0;pointer-events:none}\n'+
  '.mst{transition:opacity 1.600s}\n'+

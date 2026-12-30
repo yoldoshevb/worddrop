@@ -29,13 +29,13 @@ body.rding>.top,body.rding>.nav{display:none}
 .tx header{font:400 17px/1.45 "Atkinson Hyperlegible Next",system-ui,sans-serif;color:var(--mu);margin-bottom:30px}
 .tx h1{font-size:33px;line-height:1.08;color:var(--ik);margin:3px 0 7px}
 .tx .hn{margin-top:18px}
-.pa{position:relative;z-index:1;margin:0 0 1em;cursor:pointer;-webkit-tap-highlight-color:transparent;overflow-wrap:break-word;hanging-punctuation:first}
+.pa{position:relative;z-index:1;margin:0 0 1em;cursor:pointer;overflow-wrap:break-word;hanging-punctuation:first}
 .dc{float:left;position:relative;width:3.150em;height:4.600em;margin-right:.42em}
 .dc b{display:block;font:800 5.150em/.8 Grandstander,sans-serif;color:var(--ac);padding-top:.07em}
 .dc svg{position:absolute;left:-.25em;bottom:.34em;width:3.600em;height:auto;overflow:visible}
-.vw{cursor:pointer;text-decoration:underline dotted 2.500px var(--vu);text-underline-offset:.24em;text-decoration-skip-ink:none;border-radius:5px;-webkit-tap-highlight-color:transparent}
+.vw{cursor:pointer;text-decoration:underline dotted 2.500px var(--vu);text-underline-offset:.24em;text-decoration-skip-ink:none;border-radius:5px}
 .vw.on{text-decoration-style:solid;text-decoration-color:var(--vo)}
-.vw.sel{background:var(--soft);box-shadow:0 0 0 3px var(--soft)}
+.vw.sel{text-decoration:underline solid 5px var(--vo);text-underline-offset:.16em}
 .tb{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);border:0;padding:0}
 .tb:focus-visible{position:static;width:auto;height:auto;clip-path:none;min-height:44px;margin:-.6em 0 1em;padding:0 14px;border:2.500px solid var(--line);border-radius:12px;background:var(--card);font:700 16px/1.2 "Atkinson Hyperlegible Next",sans-serif}
 .uz{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .24s ease,opacity .24s ease;font:400 .92em/1.55 "Atkinson Hyperlegible Next",system-ui,sans-serif;color:var(--mu)}
@@ -96,7 +96,7 @@ body.rding>.top,body.rding>.nav{display:none}
 .wd8 button{display:block;width:100%;min-height:46px;padding:8px 0;border:0;border-bottom:2px solid var(--soft);background:none;text-align:left;color:inherit;line-height:1.35;opacity:.72}
 .wd8 .on{opacity:1}
 .wd8 .on b{text-decoration:underline solid 2.500px var(--vo);text-underline-offset:.22em}
-.qs button b,.wd8 b{font-weight:700}
+.qs button b,.wd8 b{font-weight:700}.wd8 b{display:inline-block}
 /* she'r va boshqa mayda qismlar */
 .vl{display:block;padding-left:1.4em;text-indent:-1.4em}
 .vs{hanging-punctuation:none}
@@ -128,7 +128,7 @@ body.rding>.top,body.rding>.nav{display:none}
 @media (max-height:430px){.rt{position:relative}.rb{position:fixed}}
 @media (prefers-reduced-motion:reduce){.rd *{transition:none!important;animation:none!important}}
 /* mavzular uchun umumiy: yakuniy sahnadagi so'z tugmasi va ustki qatlam */
-.fz{position:absolute;padding:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.fz{position:absolute;padding:0;border:0;background:none;cursor:pointer}
 .fz::before{content:"";position:absolute;inset:-5px}
 .fz svg{overflow:visible;position:relative}
 .gs .oz{position:absolute;inset:0;pointer-events:none}
@@ -153,20 +153,36 @@ body.rding>.top,body.rding>.nav{display:none}
 .zka{transform:scale(.01);opacity:0}.s1 .zka{transform:none;opacity:1;transition:transform .6s var(--k,.1s) cubic-bezier(.3,1.6,.5,1),opacity .1s var(--k,.1s)}
 .zos{transform:scaleY(.02);opacity:0}.s1 .zos{transform:none;opacity:1;transition:transform .8s var(--k,0s) cubic-bezier(.3,1.3,.5,1),opacity .1s var(--k,0s)}
 .zes{transition:transform .9s var(--k,0s) cubic-bezier(.5,0,.3,1)}.s1 .zes{transform:scaleX(.14)}
+/* Bosilish: jismning o'zi ezilib qaytadi (uy.css dagi izohga qarang) */
+.bd,[data-f],.rb,.gs{-webkit-user-select:none;user-select:none}
+.bd>svg,[data-f]>svg,.rb,.sp8 svg,.wc,.qs button,.pp i,.sw8 i,.sz button,.wd8 b{transition:scale .13s ease-out,translate .13s ease-out}
+.sw8 i{transition:background .16s,scale .13s ease-out}
+.bd:active>svg{scale:1.05 .93;translate:0 3.5%}
+[data-f]:active>svg{scale:.9}
+.rb:active{scale:.9}.sp8:active svg{scale:.82}
+.wc:active{scale:.985}.wc:has(.sp8:active){scale:none}
+.qs button:not(:disabled):active{translate:0 3px}
+.pp button:active i,.sw8:active i,.sz button:active{scale:.92}
+.wd8 button:active b{translate:3px 0}
+.kl .bd:focus-visible,.kl [data-f]:focus-visible{outline:0}
+.kl .bd:focus-visible>svg,.kl [data-f]:focus-visible>svg{filter:drop-shadow(2px 0 0 var(--violet)) drop-shadow(-2px 0 0 var(--violet)) drop-shadow(0 2px 0 var(--violet)) drop-shadow(0 -2px 0 var(--violet))}
 
 :root{--h1:#A9D98F;--h2:#7CC36A;--h3:#F3D9A0;--fb:#FFC24A;--wn:#A8623A;--wn2:#6E3B24;--lt:#3F8A5C;--sf:#4479D2;--go:#7A3E5C;--go2:#3A1D38;--pn:#EBBF7E;--pn2:#C08A4C;--st:#A9BFCD;--st2:#7C97A9;--st3:#3E5A6B;--cu:#D9824A;--mb:#F7EEDD;--mb2:#D5C4A6;--pr:#B4473A;--wall:#BDE4D4;--wall2:#9FD3BF;--ganch:#FFFFFF;--niche:#5E9F8E;--nicheS:#4A8676;--text:#2B1B3D;--muted:#4F4160;--ink:#2B1B3D;--paper:#FFFFFF;--wood:#F0A848;--wood2:#D98527;--red:#E23B4E;--violet:#6F45C9;--fur:#8E7BD6;--fur2:#6F5DB4;--w2:#D8CFE6;--sky:#AEE3FA;--leaf:#4FAE5B;--clay:#E9B984;--blue:#2F5FD0;--floor:#E58A5B;--floor2:#CF7144;--rug:#C62F55;--line:#2B1B3D;--on:#fff;--cab:#B8622C;--cabt:#D07A3B;--slot:#F4D199;--slotS:#D79F5E;--front:#D98A45;--brass:#FFCF5A;--brass2:#E0A02E;--card:#FFF5DC;--f1:#E4573F;--f2:#3F9C93;--f3:#F07F96;--f4:#7F63C4;--f5:#4479D2;--f6:#6BA94A;--rule:#E9E0EE;--onf:#2B1B3D}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]){--h1:#4E7F5A;--h2:#3A6B47;--h3:#A97F52;--fb:#C98A2C;--wn:#7A4327;--wn2:#4A2717;--lt:#275A3D;--sf:#34589E;--go:#5A2C47;--go2:#2A1430;--pn:#B98A52;--pn2:#7F5630;--st:#6B8496;--st2:#4C6374;--st3:#263B49;--cu:#A55C32;--mb:#CDBFA8;--mb2:#A08F76;--pr:#7E2F2C;--wall:#24504C;--wall2:#1C423F;--ganch:#3C6E68;--niche:#17322F;--nicheS:#0F2523;--text:#FBF4E8;--muted:#CFE0D8;--ink:#140B1F;--paper:#34284A;--wood:#C98230;--wood2:#A5651E;--violet:#8D63EA;--sky:#F29E6B;--leaf:#357D47;--clay:#A97249;--floor:#8C4A35;--floor2:#743A29;--rug:#96274A;--line:#140B1F;--cab:#7C4226;--cabt:#965434;--slot:#B48457;--slotS:#8A5C38;--front:#9A5A32;--brass:#D9A440;--brass2:#AD7A22;--card:#EBD9B4;--f1:#A83C2B;--f2:#2C7570;--f3:#B9536B;--f4:#5D459B;--f5:#305BA6;--f6:#4B7B34;--rule:#4B3C66;--onf:#FFF4E6}}
 :root[data-theme=dark]{--h1:#4E7F5A;--h2:#3A6B47;--h3:#A97F52;--fb:#C98A2C;--wn:#7A4327;--wn2:#4A2717;--lt:#275A3D;--sf:#34589E;--go:#5A2C47;--go2:#2A1430;--pn:#B98A52;--pn2:#7F5630;--st:#6B8496;--st2:#4C6374;--st3:#263B49;--cu:#A55C32;--mb:#CDBFA8;--mb2:#A08F76;--pr:#7E2F2C;--wall:#24504C;--wall2:#1C423F;--ganch:#3C6E68;--niche:#17322F;--nicheS:#0F2523;--text:#FBF4E8;--muted:#CFE0D8;--ink:#140B1F;--paper:#34284A;--wood:#C98230;--wood2:#A5651E;--violet:#8D63EA;--sky:#F29E6B;--leaf:#357D47;--clay:#A97249;--floor:#8C4A35;--floor2:#743A29;--rug:#96274A;--line:#140B1F;--cab:#7C4226;--cabt:#965434;--slot:#B48457;--slotS:#8A5C38;--front:#9A5A32;--brass:#D9A440;--brass2:#AD7A22;--card:#EBD9B4;--f1:#A83C2B;--f2:#2C7570;--f3:#B9536B;--f4:#5D459B;--f5:#305BA6;--f6:#4B7B34;--rule:#4B3C66;--onf:#FFF4E6}
-*{box-sizing:border-box}
+/* Bosilganda brauzer narsa ustiga shaffof to'rtburchak chizmasin: bu hamma element uchun, istisnosiz */
+*,*::before,*::after{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--wall);color:var(--text);font:400 17px/1.5 "Atkinson Hyperlegible Next",system-ui,sans-serif;padding-bottom:calc(76px + env(safe-area-inset-bottom));overflow-x:hidden}
 h1,h2,h3,.disp{font-family:Grandstander,"Atkinson Hyperlegible Next",system-ui,sans-serif;font-weight:800;line-height:1.15;margin:0;text-wrap:balance}
 p{margin:0}
 a{color:inherit}
 button,input{font:inherit;color:inherit}
-button{cursor:pointer;-webkit-tap-highlight-color:transparent}
+button{cursor:pointer}
 img{display:block;height:auto}
-:focus-visible{outline:3px solid var(--violet);outline-offset:3px;border-radius:4px}
+/* Belgi faqat klaviatura bilan yurilganda chiqadi (html.kl ni 90-ilova.js qo'yadi) */
+:focus{outline:0}
+:where(.kl) :focus-visible{outline:3px solid var(--violet);outline-offset:3px;border-radius:4px}
 .wrap{max-width:1080px;margin:0 auto;padding:0 16px}
 .top{display:flex;align-items:center;gap:10px;min-height:60px}
 .brand{display:flex;align-items:center;gap:9px;text-decoration:none;font-size:23px;margin-right:auto;min-height:44px}
@@ -217,7 +233,7 @@ img{display:block;height:auto}
 .bk .s{display:flex;align-items:center;justify-content:center;height:52px;background:var(--wood);border-top:3px solid var(--line);color:#2B1B3D;font-size:14.5px;font-weight:700;line-height:1.15;padding:3px 7px}
 .bk .s span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .bk:active .c{transform:translateY(-6px)}
-.bk:focus-visible{outline-offset:-4px}
+.bk:focus-visible{outline:0}.kl .bk:focus-visible .c img{outline:3px solid var(--violet);outline-offset:2px}
 .arr{display:none}
 .wallgrid>*{min-width:0}
 /* har tokchaning o'z mebeli: chizma 328 birlik enida, --u bitta birlik */
@@ -283,7 +299,7 @@ img{display:block;height:auto}
 .it .d{flex:1;min-width:0}
 .it b{display:block;font-size:17.5px;line-height:1.2;margin-bottom:3px;text-wrap:balance}
 .it .d span{color:var(--muted);font-size:15.5px;display:block}
-.it:active{background:var(--rule)}
+.it:active .c{translate:0 -4px}
 .none{display:flex;align-items:flex-end;gap:10px;padding:18px 12px 0 18px}
 .none div{flex:1;padding-bottom:20px}
 .none p{margin-bottom:14px}
@@ -479,7 +495,7 @@ img{display:block;height:auto}
 .chp em svg{display:block;width:21px;height:21px}
 .chp.nw{background:var(--wall2);border-radius:12px;border-color:transparent}
 .chp.nw+.chp{border-color:transparent}
-.chp:active{background:var(--rule)}
+.chp:active>i{scale:.84}.chp:active>span{translate:3px 0}
 #btoc .btn{margin-top:14px}
 .who1{list-style:none;margin:4px 0 0;padding:0}
 .who1 li{padding:5px 0}
@@ -504,3 +520,14 @@ img{display:block;height:auto}
 .pro1{display:flex;align-items:center;gap:9px;font-weight:700;margin-top:18px}
 .pro1 svg{width:22px;height:22px;color:#3F8A5C}
 @media(min-width:760px){#btoc .btn,.ask2 .btn{width:auto}.acc .btn{width:100%}}
+/* Bosilish: narsaning o'zi qimirlaydi, atrofida quti chizilmaydi. scale va translate alohida xossa, shuning uchun animatsiyadagi transform buzilmaydi */
+.kb,.bk,.dr,.nav,.brand,.ib,.snd,.cr{-webkit-user-select:none;user-select:none}
+a img{-webkit-user-drag:none}
+.kb .ks,.ib svg,.nav svg,.snd svg,.brand svg,.cr,.it .c,.chp>i,.chp>span,.find .x svg{transition:scale .13s ease-out,translate .13s ease-out}
+.kb:active .ks{scale:1.03 .95;translate:0 2.5%}
+.ib:active svg,.nav a:active svg,.snd:active svg,.find .x:active svg{scale:.82}
+.brand:active svg{translate:0 4px}
+.cont .cr:active{translate:2px 3px;box-shadow:2px 2px 0 var(--floor2)}
+.link:active{translate:0 2px;text-decoration-thickness:3px}
+.kl .kb:focus-visible{outline:0}.kl .kb:focus-visible .ks{filter:drop-shadow(2.5px 0 0 var(--violet)) drop-shadow(-2.5px 0 0 var(--violet)) drop-shadow(0 -2.5px 0 var(--violet))}
+@media (prefers-reduced-motion:reduce){.kb .ks,.ib svg,.nav svg,.snd svg,.brand svg,.cr,.it .c,.chp>i,.chp>span,.find .x svg{transition:none}}

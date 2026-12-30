@@ -1294,3 +1294,9 @@ Egasining talablari: hammasi 100% LaTeX bo'lsin, joy keng va tartibli bo'lsin, i
 - Server mp3 ni bo'laklab bermaydi (Range so'roviga 200): iPhone chala olmasa, fayl to'liq olinib (blob) shu pleyerda qayta chalinadi.
 - Ko'rik (faqat sinov nusxasida): `ovoz.html#mushuk`, pleyer holati va hamma faylni ijro qilib ko'rish; `?buz` va `?yoq` xato holatlarini sinaydi.
 - `…q` bilan tugagan gaplar (kayfiyat va rad javoblari) ovozsiz yozilgan: ovoz yoniqda ular berilmaydi (`deal`). «Sirli bog'» tavsiyasining ovozi hali yozilmagan.
+## 2026-12-30 — Kutubxona: bosilganda to'rtburchak chiqmaydi (uy.css, oqish.css, 90-ilova.js) (egasi: «ana shu shaffof to'g'ri to'rtburchaklar bo'lmasin… bu ham biroz slop belgisi»)
+- Sabab: Android brauzeri bosilgan havola ustiga o'zining shaffof qutisini chizadi (`-webkit-tap-highlight-color`). U faqat `button` da o'chirilgan edi, kitob, tortma, qator va menyu esa havola. Endi `*` da o'chiq. Qidiruv va bob qatorlarining o'z kulrang foni ham olindi.
+- Bosilganda narsaning o'zi javob beradi: mushuk eziladi, kitob ko'tariladi, tortma suriladi, belgi kichrayadi. `transform` animatsiyada band, shuning uchun alohida `scale` va `translate` xossalari ishlatiladi. Yangi `:active` ga fon bo'yalmaydi, sinov ushlaydi.
+- Tanlash belgisi (`:focus-visible`) faqat klaviatura bilan yurganda chiqadi: `html.kl` ni Tab yoki strelka qo'yadi, barmoq va sichqoncha oladi. Chizilgan narsada u shaklning o'z chetidan yuradi.
+- Tarjimasi ochiq so'z orqasidagi quti o'rniga qalin tagchiziq.
+- Ko'rik (faqat sinov nusxasida): `bosish.html#sahifa`, «m» tugmasi bosilgan holatni muzlatadi.

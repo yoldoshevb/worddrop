@@ -43,6 +43,10 @@ async function chap(id,i,o){const T=id+'/'+i,s=await read(id,i,o),R=s.X.RD,c=wor
  ok('js xatosi yo\'q',!s.er.length,s.er[0]);s.w.close();
  for(const id of ['pride-and-prejudice','capek-rur','webster-daddy-long-legs','poe-the-tell-tale-heart','kant-critique-of-pure-reason','nietzsche-thus-spoke-zarathustra'])if(!MV.includes(id)){s=await chap(id,0);s.w.close()}
  s=await chap('poe-the-tell-tale-heart',4);s.w.close();}
+ /* bosilganda to'rtburchak chiqmasin: umumiy qoida bor, uni hech bir mavzu qaytarmagan, :active da fon bo'yalmaydi */
+ {const F=require('fs'),P=require('path'),S=P.join(__dirname,'../src'),A=['css','js','mavzu'].flatMap(d=>F.readdirSync(P.join(S,d)).map(f=>[f,F.readFileSync(P.join(S,d,f),'utf8')]));
+  ok('bosish izi o\'chirilgan',/\*,\*::before,\*::after\{[^}]*-webkit-tap-highlight-color:transparent/.test(A.find(x=>x[0]==='uy.css')[1]));
+  A.forEach(([f,t])=>{ok(f+' bosish izini yoqmagan',!/tap-highlight-color:(?!transparent)/.test(t));ok(f+' :active da fon yo\'q',!/:active[^{}]*\{[^}]*background/.test(t))})}
  /* kitobdagi mushuk: surganda turib yuradi, 5 soniya to'xtasa o'tiradi, kitob yopilsa kutubxonaga qaytadi */
  if(!only||/hamroh|pride/.test(only)){let T=1000,Q=[];const id='pride-and-prejudice',tick=n=>{for(let i=0;i<n;i++){T+=16;const q=Q;Q=[];q.forEach(f=>f(T))}};
   s=await read(id,0,{pre:w=>{w.innerWidth=360;w.requestAnimationFrame=f=>Q.push(f);w.cancelAnimationFrame=()=>{};Object.defineProperty(w.performance,'now',{value:()=>T})}});for(let i=0;i<6;i++){tick(4);await s.wait(20)}if(s.q('[data-wok]')){s.ck('[data-wok]');await s.wait(40)}tick(20);
