@@ -1,5 +1,6 @@
-/* eni=360: tor telefon eni, ichki oynada */
-var ENI=+(new URLSearchParams(location.search).get('eni')||0);if(ENI&&self===top){document.body.innerHTML='<iframe title="tor" style="border:0;width:'+ENI+'px;height:980px" src="'+location.href.replace(/&eni=\d+/,'')+'"></iframe>'}else{
+/* eni=360: tor telefon eni. Oyna torayolmaganda sahifa va @media qoidalari shu enga moslanadi */
+var ENI=+(new URLSearchParams(location.search).get('eni')||0);if(ENI){document.documentElement.style.cssText='max-width:'+ENI+'px;overflow-x:hidden;--u:'+(ENI-32)/328+'px';(function q(rs){[].forEach.call(rs,function(r){if(r.media&&/width/.test(r.media.mediaText)){var t=r.media.mediaText,a=/min-width:\s*([\d.]+)/.exec(t),b=/max-width:\s*([\d.]+)/.exec(t);r.media.mediaText=(!a||ENI>=+a[1])&&(!b||ENI<=+b[1])?'all':'not all'}if(r.cssRules)q(r.cssRules)})})([].concat.apply([],[].map.call(document.styleSheets,function(x){try{return[].slice.call(x.cssRules)}catch(e){return[]}})))}
+{
 /* Faqat sinov nusxasida: profil?h=yangi|uzun|kop|pro|mehmon[&tun=1][&j=o|q][&oyna=0: tanishuv oynasi chiqmaydi][&xato=1: saqlanmaydi]. Haqiqiy hisob ochilmaydi, bazaga hech narsa ketmaydi: namuna odam shu sahifada, xotirada turadi. */
 (function(){var q=new URLSearchParams(location.search),J=({o:'o',q:'q'})[q.get('j')]||'',IS='',h=q.get('h')||'kop',X=window.__X,K=X.K;if(q.get('tun'))document.documentElement.setAttribute('data-theme','dark');
 var ID=['webster-daddy-long-legs','pride-and-prejudice','poe-the-tell-tale-heart','burnett-secret-garden','metamorphosis','kafka-the-trial','austen-persuasion','orwell-1984','hesse-demian','camus-the-plague','montgomery-the-blue-castle','gogol-the-nose','mary-shelley-frankenstein','goethe-sorrows-of-young-werther'],

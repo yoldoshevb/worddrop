@@ -184,7 +184,7 @@
 
 /* ---- kitobxonlar ligasi ---- */
 .lp{max-width:640px}
-.lp .lead{margin-bottom:0}
+.lp .lead{margin-bottom:0;text-wrap:balance}
 /* javon: oltita chiroq. Yong'oq taxta, nomlar o'yib yozilgan, hozirgisi jez taxtachada */
 .lp-j{--yo:#8A4B2C;--yo2:#6C3620;list-style:none;position:relative;display:flex;margin:8px -4px 0;padding:0 8px 55px;-webkit-user-select:none;user-select:none}
 .lp-j::before{content:"";position:absolute;left:5px;right:5px;bottom:0;height:49px;border:2.500px solid var(--line);border-top:0;border-radius:0 0 5px 5px;background:linear-gradient(rgba(25,8,30,.42) 5px,transparent 5px calc(100% - 6px),rgba(25,8,30,.3) calc(100% - 6px)),repeating-linear-gradient(178.500deg,transparent 0 6px,rgba(40,12,20,.13) 6px 7px,transparent 7px 11px,rgba(255,220,170,.07) 11px 12px),var(--yo)}
