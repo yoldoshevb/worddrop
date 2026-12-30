@@ -8,7 +8,7 @@ var ses=null,pro=null,subs=[];
 function ls(k,d){try{var v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}}
 function lsSet(k,v){try{if(v==null)localStorage.removeItem(k);else localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
 function on(f){subs.push(f)}
-function emit(w){subs.forEach(function(f){try{f(w)}catch(e){setTimeout(function(){throw e})}})}
+function emit(w){if(w==='ses'&&ses)kim();subs.forEach(function(f){try{f(w)}catch(e){setTimeout(function(){throw e})}})}
 function err(m,s){var e=new Error(m||'network');e.status=s||0;return e}
 function raw(path,o){o=o||{};var h={apikey:KEY0,Authorization:'Bearer '+(o.token||KEY0)},k;if(o.body!==undefined)h['Content-Type']='application/json';for(k in o.headers||{})h[k]=o.headers[k];
  var c=typeof AbortController!=='undefined'?new AbortController():null,t=c&&setTimeout(function(){c.abort()},o.wait||20000);
@@ -30,8 +30,14 @@ function rpc(n,b){return api('/rest/v1/rpc/'+n,{body:b||{}})}
 function fn(n,b,o){o=o||{};o.body=b;o.soft=1;return api('/functions/v1/'+n,o)}
 function user(){return ses&&ses.user}
 function uid(){var u=user();return u&&u.id}
-function name(){var u=user(),m=u&&u.user_metadata||{};return m.full_name||m.name||(u&&u.email&&!/@tg\./.test(u.email)?u.email.split('@')[0]:'')}
-function out(quiet){var t=ses&&ses.access_token;setSes(null);pro=null;P={};lsSet(LSP,null);if(window.caches)try{caches.delete(CN)}catch(e){}
+/* ism: kirish usuli bermasa, WordDrop'ning o'zida yozilgani olinadi (faqat o'z qatori, rasm ham) */
+var LSK='kutubxona-kim',kim0=null;
+function kim(){var i=uid();if(!i)return;kim0=ls(LSK,null);if(kim0&&kim0.i!==i)kim0=null;function g(p){return api(p,{need:1}).then(function(r){return r&&r[0]||{}},function(){return null})}
+ return Promise.all([g('/rest/v1/wd_profiles?select=first_name,last_name&user_id=eq.'+i),g('/rest/v1/profiles?select=name,avatar&id=eq.'+i)]).then(function(r){if(uid()!==i||!r[0]&&!r[1])return;var a=r[0]||{},b=r[1]||{},k={i:i,n:String([a.first_name,a.last_name].filter(Boolean).join(' ')||b.name||'').trim(),a:/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+\/=]+$/.test(b.avatar||'')?b.avatar:''};
+  if(JSON.stringify(k)===JSON.stringify(kim0))return;kim0=k;lsSet(LSK,k);emit('kim')})}
+function name(){var u=user(),m=u&&u.user_metadata||{},k=kim0&&u&&kim0.i===u.id?kim0.n:'';return u?String(m.full_name||m.name||k||(u.email&&!/@tg\./.test(u.email)?u.email.split('@')[0]:'')||'').trim():''}
+function face(){var u=user(),m=u&&u.user_metadata||{},k=kim0&&u&&kim0.i===u.id?kim0.a:'',g=m.avatar_url||m.picture||'';return k||(/^https:\/\/[a-z0-9]+\.googleusercontent\.com\//.test(g)?g:'')}
+function out(quiet){var t=ses&&ses.access_token;setSes(null);pro=null;P={};kim0=null;lsSet(LSK,null);lsSet(LSP,null);if(window.caches)try{caches.delete(CN)}catch(e){}
  if(t&&!quiet)raw('/auth/v1/logout?scope=local',{method:'POST',token:t,soft:1}).catch(function(){});emit('ses')}
 /* kirish tugadi: progress va Pro qayta o'qiladi */
 function enter(s){setSes(s);pro=null;var g=ses.user?Promise.resolve():raw('/auth/v1/user',{token:ses.access_token}).then(function(u){ses.user=u;lsSet(LSA,ses)});return g.then(function(){return Promise.all([canRead(1),pull()])}).then(function(){emit('ses')})}
@@ -54,7 +60,7 @@ function pass(e,p){return raw('/auth/v1/token?grant_type=password',{body:{email:
 function google(){location.href=URL0+'/auth/v1/authorize?provider=google&redirect_to='+encodeURIComponent(location.origin+location.pathname)}
 function reset(e){return fn('tg-bot',{action:'pw_reset_tg',email:e,origin:'https://worddrop.uz'})}
 /* Google'dan qaytish yoki Telegram ichida ochilish */
-function boot(){ses=ls(LSA,null);P=ls(LSP,{});var h=location.hash.slice(1),q=/(^|&)(access_token|error_description|tgWebAppData)=/.test(h)?new URLSearchParams(h):null;
+function boot(){ses=ls(LSA,null);kim0=ls(LSK,null);P=ls(LSP,{});var h=location.hash.slice(1),q=/(^|&)(access_token|error_description|tgWebAppData)=/.test(h)?new URLSearchParams(h):null;
  if(q){try{history.replaceState(null,'',location.pathname+location.search)}catch(e){location.hash=''}}
  if(q&&q.get('access_token'))return enter({access_token:q.get('access_token'),refresh_token:q.get('refresh_token'),expires_in:+q.get('expires_in')||3600});
  if(q&&q.get('error_description'))return Promise.reject(err(q.get('error_description')));
@@ -109,4 +115,4 @@ function pull(){if(!ses)return Promise.resolve();return api('/rest/v1/wd_lit_pro
 function done(id,i){var p=prog(id);if(p.done.indexOf(i)<0)p.done.push(i);keep(id)}
 document.addEventListener('visibilitychange',function(){if(document.hidden)flushAll()});window.addEventListener('pagehide',flushAll);
 window.addEventListener('online',function(){Object.keys(dirty).forEach(function(i){flush(i)})});
-return{on:on,boot:boot,user:user,name:name,out:out,msg:msg,tg:tg,pass:pass,google:google,reset:reset,works:works,work:work,chapter:chapter,canRead:canRead,isPro:isPro,tr:tr,lex:lex,prog:prog,peek:peek,all:all,ch:ch,keep:keep,shelf:shelf,done:done,ls:ls,lsSet:lsSet,merge:merge}})();
+return{on:on,boot:boot,user:user,name:name,face:face,out:out,msg:msg,tg:tg,pass:pass,google:google,reset:reset,works:works,work:work,chapter:chapter,canRead:canRead,isPro:isPro,tr:tr,lex:lex,prog:prog,peek:peek,all:all,ch:ch,keep:keep,shelf:shelf,done:done,ls:ls,lsSet:lsSet,merge:merge}})();

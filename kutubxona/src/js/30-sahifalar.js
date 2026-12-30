@@ -60,12 +60,6 @@ function mine(){var L=myL().map(function(i){return by[i]}),R=reading().filter(fu
 var TG='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M21.900 4.200 18.700 19.300c-.24 1.070-.87 1.330-1.770.83l-4.880-3.600-2.350 2.270c-.26.26-.48.48-.98.48l.35-4.970L18.100 6.150c.39-.35-.09-.55-.61-.2L6.300 12.960l-4.800-1.500c-1.050-.33-1.070-1.050.22-1.550l18.800-7.250c.87-.32 1.630.21 1.380 1.540Z"/></svg>',
  GG='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M23 12.300c0-.8-.1-1.600-.2-2.300H12v4.400h6.200a5.300 5.300 0 0 1-2.300 3.500v2.900h3.700c2.200-2 3.400-4.900 3.400-8.500Z"/><path fill="#34A853" d="M12 23.500c3.100 0 5.700-1 7.600-2.800l-3.700-2.900c-1 .7-2.400 1.100-3.900 1.100-3 0-5.500-2-6.400-4.700H1.800v3A11.500 11.500 0 0 0 12 23.500Z"/><path fill="#FBBC05" d="M5.600 14.200a7 7 0 0 1 0-4.400v-3H1.800a11.500 11.500 0 0 0 0 10.400l3.800-3Z"/><path fill="#EA4335" d="M12 5.100c1.700 0 3.200.6 4.400 1.700L19.700 3.500A11.500 11.500 0 0 0 1.800 6.800l3.800 3C6.500 7.100 9 5.100 12 5.100Z"/></svg>';
 var L0={s:'choose'},plT=0;
-function hisob(){var u=K.user();if(u)return '<div class="wrap page acc"><h1>'+esc(K.name()||'Hisobingiz')+'</h1><p class="lead">Kutubxona WordDrop hisobingiz bilan ishlaydi: tokchangiz, o\'qigan joyingiz va Pro ikkalasida bitta.</p>'+stat()+
-  (K.isPro()?'<p class="pro1">'+CK+'Pro yoniq, hamma bob ochiq</p>':'<div class="ask2"><p>Har kitobning boshi bepul. Pro bilan hamma kitobning hamma bobi ochiladi.</p><a class="btn" href="'+PROU+'" target="_blank" rel="noopener">Pro\'ni ko\'rish</a></div>')+
-  '<div class="ask2"><a class="btn two" href="https://worddrop.uz/app.html">WordDrop\'ni ochish</a><button class="link" data-exit>Hisobdan chiqish</button></div></div>';
- return '<div class="wrap page acc"><h1>Hisobga kirish</h1><p class="lead">WordDrop hisobingiz shu yerda ham ishlaydi. Qaysi usul bilan ochgan bo\'lsangiz, o\'shani tanlang.</p><div id="lg">'+lgn()+'</div></div>'}
-function stat(){var P=K.all(),bk=0,ch=0,w=0;Object.keys(P).forEach(function(i){if(!by[i])return;var p=P[i];if(p.t)bk++;ch+=(p.done||[]).length;for(var j in p.k||{}){w+=(p.k[j].w||[]).length+(p.k[j].x||[]).length}});
- return bk?'<p class="fct st1"><span><b>'+bk+'</b>ta kitob ochilgan</span><span><b>'+ch+'</b>ta bob o\'qilgan</span><span><b>'+w+'</b>ta so\'z o\'rganilgan</span></p>':''}
 function fld(t,n,l,v,ac){return '<label class="fl1">'+l+'<input type="'+t+'" name="'+n+'" value="'+esc(v||'')+'" autocomplete="'+ac+'" required></label>'}
 function lgn(){var s=L0.s,e=L0.e?'<p class="er1" role="alert">'+esc(L0.e)+'</p>':'';
  if(s==='tg'){var r=L0.r||{},pl=String(r.url||'').split('?start=')[1]||'',A9=/Android/i.test(navigator.userAgent),it='intent://resolve?domain='+r.bot+'&start='+pl+'#Intent;scheme=tg;package=org.telegram.messenger;S.browser_fallback_url='+encodeURIComponent(r.url||'')+';end';
@@ -87,7 +81,7 @@ function poll(){clearTimeout(plT);if(L0.s!=='tg'||!L0.r||cur!=='hisob'&&cur.inde
   if(t==='ok'&&j.token_hash){clearTimeout(plT);K.tg.drop();if(w)w.textContent='Tasdiqlandi, kirilmoqda.';K.tg.end(j.token_hash).then(lgok,function(e){lgset({s:'choose',e:K.msg(e)})})}
   else if(t==='denied'||t==='expired'||t==='used'||t==='blocked'){K.tg.drop();lgset({s:'choose',e:{denied:'Botda rad etildi. Qaytadan urinib ko\'ring.',expired:'Vaqt tugadi. Qaytadan boshlang.',used:'Bu havola ishlatib bo\'lingan. Qaytadan boshlang.',blocked:'Bu hisob bilan kirish imkoni yo\'q.'}[t]})}},function(){pbz=0})}
 document.addEventListener('visibilitychange',function(){if(!document.hidden&&L0.s==='tg'&&L0.r)poll()});
-function lgok(){L0={s:'choose'};toast('Xush kelibsiz'+(K.name()?', '+K.name():'')+'!');if(cur==='hisob'&&aft){var h=aft;aft='';location.replace('#'+h)}else if(cur==='hisob')draw()}
+function lgok(){L0={s:'choose'};HB.yangi();toast('Xush kelibsiz'+(K.name()?', '+K.name():'')+'!');if(cur==='hisob'&&aft){var h=aft;aft='';location.replace('#'+h)}else if(cur==='hisob')draw()}
 var aft=''; // kirgandan keyin qaytiladigan joy
 function form(f){var k=f.getAttribute('data-form'),e=f.elements.e.value.trim();
  if(k==='email'){var p=f.elements.p.value;lgset({b:1,m:e,e:''});K.pass(e,p).then(lgok,function(x){lgset({b:0,e:K.msg(x)})})}
