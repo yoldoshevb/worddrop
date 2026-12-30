@@ -63,6 +63,17 @@ async function chap(id,i,o){const T=id+'/'+i,s=await read(id,i,o),R=s.X.RD,c=wor
   await s.go('#xona');LX=404;K.user=()=>({id:'b',user_metadata:{}});await s.go('#liga');await s.wait(40);ok('liga: hali yo\'q',/hali ochilmadi/.test(s.q('.lp-st').textContent)&&!s.er.length,s.er[0]);await s.go('#hisob');
   /* kirish va hisob ochish */
   {const u=K.user;K.user=()=>null;await s.go('#xona');await s.go('#hisob');s.ck('[data-l=ochish]');ok('hisob ochish',/Hisob ochish/.test(s.q('#lgh').textContent)&&/shartlari/.test(s.q('#lg').textContent)&&!s.q('[data-l=email]')&&s.q('[data-l=tg]')&&s.q('[data-l=google]'));s.ck('[data-l=kirish]');ok('kirishga qaytish',/kirish/.test(s.q('#lgh').textContent)&&s.q('[data-l=email]'));K.user=u;await s.go('#xona');await s.go('#hisob')}
+  /* yigitlar dunyosi va tanishuv oynasi: ism, keyin jins; saqlanmasa aytadi, «Keyinroq» qayta bezovta qilmaydi */
+  {let J='',Y=0,B=1;const N=K.name;K.user=()=>({id:'t1',user_metadata:{}});K.jins=()=>J;K.men=()=>Promise.resolve();K.name=()=>'Test';K.tanish=(n,j)=>{Y++;if(B)return Promise.reject(new Error('x'));J=j;K.name=()=>n;return Promise.resolve()};
+   s.w.document.querySelectorAll('.oy').forEach(e=>e.remove());s.X.OY.yop();s.w.sessionStorage.clear();const D1=()=>s.w.document.querySelector('.oy'),F=()=>D1().querySelector('form').dispatchEvent(new s.w.Event('submit',{bubbles:true,cancelable:true})),B1=x=>D1().querySelector(x).dispatchEvent(new s.w.MouseEvent('click',{bubbles:true}));
+   await s.go('#xona');await s.go('#hisob');await s.wait(40);ok('tanishuv: chiqdi',D1()&&D1().querySelector('input').value==='Test'&&!s.q('.hb.og')&&s.q('[data-oy]'),s.er[0]);
+   D1().querySelector('input').value=' 12 ';F();ok('tanishuv: ismsiz o\'tmaydi',D1().querySelector('.er1')&&!D1().querySelector('[data-j]'));
+   D1().querySelector('input').value=' Ali  <b>Vali ';F();ok('tanishuv: ikkinchi savol',/Ali bVali/.test(D1().querySelector('h2').textContent)&&D1().querySelectorAll('[data-j] svg').length===2&&!/NaN|undefined/.test(D1().innerHTML));
+   B1('[data-j=o]');await s.wait(30);ok('tanishuv: xato aytildi',D1()&&/Saqlanmadi/.test(D1().querySelector('.er1').textContent)&&Y===1);
+   B=0;B1('[data-j=o]');B1('[data-j=q]');await s.wait(40);ok('tanishuv: saqlandi, bir marta',!D1()&&Y===2&&J==='o'&&s.q('.hb.og')&&/Ali bVali/.test(s.q('.hb-lt h1').textContent)&&!s.w.document.documentElement.classList.contains('oy-on'),s.er[0]);
+   ok('yigitlar: chizildi',s.q('.og-mk')&&s.q('.og-st')&&s.q('.og-sm')&&s.q('.og-ra')&&!/NaN|undefined/.test(s.q('#m').innerHTML)&&bor(),(s.q('#m').innerHTML.match(/.{60}(NaN|undefined).{20}/)||[''])[0]);
+   s.ck('[data-tv]');ok('yigitlar: radio',s.q('.og-ra'));s.ck('[data-tv]');s.ck('[data-oy]');ok('tanishuv: keyin o\'zgartirsa bo\'ladi',D1());F();B1('[data-j=q]');await s.wait(30);ok('qizlar: gulli shkaf',!D1()&&!s.q('.hb.og')&&!s.q('.og-sm'));
+   J='';await s.go('#xona');await s.go('#hisob');await s.wait(30);B1('[data-oq="0"]');await s.go('#xona');await s.go('#hisob');await s.wait(30);ok('tanishuv: Keyinroq',!D1()&&/to'ldiring/.test(s.q('[data-oy]').textContent));K.name=N;J='q'}
   let ch=0;K.out=()=>{ch++};s.w.confirm=()=>true;s.ck('[data-exit]');await s.wait(20);ok('hisob: chiqish',ch===1);s.w.close();
   if(only==='hisob'){console.log(bad?bad+' ta xato':'hammasi joyida');process.exit(bad?1:0)}}
  /* bosilganda to'rtburchak chiqmasin: umumiy qoida bor, uni hech bir mavzu qaytarmagan, :active da fon bo'yalmaydi */

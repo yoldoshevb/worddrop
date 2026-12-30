@@ -4,7 +4,7 @@ function draw(n){var h=(location.hash||'#xona').slice(1),t='xona',o,r=rt1(h);
  if(h.indexOf('j-')===0&&S[h.slice(2)]&&S[h.slice(2)][2].length){o=shelf(h.slice(2));t='katalog'}
  else if(h.indexOf('k-')===0&&by[h.slice(2)]){o=book(h.slice(2),n);t='katalog'}else if(r){o=RD.html(r.id,r.i);t='katalog'}
  else if(h==='katalog'){o=katalog();t='katalog'}else if(h==='meniki'){o=mine();t='meniki'}else if(h==='mushuk'){o=cat()}else if(h==='hisob'){o=HB.html();t='hisob'}else if(h==='liga'){o=LP.html();t='hisob'}else{h='xona';o=home()}
- RD.close();RS.reset();m.innerHTML=o;cur=h;document.title=title(h,r);if(r)RD.open(r.id,r.i);if(h==='katalog')find();else lay(),bind(h==='mushuk'?mind():'idle');if(h.indexOf('k-')===0)more(h.slice(2));if(h==='hisob')HB.go();if(h==='liga')LP.go();
+ RD.close();RS.reset();m.innerHTML=o;cur=h;document.title=title(h,r);if(r)RD.open(r.id,r.i);if(h==='katalog')find();else lay(),bind(h==='mushuk'?mind():'idle');if(h.indexOf('k-')===0)more(h.slice(2));if(h==='hisob'){HB.go();OY.qara()}if(h==='liga')LP.go();
  [].forEach.call(document.querySelectorAll('[data-n]'),function(a){if(a.getAttribute('data-n')===t)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')})}
 var NOM='/*NOM*/';
 function title(h,r){var b=r?by[r.id]:h.indexOf('k-')===0?by[h.slice(2)]:null;return(b?short(b)+(r?', '+(r.i+1)+'-bob':''):h==='katalog'?'Katalog':h==='meniki'?'Mening tokcham':h==='mushuk'?'Mushuk maslahati':h==='hisob'?'Hisob':h==='liga'?'Kitobxonlar ligasi':h.indexOf('j-')===0&&S[h.slice(2)]?S[h.slice(2)][0]:'')+(h==='xona'?NOM:' | '+NOM)}
@@ -34,12 +34,13 @@ m.addEventListener('click',function(e){if(e.target.closest('[data-cat]')){poke()
  else if(H('data-allch')){document.getElementById('btoc').innerHTML=toc(BK,1)}
  else if(H('data-again'))draw();
  else if(H('data-soz')){HB.soz();TV.p('orama')}
+ else if(H('data-oy'))OY.och(1);
  else if(H('data-rasm'))RS.press();
  else if(H('data-rs'))RS.act(V('data-rs'));
  else if(H('data-lt')){LP.tab(V('data-lt'));TV.p('kitob')}
  else if(H('data-tv')){TV.set(!TV.on());b.setAttribute('aria-pressed',TV.on());b.innerHTML=HB.tvm()}
  else if(H('data-l'))lgo(V('data-l'));
- else if(H('data-exit')){K.out();draw();toast('Hisobdan chiqdingiz.')}
+ else if(H('data-exit')){OY.yop();K.out();draw();toast('Hisobdan chiqdingiz.')}
  else if(b.id==='qx'){qv='';var q=document.getElementById('q');q.value='';find();q.focus()}
 });
 /* keng ekranda menyu tepaga chiqadi */
@@ -48,8 +49,8 @@ place();if(mq.addEventListener)mq.addEventListener('change',place);else mq.addLi
 /* hisob ochilsa yoki boshqa qurilmadan progress kelsa, ochiq sahifa jimgina yangilanadi */
 function calm(){if(!cur||cur==='mushuk'||cur.indexOf('o-')===0||cur==='katalog'||L0.s!=='choose'||RS.on())return;var y=window.pageYOffset;draw();window.scrollTo(0,y)}
 RS.bind();
-K.on(function(w){if(w==='ses'){LP.fresh();RD.ses&&RD.ses();calm()}else{if(w==='tamir')RD.tamir();calm()}});K.tamir();
-window.__X={K:K,LG:LG,RD:RD,by:function(){return by},S:function(){return S},st:st,YH:function(){return YH}};
+K.on(function(w){if(w==='kirdi'){OY.qara(1);return}if(w==='ses'){LP.fresh();RD.ses&&RD.ses();calm()}else{if(w==='tamir')RD.tamir();calm()}});K.tamir();
+window.__X={K:K,OY:OY,LG:LG,RD:RD,by:function(){return by},S:function(){return S},st:st,YH:function(){return YH}};
 (function(){var tg0=/tgWebAppData=|access_token=|error_description=/.test(location.hash),p=K.boot();try{if(!history.state)history.replaceState({v:1},'')}catch(e){}
  draw();if(cur==='mushuk'){enter(mq.matches?0:C.off)}
  p.catch(function(e){if(tg0){L0.e=K.msg(e);if(!K.user())location.hash='#hisob';else calm()}});

@@ -8,6 +8,8 @@ function sh(d,o){return '<path d="'+d+'" fill="#1E0A28" stroke="none" opacity="'
 function hi(d,o,w){return '<path d="'+d+'" fill="none" stroke="#fff" stroke-width="'+(w||2)+'" opacity="'+(o||.5)+'"/>'}
 function hs(s){var h=7,i;for(i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))>>>0;return h}
 
+/* qaysi dunyo: yigitlarga 35o-ogil.js dagi safar sandig'i, qizlarga va hali javob bermaganlarga gulli shkaf */
+function og(){return !!K.user()&&K.jins()==='o'}
 /* ---- ustidagi buyumlar ---- */
 function gr(a){return a*Math.PI/180}
 function n1(v){return Math.round(v*10)/10}
@@ -90,11 +92,12 @@ function kun(t){var d=new Date(t),n=new Date(),q=Math.round((new Date(n.getFullY
 function oxir(L){var A=K.all(),o='',i;if(!L.length)return '<div class="hb-ox3 bo"><a href="#katalog">Birinchi kitobni tanlash</a></div>';
  for(i=0;i<3;i++){var b=by[L[i]];if(!b)continue;o+='<a class="hb-o3" href="#k-'+b.i+'" aria-label="'+esc(b.t)+', '+kun(A[b.i].t)+'">'+'<span class="hb-yk">'+kun(A[b.i].t)+'</span>'+jild(b)+'<small>'+(fin(b.i)?'O\'qib bo\'lindi':(nowCh(b.i)+1)+'-bob')+'</small></a>'}return '<div class="hb-ox3">'+o+'</div>'}
 function karta(u,L){var n=K.name(),d=u.created_at&&new Date(u.created_at),pro=K.isPro(),z=n.length>24?' u3':n.length>14?' u2':'',f=K.face(),p=LG.jami(),D=LG.dar(p);
- return '<div class="hb-dv'+(fresh>Date.now()-900?' yg':'')+'">'+qogoz()+'<div class="hb-gr">'+kichik(LG.nish(D),'',LG.L[D][0],'Ligangiz: '+LG.L[D][0])+
-  '<button class="hb-pt" data-rasm aria-label="'+(f?'Profil rasmini almashtirish':'Profil rasmini qo\'yish')+'"><span class="hb-su">'+(f?'<img src="'+esc(f)+'" alt="" referrerpolicy="no-referrer">':'<i>'+esc((n||'').trim().charAt(0).toUpperCase())+'</i>')+'</span>'+ramka()+'<span class="hb-rs">'+(f?'Rasmni almashtirish':'Rasm qo\'yish')+'</span></button>'+
-  kichik('<span class="hb-bl'+(p>999?' k':'')+'">'+LG.son(p)+'</span>','','ball','To\'plagan ballingiz: '+p)+'</div>'+
+ var g=og(),a0=LG.L[D][1],kr=LG.kerak(p);return '<div class="hb-dv'+(fresh>Date.now()-900?' yg':'')+'">'+(g?OG.xarita():qogoz())+'<div class="hb-gr">'+(g?OG:HK).kichik(LG.nish(D),'',LG.L[D][0],'Ligangiz: '+LG.L[D][0])+
+  '<button class="hb-pt" data-rasm aria-label="'+(f?'Profil rasmini almashtirish':'Profil rasmini qo\'yish')+'"><span class="hb-su">'+(f?'<img src="'+esc(f)+'" alt="" referrerpolicy="no-referrer">':'<i>'+esc((n||'').trim().charAt(0).toUpperCase())+'</i>')+'</span>'+(g?OG:HK).ramka()+'<span class="hb-rs">'+(f?'Rasmni almashtirish':'Rasm qo\'yish')+'</span></button>'+
+  (g?OG:HK).kichik('<span class="hb-bl'+(p>999?' k':'')+'">'+LG.son(p)+'</span>',g?(kr?(p-a0)/(p+kr[1]-a0):1):'','ball','To\'plagan ballingiz: '+p)+'</div>'+
   '<div id="hb-ts" class="hb-ts"></div><div class="hb-lt"><i></i><h1 class="'+z.trim()+'">'+(n?esc(n):'Kitobxon')+'</h1><i class="r"></i></div>'+
-  (d&&!isNaN(d)||pro?'<p class="hb-sn">'+[d&&!isNaN(d)?d.getFullYear()+'-yil '+OYL[d.getMonth()]+'dan beri kitobxon':'',pro?'Pro yoniq':''].filter(Boolean).join(', ')+'</p>':'')+oxir(L)+'</div>'}
+  (d&&!isNaN(d)||pro?'<p class="hb-sn">'+[d&&!isNaN(d)?d.getFullYear()+'-yil '+OYL[d.getMonth()]+'dan beri kitobxon':'',pro?'Pro yoniq':''].filter(Boolean).join(', ')+'</p>':'')+'<button class="hb-oz" data-oy>'+(K.jins()?'Ism va ko\'rinishni almashtirish':'Profilingizni to\'ldiring')+'</button>'+oxir(L)+'</div>'}
+var HK={kichik:kichik,ramka:ramka};
 function varaq(){return '<div class="hb-dv kir">'+qogoz()+'<div class="hb-ka">'+sv('hb-gb',300,64,GU.evk(150,34,-118,8,.16,8,.78)+GU.evk(150,34,118,8,-.16,8,.78)+GU.yap(122,30,.8,-70)+GU.yap(178,30,.8,70)+GU.moy(106,34,.62,0)+GU.moy(194,34,.62,0)+GU.besh(84,40,.56,0,'pushti')+GU.besh(216,40,.56,0,'pushti')+GU.atir(127,34,.72,0,'qizil')+GU.atir(173,34,.72,0,'shaftoli')+GU.pion(150,30,.96,0))+'<h1 id="lgh">'+(L0.y?'Hisob ochish':'Hisobga kirish')+'</h1><div id="lg">'+lgn()+'</div></div></div>'}
 
 /* ---- so'zlar qutisi ---- */
@@ -114,8 +117,8 @@ function banka(n){var k=n?Math.max(2,Math.min(BR.length,Math.ceil(n/3))):0,o='<e
  return sv('hb-bk',116,160,o)}
 /* yozuvli o'rama: tepasi va pasti o'ralgan qog'oz */
 function rol(c){return '<svg class="hb-rl '+c+'" viewBox="0 0 220 20" preserveAspectRatio="none" aria-hidden="true"><path d="M8 2H212C217 2 219 6 219 10C219 14 217 18 212 18H8C3 18 1 14 1 10C1 6 3 2 8 2Z" fill="#F4E0B4"/><path d="M4 13H216" stroke="#D2B27A" stroke-width="3" vector-effect="non-scaling-stroke"/><path d="M8 5.500H205" stroke="#fff" stroke-width="2" vector-effect="non-scaling-stroke" opacity=".8"/><path d="M8 2H212C217 2 219 6 219 10C219 14 217 18 212 18H8C3 18 1 14 1 10C1 6 3 2 8 2Z" fill="none" style="stroke:var(--line)" stroke-width="2.200" vector-effect="non-scaling-stroke"/></svg>'}
-function quti(n){var s=W.c?yoz(W.c):n?'<i class="q1"></i><i class="q2"></i>':'<span class="yo">Kitobda bosgan so\'zlaringiz shu bankaga yig\'iladi.</span>',more=n>1,T=n?'button':'div';
- return '<'+T+' class="hb-qu'+(more?' bo':'')+'"'+(n?' data-soz aria-label="Keyingi so\'z"'+(more?'':' disabled'):'')+'><span class="hb-bj">'+banka(n)+'<span class="hb-bs">'+(n?LG.son(n)+' ta so\'z':'So\'zlar')+'</span></span><span class="hb-or"><span class="hb-sz" aria-live="polite">'+s+'</span>'+rol('t')+rol('p')+'</span></'+T+'>'}
+function quti(n){var s=W.c?yoz(W.c):n?'<i class="q1"></i><i class="q2"></i>':'<span class="yo">Kitobda bosgan so\'zlaringiz shu '+(og()?'qog\'ozga yoziladi':'bankaga yig\'iladi')+'.</span>',more=n>1,T=n?'button':'div';
+ return '<'+T+' class="hb-qu'+(more?' bo':'')+'"'+(n?' data-soz aria-label="Keyingi so\'z"'+(more?'':' disabled'):'')+'><span class="hb-bj">'+(og()?OG.mashinka():banka(n))+'<span class="hb-bs">'+(n?LG.son(n)+' ta so\'z':'So\'zlar')+'</span></span><span class="hb-or"><span class="hb-sz" aria-live="polite">'+s+'</span>'+(og()?'':rol('t')+rol('p'))+'</span></'+T+'>'}
 function olin(n,cb){var e=W.l[W.i%W.l.length];if(!e)return;W.i++;var b=by[e[0]],s=short(b)+', '+(e[1]+1)+'-bob';if(!e[2]){cb([e[3],e[4],s]);return}
  K.chapter(e[0],e[1],b.v).then(function(c){var g=c&&c.gloss&&c.gloss[e[3]];if(!g)throw 0;cb([g.t,g.uz,s])}).catch(function(){if(n>0)olin(n-1,cb);else cb(null)})}
 function soz(first){var e=document.querySelector('[data-soz] .hb-sz'),q=++no,RMo=matchMedia('(prefers-reduced-motion:reduce)').matches,t0=Date.now();if(!e)return;if(first&&W.c)return;if(!first)e.parentNode.classList.add('tu');
@@ -133,23 +136,23 @@ function kitob(i){var b=by[i],k=b.k||[],f=/^#[0-9a-f]{6}$/i.test(k[0]||'')?k[0]:
 /* kitob kam bo'lsa ularni ushlab turadigan mis tirgak: chinor bargi */
 function tirgak(){return sv('hb-tr',58,92,P('M4 90V8C4 4 6 3 9 3C12 3 14 4 14 8V76H50C54 76 55 79 55 83V90Z','var(--brass2)',2.8)+'<path d="M14 72C26 66 32 58 34 44" fill="none" stroke-width="7"/><path d="M14 72C26 66 32 58 34 44" fill="none" stroke="var(--brass)" stroke-width="3"/>'+P('M34 50C28 52 23 50 20 45C24 45 25 43 24 40C19 39 16 35 16 29C21 32 24 31 26 28C25 22 28 16 35 12C41 17 43 23 41 29C44 32 48 32 52 29C52 36 49 40 44 41C43 44 45 46 48 46C45 51 40 52 34 50Z','var(--brass)',2.6)+'<path d="M34 49C35 40 35 30 35 20M34.500 42C30 40 26 36 23 34M34.500 42C39 40 43 37 46 34" fill="none" stroke="#8A5A14" stroke-width="1.800"/>'+hi('M8 9V60',.6,2))}
 function tokcha(L){var A=K.all(),c=0;L.forEach(function(i){c+=(A[i].done||[]).length});
- return '<div class="hb-to"><div class="hb-qt" tabindex="-1">'+(L.length?L.map(kitob).join('')+(L.length<18?tirgak():''):'<a class="hb-tx" href="#katalog"><b>Kitob tanlash</b><span>O\'qigan kitoblaringiz shu yerga teriladi.</span></a>')+'</div><div class="hb-la">'+(L.length?'<span class="hb-yo"><b>'+L.length+' ta kitob'+(c?', '+c+' ta bob':'')+'</b></span>':'')+'</div></div>'}
+ return '<div class="hb-to"><div class="hb-qt" tabindex="-1">'+(L.length?L.map(kitob).join('')+(L.length<18?og()?OG.apparat():tirgak():''):'<a class="hb-tx" href="#katalog"><b>Kitob tanlash</b><span>O\'qigan kitoblaringiz shu yerga teriladi.</span></a>')+'</div><div class="hb-la">'+(L.length?'<span class="hb-yo"><b>'+L.length+' ta kitob'+(c?', '+c+' ta bob':'')+'</b></span>':'')+'</div></div>'}
 
 /* ---- g'aladonlar ---- */
 var HQ=sv('hb-hq',34,30,'<path d="M5 8C5 20 9 26 17 26C25 26 29 20 29 8" fill="none" stroke-width="7.400"/><path d="M5 8C5 20 9 26 17 26C25 26 29 20 29 8" fill="none" stroke="var(--brass)" stroke-width="3"/>'+P('M1.500 7A4 4 0 0 1 9.500 7A4 4 0 0 1 1.500 7ZM24.500 7A4 4 0 0 1 32.500 7A4 4 0 0 1 24.500 7Z','var(--brass2)',2.2));
-function galadon(h,t,s,x){return '<a class="hb-ga" href="'+h+'"'+(x||'')+'><span class="hb-gf">'+HQ+'<span><b>'+t+'</b><small>'+s+'</small></span>'+HQ+'</span></a>'}
+function galadon(h,t,s,x){var q=og()?OG.HQ:HQ;return '<a class="hb-ga" href="'+h+'"'+(x||'')+'><span class="hb-gf">'+q+'<span><b>'+t+'</b><small>'+s+'</small></span>'+q+'</span></a>'}
 /* WordDrop ta'mirda: Pro va WordDrop g'aladonlari o'rnida bitta qulflangani turadi, yopiq saytga olib bormaydi */
 function muddat(){var y=K.yopiq(),t=y&&y.until?new Date(y.until):null;return t&&t>Date.now()?t.getDate()+'-'+OYL[t.getMonth()]:''}
-function tamir(u,pro){var q=muddat();return '<div class="hb-ga yo"><span class="hb-gf">'+HQ+'<span><b>WordDrop ta\'mirda</b><small>'+(q?q+'gacha yopiq':'Vaqtincha yopiq')+(pro?'. Pro bu yerda ishlayveradi':u?'. Pro sotuvi ham o\'shanda ochiladi':'. Hisobingiz bu yerda ishlaydi')+'</small></span>'+HQ+'</span></div>'}
+function tamir(u,pro){var q=muddat(),z=og()?OG.HQ:HQ;return '<div class="hb-ga yo"><span class="hb-gf">'+z+'<span><b>WordDrop ta\'mirda</b><small>'+(q?q+'gacha yopiq':'Vaqtincha yopiq')+(pro?'. Pro bu yerda ishlayveradi':u?'. Pro sotuvi ham o\'shanda ochiladi':'. Hisobingiz bu yerda ishlaydi')+'</small></span>'+z+'</span></div>'}
 function ligaS(u){var k=LG.kerak(LG.jami());return u&&k?k[0]+' ligasigacha yana '+LG.son(k[1])+' ball':'Kim ko\'p o\'qiyotganini ko\'ring'}
-function html(){var u=K.user(),L=ochil(),n=yig(),pro=K.isPro(),bor=u||L.length||n;
- return '<div class="hb'+(u?'':' me')+'"><div class="hb-xo"><div class="hb-us0">'+taqvim()+'<button class="kb" data-cat aria-label="Mushukka tegish">'+kat()+'</button>'+koza()+'</div>'+tepa()+
-  '<div class="hb-ta">'+ustun('l')+ustun('r')+'<div class="hb-ic'+(bor?'':' bir')+'"><div class="hb-no a">'+(u?karta(u,L):varaq())+'</div>'+
+function html(){var u=K.user(),L=ochil(),n=yig(),pro=K.isPro(),bor=u||L.length||n,g=og(),d=new Date();
+ return '<div class="hb'+(u?'':' me')+(g?' og':'')+'"><div class="hb-xo"><div class="hb-us0">'+(g?OG.taqvim(d,OYL[d.getMonth()],HAF[d.getDay()]):taqvim())+'<button class="kb" data-cat aria-label="Mushukka tegish">'+kat()+'</button>'+(g?OG.samolyot():koza())+'</div>'+(g?OG.tepa():tepa())+
+  '<div class="hb-ta">'+(g?OG.ustun('l')+OG.ustun('r'):ustun('l')+ustun('r'))+'<div class="hb-ic'+(bor?'':' bir')+'"><div class="hb-no a">'+(u?karta(u,L):varaq())+'</div>'+
   (bor?'<div class="hb-no b">'+quti(n)+'</div><div class="hb-no c">'+tokcha(L)+'</div>':'')+
-  '<div class="hb-gl'+(u&&!pro&&!K.yopiq()?' uch':' ik')+'">'+galadon('#liga','Kitobxonlar ligasi',ligaS(u))+(K.yopiq()?tamir(u,pro):(u&&!pro?galadon(PROU,'Pro\'ni ko\'rish','Hamma kitobning hamma bobi ochiladi',' target="_blank" rel="noopener"'):'')+galadon('https://worddrop.uz/app.html','WordDrop\'ni ochish','Xuddi shu hisob, tokcha va Pro'))+'</div></div></div>'+oyoq()+'</div>'+
-  '<div class="hb-pl">'+(u?'<button class="hb-gi" data-exit aria-label="Hisobdan chiqish">'+gilam()+'</button>':'')+'<button class="hb-tv" data-tv aria-pressed="'+TV.on()+'">'+tvm()+'</button></div></div>'}
+  '<div class="hb-gl'+(u&&!pro&&!K.yopiq()?' uch':' ik')+'">'+galadon('#liga','Kitobxonlar ligasi',ligaS(u))+(K.yopiq()?tamir(u,pro):(u&&!pro?galadon(PROU,'Pro\'ni ko\'rish','Hamma kitobning hamma bobi ochiladi',' target="_blank" rel="noopener"'):'')+galadon('https://worddrop.uz/app.html','WordDrop\'ni ochish','Xuddi shu hisob, tokcha va Pro'))+'</div></div></div>'+(g?OG.oyoq():oyoq())+'</div>'+
+  '<div class="hb-pl">'+(u?'<button class="hb-gi" data-exit aria-label="Hisobdan chiqish">'+(g?OG.belgi():gilam())+'</button>':'')+'<button class="hb-tv" data-tv aria-pressed="'+TV.on()+'">'+tvm()+'</button></div></div>'}
 /* musiqa qutisi: ochiq bo'lsa kutubxonaning tovushlari yoniq, yopiq bo'lsa o'chiq */
-function tvm(){var o=TV.on(),s=sh('M10 101C10 96 108 96 112 101C108 107 14 107 10 101Z',.25);
+function tvm(){if(og())return OG.radio();var o=TV.on(),s=sh('M10 101C10 96 108 96 112 101C108 107 14 107 10 101Z',.25);
  if(o)s+=P('M20 60L28 18H98L104 60Z','#8E3B2E',2.8)+P('M27 56L33 24H93L97 56Z','#F6C9CF',2)+'<path d="M36 33C42 29 46 37 52 33S62 37 68 33S78 37 84 33S90 34 92 32M34 45C40 41 45 49 51 45S63 49 69 45S80 49 86 45S92 46 95 44" fill="none" stroke="#D9808F" stroke-width="1.600"/>'+P('M56 24C56 18 70 18 70 24Z','var(--brass)',2);
  else s+=P('M14 62L20 48H104L110 62Z','#A9493A',2.8)+hi('M24 53H78',.4,2);
  if(o)s+=P('M22 60L28 52H96L102 60Z','#5B2333',2.2)+P('M34 58C34 50 60 50 60 58Z','var(--brass)',2)+'<path d="M38 56V52M43 55V51M48 55V51M53 56V52" stroke-width="1.300"/>'+P('M66 57H92V54H66Z','#CFC6DC',1.600)+'<path d="M71 54V57M76 54V57M81 54V57M86 54V57" stroke-width="1.200"/><g class="hb-rs2">'+GU.yap(62,46,.5,-150)+GU.atir(62,38,.62,0,'pushti')+'</g>';
@@ -160,4 +163,4 @@ function tvm(){var o=TV.on(),s=sh('M10 101C10 96 108 96 112 101C108 107 14 107 1
 function gilam(){var i,o='',q='';for(i=0;i<13;i++){o+='M'+(27-i*1.25)+' '+(6+i*4)+'l-8 1.500';q+='M'+(233+i*1.25)+' '+(6+i*4)+'l8 1.500'}
  return sv('hb-gs',260,64,sh('M12 60L250 60L254 63.500H8Z',.25)+'<path d="'+o+q+'" fill="none" stroke-width="4.600"/><path d="'+o+q+'" fill="none" stroke="#F3DDB0" stroke-width="1.500"/>'+P('M28 4H232L249 58H11Z','#D9A865')+'<path d="M35 10H225L239 52H21Z" fill="none" stroke="#B4473A" stroke-width="4"/><path d="M40 16H220L231 46H29Z" fill="none" stroke="#2F6F78" stroke-width="2"/><path d="M34 22H226M32 28H228M30 34H230M29 40H231" fill="none" stroke="#8A5A24" stroke-width="1" opacity=".28"/>'+sh('M13 52L11 57H249L247 52Z',.16)+'<text x="130" y="38" text-anchor="middle" stroke="none" class="hb-gt" fill="#2B1B3D">Hisobdan chiqish</text>')}
 function go(){soz(1);if(fresh&&fresh>Date.now()-900)setTimeout(function(){fresh=0},1000)}
-return{html:html,go:go,muddat:muddat,oyoq:oyoq,tvm:tvm,hs:hs,soz:function(){soz(0)},yangi:function(){fresh=Date.now()}}})();
+return{koza:koza,html:html,go:go,muddat:muddat,oyoq:oyoq,tvm:tvm,hs:hs,soz:function(){soz(0)},yangi:function(){fresh=Date.now()}}})();
