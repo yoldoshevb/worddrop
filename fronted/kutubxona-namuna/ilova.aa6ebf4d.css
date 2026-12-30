@@ -537,8 +537,8 @@ a img{-webkit-user-drag:none}
 .hb-rq{font:800 31px/1 Grandstander,sans-serif}.hb-oy{font:800 14.500px/1 Grandstander,sans-serif}
 /* karniz */
 .hb-tp{position:relative;z-index:1;height:43px}
-.hb-tm{position:absolute;left:40px;right:40px;top:1.5px;height:42px;background:linear-gradient(var(--line) 3px,transparent 3px 11px,rgba(30,10,40,.2) 11px 14px,var(--line) 14px 17px,transparent 17px 27.5px,rgba(30,10,40,.2) 27.5px 31px,var(--line) 31px 34px,transparent 34px 37.500px,rgba(30,10,40,.18) 37.500px 39px,var(--line) 39px),linear-gradient(var(--lq3) 15px,var(--lq) 15px 32px,var(--brass) 32px)}
-.hb .hb-tc{position:absolute;left:0;top:0;overflow:hidden}.hb .hb-tc.r{left:auto;right:0;transform:scaleX(-1)}
+.hb-tm{position:absolute;left:40px;right:40px;top:1px;height:42px;background:linear-gradient(var(--line) 3px,transparent 3px 11px,rgba(30,10,40,.2) 11px 14px,var(--line) 14px 17px,transparent 17px 27.5px,rgba(30,10,40,.2) 27.5px 31px,var(--line) 31px 34px,transparent 34px 37.500px,rgba(30,10,40,.18) 37.500px 39px,var(--line) 39px),linear-gradient(var(--lq3) 15px,var(--lq) 15px 32px,var(--brass) 32px)}
+.hb .hb-tc{position:absolute;left:0;top:-.5px;overflow:hidden}.hb .hb-tc.r{left:auto;right:0;transform:scaleX(-1)}
 .hb-uy{position:absolute;left:50%;top:5px;margin-left:-75px}
 /* gavda va ustunlar */
 .hb-ta{position:relative;margin:0 21px;border:solid var(--line);border-width:0 3px;background:linear-gradient(90deg,rgba(30,10,40,.16),transparent 9px calc(100% - 9px),rgba(30,10,40,.16)),var(--lq);padding:12px calc(var(--u1) - 4px) 16px}

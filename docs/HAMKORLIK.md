@@ -1300,3 +1300,9 @@ Egasining talablari: hammasi 100% LaTeX bo'lsin, joy keng va tartibli bo'lsin, i
 - Tanlash belgisi (`:focus-visible`) faqat klaviatura bilan yurganda chiqadi: `html.kl` ni Tab yoki strelka qo'yadi, barmoq va sichqoncha oladi. Chizilgan narsada u shaklning o'z chetidan yuradi.
 - Tarjimasi ochiq so'z orqasidagi quti o'rniga qalin tagchiziq.
 - Ko'rik (faqat sinov nusxasida): `bosish.html#sahifa`, «m» tugmasi bosilgan holatni muzlatadi.
+## 2026-12-30 — Kutubxona: hisob sahifasi kitobxonning yozuv shkafi bo'ldi (35-hisob.js, xisob.css, 00-tarmoq.js) (egasi: «endi profil qismini ancha sifatli, ancha o'ziga xos qilib, o'sha nafis uslubda qiling»)
+- Tuzilishi: `HB.html()` bitta shkaf chizadi. Yuqori bo'lmada kitobxon kartasi (ism, qachondan beri, mum muhr, oxirgi uch kitob sana muhri bilan), so'zlar qutisi (kartani bossa keyingi o'rganilgan so'z chiqadi), tokchada ochilgan kitoblar (muqova rangida; tugagani tillarang bandli, o'qilayotgani lentali), g'aladonlarda Pro va WordDrop, eshik oldidagi gilamcha chiqish. Ustida bugungi sanani ko'rsatadigan kubik taqvim, mushuk va paxta shoxli ko'za.
+- Faqat haqiqiy ma'lumot chiqadi. Bo'sh joyda nima tushishi yozilgan, taxminiy raqam yo'q. Kirmagan odamda karta o'rnida kirish varag'i turadi.
+- Ism tartibi: kirish ma'lumoti, keyin odamning o'z `wd_profiles`/`profiles` yozuvi (`kim()`, faqat o'z qatori, qurilmada saqlanadi, chiqqanda o'chadi), keyin email boshi. Rasm faqat o'z profil rasmi yoki Google rasmi (`K.face()`).
+- Pro belgisi: qizil muhr o'rniga tilla muhr va lenta. Birinchi kirganda muhr bosiladi (`HB.yangi()`).
+- Ko'rik (faqat sinov nusxasida, haqiqiy hisobsiz): `profil.html?h=yangi|uzun|kop|pro|mehmon[&tun=1][&rasm=1]`. Sinov: `node test/sinov.cjs dist hisob`.
