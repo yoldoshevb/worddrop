@@ -10,6 +10,7 @@
   var SINOV = /^tamir-yopilish[.-]/.test(h) || h === 'localhost' || h === '127.0.0.1';
   function ol(k) { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } }
   var hol = ol('wd_tamir') || {};
+  var H = location.hash;   // ilova parol havolasidagi belgini o'qib, manzildan o'chirishi mumkin: birinchi holati saqlanadi
 
   /* Yopiq kunlar streakni uzmaydi. a dan b gacha (ikkalasi ham kirmaydi) nechta kun yopiq edi; kun — brauzerning o'z kuni */
   function kun(t) { var x = new Date(t); return Math.round(Date.UTC(x.getFullYear(), x.getMonth(), x.getDate()) / 864e5); }
@@ -38,7 +39,7 @@
       n.push(Date.now()); sessionStorage.setItem('wd_tamir_n', JSON.stringify(n));
     } catch (e) {}
     D.style.visibility = 'hidden';
-    location.replace('/tamir/?d=' + encodeURIComponent(location.pathname + location.search) + location.hash);
+    location.replace('/tamir/?d=' + encodeURIComponent(location.pathname + location.search) + (/(access_token|error_code)=/.test(H) ? H : location.hash));
   }
   if (SINOV) { yop(); return; }
   if (hol.on) yop();

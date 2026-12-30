@@ -67,4 +67,36 @@ const now = Date.parse('2026-12-31T00:00:00Z');
 assert.equal(B.muddat('2027-01-13T20:00:00Z', now), '14-yanvargacha '); assert.equal(B.muddat(null, now), 'Hozircha '); assert.equal(B.muddat('2026-12-01', now), 'Hozircha ');
 assert.equal(B.tamirXabar({ lib: 'javascript:1' }, now).reply_markup.inline_keyboard[0][0].web_app.url, B.LIB);
 assert(B.tamirQisqa(ON, now).length < 200);
+// 5) e'lon sahifasi: parol tiklash yopiq paytda (soxta DOM va tarmoq; haqiqiy hisob ishlatilmaydi)
+const JS = [...o('fronted/tamir/index.html').matchAll(/<script>([\s\S]*?)<\/script>/g)].map((m) => m[1]).join('\n');
+async function sahifa(url, { admin = false, tirik = true } = {}) {
+  const u = new URL(url), el = {}, ls = {}, r = { ketdi: null, put: null, el, parol(v) { E('pP').value = v; E('par>').L.submit({ preventDefault() {} }); } };
+  const E = (id) => (el[id] ??= { id, hidden: true, textContent: '', value: '', href: '', L: {}, addEventListener(n, f) { this.L[n] = f; }, get firstElementChild() { return E(id + '>'); }, classList: { add() {}, remove() {} } });
+  const st = (d) => ({ getItem: (k) => d[k] ?? null, setItem: (k, v) => { d[k] = String(v); }, removeItem: (k) => { delete d[k]; } });
+  const j = (status, b) => ({ ok: status < 300, status, json: async () => b });
+  const w = { document: { getElementById: E, querySelector: () => E('svg'), body: E('body'), addEventListener() {}, hidden: false, title: '' }, navigator: {}, localStorage: st(ls), sessionStorage: st({}), URLSearchParams, URL, Date, JSON, Math, Promise, console, encodeURIComponent,
+    matchMedia: () => ({ matches: false }), history: { replaceState() {} }, location: { hostname: u.hostname, pathname: u.pathname, search: u.search, hash: u.hash, origin: u.origin, replace: (x) => { r.ketdi ??= x; } },
+    fetch: async (a, q = {}) => { if (/auth\/v1\/user$/.test(a)) { if (q.method === 'PUT') { r.put = { b: JSON.parse(q.body), t: q.headers.Authorization }; return j(200, {}); } return tirik ? j(200, { id: 'u1' }) : j(403, {}); }
+      if (/wd_is_admin$/.test(a)) return j(200, admin); if (/rpc\/wd_tamir$/.test(a)) return j(200, ON); return j(404, {}); } };
+  w.window = w; w.parent = w; vm.runInNewContext(JS, w); r.kut = () => new Promise((z) => setTimeout(z, 15)); await r.kut(); return r;
+}
+const TOK = 'access_token=AT&expires_in=3600&refresh_token=RT&sb=&token_type=bearer&type=recovery';
+// Supabase qaytish manzilidagi # ustiga yana # qo'shadi: ikkala ko'rinish ham o'qilsin
+for (const x of ['#' + TOK, '#type=recovery#' + TOK]) for (const admin of [false, true]) {
+  r = await och('https://worddrop.uz/app.html' + x, { server: ON }); assert(r.ketdi.endsWith(x), 'darvoza havolani yo‘qotmaydi');
+  const p = await sahifa('https://worddrop.uz' + r.ketdi, { admin });
+  assert.equal(p.el.par.hidden, false, 'yangi parol oynasi ochiladi'); assert.equal(p.ketdi, null, 'parol yozilguncha ketib qolmaydi');
+  p.parol('12'); assert.equal(p.put, null);
+  p.parol('yangi-parol'); await p.kut();
+  assert.deepEqual(JSON.parse(JSON.stringify(p.put)), { b: { password: 'yangi-parol' }, t: 'Bearer AT' }); assert.equal(p.el.par.hidden, true); assert.match(p.el.gap.textContent, /saqlandi.*Bookshelf/);
+  assert.equal(p.ketdi, admin ? '/app.html' : null);
+}
+{ // ilova belgini darvozadan oldin o'qib, manzildan o'chirgan holat
+  const u = 'https://worddrop.uz/app.html?type=recovery#' + TOK, ls = {}, s = { on: true };
+  const rr = await och(u, { server: { get on() { return s.on; } }, ls }); assert(rr.ketdi.includes('access_token=AT')); }
+let p = await sahifa('https://worddrop.uz/tamir/?d=%2Fapp.html#type=recovery#' + TOK, { tirik: false }); assert.match(p.el.gap.textContent, /eskirgan/); assert.notEqual(p.el.par?.hidden, false);
+p = await sahifa('https://worddrop.uz/tamir/?d=%2F#error=access_denied&error_code=otp_expired'); assert.match(p.el.gap.textContent, /eskirgan/);
+p = await sahifa('https://worddrop.uz/tamir/?d=%2F'); assert.equal(p.el.gap?.textContent ?? '', ''); assert.equal(p.el.kut.href, B.LIB); assert.equal(p.ketdi, null);
+p = await sahifa('https://worddrop.uz/tamir/?d=%2Fapp.html%3Ftype%3Drecovery%26a%3D1%26b%3D2#' + TOK, { admin: true }); p.parol('yangi-parol'); await p.kut(); assert.equal(p.ketdi, '/app.html?a=1&b=2');
+for (const f of ['fronted/tamir/index.html', 'backend/supabase/functions/tg-v101/tamir.ts', 'backend/supabase/migrations/20261230010000_wd_tamir.sql']) assert(!o(f).includes('kutubxona.worddrop.uz') && o(f).includes(B.LIB), f + ': eski manzil');
 console.log('tamir: hammasi joyida');

@@ -1149,6 +1149,8 @@ Egasining talablari: hammasi 100% LaTeX bo'lsin, joy keng va tartibli bo'lsin, i
 - Kalit bazada (`wd_tamir_set`), kod chiqarilgach yoqish va o'chirish uchun qayta chiqarish kerak emas.
 - E'lon rasmi: kutubxona mushuki gazeta qalpoqda, yarim bo'yalgan eshik, «Ta'mirda» taxtachasi. Dum va qovoq SVG ichida (SMIL), nafas, bosh, quloq va taxtacha CSS da.
 - Pro, streak va liga yopiq kunlardan zarar ko'rmaydi. Parol tiklash va email tasdiqlash havolalari e'lon sahifasida ishlaydi.
+- 18:40, egasi: «kutubxona o'rniga bookshelf», «Ichidagi nom ham». E'lon tugmasi, bot javobi va bazadagi standart manzil endi Bookshelf, <https://bookshelf.worddrop.uz>.
+- Parol tiklash havolasida Supabase manzildagi `#` ustiga yana `#` qo'shadi, shu sabab belgi o'qilmay qolardi. Bot endi `?type=recovery` bilan yuboradi, e'lon sahifasi ikkala ko'rinishni o'qiydi. Admin ham parolini yozib bo'lgunicha sahifadan ketib qolmaydi.
 - Sinov: `node scripts/qa/tamir_test.mjs`.
 
 ## 2026-12-29 — «Darslar» bo'limi qayta tuzildi: Veraning komiks do'koni (dars.v9.js) (egasi: «darsliklar joylashuvi, tizimi dizayni juda och, sifatli va tartibli qilib joylang»)

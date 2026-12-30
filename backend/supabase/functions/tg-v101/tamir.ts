@@ -3,7 +3,7 @@
 // Sof funksiyalar: tarmoqqa chiqmaydi, sinovi — node scripts/qa/tamir_test.mjs
 export type Tamir = { on?: boolean; until?: string | null; lib?: string | null } | null;
 export type Yol = "otkaz" | "xabar" | "ogohlantir" | "tolov" | "jim";
-export const LIB = "https://kutubxona.worddrop.uz";
+export const LIB = "https://bookshelf.worddrop.uz";
 
 /** Yopiq paytda shu yangilanish bilan nima qilinadi. sup — odam /paysupport ga javob yozayapti. */
 // deno-lint-ignore no-explicit-any
@@ -33,8 +33,8 @@ export function muddat(until: string | null | undefined, now = Date.now()) {
 export function tamirXabar(s: Tamir, now = Date.now()) {
   const lib = /^https:\/\/[a-z0-9.-]+(\/|$)/.test(String(s?.lib ?? "")) ? String(s!.lib) : LIB;
   return {
-    text: `<b>WordDrop ta’mirda</b>\n\n${muddat(s?.until, now)}faqat hisobga kirishda yordam beraman. Natijalaringiz va Pro kunlaringiz joyida qoladi.\n\nUngacha kutubxonamizda kitob o‘qib turing.`,
-    reply_markup: { inline_keyboard: [[{ text: "Kutubxonaga o‘tish", web_app: { url: lib } }]] },
+    text: `<b>WordDrop ta’mirda</b>\n\n${muddat(s?.until, now)}faqat hisobga kirishda yordam beraman. Natijalaringiz va Pro kunlaringiz joyida qoladi.\n\nUngacha Bookshelf kutubxonamizda kitob o‘qib turing.`,
+    reply_markup: { inline_keyboard: [[{ text: "Bookshelf’da kitob o‘qish", web_app: { url: lib } }]] },
   };
 }
 export const tamirQisqa = (s: Tamir, now = Date.now()) => `WordDrop ta’mirda. ${muddat(s?.until, now)}faqat hisobga kirish ishlaydi.`;

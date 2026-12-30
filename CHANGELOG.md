@@ -6,7 +6,8 @@ December entries group changes by date. The earlier version numbers below are pr
 
 ## 2026-12-30 · Temporary closure notice (prepared, switched off)
 
-- WordDrop, SATScholar and the landing page can be closed for a while with one switch. Visitors see a drawn notice with a button to the library, and admins come in as usual.
+- WordDrop, SATScholar and the landing page can be closed for a while with one switch. Visitors see a drawn notice with a button to the library, now called Bookshelf, and admins come in as usual.
+- Password reset links work while closed: the new password is set on the notice page.
 - While closed, the Telegram bot only helps people sign in. Pro time, streaks and weekly leagues are not affected by the closed days.
 
 ## 2026-12-29 · Lessons section: Vera's comic shop

@@ -8,7 +8,7 @@ create or replace function public.wd_tamir() returns jsonb
 language sql stable security definer set search_path = '' as $$
   select jsonb_build_object(
     'on', coalesce((v->>'on')::boolean, false),
-    'lib', coalesce(v->>'lib', 'https://kutubxona.worddrop.uz'),
+    'lib', coalesce(v->>'lib', 'https://bookshelf.worddrop.uz'),
     'until', v->'until',
     'davr', coalesce(v->'tarix', '[]'::jsonb)
             || case when coalesce((v->>'on')::boolean, false) then jsonb_build_array(jsonb_build_array(v->'since', null)) else '[]'::jsonb end)

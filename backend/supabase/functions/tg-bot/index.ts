@@ -1946,7 +1946,7 @@ async function pwResetTg(body: any) {
   const origin = PWR_ORIGINS.includes(String(body.origin || "")) ? String(body.origin) : PWR_ORIGINS[0];
   const done = json({ status: "sent" });
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || /@tg\.worddrop-app\.uz$/.test(email)) return done;
-  const redirectTo = origin === PWR_ORIGINS[0] ? `${origin}/login?reset=1` : `${origin}/app.html#type=recovery`;
+  const redirectTo = origin === PWR_ORIGINS[0] ? `${origin}/login?reset=1` : `${origin}/app.html?type=recovery`;
   const { data, error } = await db.auth.admin.generateLink({ type: "recovery", email, options: { redirectTo } });
   const uid = data?.user?.id;
   if (error || !uid || !data?.properties?.action_link) return done;

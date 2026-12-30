@@ -1,11 +1,11 @@
 # Vaqtinchalik yopilish
 
-WordDrop, SATScholar va bot shu yo'l bilan vaqtincha yopiladi. Hammaga e'lon chiqadi, tugmasi kutubxonaga olib boradi. Admin odatdagidek kiradi. Ma'lumot o'chirilmaydi.
+WordDrop, SATScholar va bot shu yo'l bilan vaqtincha yopiladi. Hammaga e'lon chiqadi, tugmasi Bookshelf kutubxonasiga olib boradi. Admin odatdagidek kiradi. Ma'lumot o'chirilmaydi.
 
 ## Yoqishdan oldin
 
 1. Egasi yoqishni aniq aytgan bo'lishi kerak.
-2. <https://kutubxona.worddrop.uz> ochilishini va telefonda haqiqiy hisob bilan kirish ishlashini tekshiring. Google orqali kirish uchun bu manzil Supabase'dagi ruxsat etilgan qaytish manzillari ro'yxatida turishi kerak: bo'lmasa, odam worddrop.uz ga qaytib, e'lonni ko'radi.
+2. <https://bookshelf.worddrop.uz> ochilishini va telefonda haqiqiy hisob bilan kirish ishlashini tekshiring. Google orqali kirish uchun bu manzil Supabase'dagi ruxsat etilgan qaytish manzillari ro'yxatida turishi kerak: bo'lmasa, odam worddrop.uz ga qaytib, e'lonni ko'radi.
 3. Avval baza fayli qo'llanadi: `backend/supabase/migrations/20261230010000_wd_tamir.sql`. U hech narsani yopmaydi.
 4. Kod `main` ga chiqadi: sayt, SATScholar, bot. Holat o'chiq bo'lgani uchun hech kim farqni sezmaydi.
 
@@ -32,6 +32,10 @@ Ochishdan oldin botdagi rejalashtirilgan kanal postlarini ko'ring: yopiq paytga 
 ## Admin qanday kiradi
 
 Brauzerda admin hisobi bilan avval kirgan bo'lsa, o'zi o'tadi. Kirmagan bo'lsa, e'londagi mushukni ketma-ket besh marta bosadi (yoki `/tamir/?admin` manzilini ochadi) va kirish oynasi chiqadi. Adminlar `wd_is_admin()` bo'yicha aniqlanadi.
+
+## Parolni tiklash
+
+Bookshelf'dagi «Parolni unutdim» hisobga ulangan Telegram'ga havola yuboradi. Havola worddrop.uz ga keladi, darvoza uni e'lon sahifasiga olib o'tadi va shu yerda «Yangi parol» oynasi chiqadi. Eskirgan havolada yangisini olish yo'li aytiladi. Telegram ulanmagan hisobga havola bormaydi.
 
 ## Nima yopiq, nima ochiq
 
