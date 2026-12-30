@@ -146,7 +146,8 @@
 .hb-gf small{display:block;font-size:14.500px;line-height:1.25;margin-top:2px;text-wrap:balance}
 .hb-hq{flex:none;width:31px;height:auto}
 .hb-hq path{transform-origin:17px 7px}
-.hb-ga:active .hb-gf{scale:1.03;translate:0 4px}
+.hb-ga:not(.yo):active .hb-gf{scale:1.03;translate:0 4px}
+.hb-ga.yo .hb-hq{opacity:.55}
 /* oyoqlar, pol va gilamcha */
 .hb-oy2{position:relative;height:72px;margin:0 9px;z-index:0}
 :is(.hb,.lp) .hb-oo{position:absolute;left:0;top:-2.500px;overflow:hidden}:is(.hb,.lp) .hb-oo.r{left:auto;right:0;transform:scaleX(-1)}
@@ -177,7 +178,7 @@
  .hb-qt{padding-left:22px}
  .hb-pl{flex-basis:170px}
 }
-@media(hover:hover){.hb-ki:hover .mu{translate:0 -6px}.hb-ki:active .mu{translate:0 -10px}.hb-gi:hover .hb-gs,.hb-ga:hover .hb-gf{filter:brightness(1.06)}}
+@media(hover:hover){.hb-ki:hover .mu{translate:0 -6px}.hb-ki:active .mu{translate:0 -10px}.hb-gi:hover .hb-gs,.hb-ga:not(.yo):hover .hb-gf{filter:brightness(1.06)}}
 .kl .hb-ki:focus-visible,.kl .hb-gi:focus-visible,.kl .hb-ga:focus-visible{outline:0}.kl .hb-ki:focus-visible .mu{translate:0 -10px;box-shadow:inset 0 0 0 3px var(--violet)}.kl .hb-ga:focus-visible .hb-gf{box-shadow:inset 0 0 0 5px var(--violet)}.kl .hb-gi:focus-visible .hb-gs{filter:drop-shadow(0 0 3px var(--violet)) drop-shadow(0 0 2px var(--violet))}
 @media (prefers-reduced-motion:reduce){.hb-sz,.hb-rl.p,.hb-bj,.hb-pt,.hb-kr,.vj,.hb-ki .mu,.hb-gf,.hb-gs,.hb-tx{transition:none}.yg .hb-pt{animation:none}}
 

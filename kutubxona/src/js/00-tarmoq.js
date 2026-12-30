@@ -47,6 +47,12 @@ function out(quiet){var t=ses&&ses.access_token;setSes(null);pro=null;P={};kim0=
  if(t&&!quiet)raw('/auth/v1/logout?scope=local',{method:'POST',token:t,soft:1}).catch(function(){});emit('ses')}
 /* kirish tugadi: progress va Pro qayta o'qiladi */
 function enter(s){setSes(s);pro=null;var g=ses.user?Promise.resolve():raw('/auth/v1/user',{token:ses.access_token}).then(function(u){ses.user=u;lsSet(LSA,ses)});return g.then(function(){return Promise.all([canRead(1),pull()])}).then(function(){emit('ses')})}
+/* WordDrop vaqtincha yopiqmi (docs/TAMIR.md dagi kalit). Holat o'qilmasa ochiq hisoblanadi, 5 daqiqada bir so'raladi */
+var LSY='kutubxona-tamir',yo=ls(LSY,null);
+function yopiq(){return yo&&yo.on?yo:null}
+function tamir(){if(yo&&Date.now()-yo.at<3e5)return;function q(r){var o=yo;yo={on:!!(r&&r.on===true),until:r&&r.on===true&&typeof r.until==='string'?r.until:null,at:Date.now()};lsSet(LSY,yo);if(!!(o&&o.on)!==yo.on||yo.on&&o.until!==yo.until)emit('tamir')}
+ raw('/rest/v1/rpc/wd_tamir',{body:{}}).then(q,function(e){if(e.status===404)q(null)})}
+document.addEventListener('visibilitychange',function(){if(!document.hidden)tamir()});
 function msg(m){m=String(m&&m.message||m||'');
  if(/not.*confirm/i.test(m))return'Email hali tasdiqlanmagan. Pochtangizdagi havolani bosing.';
  if(/invalid login|invalid.*(credentials|password)/i.test(m))return'Email yoki parol noto\'g\'ri.';
@@ -121,4 +127,4 @@ function pull(){if(!ses)return Promise.resolve();return api('/rest/v1/wd_lit_pro
 function done(id,i){var p=prog(id);if(p.done.indexOf(i)<0)p.done.push(i);keep(id)}
 document.addEventListener('visibilitychange',function(){if(document.hidden)flushAll()});window.addEventListener('pagehide',flushAll);
 window.addEventListener('online',function(){Object.keys(dirty).forEach(function(i){flush(i)})});
-return{on:on,boot:boot,user:user,name:name,face:face,own:own,rasm:rasm,liga:liga,out:out,msg:msg,tg:tg,pass:pass,google:google,reset:reset,works:works,work:work,chapter:chapter,canRead:canRead,isPro:isPro,tr:tr,lex:lex,prog:prog,peek:peek,all:all,ch:ch,keep:keep,shelf:shelf,done:done,ls:ls,lsSet:lsSet,merge:merge}})();
+return{on:on,boot:boot,yopiq:yopiq,tamir:tamir,user:user,name:name,face:face,own:own,rasm:rasm,liga:liga,out:out,msg:msg,tg:tg,pass:pass,google:google,reset:reset,works:works,work:work,chapter:chapter,canRead:canRead,isPro:isPro,tr:tr,lex:lex,prog:prog,peek:peek,all:all,ch:ch,keep:keep,shelf:shelf,done:done,ls:ls,lsSet:lsSet,merge:merge}})();

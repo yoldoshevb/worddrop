@@ -36,7 +36,7 @@ function build(){by={};B.forEach(function(b){by[b.i]=b;b.m=Math.max(1,Math.round
  NEW=B.slice().sort(function(a,b){return b.r-a.r}).slice(0,8)}
 /* jonli ro'yxat: yopilgan asar chiqib ketadi, yangisi qo'shiladi. O'zgarish bo'lsa true */
 function live(L){if(!L||!L.length)return false;var ch=0,N=L.map(function(w){var o=by[w.id],f=function(s){return String(s||'').replace(/\s*—\s*/g,', ')},x={i:w.id,e:w.title,t:w.t||w.title,a:AU[w.author]||w.author,o:w.author,y:w.year,l:w.level||'',g:w.orig_lang,n:(w.n|0)+1,w:w.words,s:w.edition==='study'?1:0,h:o?o.h:1.5,r:w.sort||0,k:[w.bg,w.accent],b:f(w.b),q:f(w.q),v:w.updated_at,u:w.img};
-  if(!o||o.t!==x.t||o.n!==x.n||o.l!==x.l||o.b!==x.b)ch=1;return x});if(N.length!==B.length)ch=1;B=N;build();return !!ch}
+  if(!o||o.t!==x.t||o.n!==x.n||o.l!==x.l||o.b!==x.b||Math.round(o.w/o.n/100)!==Math.round(x.w/x.n/100))ch=1;return x});if(N.length!==B.length)ch=1;B=N;build();return !!ch}
 
 /* telefondagi mayda holat (mushuk ovozi, takliflar navbati, qog'oz rangi). Tokcha va o'qish K ichida, hisob bilan yuradi */
 var KEY='kutubxona-holat',st=K.ls(KEY,{});if(!st||typeof st!=='object')st={};st.rd=st.rd||{};

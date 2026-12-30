@@ -1,13 +1,13 @@
 /* Kitobxonlar ligasi: har kitobxon ustma-ust taxlangan bitta kitob, ko'p o'qiganining kitobi qalinroq, mushuk eng tepada o'tiradi */
 var LP=(function(){
-var d=null,er='',tab='hafta',at=0,who='',load=0;
+var d=null,er='',tab='hafta',at=0,who='',load=0,rw=-1;
 /* muqova rangi, bezak rangi, yozuv rangi */
 var RG=[['#B53145','#F2C14E','#FFF5DC'],['#2F6F6A','#F2C14E','#FFF5DC'],['#F0D9A6','#B4473A','#2B1B3D'],['#4C5FA8','#F7DDB2','#FFF5DC'],['#7A4FA3','#F2C14E','#FFF5DC'],['#E8889A','#8F2440','#2B1B3D'],['#4E8B57','#F7DDB2','#FFF5DC'],['#D9803F','#5B2A1E','#2B1B3D'],['#8FC3C9','#2B5C66','#2B1B3D'],['#5B2F45','#E9A8A0','#FFF5DC']];
 var YR=['#2F8F83','#B8436A','#3F63A8','#8A4FA6','#A8562B','#4B7F3B'];
 function me(){return K.user()?K.user().id:''}
-function get(){if(!me()||load)return;if(who!==me()){d=null;who=me();at=0}if(d&&Date.now()-at<6e4)return;load=1;er='';
- K.liga().then(function(r){load=0;d=r||{};at=Date.now();re()},function(e){load=0;er=e&&(e.status===404||e.status===400)?'yoq':'net';re()})}
-function re(){var e=document.getElementById('lp-u');if(e&&cur==='liga'){e.innerHTML=uyum();lay();bind('idle');TV.p('kitob')}}
+function get(){if(!me()||load)return;if(who!==me()){d=null;who=me();at=0}if(d&&Date.now()-at<6e4&&rw===LG.raw())return;load=1;er='';
+ K.liga().then(function(r){load=0;d=r||{};at=Date.now();rw=LG.raw();LG.ser(who,d.men);re()},function(e){load=0;er=e&&(e.status===404||e.status===400)?'yoq':'net';re()})}
+function re(){var e=document.getElementById('lp-u');if(e&&cur==='liga'){var q=m.querySelector('.lp .lead'),j=m.querySelector('.lp-j');if(q)q.innerHTML=holat();if(j)j.outerHTML=javon();e.innerHTML=uyum();lay();bind('idle');TV.p('kitob')}}
 /* oltita liga javonda: yetganlari rangli, hozirgisi xatcho'pli */
 function javon(){var p=LG.jami(),D=LG.dar(p);return '<ol class="lp-j">'+LG.L.map(function(l,i){return '<li class="'+(i===D?'b':i>D?'k':'')+'"'+(i===D?' aria-current="true"':'')+'>'+LG.nish(i)+'<b>'+l[0]+'</b><small>'+(i?LG.son(l[1]):'boshi')+'</small></li>'}).join('')+'</ol>'}
 function holat(){var p=LG.jami(),D=LG.dar(p),k=LG.kerak(p);return 'Siz '+LG.L[D][0]+' ligasidasiz, '+LG.son(p)+' ball.'+(k?' '+k[0]+' ligasigacha yana '+LG.son(k[1])+' ball.':' Bu eng yuqori liga.')}

@@ -1311,9 +1311,16 @@ Egasining talablari: hammasi 100% LaTeX bo'lsin, joy keng va tartibli bo'lsin, i
 - Profil: kunning sanasi gulchambarda, guldonda dasta, zarhal ramka, ismli lenta, so'zlar bankasi va yonida so'z varag'i, tokchada ochilgan kitoblarning yoni. `35-hisob.js`, `36-*.js`, `src/css/xisob.css`.
 - Profil rasmi: tanlash, surish, kattalashtirish, saqlash. Kichik kvadrat bo'lib `profiles.avatar` ga yoziladi, WordDrop bilan umumiy. WordDrop sinxronlashi uni ustidan yozishi mumkin.
 - Ball: tugatilgan har bob uchun `max(3, round(asar so'zlari / boblar / 100))`. Olti liga: Varaq, Daftar (40), Risola (200), Jild (800), Devon (2 500), Qomus (7 000). `37-liga.js`, sahifa `#liga`. Haftalik uyum Toshkent vaqti bilan dushanbadan.
-- Reyting bazasi: `backend/supabase/migrations/20261230130000_lit_league.sql` yozildi va sinov Postgres'ida tekshirildi, JONLI BAZAGA QO'YILMAGAN. Faqat qo'shimcha: bitta jadval, bitta funksiya. Anonim hisob kira olmaydi, email va id chiqmaydi, bir kunda 60 ming so'zdan ko'pi sanalmaydi. Qo'yilmaguncha liga «Umumiy reyting hali ochilmadi» deydi.
+- Reyting bazasi: `backend/supabase/migrations/20261230130000_lit_league.sql` yozildi va sinov Postgres'ida tekshirildi. Faqat qo'shimcha: bitta jadval, bitta funksiya. Anonim hisob kira olmaydi, email va id chiqmaydi, bir kunda 60 ming so'zdan ko'pi sanalmaydi. Jonli bazaga keyingi yozuvda qo'yildi.
 - Kirish va hisob ochish kutubxonaning o'zida: Telegram va Google. Google yangi manzilda ishlashi uchun Supabase Auth Redirect URLs ga `https://kutubxona.worddrop.uz/**` qo'shiladi (egasining «ha» si bilan).
 - Tovushlar: `public/t/` da 9 ta qisqa fayl, balandligi `src/tovush.json` da. Musiqa qutisi hammasini o'chiradi. Fon musiqasi yo'q. ElevenLabs bilan bir marta yaratilgan, qayta yaratilmasin. Mushukning «Maxfiy bog'» gapi ham yozildi, endi 85 ta.
 - Kitob qalinligi boblar sonidan: muqova yonida va tepasida varaqlar ko'rinadi, hamma tokchada.
 - Tanlangan manzil: kutubxona.worddrop.uz. Hali ulanmagan.
 - Tekshirilmagan: haqiqiy telefon, haqiqiy hisob bilan kirish, Telegram ichi. Tovushlarni hech kim quloq bilan eshitmagan.
+
+## 2026-12-30 — Kutubxona: liga reytingi jonli bazaga ulandi, ball bitta hisob, yopiq payt tortmalari (egasi: «Ha, ulang»)
+- `20261230130000_lit_league.sql` jonli bazaga qo'yildi (`wd_lit_points`, `wd_lit_league()`). Ruxsat faqat shu migratsiya uchun edi. Boshqalarga faqat ism va ball chiqadi, rasm faqat odamning o'ziga. Emailga yoki telefon raqamiga o'xshagan ism o'rniga «Kitobxon» yoziladi.
+- Oldin va keyin: hisob, profil, o'qish holati va asarlar soni, siyosat va triggerlar o'zgarmadi. Haqiqiy kitobxonlar bilan sinov bekor qilinadigan tranzaksiyada o'tdi, jadval bo'sh qoldi. Odam ligani o'zi birinchi marta ochganda uning bali yoziladi, shuning uchun reyting asta to'ladi.
+- Ball endi bitta joydan: serverdagi `men` profil va ligada bir xil chiqadi (`LG.jami()`, 33-liga.js). Farqning sababi: kitob ma'lumoti yangilanganda profil qayta chizilmasdi (`live()`, 10-kitoblar.js).
+- WordDrop yopiq payt (`wd_tamir()` yoqilgan bo'lsa, funksiya bo'lmasa ochiq hisoblanadi): profilda Pro va WordDrop tortmalari o'rniga havolasiz bitta «WordDrop ta'mirda» tortmasi, Pro bob qulfida «Boshqa kitob tanlash». `K.yopiq()`, 00-tarmoq.js.
+- Ko'rik: `profil.html?yopiq=1` (sana bilan), `?yopiq=2` (sanasiz).

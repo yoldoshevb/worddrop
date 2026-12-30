@@ -58,7 +58,7 @@ begin
   where q.acc <= budget
   on conflict do nothing;
 
-  -- 2. reyting: faqat ro'yxatdan o'tganlar. Boshqalarning id si va emaili chiqmaydi.
+  -- 2. reyting: faqat ro'yxatdan o'tganlar. Boshqalarga faqat ism va ball chiqadi: id, email, telefon va rasm chiqmaydi (rasm faqat odamning o'ziga).
   with s as (
     select p.user_id, sum(p.pts)::integer a, coalesce(sum(p.pts) filter (where p.at >= wk), 0)::integer h
     from public.wd_lit_points p join auth.users u on u.id = p.user_id and not coalesce(u.is_anonymous, false)
@@ -67,17 +67,17 @@ begin
     select s.*, rank() over (order by s.a desc) ra, rank() over (order by s.h desc) rh,
            row_number() over (order by s.a desc, s.user_id) na, row_number() over (order by s.h desc, s.user_id) nh from s
   ), t as (
-    select r.*, left(coalesce(nullif(btrim(f.name), ''), 'Kitobxon'), 40) nm,
-           case when f.avatar like 'data:image/%' and length(f.avatar) < 40000 then f.avatar end av
+    select r.*, case when btrim(coalesce(f.name, '')) = '' or f.name ~ '@' or length(regexp_replace(f.name, '\D', '', 'g')) >= 5 then 'Kitobxon' else left(btrim(f.name), 40) end nm,
+           case when r.user_id = me and f.avatar like 'data:image/%' and length(f.avatar) < 40000 then f.avatar end av
     from r left join public.profiles f on f.id = r.user_id
     where r.na <= 30 or r.nh <= 30 or r.user_id = me
   )
   select jsonb_build_object(
     'jami', (select count(*) from auth.users u where not coalesce(u.is_anonymous, false)),
     'qatnash', (select count(*) from s),
-    'hafta', coalesce((select jsonb_agg(jsonb_build_object('o', t.rh, 'n', t.nm, 'p', t.h, 'j', t.a, 'r', case when t.nh <= 8 or t.user_id = me then t.av end, 'men', t.user_id = me) order by t.nh)
+    'hafta', coalesce((select jsonb_agg(jsonb_build_object('o', t.rh, 'n', t.nm, 'p', t.h, 'j', t.a, 'r', t.av, 'men', t.user_id = me) order by t.nh)
               from t where t.h > 0 and (t.nh <= 30 or t.user_id = me)), '[]'::jsonb),
-    'umumiy', coalesce((select jsonb_agg(jsonb_build_object('o', t.ra, 'n', t.nm, 'p', t.a, 'j', t.a, 'r', case when t.na <= 8 or t.user_id = me then t.av end, 'men', t.user_id = me) order by t.na)
+    'umumiy', coalesce((select jsonb_agg(jsonb_build_object('o', t.ra, 'n', t.nm, 'p', t.a, 'j', t.a, 'r', t.av, 'men', t.user_id = me) order by t.na)
               from t where t.a > 0 and (t.na <= 30 or t.user_id = me)), '[]'::jsonb),
     'men', coalesce((select s.a from s where s.user_id = me), 0)
   ) into res;
