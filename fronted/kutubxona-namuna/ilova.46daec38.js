@@ -1952,7 +1952,7 @@ function ballar(){var e=$('.bl8'),h,b,s,t='',q=' <a class="link" href="#qoidalar
  else if(h==='pro')s='Bob to\'liq o\'qildi. '+b+' ball Pro yoqilganda yoziladi.';
  else if(h==='yoq')s='Bob to\'liq o\'qildi. Ballar hisobi hozircha ochilmagan, o\'qiganingiz saqlanib turadi.';
  else if(h==='yub')s='Bob to\'liq o\'qildi, ball yozilmoqda.';
- else{s='Ball hali yozilmadi: bobning '+foiz()+' foizi o\'qilgan. Qolgan joyini shoshmay o\'qisangiz, '+b+' ball qo\'shiladi.';t='<button class="link" data-qol>Qolgan joyga qaytish</button>'+q}
+ else{s=foiz()?'Ball hali yozilmadi: bobning '+foiz()+' foizi o\'qilgan. Qolgan joyini shoshmay o\'qisangiz, '+b+' ball qo\'shiladi.':'Ball hali yozilmadi, chunki bob surib o\'tildi. Shoshmay o\'qisangiz, '+b+' ball qo\'shiladi.';t='<button class="link" data-qol>Qolgan joyga qaytish</button>'+q}
  s='<p>'+s+'</p>'+(t?'<p class="bl8t">'+t+'</p>':'');if(e._s!==s){e._s=s;e.innerHTML=s}}
 /* birinchi o'qilmay qolgan joy ekranning yuqorisiga keladi */
 function qolgan(){var i,e,b;for(i=0;i<sg.length;i++)if(sg[i].f<sg[i].n*.95){e=sg[i];break}if(!e)return;measure();b=pas[e.p].getBoundingClientRect();var a=e.a-.5/Math.max(1,sg.filter(function(x){return x.p===e.p}).length);window.scrollTo({top:Math.max(0,window.pageYOffset+b.top+b.height*a-HH-34),behavior:'auto'})}

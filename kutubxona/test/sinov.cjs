@@ -49,7 +49,7 @@ async function chap(id,i,o){const T=id+'/'+i,s=await read(id,i,o),R=s.X.RD,c=wor
   const matn=s=>s.q('.bl8').textContent,kun=s=>s.X.RD.qolch(),oqi=async(s,sek,bosh=0)=>{const n=s.qa('.pa').length;for(let k=0,t=0;t<sek;t+=5,k++){s.w.scrollTo(0,(bosh+t/sek*(1-bosh))*(n*200));s.yur(5);await s.wait(0)}await s.wait(20)};
   let S=server();
   /* odatdagi o'qish: taxminiy vaqt bilan */
-  s=await read(B,0,{srv:S,kim:'u1'});ok('ball: boshida so\'raladi',/0 foizi/.test(matn(s))&&s.q('[data-qol]')&&S.log.some(p=>p.length===1&&p[0].s===0),matn(s));
+  s=await read(B,0,{srv:S,kim:'u1'});ok('ball: boshida so\'raladi',/surib o'tildi/.test(matn(s))&&s.q('[data-qol]')&&S.log.some(p=>p.length===1&&p[0].s===0),matn(s));
   await oqi(s,Math.ceil(need*2));ok('ball: oddiy o\'qish',S.bal[B+'/0']&&/\+/.test(matn(s))&&matn(s).includes('+'+bal+' ball')&&s.X.K.ch(B,0).h===1&&s.X.LG.jami()===bal,matn(s),JSON.stringify(kun(s)),JSON.stringify(S));
   ok('ball: har daqiqada xabar',S.log.length>=3&&S.log.length<need*2/40+8,S.log.length);
   const L1=S.log.length;await s.go('#hisob');ok('ball: profilda',s.q('.hb-bl').textContent.replace(/\D/g,'')===String(bal),s.q('.hb-bl').textContent);await s.go('#o-'+B+'/0');await s.wait(80);s.yur(200);await s.wait(20);ok('ball: ikkinchi marta yozilmaydi',s.X.LG.jami()===bal&&S.log.length===L1,S.log.length,L1);ok('ball: js',!s.er.length,s.er[0]);s.w.close();
