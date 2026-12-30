@@ -572,6 +572,7 @@ a img{-webkit-user-drag:none}
 .hb-kr{position:relative;flex:none;width:92px;margin-top:20px;text-decoration:none;color:inherit;transform-origin:50% 5%}
 .hb-kr .hb-ks{width:100%;height:auto}
 .hb-kr b{display:block;font:800 17px/1.2 Grandstander,sans-serif;margin-top:4px}
+.lg-n{stroke:var(--line)}
 .hb-kr .lg-n{position:absolute;left:23px;top:33px;width:46px;height:auto}
 .hb-bl{position:absolute;left:0;right:0;top:46px;font:800 25px/1 Grandstander,sans-serif;color:#B22C46}.hb-bl.k{font-size:19px;top:49px}
 .hb-pt,.hb-kr{transition:rotate .5s cubic-bezier(.3,1.8,.5,1)}.hb-pt:active{rotate:-2.500deg}.hb-kr:active{rotate:4deg}

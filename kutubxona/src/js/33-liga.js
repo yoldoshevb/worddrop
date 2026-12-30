@@ -42,7 +42,7 @@ function uy(p){var D=dar(p),o='',i,y,z;
 /* yig'iq holatda ko'rinadigan bo'lak: o'z xonasi va keyingisining bir chekkasi */
 function oyna(D){return D===5?[0,155]:[FL(D)-122,147]}
 /* hisob sahifasidagi nishon: o'sha xonadan bitta kichkina uycha */
-var KX=[[104,92],[194,62],[246,56],[175,96],[159,84],[195,60]];
-function nish(d){var k=KX[d],w=k[1],h=w*.68;return '<svg class="lg-n" viewBox="0 0 64 62" width="64" height="62" aria-hidden="true" stroke-linejoin="round" stroke-linecap="round"><svg x="9" y="17" width="46" height="34" viewBox="'+(k[0]-w/2)+' '+(d===5?-94:-h)+' '+w+' '+h+'" preserveAspectRatio="xMidYMid slice">'+(d===5?UYX[5]:UYX[d]).replace(/uyg/g,'uyn')+'</svg><path d="M9 18V51M55 18V51" fill="none" stroke-width="2.200"/>'+
+var KX=[[104,78],[194,64],[246,72],[175,77],[159,77],[195,50]];
+function nish(d){var k=KX[d],w=k[1],h=w*.85;return '<svg class="lg-n" viewBox="0 0 64 62" width="64" height="62" aria-hidden="true" stroke-linejoin="round" stroke-linecap="round"><svg style="overflow:hidden" x="9" y="11.5" width="46" height="39.5" viewBox="'+(k[0]-w/2)+' '+(d===5?-93:-h)+' '+w+' '+h+'" preserveAspectRatio="xMidYMid slice">'+(d===5?UYX[5]:UYX[d]).replace(/uyg/g,'uyn')+'</svg><path d="M9 18V51M55 18V51" fill="none" stroke-width="2.200"/>'+
  hp('M32 3C38 5 50 10 61 19L57 24C48 17 39 13 32 12C25 13 16 17 7 24L3 19C14 10 26 5 32 3Z','#FFF5DC',1.800)+hp('M32 1C40 3 52 8 62.500 17.500L60 20.500C50 12 40 8 32 7C24 8 14 12 4 20.500L1.500 17.500C12 8 24 3 32 1Z','#E23B4E',2)+'<rect x="4" y="50" width="56" height="10" rx="2.500" fill="'+L[d][3]+'" stroke-width="2.200"/>'+hp('M8.500 51.200h2.600v7.600h-2.600zM52.900 51.200h2.600v7.600h-2.600z',L[d][5])+'</svg>'}
 return{raw:raw,ser:ser,L:L,bb:bb,kb:kb,jami:jami,dar:dar,kerak:kerak,son:son,nish:nish,uy:uy,FL:FL,BA:BA,oyna:oyna}})();
