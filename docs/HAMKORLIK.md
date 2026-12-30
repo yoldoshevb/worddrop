@@ -1325,3 +1325,9 @@ Egasining talablari: hammasi 100% LaTeX bo'lsin, joy keng va tartibli bo'lsin, i
 - WordDrop yopiq payt (`wd_tamir()` yoqilgan bo'lsa, funksiya bo'lmasa ochiq hisoblanadi): profilda Pro va WordDrop tortmalari o'rniga havolasiz bitta «WordDrop ta'mirda» tortmasi, Pro bob qulfida «Boshqa kitob tanlash». `K.yopiq()`, 00-tarmoq.js.
 - Ko'rik: `profil.html?yopiq=1` (sana bilan), `?yopiq=2` (sanasiz).
 - 13:25 UTC da sinov nusxasidan Google bilan kirish worddrop.uz ga qaytardi: sinov manzili Redirect URLs ro'yxatida yo'q. Kerak: `https://kutubxona.yoldoshev.pages.dev/**` va `https://kutubxona.worddrop.uz/**` (Supabase → Authentication → URL Configuration, egasi o'zi qo'shadi). Telegram orqali kirish bunga bog'liq emas, hali sinalmagan.
+
+## 2026-12-30 — kutubxona.worddrop.uz: sozlama fayli tayyor, Cloudflare'da hali ulanmagan (egasi: «Brauzer orqali»)
+- `kutubxona/wrangler.jsonc`: manzil `kutubxona.worddrop.uz` (custom domain), `workers_dev` va `preview_urls` o'chiq. Demak birinchi muvaffaqiyatli deploy saytni hammaga ochadi, u faqat egasining aniq «ha» sidan keyin.
+- Cloudflare'dagi sozlama: Worker nomi `kutubxona`, repo `yoldoshevb/worddrop`, tarmoq `kutubxona`, papka `/kutubxona`, build `node build.mjs`, deploy `npx wrangler deploy`.
+- Cloudflare boshqaruv saytining kirish sahifasi bulutdagi brauzerni avtomatik tekshiruvda o'tkazmadi, shuning uchun hali hech narsa yaratilmagan. DNS'da `kutubxona` yozuvi bor-yo'qligi ko'rilmagan.
+- Ulash tartibi: avval repo ulanadi. Cloudflare odatda `main` ni oladi, `main` da `kutubxona/` yo'q, shuning uchun birinchi build xato beradi va hech narsa ochilmaydi. Keyin Settings → Build → Branch control da tarmoq `kutubxona` qilinadi. Shundan keyin shu tarmoqqa har push saytni yangilaydi, ya'ni push ham «ha» talab qiladi.
