@@ -39,7 +39,7 @@ h1{font:800 clamp(32px,9.4vw,46px)/1.06 Grandstander,"Comic Sans MS",system-ui,s
 @keyframes teg{0%,100%{transform:none}35%{transform:translateY(5px) rotate(-7deg)}70%{transform:translateY(-1px) rotate(3deg)}}
 @keyframes silkin{0%,100%{transform:none}18%{transform:rotate(5deg)}42%{transform:rotate(-4deg)}66%{transform:rotate(2.2deg)}85%{transform:rotate(-1deg)}}
 @media (prefers-reduced-motion:reduce){.k-body,.k-bosh,.k-eL,.k-lv,.teg .k-bosh,.teg .k-lv{animation:none}}
-@media (min-width:900px) and (min-height:700px){.gap{max-width:620px}h1{font-size:60px}.gap p{font-size:20px}}
+@media (min-width:900px) and (min-height:700px){.gap{max-width:760px}h1{font-size:60px}.gap p{font-size:20px}}
 /* yotiq telefon: matn chapda, manzara o'ngda */
 @media (orientation:landscape) and (max-height:560px){main{flex-direction:row;align-items:stretch}.gap{flex:0 0 46%;align-self:center;margin:0;padding:20px 12px 20px max(24px,env(safe-area-inset-left));text-align:left}.gap p{margin-left:0;font-size:17px}h1{font-size:34px}.sahna{min-height:0;max-height:none;margin:0;padding:12px 0 0}.sah{height:calc(100% - 12px)}}
 /* oynachalar: admin kirishi (mushukni besh marta tegsa ochiladi) va yangi parol (tiklash havolasidan) */
@@ -151,6 +151,8 @@ $('adm').firstElementChild.addEventListener('submit',function(e){e.preventDefaul
 $('aG').onclick=function(){location.href=URL_+'/auth/v1/authorize?provider=google&prompt=select_account&redirect_to='+encodeURIComponent(location.origin+(SAT?'/login/':'/app.html'))};
 $('aTg').onclick=function(){kir(sor('/functions/v1/tg-bot',{action:'tg_login',init:tgi}).then(function(r){return r.json()}).then(function(j){return j&&j.token_hash?sor('/auth/v1/verify',{type:'magiclink',token_hash:j.token_hash}).then(function(r){return r.ok?r.json():null}):null}))};
 $('aY').onclick=$('pY').onclick=function(){$('adm').hidden=$('par').hidden=true};
+
+if(/[?&]admin\b/.test(location.search))$('adm').hidden=false;   // /tamir/?admin
 
 /* ---- mushuk ---- */
 var sv=document.querySelector('.sah'),mu=document.querySelector('.mush');

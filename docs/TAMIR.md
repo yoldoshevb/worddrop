@@ -31,7 +31,7 @@ Ochishdan oldin botdagi rejalashtirilgan kanal postlarini ko'ring: yopiq paytga 
 
 ## Admin qanday kiradi
 
-Brauzerda admin hisobi bilan avval kirgan bo'lsa, o'zi o'tadi. Kirmagan bo'lsa, e'londagi mushukni ketma-ket besh marta bosadi va kirish oynasi chiqadi. Adminlar `wd_is_admin()` bo'yicha aniqlanadi.
+Brauzerda admin hisobi bilan avval kirgan bo'lsa, o'zi o'tadi. Kirmagan bo'lsa, e'londagi mushukni ketma-ket besh marta bosadi (yoki `/tamir/?admin` manzilini ochadi) va kirish oynasi chiqadi. Adminlar `wd_is_admin()` bo'yicha aniqlanadi.
 
 ## Nima yopiq, nima ochiq
 
