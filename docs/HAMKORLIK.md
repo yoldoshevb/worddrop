@@ -1324,3 +1324,4 @@ Egasining talablari: hammasi 100% LaTeX bo'lsin, joy keng va tartibli bo'lsin, i
 - Ball endi bitta joydan: serverdagi `men` profil va ligada bir xil chiqadi (`LG.jami()`, 33-liga.js). Farqning sababi: kitob ma'lumoti yangilanganda profil qayta chizilmasdi (`live()`, 10-kitoblar.js).
 - WordDrop yopiq payt (`wd_tamir()` yoqilgan bo'lsa, funksiya bo'lmasa ochiq hisoblanadi): profilda Pro va WordDrop tortmalari o'rniga havolasiz bitta «WordDrop ta'mirda» tortmasi, Pro bob qulfida «Boshqa kitob tanlash». `K.yopiq()`, 00-tarmoq.js.
 - Ko'rik: `profil.html?yopiq=1` (sana bilan), `?yopiq=2` (sanasiz).
+- 13:25 UTC da sinov nusxasidan Google bilan kirish worddrop.uz ga qaytardi: sinov manzili Redirect URLs ro'yxatida yo'q. Kerak: `https://kutubxona.yoldoshev.pages.dev/**` va `https://kutubxona.worddrop.uz/**` (Supabase → Authentication → URL Configuration, egasi o'zi qo'shadi). Telegram orqali kirish bunga bog'liq emas, hali sinalmagan.
