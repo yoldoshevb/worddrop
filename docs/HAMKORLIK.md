@@ -1331,3 +1331,10 @@ Egasining talablari: hammasi 100% LaTeX bo'lsin, joy keng va tartibli bo'lsin, i
 - Cloudflare'dagi sozlama: Worker nomi `kutubxona`, repo `yoldoshevb/worddrop`, tarmoq `kutubxona`, papka `/kutubxona`, build `node build.mjs`, deploy `npx wrangler deploy`.
 - Cloudflare boshqaruv saytining kirish sahifasi bulutdagi brauzerni avtomatik tekshiruvda o'tkazmadi, shuning uchun hali hech narsa yaratilmagan. DNS'da `kutubxona` yozuvi bor-yo'qligi ko'rilmagan.
 - Ulash tartibi: avval repo ulanadi. Cloudflare odatda `main` ni oladi, `main` da `kutubxona/` yo'q, shuning uchun birinchi build xato beradi va hech narsa ochilmaydi. Keyin Settings → Build → Branch control da tarmoq `kutubxona` qilinadi. Shundan keyin shu tarmoqqa har push saytni yangilaydi, ya'ni push ham «ha» talab qiladi.
+
+## 2026-12-30 — Manzil bookshelf.worddrop.uz bo'ldi (egasi: «kutubxona o'rniga bookshelf qilsak bo'lmaydimi?»)
+- Yangi manzil `bookshelf.worddrop.uz`, Cloudflare'dagi Worker nomi `bookshelf`. Yuqoridagi yozuvlardagi `kutubxona.worddrop.uz` va Worker nomi `kutubxona` endi amal qilmaydi. Papka va tarmoq nomi `kutubxona` bo'lib qoladi. Sayt ichida ko'rinadigan nom hozircha o'zgarmadi.
+- `kutubxona/wrangler.jsonc` yangilandi. Ilova kodida manzil yozilmagan: kirishdan qaytish manzili ochilgan sahifaning o'zidan olinadi.
+- Ruxsat etilgan manzillar: Supabase Auth Redirect URLs ga `https://bookshelf.worddrop.uz/**` kerak (Google bilan kirish uchun, egasi qo'shadi). Telegram orqali kirish va funksiyalarda ro'yxat yo'q (CORS `*`). Parolni Telegram orqali tiklash WordDrop manziliga qaytaradi (`tg-bot` dagi `PWR_ORIGINS`): WordDrop yopiq payt buni ko'rib chiqish kerak.
+- WordDrop'ni yopish ishi (`tamir-yopilish` tarmog'i) hali eski manzilni ishlatadi: `tg-v101/tamir.ts`, `migrations/20261230010000_wd_tamir.sql`, `fronted/tamir/index.html`, `satscholar/public/tamir/index.html`, `docs/TAMIR.md`. Yoqishdan oldin almashtiriladi.
+- Egasi Cloudflare'da tarmoqni `kutubxona` ga o'tkazgandan keyin bu tarmoqqa har push saytni ochadi, shuning uchun aniq «ha» siz push qilinmaydi.
