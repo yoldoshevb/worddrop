@@ -767,6 +767,9 @@ a img{-webkit-user-drag:none}
  .lp-w{max-width:1000px;display:grid;grid-template-columns:430px 1fr;grid-template-rows:auto 1fr;column-gap:52px;padding-top:14px}
  .lp-h{grid-column:2}.lp .lp-k{display:none}
  .uy,.uy:not(.och):not(.eng){grid-column:1;grid-row:1/3;align-self:start;position:sticky;top:12px;margin:0;aspect-ratio:390/612;cursor:default;-webkit-mask:none;mask:none}.uy .uy-i{transform:none}
+ .uy,.uy:not(.och):not(.eng){overflow:visible}
+ /* uy devordagi tokchada turadi */
+ .uy::after{content:"";position:absolute;z-index:-1;left:-2px;right:-2px;top:98.900%;height:17px;border:3px solid var(--line);border-radius:5px;background:linear-gradient(var(--wood) 6px,var(--line) 6px 8px,var(--floor) 8px);box-shadow:3px 5px 0 var(--line)}
  .lp-u{grid-column:2;padding:20px 0 40px}.lp-u::before{display:none}
  .lp-q{max-width:46ch}
 }

@@ -346,7 +346,7 @@ function raw(){var s=0;Object.keys(K.all()).forEach(function(i){s+=kb(i)});retur
 /* reyting kelgach uning hisobi asosiy: profil, liga sahifasi va uyumdagi «Siz» bir xil raqam ko'rsatadi. Yangi bob tugasa, qayta so'ralguncha shu yerdagi hisob turadi */
 var sv0=null;
 function ser(i,p){sv0=i&&typeof p==='number'?{i:i,p:p,r:raw()}:null}
-function jami(){var r=raw(),u=K.user();return sv0&&u&&u.id===sv0.i&&sv0.r===r?sv0.p:r}
+function jami(){var r=raw(),u=K.user();return sv0&&u&&u.id===sv0.i?(sv0.r===r?sv0.p:Math.max(sv0.p,r)):r}
 function dar(p){for(var i=L.length-1;i>0;i--)if(p>=L[i][1])return i;return 0}
 /* keyingi xona nomi va unga qolgan ball */
 function kerak(p){var d=dar(p);return d<L.length-1?[L[d+1][0],L[d+1][1]-p]:null}
