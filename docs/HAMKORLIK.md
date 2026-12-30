@@ -1157,6 +1157,13 @@ Egasining talablari: hammasi 100% LaTeX bo'lsin, joy keng va tartibli bo'lsin, i
 - Egasi belgilagan buyumlar noldan chizildi: tepadagi tasma, qandil, kamin va olov, kartina, yelpig'ichlar, butun xona. Tunda qandil, sham va olov yonib turadi (`nurlar`).
 - Tekshirildi: haqiqiy brauzerda telefon va kompyuter kengligida, kunduz va tunda; 45 kitobning sinovi. Tekshirilmadi: haqiqiy telefon.
 
+## 2026-12-30 — Kutubxona: Yaxshilik va yomonlikdan narida noldan chizildi (tarmoq `kutubxona`, main'da emas) (egasi: «Beyond Good and Evil asarini qilasizda», «Taklifingiz perfect», uch belgili rasm)
+- Faqat `src/mavzu/nietzsche-beyond-good-and-evil.js` o'zgardi. So'zlar o'nta har xil pilla, har biri o'z idishida (kolba, sopol tuvak, chelak, shoxcha, mis ilgak, ko'za, shisha quti, savat, tosh, uycha). Ochilganda ichidan o'sha turning kapalagi chiqadi: o'nta haqiqiy tur, qanoti va naqshi boshqa.
+- Manzara: gumbazli marmar ayvon, chapda kunduz, o'ngda shom, orasi silliq o'tadi. Ikki daraxt endi ikki xil: oq qayin va glitsiniya. O'rtadagi oltin pilla bob sayin yorilib, oxirida yarmi oq, yarmi to'q kapalak chiqadi.
+- Eshik: yarmi oq, yarmi to'q, kapalak naqshli, kalit uchi teshik ichida. Bosh harf shaxmat marmar taxtachada, uni hech narsa yopmaydi. Mushuk yarmi oq, yarmi qora niqobda, patli, ikki rangli plashda.
+- `ikki()`: ikki yarmi bir xil shaklda (`oqq()` rangini almashtiradi), shuning uchun kapalak qiyshiq ko'rinmaydi.
+- Ko'rilgan: haqiqiy brauzerda telefon va kompyuter kengligida, kunduz va tunda. Haqiqiy telefonda sinalmagan.
+
 ## 2026-12-30 — Kutubxona: Fosh etuvchi yurak noldan chizildi (tarmoq `kutubxona`, main'da emas) (egasi: «ancha bittersweet estetikasida, anchagina sifatliroq va aniqroq», uch belgili rasm)
 - Faqat `src/mavzu/poe-the-tell-tale-heart.js` o'zgardi. So'zlar o'nta har xil buyum: cho'ntak soati, karvon soati, qumsoat, shisha gumbazli soat, kakkuli uycha, tuxum soat, paxtaga o'ralgan soat, yurak medalon, metronom, soatli sham. Bir bobda bir xili takrorlanmaydi. Ochilganda ichida yurak uradi. Hikoya vaqti bob sayin yarim tundan tongga suriladi.
 - Achchiq-shirin kayfiyat: iliq chiroq va sovuq oydin birga. Yurak chizig'i (EKG) o'rniga atirgul va yurakli kartina. Karavot, deraza, tik soat va gilam to'liq ko'rinadi. Pol tirqishidagi iliq nur bob sayin kuchayadi. Qon, jasad, qurol yo'q.

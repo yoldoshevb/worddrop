@@ -164,7 +164,7 @@ Har kitobning o'z joyi, o'qigan sari o'zgaradigan o'z narsasi va o'z yakuni bor.
 
 ## Yaxshilik va yomonlikdan narida
 
-`nietzsche-beyond-good-and-evil`: yarmi qora, yarmi oq eshik. Ortida ikki rangli bog' va o'rtada yarmi qora, yarmi oq ayvon. So'zlar pillalar: ochilib, bir qanoti oq, bir qanoti rangli kapalak chiqadi.
+`nietzsche-beyond-good-and-evil`: kunduz va shom uchrashadigan marmar bog', Zils-Mariya tog'lari etagida. Yarmi oq, yarmi to'q ayvon, shaxmat pol, chapda oq tanali qayinlar, o'ngda siyohrang glitsiniya. So'zlar: o'n xil pilla va g'umbak, har birining o'z idishi, o'z ipi bor; topilsa ichidan o'z turidagi tirik kapalak chiqadi. Bob sayin ayvon ichidagi oltin g'umbak yoriladi, oxirida bir qanoti oq, bir qanoti to'q kapalak ochiladi. Tepada yarmi oq, yarmi qora niqobli mushuk yuradi.
 
 ## Sof aql tanqidi
 
