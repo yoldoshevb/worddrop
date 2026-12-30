@@ -526,7 +526,7 @@ function farq(a,b){a=lum(a);b=lum(b);return (Math.max(a,b)+.05)/(Math.min(a,b)+.
 /* kitobning qalinligi boblar soniga qarab: 5 bobli hikoya yupqa, 96 bobli roman qalin */
 function qal(b){return Math.round(17+45*Math.pow(Math.min(1,Math.max(0,b.n-4)/92),.62))}
 function kitob(i){var b=by[i],k=b.k||[],f=/^#[0-9a-f]{6}$/i.test(k[0]||'')?k[0]:'#6F45C9',a=/^#[0-9a-f]{6}$/i.test(k[1]||'')?k[1]:'',s=hs(i),
-  t=a&&farq(f,a)>=4.5?a:lum(f)>.34?'#2B1B3D':'#FFF5DC',z=a&&farq(f,a)>=1.7?a:lum(f)>.34?'#2B1B3D':'#E9C46A',n=short(b),h=Math.round(136+(b.h-1.33)*110+(s%9)),w=qal(b),fs=Math.min(16.5,(h-56)/(n.length*.61)),two=fs<12.5&&n.indexOf(' ')>0,p=part(i),fn=fin(i);
+  t=a&&farq(f,a)>=4.5?a:lum(f)>.34?'#2B1B3D':'#FFF5DC',z=a&&farq(f,a)>=1.7?a:lum(f)>.34?'#2B1B3D':'#E9C46A',n=short(b),h=Math.round(136+(b.h-1.33)*110+(s%9)),w=qal(b),h=Math.max(h,n.indexOf(' ')<0||w<46?Math.min(184,Math.round(n.length*7.6+60)):0),fs=Math.min(16.5,(h-56)/(n.length*.61)),two=fs<12.5&&n.indexOf(' ')>0,p=part(i),fn=fin(i);
  if(two){fs=Math.min(14.5,(h-54)/(Math.max(n.length*.61,8)*.56));if(w<fs*2.3+10){two=0;fs=Math.max(10.5,Math.min(16.5,(h-50)/(n.length*.61)))}}
  return '<a class="hb-ki n'+(s%4)+(fn?' tm':'')+'" href="#k-'+i+'" style="--bh:'+h+'px;--bw:'+w+'px;--bg:'+f+';--bt:'+t+';--bz:'+z+'" aria-label="'+esc(b.t)+', '+(fn?'o\'qib bo\'lingan':(nowCh(i)+1)+'-bobda')+'">'+(!fn&&p>0?'<i class="le" style="--le:'+Math.round(7+p*17)+'px"></i>':'')+'<span class="mu"><em style="font-size:'+Math.max(11,fs).toFixed(1)+'px"'+(two?' class="ik"':'')+'>'+esc(n)+'</em></span></a>'}
 /* kitob kam bo'lsa ularni ushlab turadigan mis tirgak: chinor bargi */
@@ -606,7 +606,7 @@ function re(){var e=document.getElementById('lp-u');if(e&&cur==='liga'){e.innerH
 /* oltita liga javonda: yetganlari rangli, hozirgisi xatcho'pli */
 function javon(){var p=LG.jami(),D=LG.dar(p);return '<ol class="lp-j">'+LG.L.map(function(l,i){return '<li class="'+(i===D?'b':i>D?'k':'')+'"'+(i===D?' aria-current="true"':'')+'>'+LG.nish(i)+'<b>'+l[0]+'</b><small>'+(i?LG.son(l[1]):'boshi')+'</small></li>'}).join('')+'</ol>'}
 function holat(){var p=LG.jami(),D=LG.dar(p),k=LG.kerak(p);return 'Siz '+LG.L[D][0]+' ligasidasiz, '+LG.son(p)+' ball.'+(k?' '+k[0]+' ligasigacha yana '+LG.son(k[1])+' ball.':' Bu eng yuqori liga.')}
-function qat(r,i,mx){var c=RG[(i*7+4)%RG.length],s=HB.hs((r.n||'')+i),h=Math.round(50+30*Math.sqrt(r.p/mx)),w=[0,5,2,8,3,6,1,7][(i+s)%8],a=(s%7)-3,n=r.n||'Kitobxon';
+function qat(r,i,mx){var c=RG[r.men&&(i*7+4)%RG.length===0?6:(i*7+4)%RG.length],s=HB.hs((r.n||'')+i),h=Math.round(50+30*Math.sqrt(r.p/mx)),w=[0,5,2,8,3,6,1,7][(i+s)%8],a=(s%7)-3,n=r.n||'Kitobxon';
  return '<li class="lp-r n'+(s%4)+(r.men?' men':'')+'" style="--c:'+c[0]+';--z:'+c[1]+';--t:'+c[2]+';--h:'+h+'px;margin:0 '+Math.max(0,w+a)+'px 0 '+Math.max(0,w-a)+'px;--i:'+Math.min(i,9)+'"><span class="lp-o">'+r.o+'</span><span class="lp-y" style="--y:'+YR[s%YR.length]+'">'+(r.r&&/^data:image\/|^https:/.test(r.r)?'<img src="'+esc(r.r)+'" alt="">':'<i>'+esc(n.trim().charAt(0).toUpperCase())+'</i>')+'</span><b>'+esc(n)+'</b><span class="lp-b">'+LG.son(r.p)+'</span>'+(r.men?'<em>Siz</em>':'')+'</li>'}
 function mush(c){return '<div class="lp-m'+(c||'')+'"><button class="kb" data-cat aria-label="Mushukka tegish">'+kat()+'</button></div>'}
 function gap(s,b){return '<div class="lp-e"><p>'+s+'</p>'+(b||'')+'</div>'}
