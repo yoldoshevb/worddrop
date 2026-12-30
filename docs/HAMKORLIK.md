@@ -1157,6 +1157,13 @@ Egasining talablari: hammasi 100% LaTeX bo'lsin, joy keng va tartibli bo'lsin, i
 - Egasi belgilagan buyumlar noldan chizildi: tepadagi tasma, qandil, kamin va olov, kartina, yelpig'ichlar, butun xona. Tunda qandil, sham va olov yonib turadi (`nurlar`).
 - Tekshirildi: haqiqiy brauzerda telefon va kompyuter kengligida, kunduz va tunda; 45 kitobning sinovi. Tekshirilmadi: haqiqiy telefon.
 
+## 2026-12-30 — Kutubxona: Moviy qasr noldan chizildi (tarmoq `kutubxona`, main'da emas) (egasi: «Jarayondan 10 daqiqa o'tib, Blue Castle asariga o'tasizda», besh belgili rasm)
+- Faqat `src/mavzu/montgomery-the-blue-castle.js` o'zgardi. O'n so'z o'n xil shisha shar: ichi (qasr, kulba, Ledi Jeyn mashinasi, ikki mushuk, atirgul, qayiq, zarang, tufli, kitob, archa), shishasi va tagligi boshqa. Yopig'ida ichi tuman ortida bilinib turadi, ochilganda tiniqlashadi.
+- Manzara: qasr endi bulut ustida to'liq ko'rinadi, orolda yog'och kulba, qarag'ay, iskala va qizil qayiq. Fasl kitobdagi bobga qarab o'zgaradi (`FS`): bahor, yoz, 31-bob kuz, 32-bob qish. Qishda gul, gagara va nilufar yo'q.
+- Eshik: tosh ravoq, moviy taxta eshik, temir oshiq-moshiq, zarang bargli taqillatgich. Kalit `kalit` uchinchi elementi bilan, uchi teshik ichida.
+- Mushuk Barni kabi: g'ijim shlyapa, qizil ro'mol, kombinezon, adyolli xalta. Mashina yo'lakdan olindi, matndagi rasmga o'tdi.
+- Ko'rilgan: haqiqiy brauzerda telefon va kompyuter kengligida, kunduz va tunda. Haqiqiy telefonda sinalmagan.
+
 ## 2026-12-30 — Kutubxona: Jarayon noldan chizildi (tarmoq `kutubxona`, main'da emas) (egasi: «takroriy jismlar ko'p bo'lmasin, kalit, bir xil ko'rinishli kitoblar, bir xil portret suratlari», «eshikga kalit to'g'ri kirsin»)
 - Faqat `src/mavzu/kafka-the-trial.js` o'zgardi. Sahnada bir xil buyum ikki marta turmasin: sakkiz qulfning har biri boshqa (jez, yurak, harfli, baliq, qalqon, seyf diski, qo'ng'iz, gotik), javon kataklari har xil, kartina, soat va chiroq bittadan. Qulflarda kalit yo'q, yagona kalit tashqi eshikniki.
 - Eshiklar qatori (`qator()`): eman, tosh ravoq, peshtoqli, gotik, so'nggi nur. Taxminan har ikki bobda yana biri ochiladi, oxirgi bobda hammasi ochiq.
