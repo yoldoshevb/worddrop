@@ -23,6 +23,10 @@ exports.start=(dist,hash,o={})=>{const er=[],net=[],vc=new VirtualConsole();vc.o
   w.fetch=(u,x={})=>{u=String(u);net.push([x.method||(x.body?'POST':'GET'),u,x.body]);if(o.offline||o.srv&&o.srv.uzuq)return Promise.reject(new w.TypeError('Failed to fetch'));let m;
    if((m=/wd_lit_works\?id=eq\.([^&]+)/.exec(u))){const k=work(m[1]);return res(k?[{id:k.id,updated_at:'2026-12-29',meta:k.meta,toc:exports.toc(k)}]:[])}
    if((m=/wd_lit_chapters\?work_id=eq\.([^&]+)&idx=eq\.(\d+)/.exec(u))){const k=work(m[1]),c=k.chapters[+m[2]],fr=+m[2]<(k.free_chapters||1);return res(c&&(fr||o.pro)?[{body:{paras:c.paras,gloss:c.gloss,quiz:c.quiz,note_uz:c.note_uz,recap_uz:c.recap_uz}}]:[])}
+   /* haftalik sovrinlar: o.sov = {pub, admin, fn(body)} */
+   if(o.sov&&/rpc\/wd_lit_prize_admin/.test(u))return o.sov.admin?res(o.sov.admin):res({code:'42501',message:'admin'},403);if(o.sov&&/rpc\/wd_lit_prize_skip/.test(u)){const b=JSON.parse(x.body);o.sov.admin.golib.forEach(g=>{if(g.id===b.p_id)g.h=b.p_on?'bekor':'kutmoqda'});return res(true)}
+   if(/rpc\/wd_lit_prize$/.test(u))return o.sov?res(o.sov.pub):res({message:'topilmadi'},404);if(o.sov&&/functions\/v1\/lit-sovga/.test(u)){const r=o.sov.fn(JSON.parse(x.body));return r?res(r):Promise.reject(new w.TypeError('Failed to fetch'))}
+   if(o.sov&&/functions\/v1\/tg-bot/.test(u)&&/link_code/.test(x.body))return res({code:'c',bot:'b',url:o.sov.url||'https://t.me/b?start=c'});
    if(/rpc\/wd_lit_read/.test(u)&&o.srv)return o.srv.yoq?res({message:'topilmadi'},404):res(hisobla(o.srv,JSON.parse(x.body).p,!!o.pro));if(/wd_lit_progress/.test(u)&&!x.body)return res([]);
    if(/rpc\/wd_lit_can_read/.test(u))return res(!!o.pro);if(/check-sentence/.test(u))return res({uz:'soxta tarjima'});if(/lit-tr/.test(u)){const b=JSON.parse(x.body),t={};(b.i||[]).forEach(i=>t[i]='Soxta tarjima '+i);return res({t})}
    if(/wd_lit_works/.test(u))return res([]);return res([])};if(o.kim)w.localStorage.setItem('kutubxona-auth',JSON.stringify({access_token:'t',refresh_token:'r',expires_at:4e9,user:{id:o.kim,created_at:'2026-06-14T08:00:00Z',user_metadata:{jins:'q'}}}));

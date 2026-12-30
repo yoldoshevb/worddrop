@@ -34,6 +34,8 @@ if(!demo){fs.writeFileSync(path.join(out,'_headers'),`/ilova.*
   Cache-Control: public, max-age=31536000, immutable
 /m/*
   Cache-Control: public, max-age=31536000, immutable
+/l/*
+  Cache-Control: public, max-age=31536000, immutable
 /c/*
   Cache-Control: public, max-age=604800
 /v/*

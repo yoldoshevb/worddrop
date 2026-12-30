@@ -51,7 +51,18 @@ function rasm(a){var i=uid();if(!i)return Promise.reject(err('login',401));if(a&
  return api('/rest/v1/profiles?id=eq.'+i+'&select=id',{need:1,method:'PATCH',body:{avatar:a},headers:{Prefer:'return=representation'}}).then(function(r){if(r&&r.length)return r;return api('/rest/v1/profiles',{need:1,method:'POST',body:{id:i,name:name()||null,avatar:a},headers:{Prefer:'return=minimal'}})}).then(function(){kim0={i:i,n:kim0&&kim0.i===i?kim0.n:'',a:a};lsSet(LSK,kim0)})}
 /* liga: reytingdan oldin yuborilmay qolgan o'qish hisobi jo'natiladi */
 function liga(){return yubor().then(function(){return api('/rest/v1/rpc/wd_lit_league',{need:1,body:{}})})}
-function out(quiet){var t=ses&&ses.access_token;setSes(null);pro=null;P={};kim0=null;BQ=null;BH={};bY='';bQ=0;clearTimeout(bT);lsSet(LSB,null);lsSet(LSK,null);lsSet(LSP,null);if(window.caches)try{caches.delete(CN)}catch(e){}
+/* haftalik sovrinlar. Oxirgi ko'rilgani telefonda turadi: liga ochilganda tokcha darhol chiqadi, keyin yangilanadi */
+var LSV='kutubxona-sovrin',SV=null,SVt=0,SVb=null;
+function sov(){var i=uid()||'';if(!SV||SV.i!==i){var x=ls(LSV,null);SV=x&&x.i===i&&x.s?x:{i:i,s:{yoq:false}};SVt=0}return SV.s}
+function sovrin(f){var i=uid()||'';sov();if(!f&&Date.now()-SVt<6e4)return Promise.resolve(SV.s);if(SVb)return SVb;
+ return SVb=yubor().then(function(){return rpc('wd_lit_prize')}).then(function(r){SVb=null;if((uid()||'')!==i)return sov();SV={i:i,s:r&&typeof r==='object'&&!Array.isArray(r)?r:{yoq:false}};SVt=Date.now();lsSet(LSV,SV);return SV.s},function(e){SVb=null;if((uid()||'')===i&&(e.status===404||e.status===400)){SV={i:i,s:{yoq:false}};SVt=Date.now();lsSet(LSV,null)}return sov()})}
+function sovAdmin(){return api('/rest/v1/rpc/wd_lit_prize_admin',{need:1,body:{}}).then(function(r){if(!r||!r.golib)throw err('yoq',404);return r})}
+function sovOt(i,q){return api('/rest/v1/rpc/wd_lit_prize_skip',{need:1,body:{p_id:i,p_on:q}})}
+function sovFn(b,w){return fn('lit-sovga',b,{need:1,wait:w||30000})}
+function sovga(g){return raw('/rest/v1/wd_lit_gift?select=anim,fayl&gift_id=eq.'+encodeURIComponent(g)).then(function(r){return r&&r[0]||null})}
+/* Telegramni ulash: WordDrop'dagi havolaning o'zi */
+function tgUla(){return fn('tg-bot',{action:'link_code'},{need:1}).then(function(r){if(!r||!/^https:\/\/t\.me\//.test(r.url||''))throw err(r&&r.error||'network');return r.url})}
+function out(quiet){var t=ses&&ses.access_token;setSes(null);pro=null;P={};kim0=null;BQ=null;BH={};bY='';bQ=0;SV=null;SVt=0;lsSet(LSV,null);clearTimeout(bT);lsSet(LSB,null);lsSet(LSK,null);lsSet(LSP,null);if(window.caches)try{caches.delete(CN)}catch(e){}
  if(t&&!quiet)raw('/auth/v1/logout?scope=local',{method:'POST',token:t,soft:1}).catch(function(){});emit('ses')}
 /* kirish tugadi: progress va Pro qayta o'qiladi */
 function enter(s){setSes(s);pro=null;var g=ses.user?Promise.resolve():raw('/auth/v1/user',{token:ses.access_token}).then(function(u){ses.user=u;lsSet(LSA,ses)});return g.then(function(){return Promise.all([canRead(1),pull()])}).then(function(){emit('ses');emit('kirdi');yubor()})}
@@ -159,4 +170,4 @@ function yubor(k){var b=bq(),i=b.i,l;if(!i)return Promise.resolve();if(bP){bQ=1;
  function(e){bP=null;bQ=0;if(uid()!==i)return;bY=e.status===404?'yoq':'net';if(bY==='net'&&S.length)bT=setTimeout(yubor,6e4);if(S.length)emit('ball',{ha:[]})});return bP}
 document.addEventListener('visibilitychange',function(){if(document.hidden)flushAll()});window.addEventListener('pagehide',flushAll);
 window.addEventListener('online',function(){yubor();Object.keys(dirty).forEach(function(i){flush(i)})});
-return{on:on,boot:boot,yopiq:yopiq,tamir:tamir,user:user,name:name,jins:jins,men:men,tanish:tanish,face:face,own:own,rasm:rasm,liga:liga,out:out,msg:msg,tg:tg,pass:pass,google:google,reset:reset,works:works,work:work,chapter:chapter,canRead:canRead,isPro:isPro,tr:tr,lex:lex,prog:prog,peek:peek,all:all,ch:ch,keep:keep,shelf:shelf,done:done,ball:ball,oqi:oqi,hol:hol,yubor:yubor,ls:ls,lsSet:lsSet,merge:merge}})();
+return{on:on,boot:boot,yopiq:yopiq,tamir:tamir,user:user,name:name,jins:jins,men:men,tanish:tanish,face:face,own:own,rasm:rasm,liga:liga,sov:sov,sovrin:sovrin,sovAdmin:sovAdmin,sovOt:sovOt,sovFn:sovFn,sovga:sovga,tgUla:tgUla,out:out,msg:msg,tg:tg,pass:pass,google:google,reset:reset,works:works,work:work,chapter:chapter,canRead:canRead,isPro:isPro,tr:tr,lex:lex,prog:prog,peek:peek,all:all,ch:ch,keep:keep,shelf:shelf,done:done,ball:ball,oqi:oqi,hol:hol,yubor:yubor,ls:ls,lsSet:lsSet,merge:merge}})();

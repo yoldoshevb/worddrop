@@ -1357,6 +1357,18 @@ Egasining talablari: hammasi 100% LaTeX bo'lsin, joy keng va tartibli bo'lsin, i
 - Ko'rik (faqat sinov nusxasida): `profil?h=kop&ball=90#liga`, `ball` xonani tanlaydi, `tun=1` tungi, `past=1` pastdagi o'rin, `bosh=1` bo'sh hafta, `eni=360` tor telefon.
 - Tekshirilmagan: haqiqiy telefon, Telegram, haqiqiy hisob.
 
+## 2026-12-31 — Bookshelf: haftalik sovrinlar va egasining paneli (tarmoq `profil-ogil`, jonli emas)
+
+Bexruz so'radi: har hafta eng kam balldan o'tgan birinchi uch kitobxonga 50, 25 va 15 Starslik Telegram sovg'asi; yuborishdan oldin o'zi tasdiqlaydi («Avval tasdiqlayman»).
+- Baza: `backend/supabase/migrations/20261231020000_lit_sovrin.sql` (qo'llanmagan, `20261231010000_lit_halol.sql` dan keyin). G'oliblar dushanba 00:10 da (Toshkent) hisoblanadi, sovg'a o'zi ketmaydi. Egasining hisobi qatnashmaydi. Ball teng bo'lsa, unga oldinroq yetgan yuqori turadi.
+- Funksiya: `backend/supabase/functions/lit-sovga` (joylanmagan): balans, sovg'alar ro'yxati, saqlash, yuborish, tekshirish, to'ldirish havolasi. Adminlikni har so'rovda bazadan tekshiradi. Narx doim Telegramdan olinadi, sahifadan emas.
+- Bir g'olibga bir sovg'a: yuborishdan oldin qator bazada band qilinadi. Telegram javobi kelmasa holat «noaniq» bo'ladi va hech qachon o'zi takrorlanmaydi; «Tekshirish» botning Stars tarixiga qaraydi.
+- `tg-bot`: `sovga:` to'lovi faqat admindan qabul qilinadi (joylanmagan).
+- Sahifa: `src/js/36s-sovga.js` (sovg'alar o'zimiz chizgan; Telegram animatsiyasi bazada bo'lsa, o'sha ko'rinadi), `37b-boshqaruv.js` (`#boshqaruv`), `src/css/xsovrin.css`. `public/l/` dagi lottie-web 5.12.2 MIT litsenziyasida, faqat animatsiya kerak bo'lganda yuklanadi.
+- Taklif qilingan eng kam ball: 100 (taxminan 10 000 so'z, haftasiga 50 daqiqa).
+- Ko'rish: `/kutubxona-namuna/profil?h=admin#boshqaruv`, kitobxon uchun `?h=kop#liga`; `yutdi=1|2`, `tg=0`, `sov=0`, `bal=N`, `noaniq=1`, `tgx=1`.
+- Haqiqiy sovg'a, Stars to'lovi va haqiqiy sovg'alar ro'yxati sinalmagan: buning uchun jonli bot kerak. Yangi tushgan Starsni bot darhol ishlata olishi Telegram qoidasida yozilmagan, 15 Stars bilan sinash kerak.
+
 ## 2026-12-30 — Bookshelf: halol ballar va qoidalar sahifasi (tarmoq `profil-ogil`, jonli emas)
 - Egasi: «olinadigan ballarni 100% qonuniy qilish kerak… o'qishga berilgan taxminan vaqt asosida normal holda scroll qilib borilganda rostdan ham hisobga olinishi kerak, chunki haftalik yutuqlar berilish reja qilingan», yana umumiy o'qish va foydalanish qoidalari. Liga sahifasi bilan birga, faqat uning «ha» sidan keyin chiqadi. Qoidalar matnida yutuq va'da qilinmaydi.
 - Oldingi teshik: bobni oxirigacha surish yetardi, `wd_lit_progress` ga istalgan `done` ro'yxatini yozib ham ball olsa bo'lardi.

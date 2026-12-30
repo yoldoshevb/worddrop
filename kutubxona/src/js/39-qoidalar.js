@@ -37,6 +37,13 @@ var A=[
  ['Bir bobga bir marta','Bobni qayta o\'qisangiz, ball ikkinchi marta yozilmaydi.'],
  ['Bir kunda 60 000 so\'zgacha','Undan ortiq o\'qiganingiz yo\'qolmaydi, balli keyingi kuni yoziladi.'],
  ['Hafta dushanbadan boshlanadi','Haftalik reyting har dushanba noldan ochiladi. Umumiy ballingiz saqlanib qoladi.']],
+C=[
+ ['Kimga beriladi','Hafta davomida eng ko\'p ball yig\'gan uch kitobxonga, agar ballari ligada yozilgan eng kam miqdorga yetgan bo\'lsa. Yetgan kitobxon uchtadan kam bo\'lsa, qolgan sovg\'a berilmaydi.'],
+ ['Ball teng bo\'lsa','Shu ballga oldinroq yetgan kitobxon yuqori turadi.'],
+ ['Qachon beriladi','Hisob yakshanba kuni yarim tunda, Toshkent vaqti bilan yopiladi. G\'oliblarni kutubxona egasi ko\'rib chiqib, tasdiqlaydi.'],
+ ['Qayerga boradi','Sovg\'a Telegramingizga Drop AI boti nomidan keladi. Shuning uchun Telegram hisobingizga ulangan va sovg\'a qabul qilish yoniq bo\'lsin.'],
+ ['Sovg\'aning o\'zi','Telegram profilingizda turadigan animatsiyali sovg\'a. Uni Starsga yoki pulga almashtirib bo\'lmaydi.'],
+ ['Kim qatnashmaydi','Kutubxona egasi va adolatsiz ball yig\'gan hisoblar.']],
 B=[
  ['Bir kishi, bitta hisob','Hisobingizni boshqalarga bermang, parolni hech kimga aytmang.'],
  ['Ball faqat o\'qib yig\'iladi','Dastur bilan, birovning o\'rniga yoki bir nechta hisobda yig\'ilgan ball bekor qilinishi mumkin.'],
@@ -48,5 +55,5 @@ B=[
  ['Matn va rasmlar','Tarjima, izoh va rasmlar shaxsiy o\'qish uchun. Ularni ko\'chirib tarqatmang.']];
 function varaq(t,l,c){return '<section class="lp-d '+c+'"><div><h2>'+t+'</h2><dl>'+l.map(function(q){return '<div><dt>'+q[0]+'</dt><dd>'+q[1]+'</dd></div>'}).join('')+'</dl></div><i aria-hidden="true"></i></section>'}
 function html(){return '<div class="lp qd"><div class="wrap qd-w"><div class="lp-h"><button class="link back" data-back>'+IC.back+'Orqaga</button><h1>Qoidalar</h1><p class="lead">Ball faqat haqiqatan o\'qilgan bob uchun yoziladi. Qolgani shu ikki varaqda.</p></div>'+rasm()+
- '<div class="lp-u"><div class="qd-v">'+varaq('Ball qanday yoziladi',A,'a')+varaq('Kutubxonadan foydalanish',B,'b')+'</div><p class="lp-q">Hisob haqidagi to\'liq shartlar: <a href="https://worddrop.uz/terms.html" target="_blank" rel="noopener">foydalanish shartlari</a> va <a href="https://worddrop.uz/privacy.html" target="_blank" rel="noopener">maxfiylik siyosati</a>.</p></div></div></div>'}
+ '<div class="lp-u"><div class="qd-v">'+varaq('Ball qanday yoziladi',A,'a')+(K.sov().yoq?varaq('Haftalik sovg\'alar',C,'c'):'')+varaq('Kutubxonadan foydalanish',B,'b')+'</div><p class="lp-q">Hisob haqidagi to\'liq shartlar: <a href="https://worddrop.uz/terms.html" target="_blank" rel="noopener">foydalanish shartlari</a> va <a href="https://worddrop.uz/privacy.html" target="_blank" rel="noopener">maxfiylik siyosati</a>.</p></div></div></div>'}
 return{html:html}})();
