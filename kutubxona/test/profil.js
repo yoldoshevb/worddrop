@@ -13,3 +13,6 @@ function q(P){var l=I.map(function(n,i){return{n:n,p:P[i],j:T[i],men:n===(J==='o
 f({jami:48,qatnash:12,hafta:q(W),umumiy:q(T),men:T[1]})},250)})}}
 if(q.get('oyna')==='0'){X.OY.qara=function(){}}
 if(!/^#(hisob|liga)$/.test(location.hash))location.hash='#hisob';else window.dispatchEvent(new Event('hashchange'))})();
+
+/* sekin=10: mushuk harakatini o'n barobar sekin ko'rish */
+(function(){var k=+(new URLSearchParams(location.search).get('sekin')||0);if(!k)return;var r=window.requestAnimationFrame.bind(window);window.requestAnimationFrame=function(f){return r(function(t){f(t/k)})}})();

@@ -247,7 +247,7 @@
 .lp-g{height:16px;background:repeating-linear-gradient(var(--line) 0 2px,#FBF1DA 2px 5px);margin:-2.500px 26px 0;border:solid var(--line);border-width:0 2.500px}
 @media(prefers-reduced-motion:no-preference){
 .yg .lp-r{animation:taxla .44s calc((9 - var(--i))*55ms) both}
-@keyframes taxla{0%{translate:0 -46px;opacity:0;animation-timing-function:cubic-bezier(.5,0,.9,.6)}22%{opacity:1}68%{translate:0 0;scale:1 1;animation-timing-function:ease-out}80%{translate:0 1.500px;scale:1 .97}100%{translate:0 0;scale:1 1}}
+@keyframes taxla{0%{translate:0 -84px;opacity:0;animation-timing-function:cubic-bezier(.5,0,.9,.6)}12%{opacity:1}68%{translate:0 0;scale:1 1;animation-timing-function:ease-out}80%{translate:0 1.500px;scale:1 .97}100%{translate:0 0;scale:1 1}}
 .al .lp-r:not(:first-child){animation:sur .34s calc(var(--i)*24ms) cubic-bezier(.2,.8,.3,1) both}.al .lp-r:nth-child(odd){--sx:14px}
 @keyframes sur{from{translate:var(--sx,-14px) 0;opacity:.2}}
 .zarb .lp-r{animation:zarb .42s ease-out}.zarb .lp-r:nth-child(1){--zb:4.500px}.zarb .lp-r:nth-child(2){--zb:3px}.zarb .lp-r:nth-child(3){--zb:1.800px}.zarb .lp-r:nth-child(4){--zb:1px}
