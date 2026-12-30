@@ -2,6 +2,9 @@
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function time(m){if(m<60)return m+' daqiqa';var h=Math.round(m/60);return h+' soatcha'}
 function src(b){return LOC[b.i]?'c/'+b.i+'.webp':'https://worddrop.uz'+(b.u||'')}
+/* vaznli kitob: muqova, yonida va tepasida varaqlar; qalinligi boblar soniga qarab (6 dan 20 gacha) */
+function vq(b){return (5+15*Math.pow(Math.min(1,Math.max(0,b.n-4)/92),.62)).toFixed(1)}
+function jild(b,lazy){return '<span class="vj" style="--q:'+vq(b)+';--mq:'+(/^#[0-9a-f]{6}$/i.test((b.k||[])[0]||'')?b.k[0]:'#6F45C9')+'"><i class="vy"></i><i class="vt"></i>'+img(b,lazy)+'</span>'}
 function img(b,lazy){return '<img src="'+src(b)+'" width="240" height="'+Math.round(240*b.h)+'" alt=""'+(lazy?' loading="lazy"':'')+'>'}
 function bk(b){return '<a class="bk" href="#k-'+b.i+'"><span class="c">'+img(b,1)+'</span><span class="s"><span>'+esc(b.t.replace(/( \(|:).*/,''))+'</span></span></a>'}
 function use(a){return '<svg viewBox="0 0 '+a[1]+' '+a[2]+'" aria-hidden="true"><use href="#'+a[0]+'"/></svg>'}
