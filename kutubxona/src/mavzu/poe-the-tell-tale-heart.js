@@ -427,7 +427,7 @@ KX.mavzu('poe-the-tell-tale-heart',function(X){var z=X.z,{p,c,el,r,l,g,v,R,O,D,L
  return z.joy(X,{ac:['#9A2A48','#F7A6B2'],vu:['#8A5E22','#F2C67C'],nb:'-35 -70 70 78',nom:'Esdalik soat',css:'.ppt{display:none}body[data-pp=tun] .ppt{display:inline}.dc svg.jbu{left:0;top:auto;bottom:.1em;width:2.900em}.dc b{display:block;width:100%;text-align:center;padding:0;position:relative;top:.062em;left:-.040em}',cap:harf,
   dev:dev,esh:{t:tavaqa,f:EF},tesh:{t:'rect',w:118,h:206,y:352},kal:[219,280],kalit:[kalit(),128,kalsoya()],
   ich:xona,
-  nurlar:function(){return'<g class="ppt">'+nur(311,262,64,'#FFD08A',.6)+'</g>'},
+  nurlar:function(){return'<g class="ppt">'+nur(207,212,74,'#FFD08A',.6)+'</g>'},
   oldi:function(){return'<g class="ppt">'+nur(311,262,44,'#FFE0A0',.45)+'</g>'},
   joy:J,nar:function(k){var m=qay(k);return{y:soat(m,0,2.100),o:soat(m,1,2.100)}},yor:1,bosh:1,
   lenta:{ny:53,nh:35,x0:13,x1:-111,dy:7,or:tasma,och:function(i){return soat(qay(i),1,2.300)},yop:function(i){return soat(qay(i),0,2.300)},eshik:function(W){return eshikcha(W-82,94)}},
