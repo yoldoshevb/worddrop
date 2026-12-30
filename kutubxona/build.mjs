@@ -16,6 +16,8 @@ js=js.replace('/*KATALOG*/[]',()=>rd('src/katalog.json').trim().replace(/\n/g,''
 /* mushuk ovozlari: har gapning fayli borligi tekshiriladi, manzilga nusxa belgisi qo'shiladi */
 {const m=js.match(/^var VO=(\{.*\});?$/m)||js.match(/^var VO=(\{.*?\]\});/ms);if(!m)throw new Error('VO topilmadi');const q=Object.keys(JSON.parse(m[1])).filter(k=>!fs.existsSync(path.join(root,'public/v',k+'.mp3')));if(q.length)throw new Error('Ovoz fayli yo\'q: '+q.join(', '));
 const h=crypto.createHash('sha256');for(const f of ls('public/v','.mp3'))h.update(f).update(fs.readFileSync(path.join(root,'public/v',f)));js=js.replace('/*OVOZ*/',()=>h.digest('hex').slice(0,8))}
+/* kutubxona tovushlari: public/t/<nom>.mp3, balandligi src/tovush.json da */
+{const T={},J=JSON.parse(rd('src/tovush.json'));for(const k of Object.keys(J)){const f=path.join(root,'public/t',k+'.mp3');if(fs.existsSync(f))T[k]=[J[k],h8(fs.readFileSync(f))]}js=js.replace('/*TOVUSH*/{}',()=>JSON.stringify(T))}
 js='(function(){\n'+js+'\n})();\n';
 const css=ls('src/css','.css').map(f=>rd('src/css/'+f)).join('\n');
 const J='ilova.'+h8(js)+'.js',C='ilova.'+h8(css)+'.css';fs.writeFileSync(path.join(out,J),js);fs.writeFileSync(path.join(out,C),css);

@@ -37,6 +37,12 @@ function kim(){var i=uid();if(!i)return;kim0=ls(LSK,null);if(kim0&&kim0.i!==i)ki
   if(JSON.stringify(k)===JSON.stringify(kim0))return;kim0=k;lsSet(LSK,k);emit('kim')})}
 function name(){var u=user(),m=u&&u.user_metadata||{},k=kim0&&u&&kim0.i===u.id?kim0.n:'';return u?String(m.full_name||m.name||k||(u.email&&!/@tg\./.test(u.email)?u.email.split('@')[0]:'')||'').trim():''}
 function face(){var u=user(),m=u&&u.user_metadata||{},k=kim0&&u&&kim0.i===u.id?kim0.a:'',g=m.avatar_url||m.picture||'';return k||(/^https:\/\/[a-z0-9]+\.googleusercontent\.com\//.test(g)?g:'')}
+/* o'zi qo'ygan rasm: faqat o'z qatoriga yoziladi. '' = olib tashlash */
+function own(){var i=uid();return i&&kim0&&kim0.i===i&&kim0.a||''}
+function rasm(a){var i=uid();if(!i)return Promise.reject(err('login',401));if(a&&!/^data:image\/jpeg;base64,[A-Za-z0-9+\/=]+$/.test(a))return Promise.reject(err('rasm'));
+ return api('/rest/v1/profiles?id=eq.'+i+'&select=id',{need:1,method:'PATCH',body:{avatar:a},headers:{Prefer:'return=representation'}}).then(function(r){if(r&&r.length)return r;return api('/rest/v1/profiles',{need:1,method:'POST',body:{id:i,name:name()||null,avatar:a},headers:{Prefer:'return=minimal'}})}).then(function(){kim0={i:i,n:kim0&&kim0.i===i?kim0.n:'',a:a};lsSet(LSK,kim0)})}
+/* liga: server o'qilgan boblarni o'zi tekshirib sanaydi, shuning uchun avval progress yuboriladi */
+function liga(){flushAll();return new Promise(function(f){setTimeout(f,600)}).then(function(){return api('/rest/v1/rpc/wd_lit_league',{need:1,body:{}})})}
 function out(quiet){var t=ses&&ses.access_token;setSes(null);pro=null;P={};kim0=null;lsSet(LSK,null);lsSet(LSP,null);if(window.caches)try{caches.delete(CN)}catch(e){}
  if(t&&!quiet)raw('/auth/v1/logout?scope=local',{method:'POST',token:t,soft:1}).catch(function(){});emit('ses')}
 /* kirish tugadi: progress va Pro qayta o'qiladi */
@@ -115,4 +121,4 @@ function pull(){if(!ses)return Promise.resolve();return api('/rest/v1/wd_lit_pro
 function done(id,i){var p=prog(id);if(p.done.indexOf(i)<0)p.done.push(i);keep(id)}
 document.addEventListener('visibilitychange',function(){if(document.hidden)flushAll()});window.addEventListener('pagehide',flushAll);
 window.addEventListener('online',function(){Object.keys(dirty).forEach(function(i){flush(i)})});
-return{on:on,boot:boot,user:user,name:name,face:face,out:out,msg:msg,tg:tg,pass:pass,google:google,reset:reset,works:works,work:work,chapter:chapter,canRead:canRead,isPro:isPro,tr:tr,lex:lex,prog:prog,peek:peek,all:all,ch:ch,keep:keep,shelf:shelf,done:done,ls:ls,lsSet:lsSet,merge:merge}})();
+return{on:on,boot:boot,user:user,name:name,face:face,own:own,rasm:rasm,liga:liga,out:out,msg:msg,tg:tg,pass:pass,google:google,reset:reset,works:works,work:work,chapter:chapter,canRead:canRead,isPro:isPro,tr:tr,lex:lex,prog:prog,peek:peek,all:all,ch:ch,keep:keep,shelf:shelf,done:done,ls:ls,lsSet:lsSet,merge:merge}})();
