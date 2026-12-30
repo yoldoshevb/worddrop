@@ -720,11 +720,11 @@ a img{-webkit-user-drag:none}
 .lp{max-width:640px}
 .lp .lead{margin-bottom:0}
 /* javon: oltita chiroq. Yong'oq taxta, nomlar o'yib yozilgan, hozirgisi jez taxtachada */
-.lp-j{--yo:#8A4B2C;--yo2:#6C3620;list-style:none;position:relative;display:flex;margin:8px -4px 0;padding:0 6px 55px;-webkit-user-select:none;user-select:none}
+.lp-j{--yo:#8A4B2C;--yo2:#6C3620;list-style:none;position:relative;display:flex;margin:8px -4px 0;padding:0 8px 55px;-webkit-user-select:none;user-select:none}
 .lp-j::before{content:"";position:absolute;left:5px;right:5px;bottom:0;height:49px;border:2.500px solid var(--line);border-top:0;border-radius:0 0 5px 5px;background:linear-gradient(rgba(25,8,30,.42) 5px,transparent 5px calc(100% - 6px),rgba(25,8,30,.3) calc(100% - 6px)),repeating-linear-gradient(178.500deg,transparent 0 6px,rgba(40,12,20,.13) 6px 7px,transparent 7px 11px,rgba(255,220,170,.07) 11px 12px),var(--yo)}
 .lp-j::after{content:"";position:absolute;left:0;right:0;bottom:46px;height:12px;border:2.500px solid var(--line);border-radius:3px 3px 5px 5px;background:linear-gradient(#D99A63 2.500px,#A9623A 2.500px)}
-.lp-j li{position:relative;z-index:1;display:flex;flex-direction:column;justify-content:flex-end;flex:1 1 0;min-width:0;text-align:center;-webkit-tap-highlight-color:transparent}
-.ln{display:block;width:100%;max-width:calc(var(--en)*1.080px);height:auto;margin:0 auto -2px;overflow:visible;transition:scale .13s ease-out;transform-origin:50% 100%}
+.lp-j li{position:relative;z-index:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;flex:1 1 0;min-width:0;text-align:center;-webkit-tap-highlight-color:transparent}
+.ln{display:block;flex:none;max-width:calc(var(--en)*1.080px);height:auto;margin:0 0 -2px;overflow:visible;transition:scale .13s ease-out;transform-origin:50% 100%}
 .lp-j li:active .ln{scale:1.03 .97}
 .ln .nu,.ln .fl,.ln .gl{opacity:0;transition:opacity .5s ease-out}
 .yo .nu,.sn .nu{opacity:.8}.yo .fl,.sn .fl,.lg-n .fl{opacity:1}.yo .gl,.sn .gl,.lg-n .gl{opacity:var(--g,.92)}
@@ -737,6 +737,7 @@ a img{-webkit-user-drag:none}
 .lp-j .b b,.lp-j .b small{position:relative;z-index:1;color:#2B1B3D;text-shadow:0 1px 0 rgba(255,246,210,.6)}
 .lp-j .b span::before{content:"";position:absolute;inset:-3px 1px -4px;border:2px solid var(--line);border-radius:3px;background:radial-gradient(circle at 5px 50%,#6B4312 1.300px,transparent 1.800px),radial-gradient(circle at calc(100% - 5px) 50%,#6B4312 1.300px,transparent 1.800px),linear-gradient(#FFE7A6 2px,#EDBE58 2px calc(100% - 3px),#C48D30 calc(100% - 3px))}
 @media(prefers-reduced-motion:no-preference){.yo .fl,.sn .fl{animation:alanga 1.900s ease-in-out calc(var(--k,0)*-.37s) infinite}.lp-j li:nth-child(2) .fl{animation-duration:2.300s}.lp-j li:nth-child(3) .fl{animation-duration:2.700s}.lp-j li:nth-child(4) .fl{animation-duration:3.100s}@keyframes alanga{0%,100%{transform:scale(1,1) skewX(0)}22%{transform:scale(.95,1.060) skewX(2deg)}48%{transform:scale(1.040,.95) skewX(-2.500deg)}73%{transform:scale(.97,1.040) skewX(1.500deg)}}}
+@media(max-width:419px){.lp-j b{font-size:14px}.lp-j small{font-size:12.500px}}
 .lp-q{margin-top:10px;line-height:1.4;font-size:16px;text-wrap:balance}
 .lp-u{margin-top:20px}
 /* davr: qog'oz yorliq ustida surilib yuradigan charm g'ilof */

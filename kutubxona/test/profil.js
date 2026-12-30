@@ -1,3 +1,5 @@
+/* eni=360: tor telefon eni, ichki oynada */
+var ENI=+(new URLSearchParams(location.search).get('eni')||0);if(ENI&&self===top){document.body.innerHTML='<iframe title="tor" style="border:0;width:'+ENI+'px;height:980px" src="'+location.href.replace(/&eni=\d+/,'')+'"></iframe>'}else{
 /* Faqat sinov nusxasida: profil?h=yangi|uzun|kop|pro|mehmon[&tun=1][&j=o|q][&oyna=0: tanishuv oynasi chiqmaydi][&xato=1: saqlanmaydi]. Haqiqiy hisob ochilmaydi, bazaga hech narsa ketmaydi: namuna odam shu sahifada, xotirada turadi. */
 (function(){var q=new URLSearchParams(location.search),J=({o:'o',q:'q'})[q.get('j')]||'',IS='',h=q.get('h')||'kop',X=window.__X,K=X.K;if(q.get('tun'))document.documentElement.setAttribute('data-theme','dark');
 var ID=['webster-daddy-long-legs','pride-and-prejudice','poe-the-tell-tale-heart','burnett-secret-garden','metamorphosis','kafka-the-trial','austen-persuasion','orwell-1984','hesse-demian','camus-the-plague','montgomery-the-blue-castle','gogol-the-nose','mary-shelley-frankenstein','goethe-sorrows-of-young-werther'],
@@ -16,3 +18,4 @@ if(!/^#(hisob|liga)$/.test(location.hash))location.hash='#hisob';else window.dis
 
 /* sekin=10: mushuk harakatini o'n barobar sekin ko'rish */
 (function(){var k=+(new URLSearchParams(location.search).get('sekin')||0);if(!k)return;var r=window.requestAnimationFrame.bind(window);window.requestAnimationFrame=function(f){return r(function(t){f(t/k)})}})();
+}

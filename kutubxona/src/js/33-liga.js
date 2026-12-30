@@ -62,11 +62,11 @@ function(){var o=nr(0,-158,60)+P('M23.500 -196H30V-166H23.500Z',BR2,2)+Q('M24 -1
  o+=P('M-2.600 -179H2.600L4.600 -170C5 -166 2.500 -164 2.500 -161C6.500 -159 7 -153 3 -150H-3C-7 -153 -6.500 -159 -2.500 -161C-2.500 -164 -5 -166 -4.600 -170Z',BR,1.900)+Q('M-2.300 -171C-2.500 -168 -1 -166 -1 -163','#FFF3C4',1.300,.9)+E(0,-147.500,3.400,2.700,BR2,1.600)+'<path d="M0 -145C3.600 -139 3 -134.500 0 -134.500S-3.600 -139 0 -145Z" fill="#CFEAF7" stroke="'+I+'" stroke-width="1.300"/>';
  return o+sh(-25,-163,.46,1)+sh(25,-163,.46,2)+sh(-13.500,-159,.5,3)+sh(13.500,-159,.5,4)}];
 /* javon ustidagi chiroq: ustun eni w */
-var EN=[48,54,46,46,64,78];
-function chiroq(d){return '<svg class="ln" style="--en:'+EN[d]+'" viewBox="'+(-EN[d]/2)+' -198 '+EN[d]+' 198" aria-hidden="true" stroke-linejoin="round" stroke-linecap="round">'+(d===5?yostiq():'')+CH[d]()+'</svg>'}
+var EN=[48,54,46,46,64,78],US=[58,46,47,52,55,66];
+function chiroq(d){return '<svg class="ln" style="--en:'+EN[d]+';width:'+rd(EN[d]/US[d]*96.400)+'%" viewBox="'+(-EN[d]/2)+' -198 '+EN[d]+' 198" aria-hidden="true" stroke-linejoin="round" stroke-linecap="round">'+(d===5?yostiq():'')+CH[d]()+'</svg>'}
 /* mushukning yostig'i: qandil tagida */
 function yostiq(){return '<g class="yos">'+Q('M-23 -5L-27 -1M23 -5L27 -1',BR2,2.600)+P('M-22 -2C-26 -5 -25 -10 -21 -11C-10 -14.500 10 -14.500 21 -11C25 -10 26 -5 22 -2C10 .6 -10 .6 -22 -2Z','#A8324E')+N('M-23 -5C-10 -2 10 -2 23 -5C23.500 -3.500 23 -2.500 22 -2C10 .6 -10 .6 -22 -2C-23 -2.500 -23.500 -3.500 -23 -5Z','#5A1030','.4')+Q('M-17 -10.200C-9 -12 0 -12.200 7 -11.800','#F3A0A8',1.600,.8)+'</g>'}
 /* hisob sahifasidagi kichik ko'rinishi: faqat chiroqning o'zi, yonib turadi */
 var KD=[[-30,-92,60],[-34,-92,62],[-32,-92,62],[-39,-110,74],[-38,-109,74],[-34,-200,70]];
 function nish(d){var k=KD[d],h=d===5?70:-k[1]+4;return '<svg class="lg-n yo" viewBox="'+(-h*.47)+' '+(k[1]-1)+' '+rd(h*.94)+' '+h+'" width="64" height="68" aria-hidden="true" stroke-linejoin="round" stroke-linecap="round">'+CH[d]()+'</svg>'}
-return{raw:raw,ser:ser,L:L,bb:bb,kb:kb,jami:jami,dar:dar,kerak:kerak,son:son,nish:nish,chiroq:chiroq,en:EN}})();
+return{raw:raw,ser:ser,L:L,bb:bb,kb:kb,jami:jami,dar:dar,kerak:kerak,son:son,nish:nish,chiroq:chiroq,en:US}})();
