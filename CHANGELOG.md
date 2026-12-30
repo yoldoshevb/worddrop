@@ -6,6 +6,7 @@ December entries group changes by date. The earlier version numbers below are pr
 
 ## 2026-12-30 · Bookshelf, the standalone library
 
+- The readers' league is redrawn on a preview. The six ranks are now a reader's lamps, from Spark through Candle, Lantern, Lamp and Stained Glass to Chandelier, standing on a walnut shelf and lit as you reach them. The ranking is a pile of bound books with gilded or labelled names, and the cat waits on a cushion until the books are stacked, then jumps down onto them.
 - The account page gets a second look: an open travel trunk with a map, a compass portrait, cockpit gauges, a typewriter and a model biplane. After sign-up a small card asks for the reader's name and then which look to use; the answer stays private to the account.
 - The library is being built as its own app on the same accounts, progress and Pro as WordDrop. It is named Bookshelf and lives at bookshelf.worddrop.uz.
 - Each of the 45 books has its own door, its own place behind it and its own objects that open as you learn words. The scenes hold places and things, not people, and all books share one structure.
