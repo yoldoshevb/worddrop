@@ -233,7 +233,7 @@ img{display:block;height:auto}
 .bk .s{display:flex;align-items:center;justify-content:center;height:52px;background:var(--wood);border-top:3px solid var(--line);color:#2B1B3D;font-size:14.5px;font-weight:700;line-height:1.15;padding:3px 7px}
 .bk .s span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .bk:active .c{transform:translateY(-6px)}
-.bk:focus-visible{outline:0}.kl .bk:focus-visible .c img{outline:3px solid var(--violet);outline-offset:2px}
+.bk:focus-visible{outline:0}.kl .bk:focus-visible .c{outline:3px solid var(--violet);outline-offset:2px}
 .arr{display:none}
 .wallgrid>*{min-width:0}
 /* har tokchaning o'z mebeli: chizma 328 birlik enida, --u bitta birlik */
