@@ -1343,3 +1343,8 @@ Egasining talablari: hammasi 100% LaTeX bo'lsin, joy keng va tartibli bo'lsin, i
 - Bu push bilan `bookshelf` Worker'i birinchi marta deploy bo'ladi va `bookshelf.worddrop.uz` ochiladi. Cloudflare build sozlamalarini va Supabase Redirect URLs ni egasi o'zi kiritgan.
 - Bundan keyin `kutubxona` tarmog'iga har push jonli saytni yangilaydi: har safar alohida «ha» kerak. Sinov ishlari boshqa tarmoqda qilinadi.
 - WordDrop ichidagi kutubxona o'zgarmadi, `main` ga tegilmadi.
+
+## 2026-12-30 — Yigitlar uchun profil dunyosi va tanishuv oynasi (egasi: «o'g'il bolalar uchun ham juda sifatli, o'zlarining estetik didiga mos»)
+- Tarmoq `profil-ogil`, hali jonli emas. Hozirgi gulli javon qizlar va hali javob bermaganlar uchun o'zgarishsiz qoladi. Yigitlarga alohida dunyo chizildi: aravachadagi ochiq safar sandig'i, topografik xarita, kompas ramka, samolyot asboblari, yozuv mashinkasi, varaqlanadigan taqvim, model samolyot, radio (`src/js/35o-ogil.js`, `src/css/xogil.css`). Liga nishonlari ham almashadi.
+- Hisob ochilgach kitobxon kartasi chiqadi: avval ism, keyin yigit yoki qiz (`src/js/38-tanish.js`). Eski hisoblar buni hisob sahifasini birinchi ochganda ko'radi. «Keyinroq» desa shu kirishda qayta chiqmaydi, profilda «Profilingizni to'ldiring» qatori turadi. Keyin «Ism va ko'rinishni almashtirish» orqali o'zgartiriladi.
+- Baza o'zgarmadi. Jins `auth.users` dagi o'z `user_metadata.jins` ida ('o' yoki 'q') saqlanadi, chunki `public.profiles` hammaga ochiq o'qiladi: jinsni u yerga yozmang. Ism `kx_ism` va o'z `profiles.name` qatoriga yoziladi, ligada shu ism chiqadi.
