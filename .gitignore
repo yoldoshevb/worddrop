@@ -306,5 +306,7 @@ __pycache__/
 
 # Kutubxona mushugining ovozlari
 !kutubxona/public/v/*.mp3
+!kutubxona/public/t/*.mp3
 !fronted/kutubxona-namuna/v/*.mp3
+!fronted/kutubxona-namuna/t/*.mp3
 .va/

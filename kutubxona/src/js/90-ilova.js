@@ -15,6 +15,8 @@ window.addEventListener('hashchange',function(){pos[cur]=window.pageYOffset;var 
 /* html.kl: tanlash belgisi faqat klaviatura bilan yurganda ko'rinadi, barmoq yoki sichqoncha tekkanda yo'qoladi */
 (function(){var h=document.documentElement.classList;document.addEventListener('keydown',function(e){if(e.key==='Tab'||/^Arrow/.test(e.key)&&!/^(INPUT|TEXTAREA)$/.test(e.target.tagName))h.add('kl')},true);['pointerdown','touchstart','mousedown'].forEach(function(n){document.addEventListener(n,function(){h.remove('kl')},{capture:true,passive:true})})})();
 document.getElementById('srch').addEventListener('click',function(e){if(cur==='katalog'){e.preventDefault();document.getElementById('q').focus()}else wantQ=1});
+/* bosilgan narsaning o'z tovushi: kitob javondan chiqadi, varaq ochiladi, tortma suriladi */
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="#"],[data-next],[data-save]');if(!a)return;if(a.hasAttribute('data-save')){TV.p('kitob');return}var h=a.getAttribute('href')||'#o-';TV.p(h.indexOf('#o-')===0?'varaq':h.indexOf('#k-')===0?'olish':'tortma')},true);
 m.addEventListener('input',function(e){if(e.target.id==='q'){qv=e.target.value;find()}});
 m.addEventListener('submit',function(e){var f=e.target.closest('[data-form]');if(f){e.preventDefault();form(f)}});
 m.addEventListener('error',function(e){var t=e.target;if(t.tagName==='IMG'&&t.src.indexOf('/c/')<0)t.style.visibility='hidden'},true);

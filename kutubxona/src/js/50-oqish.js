@@ -155,7 +155,7 @@ function see(){gt.classList.add('s1');if(H.see)H.see();if(!H.act&&!C.d)later(pla
 /* mavzuning yakuniy sahnasi: qadamlar navbat bilan sinf bo'lib qo'shiladi */
 function play(){if(C.d||gt._p)return;if(!gt.classList.contains('s1')){see();if(!H.act)return;later(play,H.wait||1200);return}gt._p=1;var d8=new Date();C.dt=[d8.getDate(),d8.getMonth()+1,d8.getFullYear()].map(function(x){return x<10?'0'+x:x}).join('.');if(H.play)H.play();var L=H.steps||[],t=0;$('.gk').innerHTML='';
  L.forEach(function(s){t=s[1];later(function(){gt.classList.add(s[0])},s[1])});
- later(function(){C.d=1;gt._o=1;gt.classList.add('dn');K.done(id,ix);X.d=true;panel(1);if(H.opened)H.opened(1)},t+(H.rest==null?700:H.rest))}
+ later(function(){C.d=1;gt._o=1;gt.classList.add('dn');K.done(id,ix);X.d=true;panel(1);TV.p('qongiroq');if(H.opened)H.opened(1)},t+(H.rest==null?700:H.rest))}
 function count(){var g=$('.gc'),n=C.w.length;if(!g)return;g.textContent=H.count?H.count(n,N):n<N?N+' so\'zdan '+n+' tasini ochdingiz.':'Bobning '+N+' so\'zini ham ochdingiz.'}
 function panel(f){var k=$('.gk');if(!C.d){k.innerHTML=H.act?'<button class="btn" data-play>'+H.act+'</button>':'';return}
  k.innerHTML='<p class="gc"></p><div class="qz"></div>';count();quiz(f)}
