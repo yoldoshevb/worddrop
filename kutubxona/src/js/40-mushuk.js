@@ -58,7 +58,8 @@ function cat(){if(!A.s){A={s:'k',line:myL().length||st.n?deal('b','back back2 ba
  h=A.s==='k'?opt('k',M6,'six'):A.s==='t'?opt('t',T3,'tri'):opt('w',W4,'six four')+'<button class="link mid" data-keepit>Mayli, o\'sha bo\'la qolsin</button>';
  return '<div class="room"><div class="ask"><div class="say"><div class="hd"><div class="sp" id="sp" aria-live="polite">'+text(A.line)+'</div>'+snd()+'</div>'+h+TL+'</div></div>'+room()+'</div>'}
 /* bir gap ketma-ket takrorlanmaydi: har ro'yxat aralashtirilib, oxirigacha beriladi */
-function deal(n,l){var g=st.g=st.g||{},b=g[n],e=g['_'+n];if(!b||!b.length){b=l.split(' ');for(var i=b.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=b[i];b[i]=b[j];b[j]=t}if(b.length>1&&b[b.length-1]===e)b.unshift(b.pop())}var r=b.pop();g[n]=b;g['_'+n]=r;save();return r}
+/* ovoz yoniqda faqat yozilgan ovozi bor gaplar beriladi */
+function deal(n,l){if(st.v){var q=l.split(' ').filter(function(k){return VO[k]});if(q.length&&q.length<l.split(' ').length){n+='v';l=q.join(' ')}}var g=st.g=st.g||{},b=g[n],e=g['_'+n];if(!b||!b.length){b=l.split(' ');for(var i=b.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=b[i];b[i]=b[j];b[j]=t}if(b.length>1&&b[b.length-1]===e)b.unshift(b.pop())}var r=b.pop();g[n]=b;g['_'+n]=r;save();return r}
 function fc(id){if(PS[id])return id;if(by[id]){for(var h=0,i=0;i<id.length;i++)h+=id.charCodeAt(i);return 'sly'+(h%3+1)}return 'idle'}
 function mind(){return A.s==='pick'?fc(A.line):PS[A.line]?A.line:'idle'}
 function speak(id,pre){var first=pre||id;face(fc(first));say(first,function(cut){if(cut||cur!=='mushuk')return;if(pre){setTimeout(function(){if(cur==='mushuk'&&A.line===id&&!talk){speak(id);if(talk){talk.c=1;lit(0)}}},260);return}

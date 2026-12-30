@@ -1292,3 +1292,4 @@ Egasining talablari: hammasi 100% LaTeX bo'lsin, joy keng va tartibli bo'lsin, i
 - Ovoz manzilida nusxa belgisi bor (`v/hi.mp3?<belgi>`): mp3 bir yil keshlanadi, fayl almashsa belgi o'zi o'zgaradi.
 - Xabar asl sababni aytadi: internet yo'q, sekin, fayl topilmadi yoki brauzer ijro eta olmadi. Telefon va Telegram ovozni faqat bosishdan keyin ochadi, shuning uchun birinchi bosishda pleyer jim tovush bilan ochib qo'yiladi.
 - Ko'rik (faqat sinov nusxasida): `ovoz.html#mushuk`, pleyer holati va hamma faylni ijro qilib ko'rish.
+- `…q` bilan tugagan gaplar (kayfiyat va rad javoblari) ovozsiz yozilgan: ovoz yoniqda ular berilmaydi (`deal`). «Sirli bog'» tavsiyasining ovozi hali yozilmagan.
