@@ -1,4 +1,5 @@
 import { navigation } from "../_shared/navigation.ts";
+import { tamirQisqa, tamirXabar, tamirYol } from "./tamir.ts";
 // Supabase Edge Function: tg-v101  (WordDrop v101)
 // Telegram webhook endi shu funksiyaga keladi. Yangi imkoniyatlarni shu yerning o'zida bajaradi,
 // qolgan hamma yangilanishni (guruhlar, to'lovlar, admin, Drop AI…) o'zgartirmasdan tg-bot ga uzatadi.
@@ -343,6 +344,23 @@ async function blockedTelegram(id: number) {
   if(error) throw error;
   return !!data;
 }
+/* Vaqtinchalik yopilish yoqilgan bo'lsa: admindan boshqaga faqat hisobga kirish ishlaydi (docs/TAMIR.md).
+   true — javob shu yerda berildi. Holatni o'qib bo'lmasa, bot odatdagidek ishlaydi. */
+async function tamirda(u: any, sender?: number): Promise<boolean> {
+  const s = await kv("tamir").catch(() => null);
+  if (!s?.on) return false;
+  const { data: adm } = await db.rpc("wd_tg_admin_chats");
+  if ((adm ?? []).some((r: any) => Number(r.chat_id) === Number(sender))) return false;
+  const m = u.message, own = m?.chat?.type === "private";
+  const w = own && m.text ? await kv("sup:" + m.chat.id) : null;
+  const yol = tamirYol(u, !!w && Date.now() - (w.at || 0) < 30 * 60_000);
+  if (yol === "otkaz") return false;
+  if (yol === "xabar") { const x = tamirXabar(s); await send(m.chat.id, x.text, { reply_markup: x.reply_markup }); }
+  else if (yol === "ogohlantir") await tg("answerCallbackQuery", { callback_query_id: u.callback_query.id, text: tamirQisqa(s), show_alert: true });
+  else if (yol === "tolov") await tg("answerPreCheckoutQuery", { pre_checkout_query_id: u.pre_checkout_query.id, ok: false, error_message: "WordDrop ta’mirda. Pro keyinroq, sayt ochilganda sotiladi." });
+  return true;
+}
+
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response(null, { headers: cors });
   try {
@@ -353,6 +371,7 @@ Deno.serve(async (req) => {
       const sender=u?.message?.from?.id ?? u?.callback_query?.from?.id ?? u?.pre_checkout_query?.from?.id ?? u?.my_chat_member?.from?.id;
       if(sender && await blockedTelegram(sender)) return new Response("ok");
       if (!u) return new Response("ok");
+      if (await tamirda(u, sender)) return new Response("ok");
       let done = false;
       try { done = await nav.run(u,()=>handle(u)); } catch (e) { console.error("[v101]", e); }
       if (!done) bg(forward(u));

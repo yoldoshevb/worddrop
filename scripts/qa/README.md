@@ -8,6 +8,7 @@ Buyruqlar repozitoriy ildizidan bajariladi. UI sinovlari vaqtinchalik Chromium p
 
 ```bash
 node scripts/qa/solve_test.mjs
+node scripts/qa/tamir_test.mjs
 python3 scripts/qa/check_docs.py
 ```
 

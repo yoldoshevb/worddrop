@@ -1798,11 +1798,19 @@ async function quizWord(day: string): Promise<Word | null> {
 }
 
 /* ───────── Cron (har 5 daqiqa) ───────── */
+/* Eski ulash kodlari va guruh xabarlari (21 kundan eski) */
+async function cronTozala() {
+  await db.from("wd_tg_codes").delete().lt("created_at", new Date(Date.now() - 86400_000).toISOString());
+  await db.from("wd_tg_msgs").delete().lt("created_at", new Date(Date.now() - 21 * 86400_000).toISOString());
+  await db.from("wd_tg_kv").delete().or('key.like."digest-sent:%",key.like."digest:text:%",key.like."digest:tries:%"').lt("updated_at", new Date(Date.now() - 7 * 86400_000).toISOString());
+}
 async function cron() {
   const t = tz(); const log: Record<string, unknown> = { token: !!BOT_TOKEN };
   // 0) Bot kaliti qo'shilgach — webhook'ni bir marta avtomatik sozlaymiz
   if (BOT_TOKEN && !(await kv("webhook_ok"))) { const r = await setupBot(); log.setup = r.ok ? "ok" : String(r.description || "xato"); }
   if (BOT_TOKEN && (await kv("group_cmds")) !== GROUP_CMDS_V) await setGroupCommands();
+  // Vaqtinchalik yopilish: kanal, guruh va eslatmalar jim turadi, faqat tozalash ishlaydi (docs/TAMIR.md)
+  if ((await kv("tamir"))?.on) { await cronTozala(); log.tamir = 1; return log; }
   // 1) Rejalashtirilgan kanal postlari
   const { data: due } = await db.from("wd_tg_posts").select("*").eq("status", "scheduled").lte("scheduled_at", new Date().toISOString()).order("scheduled_at").limit(5);
   for (const p of due ?? []) { await sendPostRow(p); log.posts = Number(log.posts || 0) + 1; }
@@ -1868,10 +1876,8 @@ async function cron() {
     await sleep(40);
   }
   log.evening = sent;
-  // 5) Eski ulash kodlari va guruh xabarlari (21 kundan eski) — tozalash
-  await db.from("wd_tg_codes").delete().lt("created_at", new Date(Date.now() - 86400_000).toISOString());
-  await db.from("wd_tg_msgs").delete().lt("created_at", new Date(Date.now() - 21 * 86400_000).toISOString());
-  await db.from("wd_tg_kv").delete().or('key.like."digest-sent:%",key.like."digest:text:%",key.like."digest:tries:%"').lt("updated_at", new Date(Date.now() - 7 * 86400_000).toISOString());
+  // 5) Tozalash
+  await cronTozala();
   // 6) Guruhlarga muntazam e'lon
   await promoTick(log);
   // 7) O'rganish navbati qolib ketgan guruhlar (bittadan)

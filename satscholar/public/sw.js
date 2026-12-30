@@ -4,7 +4,7 @@
    Sahifa {type:'warm', urls} yuborsa — o'sha fayllar (va CSS ichidagi shriftlar) oldindan keshlanadi. */
 const V = 'sat-v1';
 const PAGES = 'sat-pages-' + V, FILES = 'sat-files-' + V;
-const PRE = ['/daftar/'];
+const PRE = ['/daftar/', '/tamir/'];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(PAGES).then((c) => c.addAll(PRE).catch(() => {})).then(() => self.skipWaiting()));
@@ -22,7 +22,7 @@ self.addEventListener('fetch', (e) => {
   if (u.origin !== location.origin) return;
   if (r.mode === 'navigate') { e.respondWith(page(r)); return; }
   if (immutable(u)) { e.respondWith(cacheFirst(r)); return; }
-  if (u.pathname === '/core/manifest.json' || u.pathname.startsWith('/export/') || /\.(svg|png|ico|webmanifest|woff2?)$/.test(u.pathname)) e.respondWith(netFirst(r, FILES));
+  if (u.pathname === '/core/manifest.json' || u.pathname.startsWith('/export/') || /\.(svg|png|ico|webmanifest|woff2?)$/.test(u.pathname) || u.pathname === '/tamir.v1.js') e.respondWith(netFirst(r, FILES));
 });
 
 async function page(r) {
