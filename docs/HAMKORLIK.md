@@ -1157,6 +1157,13 @@ Egasining talablari: hammasi 100% LaTeX bo'lsin, joy keng va tartibli bo'lsin, i
 - Egasi belgilagan buyumlar noldan chizildi: tepadagi tasma, qandil, kamin va olov, kartina, yelpig'ichlar, butun xona. Tunda qandil, sham va olov yonib turadi (`nurlar`).
 - Tekshirildi: haqiqiy brauzerda telefon va kompyuter kengligida, kunduz va tunda; 45 kitobning sinovi. Tekshirilmadi: haqiqiy telefon.
 
+## 2026-12-30 — Kutubxona: Fosh etuvchi yurak noldan chizildi (tarmoq `kutubxona`, main'da emas) (egasi: «ancha bittersweet estetikasida, anchagina sifatliroq va aniqroq», uch belgili rasm)
+- Faqat `src/mavzu/poe-the-tell-tale-heart.js` o'zgardi. So'zlar o'nta har xil buyum: cho'ntak soati, karvon soati, qumsoat, shisha gumbazli soat, kakkuli uycha, tuxum soat, paxtaga o'ralgan soat, yurak medalon, metronom, soatli sham. Bir bobda bir xili takrorlanmaydi. Ochilganda ichida yurak uradi. Hikoya vaqti bob sayin yarim tundan tongga suriladi.
+- Achchiq-shirin kayfiyat: iliq chiroq va sovuq oydin birga. Yurak chizig'i (EKG) o'rniga atirgul va yurakli kartina. Karavot, deraza, tik soat va gilam to'liq ko'rinadi. Pol tirqishidagi iliq nur bob sayin kuchayadi. Qon, jasad, qurol yo'q.
+- Eshik: gulli yotoqxona eshigi, chinni tutqich, kalit uchi teshik ichida. Bosh harf paxta to'shalgan soat qutichasida, uni hech narsa yopmaydi. Mushuk uyqu qalpog'ida, tishida fonus.
+- `atir` va `barg` kichik o'lchamda clipPath'siz chiziladi: sahna 90 KB yengillashdi.
+- Ko'rilgan: haqiqiy brauzerda telefon va kompyuter kengligida, kunduz va tunda. Haqiqiy telefonda sinalmagan.
+
 ## 2026-12-30 — Kutubxona: Yagona va uning mulki noldan chizildi (tarmoq `kutubxona`, main'da emas) (egasi: «Evrilishdan keyin, 5 daqiqadan so'ng, Stirnerni qo'shasizda», besh belgili rasm)
 - Faqat `src/mavzu/stirner-the-ego-and-its-own.js` o'zgardi. So'zlar o'n bir xil arvoh: choyshabning bichimi, matosi va yuzi ostidagi narsaga mos. Choyshab tushsa, o'z mulking chiqadi: toj, qadah, yurak tosh, oyna, hujjat va muhr, o'z kitobing, uycha, etik, uzuk, sut bidoni, hamyon. Bir bobda bir xili takrorlanmaydi.
 - Taxt xonasi: gumbazli soyabon, o'yma taxt, sandiq bob sayin ochiladi, shamlar bob sayin yonadi. Ikki derazadan ikki xil manzara (bog' va tegirmon) ko'rinadi, pardalar chetdan kesilmaydi.

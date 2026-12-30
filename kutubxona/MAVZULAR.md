@@ -112,7 +112,7 @@ Har kitobning o'z joyi, o'qigan sari o'zgaradigan o'z narsasi va o'z yakuni bor.
 
 ## Fosh etuvchi yurak
 
-`poe-the-tell-tale-heart`: qiya ochiq yotoqxona eshigi, tirqishidan nur tushadi. Ortida eski xona, pol taxtasi ostida yurak yorishib boradi. So'zlar cho'ntak soatlar: qopqog'i ochilib, yura boshlaydi.
+`poe-the-tell-tale-heart`: achchiq va shirin tun. Eski yotoqxona, iliq chiroq va sovuq oy yorug'i; o'nta esdalik vaqt o'lchagichi, hech biri boshqasiga o'xshamaydi: qopqoqli cho'ntak soati, sayohat soati, qumsoat, shisha qalpoqdagi soat, kakku uychasi, tuxum soat, paxtaga o'ralgan soat, yurak taqinchoq, metronom, sham soat. So'z topilsa buyum uyg'onadi va ichida kichik yurak ura boshlaydi. Bob sayin soat 12 dan 5 gacha yuradi, taxtalar orasidan yorug'lik kuchayadi, derazada tong otadi. Tepada uyqu qalpoqli, tishida fonus ko'targan mushuk yuradi.
 
 ## Maxfiy bog'
 
