@@ -737,7 +737,7 @@ a img{-webkit-user-drag:none}
 .lp-j .b b,.lp-j .b small{position:relative;z-index:1;color:#2B1B3D;text-shadow:0 1px 0 rgba(255,246,210,.6)}
 .lp-j .b span::before{content:"";position:absolute;inset:-3px 1px -4px;border:2px solid var(--line);border-radius:3px;background:radial-gradient(circle at 5px 50%,#6B4312 1.300px,transparent 1.800px),radial-gradient(circle at calc(100% - 5px) 50%,#6B4312 1.300px,transparent 1.800px),linear-gradient(#FFE7A6 2px,#EDBE58 2px calc(100% - 3px),#C48D30 calc(100% - 3px))}
 @media(prefers-reduced-motion:no-preference){.yo .fl,.sn .fl{animation:alanga 1.900s ease-in-out calc(var(--k,0)*-.37s) infinite}.lp-j li:nth-child(2) .fl{animation-duration:2.300s}.lp-j li:nth-child(3) .fl{animation-duration:2.700s}.lp-j li:nth-child(4) .fl{animation-duration:3.100s}@keyframes alanga{0%,100%{transform:scale(1,1) skewX(0)}22%{transform:scale(.95,1.060) skewX(2deg)}48%{transform:scale(1.040,.95) skewX(-2.500deg)}73%{transform:scale(.97,1.040) skewX(1.500deg)}}}
-@media(max-width:419px){.lp-j b{font-size:14px}.lp-j small{font-size:12.500px}}
+@media(max-width:419px){.lp-j b{font-size:13.500px;letter-spacing:-.1px}.lp-j small{font-size:12.500px}.lp-j .b span::before{inset:-3px 3px -4px}}
 .lp-q{margin-top:10px;line-height:1.4;font-size:16px;text-wrap:balance}
 .lp-u{margin-top:20px}
 /* davr: qog'oz yorliq ustida surilib yuradigan charm g'ilof */
@@ -757,7 +757,7 @@ a img{-webkit-user-drag:none}
 .lp-m .ks{width:114px;height:121px;display:block}
 /* yotgan kitob yelkasi: dumaloq, chetlari qalpoqli, tepa va pastida muqova taxtasi */
 .lp-l{list-style:none;margin:0;padding:0 6px;position:relative}
-.lp-r{position:relative;display:flex;align-items:center;height:var(--h);padding:0 6px 0 7px;color:var(--t);border:2.500px solid var(--line);border-radius:6px;margin-top:-2.500px!important;font-family:Literata,Georgia,serif;
+.lp-r{position:relative;display:flex;align-items:center;gap:0;height:var(--h);padding:0 6px 0 7px;color:var(--t);border:2.500px solid var(--line);border-radius:6px;margin-top:-2.500px!important;font-family:Literata,Georgia,serif;
  background:linear-gradient(rgba(255,250,235,.5) 0 1.500px,transparent 1.500px 4px,rgba(25,8,30,.55) 4px 5.500px,transparent 5.500px calc(100% - 5.500px),rgba(25,8,30,.55) calc(100% - 5.500px) calc(100% - 4px),rgba(25,8,30,.2) calc(100% - 4px)),linear-gradient(90deg,rgba(25,8,30,.34) 0 2px,transparent 2px 4px,rgba(25,8,30,.22) 4px 5px,transparent 5px calc(100% - 5px),rgba(25,8,30,.22) calc(100% - 5px) calc(100% - 4px),transparent calc(100% - 4px) calc(100% - 2px),rgba(25,8,30,.34) calc(100% - 2px)),linear-gradient(rgba(25,8,30,.12) 5px,rgba(255,240,215,.05) 14%,rgba(255,244,222,.26) 27%,rgba(255,240,215,.04) 46%,rgba(25,8,30,.05) 62%,rgba(25,8,30,.34) 96%),var(--c)}
 .lp-r.m{background:linear-gradient(rgba(255,250,235,.5) 0 1.500px,transparent 1.500px 4px,rgba(25,8,30,.5) 4px 5.500px,transparent 5.500px calc(100% - 5.500px),rgba(25,8,30,.5) calc(100% - 5.500px) calc(100% - 4px),rgba(25,8,30,.2) calc(100% - 4px)),repeating-linear-gradient(90deg,rgba(25,8,30,.1) 0 1px,transparent 1px 3px),repeating-linear-gradient(rgba(255,245,225,.09) 0 1px,transparent 1px 3px),linear-gradient(rgba(255,244,222,.16),transparent 45%,rgba(25,8,30,.26)),var(--c)}
 .lp-o{flex:none;width:29px;text-align:center;font-weight:700;font-size:19px;line-height:1;color:var(--z)}
@@ -768,7 +768,7 @@ a img{-webkit-user-drag:none}
 .q .lp-y{background:rgba(25,8,30,.1)}
 .lp-y img{width:100%;height:100%;object-fit:cover}.lp-y i{font-style:normal;font-weight:700;font-size:20px;line-height:1;color:var(--z)}
 .lp-n{flex:1;min-width:0;align-self:stretch;margin:8.500px 6px 9.500px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;text-align:center;padding:0 7px}
-.lp-n b{max-width:100%;font-weight:700;font-size:18px;line-height:1.14;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;overflow-wrap:anywhere}
+.lp-n b{max-width:100%;font-weight:700;font-size:18px;line-height:1.14;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;overflow-wrap:break-word}
 .lp-n.u2 b{font-size:16px}.lp-n.u3 b{font-size:14px;line-height:1.1}
 /* charm va qog'oz muqovada ism alohida yorliqda, matoda to'g'ridan to'g'ri zarhal bosilgan */
 .c .lp-n,.q .lp-n{color:var(--lt);background:linear-gradient(rgba(255,248,230,.2),transparent 50%,rgba(25,8,30,.16)),var(--l);border-radius:2px;box-shadow:inset 0 0 0 1.500px var(--l),inset 0 0 0 2.700px var(--z),0 0 0 1.500px rgba(43,27,61,.8)}
@@ -779,6 +779,7 @@ a img{-webkit-user-drag:none}
 .men{z-index:1}
 .lp-n em{font:italic 500 13.500px/1 Literata,Georgia,serif;color:#9E2B40}
 .men::after{content:"";position:absolute;right:59px;top:calc(100% - 1px);width:13px;height:25px;background:linear-gradient(rgba(35,5,25,.45),transparent 7px),linear-gradient(90deg,var(--line) 1.800px,transparent 1.800px calc(100% - 1.800px),var(--line) calc(100% - 1.800px)),#E23B4E;-webkit-clip-path:polygon(0 0,100% 0,100% 100%,50% calc(100% - 6px),0 100%);clip-path:polygon(0 0,100% 0,100% 100%,50% calc(100% - 6px),0 100%)}
+@media(max-width:419px){.lp-l{padding:0 2px}.lp-o{width:25px;font-size:18px}.bn{width:7px}.q .bn{margin:5.500px 2px}.lp-y{width:30px;height:36px;margin:0 5px}.lp-y i{font-size:18px}.lp-n{margin-left:5px;margin-right:5px;padding:0 5px}.lp-n b{font-size:17px}.lp-n.u2 b{font-size:15px}.lp-n.u3 b{font-size:13px}.lp-b{min-width:42px;font-size:16px}.men::after{right:54px}}
 .lp-g{height:16px;background:repeating-linear-gradient(var(--line) 0 2px,#FBF1DA 2px 5px);margin:-2.500px 26px 0;border:solid var(--line);border-width:0 2.500px}
 @media(prefers-reduced-motion:no-preference){
 .yg .lp-r{animation:taxla .44s calc((9 - var(--i))*55ms) both}
