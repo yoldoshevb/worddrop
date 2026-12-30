@@ -1157,6 +1157,13 @@ Egasining talablari: hammasi 100% LaTeX bo'lsin, joy keng va tartibli bo'lsin, i
 - Egasi belgilagan buyumlar noldan chizildi: tepadagi tasma, qandil, kamin va olov, kartina, yelpig'ichlar, butun xona. Tunda qandil, sham va olov yonib turadi (`nurlar`).
 - Tekshirildi: haqiqiy brauzerda telefon va kompyuter kengligida, kunduz va tunda; 45 kitobning sinovi. Tekshirilmadi: haqiqiy telefon.
 
+## 2026-12-30 — Kutubxona: Notr-Dam bukrisi noldan chizildi (tarmoq `kutubxona`, main'da emas) (egasi: «endi Yaxshilik va yomonlikdan nari'dan so'ngra, Notengam bukrisini qilasizda», olti belgili rasm)
+- Faqat `src/mavzu/hugo-the-hunchback-of-notre-dame.js` o'zgardi. So'zlar o'nta har xil vitraj: shakli ham, naqshi ham, tagligi ham boshqa (gulderaza, uzum, to'rt barg, qo'shaloq o'q, uch barg, qaldirg'och, romb qo'ng'iroq, kapalak, nilufar, tovus). Bosilganda ichidan quyosh yorishadi.
+- Tashqi devor: 60 bo'lakli gulderaza bobma-bob yorishadi va endi uni hech narsa yopmaydi, ikki yon deraza ikki xil, qizil eshik, kalit uchi teshik ichida, tosh qo'riqchi va boyqush, daf, ko'za va billur.
+- Ichi: qo'ng'iroqxona, bronza qo'ng'iroq eman to'singa g'ildirak bilan osilgan, ravoqlardan Sena, ko'prik va sinchli uylar ko'rinadi, kaptarlar.
+- Yo'lak: sobor ayvoni, o'yma panjara, qizil minora eshigi. Bosh harf ustun boshi ustida, uni hech narsa yopmaydi (1-bobda bosh harf chiqmaydi, chunki u "Preface" so'zi bilan boshlanadi). Mushuk masxaraboz qalpog'ida, echki matn ichidagi rasmda qoldi.
+- 60 bobning har biriga alohida yakun gapi yozildi.
+
 ## 2026-12-30 — Kutubxona: Yaxshilik va yomonlikdan narida noldan chizildi (tarmoq `kutubxona`, main'da emas) (egasi: «Beyond Good and Evil asarini qilasizda», «Taklifingiz perfect», uch belgili rasm)
 - Faqat `src/mavzu/nietzsche-beyond-good-and-evil.js` o'zgardi. So'zlar o'nta har xil pilla, har biri o'z idishida (kolba, sopol tuvak, chelak, shoxcha, mis ilgak, ko'za, shisha quti, savat, tosh, uycha). Ochilganda ichidan o'sha turning kapalagi chiqadi: o'nta haqiqiy tur, qanoti va naqshi boshqa.
 - Manzara: gumbazli marmar ayvon, chapda kunduz, o'ngda shom, orasi silliq o'tadi. Ikki daraxt endi ikki xil: oq qayin va glitsiniya. O'rtadagi oltin pilla bob sayin yorilib, oxirida yarmi oq, yarmi to'q kapalak chiqadi.

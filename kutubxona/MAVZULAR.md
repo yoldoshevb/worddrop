@@ -120,7 +120,7 @@ Har kitobning o'z joyi, o'qigan sari o'zgaradigan o'z narsasi va o'z yakuni bor.
 
 ## Notr-Dam bukrisi
 
-`hugo-the-hunchback-of-notre-dame`: soborning gotik eshigi. Ortida qo'ng'iroqxona: katta qo'ng'iroq va Parij ko'rinishi. So'zlar vitraj gulnoralar: kul rang shisha bo'yalib, quyoshda yonadi.
+`hugo-the-hunchback-of-notre-dame`: 1482-yil bahori, Parij soborining qo'ng'iroqxonasi. Qizil eshik, temir jimjima, tepasida oltmish bo'lakli gulderaza: har bobda bittasi yorishadi. So'zlar: o'nta vitraj oyna, shakli ham, naqshi ham, tagligi ham boshqa. Topilsa oynadan quyosh o'tadi. Matnda gulderaza, yog'och romdagi qo'ng'iroq va zarli shoxli Jali; tepada masxaraboz qalpog'idagi mushuk yuradi.
 
 ## Demian
 
