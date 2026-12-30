@@ -13,6 +13,9 @@ import {takror} from './tools/takror.mjs';import {sinflar} from './tools/sinflar
 const MV={};for(const f of ls('src/mavzu','.js')){const s=rd('src/mavzu/'+f),id=f.slice(0,-3),n=id+'.'+h8(s)+'.js';fs.writeFileSync(path.join(out,'m',n),s);MV[id]='m/'+n}
 let js=ls('src/js','.js').map(f=>rd('src/js/'+f)).join('\n');
 js=js.replace('/*KATALOG*/[]',()=>rd('src/katalog.json').trim().replace(/\n/g,'')).replace('/*MAVZU*/{}',()=>JSON.stringify(MV)).replace(/\/\*NOM\*\//g,()=>NOM.replace(/'/g,"\\'"));
+/* mushuk ovozlari: har gapning fayli borligi tekshiriladi, manzilga nusxa belgisi qo'shiladi */
+{const m=js.match(/^var VO=(\{.*\});?$/m)||js.match(/^var VO=(\{.*?\]\});/ms);if(!m)throw new Error('VO topilmadi');const q=Object.keys(JSON.parse(m[1])).filter(k=>!fs.existsSync(path.join(root,'public/v',k+'.mp3')));if(q.length)throw new Error('Ovoz fayli yo\'q: '+q.join(', '));
+const h=crypto.createHash('sha256');for(const f of ls('public/v','.mp3'))h.update(f).update(fs.readFileSync(path.join(root,'public/v',f)));js=js.replace('/*OVOZ*/',()=>h.digest('hex').slice(0,8))}
 js='(function(){\n'+js+'\n})();\n';
 const css=ls('src/css','.css').map(f=>rd('src/css/'+f)).join('\n');
 const J='ilova.'+h8(js)+'.js',C='ilova.'+h8(css)+'.css';fs.writeFileSync(path.join(out,J),js);fs.writeFileSync(path.join(out,C),css);
@@ -20,6 +23,8 @@ const esc=s=>s.replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;')
 fs.writeFileSync(path.join(out,'index.html'),rd('src/index.html').replace('"ilova.js"','"'+J+'"').replace('"ilova.css"','"'+C+'"').replace(/\/\*NOM\*\//g,()=>esc(NOM)).replace('<!--ROBOTS-->',demo?'<meta name="robots" content="noindex,nofollow">':'<link rel="canonical" href="./">'));
 /* sinov nusxasida sahnalar ko'rigi: korik?k=kitob-id/bob/nechta */
 if(demo){const lit=path.join(root,'../content/adabiyot'),N={};for(const id of Object.keys(MV)){const f=path.join(lit,id+'.json');if(fs.existsSync(f))N[id]=JSON.parse(fs.readFileSync(f,'utf8')).chapters.map(c=>(c.gloss||[]).length)}fs.writeFileSync(path.join(out,'korik.js'),rd('test/korik.js').replace('/*SONLAR*/{}',()=>JSON.stringify(N)));fs.writeFileSync(path.join(out,'korik.html'),fs.readFileSync(path.join(out,'index.html'),'utf8').replace('</body>',()=>'<style>body>:not(#kor):not(#ktl){visibility:hidden}</style><button id="ktl">Sahnalar</button><script src="korik.js?'+h8(rd('test/korik.js'))+'"></script></body>'))}
+/* sinov nusxasida ovoz ko'rigi: ovoz#mushuk */
+if(demo)fs.writeFileSync(path.join(out,'ovoz.html'),fs.readFileSync(path.join(out,'index.html'),'utf8').replace('</body>',()=>'<script>'+rd('test/ovoz.js').replace('/*OV*/[]',()=>JSON.stringify(ls('public/v','.mp3')))+'</script></body>'));
 if(!demo){fs.writeFileSync(path.join(out,'_headers'),`/ilova.*
   Cache-Control: public, max-age=31536000, immutable
 /m/*

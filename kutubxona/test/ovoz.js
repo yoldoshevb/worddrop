@@ -1,0 +1,10 @@
+/* Faqat sinov nusxasida: ovoz.html#mushuk. Pleyerning haqiqiy holatini ko'rsatadi va hamma faylni bir-bir ijro qilib ko'radi. */
+(function(){var A0=window.Audio,L=[],log=[],F=/*OV*/[],p=document.createElement('div'),h=function(a){return (a.currentSrc||a.src).slice(0,5)==='data:'?'jim':(a.currentSrc||a.src).split('/v/').pop()};
+p.style.cssText='position:fixed;left:0;top:0;z-index:99999;background:#fff;color:#000;font:11px/1.35 monospace;padding:4px;max-width:330px;opacity:.93';p.innerHTML='<pre style="margin:0;white-space:pre-wrap"></pre><button>Hamma faylni sina</button> <span></span>';document.body.appendChild(p);
+window.Audio=function(){var a=new A0();L.push(a);['playing','ended','error','pause'].forEach(function(n){a.addEventListener(n,function(){log.push(n+' '+h(a)+' '+a.currentTime.toFixed(2)+'/'+(a.duration||0).toFixed(2));log=log.slice(-9)})});return a};
+setInterval(function(){var a=L[0];p.firstChild.textContent=(a?(a.paused?'TINCH ':'CHALYAPTI ')+h(a)+' '+a.currentTime.toFixed(2)+'/'+(a.duration||0).toFixed(2)+' ovoz '+a.volume+(a.muted?' muted':''):'pleyer hali yo\'q')+'\n'+log.join('\n')},150);
+p.querySelector('button').onclick=function(ev){ev.stopPropagation();var i=0,ok=0,bad=[],V=(document.querySelector('script[src*="ilova."]')||{}).src,o=p.lastChild,q='';
+ fetch(V).then(function(r){return r.text()}).then(function(t){q=(t.match(/VV='(\w+)'/)||[])[1]||'';return fetch('v/'+F[0]+'?'+q,{headers:{Range:'bytes=0-1'}})}).then(function(r){var R='bo\'lak so\'rovi '+r.status+' '+r.headers.get('content-type')+', kesh '+r.headers.get('cache-control');
+  (function bir(){if(i>=F.length){o.textContent='TAYYOR '+ok+'/'+F.length+' '+R+(bad.length?' XATO '+bad.join(','):'');return}var f=F[i++],a=new A0(),d=0,t=setTimeout(function(){tam(0)},6000);function tam(x){if(d)return;d=1;clearTimeout(t);a.pause();x?ok++:bad.push(f);o.textContent=i+'/'+F.length;bir()}
+   a.volume=.05;a.src='v/'+f+'?'+q;a.ontimeupdate=function(){if(a.currentTime>.12)tam(1)};a.onerror=function(){tam(0)};a.play().catch(function(){tam(0)})})()})};
+})();

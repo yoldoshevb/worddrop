@@ -27,6 +27,7 @@ async function chap(id,i,o){const T=id+'/'+i,s=await read(id,i,o),R=s.X.RD,c=wor
  return s}
 (async()=>{let s;
  if(!only){
+ {const r=path.join(__dirname,'..'),n=fs.readdirSync(path.join(r,'public/v')).length,g=require('child_process').execFileSync('git',['ls-files','public/v'],{cwd:r,encoding:'utf8'}).trim().split('\n').filter(Boolean).length;ok('ovozlar git ichida',g===n,g+'/'+n)}
  s=start(dist,'#xona',{media:q=>/reduced/.test(q)});await s.wait(60);ok('bosh sahifa',s.q('.fur')&&!s.er.length,s.er[0]);
  for(const h of ['#katalog','#meniki','#mushuk','#hisob','#k-pride-and-prejudice','#k-orwell-1984','#j-kelajak','#xona']){await s.go(h);ok('sahifa '+h,s.q('#m').innerHTML.length>300&&!s.er.length,s.er[0])}
  await s.go('#katalog');const q=s.q('#q');q.value='kafka';q.dispatchEvent(new s.w.Event('input',{bubbles:true}));await s.wait();ok('qidiruv',/Kafka/.test(s.q('#m').textContent));

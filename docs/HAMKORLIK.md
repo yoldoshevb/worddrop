@@ -1287,3 +1287,8 @@ Egasining talablari: hammasi 100% LaTeX bo'lsin, joy keng va tartibli bo'lsin, i
 - `dars.v2.js`: darsning o'z mashqlari JSON dagi `ex` da (`m` — xarita), artikl tanlovlari `op` da. 1-dars fayllari o'zgarmadi. Xarita — tayyor webp, CSS bilan siljiydi.
 - Sinov: `python3 scripts/qa/dars.py ph 2` (nuqta ko'rinishi va ustini boshqasi yopmagani ham tekshiriladi).
 - Egasi «Zo'r, faqat…» degach qayta chizildi: hamma mashhur joylar, xarita, qayiq (eshkakchi orqasi bilan yuradi, eshkak tutqichi ikki musht orasida), gitara va ikki qo'l, amfora, to'lqin (ko'pikli suv), shilliqurt (qayiq tagida, keyin bargli yelkanda o'zib ketadi). Yakunda WordDrop tarjima o'chgandan keyin yolg'iz chiqadi.
+## 2026-12-30 — Kutubxona: mushuk ovozi (40-mushuk.js, build.mjs, .gitignore, test/ovoz.js) (egasi: «nega mushuk ovozi chiqmaydi, internetga ulanilmagan deydi?»)
+- Sabab: `.gitignore` dagi `*.mp3` tufayli 84 ta ovoz fayli saytga yuklanmagan edi, o'rniga HTML qaytardi. Endi `kutubxona/public/v/` va `fronted/kutubxona-namuna/v/` istisno; sinov fayllar git ichida ekanini tekshiradi, yig'ish har gapning fayli borligini.
+- Ovoz manzilida nusxa belgisi bor (`v/hi.mp3?<belgi>`): mp3 bir yil keshlanadi, fayl almashsa belgi o'zi o'zgaradi.
+- Xabar asl sababni aytadi: internet yo'q, sekin, fayl topilmadi yoki brauzer ijro eta olmadi. Telefon va Telegram ovozni faqat bosishdan keyin ochadi, shuning uchun birinchi bosishda pleyer jim tovush bilan ochib qo'yiladi.
+- Ko'rik (faqat sinov nusxasida): `ovoz.html#mushuk`, pleyer holati va hamma faylni ijro qilib ko'rish.

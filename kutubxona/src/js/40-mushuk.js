@@ -370,16 +370,24 @@ function gaze(e){if(!els.length)return;var r=els[0].face.getBoundingClientRect()
 document.addEventListener('pointerdown',gaze,{passive:true});
 document.addEventListener('pointermove',function(e){if(e.pointerType==='mouse'){var n=performance.now();if(!look||n-look[2]>60)gaze(e)}},{passive:true});
 /* ---- gapirish: og'iz ovozning o'z kuchi bilan yuradi ---- */
-var aud=null;
+var aud=null,ovz=0,ovt={},VV='/*OVOZ*/',JIM='data:audio/wav;base64,UklGRiwAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQgAAACAgICAgICAgA==';
+function vurl(id){return 'v/'+vsrc(id)+'.mp3?'+VV}
+/* ovoz chiqmasa, asl sababi aytiladi: internet, fayl yoki brauzer */
+function nega(e,u){if(e&&e.name==='AbortError')return;var T1='Internetga ulanib bo\'lmadi. Ulanishni tekshirib, qayta bosib ko\'ring.';
+ if(e&&e.name==='NotAllowedError'){if(!ovt.r){ovt.r=1;toast('Brauzer ovozni to\'xtatib qoldi. Ekranga bir bosing, keyingi gap ovozli chiqadi.')}return}
+ if(navigator.onLine===false||!window.fetch)return toast(T1);
+ fetch(u,{cache:'no-store'}).then(function(r){toast(r.ok&&/audio/.test(r.headers.get('content-type')||'')?'Bu brauzer mushuk ovozini ijro eta olmadi. Boshqa brauzerda ochib ko\'ring.':'Mushukning bu gapi saytda topilmadi. Internetingiz joyida, xato bizda.')},function(){toast(T1)})}
+/* telefon va Telegram faqat bosishdan keyin ovozga ruxsat beradi: birinchi bosishda pleyer jim tovush bilan ochib qo'yiladi */
+document.addEventListener('click',function(){if(ovz||!st.v||talk&&(!talk.on||talk.a))return;aud=aud||new Audio();try{aud.src=JIM;var p=aud.play();if(p&&p.then)p.then(function(){ovz=1},function(){})}catch(e){}},true);
 function vsrc(id){return id==='qayta'?'open':id}
 function hush(){if(aud&&!aud.paused)aud.pause();if(talk){talk.nx=0;lit(1e9);var t=talk;talk=null;mo=0;if(t.end)t.end(1)}}
 function lit(t){var a=document.querySelectorAll('.en i'),n=talk&&talk.c||0;for(var i=0;i<a.length;i++){var c=+a[i].getAttribute('data-c');a[i].className=t>1e8&&!(talk&&talk.nx&&c>n)||c<n||c===n&&t*100>=+a[i].getAttribute('data-t')?'on':''}}
 function say(id,end){hush();var L=VO[vsrc(id)];if(!L){setTimeout(function(){if(end&&!talk&&(cur!=='mushuk'||A.line===id))end(0)},1300);return}var fr=id==='qayta'?1.7:0,T=talk={id:id,L:L,fr:fr,on:0,t0:0,end:end,w:[]};
  L[0].split(' ').forEach(function(w,i){T.w.push([L[1][i]/100,w.toLowerCase().replace(/[^aeiouy]/g,'')])});
  function mute(){if(talk===T&&!T.on){T.on=1;T.t0=performance.now();lit(fr)}}
- if(st.v){aud=aud||new Audio();aud.src='v/'+vsrc(id)+'.mp3';var ok=0;try{var p=aud.play();if(fr)try{aud.currentTime=fr}catch(e){}
-   if(p&&p.then)p.then(function(){ok=1;if(talk===T){T.on=1;T.a=1}else if(!talk)aud.pause()},function(e){if(talk===T&&!T.on){if(!e||e.name!=='AbortError')if(e&&e.name==='NotSupportedError')toast('Ovoz yuklanmadi. Internetni tekshirib, qayta bosib ko\'ring.');mute()}});else T.on=T.a=1}catch(e){mute()}
-   setTimeout(function(){if(talk===T&&!T.on){aud.pause();mute()}},6000)}else mute();
+ if(st.v){aud=aud||new Audio();var u=vurl(id);aud.src=u;try{var p=aud.play();if(fr)try{aud.currentTime=fr}catch(e){}
+   if(p&&p.then)p.then(function(){ovz=1;if(talk===T){T.on=1;T.a=1}else if(!talk)aud.pause()},function(e){if(talk===T&&!T.on){nega(e,u);mute()}});else T.on=T.a=1}catch(e){mute()}
+   setTimeout(function(){if(talk===T&&!T.on){aud.pause();mute();toast('Internet sekin, ovoz yetib kelmadi. Gapni matnda o\'qib turing.')}},6000)}else mute();
  if(RM&&!st.v)hush();else if(RM){lit(1e9);aud.onended=function(){if(talk===T)hush()}}
  lastIn=performance.now();go()}
 function mouth(now){if(!talk||!talk.on){mo+=(0-mo)*.5;if(mo<.02)mo=0;return}
