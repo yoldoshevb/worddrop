@@ -737,7 +737,7 @@ a img{-webkit-user-drag:none}
 @media(prefers-reduced-motion:no-preference){.uy.yur{transition:height .52s cubic-bezier(.35,.9,.35,1)}.uy.yur .uy-i{transition:transform .52s cubic-bezier(.35,.9,.35,1)}}
 /* pol uyning tagidan boshlanadi, daftar polda yotadi */
 .lp-u{position:relative;padding:20px 0 30px}
-.lp-u::before{content:"";position:absolute;z-index:-1;left:50%;width:100vw;translate:-50% 0;top:-17px;bottom:0;background:var(--floor);border-top:3px solid var(--line);box-shadow:0 60vh 0 var(--floor)}
+.lp-u::before{content:"";position:absolute;z-index:-1;left:50%;width:100vw;translate:-50% 0;top:-17px;bottom:0;background:var(--floor);border-top:3px solid var(--line);box-shadow:0 20vh 0 var(--floor),0 40vh 0 var(--floor),0 60vh 0 var(--floor)}
 .lp-t{display:flex;gap:11px;margin-bottom:15px}.lp-t[hidden]{display:none}
 .lp-t button{min-height:46px;padding:5px 20px 2px;border:3px solid var(--line);border-radius:12px;background:var(--ganch);color:var(--text);font:800 18.5px/1 Grandstander,sans-serif;box-shadow:3px 4px 0 var(--line);transition:background .18s,color .18s}
 .lp-t button[aria-pressed=true]{background:var(--violet);color:#fff}

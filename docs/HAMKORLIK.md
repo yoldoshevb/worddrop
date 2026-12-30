@@ -1349,10 +1349,10 @@ Egasining talablari: hammasi 100% LaTeX bo'lsin, joy keng va tartibli bo'lsin, i
 - Hisob ochilgach kitobxon kartasi chiqadi: avval ism, keyin yigit yoki qiz (`src/js/38-tanish.js`). Eski hisoblar buni hisob sahifasini birinchi ochganda ko'radi. «Keyinroq» desa shu kirishda qayta chiqmaydi, profilda «Profilingizni to'ldiring» qatori turadi. Keyin «Ism va ko'rinishni almashtirish» orqali o'zgartiriladi.
 - Baza o'zgarmadi. Jins `auth.users` dagi o'z `user_metadata.jins` ida ('o' yoki 'q') saqlanadi, chunki `public.profiles` hammaga ochiq o'qiladi: jinsni u yerga yozmang. Ism `kx_ism` va o'z `profiles.name` qatoriga yoziladi, ligada shu ism chiqadi.
 
-## 2026-12-30 — Bookshelf: liga sahifasi qayta chizildi (tarmoq `profil-ogil`, jonli emas) (egasi: «liga darajalari cringe tuyulyabdi, ko'rinishi ham, nomi ham», «mushuk ham kitoblar ustiga to'g'ridan to'g'ri sun'iy tushar ekanda», «kitoblarga yozilgan ismlar dizayni ham biroz pastroq»)
-- Darajalar endi kitobxonning chiroqlari: Uchqun, Sham (40), Fonus (200), Lampa (800), Vitraj (2 500), Qandil (7 000). Ball chegaralari va baza o'zgarmadi, nomlar faqat `src/js/33-liga.js` da. Nomlar taklif, egasi hali tasdiqlamagan.
-- Yetilgan chiroqlar yonib turadi, joriy daraja nomi jez lavhada. Profilda (`35-hisob.js`) shu chiroqning medali.
-- Mushuk sahifa ochilganda qandil ostidagi yostiqda o'tiradi. Kitoblar pastdan yuqoriga taxlanib bo'lgach turadi, mo'ljallaydi, uyum ustiga sakraydi va o'tiradi (`sakra()` 37-liga.js, `down(D,j)` 40-mushuk.js). Harakat kamaytirilgan qurilmada darrov uyum ustida.
-- Kitoblar charm, mato va yorliqli muqovada, ism zarhal yoki yorliqda, o'zingizniki lenta va «Siz» bilan. «Bu hafta» va «Umumiy» qog'oz ustida suriladigan charm g'ilof.
-- Ko'rik (faqat sinov nusxasida): `profil?h=kop&j=o#liga`, `&sekin=3` mushuk harakatini sekinlatadi, `&eni=360` tor telefon eni.
+## 2026-12-30 — Bookshelf: liga sahifasi, kitoblardan qurilgan uy (tarmoq `profil-ogil`, jonli emas)
+- Yo'l: kitob uyumi va oltita atama (Varaq…Qomus) egasiga «cringe» tuyuldi, keyin chiroqlar (Uchqun…Qandil) «sharmandali slop, sof generic» deb rad etildi. Ikki rasmdan «Kutubxona uyi» tanlandi, eski so'zli xona nomlari (Ostona…Gumbaz) almashtirildi: «aniqroq maqsadli… nomlarini unchalik arxaik so'zlardan qilmang». Bu uch nomlar to'plamini qaytarmang.
+- Xonalar o'qish yo'li: Kirish (0), O'qish burchagi (40), Birinchi javon (200), Fikrlar xonasi (800), Suhbat xonasi (2 500), Katta kutubxona (7 000). Ball chegaralari va baza o'zgarmadi. Zina ball bilan o'sadi, bitganda keyingi xona ochiladi. Sahifa qiz va o'g'il bolalar uchun bitta.
+- «Yoqdi, lekin bu juda uzun bo'lib qolib, UX buzilmaydimi»: telefonda sahifa yig'ilgan holda ochiladi (o'z xonasi va keyingi xonaning cheti, reyting birinchi ekranda), uy yoki «Butun uyni ko'rish» bosilsa ochiladi, yana bosilsa yig'iladi. Kompyuterda uy to'liq, reyting yonida.
+- Kod: rasm `src/js/33a-xonalar.js` (qo'lda tahrirlanmaydi, `docs/liga-uyi/gen.py` chiqaradi), mantiq `33-liga.js` (LG), sahifa `37-liga.js` (LP), uslub `xisob.css`. Profildagi nishon shu xonaning o'zi.
+- Ko'rik (faqat sinov nusxasida): `profil?h=kop&ball=90#liga`, `ball` xonani tanlaydi, `tun=1` tungi, `past=1` pastdagi o'rin, `bosh=1` bo'sh hafta, `eni=360` tor telefon.
 - Tekshirilmagan: haqiqiy telefon, Telegram, haqiqiy hisob.
