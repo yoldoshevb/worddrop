@@ -54,6 +54,6 @@ B=[
  ['Bepul va Pro boblar','Bepul boblar hammaga ochiq, qolgani Pro bilan ochiladi. Ball ikkalasida bir xil hisoblanadi.'],
  ['Matn va rasmlar','Tarjima, izoh va rasmlar shaxsiy o\'qish uchun. Ularni ko\'chirib tarqatmang.']];
 function varaq(t,l,c){return '<section class="lp-d '+c+'"><div><h2>'+t+'</h2><dl>'+l.map(function(q){return '<div><dt>'+q[0]+'</dt><dd>'+q[1]+'</dd></div>'}).join('')+'</dl></div><i aria-hidden="true"></i></section>'}
-function html(){return '<div class="lp qd"><div class="wrap qd-w"><div class="lp-h"><button class="link back" data-back>'+IC.back+'Orqaga</button><h1>Qoidalar</h1><p class="lead">Ball faqat haqiqatan o\'qilgan bob uchun yoziladi. Qolgani shu ikki varaqda.</p></div>'+rasm()+
+function html(){return '<div class="lp qd"><div class="wrap qd-w"><div class="lp-h"><button class="link back" data-back>'+IC.back+'Orqaga</button><h1>Qoidalar</h1><p class="lead">Ball faqat haqiqatan o\'qilgan bob uchun yoziladi. Qolgani shu varaqlarda.</p></div>'+rasm()+
  '<div class="lp-u"><div class="qd-v">'+varaq('Ball qanday yoziladi',A,'a')+(K.sov().yoq?varaq('Haftalik sovg\'alar',C,'c'):'')+varaq('Kutubxonadan foydalanish',B,'b')+'</div><p class="lp-q">Hisob haqidagi to\'liq shartlar: <a href="https://worddrop.uz/terms.html" target="_blank" rel="noopener">foydalanish shartlari</a> va <a href="https://worddrop.uz/privacy.html" target="_blank" rel="noopener">maxfiylik siyosati</a>.</p></div></div></div>'}
 return{html:html}})();

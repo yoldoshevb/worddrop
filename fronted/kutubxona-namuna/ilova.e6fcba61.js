@@ -978,7 +978,7 @@ function sovq(s){var p=s.men&&s.men.p||0,j=s.men&&s.men.joy,b='',t;
  if(!s.men)t='Har hafta kamida '+LG.son(s.min)+' ball yig\'gan birinchi uch kitobxonga Telegram sovg\'asi beriladi.';
  else if(s.admin)t='Kutubxona egasi sovrinda qatnashmaydi.';
  else if(p<s.min)t='Sovg\'a uchun haftasiga kamida '+LG.son(s.min)+' ball kerak. Sizga yana '+LG.son(s.min-p)+' ball qoldi.';
- else{t=j&&j<4?'Hozir '+j+'-o\'rindasiz. Yakshanba oxirigacha saqlab qolsangiz, '+s.sov[j-1].stars+' Starslik sovg\'a sizniki.':'Hozir '+j+'-o\'rindasiz. Sovg\'a birinchi uch o\'ringa beriladi.';if(!s.tg){t+=' U Telegramga boradi, sizniki esa hali ulanmagan.';b=ula()}}
+ else{t=j&&j<4?'Hozir '+j+'-o\'rindasiz. Yakshanba oxirigacha saqlab qolsangiz, '+s.sov[j-1].stars+' Starslik sovg\'a sizniki.':'Hozir '+j+'-o\'rindasiz. Sovg\'a birinchi uch o\'ringa beriladi.';if(!s.tg&&!(s.yutuq||[]).some(function(y){return y.h==='kutmoqda'})){t+=' U Telegramga boradi, sizniki esa hali ulanmagan.';b=ula()}}
  return '<p>'+t+'</p>'+b}
 function yutuq(s){return (s.yutuq||[]).filter(function(y){return y.h==='kutmoqda'||Date.now()-new Date(y.week)<16*864e5}).slice(0,2).map(function(y){return '<div class="sv-y">'+SG.html(y.g,y.stars)+'<div><h2>'+(y.h==='kutmoqda'?'Siz '+y.o+'-o\'rinni oldingiz':'Sovg\'angiz yuborildi')+'</h2><p>'+(y.h!=='kutmoqda'?y.o+'-o\'rin uchun. Telegramingizni oching, u o\'sha yerda.':s.tg?'Tabriklaymiz! Sovg\'angiz tasdiqlangach, Telegramingizga boradi.':'Tabriklaymiz! Sovg\'ani yuborishimiz uchun Telegramingizni ulang.')+'</p>'+(y.h==='kutmoqda'&&!s.tg?ula():'')+'</div></div>'}).join('')}
 function sovrin(){var s=K.sov(),o=yutuq(s),g=s.otgan||[];if(s.yoq&&s.sov)o+='<h2>Haftalik sovg\'alar</h2>'+SG.tokcha(s.sov)+sovq(s)+(g.length?'<p class="lp-q">O\'tgan hafta: '+g.map(function(x){return x.men?'siz':esc(x.n||'Kitobxon')}).join(', ')+'.</p>':'');
@@ -1179,7 +1179,7 @@ B=[
  ['Bepul va Pro boblar','Bepul boblar hammaga ochiq, qolgani Pro bilan ochiladi. Ball ikkalasida bir xil hisoblanadi.'],
  ['Matn va rasmlar','Tarjima, izoh va rasmlar shaxsiy o\'qish uchun. Ularni ko\'chirib tarqatmang.']];
 function varaq(t,l,c){return '<section class="lp-d '+c+'"><div><h2>'+t+'</h2><dl>'+l.map(function(q){return '<div><dt>'+q[0]+'</dt><dd>'+q[1]+'</dd></div>'}).join('')+'</dl></div><i aria-hidden="true"></i></section>'}
-function html(){return '<div class="lp qd"><div class="wrap qd-w"><div class="lp-h"><button class="link back" data-back>'+IC.back+'Orqaga</button><h1>Qoidalar</h1><p class="lead">Ball faqat haqiqatan o\'qilgan bob uchun yoziladi. Qolgani shu ikki varaqda.</p></div>'+rasm()+
+function html(){return '<div class="lp qd"><div class="wrap qd-w"><div class="lp-h"><button class="link back" data-back>'+IC.back+'Orqaga</button><h1>Qoidalar</h1><p class="lead">Ball faqat haqiqatan o\'qilgan bob uchun yoziladi. Qolgani shu varaqlarda.</p></div>'+rasm()+
  '<div class="lp-u"><div class="qd-v">'+varaq('Ball qanday yoziladi',A,'a')+(K.sov().yoq?varaq('Haftalik sovg\'alar',C,'c'):'')+varaq('Kutubxonadan foydalanish',B,'b')+'</div><p class="lp-q">Hisob haqidagi to\'liq shartlar: <a href="https://worddrop.uz/terms.html" target="_blank" rel="noopener">foydalanish shartlari</a> va <a href="https://worddrop.uz/privacy.html" target="_blank" rel="noopener">maxfiylik siyosati</a>.</p></div></div></div>'}
 return{html:html}})();
 

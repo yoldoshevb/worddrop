@@ -17,7 +17,7 @@
 .kl .sg-j:focus-visible{outline:0}.kl .sg-j:focus-visible .sg{filter:drop-shadow(0 0 3px var(--violet)) drop-shadow(0 0 2px var(--violet))}
 .lp-so:empty{display:none}.lp-so{margin-bottom:26px}
 .lp-so h2,.bq h2{font-size:24px;line-height:1.12;margin:0}
-.lp-so p{line-height:1.4;margin:6px 0 0}.lp-so .btn{margin-top:12px}
+.lp-so p{line-height:1.4;margin:6px 0 0}.lp-so .btn{margin-top:12px}.lp-so .btn+.lp-q{margin-top:16px}
 .sv-y{display:flex;gap:15px;align-items:center;margin:0 0 24px}.sv-y .sg{flex:none;width:104px}
 /* sovg'alarning harakati: bir marta, keyin joyida tinch turadi */
 .rk-o{opacity:0}.qt-i{opacity:0}.tr-t{opacity:0}
@@ -90,4 +90,4 @@
 .bq-gg .sg{transition:scale .16s cubic-bezier(.3,1.700,.5,1)}.bq-gg button:active .sg{scale:1.05 .94}
 @media(hover:hover){.bq-gg button:hover .sg,.sg-j:hover .sg{scale:1.05}}
 @media(prefers-reduced-motion:reduce){.sg-j .sg,.bq-gg .sg{transition:none}}
-@media(min-width:900px){.bq .wrap{max-width:1000px;padding-top:14px}.bq-w{display:grid;grid-template-columns:1fr 430px;column-gap:56px;align-items:start}.bq-l,.bq-x{grid-column:1/3}.bq-l{max-width:38em}.bq-1,.bq-2{display:block}.bq-x{max-width:520px}.lp-so .sg-t{max-width:430px}}
+@media(min-width:900px){.qd-v>.c{order:3;grid-column:1/3}.qd-v>.c dl{display:grid;grid-template-columns:1fr 1fr;column-gap:46px}.qd-v>.c dl>div:nth-child(2){border-top:0}.bq .wrap{max-width:1000px;padding-top:14px}.bq-w{display:grid;grid-template-columns:1fr 430px;column-gap:56px;align-items:start}.bq-l,.bq-x{grid-column:1/3}.bq-l{max-width:38em}.bq-1,.bq-2{display:block}.bq-x{max-width:520px}.lp-so .sg-t{max-width:430px}}
