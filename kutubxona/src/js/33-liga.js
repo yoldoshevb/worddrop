@@ -1,17 +1,16 @@
-/* Ball va liga. Tugatilgan har bob uchun ball: kitobdagi bir bobning o'rtacha so'zlari / 100 (kamida 3).
+/* Ball va liga. Ball haqiqatan o'qilgan bob uchun: bobdagi har 100 so'zga bittadan (kamida 1). Uni server yozadi, sahifa faqat ko'rsatadi.
    Olti daraja: kitobxon yashaydigan uyning olti xonasi. Uy kitobdan qurilgan: tomi ochiq kitob, qavatlari yotgan kitob, zinasi kitob taxlami.
    Ball yig'ilgan sari zinaga kitob qo'shiladi, zina bitganda keyingi xona ochiladi */
 var LG=(function(){
 /* nomi, boshlanadigan ball, umurtqadagi ma'nosi, kitob rangi, yozuv rangi, belbog' rangi, umurtqa siljishi, mushuk o'rni */
 var L=[['Kirish',0,'birinchi sahifa ochiladi','#C62F55','#fff','#FFCF5A',0,249],['O\'qish burchagi',40,'o\'qish odatga aylanadi','#2F8F86','#fff','#FFCF5A',3,274],['Birinchi javon',200,'birinchi kitob tugaydi','#6F45C9','#fff','#FFCF5A',-3,197],['Fikrlar xonasi',800,'o\'z fikringiz tug\'iladi','#E23B4E','#fff','#FFCF5A',2,274],['Suhbat xonasi',2500,'kitob haqida gaplashasiz','#2F5FD0','#fff','#FFCF5A',-2,250],['Katta kutubxona',7000,'o\'zingizniki bo\'ladi','#F08A4B','#2B1B3D','#FFF5DC',0,203]];
 function bb(id){var b=by[id];return b?Math.max(3,Math.round(b.w/b.n/100)):0}
-/* faqat bor boblar sanaladi */
-function kb(id,D){var b=by[id];if(!b)return 0;var n=(D||(K.peek(id)||{}).done||[]).filter(function(i,k,l){return i>=0&&i<b.n&&l.indexOf(i)===k}).length;return n*bb(id)}
-function raw(){var s=0;Object.keys(K.all()).forEach(function(i){s+=kb(i)});return s}
-/* reyting kelgach uning hisobi asosiy: profil, liga sahifasi va uyumdagi «Siz» bir xil raqam ko'rsatadi. Yangi bob tugasa, qayta so'ralguncha shu yerdagi hisob turadi */
+/* shu qurilmada to'liq o'qilgan boblar: hisobi yo'q kitobxonga ko'rinadigan ball */
+function raw(){var s=0,D=K.all();Object.keys(D).forEach(function(i){var k=D[i].k||{},j;if(by[i])for(j in k)if(k[j]&&k[j].o)s+=k[j].b|0});return s}
+/* hisobi borlarda faqat server yozgan son: profil, liga sahifasi va ro'yxatdagi «Siz» bir xil raqam ko'rsatadi */
 var sv0=null;
-function ser(i,p){sv0=i&&typeof p==='number'?{i:i,p:p,r:raw()}:null}
-function jami(){var r=raw(),u=K.user();return sv0&&u&&u.id===sv0.i?(sv0.r===r?sv0.p:Math.max(sv0.p,r)):r}
+function ser(i,p){sv0=i&&typeof p==='number'?{i:i,p:p}:null}
+function jami(){var u=K.user();return !u?raw():sv0&&sv0.i===u.id?sv0.p:K.ball()||0}
 function dar(p){for(var i=L.length-1;i>0;i--)if(p>=L[i][1])return i;return 0}
 /* keyingi xona nomi va unga qolgan ball */
 function kerak(p){var d=dar(p);return d<L.length-1?[L[d+1][0],L[d+1][1]-p]:null}
@@ -45,4 +44,4 @@ function oyna(D){return D===5?[0,155]:[FL(D)-122,147]}
 var KX=[[104,78],[194,64],[246,72],[175,77],[159,77],[195,50]];
 function nish(d){var k=KX[d],w=k[1],h=w*.85;return '<svg class="lg-n" viewBox="0 0 64 62" width="64" height="62" aria-hidden="true" stroke-linejoin="round" stroke-linecap="round"><svg style="overflow:hidden" x="9" y="11.5" width="46" height="39.5" viewBox="'+(k[0]-w/2)+' '+(d===5?-93:-h)+' '+w+' '+h+'" preserveAspectRatio="xMidYMid slice">'+(d===5?UYX[5]:UYX[d]).replace(/uyg/g,'uyn')+'</svg><path d="M9 18V51M55 18V51" fill="none" stroke-width="2.200"/>'+
  hp('M32 3C38 5 50 10 61 19L57 24C48 17 39 13 32 12C25 13 16 17 7 24L3 19C14 10 26 5 32 3Z','#FFF5DC',1.800)+hp('M32 1C40 3 52 8 62.500 17.500L60 20.500C50 12 40 8 32 7C24 8 14 12 4 20.500L1.500 17.500C12 8 24 3 32 1Z','#E23B4E',2)+'<rect x="4" y="50" width="56" height="10" rx="2.500" fill="'+L[d][3]+'" stroke-width="2.200"/>'+hp('M8.500 51.200h2.600v7.600h-2.600zM52.900 51.200h2.600v7.600h-2.600z',L[d][5])+'</svg>'}
-return{raw:raw,ser:ser,L:L,bb:bb,kb:kb,jami:jami,dar:dar,kerak:kerak,son:son,nish:nish,uy:uy,FL:FL,BA:BA,oyna:oyna}})();
+return{raw:raw,ser:ser,L:L,bb:bb,jami:jami,dar:dar,kerak:kerak,son:son,nish:nish,uy:uy,FL:FL,BA:BA,oyna:oyna}})();

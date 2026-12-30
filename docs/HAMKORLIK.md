@@ -1356,3 +1356,13 @@ Egasining talablari: hammasi 100% LaTeX bo'lsin, joy keng va tartibli bo'lsin, i
 - Kod: rasm `src/js/33a-xonalar.js` (qo'lda tahrirlanmaydi, `docs/liga-uyi/gen.py` chiqaradi), mantiq `33-liga.js` (LG), sahifa `37-liga.js` (LP), uslub `xisob.css`. Profildagi nishon shu xonaning o'zi.
 - Ko'rik (faqat sinov nusxasida): `profil?h=kop&ball=90#liga`, `ball` xonani tanlaydi, `tun=1` tungi, `past=1` pastdagi o'rin, `bosh=1` bo'sh hafta, `eni=360` tor telefon.
 - Tekshirilmagan: haqiqiy telefon, Telegram, haqiqiy hisob.
+
+## 2026-12-30 — Bookshelf: halol ballar va qoidalar sahifasi (tarmoq `profil-ogil`, jonli emas)
+- Egasi: «olinadigan ballarni 100% qonuniy qilish kerak… o'qishga berilgan taxminan vaqt asosida normal holda scroll qilib borilganda rostdan ham hisobga olinishi kerak, chunki haftalik yutuqlar berilish reja qilingan», yana umumiy o'qish va foydalanish qoidalari. Liga sahifasi bilan birga, faqat uning «ha» sidan keyin chiqadi. Qoidalar matnida yutuq va'da qilinmaydi.
+- Oldingi teshik: bobni oxirigacha surish yetardi, `wd_lit_progress` ga istalgan `done` ro'yxatini yozib ham ball olsa bo'lardi.
+- Server hal qiladi: `backend/supabase/migrations/20261231010000_lit_halol.sql`, `wd_lit_read(p)`. Sahifa bobda necha soniya o'qilganini aytadi, server o'zining ikki xabar orasida o'tgan vaqtidan ortig'ini yozmaydi (hamma bob va qurilmaga bitta soat, bitta xabarga ko'pi 45 daqiqa, ishlatilmaganidan 2 daqiqa keyingisiga o'tadi). Talab: so'z*60/340 soniya, ya'ni bobda yozilgan vaqtning yarmi, 85 foizi yetsa hisoblanadi. Ball: har 100 so'zga 1. Bir bobga bir marta, sutkada 60 000 so'z. Sinovi: `bash backend/supabase/tests/lit_halol.test.sh` (vaqtinchalik mahalliy baza). JONLI BAZAGA QO'YILMAGAN.
+- Tartib: avval baza ko'chirishi, keyin sayt. Eski ballar o'chmaydi: `eski=true` bo'lib umumiyda qoladi, haftalikda sanalmaydi. Hammani noldan boshlash alohida qaror.
+- Sahifa: o'lchash `50-oqish.js` (`olch`, `tik`: matn 40 so'zli bo'laklarga bo'linadi, ekranda ko'ringan vaqti sanaladi), navbat `00-tarmoq.js` (`oqi`, `yubor`, `hol`; `kutubxona-ball`), qoidalar `39-qoidalar.js` (`#qoidalar`). Qoida yoki son o'zgarsa uchalasini va SQL ni birga o'zgartiring.
+- WordDrop ichidagi eski kutubxonada tugatilgan bob endi ligaga qo'shilmaydi: u yerda o'qish vaqti o'lchanmaydi.
+- To'liq yopib bo'lmaydigan joy: odamdek sekin yuboradigan dastur yoki bir odamning bir nechta hisobi. Yutuq berishdan oldin g'oliblarning `wd_lit_reads` (n, first_at, last_at) yozuvini ko'ring.
+- Ko'rik: `profil?h=kop#qoidalar`, `profil?h=kop#o-poe-the-tell-tale-heart/0`. Bu nusxada server o'rnida sahifaning o'zi hisoblaydi (`test/profil.js`).

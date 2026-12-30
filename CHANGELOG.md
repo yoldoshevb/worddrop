@@ -6,6 +6,8 @@ December entries group changes by date. The earlier version numbers below are pr
 
 ## 2026-12-30 · Bookshelf, the standalone library
 
+- Reading points are now earned only by reading (preview, not live). The page measures how long each part of a chapter is actually on screen and compares it with the chapter's estimated reading time; skipped parts, a hidden tab or an idle page add nothing. The server makes the decision with its own clock, once per chapter and with a daily cap, so a direct request without reading earns nothing. The end of each chapter says calmly whether it counted and offers the way back to the part that was skipped.
+- A new rules page explains in plain Uzbek how points are earned and how to use the library: one account per person, what others can see, what is stored.
 - The readers' league is redrawn on a preview as a house built of books: its roof is an open book, its floors are lying books and its stairs are stacks of them. Six rooms follow a reader's path, from the first page to a library of one's own, and each point adds a step to the next room. On a phone the page opens on your own room with the ranking right below it; a tap unfolds the whole house. The ranking is a plain guest book with readable names.
 - The account page gets a second look: an open travel trunk with a map, a compass portrait, cockpit gauges, a typewriter and a model biplane. After sign-up a small card asks for the reader's name and then which look to use; the answer stays private to the account.
 - The library is being built as its own app on the same accounts, progress and Pro as WordDrop. It is named Bookshelf and lives at bookshelf.worddrop.uz.

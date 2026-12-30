@@ -4,8 +4,8 @@ var LP=(function(){
 var d=null,er='',tab='hafta',at=0,who='',load=0,rw=-1,och=0,hT=0;
 var RG=[['#E23B4E','#fff'],['#2F5FD0','#fff'],['#FFC94A','#2B1B3D'],['#2F8F86','#fff'],['#F07F96','#2B1B3D'],['#6F45C9','#fff'],['#F08A4B','#2B1B3D']];
 function me(){return K.user()?K.user().id:''}
-function get(){if(!me()||load)return;if(who!==me()){d=null;who=me();at=0}if(d&&Date.now()-at<6e4&&rw===LG.raw())return;load=1;er='';
- K.liga().then(function(r){load=0;d=r||{};at=Date.now();rw=LG.raw();LG.ser(who,d.men);re()},function(e){load=0;er=e&&(e.status===404||e.status===400)?'yoq':'net';re()})}
+function get(){if(!me()||load)return;if(who!==me()){d=null;who=me();at=0}if(d&&Date.now()-at<6e4&&rw===LG.jami())return;load=1;er='';
+ K.liga().then(function(r){load=0;d=r||{};at=Date.now();LG.ser(who,d.men);rw=LG.jami();re()},function(e){load=0;er=e&&(e.status===404||e.status===400)?'yoq':'net';re()})}
 /* ball server javobida o'zgargan bo'lsagina uy qayta chiziladi */
 function re(){var e=m.querySelector('.uy');if(!e||cur!=='liga')return;if(+e.getAttribute('data-p')!==LG.jami()){e.outerHTML=uy();m.querySelector('.lp .lead').innerHTML=holat();bind('idle');lay()}korsat(' yg')}
 function royxat(){return d&&d[tab]||[]}
@@ -24,12 +24,12 @@ function qat(r,i,la){var n=(r.n||'Kitobxon').trim(),c=HB.hs(n)%7,L=n.length;if(c
 function gap(s,b){return daftar('<div class="lp-e"><p>'+s+'</p>'+(b||'')+'</div>')}
 function daftar(s,c){return '<div class="lp-d'+(c||'')+'"><div>'+s+'</div><i aria-hidden="true"></i></div>'}
 function davr(){return '<div class="lp-t" role="group" aria-label="Davr"'+(d&&K.user()?'':' hidden')+'>'+[['hafta','Bu hafta'],['umumiy','Umumiy']].map(function(q){return '<button data-lt="'+q[0]+'" aria-pressed="'+(tab===q[0])+'">'+q[1]+'</button>'}).join('')+'</div>'}
-var QO='<p class="lp-q">Har tugatilgan bob ball beradi, uzun bob ko\'proq. Haftalik daftar dushanba kuni yangi varaqdan boshlanadi.</p>';
+var QO='<p class="lp-q">Ball faqat haqiqatan o\'qilgan bob uchun yoziladi, uzun bob ko\'proq beradi. Haftalik daftar dushanba kuni yangi varaqdan boshlanadi.</p><p class="lp-q"><a class="link" href="#qoidalar">O\'qish va ball qoidalari</a></p>';
 function reyting(c){var u=K.user(),la={};
- if(!u)return gap('Ligada qatnashish uchun hisobingiz bo\'lishi kerak. O\'qigan boblaringiz shu zahoti sanaladi.','<a class="btn" href="#hisob">Hisobga kirish</a>');
+ if(!u)return gap('Ligada qatnashish uchun hisobingiz bo\'lishi kerak. Hisobsiz o\'qiganlaringiz shu qurilmada turadi, kirganingizdan keyin ball bo\'lib qo\'shila boshlaydi.','<a class="btn" href="#hisob">Hisobga kirish</a>')+QO;
  if(!d)return er==='yoq'?gap('Umumiy reyting hali ochilmadi. Ballaringiz yig\'ilib turadi.'):er?gap('Reyting ochilmadi. Internetni tekshiring.','<button class="btn two" data-again>Qayta urinish</button>'):gap('Daftar ochilmoqda.');
  var l=royxat(),o='',uz=0;
- if(!l.length)return gap(tab==='hafta'?'Bu hafta hali hech kim bob tugatmadi. Birinchi qator sizniki bo\'lishi mumkin.':'Hali hech kim bob tugatmadi. Birinchi qator sizniki bo\'lishi mumkin.','<a class="btn" href="#xona">Kitob tanlash</a>')+QO;
+ if(!l.length)return gap(tab==='hafta'?'Bu hafta hali hech kim ball olmadi. Birinchi qator sizniki bo\'lishi mumkin.':'Hali hech kim ball olmadi. Birinchi qator sizniki bo\'lishi mumkin.','<a class="btn" href="#xona">Kitob tanlash</a>')+QO;
  l.forEach(function(r,i){if(i&&r.o>l[i-1].o+1&&r.men&&!uz){uz=1;o+='<li class="lp-g" aria-hidden="true"></li>'}o+=qat(r,i,la)});
  return daftar('<ol class="lp-l">'+o+'</ol>',c)+(d.jami?'<p class="lp-q">'+LG.son(d.jami)+' ta ro\'yxatdan o\'tgan kitobxon, '+LG.son(d.qatnash||0)+' tasi ball to\'plagan.</p>':'')+QO}
 /* faqat reyting almashadi, uy va mushuk joyida qoladi */

@@ -7,7 +7,7 @@ function theme(id){if(T[id])return Promise.resolve(T[id]);if(!MV[id])return Prom
 var TTS='speechSynthesis' in window&&typeof SpeechSynthesisUtterance!=='undefined';
 function utter(w){try{speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(w);u.lang='en-GB';u.rate=.88;speechSynthesis.speak(u)}catch(e){}}
 var RD=(function(){
-var on=0,no=0,id='',ix=0,b,wk,bd,H,X,C,O,P,G=[],N=0,Q=[],root,art,gt,wa,ln,W=0,Z=null,bi=0,bx=0,tgt=0,busy=0,sgs=[],lit8=0,tops=[],pas=[],end=0,gtop=0,gh=0,vh=0,ci=-1,line=0,pr=0,rq=0,svT=0,idT=0,dirty=1,ro=null,cardY=null,cv=null,tq=[],HH=112,lock=0,selT=0,lastS='';
+var on=0,no=0,id='',ix=0,b,wk,bd,H,X,C,O,P,G=[],N=0,Q=[],root,art,gt,wa,ln,W=0,Z=null,bi=0,bx=0,tgt=0,busy=0,sgs=[],lit8=0,tops=[],pas=[],end=0,gtop=0,gh=0,vh=0,ci=-1,line=0,pr=0,rq=0,svT=0,idT=0,dirty=1,ro=null,cardY=null,cv=null,tq=[],HH=112,lock=0,selT=0,lastS='',sg=[],nd=0,oT=0,oL=0,oP=0,oS=0;
 var FS=[17,19,21,24],PP=[['oq','Oq'],['pushti','Pushti'],['kok','Ko\'k'],['tun','Tun']];
 function n1(x){return Math.round(x*10)/10}
 function rng(s){return function(){s=(s*16807)%2147483647;return s/2147483647}}
@@ -40,7 +40,7 @@ function opt(){O=st.o=st.o||{};if(!(O.f>=0&&O.f<4))O.f=1}
 function html(){return '<div class="rd"><div class="thm"></div><div class="rt"><div class="wl"></div><button class="bd" data-pet hidden></button><i class="ln"><b></b></i><button class="rb l" data-out aria-label="Kitobdan chiqish">'+IC.back+'</button><button class="rb r" data-aa aria-label="O\'qish sozlamalari" aria-expanded="false"><span>Aa</span></button></div><article class="tx"></article><section class="gt" hidden></section><div class="wc" role="status" hidden></div><div class="as" role="dialog" aria-label="O\'qish sozlamalari" hidden></div><div class="sh8" role="dialog" aria-label="Boblar" hidden></div></div>'}
 function open(a,i){id=a;ix=i;b=by[a];on=1;no++;var n=no;opt();root=m.querySelector('.rd');art=$('.tx');gt=$('.gt');wa=$('.bd');ln=$('.ln b');W=0;Z=null;H=null;ci=-1;pr=0;busy=0;cardY=null;cv=null;lock=0;lastS='';document.body.classList.add('rding');skin();
  art.innerHTML='<p class="wt8" role="status">Bob ochilmoqda.</p>';
- m.addEventListener('click',click);document.addEventListener('keydown',key);document.addEventListener('selectionchange',selc);window.addEventListener('scroll',want,{passive:true});window.addEventListener('resize',size);
+ m.addEventListener('click',click);document.addEventListener('keydown',key);document.addEventListener('selectionchange',selc);window.addEventListener('scroll',want,{passive:true});window.addEventListener('resize',size);document.addEventListener('visibilitychange',kz);
  window.scrollTo(0,0);
  K.work(a,b.v).then(function(w){if(n!==no)return;wk=w;if(ix>=w.toc.length)ix=0;return Promise.all([K.chapter(a,ix,b.v||w.updated_at),theme(a)])}).then(function(r){if(n!==no||!r)return;bd=r[0];
   X=ctx(r[1]);H=r[1](X)||{};$('.thm').innerHTML='<style>'+(H.css||'')+'</style>'+(H.defs?'<svg width="0" height="0" aria-hidden="true"><defs>'+H.defs+'</defs></svg>':'');
@@ -66,7 +66,7 @@ function fill(){var ps=bd.paras||[],M;P=K.prog(id);if(P.cur!==ix){P.cur=ix;P.pos
  art.innerHTML=o;st.hn=(st.hn|0)+1;save();
  gt.hidden=false;gt.className='gt q'+C.q+(C.d?' s1 '+(H.steps||[]).map(function(s){return s[0]}).join(' ')+' dn':'');
  gt.innerHTML='<div class="gs">'+(H.end?H.end():'')+'</div><div class="gk"></div>';all('[data-f]',gt).forEach(function(e){if(C.w.indexOf(+e.getAttribute('data-f'))>=0)e.classList.add('on')});
- pas=all('.pa');W=0;wall();if(H.ready)H.ready();panel();
+ pas=all('.pa');W=0;wall();if(H.ready)H.ready();olch();panel();
  if(window.ResizeObserver){ro=new ResizeObserver(function(){dirty=1;want()});ro.observe(art)}
  seek();upd();var y=window.pageYOffset,n=no;if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){if(on&&n===no&&Math.abs(window.pageYOffset-y)<3){seek();want()}});idle()}
 
@@ -117,10 +117,54 @@ function upd(){rq=0;if(!on||!pas.length)return;if(dirty||!ro)measure();var y=win
  if(C.d&&gt.classList.contains('dn')&&!gt._o&&y+vh>gtop+gh*.6){gt._o=1;if(H.opened)H.opened(0)}
  if(cardY!==null&&Math.abs(y-cardY)>150)card();
  clearTimeout(svT);svT=setTimeout(keep,400)}
-function keep(){if(!on||!tops.length||!P)return;var n=ci+1<tops.length?tops[ci+1]:end,y=window.pageYOffset<8?-1:+Math.max(0,Math.min(1,(line-tops[ci])/Math.max(1,n-tops[ci]))).toFixed(3),q=+pr.toFixed(3);if(C.p===ci&&C.y===y)return;C.p=ci;C.y=y;C.pp=P.pos=q;keepP(1)}
+function keep(){if(!on||!tops.length||!P)return;yoz8();var n=ci+1<tops.length?tops[ci+1]:end,y=window.pageYOffset<8?-1:+Math.max(0,Math.min(1,(line-tops[ci])/Math.max(1,n-tops[ci]))).toFixed(3),q=+pr.toFixed(3);if(C.p===ci&&C.y===y)return;C.p=ci;C.y=y;C.pp=P.pos=q;keepP(1)}
 function want(){if(!rq&&on)rq=requestAnimationFrame(upd)}
 function seek(){measure();if(!tops.length)return;if(C.p==null&&P.pos>.01){var a=tops[0];window.scrollTo(0,Math.max(0,a+P.pos*(end-a)-HH-(vh-HH)*.42));return}
  if(!(C.p>0||C.y>=0)){window.scrollTo(0,0);return}var i=Math.min(C.p|0,tops.length-1),n=i+1<tops.length?tops[i+1]:end;window.scrollTo(0,Math.max(0,tops[i]+(C.y>0?C.y:0)*(n-tops[i])-HH-(vh-HH)*.42))}
+
+/* ---- o'qishni o'lchash ----
+   Matn taxminan 40 so'zlik bo'laklarga bo'linadi. Bo'lak ekranda ko'rinib turgan vaqti sanaladi, tepadagisidan boshlab. Har bo'lakka sahifada yozilgan taxminiy vaqtning yarmi yetadi,
+   shuning uchun tez o'qiydigan odam ham ulguradi, surib o'tib ketilgan joy esa bo'sh qoladi. Bir joyda turgani ham foyda bermaydi: ekrandagi matn bir marta to'ladi, xolos.
+   Yashirin sahifada va boblar ro'yxati ochiqligida soat to'xtaydi. C.f: bo'laklar 0..9, C.o: to'liq o'qildi, C.b: balli, C.h: server yozdi */
+var TOLA=.9;
+function olch(){clearInterval(oT);sg=[];var T8=0;(bd.paras||[]).forEach(function(p,i){var n=(p.en.match(/\S+/g)||[]).length,k=Math.max(1,Math.round(n/40));T8+=n;for(var j=0;j<k;j++)sg.push({p:i,a:(j+.5)/k,n:n/k,f:0})});
+ var w=wk.toc[ix].words||T8;nd=w*60/340;sg.forEach(function(e){e.n=nd*e.n/Math.max(1,T8)});if(C.h||!nd)return;
+ if(C.o){K.oqi(id,ix,Math.ceil(nd),1);return}
+ tola();K.oqi(id,ix,sek(),0);oL=oP=performance.now();oT=setInterval(tik,1000)}
+/* saqlangan ulushlar. Matn keyin o'zgargan bo'lsa, eskisi yangi bo'laklarga cho'zib qo'yiladi */
+function tola(){var f=C.f||'',L=f.length;if(L)sg.forEach(function(e,i){e.f=Math.max(e.f,e.n*(+f.charAt(Math.floor(i*L/sg.length))||0)/9)});oS=sek()}
+function sek(){return sg.reduce(function(a,e){return a+e.f},0)}
+function foiz(){return Math.max(0,Math.min(99,Math.floor(sek()/Math.max(1,nd)/TOLA*100)))}
+function yoz8(){if(sg.length&&!C.o&&!C.h&&sek()>oS)C.f=sg.map(function(e){return e.n?Math.floor(Math.min(1,e.f/e.n+1e-6)*9):9}).join('')}
+function tik(){var t=performance.now(),d=Math.min(1.5,(t-oL)/1000),y=window.pageYOffset,h=window.innerHeight||640,i=0,e,R={},b;oL=t;if(!on||C.o||C.h){clearInterval(oT);return}if(document.hidden||!tops.length||!$('.sh8').hidden)return;
+ for(;i<sg.length&&d>0;i++){e=sg[i];if(e.f>=e.n)continue;if(tops[e.p]-y>h)break;if((e.p+1<tops.length?tops[e.p+1]:end)-y<HH)continue;b=R[e.p]||(R[e.p]=quti8(e.p));
+  if(b.some(function(q){var m8=q.top+q.height*e.a;return m8>=HH-4&&m8<=h+4})){var g=Math.min(d,e.n-e.f);e.f+=g;d-=g}}
+ if(sek()>=nd*TOLA)tugadi();else if(t-oP>6e4){oP=t;xabar()}}
+/* xatboshi va ochilgan tarjimasi: qaysi birini o'qisa ham sanaladi */
+function quti8(i){var l=[pas[i].getBoundingClientRect()],u=pas[i].nextSibling&&pas[i].nextSibling.nextSibling;if(u&&u.classList&&u.classList.contains('uz'))l.push(u.getBoundingClientRect());return l}
+function xabar(k){if(!sg.length||C.o||C.h||sek()<=oS)return;yoz8();oS=sek();keepP(1);K.oqi(id,ix,oS,0,k)}
+function tugadi(){clearInterval(oT);var s=sek();C.o=1;C.b=Math.max(1,Math.round((wk.toc[ix].words||0)/100));delete C.f;keepP(1);K.oqi(id,ix,s,1);ballar()}
+function kz(){if(!on)return;if(document.hidden)xabar(2);else oL=performance.now()}
+/* bob oxiridagi bir qator: hisoblandimi, hisoblanmagan bo'lsa nega */
+function ballar(){var e=$('.bl8'),h,b,s,t='',q=' <a class="link" href="#qoidalar">Qanday hisoblanadi?</a>';if(!e)return;h=K.hol(id,ix);b=C.b||Math.max(1,Math.round((wk.toc[ix].words||0)/100));
+ if(h==='ha'){s='<b>+'+b+' ball.</b> Bob to\'liq o\'qildi va hisoblandi.';t='<a class="link" href="#liga">Ligani ko\'rish</a>'}
+ else if(h==='bor')s='Bu bob avval hisoblangan, balli yozilgan.';
+ else if(h==='mehmon'){s='Bob to\'liq o\'qildi, '+b+' ball. Ligaga yozilishi uchun hisobingizga kiring.';t='<button class="link" data-in>Hisobga kirish</button>'}
+ else if(h==='kun'){s='Bob to\'liq o\'qildi. Bugungi chegara to\'lgan, '+b+' ball ertaga yoziladi.';t=q}
+ else if(h==='vaqt')s='Bob to\'liq o\'qildi. '+b+' ball bir necha daqiqada yoziladi.';
+ else if(h==='net')s='Bob to\'liq o\'qildi. Internet qaytganda '+b+' ball yoziladi.';
+ else if(h==='pro')s='Bob to\'liq o\'qildi. '+b+' ball Pro yoqilganda yoziladi.';
+ else if(h==='yoq')s='Bob to\'liq o\'qildi. Ballar hisobi hozircha ochilmagan, o\'qiganingiz saqlanib turadi.';
+ else if(h==='yub')s='Bob to\'liq o\'qildi, ball yozilmoqda.';
+ else{s='Ball hali yozilmadi: bobning '+foiz()+' foizi o\'qilgan. Qolgan joyini shoshmay o\'qisangiz, '+b+' ball qo\'shiladi.';t='<button class="link" data-qol>Qolgan joyga qaytish</button>'+q}
+ s='<p>'+s+'</p>'+(t?'<p class="bl8t">'+t+'</p>':'');if(e._s!==s){e._s=s;e.innerHTML=s}}
+/* birinchi o'qilmay qolgan joy ekranning yuqorisiga keladi */
+function qolgan(){var i,e,b;for(i=0;i<sg.length;i++)if(sg[i].f<sg[i].n*.95){e=sg[i];break}if(!e)return;measure();b=pas[e.p].getBoundingClientRect();var a=e.a-.5/Math.max(1,sg.filter(function(x){return x.p===e.p}).length);window.scrollTo({top:Math.max(0,window.pageYOffset+b.top+b.height*a-HH-34),behavior:'auto'})}
+/* server javobi keldi: shu bob bo'lsa qatori yangilanadi, ko'rinmayotgan bo'lsa qisqa xabar chiqadi */
+function ball(x){var S9=0,q=0;if(on&&bd&&!lock&&C)ballar();(x.ha||[]).forEach(function(y){var e=on&&bd&&y.w===id&&y.i===ix&&$('.bl8'),r9=e&&e.getBoundingClientRect();if(r9&&r9.top<(window.innerHeight||640)&&r9.bottom>0)return;S9+=y.p;q++});
+ if(q)toast((q>1?q+' ta bob':'Bob')+' to\'liq o\'qildi, +'+S9+' ball.')}
+/* boshqa qurilmadan progress keldi */
+function prog(){if(!on||!bd||lock||!sg.length)return;if(C.o||C.h)clearInterval(oT);else tola();ballar()}
 
 /* ---- so'z ---- */
 var SPK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.500v5h4l5 4.500v-14L8 9.500Z" fill="currentColor"/><path d="M16.500 9a4.500 4.500 0 0 1 0 6M19.200 6.300a8.500 8.500 0 0 1 0 11.400"/></svg>';
@@ -158,8 +202,8 @@ function play(){if(C.d||gt._p)return;if(!gt.classList.contains('s1')){see();if(!
  L.forEach(function(s){t=s[1];later(function(){gt.classList.add(s[0])},s[1])});
  later(function(){C.d=1;gt._o=1;gt.classList.add('dn');K.done(id,ix);X.d=true;panel(1);TV.p('qongiroq');if(H.opened)H.opened(1)},t+(H.rest==null?700:H.rest))}
 function count(){var g=$('.gc'),n=C.w.length;if(!g)return;g.textContent=H.count?H.count(n,N):n<N?N+' so\'zdan '+n+' tasini ochdingiz.':'Bobning '+N+' so\'zini ham ochdingiz.'}
-function panel(f){var k=$('.gk');if(!C.d){k.innerHTML=H.act?'<button class="btn" data-play>'+H.act+'</button>':'';return}
- k.innerHTML='<p class="gc"></p><div class="qz"></div>';count();quiz(f)}
+function panel(f){var k=$('.gk');if(!C.d){k.innerHTML=(H.act?'<button class="btn" data-play>'+H.act+'</button>':'')+'<div class="bl8" role="status"></div>';ballar();return}
+ k.innerHTML='<p class="gc"></p><div class="bl8" role="status"></div><div class="qz"></div>';count();ballar();quiz(f)}
 function mk(i,o){return '<svg class="'+(o?'on oc':'')+'" viewBox="-20 -22 40 40" stroke="#2B1B3D" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">'+(H.mark?H.mark(i):H.tok?H.tok(i):'<circle r="11" style="fill:var(--ac)"/>')+'</svg>'}
 function quiz(f){var z=$('.qz'),n=C.q,q=Q[n],R=Q.length?'<div class="r3" aria-hidden="true">'+Q.map(function(_,i){return mk(i,i<n)}).join('')+'</div>':'';
  if(q)z.innerHTML=R+'<h2 lang="en" tabindex="-1">'+esc(q.q)+'</h2><div class="qs" lang="en">'+q.o.map(function(t,i){return '<button data-q="'+i+'">'+esc(t)+'</button>'}).join('')+'</div><div class="qw" role="status">'+(n||!H.ask?'':H.ask)+'</div>';
@@ -193,6 +237,7 @@ function click(e){if(!on)return;var t=e.target,k=t.closest('button'),v=t.closest
   else if(h('data-f')){var i=+g('data-f');if(cv===i){card();return}if(C.w.indexOf(i)<0){learn(i,null)}else if(H.tap)H.tap(k);card(term(i),G[i].uz,i)}
   else if(h('data-g')){i=+g('data-g');if(cv===i){card();return}card(term(i),G[i].uz,i);if(C.w.indexOf(i)<0){learn(i,null);k.className='on'}}
   else if(h('data-play'))play();
+  else if(h('data-qol'))qolgan();
   else if(h('data-q'))ans(k,+g('data-q'));
   else if(h('data-qn')){quiz(2);if(C.q===Q.length&&H.all)H.all()}
   else if(h('data-next'))next();
@@ -210,5 +255,5 @@ function click(e){if(!on)return;var t=e.target,k=t.closest('button'),v=t.closest
  var p=t.closest('.pa');if(p){var s=window.getSelection&&String(window.getSelection());if(!s)tr(+p.getAttribute('data-p'))}}
 function key(e){if(!on)return;if(e.key==='Escape'){if(!$('.sh8').hidden)toc8(0);aa(0);card()}else if((e.key==='Enter'||e.key===' ')&&e.target.classList&&e.target.classList.contains('vw')){e.preventDefault();word(e.target,+e.target.getAttribute('data-v'))}}
 function size(){if(!on||!bd||!Z)return;dirty=1;wall();want()}
-function close(){if(!on)return;keep();if(H&&H.off)H.off();if(YH)YH.ochir();on=0;no++;H=null;bd=null;pas=[];tops=[];[svT,idT,selT].forEach(clearTimeout);tq.forEach(clearTimeout);tq=[];if(ro){ro.disconnect();ro=null}if(rq)cancelAnimationFrame(rq);rq=0;document.body.classList.remove('rding');document.body.removeAttribute('data-pp');document.body.style.overflow='';m.removeEventListener('click',click);document.removeEventListener('keydown',key);document.removeEventListener('selectionchange',selc);window.removeEventListener('scroll',want);window.removeEventListener('resize',size)}
-return{html:html,open:open,close:close,ses:ses,tamir:tamir,t:function(){return{bi:bi,bx:bx,tgt:tgt,ci:ci,pr:pr,C:C,H:H,Z:Z,go:go,upd:upd,play:play,see:see,X:X}},marks:marks,near:near}})();
+function close(){if(!on)return;keep();xabar();clearInterval(oT);sg=[];document.removeEventListener('visibilitychange',kz);if(H&&H.off)H.off();if(YH)YH.ochir();on=0;no++;H=null;bd=null;pas=[];tops=[];[svT,idT,selT].forEach(clearTimeout);tq.forEach(clearTimeout);tq=[];if(ro){ro.disconnect();ro=null}if(rq)cancelAnimationFrame(rq);rq=0;document.body.classList.remove('rding');document.body.removeAttribute('data-pp');document.body.style.overflow='';m.removeEventListener('click',click);document.removeEventListener('keydown',key);document.removeEventListener('selectionchange',selc);window.removeEventListener('scroll',want);window.removeEventListener('resize',size)}
+return{html:html,open:open,close:close,ses:ses,tamir:tamir,ball:ball,prog:prog,tik:tik,qolch:function(){return{sg:sg,nd:nd,s:sek(),f:foiz()}},t:function(){return{bi:bi,bx:bx,tgt:tgt,ci:ci,pr:pr,C:C,H:H,Z:Z,go:go,upd:upd,play:play,see:see,X:X}},marks:marks,near:near}})();
