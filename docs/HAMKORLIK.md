@@ -1157,6 +1157,13 @@ Egasining talablari: hammasi 100% LaTeX bo'lsin, joy keng va tartibli bo'lsin, i
 - Egasi belgilagan buyumlar noldan chizildi: tepadagi tasma, qandil, kamin va olov, kartina, yelpig'ichlar, butun xona. Tunda qandil, sham va olov yonib turadi (`nurlar`).
 - Tekshirildi: haqiqiy brauzerda telefon va kompyuter kengligida, kunduz va tunda; 45 kitobning sinovi. Tekshirilmadi: haqiqiy telefon.
 
+## 2026-12-30 — Kutubxona: Yagona va uning mulki noldan chizildi (tarmoq `kutubxona`, main'da emas) (egasi: «Evrilishdan keyin, 5 daqiqadan so'ng, Stirnerni qo'shasizda», besh belgili rasm)
+- Faqat `src/mavzu/stirner-the-ego-and-its-own.js` o'zgardi. So'zlar o'n bir xil arvoh: choyshabning bichimi, matosi va yuzi ostidagi narsaga mos. Choyshab tushsa, o'z mulking chiqadi: toj, qadah, yurak tosh, oyna, hujjat va muhr, o'z kitobing, uycha, etik, uzuk, sut bidoni, hamyon. Bir bobda bir xili takrorlanmaydi.
+- Taxt xonasi: gumbazli soyabon, o'yma taxt, sandiq bob sayin ochiladi, shamlar bob sayin yonadi. Ikki derazadan ikki xil manzara (bog' va tegirmon) ko'rinadi, pardalar chetdan kesilmaydi.
+- Tashqi eshik: gotik tosh hoshiya, kalit uchi teshik ichida, osilib turmaydi. Derazalar ichida arvoh va kesilgan toj o'rniga yashaladigan xona: javon, chiroq, kartina, choynak.
+- Bosh harf baxmal yostiq ustida, uni hech narsa yopmaydi. Mushuk tojli va oq mo'ynali mantiyada: bu uyning xo'jayini o'zi.
+- Ko'rilgan: haqiqiy brauzerda telefon va kompyuter kengligida, kunduz va tunda. Haqiqiy telefonda sinalmagan.
+
 ## 2026-12-30 — Kutubxona: Evrilish noldan chizildi (tarmoq `kutubxona`, main'da emas) (egasi: «sifatini oshirib, aniqligini ancha, juda anchagina kuchaytiring», besh belgili rasm)
 - Faqat `src/mavzu/metamorphosis.js` o'zgardi. So'zlar o'n bir xil mato: o'ram, taxlam, yelpig'ich namunalar, yostiq, kashta gardishi, g'altak va boshqalar. Yopig'i to'rt xil o'ram, burchagida ichidagi matoning parchasi bor.
 - Joylar soni bobdagi so'z soniga teng (`NJ`): ortiqcha buyum turmasin, sanoq rasmga mos kelsin.

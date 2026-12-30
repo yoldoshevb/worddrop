@@ -172,7 +172,7 @@ Har kitobning o'z joyi, o'qigan sari o'zgaradigan o'z narsasi va o'z yakuni bor.
 
 ## Yagona va uning mulki
 
-`stirner-the-ego-and-its-own`: o'z uyingning darvozasi. Ortida taxt kursi va toj turgan xona. So'zlar choyshabli arvohlar: choyshab ko'tarilsa, ostidan o'zingga tegishli oltin narsa chiqadi.
+`stirner-the-ego-and-its-own`: o'zingning uying. Taxt xonasida choyshab yopingan "arvohlar" turadi, har birining bichimi ostidagi narsaga mos: choyshab tushsa, undan qo'rqinchli narsa emas, o'z mulking chiqadi: toj, qadah, ko'zgu, etik, sut bidoni. Bob sayin shamlar birma-bir yonadi, sandiq ochiladi, derazada tong kunduzga aylanadi. Tepada tojli va oq mo'ynali mantiyadagi mushuk yuradi: bu uyning xo'jayini o'zi.
 
 ## Hayvonlar fermasi
 
