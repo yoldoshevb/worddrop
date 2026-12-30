@@ -90,5 +90,5 @@ html.oy-on body>:not(.oy) .kb{visibility:hidden}
 .kl .oy-t button:focus-visible{outline:0}.kl .oy-t button:focus-visible>span{translate:0 -7px;filter:drop-shadow(0 0 3px var(--violet)) drop-shadow(0 0 2px var(--violet))}
 @media(hover:hover){.oy-t:not(.bz) button:hover>span{translate:0 -4px}}
 @media(max-height:560px){.oy-m{display:none}.oy{padding-top:8px}}
-@media(prefers-reduced-motion:no-preference){.oy[open] .oy-k{animation:karta .3s cubic-bezier(.3,1.300,.5,1)}.oy[open] .oy-m{animation:sakra .34s cubic-bezier(.45,0,.8,.6) .16s both}@keyframes karta{from{translate:0 26px;opacity:0}}}
+@media(prefers-reduced-motion:no-preference){.oy[open] .oy-k{animation:karta .3s cubic-bezier(.3,1.300,.5,1)}.oy[open] .oy-m{animation:sakra .34s cubic-bezier(.45,0,.8,.6) .16s both}@keyframes sakra{from{translate:0 -54px;opacity:0}35%{opacity:1}}@keyframes karta{from{translate:0 26px;opacity:0}}}
 @media(prefers-reduced-motion:reduce){.oy-t button>span{transition:none}.oy-t button:active .og-pr,.oy-t .ol .og-pr{animation:none}}

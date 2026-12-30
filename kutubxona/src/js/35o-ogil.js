@@ -173,13 +173,4 @@ function radio(){var o=TV.on(),i,s='',t='';for(i=0;i<7;i++)s+='M24 '+(48+i*7)+'H
  if(o)q+='<g class="hb-nt" stroke="none" style="fill:var(--text)"><path d="M4 26V9L15 6V22A4.500 3.600 0 1 1 12.700 18.900V11L6.300 12.700V26.500A4.500 3.600 0 1 1 4 23.500Z"/></g>';
  return sv('hb-tq2 og-ra',130,110,q)+'<span>'+(o?'Tovush yoniq':'Tovush o\'chiq')+'</span>'}
 
-/* ---- liga kitoblaridagi bosma: gul o'rniga har darajaga bitta belgi ---- */
-var BE=[
- function(){return P('M-11 -1L12 -10L5 10L-1 4Z','#FFF5DC',1.700)+P('M12 -10L-3 2L-4 10L-1 4Z','#CDBFA6',1.500)},
- function(){return '<g transform="rotate(42)">'+P('M-3.200 -11H3.200V6L0 13L-3.200 6Z','#F2C14E',1.700)+P('M-3.200 -14H3.200V-10H-3.200Z','#E58A94',1.500)+P('M-1.300 10L0 13L1.300 10Z','#2B1B3D',0)+Q('M0 -9V5','#B4762E',1.200)+'</g>'},
- function(){return O(0,0,11,'var(--brass)',1.800)+O(0,0,8,'#FFF5DC',1.400)+'<g transform="rotate(35)">'+P('M0 -7L2.300 0H-2.300Z','#E0463F',1)+P('M0 7L2.300 0H-2.300Z','#23304A',1)+'</g>'},
- function(){return P('M-14 11L-3 -9L3 -1L6 -5L14 11Z','#6E8FB5',1.800)+P('M-3 -9L-7 -1.500L-4 -3L-2 0L1 -3.500Z','#FFF5DC',1.300)+Q('M-3 -9V-17',L1,1.600)+P('M-3 -17L5 -14.500L-3 -12Z','#E0463F',1.300)},
- function(){return '<g>'+[1,-1].map(function(m){return '<g transform="scale('+m+' 1)">'+P('M3 -2C8 -7 13 -8 17 -7C16 -5 15 -4 14 -3.500C14.500 -3 14 -1.500 12 -1C12.500 0 11 1.500 9 1.500C8 4 5 5 3 4Z','#FFF5DC',1.500)+'</g>'}).join('')+O(0,1,5.500,'var(--brass)',1.700)+O(0,1,2.200,'#C8333A',1.200)+'</g>'},
- function(){return P('M-9 -16H-2L1 -6L-5 -3ZM9 -16H2L-1 -6L5 -3Z','#C8333A',1.500)+O(0,5,10,'var(--brass)',1.800)+P('M0 -2.500L2.200 2.200L7 2.800L3.500 6.200L4.400 11.200L0 8.800L-4.400 11.200L-3.500 6.200L-7 2.800L-2.200 2.200Z','#FFF5DC',1.400)}];
-function nishon(d,x,y){return '<g transform="translate('+x+' '+y+') scale(.86)">'+BE[d]()+'</g>'}
-return{taqvim:taqvim,samolyot:samolyot,tepa:tepa,ustun:ustun,oyoq:oyoq,xarita:xarita,ramka:ramka,kichik:kichik,mashinka:mashinka,apparat:apparat,HQ:HQ,belgi:belgi,radio:radio,nishon:nishon}})();
+return{taqvim:taqvim,samolyot:samolyot,tepa:tepa,ustun:ustun,oyoq:oyoq,xarita:xarita,ramka:ramka,kichik:kichik,mashinka:mashinka,apparat:apparat,HQ:HQ,belgi:belgi,radio:radio}})();
