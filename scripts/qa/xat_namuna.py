@@ -68,5 +68,7 @@ s = bitta(r'<link rel="canonical"[^>]*>', '<meta name="robots" content="noindex,
 s = s.replace('<head>', '<head>' + QULF + BAZA, 1)
 for yomon in ('createClient', 'signInAnonymously()', '/gk7x/\';', 'GTM-'):
     if yomon in s: raise SystemExit('qoldi: ' + yomon)
+import hashlib
+s = s.replace('src="xat.v1.js"', 'src="xat.v1.js?z=' + hashlib.md5((F / 'xat.v1.js').read_bytes()).hexdigest()[:8] + '"')
 (F / 'xat-namuna.html').write_text(s, encoding='utf-8')
 print('fronted/xat-namuna.html', len(s) // 1024, 'KB')
