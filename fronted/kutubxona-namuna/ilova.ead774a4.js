@@ -2522,7 +2522,7 @@ function uy(){return '<section class="nk nk-uy"><div class="head"><h2><a href="#
 function uyi(){var l=D&&D.list||[];return (l.length?ustun(l.slice(0,3)):'<p>Kutubxonada yo\'q kitobni so\'rang. Eng ko\'p so\'ralganini birinchi ko\'rib chiqamiz.</p>')+'<div class="nk-t"></div>'}
 function $(i){return document.getElementById(i)}
 function chiz(){if($('ksl')){$('ksl').innerHTML=royxat();$('kso').innerHTML=ost();bind('idle')}if($('ksu'))$('ksu').innerHTML=uyi()}
-function ol(){return K.rpc('wd_lit_wish_list').then(function(r){if(!r||!Array.isArray(r.list))throw 0;xt=0;D=r;K.lsSet(LS,{list:r.list.slice(0,40)});chiz();return r},function(){xt=1;if(!D)chiz()})}
+function ol(){return K.rpc('wd_lit_wish_list').then(function(r){if(!r||!Array.isArray(r.list))throw 0;xt=0;D=r;K.lsSet(LS,{list:r.list.slice(0,40)});chiz()}).catch(function(){xt=1;if(!D)chiz()})}
 function javob(h){H=h;var e=$('ksr');if(e)e.innerHTML=h}
 var MT={din:'Diniy kitoblar bu ro\'yxatda ko\'rsatilmaydi. So\'rovingizni faqat biz ko\'ramiz.',tekshir:'Bu kitobni hali taniy olmadik. Tekshirib ko\'ramiz, topilsa ro\'yxatga chiqadi.',admin:'Bu kitobni ro\'yxatga qo\'sha olmaymiz.',yoq:'Yozganingizdan kitobni topa olmadik. Muallifini yoki voqeasini ham qo\'shib ko\'ring.',
  toldi:'Siz 60 ta kitob so\'ragansiz. Yangisini qo\'shish uchun eskilaridan birini qaytarib oling.',limit:'Bugun 10 marta so\'radingiz. Ertaga yana yozishingiz mumkin.',band:'Bugun so\'rovlar juda ko\'p tushdi. Ertaga yana yozib ko\'ring.',ai:'Hozir qidira olmadik. Birozdan keyin yana bosib ko\'ring.'};
