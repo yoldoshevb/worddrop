@@ -2505,7 +2505,7 @@ function K0(){return K.ls(KUT,null)||{}}
 function kut(o){K.lsSet(KUT,o?Object.assign(o,{t:Date.now()}):null)}
 function nomi(w){return '«'+esc(w.t)+'»'}
 /* yotgan kitob: rangi, kengligi va surilgani id'dan chiqadi, shuning uchun joyi o'zgarsa ham o'zi o'zgarmaydi */
-function kitob(w,x){var r=(w.id*7919)%97;return '<li'+(yon===w.id?' class="nk-y"':'')+'><button class="nk-k" type="button" data-ks="'+w.id+'"'+(x||'')+' aria-pressed="'+!!w.men+'" style="--c:var(--k'+(w.id*5%7)+');--l:'+r%17+'px;--r:'+(r*5)%13+'px" aria-label="'+esc(w.t)+(w.a?', '+esc(w.a):'')+'. '+w.n+' kishi so\'ragan. Men ham xohlayman"><span class="nk-n"><b>'+esc(w.t)+'</b>'+(w.a?'<i>'+esc(w.a)+'</i>':'')+'</span><span class="nk-s"><b>'+w.n+'</b>kishi</span>'+BEL+'</button></li>'}
+function kitob(w,x){var r=(w.id*7919)%97;return '<li'+(yon===w.id?' class="nk-y"':'')+'><button class="nk-k nk-z'+w.id%3+'" type="button" data-ks="'+w.id+'"'+(x||'')+' aria-pressed="'+!!w.men+'" style="--c:var(--k'+(w.id*5%7)+');--l:'+r%17+'px;--r:'+(r*5)%13+'px;--h:'+(62+r%4*4)+'px" aria-label="'+esc(w.t)+(w.a?', '+esc(w.a):'')+'. '+w.n+' kishi so\'ragan. Men ham xohlayman"><span class="nk-n"><b>'+esc(w.t)+'</b>'+(w.a?'<i>'+esc(w.a)+'</i>':'')+'</span><span class="nk-s"><b>'+w.n+'</b>kishi</span>'+BEL+'</button></li>'}
 function ustun(l){return '<ol class="nk-l">'+l.map(function(w){return kitob(w)}).join('')+'</ol>'}
 function royxat(){var l=D&&D.list;if(!l)return '<p class="nk-b0">'+(xt?'Ro\'yxat hozir ochilmadi. <button class="link" data-ksq>Qayta ochish</button>':'Ro\'yxat ochilyapti…')+'</p>';
  var n=kop?200:12;return '<div class="nk-m"><button class="kb" data-cat aria-label="Mushuk">'+kat()+'</button></div>'+(l.length?ustun(l.slice(0,n)):'')}
