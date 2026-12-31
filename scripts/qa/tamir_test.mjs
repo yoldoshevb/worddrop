@@ -62,7 +62,7 @@ assert.equal(kun('Wed Jan 13 2027', 'Thu Jan 14 2027'), 0); assert.equal(kun('x'
 const xb = (text, type = 'private', q = {}) => ({ message: { chat: { id: 1, type }, from: { id: 1 }, text, ...q } });
 const T = 'A'.repeat(32);
 for (const [u, y, sup] of [
-  [xb('/start wl_' + T), 'otkaz'], [xb('/start'), 'xabar'], [xb('/start wl_x'), 'xabar'], [xb('/start r_' + 'a'.repeat(32)), 'xabar'], [xb('salom'), 'xabar'], [xb('/pro'), 'xabar'],
+  [xb('/start wl_' + T), 'otkaz'], [xb('/start'), 'xabar'], [xb('/start wl_x'), 'xabar'], [xb('/start 0123456789abcdef'), 'otkaz'], [xb('/start 0123456789abcdeg'), 'xabar'], [xb('/start level'), 'xabar'], [xb('/start r_' + 'a'.repeat(32)), 'xabar'], [xb('salom'), 'xabar'], [xb('/pro'), 'xabar'],
   [xb(undefined, 'private', { voice: {} }), 'xabar'], [xb('/paysupport'), 'otkaz'], [xb('/terms'), 'otkaz'], [xb('pul yechildi', 'private'), 'otkaz', true], [xb('/quiz'), 'xabar', true],
   [xb(undefined, 'private', { successful_payment: {} }), 'otkaz'], [xb('drop salom', 'supergroup'), 'jim'], [{ my_chat_member: {} }, 'otkaz'], [{ pre_checkout_query: {} }, 'tolov'],
   [{ callback_query: { data: 'wl:42:' + T } }, 'otkaz'], [{ callback_query: { data: 'q' } }, 'ogohlantir'], [{ callback_query: {} }, 'ogohlantir'], [{}, 'jim'],

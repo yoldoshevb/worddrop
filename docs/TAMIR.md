@@ -41,7 +41,7 @@ Bookshelf'dagi «Parolni unutdim» hisobga ulangan Telegram'ga havola yuboradi. 
 
 - **Yopiq:** bosh sahifa, ilova, boshlash sahifasi, hamjamiyat, yozish mashqi va SATScholar'ning hamma sahifasi. Telegram ichidagi va telefonga o'rnatilgan ilova ham.
 - **Ochiq:** maxfiylik, shartlar, savollar va aloqa (`faq.html`), biz haqimizda, sertifikat tekshirish. SATScholar'ning huquqiy havolalari ham shu sahifalarga olib boradi. Qidiruv botlari sahifalarni odatdagidek o'qiydi.
-- **Bot:** faqat hisobga kirish, parol tiklash, `/paysupport`, `/terms` va admin buyruqlari. Boshqa xabarga qisqa javob va kutubxona tugmasi. Guruhlarda, kanalda va eslatmalarda jim. Yangi Pro sotilmaydi, to'langan pul qabul qilinadi. Yangi foydalanuvchi va xat javobi haqidagi xabar adminga kelaveradi. Telegram ulash ham yopiq: Bookshelf yopiq paytda bu ikki tugmani ko'rsatmaydi.
+- **Bot:** faqat hisobga kirish, Telegram ulash, parol tiklash, `/paysupport`, `/terms` va admin buyruqlari. Boshqa xabarga qisqa javob va kutubxona tugmasi. Guruhlarda, kanalda va eslatmalarda jim. Yangi Pro sotilmaydi, to'langan pul qabul qilinadi. Yangi foydalanuvchi va xat javobi haqidagi xabar adminga kelaveradi. Telegram ulash kodi ishlaydi (javobida Bookshelf tugmasi chiqadi), eslatmalar esa ochilgandan keyin keladi.
 
 ## Odamlarda nima saqlanadi
 

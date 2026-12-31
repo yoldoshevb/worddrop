@@ -611,9 +611,11 @@ async function onUpdate(u: any) {
         await db.from("wd_tg_chats").update({ user_id: null }).eq("user_id", c.user_id);
         await db.from("wd_tg_chats").update({ user_id: c.user_id }).eq("chat_id", chat.chat_id);
         await db.from("wd_tg_codes").update({ used_at: new Date().toISOString() }).eq("code", code);
+        if ((await kv("tamir"))?.on) return send(chat.chat_id, "✅ <b>Telegram hisobingizga ulandi.</b>\n\nWordDrop hozir ta'mirda, eslatmalar u ochilganda kela boshlaydi. Ungacha Bookshelf'da kitob o'qib turing.", { reply_markup: KB_TAMIR });
         const s = await userSummary(c.user_id);
         return send(chat.chat_id, `✅ <b>WordDrop hisobingiz ulandi${s.name ? ", " + esc(s.name) : ""}!</b>\n\nEndi har kuni ertalab Kun so'zini, kechqurun esa takror eslatmasini yuboraman. Savollaringizni shu yerga yozsangiz, Drop AI javob beradi.\n\n🔥 Seriya: <b>${s.streak} kun</b>  ·  ⭐ XP: <b>${s.xp}</b>  ·  🧠 Bugun takror: <b>${s.due}</b>`, { reply_markup: KB_MAIN });
       }
+      if ((await kv("tamir"))?.on) return send(chat.chat_id, "Bu ulash havolasi eskirgan. Bookshelf'da «Telegram'ni ulash» tugmasini yana bosing.", { reply_markup: KB_TAMIR });
       await send(chat.chat_id, "Bu ulash havolasi eskirgan. Ilovada Profil → Telegram bo'limidan yangisini oling.");
     }
     return send(chat.chat_id, `Salom${m.from?.first_name ? ", " + esc(m.from.first_name) : ""}! 💧 Men <b>Drop</b> — WordDrop yordamchisiman.\n\n• Har kuni ertalab yangi so'z yuboraman\n• Viktorina bilan bilimingizni sinaymiz\n• Inglizcha savolingizga javob beraman — shunchaki yozing\n\nIlovadagi progress bilan bog'lash uchun WordDrop'da Profil → Telegram tugmasini bosing.`, { reply_markup: KB_MAIN });
@@ -645,6 +647,8 @@ ${s ? `O'quvchi: ${s.name || "—"}, XP ${s.xp}, seriya ${s.streak} kun, zaif so
   else await send(chat.chat_id,"Hozir javob bera olmadim. Birozdan keyin qayta yozing.");
 }
 
+/* Yopiq paytda Telegram ulaganga oddiy menyu o'rniga shu tugma (docs/TAMIR.md) */
+const KB_TAMIR = { inline_keyboard: [[{ text: "Bookshelf'da kitob o'qish", web_app: { url: "https://bookshelf.worddrop.uz" } }]] };
 async function onCallback(cq: any) {
   const chatId = cq.message?.chat?.id; const data = String(cq.data || "");
   if (data.startsWith("A")) return adminCb(cq);

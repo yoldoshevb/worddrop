@@ -17,6 +17,7 @@ export function tamirYol(u: any, sup = false): Yol {
   if (m.chat.type !== "private") return "jim";
   const t = String(m.text ?? "").trim();
   if (/^\/start(@\w+)?\s+wl_[A-Za-z0-9_-]{20,40}$/.test(t)) return "otkaz"; // saytga yoki kutubxonaga kirish
+  if (/^\/start(@\w+)?\s+[0-9a-f]{16}$/.test(t)) return "otkaz"; // Bookshelf'dan Telegram ulash kodi (javobi tg-bot'da)
   if (/^\/(paysupport|terms)(@\w+)?$/.test(t)) return "otkaz";
   if (sup && t && !t.startsWith("/")) return "otkaz";
   return "xabar";
