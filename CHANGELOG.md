@@ -4,6 +4,11 @@
 
 December entries group changes by date. The earlier version numbers below are preserved from the original release log.
 
+## 2026-12-31 · Bookshelf weekly prizes: the bot part (prizes switched off)
+
+- The owner's Bookshelf panel can read Telegram's gift list and the bot's Stars balance. Gifts go out only after the owner switches prizes on and confirms each winner.
+- The bot accepts a balance top-up from the owner only.
+
 ## 2026-12-31 · Free Pro through 14 January and personal letters
 
 - Every registered user gets Pro through 14 January. It ends by itself, charges nothing, and days paid for or earned meanwhile start after it.

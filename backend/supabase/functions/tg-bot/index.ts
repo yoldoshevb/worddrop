@@ -1553,17 +1553,24 @@ async function proOffer(chat: any) {
   rows.push([{ text: "📄 Shartlar", callback_data: "Pt" }]);
   return show(chat.chat_id, `${head}\n\n${PRO_PERKS.map((x) => "✓ " + x).join("\n")}\n\nAsosiy darslar, so'zlar va takrorlash har doim bepul. To'lov — Telegram Stars orqali, xavfsiz.`, { reply_markup: { inline_keyboard: rows } });
 }
+const UUID_RE = /^[0-9a-f]{8}-([0-9a-f]{4}-){3}[0-9a-f]{12}$/i;
 async function onPreCheckout(q: any) {
   const [k, plan, uid] = String(q.invoice_payload || "").split(":");
   const P = PLANS[plan];
   let err = "";
-  if (k !== "pro" || !P || !uid) err = "Bu to'lov eskirgan. /pro orqali qayta urinib ko'ring.";
+  // Bookshelf haftalik sovg'alari uchun bot balansini to'ldirish: faqat admin, faqat lit-sovga ochgan summa
+  if (k === "sovga") {
+    const { data: adm } = UUID_RE.test(uid || "") ? await db.rpc("wd_uid_is_admin", { uid }) : { data: false };
+    if (adm !== true || !(await tgIsAdmin(q.from?.id)) || q.currency !== "XTR" || Number(q.total_amount) !== Number(plan)) err = "Bu to'lov faqat admin uchun.";
+  }
+  else if (k !== "pro" || !P || !uid) err = "Bu to'lov eskirgan. /pro orqali qayta urinib ko'ring.";
   else if (q.currency !== "XTR" || Number(q.total_amount) !== P.stars) err = "Narx o'zgargan. /pro orqali yangi to'lovni oching.";
   else { const { data } = await db.auth.admin.getUserById(uid); if (!data?.user) err = "WordDrop hisobi topilmadi. Ilovani qayta oching."; }
   return tg("answerPreCheckoutQuery", err ? { pre_checkout_query_id: q.id, ok: false, error_message: err } : { pre_checkout_query_id: q.id, ok: true });
 }
 async function onPaid(m: any) {
   const sp = m.successful_payment; const [k, plan, uid] = String(sp.invoice_payload || "").split(":");
+  if (k === "sovga") { await send(m.chat.id, `Bot balansiga ${sp.total_amount} Stars tushdi. Haftalik sovg'alar shu balansdan yuboriladi.`); return; }
   const P = PLANS[plan]; if (k !== "pro" || !P || !uid) return;
   const ins = await db.from("wd_pro_payments").insert({ charge_id: sp.telegram_payment_charge_id, user_id: uid, tg_user: m.from.id, stars: sp.total_amount, plan,
     recurring: !!sp.is_recurring, first_recurring: !!sp.is_first_recurring });

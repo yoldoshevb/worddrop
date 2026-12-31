@@ -1235,3 +1235,9 @@ Egasining talablari: hammasi 100% LaTeX bo'lsin, joy keng va tartibli bo'lsin, i
 - `fronted/xat.v1.js`: WordDrop'dagi xat oynasi. Faqat bosh ekranlarda, ustida boshqa oyna bo'lmaganda ochiladi. `.modal-layer` doim sahifada turadi, ochiqligini `.show` dan biling. Profil qatori `__wdXatBlock`.
 - Ikkala migratsiya jonli bazaga 2026-12-31 da qo'yildi. Namuna sahifa (`scripts/qa/xat_namuna.py` yasaydi) `main` ga qo'yilmaydi.
 - Sinov: `backend/supabase/tests/pro_bepul_xat.test.sh` (47), `xat_bot.test.mjs` (11), brauzerda telefon va kompyuter o'lchami, kunduz va tun. Haqiqiy Telegram xabari, haqiqiy telefon va SATScholar sahifasida sinalmagan.
+
+## 2026-12-31 — Bookshelf haftalik sovrinlarining bot qismi (lit-sovga, tg-bot, deploy-functions.yml) (egasi: «Ha, botga chiqaring»)
+- `lit-sovga`: faqat admin uchun (har so'rovda `wd_uid_is_admin`): sovg'alar ro'yxati, bot balansi, saqlash, yuborish, tekshirish, to'ldirish havolasi. Telegram webhook'idan o'tmaydi, shuning uchun WordDrop yopiq payt ham admin panelida ishlaydi.
+- `tg-bot`: `sovga:` to'lovi faqat admindan, summasi mos bo'lsa qabul qilinadi. Yopiq holat, `xatTick`, kirish va `link_code` o'zgarmadi.
+- Sovrinlar o'chiq joylanadi. Yoqish va har g'olibga yuborish faqat egasining o'z qo'li bilan. Baza qismi (`20261231020000_lit_sovrin.sql`) `kutubxona` tarmog'ida va jonli bazada bor.
+- Sinov: `node backend/supabase/tests/lit_sovga.test.mjs` (soxta Telegram). Haqiqiy sovg'a, Stars to'lovi va tushgan Stars darhol ishlatilishi sinalmagan.
