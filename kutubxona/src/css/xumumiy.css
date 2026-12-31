@@ -11,3 +11,7 @@
 .ku .hb-ka{padding-top:36px}
 .ku .hb-gb{top:-42px;margin-left:-48px}
 .ku .hb-tq2{width:124px}
+/* tor telefon: tugma yozuvi bir qatorda tursin */
+.ku .hb-dv.kir{container-type:inline-size}
+.ku .lgb .btn{padding-inline:10px;white-space:nowrap}
+@container (max-width:300px){.ku .hb-ka{padding-inline:15px}.ku .hb-ka h1{font-size:26px}}
