@@ -19,6 +19,7 @@ css.textContent=`.xat{padding-top:6px;max-height:calc(88vh - 70px);overflow-y:au
 .xat li{max-width:88%;align-self:flex-start}
 .xat li.men{align-self:flex-end}
 .xat li p{padding:12px 15px;border-radius:18px 18px 18px 5px;background:var(--b1);color:var(--i9);font-size:15.5px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere;user-select:text;-webkit-user-select:text}
+.xat li span{white-space:nowrap}
 .xat li.men p{border-radius:18px 18px 5px 18px;background:var(--b6);color:#fff}
 .xat li small{display:block;margin:4px 6px 0;font-size:12.5px;color:var(--i5)}
 .xat li.men small{text-align:right}
@@ -47,7 +48,7 @@ async function qara(f){
 function bosh(){ if(document.hidden||document.querySelector('.modal-layer.show')) return false; const e=document.elementFromPoint(innerWidth/2,innerHeight/2); return !!(e&&e.closest('#screens')); }
 function yur(){ if(D&&D.unread&&bosh()) och(); }
 
-const xatlar=()=>D.list.map(x=>`<li class="${x.me?'men':''}"><p>${esc(x.body)}</p><small>${vaqt(x.at)}</small></li>`).join('');
+const xatlar=()=>D.list.map(x=>`<li class="${x.me?'men':''}"><p>${esc(x.body).replace(/\d+-[a-z]+/g,'<span>$&</span>')}</p><small>${vaqt(x.at)}</small></li>`).join('');
 function och(){
   if(!D||!D.list.length||typeof openSheet!=='function') return;
   const l=openSheet(`<div class="xat"><h2 tabindex="-1">Bexruzdan xat</h2><ol>${xatlar()}</ol>

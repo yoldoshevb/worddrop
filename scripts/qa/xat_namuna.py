@@ -55,6 +55,7 @@ window.__sb={
 };
 window.__sbUser=U;window.__sbError='';window.__sbStatus='ulandi';window.__sbReady=Promise.resolve('ok');
 addEventListener('load',function(){if(window.__wdRefreshStatus)window.__wdRefreshStatus()});
+if(q.get('holat'))setInterval(function(){var e=document.elementFromPoint(innerWidth/2,innerHeight/2),y=[];for(;e&&e!==document.body;e=e.parentElement)y.push(e.tagName+(e.id?'#'+e.id:'')+(e.className&&e.className.baseVal===undefined?'.'+e.className:''));document.title='hidden='+document.hidden+' show='+[].map.call(document.querySelectorAll('.modal-layer.show'),function(l){return l.id}).join()+' ust='+y.join(' < ')},1000);
 })();
 </script>'''
 
