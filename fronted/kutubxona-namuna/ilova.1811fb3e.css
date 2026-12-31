@@ -991,6 +991,36 @@ html.oy-on body>:not(.oy) .kb{visibility:hidden}
 @media(prefers-reduced-motion:reduce){.sg-j .sg,.bq-gg .sg{transition:none}}
 @media(min-width:900px){.qd-v>.c{order:3;grid-column:1/3}.qd-v>.c dl{display:grid;grid-template-columns:1fr 1fr;column-gap:46px}.qd-v>.c dl>div:nth-child(2){border-top:0}.bq .wrap{max-width:1000px;padding-top:14px}.bq-w{display:grid;grid-template-columns:1fr 430px;column-gap:56px;align-items:start}.bq-l,.bq-x{grid-column:1/3}.bq-l{max-width:38em}.bq-1,.bq-2{display:block}.bq-x{max-width:520px}.lp-so .sg-t,.bq-s .sg-t{max-width:430px;margin-left:0;margin-right:0}}
 
+/* Kitobxonlar fikri (src/js/54-fikr.js) */
+.kf{scroll-margin-top:76px}
+.kf .kf-b{margin-top:10px}
+.kf-l{list-style:none;margin:16px 0 0;padding:0}
+.kf-l li,.kf-f{display:flex;gap:13px;align-items:flex-start}
+.kf-l li{padding:16px 0}
+.kf-l li+li{border-top:2px solid var(--rule)}
+.kf-l li>div,.kf-f>div{flex:1;min-width:0}
+.kf-y{flex:none;width:46px;height:46px;box-sizing:border-box;border:2.500px solid var(--line);border-radius:50%;overflow:hidden;display:grid;place-items:center;font:800 22px/1 Grandstander,sans-serif}
+.kf-y img{display:block;width:100%;height:100%;object-fit:cover}
+.kf-y i{font-style:normal;padding-top:4px}
+.kf-n{line-height:1.25;overflow-wrap:anywhere}
+.kf-n span{color:var(--muted);font-size:15px;white-space:nowrap}
+.kf-m{margin-top:3px;line-height:1.48;white-space:pre-line;overflow-wrap:anywhere}
+.kf-u{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:6;overflow:hidden}
+.kf-a{display:flex;flex-wrap:wrap;align-items:center;gap:0 18px;margin-bottom:-8px}
+.kf-a .link,.kf-d{font-size:15.500px;padding:0}
+.kf-z .kf-y,.kf-z .kf-m,.kf-z .kf-n{opacity:.55}
+.kf-f{margin-top:14px}
+.kf-f textarea{display:block;width:100%;box-sizing:border-box;min-height:96px;font:inherit;line-height:1.45;color:inherit;resize:none;border:3px solid var(--line);border-radius:16px;background:var(--paper);box-shadow:3px 4px 0 var(--line);padding:12px 15px;outline:0;-webkit-appearance:none;appearance:none}
+.kf-f textarea:focus{border-color:var(--violet)}
+.kf-f textarea::placeholder{color:var(--muted);opacity:1}
+.kf-f .note{margin-top:12px;line-height:1.35}
+.kf-f .er1{margin:12px 0 0}
+.kf-t{display:flex;flex-wrap:wrap;align-items:center;gap:6px 20px;margin-top:14px}
+.kf-t .btn:disabled{filter:saturate(.4);opacity:.75}
+.kf>[data-kfk]{margin-top:4px}
+@media(max-width:420px){.kf-l li,.kf-f{gap:11px}.kf-y{width:40px;height:40px;font-size:19px}}
+.qz .kf-o{margin:0}
+
 /* Kirmagan kitobxon: hammaga bir xil yong'oq javon (src/js/35u-umumiy.js). O'lchamlar xisob.css dan, bu yerda faqat farqi */
 .hb.ku{--lq:#8A4F2E;--lq2:#1F5F50;--lq3:#AE6D3F;--ich:#EAD3A4;--ich2:#BE9258;--hb-g1:#F3E2B8;--hb-g2:#EAD5A3;--ku-sh:#2F9470;--ku-ic:#FFF6DC;--ku-nur:0}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]) .hb.ku{--lq:#5C3420;--lq2:#17453B;--lq3:#7F4C2C;--ich:#A98455;--ich2:#7A5A36;--hb-g1:#4A3A33;--hb-g2:#544239;--ku-sh:#2B8A68;--ku-ic:#FFE79A;--ku-nur:.3}}

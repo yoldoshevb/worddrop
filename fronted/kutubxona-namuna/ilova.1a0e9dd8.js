@@ -306,7 +306,7 @@ function book(id,n){var b=by[id],d=my(id),i=nowCh(id),g=going(id),f=fin(id);
  return '<div class="bp"><div class="wrap"><button class="link back" data-back>'+IC.back+'Orqaga</button></div><div class="sv"><div class="scn"><span class="ob">'+art(o,w)+'</span><span class="mh"><span class="cv">'+jild(b)+(d?stamp(d,n):'')+'</span></span><span class="ob">'+art(r,r[3])+'</span></div><div class="plk"></div></div><div class="sheet"><div class="wrap txt"><h1>'+esc(b.t)+'</h1><p class="au">'+esc(b.a)+', '+b.y+'</p>'+
  '<p class="fct"><span><b>'+esc(b.l.replace('–','-'))+'</b>darajasi</span><span><b>'+b.n+'</b>ta bob</span><span><b>'+time(b.m).replace(' soatcha','').replace(' daqiqa','')+'</b>'+(b.m<60?'daqiqalik':'soatcha')+'</span></p>'+
  '<div class="acts"><a class="btn" href="#o-'+id+'/'+(f?0:i)+'">'+(f?'Boshidan o\'qish':g?(i+1)+'-bobni o\'qish':'O\'qishni boshlash')+'</a><button class="link q" data-save="'+id+'" aria-pressed="'+!!d+'">'+IC.keep+(d?'Tokchamdan olish':'Tokchamga qo\'yish')+'</button></div><p class="note" id="bnote">'+bnote(b)+'</p>'+
- (b.b?'<h2>Nima haqida</h2><p>'+esc(b.b)+'</p>':'')+(b.q?'<h2>Nega o\'qishga arziydi</h2><p>'+esc(b.q)+'</p>':'')+'<div id="bmore">'+(b.n>1?'<h2>Boblar</h2><p class="note">Boblar ro\'yxati ochilmoqda.</p>':'')+'</div></div></div></div><div class="wrap wallgrid" style="padding-top:0"><section><div class="head"><h2>Yonida turgan kitoblar</h2>'+AR+'</div>'+fur(FA[near]?near:{sevgi:'ayol',ozini:'iliq',galati:'sirli'}[near]||'v1',nb)+'</section></div>'}
+ (b.b?'<h2>Nima haqida</h2><p>'+esc(b.b)+'</p>':'')+(b.q?'<h2>Nega o\'qishga arziydi</h2><p>'+esc(b.q)+'</p>':'')+KF.html(id)+'<div id="bmore">'+(b.n>1?'<h2>Boblar</h2><p class="note">Boblar ro\'yxati ochilmoqda.</p>':'')+'</div></div></div></div><div class="wrap wallgrid" style="padding-top:0"><section><div class="head"><h2>Yonida turgan kitoblar</h2>'+AR+'</div>'+fur(FA[near]?near:{sevgi:'ayol',ozini:'iliq',galati:'sirli'}[near]||'v1',nb)+'</section></div>'}
 function bnote(b){return (K.isPro()?'':!K.user()&&XT.muddat()?'1-bob bepul. Hisobingizga kirsangiz, '+XT.muddat()+' oxirigacha hamma bob ochiladi.':'1-bob bepul, qolgani Pro bilan ochiladi.')+(b.s?' Bu o\'quv nashri: asar o\'z so\'zimiz bilan qayta hikoya qilingan.':'')}
 /* boblar, qahramonlar, muallif: asar sahifasi ochilgach keladi */
 var BK={},allCh=0;
@@ -1266,7 +1266,8 @@ C=[
 B=[
  ['Bir kishi, bitta hisob','Hisobingizni boshqalarga bermang, parolni hech kimga aytmang.'],
  ['Ball faqat o\'qib yig\'iladi','Dastur bilan, birovning o\'rniga yoki bir nechta hisobda yig\'ilgan ball bekor qilinishi mumkin.'],
- ['Boshqalar nimani ko\'radi','Reytingda faqat ismingiz va ballingiz turadi. Rasmingiz, pochtangiz, raqamingiz va qaysi kitobni o\'qiyotganingiz ko\'rinmaydi. Ligani birinchi marta ochganingizda reytingga qo\'shilasiz.'],
+ ['Boshqalar nimani ko\'radi','Reytingda faqat ismingiz va ballingiz turadi. Rasmingiz, pochtangiz, raqamingiz va qaysi kitobni o\'qiyotganingiz ko\'rinmaydi. Ligani birinchi marta ochganingizda reytingga qo\'shilasiz. Kitobga fikr yozsangiz, uning yonida ismingiz va rasmingiz hammaga ko\'rinadi.'],
+ ['Kitobga fikr','Kitobdan bir-ikki sahifa o\'qigan kitobxon bitta fikr yozadi, uni istagan payt o\'zgartiradi yoki o\'chiradi. Haqorat, reklama va havola bo\'lmasin.'],
  ['Nima saqlanadi','Tokchangiz, kelgan joyingiz, saqlagan so\'zlaringiz va boblarni o\'qishga ketgan vaqt. Ular faqat hisobingiz va ball uchun kerak.'],
  ['Ismingiz','Haqorat, reklama yoki birovning nomi bo\'lmasin.'],
  ['Hisobsiz o\'qish','Hisobga kirmasangiz, o\'qiganlaringiz faqat shu qurilmada turadi. Brauzer tozalansa, o\'chib ketadi.'],
@@ -2323,7 +2324,7 @@ function quiz(f){var z=$('.qz'),n=C.q,q=Q[n],R=Q.length?'<div class="r3" aria-hi
  else{var nx=wk.toc[ix+1],lk=nx&&!nx.free&&!K.isPro();
   z.innerHTML=R+'<h2 tabindex="-1">'+(nx?(H.fin||'Bob tugadi'):(H.finl||'Kitob tugadi'))+'</h2>'+(nx?'<button class="btn" data-next>'+(lk?'Keyingi bob, Pro bilan':'Keyingi bob')+'</button><p class="nx8" lang="en">'+esc(nx.title)+'</p>':'<a class="btn" href="#mushuk">Keyingi kitobni topish</a>')+
   (bd.recap_uz?'<div class="rc8" lang="uz"><h3>Bobda nima bo\'ldi</h3><p>'+esc(clean(bd.recap_uz))+'</p>'+(bd.note_uz?'<h3>Bilib qo\'ying</h3><p>'+esc(clean(bd.note_uz))+'</p>':'')+'</div>':'')+
-  '<div class="rc8"><h3 lang="uz">Bob so\'zlari</h3><ul class="wd8">'+G.map(function(g,i){return '<li><button data-g="'+i+'" class="'+(C.w.indexOf(i)>=0?'on':'')+'"><b lang="en">'+esc(term(i))+'</b> <span lang="uz">'+esc(g.uz)+'</span></button></li>'}).join('')+(C.x||[]).map(function(x){return '<li><button class="on" data-say="'+esc(x[0])+'"><b lang="en">'+esc(x[0])+'</b> <span lang="uz">'+esc(x[1])+'</span></button></li>'}).join('')+'</ul></div><button class="link" data-again8>Bobni boshidan o\'qish</button>'}
+  '<div class="rc8"><h3 lang="uz">Bob so\'zlari</h3><ul class="wd8">'+G.map(function(g,i){return '<li><button data-g="'+i+'" class="'+(C.w.indexOf(i)>=0?'on':'')+'"><b lang="en">'+esc(term(i))+'</b> <span lang="uz">'+esc(g.uz)+'</span></button></li>'}).join('')+(C.x||[]).map(function(x){return '<li><button class="on" data-say="'+esc(x[0])+'"><b lang="en">'+esc(x[0])+'</b> <span lang="uz">'+esc(x[1])+'</span></button></li>'}).join('')+'</ul></div><button class="link" data-again8>Bobni boshidan o\'qish</button><p class="kf-o"><a class="link" href="#k-'+id+'" data-kfo="'+id+'">Kitob haqida fikr yozish</a></p>'}
  if(f===2){var h=$('h2',z);h.focus({preventScroll:true})}}
 function ans(e,i){var q=Q[C.q],w=$('.qw');if(i!==q.a){e.disabled=true;e.className='no';w.textContent='Bu emas. Yana bir o\'ylab ko\'ring.';gt._w=1;return}
  all('.qs button').forEach(function(x){x.disabled=true});e.className='ok';if(!gt._w)C.s=(C.s|0)+1;gt._w=0;C.q++;if(C.q===Q.length){P.quiz=P.quiz||{};P.quizN=P.quizN||{};P.quiz[ix]=Math.max(P.quiz[ix]|0,Math.min(Q.length,C.s|0));P.quizN[ix]=Q.length}keepP();
@@ -2563,13 +2564,70 @@ m.addEventListener('submit',function(e){if(e.target.closest('[data-ksf]')){e.pre
 m.addEventListener('keydown',function(e){if(e.target.id==='ksq'&&e.key==='Enter'&&!e.shiftKey){e.preventDefault();yubor()}});
 return{html:html,uy:uy,go:go,ol:ol,bos:bos,kir:function(v){q=v},yoz:function(v){q=v.slice(0,300);H=''},ses:function(){if(cur==='sorov'){D=D&&{list:D.list};go()}else if(cur==='xona')ol()}}})();
 
+/* Kitobxonlar fikri: kitob sahifasida, «Nega o'qishga arziydi»dan keyin. Bir kitobxon bir kitobga bitta fikr yozadi, keyin o'zgartiradi yoki o'chiradi.
+   Kitobdan taxminan ikki sahifa o'qilganini server tekshiradi (wd_lit_fikr_yoz), bu yerda faqat tushuntiriladi.
+   Fikr yonida ism va profil rasmi ko'rinadi, boshqa hech narsa */
+var KF=(function(){
+var LS='kutubxona-fikr',MAX=600,D={},id='',yoz=0,och=0,sil=0,xato='',band=0,kel='',OY='yanvar fevral mart aprel may iyun iyul avgust sentabr oktabr noyabr dekabr'.split(' ');
+var RG=[['#E23B4E','#fff'],['#2F5FD0','#fff'],['#FFC94A','#2B1B3D'],['#2F8F86','#fff'],['#F07F96','#2B1B3D'],['#6F45C9','#fff'],['#F08A4B','#2B1B3D']];
+var GP={oqi:'Kitobdan hali bir-ikki sahifa o\'qilmagan. Biroz o\'qib, qaytib keling. Yozganingiz shu yerda turadi.',havola:'Fikrda havola va @nomlar bo\'lmasin.',uzun:'Fikr juda uzun, biroz qisqartiring.',bosh:'Bir-ikki so\'z yozing.',limit:'Bugun 20 ta kitobga yozdingiz. Ertaga davom eting.'};
+function $(q){return document.querySelector(q)}
+function qora(t){var o=K.ls(LS,null)||{};if(t===undefined)return o[id]||'';if(t)o[id]=t;else delete o[id];K.lsSet(LS,o)}
+function yuz(n,r){var c=RG[HB.hs(n)%7];return '<span class="kf-y" style="background:'+c[0]+';color:'+c[1]+'" data-h="'+esc(n.charAt(0).toUpperCase())+'">'+(r&&/^(data:image\/|https:)/.test(r)?'<img src="'+esc(r)+'" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">':'<i>'+esc(n.charAt(0).toUpperCase())+'</i>')+'</span>'}
+/* sana Toshkent vaqtida: bugun, kecha, keyin kun va oy */
+function sana(s){var f=function(t){return new Date(t+18e6)},t=f(+new Date(s)),b=f(Date.now()),k=Math.floor(+b/864e5)-Math.floor(+t/864e5);return k<1?'bugun':k===1?'kecha':t.getUTCDate()+'-'+OY[t.getUTCMonth()]+(t.getUTCFullYear()!==b.getUTCFullYear()&&k>300?' '+t.getUTCFullYear():'')}
+function amal(x){if(x.men)return sil?'<p class="kf-a">Fikringiz o\'chirilsinmi? <button class="link" data-kfx="2">Ha, o\'chirish</button><button class="link" data-kfx="0">Yo\'q</button></p>':'<p class="kf-a"><button class="link" data-kfy>O\'zgartirish</button><button class="link" data-kfx="1">O\'chirish</button></p>';
+ return D[id].admin?'<p class="kf-a"><button class="link" data-kfa="'+x.id+'" data-on="'+(x.y?0:1)+'">'+(x.y?'Qayta ko\'rsatish':'Yashirish')+'</button></p>':''}
+function qator(x){var n=(x.n||'Kitobxon').trim(),u=x.m.length>330||x.m.split('\n').length>7;
+ return '<li'+(x.y?' class="kf-z"':'')+'>'+yuz(n,x.r)+'<div><p class="kf-n"><b>'+esc(n)+'</b> <span>'+(x.men?'siz, ':'')+sana(x.at)+'</span></p><p class="kf-m'+(u?' kf-u':'')+'">'+esc(x.m)+'</p>'+(u?'<button class="link kf-d" data-kfd>Davomini o\'qish</button>':'')+
+ (x.y?'<p class="note">'+(x.men?'Kutubxona egasi bu fikrni yashirgan, uni faqat siz ko\'rasiz.':'Yashirilgan, kitobxonlar ko\'rmaydi.')+'</p>':'')+amal(x)+'</div></li>'}
+function forma(){var n=K.name()||'Kitobxon',t=qora(),d=D[id];if(!t&&d.men)t=d.men.m;
+ return '<form class="kf-f" data-kff>'+yuz(n,K.face())+'<div><textarea id="kft" rows="3" maxlength="'+MAX+'" aria-label="Kitob haqidagi fikringiz" aria-describedby="kfi" placeholder="Nimasi yoqdi, nimasi yoqmadi?">'+esc(t)+'</textarea><p class="note" id="kfi">'+izoh(t)+'</p>'+(xato?'<p class="er1" role="alert">'+xato+'</p>':'')+
+ '<p class="kf-t"><button class="btn"'+(band?' disabled':'')+'>'+(band?'Saqlanyapti…':d.men?'Saqlash':'Fikrni qoldirish')+'</button><button type="button" class="link" data-kfq>Bekor qilish</button></p></div></form>'}
+function izoh(t){var q=MAX-t.length;return q<=80?'Yana '+q+' ta belgi sig\'adi.':'Yonida ismingiz va rasmingiz ko\'rinadi. Oxirini aytib qo\'ymang.'}
+function ich(){var d=D[id],h='<h2>Kitobxonlar fikri</h2>',l,q;if(!d||d.x)return h+'<p class="note">'+(d?'Fikrlar ochilmadi. <button class="link" data-kfr>Qayta ochish</button>':'Fikrlar ochilmoqda.')+'</p>';
+ l=(d.men&&!yoz?[d.men]:[]).concat(d.list);q=d.jami-d.list.length;
+ if(yoz)h+=forma();
+ else if(!d.men)h+=(l.length?'':'<p>Bu kitob haqida hali hech kim yozmagan.</p>')+(!K.user()||d.mumkin?'<button class="btn two kf-b" data-kfy>'+(l.length?'Fikr yozish':'Birinchi bo\'lib yozish')+'</button>':'<p class="note">Kitobdan bir-ikki sahifa o\'qiganingizdan keyin siz ham shu yerda yozasiz.</p>');
+ return h+(l.length?'<ul class="kf-l">'+l.map(qator).join('')+'</ul>':'')+(q>0?'<button class="btn two" data-kfk>Yana '+q+' ta fikr</button>':'')}
+function chiz(){var e=$('#kf');if(e&&cur==='k-'+id)e.innerHTML=ich()}
+function html(i){if(id!==i)sil=0;id=i;yoz=0;xato='';return '<section class="kf" id="kf">'+ich()+'</section>'}
+function ol(){var i=id,u=K.user();return K.rpc('wd_lit_fikr_list',{p_work:i,p_dan:null,p_n:3}).then(function(r){if(!r||!Array.isArray(r.list))throw 0;r.t=Date.now();r.u=u?u.id:'';D[i]=r},function(){if(!D[i])D[i]={x:1}}).then(function(){if(id!==i)return;if(yoz)return;if(kel===i&&!D[i].x){kel='';if(D[i].mumkin&&!D[i].men){ochish();return}}chiz()})}
+/* o'qish hisobi avval jo'natiladi: endigina o'qib chiqqan odamga yozish darhol ochilsin */
+function go(i){var d=D[i],u=K.user();if(kel===i)requestAnimationFrame(function(){var e=$('#kf');if(e&&e.scrollIntoView)e.scrollIntoView({block:'start'})});
+ if(d&&!d.x&&d.u===(u?u.id:'')&&Date.now()-d.t<6e4&&(d.mumkin||!u)&&kel!==i)return;if(d&&d.u!==(u?u.id:'')){delete D[i];chiz()}(u?K.yubor():Promise.resolve()).then(ol,ol)}
+function osi(t){t.style.height='auto';if(t.scrollHeight)t.style.height=Math.min(340,t.scrollHeight+6)+'px'}
+function ochish(){yoz=1;sil=0;xato='';chiz();var t=$('#kft');if(t){osi(t);t.focus({preventScroll:kel!==''});t.setSelectionRange(t.value.length,t.value.length)}}
+function yubor(){var i=id,t=($('#kft')||{value:''}).value.trim(),b=function(x){xato=x;chiz();var e=$('#kft');if(e){osi(e);e.focus()}};if(band)return;if(t.length<2){$('#kft').focus();return}
+ qora(t);xato='';band=1;var k=$('.kf-f .btn');k.disabled=true;k.textContent='Saqlanyapti…';
+ K.yubor().then(null,function(){}).then(function(){return K.rpc('wd_lit_fikr_yoz',{p_work:i,p_matn:t})}).then(function(r){band=0;var q=id;id=i;qora('');id=q;if(D[i])D[i].men=r;TV.p('muhr');if(id===i){yoz=0;chiz()}},
+ function(e){band=0;if(id!==i)return;if(e&&e.status===401){kir();return}b(GP[e&&e.message]||'Saqlanmadi. Internetni tekshirib, yana bosing.')})}
+function kir(){kel=id;aft='k-'+id;location.hash='#hisob'}
+function bos(b){var v=function(k){return b.getAttribute(k)},d=D[id],i=id;
+ if(v('data-kfy')!==null){if(K.user())ochish();else kir()}
+ else if(v('data-kfq')!==null){qora('');yoz=0;xato='';chiz()}
+ else if(v('data-kfd')!==null){b.previousElementSibling.classList.remove('kf-u');b.remove()}
+ else if(v('data-kfr')!==null){delete D[id];chiz();ol()}
+ else if(v('data-kfk')!==null){b.disabled=true;var l=d.list;K.rpc('wd_lit_fikr_list',{p_work:i,p_dan:l[l.length-1].id,p_n:10}).then(function(r){d.list=l.concat(r.list);d.jami=r.list.length?r.jami:d.list.length;if(id===i&&!yoz)chiz();else if(id===i)ulash(r.list)},function(){b.disabled=false;toast('Internet uzildi. Yana bosib ko\'ring.')})}
+ else if(v('data-kfx')!==null){var x=+v('data-kfx');if(x<2){sil=x;chiz();return true}b.disabled=true;K.rpc('wd_lit_fikr_ochir',{p_work:i}).then(function(){sil=0;d.men=null;d.mumkin=true;if(id===i)chiz()},function(){b.disabled=false;toast('O\'chirilmadi. Yana bosib ko\'ring.')})}
+ else if(v('data-kfa')!==null){var on=v('data-on')==='1',w=d.list.filter(function(y){return y.id===+v('data-kfa')})[0];b.disabled=true;K.rpc('wd_lit_fikr_yop',{p_id:w.id,p_on:on}).then(function(){w.y=on;if(id===i&&!yoz)chiz()},function(){b.disabled=false;toast('Bo\'lmadi. Yana bosib ko\'ring.')})}
+ else return false;return true}
+/* yozish ochiq turganda ro'yxat uzaysa, yozilayotgan matnga tegilmaydi */
+function ulash(l){var u=$('.kf-l'),k=$('[data-kfk]'),q=D[id].jami-D[id].list.length;if(u)u.insertAdjacentHTML('beforeend',l.map(qator).join(''));if(k){if(q>0){k.disabled=false;k.textContent='Yana '+q+' ta fikr'}else k.remove()}}
+m.addEventListener('submit',function(e){if(e.target.closest('[data-kff]')){e.preventDefault();yubor()}});
+m.addEventListener('input',function(e){if(e.target.id==='kft'){qora(e.target.value.trim()?e.target.value:'');osi(e.target);$('#kfi').textContent=izoh(e.target.value)}});
+/* Google rasmi ochilmasa, o'rniga ismning birinchi harfi */
+m.addEventListener('error',function(e){var p=e.target.parentNode;if(e.target.tagName==='IMG'&&p&&p.className==='kf-y')p.innerHTML='<i>'+esc(p.getAttribute('data-h'))+'</i>'},true);
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('[data-kfo]');if(a)kel=a.getAttribute('data-kfo')});
+return{html:html,go:go,bos:bos,ochiq:function(){return yoz&&cur==='k-'+id}}})();
+
 /* Yo'llar, tugmalar va ishga tushirish */
 function rt1(h){var x=/^o-([a-z0-9-]+)\/(\d+)$/.exec(h);return x&&by[x[1]]&&+x[2]<by[x[1]].n?{id:x[1],i:+x[2]}:null}
 function draw(n){var h=(location.hash||'#xona').slice(1),t='xona',o,r=rt1(h);
  if(h.indexOf('j-')===0&&S[h.slice(2)]&&S[h.slice(2)][2].length){o=shelf(h.slice(2));t='katalog'}
  else if(h.indexOf('k-')===0&&by[h.slice(2)]){o=book(h.slice(2),n);t='katalog'}else if(r){o=RD.html(r.id,r.i);t='katalog'}
  else if(h==='katalog'){o=katalog();t='katalog'}else if(h==='meniki'){o=mine();t='meniki'}else if(h==='mushuk'){o=cat()}else if(h==='hisob'){o=HB.html();t='hisob'}else if(h==='liga'){o=LP.html();t='hisob'}else if(h==='qoidalar'){o=QD.html();t='hisob'}else if(h==='sorov'){o=KSR.html();t='katalog'}else if(h==='boshqaruv'){o=BP.html();t='hisob'}else if(/^xat(lar|-[0-9a-z-]{4,40})$/.test(h)){o=XT.html(h);t='hisob'}else{h='xona';o=home()}
- RD.close();RS.reset();m.innerHTML=o;cur=h;document.title=title(h,r);if(r)RD.open(r.id,r.i);if(h==='katalog')find();else lay(),bind(h==='mushuk'?mind():'idle');if(h.indexOf('k-')===0)more(h.slice(2));if(h==='hisob'){HB.go();OY.qara()}if(h==='liga')LP.go();if(h==='sorov')KSR.go();if(h==='xona')KSR.ol();if(h==='boshqaruv')BP.go();if(h==='qoidalar'){var y0=!!K.sov().yoq;K.sovrin().then(function(s){if(cur==='qoidalar'&&!!s.yoq!==y0)calm()})}if(/^xat/.test(h))XT.go();XT.yur();
+ RD.close();RS.reset();m.innerHTML=o;cur=h;document.title=title(h,r);if(r)RD.open(r.id,r.i);if(h==='katalog')find();else lay(),bind(h==='mushuk'?mind():'idle');if(h.indexOf('k-')===0){more(h.slice(2));KF.go(h.slice(2))}if(h==='hisob'){HB.go();OY.qara()}if(h==='liga')LP.go();if(h==='sorov')KSR.go();if(h==='xona')KSR.ol();if(h==='boshqaruv')BP.go();if(h==='qoidalar'){var y0=!!K.sov().yoq;K.sovrin().then(function(s){if(cur==='qoidalar'&&!!s.yoq!==y0)calm()})}if(/^xat/.test(h))XT.go();XT.yur();
  [].forEach.call(document.querySelectorAll('[data-n]'),function(a){if(a.getAttribute('data-n')===t)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')})}
 var NOM='Bookshelf';
 function title(h,r){var b=r?by[r.id]:h.indexOf('k-')===0?by[h.slice(2)]:null;return(b?short(b)+(r?', '+(r.i+1)+'-bob':''):h==='katalog'?'Katalog':h==='meniki'?'Mening tokcham':h==='mushuk'?'Mushuk maslahati':h==='hisob'?'Hisob':h==='liga'?'Kitobxonlar ligasi':h==='qoidalar'?'Qoidalar':h==='sorov'?'Kitob so\'rash':h==='boshqaruv'?'Haftalik sovrinlar':/^xat/.test(h)?'Xatlar':h.indexOf('j-')===0&&S[h.slice(2)]?S[h.slice(2)][0]:'')+(h==='xona'?NOM:' | '+NOM)}
@@ -2599,6 +2657,7 @@ m.addEventListener('click',function(e){if(e.target.closest('[data-cat]')){poke()
  else if(H('data-allch')){document.getElementById('btoc').innerHTML=toc(BK,1)}
  else if(cur==='boshqaruv'&&BP.bos(b));
  else if(KSR.bos(b));
+ else if(KF.bos(b));
  else if(H('data-sg'))SG.oyna(b.querySelector('.sg'));
  else if(H('data-tgu'))LP.ulash(b);
  else if(H('data-again'))draw();
@@ -2616,7 +2675,7 @@ m.addEventListener('click',function(e){if(e.target.closest('[data-cat]')){poke()
 var slot=document.getElementById('navtop');function place(){if(mq.matches)slot.appendChild(nav);else document.body.insertBefore(nav,document.getElementById('toast'));if(cur){lay();bind(rest)}}
 place();if(mq.addEventListener)mq.addEventListener('change',place);else mq.addListener(place);
 /* hisob ochilsa yoki boshqa qurilmadan progress kelsa, ochiq sahifa jimgina yangilanadi */
-function calm(){if(!cur||cur==='mushuk'||cur.indexOf('o-')===0||cur==='katalog'||cur==='sorov'||/^xat/.test(cur)||L0.s!=='choose'||RS.on())return;var y=window.pageYOffset;draw();window.scrollTo(0,y)}
+function calm(){if(!cur||cur==='mushuk'||cur.indexOf('o-')===0||cur==='katalog'||cur==='sorov'||KF.ochiq()||/^xat/.test(cur)||L0.s!=='choose'||RS.on())return;var y=window.pageYOffset;draw();window.scrollTo(0,y)}
 RS.bind();
 K.on(function(w,x){if(w==='kirdi'){OY.qara(1);return}if(w==='ball'){LG.ser(K.user()&&K.user().id,K.ball());RD.ball(x);if(x.yangi&&(cur==='hisob'||cur==='liga'))calm();return}if(w==='prog')RD.prog();if(w==='ses'){XT.qara(1);if(/^xat/.test(cur))draw()}if(w==='ses'){KSR.ses();LP.fresh();BP.fresh();RD.ses&&RD.ses();calm()}else{if(w==='tamir'||w==='bepul')RD.tamir();calm()}});K.tamir();K.bepulQ();
 window.__X={SG:SG,BP:BP,K:K,OY:OY,CQ:CQ,XT:XT,LG:LG,RD:RD,by:function(){return by},S:function(){return S},st:st,YH:function(){return YH}};

@@ -47,7 +47,8 @@ C=[
 B=[
  ['Bir kishi, bitta hisob','Hisobingizni boshqalarga bermang, parolni hech kimga aytmang.'],
  ['Ball faqat o\'qib yig\'iladi','Dastur bilan, birovning o\'rniga yoki bir nechta hisobda yig\'ilgan ball bekor qilinishi mumkin.'],
- ['Boshqalar nimani ko\'radi','Reytingda faqat ismingiz va ballingiz turadi. Rasmingiz, pochtangiz, raqamingiz va qaysi kitobni o\'qiyotganingiz ko\'rinmaydi. Ligani birinchi marta ochganingizda reytingga qo\'shilasiz.'],
+ ['Boshqalar nimani ko\'radi','Reytingda faqat ismingiz va ballingiz turadi. Rasmingiz, pochtangiz, raqamingiz va qaysi kitobni o\'qiyotganingiz ko\'rinmaydi. Ligani birinchi marta ochganingizda reytingga qo\'shilasiz. Kitobga fikr yozsangiz, uning yonida ismingiz va rasmingiz hammaga ko\'rinadi.'],
+ ['Kitobga fikr','Kitobdan bir-ikki sahifa o\'qigan kitobxon bitta fikr yozadi, uni istagan payt o\'zgartiradi yoki o\'chiradi. Haqorat, reklama va havola bo\'lmasin.'],
  ['Nima saqlanadi','Tokchangiz, kelgan joyingiz, saqlagan so\'zlaringiz va boblarni o\'qishga ketgan vaqt. Ular faqat hisobingiz va ball uchun kerak.'],
  ['Ismingiz','Haqorat, reklama yoki birovning nomi bo\'lmasin.'],
  ['Hisobsiz o\'qish','Hisobga kirmasangiz, o\'qiganlaringiz faqat shu qurilmada turadi. Brauzer tozalansa, o\'chib ketadi.'],
