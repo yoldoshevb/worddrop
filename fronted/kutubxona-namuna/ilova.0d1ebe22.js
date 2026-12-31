@@ -2501,6 +2501,7 @@ return{qara:qara,yur:yur,och:och,yop:yop,bor:function(){return !!e},html:html,go
 var KSR=(function(){
 var LS='kutubxona-sorov',KUT='kutubxona-sorov-kut',D=K.ls(LS,null),q='',H='',band=0,xt=0,olingan=0,yon=0,kop=0;
 var BEL='<svg viewBox="0 0 34 34" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="17" cy="17" r="14.500"/><path class="nk-q" d="M17 10.500V23.500M10.500 17H23.500"/><path class="nk-h" d="M10 17.500L15 22.500L24.500 12"/></svg>';
+var KRON='<svg viewBox="0 0 34 40" aria-hidden="true"><path d="M4 2H31C31 11 26 15 19 18C13 21 12 27 12 37H4Z"/><path class="nk-o" d="M8 6V33"/></svg>';
 function K0(){return K.ls(KUT,null)||{}}
 function kut(o){K.lsSet(KUT,o?Object.assign(o,{t:Date.now()}):null)}
 function nomi(w){return '«'+esc(w.t)+'»'}
@@ -2519,7 +2520,7 @@ function html(){return '<div class="lp nk"><div class="wrap nk-w"><div class="nk
  '<div class="nk-u"><h2>Kitobxonlar kutayotgan kitoblar</h2><p class="nk-i">Sizga ham kerak bo\'lsa, kitobni bosing.</p><div id="ksl">'+royxat()+'</div></div><div class="nk-p" id="kso">'+ost()+'</div></div></div>'}
 /* bosh sahifadagi javon: eng ko'p so'ralgan uchta kitob */
 function uy(){return '<section class="nk nk-uy"><div class="head"><h2><a href="#sorov" style="text-decoration:none">Qaysi kitobni qo\'shaylik?</a></h2></div><div id="ksu">'+uyi()+'</div><a class="btn two" href="#sorov">Kitob so\'rash</a></section>'}
-function uyi(){var l=D&&D.list||[];return (l.length?ustun(l.slice(0,3)):'<p>Kutubxonada yo\'q kitobni so\'rang. Eng ko\'p so\'ralganini birinchi ko\'rib chiqamiz.</p>')+'<div class="nk-t"></div>'}
+function uyi(){var l=D&&D.list||[];return (l.length?ustun(l.slice(0,3)):'<p>Kutubxonada yo\'q kitobni so\'rang. Eng ko\'p so\'ralganini birinchi ko\'rib chiqamiz.</p>')+'<div class="nk-t">'+KRON+KRON+'</div>'}
 function $(i){return document.getElementById(i)}
 function chiz(){if($('ksl')){$('ksl').innerHTML=royxat();$('kso').innerHTML=ost();bind('idle')}if($('ksu'))$('ksu').innerHTML=uyi()}
 function ol(){return K.rpc('wd_lit_wish_list').then(function(r){if(!r||!Array.isArray(r.list))throw 0;xt=0;D=r;K.lsSet(LS,{list:r.list.slice(0,40)});chiz()}).catch(function(){xt=1;if(!D)chiz()})}
