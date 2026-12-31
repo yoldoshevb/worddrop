@@ -68,7 +68,7 @@ function soxtaHisob(){var at=Date.now(),B={},H={},S={};K.ball=function(){return 
 K.oqi=function(i,j,s,e){var x=i+'/'+j,t=Date.now(),q=(t-at)/1e3,o=S[x]||0,u=Math.max(0,Math.min(s-o,q));at=t-Math.min(120,q-u)*1e3;S[x]=o+u;if(e&&!B[x])setTimeout(function(){var c=K.ch(i,j),b=c.b||1;if(S[x]<s*.94){H[x]='vaqt';X.RD.ball({ha:[]});return}B[x]=1;c.h=1;X.LG.ser('namuna',X.LG.jami()+b);X.RD.ball({ha:[{w:i,i:j,p:b}]})},900);return Promise.resolve()}}
 if(q.get('oyna')==='0'){X.OY.qara=function(){}}
 X.XT.qara(1);
-if(!/^#(hisob|liga|qoidalar|boshqaruv|xona|xat.*|[ok]-.+)$/.test(location.hash))location.hash=h==='admin'?'#boshqaruv':'#hisob';else window.dispatchEvent(new Event('hashchange'))})();
+if(!/^#(hisob|liga|qoidalar|boshqaruv|xona|katalog|sorov|xat.*|[ok]-.+)$/.test(location.hash))location.hash=h==='admin'?'#boshqaruv':'#hisob';else window.dispatchEvent(new Event('hashchange'))})();
 
 /* sekin=10: mushuk harakatini o'n barobar sekin ko'rish */
 (function(){var k=+(new URLSearchParams(location.search).get('sekin')||0);if(!k)return;var r=window.requestAnimationFrame.bind(window);window.requestAnimationFrame=function(f){return r(function(t){f(t/k)})}})();

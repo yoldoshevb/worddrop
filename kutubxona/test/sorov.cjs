@@ -1,0 +1,26 @@
+/* Kitob so'rash sahifasi: JSDOM=... node test/sorov.cjs <namuna papkasi>. Holatlarni test/profil.js beradi */
+const fs=require('fs'),path=require('path'),{JSDOM,VirtualConsole}=require(process.env.JSDOM||'jsdom'),dist=path.resolve(process.argv[2]);
+let bad=0;const ok=(n,c,x)=>{if(!c)bad++;if(!c||process.env.V)console.log(c?'ok  ':'XATO',n,c?'':x||'')},W=t=>new Promise(r=>setTimeout(r,t));
+function och(qs,hash){const er=[],vc=new VirtualConsole();vc.on('jsdomError',e=>{if(!/Not implemented/.test(e.message))er.push((e.detail&&e.detail.stack||e.stack||e.message).slice(0,500))});
+ const html=fs.readFileSync(path.join(dist,'profil.html'),'utf8').replace(/<script[^>]*src="([^"]+)"[^>]*><\/script>/g,(m,s)=>/\/\//.test(s)?'':'<script>'+fs.readFileSync(path.join(dist,s),'utf8').replace(/<\/script/g,'<\\/script')+'</script>');
+ const w=new JSDOM(html,{runScripts:'dangerously',pretendToBeVisual:true,url:'https://k.test/profil?'+qs+hash,virtualConsole:vc,beforeParse(w){w.matchMedia=()=>({matches:false,addEventListener(){},addListener(){}});w.scrollTo=()=>{};w.fetch=()=>Promise.reject(new TypeError('x'))}}).window,d=w.document,q=s=>d.querySelector(s);
+ return{w,d,er,q,T:s=>(q(s)||{textContent:'YOQ'}).textContent,L:()=>[...d.querySelectorAll('#ksl [data-ks]')].map(b=>[b.querySelector('b').textContent,+b.querySelector('.nk-s b').textContent,b.getAttribute('aria-pressed')]),
+  yoz:async t=>{const e=q('#ksq');e.value=t;e.dispatchEvent(new w.Event('input',{bubbles:true}));q('[data-ksf]').dispatchEvent(new w.Event('submit',{bubbles:true,cancelable:true}));await W(2200)},bos:async s=>{(typeof s==='string'?q(s):s).click();await W(900)},go:async h=>{w.location.hash=h;await W(500)}}}
+(async()=>{
+ const A=(async()=>{const s=och('h=kop','#sorov');await W(600);ok('ochildi',s.L().length===12,s.er[0]);if(!s.L().length)return;const n=s.L().map(x=>x[1]);ok('saralangan',n.every((x,i)=>!i||n[i-1]>=x),n);
+ await s.bos('[data-ksk]');ok('yana',s.L().length===14);
+ await s.bos('[data-ks="1"]');ok('ovoz',s.L()[0][1]===35&&s.L()[0][2]==='true',s.L()[0]);await s.bos('[data-ks="1"]');ok('ovoz qaytdi',s.L()[0][1]===34&&s.L()[0][2]==='false');
+ await s.yoz('salom iltimos agar mumkin bo\'lsa menga haligi bir bola bor edi tulki bilan dostlashadi shunaqa kitob bor edi shuni qoshib bering');ok('uzun gap',/Kichkina shahzoda.*28 kishi/.test(s.T('#ksr')),s.T('#ksr'));ok('maydon tozalandi',s.q('#ksq').value==='');
+ await s.yoz('kichkina shaxzoda');ok('takror',/avval ham/.test(s.T('#ksr')),s.T('#ksr'));ok('bitta yozuv',s.L().filter(x=>/shahzoda/.test(x[0])).length===1);
+ await s.yoz('uch mushketyor');ok('yangi kitob',/Uch mushketyor.*qo'shildi/.test(s.T('#ksr'))&&s.L().length===15,s.T('#ksr'));await s.bos('[data-ksb]');ok('bu emasdi',s.L().length===14,s.L().length);
+ await s.yoz('dostoevskiyni biror kitobi');ok('tanlash',s.d.querySelectorAll('[data-kst]').length===3,s.T('#ksr'));await s.bos('[data-kst="1"]');ok('tanlandi',/Telba/.test(s.T('#ksr')),s.T('#ksr'));
+ await s.yoz('1984');ok('bor (AIsiz)',!!s.q('#ksr .list'),s.T('#ksr'));await s.yoz('frankenshteyn emas frankin');ok('bor (AI)',!!s.q('#ksr .list'),s.T('#ksr'));
+ await s.yoz('quron');ok('diniy',/Diniy/.test(s.T('#ksr')));await s.yoz('asdfgh');ok('tanilmadi',/topa olmadik/.test(s.T('#ksr'))&&s.q('#ksq').value===''===false||/topa olmadik/.test(s.T('#ksr')),s.T('#ksr'));
+ ok('oddiy odamga boshqaruv yo\'q',!s.q('.nk-a'));ok('xatosiz',!s.er.length,s.er[0])})();
+ const B=(async()=>{const s=och('h=mehmon','#sorov');await W(600);ok('mehmonga ko\'rinadi',s.L().length===12);await s.yoz('garri poter');ok('kirishga',s.w.location.hash==='#hisob',s.w.location.hash);await s.go('#sorov');ok('matn saqlandi',s.q('#ksq').value==='garri poter');
+  ok('xatosiz m',!s.er.length,s.er[0])})();
+ const C=(async()=>{const s=och('h=admin','#sorov');await W(600);ok('boshqaruv',!!s.q('.nk-a'));const n=s.d.querySelectorAll('.nk-a>div').length;ok('diniy tugmasiz',n===16&&!s.q('.nk-a>div button[data-ksa="91"]'),n);await s.bos('[data-ksa="1"]');ok('olindi',!s.L().some(x=>/Jinoyat/.test(x[0])));await s.bos('[data-ksa="1"]');ok('qaytdi',s.L().some(x=>/Jinoyat/.test(x[0])));ok('xatosiz a',!s.er.length,s.er[0])})();
+ const D=(async()=>{const s=och('h=kop&royxat=bosh','#sorov');await W(600);ok('bo\'sh',/Birinchi kitobni/.test(s.T('#kso')),s.T('#kso'));const e=och('h=kop&royxat=xato','#sorov');await W(600);ok('ochilmadi',/ochilmadi/.test(e.T('#ksl')));
+  const x=och('h=kop&xato=1','#sorov');await W(600);await x.yoz('garri');ok('ai xato',/qidira olmadik/.test(x.T('#ksr')));ok('matn turadi',x.q('#ksq').value==='garri');await x.bos('[data-ks="1"]');ok('ovoz xato qaytdi',x.L()[0][1]===34)})();
+ const E=(async()=>{const s=och('h=kop','#xona');await W(700);ok('bosh sahifa',s.d.querySelectorAll('#ksu [data-ks]').length===3,s.er[0]);await s.go('#katalog');ok('katalogda',!!s.q('#m a[href="#sorov"]'));s.q('#q').value='Martin iden';s.q('#q').dispatchEvent(new s.w.Event('input',{bubbles:true}));await W(500);ok('topilmaganda',/Shu kitobni/.test(s.T('#m')));await s.go('#sorov');ok('yozuv o\'tdi',s.q('#ksq').value==='Martin iden',s.q('#ksq').value);ok('xatosiz x',!s.er.length,s.er[0])})();
+ await Promise.all([A,B,C,D,E]);console.log(bad?bad+' xato':'hammasi joyida');process.exit(bad?1:0)})();
