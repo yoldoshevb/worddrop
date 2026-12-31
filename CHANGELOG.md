@@ -4,13 +4,21 @@
 
 December entries group changes by date. The earlier version numbers below are preserved from the original release log.
 
+## 2026-12-31 · Bookshelf league, fair points, letters and free Pro
+
+- The reading league is a library house with six rooms, each showing its point range. Points now count only for chapters that were really read, checked by the server clock, and a rules page explains how.
+- Signing out asks twice: first what will no longer show on the device, then what stays saved and how to come back. Unsent reading progress is sent before leaving.
+- Weekly prizes have an owner-only panel. Prizes are switched off and no gift can be sent yet.
+- Readers can get a personal letter from Bexruz inside Bookshelf, answer it there, link Telegram or see the Pro plans. Only the admin account can write to others.
+- Pro is shown as free for registered readers through 14 January. The texts disappear when the period ends.
+
 ## 2026-12-30 · Bookshelf, the standalone library
 
-- Room ranges in the league house (preview, not live). Each book spine under a room now carries a library label with the points it lasts for: 0–39, 40–199, 200–799, 800–2 499, 2 500–6 999, and 7 000+.
-- Weekly gifts (preview, not live). The league page shows three original animated Telegram gifts in a display case with three gilded arches, worth 50, 25 and 15 Stars, for the week's top three readers who passed a minimum of reading points. The owner has a panel to choose the gifts and the minimum, see the bot's Stars balance and confirm each gift by hand. The server checks who the owner is, sends each gift once, and never repeats a send whose answer was lost.
-- Reading points are now earned only by reading (preview, not live). The page measures how long each part of a chapter is actually on screen and compares it with the chapter's estimated reading time; skipped parts, a hidden tab or an idle page add nothing. The server makes the decision with its own clock, once per chapter and with a daily cap, so a direct request without reading earns nothing. The end of each chapter says calmly whether it counted and offers the way back to the part that was skipped.
+- Room ranges in the league house. Each book spine under a room now carries a library label with the points it lasts for: 0–39, 40–199, 200–799, 800–2 499, 2 500–6 999, and 7 000+.
+- Weekly gifts. The league page shows three original animated Telegram gifts in a display case with three gilded arches, worth 50, 25 and 15 Stars, for the week's top three readers who passed a minimum of reading points. The owner has a panel to choose the gifts and the minimum, see the bot's Stars balance and confirm each gift by hand. The server checks who the owner is, sends each gift once, and never repeats a send whose answer was lost.
+- Reading points are now earned only by reading. The page measures how long each part of a chapter is actually on screen and compares it with the chapter's estimated reading time; skipped parts, a hidden tab or an idle page add nothing. The server makes the decision with its own clock, once per chapter and with a daily cap, so a direct request without reading earns nothing. The end of each chapter says calmly whether it counted and offers the way back to the part that was skipped.
 - A new rules page explains in plain Uzbek how points are earned and how to use the library: one account per person, what others can see, what is stored.
-- The readers' league is redrawn on a preview as a house built of books: its roof is an open book, its floors are lying books and its stairs are stacks of them. Six rooms follow a reader's path, from the first page to a library of one's own, and each point adds a step to the next room. On a phone the page opens on your own room with the ranking right below it; a tap unfolds the whole house. The ranking is a plain guest book with readable names.
+- The readers' league is redrawn as a house built of books: its roof is an open book, its floors are lying books and its stairs are stacks of them. Six rooms follow a reader's path, from the first page to a library of one's own, and each point adds a step to the next room. On a phone the page opens on your own room with the ranking right below it; a tap unfolds the whole house. The ranking is a plain guest book with readable names.
 - The account page gets a second look: an open travel trunk with a map, a compass portrait, cockpit gauges, a typewriter and a model biplane. After sign-up a small card asks for the reader's name and then which look to use; the answer stays private to the account.
 - The library is being built as its own app on the same accounts, progress and Pro as WordDrop. It is named Bookshelf and lives at bookshelf.worddrop.uz.
 - Each of the 45 books has its own door, its own place behind it and its own objects that open as you learn words. The scenes hold places and things, not people, and all books share one structure.

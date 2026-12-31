@@ -1380,3 +1380,18 @@ Bexruz so'radi: har hafta eng kam balldan o'tgan birinchi uch kitobxonga 50, 25 
 - WordDrop ichidagi eski kutubxonada tugatilgan bob endi ligaga qo'shilmaydi: u yerda o'qish vaqti o'lchanmaydi.
 - To'liq yopib bo'lmaydigan joy: odamdek sekin yuboradigan dastur yoki bir odamning bir nechta hisobi. Yutuq berishdan oldin g'oliblarning `wd_lit_reads` (n, first_at, last_at) yozuvini ko'ring.
 - Ko'rik: `profil?h=kop#qoidalar`, `profil?h=kop#o-poe-the-tell-tale-heart/0`. Bu nusxada server o'rnida sahifaning o'zi hisoblaydi (`test/profil.js`).
+
+## 2026-12-31 — Bookshelf'da Bexruzdan shaxsiy xat va 14-yanvargacha bepul Pro matnlari (`pro-bepul` tarmog'i, HALI CHIQMAGAN) (egasi: «ilovaning o'zidan shaxsiy xabar yuborishim zarur»)
+- Baza qismi `main` tomondagi `pro-bepul-asosiy` tarmog'ida: `wd_pro_free` va `wd_xat` migratsiyalari. Ular bajarilmaguncha bu yerda hech narsa ko'rinmaydi, shuning uchun saytni oldin chiqarish xavfsiz.
+- `src/js/52-xat.js` (`XT`), `src/css/xzxat.css`: o'qilmagan xat bosh sahifalarda oyna bo'lib o'zi ochiladi, kitob o'qilayotganda chiqmaydi. Shu oynada javob yoziladi, Telegram ulanadi, Pro tariflari ko'riladi. Hamma natija va xato oynaning ichida yoziladi: `toast` dialog ostida qoladi.
+- Admin sahifasi `#xatlar` va `#xat-<uid>`: faqat admin hisobiga ochiladi, tekshiruv bazada (`wd_is_admin`). Tayyor matn tahrirlanadi, o'zidan o'zi hech kimga xat ketmaydi. Botdagi tugma `/?xat=<uid>` bilan shu yerga olib keladi.
+- Bepul muddat matni `XT.muddat()` dan olinadi, sanani kodga yozmang. Muddat tugagach matnlar o'zi yo'qoladi.
+- Namuna: `node build.mjs --out ../fronted/kutubxona-namuna --namuna`, manzilda `profil?h=yangi&maktub=1` yoki `profil?h=admin#xatlar`. Odamlar o'ylab topilgan.
+- Sinov: `test/xat.cjs` va `test/sinov.cjs` (45 mavzu) toza, brauzerda 360, 500 va 1280 px, qiz va yigit ko'rinishi, tun. Haqiqiy telefon, haqiqiy hisob va Telegram'da sinalmagan.
+- `profil-ogil` va `tamir-yopilish` tarmoqlari ham shu fayllarga tegadi: qaysi biri keyin chiqsa, o'sha `35-hisob.js` va `90-ilova.js` ni qo'lda birlashtirsin.
+
+## 2026-12-31 — Bookshelf: liga, ballar, sovrinlar, bepul Pro va xatlar birga chiqdi, hisobdan chiqish ikki savolli (egasi, 06:09 UTC: «hozir hamma chiqarilmagan qismni chiqaring»)
+- `profil-ogil` va `pro-bepul` tarmoqlari birlashtirildi. Yuqoridagi uch yozuvdagi "jonli emas" va "qo'llanmagan" so'zlari Bookshelf va uning bazasi uchun endi amal qilmaydi. Sovrinlar O'CHIQ (`wd_lit_prize_cfg.yoq = false`), eski ballar faqat "Umumiy"da (`eski = true`).
+- Botning sovg'a qismi (`lit-sovga` funksiyasi, `tg-bot` dagi to'lov javobi) JOYLANMAGAN, faqat soxta Telegram bilan sinalgan. Unga alohida ruxsat kerak.
+- Hisobdan chiqish: `src/js/38c-chiqish.js`. Birinchi savol nima ko'rinmay qolishini, ikkinchisi nima saqlanib turishini va qanday qaytib kirishni aytadi. Har qanday rad javob odamni hisobda qoldiradi. Chiqishdan oldin `K.saqla()` yuborilmagan o'qish va ballarni jo'natadi, internet bo'lmasa ogohlantiradi.
+- Brauzer xotirasidagi bepul Pro kaliti `kutubxona-bepul` kodda `LSF` deb nomlanadi: `LSB` ballar navbatiniki.

@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600;700&family=Grandstander:wght@700;800&family=Literata:opsz,wght@7..72,400;7..72,500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="ilova.09ba97c6.css">
+<link rel="stylesheet" href="ilova.c75b9a6a.css">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -41,19 +41,31 @@
 </nav>
 <div class="toast" id="toast" role="status" hidden></div>
 <noscript><p class="wrap">Sahifa ishlashi uchun JavaScript yoqilgan bo'lishi kerak.</p></noscript>
-<script src="ilova.5b41b8bb.js"></script>
+<script src="ilova.3f573b45.js"></script>
 <script>/* eni=360: tor telefon eni. Oyna torayolmaganda sahifa va @media qoidalari shu enga moslanadi */
 var ENI=+(new URLSearchParams(location.search).get('eni')||0);if(ENI){document.documentElement.style.cssText='max-width:'+ENI+'px;overflow-x:hidden;--u:'+(ENI-32)/328+'px';(function q(rs){[].forEach.call(rs,function(r){if(r.media&&/width/.test(r.media.mediaText)){var t=r.media.mediaText,a=/min-width:\s*([\d.]+)/.exec(t),b=/max-width:\s*([\d.]+)/.exec(t);r.media.mediaText=(!a||ENI>=+a[1])&&(!b||ENI<=+b[1])?'all':'not all'}if(r.cssRules)q(r.cssRules)})})([].concat.apply([],[].map.call(document.styleSheets,function(x){try{return[].slice.call(x.cssRules)}catch(e){return[]}})))}
 {
-/* Faqat sinov nusxasida: profil?h=yangi|uzun|kop|pro|mehmon[&tun=1][&j=o|q][&ball=N: liga balli][&oyna=0: tanishuv oynasi chiqmaydi][&xato=1: saqlanmaydi]. Haqiqiy hisob ochilmaydi, bazaga hech narsa ketmaydi: namuna odam shu sahifada, xotirada turadi. */
-(function(){var q=new URLSearchParams(location.search),J=({o:'o',q:'q'})[q.get('j')]||'',IS='',h=q.get('h')||'kop',X=window.__X,K=X.K;if(q.get('tun'))document.documentElement.setAttribute('data-theme','dark');
+/* Faqat sinov nusxasida: profil?h=yangi|uzun|kop|pro|mehmon|admin[&maktub=1: Bexruzdan yangi xat keldi, 2: suhbat bo'lgan][&bepul=0: aksiyasiz][&ulangan=1][&tun=1][&tor=1: 360 px kenglik][&j=o|q][&ball=N: liga balli][&kirish=tg|parol: hisob qaysi yo'l bilan ochilgani, chiqish oynasi uchun][&oyna=0: tanishuv oynasi chiqmaydi][&xato=1: saqlanmaydi]. Haqiqiy hisob ochilmaydi, bazaga hech narsa ketmaydi: namuna odam shu sahifada, xotirada turadi. */
+(function(){var q=new URLSearchParams(location.search),J=({o:'o',q:'q'})[q.get('j')]||'',IS='',h=q.get('h')||'kop',X=window.__X,K=X.K;if(q.get('tun'))document.documentElement.setAttribute('data-theme','dark');if(q.get('tor'))document.documentElement.style.zoom=innerWidth/360;/* tor telefon: 360 px */
 var ID=['webster-daddy-long-legs','pride-and-prejudice','poe-the-tell-tale-heart','burnett-secret-garden','metamorphosis','kafka-the-trial','austen-persuasion','orwell-1984','hesse-demian','camus-the-plague','montgomery-the-blue-castle','gogol-the-nose','mary-shelley-frankenstein','goethe-sorrows-of-young-werther'],
 N=h==='yangi'?0:h==='uzun'?3:h==='mehmon'?2:14,D={},t=Date.now(),by=X.by();
 ID.slice(0,N).forEach(function(i,j){var n=by[i].n,d=[],c=j===2?n:Math.max(j?0:1,Math.round(n*((j*37%60)/100)));for(var k=0;k<c;k++)d.push(k);D[i]={cur:Math.min(n-1,c),pos:.3,done:d,quiz:{},t:t-j*2.6*864e5,k:{0:{w:[0,1,2],x:j?[]:[['wistful','sog\'inchli, armonli']]}}}});
 if(q.get('yopiq'))K.yopiq=function(){return{on:true,until:q.get('yopiq')==='2'?null:new Date(Date.now()+14*864e5).toISOString()}};
+/* bepul Pro va Bexruz bilan yozishuv: javoblar shu sahifada to'qiladi, hech qayerga ketmaydi */
+if(q.get('bepul')!=='0')K.bepul=function(){return '2027-01-14T23:59:59+05:00'};else K.bepul=function(){return null};
+var XN=new Date(Date.now()-36e5).toISOString(),ML='Assalomu alaykum, '+(J==='o'?'Sardor':'Dilnoza')+'! Men Bexruz, WordDrop va Bookshelf\'ni yasayapman. Ro\'yxatdan o\'tganingiz uchun rahmat. 14-yanvar oxirigacha Pro siz uchun bepul.\n\nTelegram username\'ingizni shu yerga yozib yubora olasizmi? Savol va takliflaringizga shaxsan o\'zim javob beraman.\n\nKeyin ham Pro bilan davom etmoqchi bo\'lsangiz, uni shu xat ostidan to\'g\'ridan-to\'g\'ri hisobingizga olishingiz mumkin.',
+XM={unread:+(q.get('maktub')==='1'),linked:!!q.get('ulangan'),admin:h==='admin','new':h==='admin'?1:0,list:q.get('maktub')?[{me:false,body:ML,at:XN}].concat(q.get('maktub')==='2'?[{me:true,body:'@misol_kitobxon',at:new Date(Date.now()-24e5).toISOString()},{me:false,body:'Rahmat! Hozir yozaman.',at:new Date(Date.now()-12e5).toISOString()}]:[]):[]};
+function XI(n){return '0000000'+n+'-0000-4000-8000-000000000000'}
+var XP=[['Madina Karimova',1,2],['Jahongir Mirzo',1,5],['sh****@misol.uz',0,26],['Kamola',1,50],['Behruz Aliyev',0,75]].map(function(p,i){var a=new Date(Date.now()-p[2]*36e5).toISOString();return{id:XI(i+1),name:p[0],google:!!p[1],joined:a,linked:i===3,tg:i===3?'kamola_misol':null,list:i===0?[{me:true,body:ML.replace(/^[^!]*!/,'Assalomu alaykum, Madina!'),at:a,seen:true},{me:false,body:'Assalomu alaykum! Username\'im @madina_misol',at:XN,seen:false}]:i===3?[{me:true,body:'Kamola, botni ulaganingiz uchun rahmat!',at:a,seen:false}]:[]}});
+K.rpc=function(n,b){return new Promise(function(f,g){setTimeout(function(){b=b||{};var p=XP.filter(function(x){return x.id===b.p_user})[0];
+ if(n==='wd_xat_mine')f(XM);else if(n==='wd_xat_read')f(null);else if(n==='wd_xat_reply'){if(q.get('xato'))return g(new Error('x'));XM={unread:0,linked:XM.linked,admin:false,'new':0,list:XM.list.concat([{me:true,body:b.p_body,at:new Date().toISOString()}])};f(XM)}
+ else if(h!=='admin')g(Object.assign(new Error('forbidden'),{status:403}));
+ else if(n==='wd_xat_people')f(XP.map(function(x){var l=x.list[x.list.length-1];return{id:x.id,name:x.name,google:x.google,joined:x.joined,linked:x.linked,'new':x.list.filter(function(y){return !y.me&&!y.seen}).length,last:l?l.body:null,last_me:l?l.me:null,last_at:l?l.at:null}}));
+ else if(p){if(n==='wd_xat_write')p.list=p.list.concat([{me:true,body:b.p_body,at:new Date().toISOString(),seen:false}]);var r=JSON.parse(JSON.stringify(p));p.list.forEach(function(y){if(!y.me)y.seen=true});f(r)}else g(new Error('user'))},350)})};
+K.fn=function(n,b){return new Promise(function(f,g){setTimeout(function(){if(b.action==='pro_status')f({plans:[{id:'m1',label:'1 oy',stars:149,days:30,sub:true},{id:'m3',label:'3 oy',stars:399,days:90},{id:'y1',label:'1 yil',stars:1290,days:365}]});else g(new Error('namuna'))},400)})};
 K.all=function(){return D};K.peek=function(i){return D[i]};K.keep=K.shelf=function(){};
 if(h==='admin')J=J||'o';
-if(h!=='mehmon'){K.user=function(){return{id:'namuna',created_at:h==='yangi'?new Date().toISOString():'2026-06-14T08:00:00Z',user_metadata:{jins:J}}};K.jins=function(){return J};K.men=function(){return Promise.resolve()};K.tanish=function(n,j){return new Promise(function(f,g){setTimeout(function(){if(q.get('xato')){g(new Error('x'));return}IS=n;J=j;f()},900)})};K.name=function(){return IS||(h==='uzun'?'Muhammadabdulloh Abdurahmonov':h==='yangi'?'':J==='o'?'Sardor':'Dilnoza')};K.isPro=function(){return h==='pro'};K.face=function(){return q.get('rasm')?'data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 78"><path d="M0 0H64V78H0Z" fill="#9FD3BF"/><path d="M0 78C8 48 24 60 32 40C42 60 56 48 64 78Z" fill="#4FAE5B"/><path d="M40 18a9 9 0 1 0 .1 0Z" fill="#FFD66B"/></svg>'):''};K.out=function(){location.search='?h=mehmon'}}
+if(h!=='mehmon'){K.user=function(){return{id:'namuna',created_at:h==='yangi'?new Date().toISOString():'2026-06-14T08:00:00Z',user_metadata:{jins:J},email:q.get('kirish')==='tg'?'tg1@tg.misol':'misol@pochta.uz',app_metadata:{provider:q.get('kirish')==='parol'?'email':'google'}}};K.jins=function(){return J};K.men=function(){return Promise.resolve()};K.tanish=function(n,j){return new Promise(function(f,g){setTimeout(function(){if(q.get('xato')){g(new Error('x'));return}IS=n;J=j;f()},900)})};K.name=function(){return IS||(h==='uzun'?'Muhammadabdulloh Abdurahmonov':h==='yangi'?'':J==='o'?'Sardor':'Dilnoza')};K.isPro=function(){return h==='pro'||!!K.bepul()};K.tolagan=function(){return h==='pro'};K.face=function(){return q.get('rasm')?'data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 78"><path d="M0 0H64V78H0Z" fill="#9FD3BF"/><path d="M0 78C8 48 24 60 32 40C42 60 56 48 64 78Z" fill="#4FAE5B"/><path d="M40 18a9 9 0 1 0 .1 0Z" fill="#FFD66B"/></svg>'):''};K.saqla=function(){return new Promise(function(f){setTimeout(function(){f(!q.get('xato'))},700)})};K.out=function(){location.search='?h=mehmon'}}
 /* namuna rasm va reyting: hammasi o'ylab topilgan */
 var RA='',BL=q.get('ball');if(BL===null&&h!=='mehmon')BL=h==='yangi'?0:h==='uzun'?64:1021;if(BL!==null)X.LG.ser('namuna',+BL);if(h!=='mehmon'){soxtaHisob();var f0=K.face;K.own=function(){return RA};K.face=function(){return RA||f0()};K.rasm=function(a){return new Promise(function(f){setTimeout(function(){RA=a;f()},300)})};
 K.liga=function(){return new Promise(function(f){setTimeout(function(){var I=['Sardor','Dilnoza','Zilola Karimova','Otabek','Madina','Jahongir Mirzo','Nilufar','Shohruh','Kamola','Muhammadabdulloh Abdurahmonov','Behruz','Sevara'],W=[612,388,352,240,196,151,120,96,60,44,24,12],T=[7420,X.LG.jami(),2930,1810,900,1240,610,330,205,120,64,40];
@@ -84,7 +96,8 @@ K.sovFn=function(b){var a=b.action,g=W.filter(function(x){return x.id===b.id})[0
 function soxtaHisob(){var at=Date.now(),B={},H={},S={};K.ball=function(){return X.LG.jami()};K.yubor=function(){return Promise.resolve()};K.hol=function(i,j){var x=i+'/'+j,c=K.ch(i,j);return B[x]?'ha':c.o?H[x]||'yub':''};
 K.oqi=function(i,j,s,e){var x=i+'/'+j,t=Date.now(),q=(t-at)/1e3,o=S[x]||0,u=Math.max(0,Math.min(s-o,q));at=t-Math.min(120,q-u)*1e3;S[x]=o+u;if(e&&!B[x])setTimeout(function(){var c=K.ch(i,j),b=c.b||1;if(S[x]<s*.94){H[x]='vaqt';X.RD.ball({ha:[]});return}B[x]=1;c.h=1;X.LG.ser('namuna',X.LG.jami()+b);X.RD.ball({ha:[{w:i,i:j,p:b}]})},900);return Promise.resolve()}}
 if(q.get('oyna')==='0'){X.OY.qara=function(){}}
-if(!/^#(hisob|liga|qoidalar|boshqaruv|xona|[ok]-.+)$/.test(location.hash))location.hash=h==='admin'?'#boshqaruv':'#hisob';else window.dispatchEvent(new Event('hashchange'))})();
+X.XT.qara(1);
+if(!/^#(hisob|liga|qoidalar|boshqaruv|xona|xat.*|[ok]-.+)$/.test(location.hash))location.hash=h==='admin'?'#boshqaruv':'#hisob';else window.dispatchEvent(new Event('hashchange'))})();
 
 /* sekin=10: mushuk harakatini o'n barobar sekin ko'rish */
 (function(){var k=+(new URLSearchParams(location.search).get('sekin')||0);if(!k)return;var r=window.requestAnimationFrame.bind(window);window.requestAnimationFrame=function(f){return r(function(t){f(t/k)})}})();

@@ -7,7 +7,7 @@ function toza(s){return String(s||'').replace(/[\u0000-\u001f\u007f<>]/g,'').rep
 function shu(){try{return sessionStorage.getItem(SK)===K.user().id}catch(x){return false}}
 /* yangi: hozirgina kirdi. Avval hisobning o'zidan so'raladi, internet bo'lmasa oyna chiqmaydi */
 function qara(yangi){var u=K.user();if(!u||e||so||K.jins()||!yangi&&shu())return;so=1;K.men().then(function(){so=0;if(!K.user()||K.user().id!==u.id||e)return;if(K.jins()){if(cur==='hisob')calm();return}if(yangi||cur==='hisob')och()},function(){so=0})}
-function och(oz){if(e||!K.user())return;ism=toza(K.name());q=1;band=0;xato='';qayt=document.activeElement;
+function och(oz){if(e||!K.user()||XT.bor()||CQ.bor())return;ism=toza(K.name());q=1;band=0;xato='';qayt=document.activeElement;
  e=document.createElement('dialog');e.className='oy';e.setAttribute('aria-labelledby','oyh');e.innerHTML='<div class="oy-m"><button class="kb" type="button" data-cat aria-label="Mushukka tegish">'+kat()+'</button></div><div class="oy-k"></div>';
  document.body.appendChild(e);e.addEventListener('cancel',function(x){x.preventDefault();keyin()});e.addEventListener('click',bos);e.addEventListener('submit',function(x){x.preventDefault();x.stopPropagation();davom()});
  chiz(oz);if(e.showModal)try{e.showModal()}catch(x){e.setAttribute('open','')}else e.setAttribute('open','');document.documentElement.classList.add('oy-on');bind('idle');TV.p('varaq');fok()}
@@ -23,5 +23,5 @@ function bos(x){var b=x.target.closest('button');if(x.target.closest('[data-cat]
 function saqla(j,b){band=1;xato='';e.querySelector('.oy-t').classList.add('bz');b.classList.add('ol');b.setAttribute('aria-current','true');TV.p('muhr');var o=e;
  K.tanish(ism,j).then(function(){if(e===o)yop();LP.fresh();HB.yangi();if(cur==='hisob'){draw();window.scrollTo(0,0)}toast(ism+', profilingiz tayyor.')},function(y){band=0;if(e!==o)return;xato=y&&y.status===401?'Hisobingizga qaytadan kiring.':'Saqlanmadi. Internetni tekshirib, yana bosing.';chiz();fok()})}
 function keyin(){if(band)return;try{sessionStorage.setItem(SK,K.user().id)}catch(x){}yop()}
-function yop(){if(!e)return;var o=e;e=null;band=0;hush();try{o.close&&o.open&&o.close()}catch(x){}o.remove();document.documentElement.classList.remove('oy-on');bind('idle');if(qayt&&qayt.isConnected)qayt.focus({preventScroll:true});qayt=null}
+function yop(){if(!e)return;var o=e;e=null;band=0;hush();try{o.close&&o.open&&o.close()}catch(x){}o.remove();document.documentElement.classList.remove('oy-on');bind('idle');if(qayt&&qayt.isConnected)qayt.focus({preventScroll:true});qayt=null;XT.yur()}
 return{qara:qara,och:och,yop:yop,bor:function(){return !!e}}})();
