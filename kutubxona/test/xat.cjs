@@ -28,16 +28,19 @@ const Y=Date.parse('2027-01-02T10:00:00+05:00');
  ok('g\'aladon qoldi',s.q('[data-xt]'));s.ck('[data-xt]');ok('qayta ochildi, o\'qilgan',D()&&oq===1);B('.xt-o [data-xq]');s.w.close();
  /* to'lagan odam */
  s=start(dist,'#hisob',{pro:1,rpc:{...R,wd_xat_mine:()=>({...M,list:[],unread:0}),wd_pro_status:()=>({pro:true,free:false})},pre:kir(vaqt(Y),ses)});await s.wait(120);ok('to\'lagan Pro o\'z nomi bilan',/Pro yoniq/.test(s.q('.hb-sn').textContent)&&!s.q('[data-xt]')&&!D());s.w.close();
- /* o'qiyotganda xalaqit bermaydi, chiqqach ochiladi; yopilish vaqtida ulash va to'lov yo'q */
- M={...M,unread:1,list:M.list.slice(0,1)};s=start(dist,'#o-pride-and-prejudice/0',{pro:1,rpc:{...R,wd_tamir:()=>({on:true,until:'2027-01-14T00:00:00+05:00'})},pre:kir(vaqt(Y),ses)});TH(s);await s.wait(120);ok('o\'qiyotganda ochilmaydi',!D());await s.go('#hisob');await s.wait(30);
- ok('kitobdan chiqqach ochildi, yopilishda tugmasiz',D()&&!s.q('.xt-o [data-xb]')&&!s.q('.xt-o [data-xo]')&&/keyin ochiladi/.test(D().textContent)&&s.q('.xt-o textarea'),s.er[0]);s.w.close();
+ /* o'qiyotganda xalaqit bermaydi, chiqqach ochiladi; yopilish vaqtida ulash bor, to'lov yo'q */
+ M={...M,unread:1,list:M.list.slice(0,1)};s=start(dist,'#o-pride-and-prejudice/0',{pro:1,rpc:{...R,wd_tamir:()=>({on:true,until:'2027-01-14T12:00:00+05:00'})},pre:kir(vaqt(Y),ses)});TH(s);await s.wait(120);ok('o\'qiyotganda ochilmaydi',!D());await s.go('#hisob');await s.wait(30);
+ ok('kitobdan chiqqach ochildi, yopilishda faqat ulash tugmasi',D()&&s.q('.xt-o [data-xb]')&&!s.q('.xt-o [data-xo]')&&/14-yanvardan keyin ochiladi/.test(D().textContent)&&s.q('.xt-o textarea'),s.er[0]);s.w.close();
+ s=start(dist,'#hisob',{pro:1,rpc:{...R,wd_xat_mine:()=>({...M,linked:true}),wd_tamir:()=>({on:true,until:null})},pre:kir(vaqt(Y),ses)});await s.wait(120);ok('yopilishda, ulangan: tugma yo\'q, muddatsiz gap to\'g\'ri',D()&&!s.q('.xt-o .xt-i')&&/ta'mirdan keyin ochiladi/.test(D().textContent),s.er[0]);s.w.close();
  /* admin */
  const T={id:ID,name:'Lola Misolova',google:true,joined:'2027-01-02T04:00:00Z',linked:false,tg:null,list:[]};let wr=0;
  const A={...bep,wd_xat_mine:()=>({unread:0,linked:true,admin:true,'new':1,list:[]}),wd_xat_people:()=>[{id:ID,name:'Lola <i>M',google:true,joined:T.joined,linked:false,'new':1,last:'@lola_misol',last_me:false,last_at:T.joined},{id:U,name:'sh***@misol.uz',google:false,joined:T.joined,linked:false,'new':0,last:null}],wd_xat_thread:b=>b.p_user===ID?T:{xato:'user'},wd_xat_write:b=>{wr++;return{...T,list:[{me:true,body:b.p_body,at:T.joined,seen:false},{me:false,body:'mana @lola_misol',at:T.joined,seen:true}]}}};
  s=start(dist,'#hisob',{pro:1,rpc:A,pre:kir(vaqt(Y),ses)});await s.wait(120);ok('admin: g\'aladon',s.q('.hb-ga[href="#xatlar"]')&&/1 ta yangi javob/.test(s.q('.hb-gl').textContent));await s.go('#xatlar');await s.wait(30);
  ok('admin: ro\'yxat',s.qa('.xt-r li').length===2&&s.q('.xt-r b').textContent==='Lola <i>M'&&/1 kishi javob/.test(s.q('#xt-u').textContent),s.er[0]);
  await s.go('#xat-'+ID);await s.wait(30);const t=s.q('.xt-f textarea');ok('admin: tayyor matn, o\'zi ketmaydi',/Assalomu alaykum, Lola!/.test(t.value)&&G.test(t.value)&&/username/.test(t.value)&&!wr);
+ ok('admin: ochiq paytda eslatmalar va to\'lov aytiladi',/eslatmalari botdan/.test(t.value));
  yoz('.xt-f textarea','Boshqa matn');Fm('.xt-f');Fm('.xt-f');await s.wait(30);ok('admin: bir marta ketdi',wr===1&&s.qa('.xt-p').length===2&&s.q('.xt-f textarea').value==='',wr);ok('admin: username havola',s.q('.xt-p a[href="https://t.me/lola_misol"]'));s.w.close();
+ s=start(dist,'#xat-'+ID,{pro:1,rpc:{...A,wd_xat_thread:()=>({...T,list:[]}),wd_tamir:()=>({on:true,until:'2027-01-14T12:00:00+05:00'})},pre:kir(vaqt(Y),ses)});await s.wait(150);{const t=s.q('.xt-f textarea').value;ok('admin: yopiq paytda matn rost',/14-yanvardan keyin shu xat ostida ochiladi/.test(t)&&!/eslatmalari/.test(t)&&/hozir ham shu yerda ulab/.test(t),t)}s.w.close();
  /* oddiy odam admin sahifasida, bot havolasi, kirmagan */
  s=start(dist,'#xatlar',{pro:1,rpc:{...bep,wd_xat_people:()=>({xato:'forbidden',kod:403})},pre:kir(ses)});await s.wait(120);ok('oddiy odamga yopiq',/bu hisob uchun yopiq/.test(s.q('#xt-u').textContent));s.w.close();
  s=start(dist,'?xat='+ID,{pro:1,rpc:A,pre:kir(vaqt(Y),ses)});await s.wait(120);ok('botdagi havola suhbatni ochadi',s.w.location.hash==='#xat-'+ID&&!s.w.location.search&&/Lola/.test(s.q('h1').textContent),s.w.location.href);s.w.close();
