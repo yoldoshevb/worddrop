@@ -8,11 +8,15 @@ const o = (p) => fs.readFileSync(new URL('../../' + p, import.meta.url), 'utf8')
 
 // 1) nusxalar va ulanish
 for (const f of ['tamir.v1.js', 'tamir/index.html']) assert.equal(o('fronted/' + f), o('satscholar/public/' + f), f + ' ikki joyda bir xil emas');
-for (const f of ['index', 'app', 'onboarding', 'about', 'faq', 'community', 'typing']) {
+for (const f of ['index', 'app', 'onboarding', 'community', 'typing']) {
   const src = [...o(`fronted/${f}.html`).matchAll(/<script(?:\s[^>]*src="([^"]+)")?/g)].map((m) => m[1]);
+  if (f === 'app') src.shift(); // parol tiklash belgisini eslab qoladigan qisqa skript eng birinchi turadi
   assert.deepEqual(src.slice(0, 2), ['/domain.v1.js', '/tamir.v1.js'], f + '.html: darvoza ikkinchi skript bo‘lishi kerak');
 }
-for (const f of ['privacy', 'terms', 'verify']) assert(!o(`fronted/${f}.html`).includes('tamir.v1.js'), f + ' ochiq qoladi');
+for (const f of ['privacy', 'terms', 'faq', 'about', 'verify']) assert(!o(`fronted/${f}.html`).includes('tamir.v1.js'), f + ' ochiq qoladi');
+{ // xatlar haqidagi xabar yopiq paytda ham adminga boradi, keyin bot jim turadi
+  const c = o('backend/supabase/functions/tg-bot/index.ts').split('async function cron()')[1];
+  assert(c.indexOf('xatTick()') > 0 && c.indexOf('xatTick()') < c.indexOf('kv("tamir"'), 'xatTick yopilishdan oldin turadi'); assert(c.indexOf('kv("tamir"') < c.indexOf('wd_tg_posts')); }
 assert(o('satscholar/src/components/Head.astro').includes('src="/tamir.v1.js"'));
 
 // 2) darvoza
@@ -94,6 +98,14 @@ for (const x of ['#' + TOK, '#type=recovery#' + TOK]) for (const admin of [false
 { // ilova belgini darvozadan oldin o'qib, manzildan o'chirgan holat
   const u = 'https://worddrop.uz/app.html?type=recovery#' + TOK, ls = {}, s = { on: true };
   const rr = await och(u, { server: { get on() { return s.on; } }, ls }); assert(rr.ketdi.includes('access_token=AT')); }
+{ // haqiqiy zanjir: app.html dagi birinchi skript manzilni to'g'rilaydi, keyin darvoza, keyin e'lon sahifasi
+  const bosh = o('fronted/app.html').match(/<head><script>([\s\S]*?)<\/script>/)[1];
+  for (const x of ['?type=recovery#' + TOK, '#type=recovery#' + TOK, '?type=recovery#error=access_denied&error_code=otp_expired']) {
+    const loc = new URL('https://worddrop.uz/app.html' + x), ls = {}, w = { localStorage: { length: 0, setItem: (k, v) => { ls[k] = v; } }, location: loc, history: { replaceState: (a, b, c) => { w.location = loc.href = new URL(c, loc).href; } } };
+    w.window = w; vm.runInNewContext(bosh, w);
+    const g = await och(loc.href, { server: ON, ls }), q = await sahifa('https://worddrop.uz' + g.ketdi);
+    if (x.includes('error')) assert.match(q.el.gap.textContent, /eskirgan/); else assert.equal(q.el.par.hidden, false, x);
+  } }
 let p = await sahifa('https://worddrop.uz/tamir/?d=%2Fapp.html#type=recovery#' + TOK, { tirik: false }); assert.match(p.el.gap.textContent, /eskirgan/); assert.notEqual(p.el.par?.hidden, false);
 p = await sahifa('https://worddrop.uz/tamir/?d=%2F#error=access_denied&error_code=otp_expired'); assert.match(p.el.gap.textContent, /eskirgan/);
 p = await sahifa('https://worddrop.uz/tamir/?d=%2F'); assert.equal(p.el.gap?.textContent ?? '', ''); assert.equal(p.el.kut.href, B.LIB); assert.equal(p.ketdi, null);

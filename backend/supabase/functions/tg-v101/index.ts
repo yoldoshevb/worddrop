@@ -159,7 +159,8 @@ const refLink = (uid: string) => `https://t.me/${BOT_NAME}?start=r_${uid.replace
 const hexToUuid = (h: string) => `${h.slice(0, 8)}-${h.slice(8, 12)}-${h.slice(12, 16)}-${h.slice(16, 20)}-${h.slice(20)}`;
 async function addProDays(uid: string, days: number, tgUser?: number | null) {
   const { data: cur } = await db.from("wd_pro").select("until").eq("user_id", uid).maybeSingle();
-  const until = new Date(Math.max(Date.now(), cur ? Date.parse(cur.until) || 0 : 0) + days * 86400_000).toISOString();
+  const { data: from } = await db.rpc("wd_pro_from", { uid });   // hammaga bepul muddat bo'lsa, undan keyin sanaladi
+  const until = new Date(Math.max(Date.now(), cur ? Date.parse(cur.until) || 0 : 0, from ? Date.parse(String(from)) : 0) + days * 86400_000).toISOString();
   if (cur) await db.from("wd_pro").update({ until, updated_at: nowIso() }).eq("user_id", uid);
   else await db.from("wd_pro").insert({ user_id: uid, until, plan: "referral", tg_user: tgUser ?? null, updated_at: nowIso() });
 }

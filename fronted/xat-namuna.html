@@ -1,0 +1,2783 @@
+<!DOCTYPE html>
+<html data-src-ver="f2ec8610" data-src-ver="61ec2d97" data-src-ver="47f8d038" data-src-ver="64134ea1" lang="uz">
+<head><script>
+/* SINOV NUSXASI: tashqariga hech narsa ketmaydi */
+(function(){
+var q=new URLSearchParams(location.search),B='2027-01-14T23:59:59+05:00';window.__namuna=q;
+var yopiq=/supabase\.(co|in)|\/gk7x\/|googletagmanager|google-analytics|cloudflareinsights/;
+var J=function(o,c){return Promise.resolve(new Response(JSON.stringify(o),{status:c||200,headers:{'Content-Type':'application/json'}}))};
+var f=window.fetch.bind(window);
+window.fetch=function(u,o){var m=String(u&&u.url||u);if(!yopiq.test(m))return f(u,o);var a='';try{a=JSON.parse(o.body).action}catch(e){}
+ if(a==='pro_status'){var b=q.get('bepul')!=='0';return J({ok:true,pro:b,free:b,until:b?B:null,plan:null,sub_active:false,plans:[{id:'m1',label:'1 oy',stars:149,days:30,sub:true},{id:'m3',label:'3 oy',stars:399,days:90},{id:'y1',label:'1 yil',stars:1290,days:365}]})}
+ return J({error:'Sinov nusxasida bu tugma ishlamaydi'},400)};
+var X=XMLHttpRequest.prototype.open;XMLHttpRequest.prototype.open=function(m,u){if(yopiq.test(String(u)))arguments[1]='/favicon.svg';return X.apply(this,arguments)};
+navigator.sendBeacon=function(){return true};
+var W=window.WebSocket;window.WebSocket=function(u,p){if(yopiq.test(String(u)))throw new Error('namuna');return p?new W(u,p):new W(u)};
+try{Object.defineProperty(navigator,'serviceWorker',{value:{register:function(){return Promise.reject(new Error('namuna'))},addEventListener:function(){},ready:new Promise(function(){}),getRegistrations:function(){return Promise.resolve([])}}})}catch(e){}
+try{localStorage.clear();sessionStorage.clear();localStorage.setItem('worddrop_state_v1',JSON.stringify({darkMode:q.get('tun')==='1',sound:false}));localStorage.setItem('wd_pt_offered','1')}catch(e){}
+})();
+</script><script>
+/* SINOV NUSXASI: soxta baza. Odam ham, xatlar ham o'ylab topilgan */
+(function(){
+var q=window.__namuna,U={id:'00000001-0000-4000-8000-000000000000',email:'dilnoza@misol.uz',is_anonymous:false,created_at:new Date(Date.now()-72e5).toISOString(),user_metadata:{full_name:'Dilnoza',name:'Dilnoza'},app_metadata:{provider:'google',providers:['google']},identities:[]};
+var S={access_token:'namuna',user:U},vaqt=function(d){return new Date(Date.now()-d*6e4).toISOString()},m=q.get('maktub')||'1';
+var M='Assalomu alaykum, Dilnoza! Men Bexruz, WordDrop va Bookshelf\'ni yasayapman. Ro\'yxatdan o\'tganingiz uchun rahmat.'+(q.get('bepul')!=='0'?' 14-yanvar oxirigacha Pro siz uchun bepul.':'')+'\n\nTelegram username\'ingizni shu yerga yozib yubora olasizmi? Savol va takliflaringizga shaxsan o\'zim javob beraman.\n\nKeyin ham Pro bilan davom etmoqchi bo\'lsangiz, uni shu xat ostidan to\'g\'ridan-to\'g\'ri hisobingizga olishingiz mumkin.';
+var D={unread:m==='1'?1:0,linked:q.get('ulangan')==='1',admin:false,'new':0,list:m==='0'?[]:[{me:false,body:M,at:vaqt(60)}].concat(m==='2'?[{me:true,body:'@dilnoza_misol',at:vaqt(40)},{me:false,body:'Rahmat! Hozir yozaman.',at:vaqt(20)}]:[])};
+var ok=function(d){return{data:d===undefined?null:d,error:null}};
+/* zanjirli so'rov: har qanday jadval bo'sh javob beradi */
+function zanjir(){var bir=false,p=new Proxy(function(){},{get:function(_,k){if(k==='then')return function(a,b){return Promise.resolve(Object.assign(ok(bir?null:[]),{count:0})).then(a,b)};if(k==='catch'||k==='finally')return function(){return p};if(k==='single'||k==='maybeSingle')bir=true;return function(){return p}}});return p}
+var kanal={on:function(){return kanal},subscribe:function(){return kanal},unsubscribe:function(){},send:function(){},track:function(){}};
+window.__sb={
+ auth:{getSession:function(){return Promise.resolve({data:{session:S},error:null})},getUser:function(){return Promise.resolve({data:{user:U},error:null})},onAuthStateChange:function(){return{data:{subscription:{unsubscribe:function(){}}}}},refreshSession:function(){return Promise.resolve({data:{session:S},error:null})},signOut:function(){return Promise.resolve({error:null})}},
+ from:zanjir,channel:function(){return kanal},removeChannel:function(){},storage:{from:function(){return{getPublicUrl:function(){return{data:{publicUrl:''}}}}}},functions:{invoke:function(){return Promise.resolve(ok(null))}},
+ rpc:function(n,a){var r=ok(null);
+  if(n==='wd_xat_mine')r=ok(JSON.parse(JSON.stringify(D)));
+  else if(n==='wd_xat_reply'){if(q.get('xato'))r={data:null,error:{message:'namuna'}};else{D.list.push({me:true,body:a.p_body,at:new Date().toISOString()});D.unread=0;r=ok(JSON.parse(JSON.stringify(D)))}}
+  else if(n==='wd_needs_onboarding')r=ok(false);
+  var p=new Promise(function(f){setTimeout(function(){f(r)},250)});p.single=p.maybeSingle=function(){return p};return p}
+};
+window.__sbUser=U;window.__sbError='';window.__sbStatus='ulandi';window.__sbReady=Promise.resolve('ok');
+addEventListener('load',function(){if(window.__wdRefreshStatus)window.__wdRefreshStatus()});
+if(q.get('holat'))setInterval(function(){var e=document.elementFromPoint(innerWidth/2,innerHeight/2),y=[];for(;e&&e!==document.body;e=e.parentElement)y.push(e.tagName+(e.id?'#'+e.id:'')+(e.className&&e.className.baseVal===undefined?'.'+e.className:''));document.title='hidden='+document.hidden+' show='+[].map.call(document.querySelectorAll('.modal-layer.show'),function(l){return l.id}).join()+' ust='+y.join(' < ')},1000);
+})();
+</script><script>
+/* Parol tiklash havolasi "#type=recovery#access_token=…" bo'lib qaytadi: supabase-js ikki # ni o'qiy olmaydi, ortiqchasini olamiz.
+   Kutubxona keyin hash'ni tozalaydi, shuning uchun belgi shu yerda eslab qolinadi. Eng birinchi turishi shart:
+   domain.v1.js bo'sh brauzerda sahifani (token bilan birga) eski domenga olib ketardi. */
+try{ if(/type=recovery/i.test(location.hash+location.search)){
+  window.__wdRecovery=/[#&]access_token=/.test(location.hash)?'ok':'eski';
+  if(/^#type=recovery#/.test(location.hash)) history.replaceState(null,'',location.pathname+location.search+'#'+location.hash.slice(15));
+  if(!localStorage.length) localStorage.setItem('wd_pull_done','1');
+} }catch(e){}</script>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1"/>
+<title>WordDrop</title>
+<meta name="robots" content="noindex,nofollow">
+<!-- Favicon (SVG + 32px PNG) — barcha zamonaviy brauzerlar uchun -->
+<link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=2">
+<!-- ===== PWA: telefonga o'rnatiladigan ilova ===== -->
+
+<meta name="theme-color" content="#2F6FED">
+<meta name="description" content="Ingliz tilini bosqichma-bosqich o'rganing: 120 bosqich, AI tekshiruvi, 3D so'z devori, IELTS mock imtihon va talaffuz studiyasi.">
+<meta name="mobile-web-app-capable" content="yes">
+<!-- iOS: to'liq ekran + status bar rangi -->
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="WordDrop">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
+<script>
+/* v102: splash — saqlangan qorong'i rejimni sahifa chizilishidan oldin qo'llaymiz (miltillamasin) */
+(function(){ try{ var r=localStorage.getItem('worddrop_state_v1')||''; if(/"darkMode"\s*:\s*true/.test(r)) document.documentElement.classList.add('wd-boot-dark'); }catch(e){} })();
+</script>
+<style>
+/* ===== SPLASH v104 — silliq motion (~3.3 s) + sintez ovoz =====
+   Qoidalar (izlanishdan): harakatlanadigan har bir qism alohida HTML qatlam va faqat transform/opacity animatsiya
+   qilinadi — ular kompozitor ipida ishlaydi, ilova JS'i yuklanayotganda ham qotmaydi. Blur, text-shadow,
+   stroke-dashoffset yo'q. Prujina (spring) easing linear() bilan; eski WebView'da cubic-bezier.
+   Telegram: animatsiya faqat sahifa ko'ringanda (#splash.go) boshlanadi. Fon bir tekis — vinetka yo'q. */
+#splash{--sp-bg:#2F6FED;--sp-ink:#2F6FED;
+  --pop:cubic-bezier(.34,1.56,.64,1);--soft:cubic-bezier(.22,1.2,.36,1);--expo:cubic-bezier(.16,1,.3,1);
+  position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  background:var(--sp-bg);color:#fff;-webkit-font-smoothing:antialiased;overflow:hidden;contain:strict}
+@supports (animation-timing-function:linear(0,1)){#splash{
+  --pop:linear(0, 0.036, 0.13, 0.259, 0.407, 0.558, 0.701, 0.828, 0.934, 1.018, 1.08, 1.12, 1.142, 1.148, 1.143, 1.129, 1.109, 1.088, 1.065, 1.044, 1.025, 1.01, 0.997, 0.988, 0.982, 0.979, 0.978, 0.979, 0.981, 0.984, 0.987, 0.99, 0.993, 0.996, 0.999, 1, 1.002, 1.003, 1.003, 1.003, 1.003, 1.003, 1.002, 1.002, 1);
+  --soft:linear(0, 0.015, 0.056, 0.114, 0.184, 0.261, 0.341, 0.42, 0.497, 0.57, 0.638, 0.699, 0.755, 0.804, 0.846, 0.883, 0.914, 0.94, 0.961, 0.979, 0.992, 1.003, 1.011, 1.016, 1.02, 1.022, 1.023, 1.023, 1.023, 1.022, 1.02, 1.018, 1.017, 1.015, 1.013, 1.011, 1.009, 1.008, 1.007, 1.005, 1.004, 1.003, 1.002, 1.002, 1)}}
+.wd-boot-dark #splash{--sp-bg:#123A9C;--sp-ink:#123A9C}
+.sp-stage{position:relative;display:flex;flex-direction:column;align-items:center;will-change:transform,opacity}
+.sp-logo{position:relative;width:150px;height:175px}
+.sp-l{position:absolute;inset:0;will-change:transform,opacity}
+.sp-l svg{width:100%;height:100%;display:block;overflow:visible}
+/* boshlang'ich holat (animatsiya .go bilan boshlanadi) */
+.sp-f,.sp-drop,.sp-mark,.sp-ring,.sp-dy,.sp-shine{opacity:0}
+.sp-f.t{transform:translateY(-34px)}
+.sp-f.l{transform:translate(-30px,18px)}
+.sp-f.r{transform:translate(30px,18px)}
+.sp-box{transform-origin:50% 97%}
+/* 1) quti uch yuzadan yig'iladi */
+#splash.go .sp-f{animation:spAsm .72s var(--pop) both,spFade .22s ease-out both}
+#splash.go .sp-f.t{animation-delay:.10s,.10s}
+#splash.go .sp-f.l{animation-delay:.19s,.19s}
+#splash.go .sp-f.r{animation-delay:.28s,.28s}
+@keyframes spAsm{to{transform:none}}
+@keyframes spFade{to{opacity:1}}
+/* 2) tomchi: paydo bo'ladi, osilib turadi, tortishish bilan tushadi */
+.sp-drop{transform-origin:50% 54.6%}
+#splash.go .sp-drop{animation:spDropIn .72s var(--pop) .82s both,spFall .34s 1.34s forwards}
+@keyframes spDropIn{0%{opacity:0;transform:translateY(-96px) scale(0)}20%{opacity:1}100%{opacity:1;transform:translateY(-96px) scale(1)}}
+@keyframes spFall{0%{opacity:1;transform:translateY(-96px) scale(1);animation-timing-function:cubic-bezier(.55,.085,.68,.53)}
+  86%{opacity:1;transform:translateY(-2px) scale(.84,1.2);animation-timing-function:linear}
+  100%{opacity:0;transform:translateY(6px) scale(1.7,.2)}}
+/* 3) zarba (1.63 s): quti prujinadek siqilib-cho'ziladi */
+#splash.go .sp-box{animation:spSquash .9s linear 1.63s}
+@keyframes spSquash{0%{transform:none}5.6%{transform:scale(1.054,.902)}11.1%{transform:scale(1.051,.908)}16.7%{transform:scale(1.012,.977)}22.2%{transform:scale(.979,1.039)}27.8%{transform:scale(.972,1.051)}33.3%{transform:scale(.987,1.023)}38.9%{transform:scale(1.007,.988)}44.4%{transform:scale(1.014,.974)}50%{transform:scale(1.009,.983)}55.6%{transform:scale(.999,1.001)}61.1%{transform:scale(.993,1.012)}66.7%{transform:scale(.994,1.011)}72.2%{transform:scale(.999,1.002)}77.8%{transform:scale(1.003,.995)}83.3%{transform:scale(1.003,.994)}88.9%{transform:scale(1.001,.998)}100%{transform:none}}
+/* to'lqinlar */
+.sp-ring{position:absolute;left:50%;top:55%;width:76px;height:38px;margin:-19px 0 0 -38px;border-radius:50%;
+  border:2.5px solid var(--sp-ink);will-change:transform,opacity}
+.sp-ring.b{border:2px solid #fff}
+#splash.go .sp-ring.a{animation:spRingA .7s var(--expo) 1.63s}
+#splash.go .sp-ring.b{animation:spRingB 1s var(--expo) 1.7s}
+@keyframes spRingA{0%{opacity:1;transform:scale(.2)}100%{opacity:0;transform:scale(1.25)}}
+@keyframes spRingB{0%{opacity:.9;transform:scale(.9)}100%{opacity:0;transform:scale(2.7)}}
+/* sachragan tomchilar — gorizontal va vertikal alohida: haqiqiy parabola */
+.sp-dx{position:absolute;left:50%;top:53%;width:0;height:0;will-change:transform}
+.sp-dy{position:absolute;width:var(--s);height:var(--s);margin:calc(var(--s)/-2) 0 0 calc(var(--s)/-2);border-radius:50%;background:#fff;will-change:transform,opacity}
+#splash.go .sp-dx{animation:spDX .7s cubic-bezier(.2,.7,.4,1) 1.63s both}
+#splash.go .sp-dy{animation:spDY .7s 1.63s forwards}
+@keyframes spDX{from{transform:none}to{transform:translateX(var(--dx))}}
+@keyframes spDY{0%{opacity:1;transform:translateY(0) scale(1);animation-timing-function:cubic-bezier(.25,.6,.45,1)}
+  42%{opacity:1;transform:translateY(calc(var(--h)*-1)) scale(.9);animation-timing-function:cubic-bezier(.55,0,.75,.5)}
+  100%{opacity:0;transform:translateY(calc(var(--h)*-.15)) scale(.35)}}
+/* 4) tomchi qutiga "kirib", yon yuzada belgi bo'lib chiqadi */
+.sp-mark{transform-origin:70.8% 80%;color:var(--sp-ink)}
+#splash.go .sp-mark{animation:spMark .72s var(--pop) 1.76s both}
+@keyframes spMark{0%{opacity:0;transform:scale(0) rotate(-16deg)}25%{opacity:1}100%{opacity:1;transform:none}}
+/* 5) qutidan yorug'lik o'tadi (konteyner kesimi qo'zg'almaydi, faqat nur siljiydi) */
+.sp-shw{position:absolute;inset:0;overflow:hidden;
+  clip-path:polygon(50% 38.6%,88.3% 55%,88.3% 82.1%,50% 97.1%,11.7% 82.1%,11.7% 55%)}
+.sp-shine{position:absolute;top:0;left:0;width:30%;height:100%;
+  background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.75),rgba(255,255,255,0));
+  transform:translateX(-120%) skewX(-18deg)}
+#splash.go .sp-shine{animation:spShine .85s cubic-bezier(.45,0,.2,1) 1.98s}
+@keyframes spShine{0%{opacity:0;transform:translateX(-120%) skewX(-18deg)}25%{opacity:.55}75%{opacity:.55}100%{opacity:0;transform:translateX(360%) skewX(-18deg)}}
+/* 6) nom: har harf o'z "darchasi"dan ko'tariladi */
+.sp-name{margin-top:22px;display:flex;font-family:"Bricolage Grotesque",Inter,-apple-system,"Segoe UI",sans-serif;
+  font-weight:800;font-size:40px;letter-spacing:-.035em;line-height:1.1}
+.sp-name .c{display:inline-block;overflow:hidden;padding:0 .02em .14em;margin-bottom:-.14em}
+.sp-name i{display:inline-block;font-style:normal;transform:translateY(112%);will-change:transform}
+#splash.go .sp-name i{animation:spRise .8s var(--expo) both;animation-delay:calc(2s + var(--i)*38ms)}
+@keyframes spRise{0%{transform:translateY(112%) rotate(6deg)}100%{transform:none}}
+/* kutish: ilova hali tayyor bo'lmasa — sokin nafas */
+#splash.idle .sp-logo{animation:spBreath 2.6s ease-in-out infinite}
+@keyframes spBreath{0%,100%{transform:none}50%{transform:translateY(-4px)}}
+/* chiqish: sahna biroz kichrayib eriydi, fon ochiladi (kattalashtirish yo'q — xiralashmaydi) */
+#splash.leaving{animation:spOut .46s cubic-bezier(.4,0,.2,1) .08s forwards;pointer-events:none}
+#splash.leaving .sp-stage{animation:spAway .4s cubic-bezier(.5,0,.75,0) forwards}
+@keyframes spOut{to{opacity:0;visibility:hidden}}
+@keyframes spAway{to{opacity:0;transform:scale(.9) translateY(-6px)}}
+.sp-slow{position:absolute;bottom:calc(env(safe-area-inset-bottom,0px) + 48px);display:none;border:1.5px solid rgba(255,255,255,.55);
+  background:transparent;color:#fff;font:600 14px Inter,-apple-system,sans-serif;padding:10px 20px;border-radius:12px;cursor:pointer}
+#splash.slow .sp-slow{display:block}
+.sp-slow:focus-visible{outline:2px solid #fff;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){
+  .sp-drop,.sp-ring,.sp-dx,.sp-shw{display:none}
+  .sp-f,.sp-mark,.sp-name i,#splash.go .sp-f,#splash.go .sp-mark,#splash.go .sp-name i{animation:none!important;opacity:1;transform:none}
+  #splash.go .sp-box,#splash.idle .sp-logo{animation:none}
+  #splash.leaving,#splash.leaving .sp-stage{animation-duration:.01s}}
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Instrument+Serif:ital,wght@0,400;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Caveat:wght@500;600;700&family=Kalam:wght@400;700&family=Patrick+Hand&family=Shadows+Into+Light&family=Homemade+Apple&family=Architects+Daughter&display=swap" rel="stylesheet">
+<!-- WordDrop Sertifikat — kutubxonalar (QR + PDF eksport) -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" defer></script>
+<script src="signature-data.js" defer></script>
+<script src="cert.v2.js" defer onerror="window.__wdCertLoadFailed=true"></script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<link rel="stylesheet" href="app.tokens.1bb368ef.css"><link rel="stylesheet" href="learnlang.v3.css">
+<style id="wd-desktop">
+/* ===== DESKTOP LAYOUT — faqat min-width:1024px. Mobil qatlamga tegmaydi. ===== */
+.side-brand{display:none}
+@media (min-width:1024px){
+  #app{flex-direction:row}
+  #tabbar{
+    order:-1;flex-direction:column;justify-content:flex-start;
+    width:236px;flex-shrink:0;gap:4px;padding:18px 14px;
+    border-top:none;border-right:1px solid var(--line);
+    background:var(--bg);-webkit-backdrop-filter:none;backdrop-filter:none;
+  }
+  .side-brand{
+    display:flex;align-items:center;gap:9px;
+    font-weight:800;font-size:19px;letter-spacing:-.4px;
+    color:var(--i9);padding:6px 12px 18px;
+  }
+  .side-brand i{
+    width:11px;height:11px;border-radius:50% 50% 50% 0;
+    background:var(--b6);transform:rotate(45deg);display:inline-block;
+  }
+  .tab-btn{
+    flex:none;flex-direction:row;justify-content:flex-start;
+    gap:14px;width:100%;padding:11px 14px;border-radius:12px;
+    transition:background .16s,color .16s;
+  }
+  .tab-btn svg{width:22px;height:22px}
+  .tab-btn span{font-size:14.5px}
+  .tab-btn .dot{display:none}
+  .tab-btn:hover{background:var(--b1)}
+  .tab-btn.active{background:var(--b1)}
+  .tab-btn.active svg{transform:none}
+  .sscroll{max-width:900px;width:100%;margin-inline:auto;padding-inline:22px}
+  }
+</style>
+<script>/* v100: Ovozni matnga o'girish zaxirasi.
+   Telegram ichida (WebView) va SpeechRecognition yo'q brauzerlarda brauzer ovozni taniy olmaydi.
+   Shu holda mikrofondan yozib, serverdagi Whisper orqali matnga o'giramiz.
+   Interfeys SpeechRecognition bilan bir xil: ilovadagi kod o'zgarmaydi. */
+(function(){
+  var native=window.SpeechRecognition||window.webkitSpeechRecognition||null;
+  var inTg=/Telegram/i.test(navigator.userAgent)||!!(window.TelegramWebviewProxy||window.TelegramWebview||(location.hash||'').indexOf('tgWebApp')>=0);
+  var canRec=!!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia&&window.MediaRecorder);
+  window.__wdNativeSR=native;
+  if(!canRec||(native&&!inTg)) return;
+
+  function WDSpeech(){ this.lang='en-US'; this.interimResults=false; this.continuous=false; this.maxAlternatives=1;
+    this.onresult=null; this.onerror=null; this.onend=null; this.onstart=null; this._st='idle'; }
+  WDSpeech.prototype._emit=function(k,ev){ var f=this['on'+k]; if(typeof f==='function'){ try{ f.call(this,ev||{type:k}); }catch(e){ console.error(e); } } };
+  WDSpeech.prototype.start=function(){
+    var self=this; if(self._st!=='idle') return; self._st='starting'; self._chunks=[];
+    navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true}}).then(function(stream){
+      if(self._st==='aborted'){ stream.getTracks().forEach(function(t){t.stop();}); return; }
+      self._stream=stream;
+      var mt=['audio/webm;codecs=opus','audio/webm','audio/mp4','audio/ogg'].filter(function(m){ try{ return MediaRecorder.isTypeSupported(m); }catch(e){ return false; } })[0]||'';
+      var rec=mt?new MediaRecorder(stream,{mimeType:mt}):new MediaRecorder(stream); self._rec=rec;
+      rec.ondataavailable=function(e){ if(e.data&&e.data.size) self._chunks.push(e.data); };
+      rec.onstop=function(){ self._finish(rec.mimeType||mt||'audio/webm'); };
+      rec.start(250); self._st='rec'; self._t0=Date.now(); self._emit('start');
+      /* Jimlikni aniqlash: gap tugagach o'zi to'xtaydi */
+      try{
+        var AC=window.AudioContext||window.webkitAudioContext; var ac=new AC(); self._ac=ac;
+        var an=ac.createAnalyser(); an.fftSize=1024; ac.createMediaStreamSource(stream).connect(an);
+        var buf=new Uint8Array(an.fftSize), spoke=false, quietAt=0;
+        var maxMs=self.continuous?60000:15000, silMs=self.continuous?3500:1400;
+        self._vad=setInterval(function(){
+          if(self._st!=='rec') return;
+          an.getByteTimeDomainData(buf); var s=0; for(var i=0;i<buf.length;i++){ var v=(buf[i]-128)/128; s+=v*v; }
+          var rms=Math.sqrt(s/buf.length), now=Date.now();
+          if(rms>0.035){ spoke=true; quietAt=0; } else if(spoke){ if(!quietAt) quietAt=now; else if(now-quietAt>silMs) self.stop(); }
+          if(now-self._t0>maxMs || (!spoke&&now-self._t0>8000)) self.stop();
+        },120);
+      }catch(e){}
+    }).catch(function(err){
+      self._st='idle';
+      var n=err&&err.name; self._emit('error',{error:(n==='NotAllowedError'||n==='SecurityError')?'not-allowed':'audio-capture',message:String(err&&err.message||'')});
+      self._emit('end');
+    });
+  };
+  WDSpeech.prototype._cleanup=function(){ clearInterval(this._vad); try{ this._ac&&this._ac.close(); }catch(e){} try{ this._stream&&this._stream.getTracks().forEach(function(t){t.stop();}); }catch(e){} };
+  WDSpeech.prototype.stop=function(){ if(this._st==='rec'){ this._st='stopping'; try{ this._rec.stop(); }catch(e){ this._finish(''); } } else if(this._st==='starting'){ this.abort(); } };
+  WDSpeech.prototype.abort=function(){ var was=this._st; this._st='aborted'; this._cleanup(); try{ this._rec&&this._rec.state!=='inactive'&&this._rec.stop(); }catch(e){} if(was!=='idle'&&was!=='aborted') this._emit('end'); this._st='idle'; };
+  WDSpeech.prototype._finish=function(mime){
+    var self=this; self._cleanup();
+    if(self._st==='aborted'||self._st==='idle'){ self._st='idle'; return; }
+    var blob=new Blob(self._chunks,{type:mime||'audio/webm'});
+    if(blob.size<1500){ self._st='idle'; self._emit('error',{error:'no-speech'}); self._emit('end'); return; }
+    var api=window.__wdDPAuth;
+    var rd=new FileReader();
+    rd.onload=function(){
+      var b64=String(rd.result).split(',')[1]||'';
+      if(!api){ self._st='idle'; self._emit('error',{error:'network'}); self._emit('end'); return; }
+      api({mode:'stt',audio:b64,mime:blob.type,lang:String(self.lang||'en').slice(0,2)},40000).then(function(j){
+        var txt=j&&!j.__error?String(j.text||'').trim():'';
+        if(self._st==='aborted'){ self._st='idle'; return; }
+        self._st='idle';
+        if(j&&j.__error){ self._emit('error',{error:'network',message:j.msg}); }
+        else if(!txt){ self._emit('error',{error:'no-speech'}); }
+        else {
+          var alt={transcript:txt,confidence:0.9}; var res=[alt]; res.isFinal=true; res.length=1; res.item=function(i){ return res[i]; };
+          var list=[res]; list.item=function(i){ return list[i]; };
+          self._emit('result',{resultIndex:0,results:list});
+        }
+        self._emit('end');
+      });
+    };
+    rd.readAsDataURL(blob);
+  };
+  window.SpeechRecognition=WDSpeech; window.webkitSpeechRecognition=WDSpeech; window.__wdSttFallback=true;
+})();
+</script>
+<style>
+.inv-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0}
+.inv-steps div{background:var(--b0,#EEF3FF);border-radius:12px;padding:10px;font-size:12.5px;line-height:1.35;display:flex;flex-direction:column;gap:6px}
+.inv-steps b{width:22px;height:22px;border-radius:7px;background:#2F6FED;color:#fff;display:flex;align-items:center;justify-content:center;font-size:12px}
+.inv-link{border:1.5px dashed var(--line,#D9DFEA);border-radius:12px;padding:12px;margin-bottom:10px;overflow-wrap:anywhere;font-size:13px}
+.inv-row{display:flex;gap:8px}
+.inv-row button{font:inherit;font-size:15px;font-weight:700;border-radius:14px;padding:14px 16px;cursor:pointer}
+.inv-row .btn-primary{flex:1;border:none}
+.inv-row .btn-sec{border:1.5px solid var(--line,#D9DFEA);background:transparent;color:inherit}
+.inv-meter{margin-top:16px}.inv-meter-t{display:flex;justify-content:space-between;font-size:13.5px;margin-bottom:6px}
+.inv-bar{height:8px;border-radius:5px;background:var(--line,#E5E9F2);overflow:hidden}.inv-bar i{display:block;height:100%;background:#1FAE6B;border-radius:5px}
+</style>
+<script>
+/* v101b: Nutq natijalarini to'g'ri birlashtirish.
+   Android (Chrome, Brave, Samsung) uzluksiz rejimda har yangi natijada OLDINGI gapni ham qaytaradi:
+   "I" → "I would" → "I would like to order a coffee". Ularni ketma-ket qo'shsak, gap ko'payib ketadi.
+   Bu yerda har bo'lak oldingisi bilan solishtiriladi: davomi bo'lsa — almashtiriladi,
+   takror bo'lsa — tashlanadi, qisman ustma-ust tushsa — faqat yangi qismi qo'shiladi. */
+(function(){
+  var key=function(w){ return String(w).toLowerCase().replace(/[^a-z0-9']/g,''); };
+  var split=function(s){ return String(s||'').replace(/\s+/g,' ').trim().split(' ').filter(Boolean); };
+  function merge(acc,seg){
+    var A=split(acc), S=split(seg);
+    if(!S.length) return A.join(' ');
+    if(!A.length) return S.join(' ');
+    var a=A.map(key), s=S.map(key), i, k;
+    // 1) yangi bo'lak eskisini to'liq o'z ichiga oladi (boshidan) — almashtiramiz
+    if(s.length>=a.length){ for(i=0;i<a.length&&a[i]===s[i];i++); if(i===a.length) return S.join(' '); }
+    // 2) yangi bo'lak eskisining ichida bor — tashlaymiz
+    var as=' '+a.join(' ')+' ', ss=' '+s.join(' ')+' ';
+    if(as.indexOf(ss)>=0) return A.join(' ');
+    // 3) yangi bo'lak eskisining OXIRGI gapini davom ettiradi (Android har pauzadan keyin gapni boshidan qaytaradi)
+    for(k=Math.min(a.length,s.length);k>=2;k--){
+      var ok=true; for(i=0;i<k;i++){ if(a[a.length-k+i]!==s[i]){ ok=false; break; } }
+      if(ok) return A.concat(S.slice(k)).join(' ');
+    }
+    // 4) eski matn oxiridagi bo'lak yangi bo'lakning boshlanishi (masalan "I would" + "I would like to")
+    for(k=a.length-1;k>=1;k--){
+      var tail=a.slice(k); if(tail.length>s.length) continue;
+      var same=true; for(i=0;i<tail.length;i++){ if(tail[i]!==s[i]){ same=false; break; } }
+      if(same && tail.length>=2) return A.slice(0,k).concat(S).join(' ');
+    }
+    return A.concat(S).join(' ');
+  }
+  function join(parts){ var acc=''; for(var i=0;i<parts.length;i++){ if(parts[i]) acc=merge(acc,parts[i]); } return acc.trim(); }
+  /* SpeechRecognition event.results dan to'liq matn: barcha final + oxirgi oraliq natija */
+  function fromResults(results){
+    var fin=[], inter='';
+    for(var i=0;i<results.length;i++){ var r=results[i]; var t=r&&r[0]?r[0].transcript:''; if(r.isFinal) fin.push(t); else inter=t; }
+    return join(fin.concat(inter?[inter]:[]));
+  }
+  window.__wdSRMerge=merge; window.__wdSRJoin=join; window.__wdSRText=fromResults;
+})();
+
+</script>
+<script src="cursor.v106.js" defer></script>
+<script src="typing/entry.v1.js" defer></script>
+</head>
+<body>
+<!-- SPLASH v104: silliq motion (~3.3 s) + sintez ovoz; Telegram'da sahifa ko'ringanda boshlanadi -->
+<div id="splash" role="status" aria-label="WordDrop yuklanmoqda">
+  <div class="sp-stage" aria-hidden="true">
+    <div class="sp-logo">
+      <div class="sp-l sp-box">
+        <div class="sp-l sp-f t"><svg viewBox="0 0 120 140"><path d="M60 54 L106 77 L60 100 L14 77 Z" fill="#fff"/></svg></div>
+        <div class="sp-l sp-f l"><svg viewBox="0 0 120 140"><path d="M14 81 L57 102 L57 136 L14 115 Z" fill="#fff" fill-opacity=".74"/></svg></div>
+        <div class="sp-l sp-f r"><svg viewBox="0 0 120 140"><path d="M63 102 L106 81 L106 115 L63 136 Z" fill="#fff" fill-opacity=".9"/></svg></div>
+        <div class="sp-l sp-mark"><svg viewBox="0 0 120 140"><g transform="translate(85 112) skewY(-26)"><path d="M0 -14 C6.5 -5.5 10 -.5 10 4 a10 10 0 0 1 -20 0 C-10 -.5 -6.5 -5.5 0 -14 Z" fill="currentColor"/></g></svg></div>
+        <div class="sp-shw"><div class="sp-shine"></div></div>
+        <div class="sp-ring a"></div>
+      </div>
+      <div class="sp-ring b"></div>
+      <div class="sp-dx" style="--dx:-46px"><div class="sp-dy" style="--s:6px;--h:34px"></div></div>
+      <div class="sp-dx" style="--dx:-27px"><div class="sp-dy" style="--s:5px;--h:52px"></div></div>
+      <div class="sp-dx" style="--dx:-8px"><div class="sp-dy" style="--s:6px;--h:62px"></div></div>
+      <div class="sp-dx" style="--dx:13px"><div class="sp-dy" style="--s:5px;--h:56px"></div></div>
+      <div class="sp-dx" style="--dx:32px"><div class="sp-dy" style="--s:6px;--h:40px"></div></div>
+      <div class="sp-dx" style="--dx:50px"><div class="sp-dy" style="--s:4px;--h:22px"></div></div>
+      <div class="sp-l sp-drop"><svg viewBox="0 0 120 140"><path d="M60 50 C66 58 69.5 62.5 69.5 67 a9.5 9.5 0 0 1 -19 0 C50.5 62.5 54 58 60 50 Z" fill="#fff"/></svg></div>
+    </div>
+    <div class="sp-name"><span class="c"><i style="--i:0">W</i></span><span class="c"><i style="--i:1">o</i></span><span class="c"><i style="--i:2">r</i></span><span class="c"><i style="--i:3">d</i></span><span class="c"><i style="--i:4">D</i></span><span class="c"><i style="--i:5">r</i></span><span class="c"><i style="--i:6">o</i></span><span class="c"><i style="--i:7">p</i></span></div>
+  </div>
+  <button class="sp-slow" id="spSkip" type="button">Davom etish</button>
+</div>
+<script>
+/* Splash v104.
+   - Telegram Mini App: Telegram o'z yuklanish ekranini WebApp.ready() chaqirilguncha ko'rsatadi. Shuning uchun SDK'ni
+     shu yerda, eng boshida ulaymiz, ready() ni darhol chaqiramiz va animatsiyani faqat sahifa ko'ringandan keyin boshlaymiz.
+   - Ovoz Web Audio bilan sintez qilinadi; brauzer ruxsat bermasa jim o'tadi; ilovada ovoz o'chiq bo'lsa chalinmaydi. */
+(function(){
+  var sp=document.getElementById('splash'); if(!sp) return;
+  var MIN=3300, t0=0, started=false, done=false, appReady=false;
+  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(reduce) MIN=900;
+  var raw=''; try{ raw=localStorage.getItem('worddrop_state_v1')||''; }catch(e){}
+  var bg=/"darkMode"\s*:\s*true/.test(raw)?'#123A9C':'#2F6FED';
+  var inTg=false; try{ inTg=/(^|[#&])tgWebAppData=/.test(location.hash)||!!sessionStorage.getItem('wd_tg_init'); }catch(e){}
+  var W=null;
+
+  function sound(){
+    try{
+      if(/"sound"\s*:\s*false/.test(raw)||reduce) return;
+      var AC=window.AudioContext||window.webkitAudioContext; if(!AC) return;
+      var ac=new AC(), T=ac.currentTime+.04, out=ac.createGain(); out.gain.value=.5; out.connect(ac.destination);
+      var tone=function(f0,f1,t,d,type,vol){ var o=ac.createOscillator(), g=ac.createGain(); o.type=type||'sine';
+        o.frequency.setValueAtTime(f0,T+t); if(f1) o.frequency.exponentialRampToValueAtTime(f1,T+t+d);
+        g.gain.setValueAtTime(.0001,T+t); g.gain.exponentialRampToValueAtTime(vol,T+t+.01); g.gain.exponentialRampToValueAtTime(.0001,T+t+d);
+        o.connect(g); g.connect(out); o.start(T+t); o.stop(T+t+d+.05); };
+      var noise=function(t,d,f0,f1,vol,q){ var n=Math.floor(ac.sampleRate*d), b=ac.createBuffer(1,n,ac.sampleRate), c=b.getChannelData(0);
+        for(var i=0;i<n;i++) c[i]=Math.random()*2-1; var s=ac.createBufferSource(); s.buffer=b;
+        var fl=ac.createBiquadFilter(); fl.type='bandpass'; fl.Q.value=q||1.2; fl.frequency.setValueAtTime(f0,T+t); fl.frequency.exponentialRampToValueAtTime(f1,T+t+d);
+        var g=ac.createGain(); g.gain.setValueAtTime(.0001,T+t); g.gain.exponentialRampToValueAtTime(vol,T+t+d*.6); g.gain.exponentialRampToValueAtTime(.0001,T+t+d);
+        s.connect(fl); fl.connect(g); g.connect(out); s.start(T+t); s.stop(T+t+d); };
+      tone(60,48,0,1,'sine',.28);                    // past bas — sahna ochiladi
+      tone(330,0,.26,.09,'triangle',.05);            // yuzalar joyiga tushadi: uch yengil "tik"
+      tone(392,0,.35,.09,'triangle',.05);
+      tone(494,0,.44,.1,'triangle',.05);
+      tone(880,1320,.86,.12,'sine',.05);             // tomchi paydo bo'ladi
+      noise(1.34,.3,500,3000,.1,.9);                 // tushish — havo
+      tone(1500,520,1.63,.2,'sine',.3);              // "plink" — zarba
+      tone(100,58,1.63,.3,'sine',.38);               // qutining yumshoq "tup"i
+      noise(1.63,.26,2600,900,.08,2);                // sachrash
+      tone(523.25,0,2.0,1.4,'sine',.085);            // nom: yumshoq akkord C5-E5-G5
+      tone(659.25,0,2.05,1.35,'sine',.065);
+      tone(783.99,0,2.1,1.3,'sine',.055);
+      tone(1046.5,0,2.3,.8,'sine',.03);              // nur o'tganda yaltirash
+      if(ac.state==='suspended'&&ac.resume) ac.resume().catch(function(){});
+      sp._ac=ac;
+    }catch(e){}
+  }
+
+  function start(){
+    if(started) return; started=true;
+    requestAnimationFrame(function(){ requestAnimationFrame(function(){
+      t0=Date.now(); sp.classList.add('go'); sound();
+      if(W&&W.HapticFeedback&&!reduce) setTimeout(function(){ try{ W.HapticFeedback.impactOccurred('soft'); }catch(e){} },1630);
+      setTimeout(function(){ if(!done) sp.classList.add('idle'); }, MIN);
+      if(appReady) finish();
+    }); });
+  }
+  function whenVisible(fn){
+    if(document.visibilityState==='hidden'){ var h=function(){ if(document.visibilityState!=='hidden'){ document.removeEventListener('visibilitychange',h); fn(); } }; document.addEventListener('visibilitychange',h); }
+    else fn();
+  }
+
+  if(inTg){
+    document.documentElement.classList.add('in-tg');
+    window.__wdTgSdk=new Promise(function(res){
+      var sc=document.createElement('script'); sc.src='https://telegram.org/js/telegram-web-app.js';
+      sc.onload=function(){
+        try{ W=window.Telegram&&window.Telegram.WebApp;
+          if(W){ try{ W.setHeaderColor(bg); }catch(e){} try{ W.setBackgroundColor(bg); }catch(e){} W.ready(); W.expand(); }
+        }catch(e){}
+        res(W);
+        /* Telegram yuklanish ekrani yo'qolishiga bir lahza beramiz */
+        setTimeout(function(){ whenVisible(start); },140);
+      };
+      sc.onerror=function(){ res(null); whenVisible(start); };
+      document.head.appendChild(sc);
+    });
+    setTimeout(function(){ whenVisible(start); },2500);
+  } else {
+    whenVisible(start);
+  }
+
+  /* ---- yopilish ---- */
+  function finish(){
+    appReady=true; if(done||!started||!t0) return; done=true;
+    var go=function(){ sp.classList.remove('idle');
+      if(typeof window.__wdHideSplash==='function') window.__wdHideSplash(); else { sp.classList.add('leaving'); var a=document.getElementById('app'); if(a) a.classList.add('visible'); setTimeout(function(){ sp.remove(); },560); }
+      setTimeout(function(){ try{ sp._ac&&sp._ac.close(); }catch(e){} },1600); };
+    setTimeout(go, Math.max(0, MIN-(Date.now()-t0)));
+  }
+  window.__wdSplashFinish=finish;
+  function ready(){ var sb=window.__sbReady; if(sb&&sb.then){ var tm=setTimeout(finish,1500); sb.then(function(){ clearTimeout(tm); finish(); },function(){ clearTimeout(tm); finish(); }); } else finish(); }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',ready); else ready();
+  setTimeout(function(){ if(!done) sp.classList.add('slow'); }, 9000);
+  setTimeout(function(){ if(!started) start(); appReady=true; setTimeout(finish,0); }, 13000);
+  document.getElementById('spSkip').onclick=function(){ if(!started){ started=true; t0=Date.now()-MIN; } finish(); };
+})();
+</script>
+
+<!-- APP -->
+<div id="app">
+  <div class="screens" id="screens">
+    <section class="screen active" id="screen-home" data-screen="home"></section>
+    <section class="screen" id="screen-patterns" data-screen="patterns"></section>
+    <section class="screen" id="screen-words" data-screen="words"></section>
+    <section class="screen" id="screen-vault" data-screen="vault"></section>
+    <section class="screen" id="screen-leaderboard" data-screen="leaderboard"></section>
+    <section class="screen" id="screen-profile" data-screen="profile"></section>
+  </div>
+  <nav id="tabbar">
+    <div class="side-brand"><i></i>WordDrop</div>
+    <button class="tab-btn active" data-tab="home">
+      <svg viewBox="0 0 24 24"><path d="M4 11 L12 4 L20 11"/><path d="M6 9.5 V20 H10 V14 H14 V20 H18 V9.5"/></svg>
+      <span>Boshi</span><i class="dot"></i>
+    </button>
+    <button class="tab-btn" data-tab="patterns">
+      <svg viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></svg>
+      <span>Shablonlar</span><i class="dot"></i>
+    </button>
+    <button class="tab-btn" data-tab="words">
+      <svg viewBox="0 0 24 24"><path d="M5 4.5 C7 3.4 10 3.4 12 4.5 C14 3.4 17 3.4 19 4.5 V18 C17 16.9 14 16.9 12 18 C10 16.9 7 16.9 5 18 Z"/><path d="M12 4.5 V18"/></svg>
+      <span>So'zlar</span><i class="dot"></i>
+    </button>
+    <button class="tab-btn" data-tab="vault">
+      <svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11 V7 C7 4.2 9.2 2 12 2 C14.8 2 17 4.2 17 7 V11"/><circle cx="12" cy="16" r="1.5" fill="currentColor" stroke="none"/></svg>
+      <span>Omborxona</span><i class="dot"></i>
+    </button>
+    <button class="tab-btn" data-tab="leaderboard">
+      <svg viewBox="0 0 24 24"><path d="M12 3 L19 6 V11 C19 16 15.8 19.4 12 21 C8.2 19.4 5 16 5 11 V6 Z"/><path d="M12 8 L13.2 10.4 L15.8 10.8 L13.9 12.7 L14.4 15.3 L12 14.1 L9.6 15.3 L10.1 12.7 L8.2 10.8 L10.8 10.4 Z"/></svg>
+      <span>Liga</span><i class="dot"></i>
+    </button>
+    <button class="tab-btn" data-tab="profile">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.6"/><path d="M4.5 20 C5.5 15.8 8.4 14 12 14 C15.6 14 18.5 15.8 19.5 20"/></svg>
+      <span>Profil</span><i class="dot"></i>
+    </button>
+  </nav>
+</div>
+
+<!-- DROP AI CHAT — FAB tugma va full-ekran overlay -->
+<button id="drop-fab" class="drop-fab" style="display:none" aria-label="Drop AI yordamchisini ochish">
+  <div class="drop-fab-ic" id="drop-fab-ic"></div>
+  <span class="drop-fab-dot" id="drop-fab-dot" style="display:none" aria-hidden="true">10</span>
+</button>
+<div id="drop-overlay" role="dialog" aria-modal="true" aria-labelledby="drop-title">
+  <header class="drop-hd">
+    <div class="drop-hd-in drop-col">
+      <button class="drop-hd-btn" id="drop-hd-x" aria-label="Chatni yopish">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>
+      </button>
+      <div class="drop-hd-av" id="drop-hd-av"></div>
+      <div class="drop-hd-t">
+        <b id="drop-title">Drop AI</b>
+        <span id="drop-status" aria-live="polite">Onlayn</span>
+      </div>
+      <span class="drop-quota" id="drop-quota" title="Bugun qolgan savollar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        <span id="drop-quota-n">20/20</span>
+      </span>
+      <button class="drop-hd-btn" id="drop-clear" aria-label="Suhbatni tozalash" title="Suhbatni tozalash">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/></svg>
+      </button>
+    </div>
+  </header>
+  <div class="drop-mid">
+    <div class="drop-body" id="drop-body">
+      <div class="drop-list drop-col" id="drop-list" role="log" aria-live="polite"></div>
+    </div>
+    <button class="drop-down" id="drop-down" aria-label="Oxirgi xabarga tushish">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
+    </button>
+  </div>
+  <div class="drop-foot">
+    <div class="drop-col">
+      <div class="drop-tools" id="drop-tools" role="toolbar" aria-label="Drop AI vositalari">
+        <button class="drop-tool" data-tool="talk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/></svg>Suhbat mashqi</button>
+        <button class="drop-tool" data-tool="vision"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>Rasmdan so'z</button>
+        <button class="drop-tool" data-tool="book"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19a2 2 0 0 1 2-2h13M9 7h6"/></svg>Kitobcha</button>
+      </div>
+      <div class="drop-qa" id="drop-qa"></div>
+      <div class="drop-input-row" id="drop-input-row">
+        <textarea class="drop-input" id="drop-input" rows="1" placeholder="Savolingizni yozing..." maxlength="800" aria-label="Xabar"></textarea>
+        <button class="drop-send" id="drop-send" disabled aria-label="Yuborish">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+        </button>
+      </div>
+      <div class="drop-hint"><span id="drop-hint-l"></span><span class="cnt" id="drop-cnt"></span></div>
+    </div>
+  </div>
+  <div class="drop-confirm" id="drop-confirm" role="alertdialog" aria-labelledby="drop-cf-t">
+    <div class="drop-confirm-box">
+      <b id="drop-cf-t">Suhbat tozalansinmi?</b>
+      <p>Barcha xabarlar shu qurilmadan va hisobingizdan o'chiriladi. Kunlik savollar soni o'zgarmaydi.</p>
+      <div class="drop-confirm-btns">
+        <button class="no" id="drop-cf-no">Bekor qilish</button>
+        <button class="yes" id="drop-cf-yes">Tozalash</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- GAME OVERLAY -->
+<div id="game-overlay" hidden>
+  <div id="three-holder"><canvas id="three-canvas"></canvas></div>
+  <button id="game-back" class="gtop-btn" style="left:18px">
+    <svg viewBox="0 0 24 24" class="ic"><path d="M15 5 L8 12 L15 19"/></svg>
+  </button>
+  <div id="game-hint" class="ghint" style="opacity:0">Qutini bosib oching</div>
+  <!-- rules sheet -->
+  <div class="modal-layer" id="rules-sheet">
+    <div class="modal-backdrop"></div>
+    <div class="sheet">
+      <div class="sh-handle"></div>
+      <div class="rules-icon"><svg viewBox="0 0 24 24" class="ic"><path d="M12 3 L4 7 V12 C4 16.5 7.4 20 12 21 C16.6 20 20 16.5 20 12 V7 Z"/><path d="M9 12 L11 14 L15.5 9"/></svg></div>
+      <h2>O'yin tartibi</h2>
+      <p class="desc">Quti ochildi. Ekranda so'z chiqadi — uni ishlatib gap tuzasiz. Gap grammatik to'g'ri bo'lishi <b>shart</b>: to'g'ri zamon, to'g'ri shakl. Gap saqlangach AI tekshiradi va xatolarni ko'rsatadi. Barcha gaplar Omborxonada saqlanib qoladi.</p>
+      <button class="btn btn-primary btn-block" id="rules-start-btn">
+        <svg viewBox="0 0 24 24" width="18" height="18" class="ic" style="stroke:#fff"><path d="M6 4 L19 12 L6 20 Z"/></svg>
+        Boshlash
+      </button>
+    </div>
+  </div>
+  <!-- word sheet -->
+  <div class="modal-layer" id="word-sheet">
+    <div class="modal-backdrop"></div>
+    <div class="sheet" id="word-sheet-inner"></div>
+  </div>
+</div>
+<!-- JONLI DUEL — ARENA -->
+<div id="duel-overlay" hidden role="dialog" aria-modal="true" aria-label="Jonli duel">
+  <div class="du-top">
+    <button class="du-back" id="duelBack" aria-label="Orqaga"><svg viewBox="0 0 24 24"><path d="M15 5 L8 12 L15 19"/></svg></button>
+    <div class="du-vs" id="duelVs"></div>
+  </div>
+  <div class="du-bars" id="duelBars" style="display:none"></div>
+  <div class="du-body" id="duelBody" aria-live="polite"></div>
+</div>
+
+<!-- IELTS MOCK EXAM CENTER (3D zal) -->
+<div id="exam-overlay" hidden>
+  <canvas id="exam-canvas"></canvas>
+  <div class="ex-topbar">
+    <button id="exam-back" class="ex-back" aria-label="Chiqish">
+      <svg viewBox="0 0 24 24" class="ic"><path d="M15 5 L8 12 L15 19"/></svg>
+    </button>
+    <div class="ex-session">
+      <div class="es-lbl">Kandidat<b id="exCandName">—</b></div>
+      <div class="es-timer" id="exHudTimer">--:--</div>
+    </div>
+  </div>
+  <div class="ex-hint" id="exam-hint">Ekranni surib qarang · tugmalar bilan yuring</div>
+  <div class="ex-move">
+    <button id="exFwd" aria-label="Oldinga"><svg viewBox="0 0 24 24" class="ic" style="stroke:#EDF1F7"><path d="M12 19 V5 M6 11 L12 5 L18 11"/></svg></button>
+    <button id="exBack2" aria-label="Orqaga"><svg viewBox="0 0 24 24" class="ic" style="stroke:#EDF1F7"><path d="M12 5 V19 M6 13 L12 19 L18 13"/></svg></button>
+  </div>
+  <button id="exAction" class="ex-action"></button>
+  <div id="exam-panel"></div>
+</div>
+<!-- MODAL ROOT + TOAST -->
+<div id="modal-root"></div>
+<div id="listen-overlay" hidden></div>
+<div id="ps-overlay" hidden></div>
+<div id="toast" class="toast"></div>
+<canvas id="confetti" style="position:fixed;inset:0;pointer-events:none;z-index:5000;display:none"></canvas>
+
+<script src="learnlang.v1.js"></script>
+<script src="fr-audio.v2.js"></script>
+<script src="tglogin.v2.js"></script>
+<script src="voice.v2.js"></script>
+<script src="app.svg-ikonkalar.4083055d.js"></script>
+<link rel="stylesheet" href="access-control.v3.css">
+<script src="access-control.v4.js"></script>
+<script src="app.kitobcha-studiyasi-v95.f71bc924.js"></script>
+<script>
+/* ==================================================================
+   v96: BOT BOSHQARUVI (admin) — guruhlar, a'zolar, shaxsiy chat siyosati
+   ------------------------------------------------------------------
+   Server: tg-bot (adminApi). Xuddi shu sozlamalar botdagi /admin
+   panelida ham bor — ikkalasi bitta bazani o'zgartiradi.
+   ================================================================== */
+(function(){
+const api=(a,x,t)=>window.__wdTgApi(a,x,t);
+const view=(id)=>window.__wdTgView(id);
+const closeView=id=>window.__wdTgCloseView(id);
+const esc = s => String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const IBACK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>';
+const MODES=[['mention','Chaqirganda',"Faqat @WordDropUzBot deb yozilganda yoki xabariga javob berilganda gapiradi"],['smart','Aqlli',"Chaqirilganda va o'rni kelganda o'zi ham qo'shiladi — ingliz tili haqidagi gaplarga ayniqsa"],['active','Faol',"Suhbatda tez-tez qatnashadi, hazillashadi, savollarga javob beradi"]];
+const HUMOR=["Jiddiy","O'rtacha","Sho'x"];
+const REGIONS=[['toshkent','Toshkent shahri'],['toshkent_v','Toshkent viloyati'],['andijon','Andijon'],['buxoro','Buxoro'],['fargona',"Farg'ona"],['jizzax','Jizzax'],['xorazm','Xorazm'],['namangan','Namangan'],['navoiy','Navoiy'],['qashqadaryo','Qashqadaryo'],['qoraqalpoq',"Qoraqalpog'iston"],['samarqand','Samarqand'],['sirdaryo','Sirdaryo'],['surxondaryo','Surxondaryo']];   // tg-bot/digest.ts dagi REGIONS bilan bir xil
+const ST={on:['Faol','ok'],off:["O'chirilgan",'off'],pending:['Ruxsat kutmoqda','wait']};
+let B={tab:'groups',groups:null,cfg:null,can_read:true,bot:'WordDropUzBot'};
+
+function head(title,backId){ return `<div class="xm-head"><button class="xm-ib" id="${backId}" aria-label="Orqaga">${IBACK}</button><div class="xm-ht"><b>${esc(title)}</b></div></div>`; }
+function chips(id,list,cur){ return `<div class="xc-chips" id="${id}">${list.map(([v,n])=>`<button data-v="${esc(v)}" class="${String(cur)===String(v)?'on':''}">${esc(n)}</button>`).join('')}</div>`; }
+function bindChips(root,id,fn){ root.querySelectorAll(`#${id} button`).forEach(b=>b.onclick=()=>{ root.querySelectorAll(`#${id} button`).forEach(x=>x.classList.toggle('on',x===b)); fn(b.dataset.v); }); }
+const privacyNote=()=>B.can_read?'':`<div class="ba-warn"><b>Bot guruhda faqat buyruqlarni ko'ryapti.</b> @BotFather → /setprivacy → @${esc(B.bot)} → Disable. Keyin botni guruhdan chiqarib, qayta qo'shing.</div>`;
+
+/* ==================== Asosiy oyna ==================== */
+function openBot(){
+  view('tgBot'); renderBot();
+}
+window.__wdOpenBotAdmin=openBot;
+async function renderBot(){
+  const el=document.getElementById('tgBot'); if(!el) return;
+  el.innerHTML=head('Bot boshqaruvi','baBack')+`<div class="qx-tabs" role="tablist">${[['groups','Guruhlar'],['general','Umumiy']].map(([k,n])=>`<button data-t="${k}" class="${B.tab===k?'on':''}">${n}</button>`).join('')}</div><div class="xm-scroll" id="baBody"><div class="bk-busy"><b>Yuklanmoqda</b></div></div>`;
+  el.querySelector('#baBack').onclick=()=>closeView('tgBot');
+  el.querySelectorAll('.qx-tabs button').forEach(b=>b.onclick=()=>{ B.tab=b.dataset.t; renderBot(); });
+  if(B.tab==='groups') renderGroups(); else renderGeneral();
+}
+async function renderGroups(){
+  const b=document.getElementById('baBody');
+  const r=await api('groups'); if(!document.getElementById('baBody')) return;
+  if(r.__error){ b.innerHTML=`<div class="bk-busy"><b>${esc(r.msg||r.error)}</b></div>`; return; }
+  B.groups=r.groups; B.can_read=r.can_read; B.bot=r.bot||B.bot;
+  const day=new Date(Date.now()+5*3600e3).toISOString().slice(0,10);
+  b.innerHTML=privacyNote()+(r.groups.length?`<div class="ba-list">${r.groups.map(g=>{ const s=ST[g.status]||[g.status,'off']; const used=g.used_day===day?g.used:0;
+      return `<button class="ba-g" data-g="${g.chat_id}"><div class="ba-g-t"><b>${esc(g.title||'Guruh')}</b><span class="ba-st ${s[1]}">${s[0]}</span></div>
+        <div class="ba-g-m">${MODES.find(m=>m[0]===g.mode)?.[1]||g.mode} · ${HUMOR[g.humor]||''} hazil · bugun ${used}/${g.daily_limit} javob${g.learned_at?'':' · hali o\'rganilmagan'}</div></button>`; }).join('')}</div>`
+    :`<div class="ba-empty"><b>Bot hali guruhda emas</b><p>Telegram'da guruh sozlamalari → A'zo qo'shish → @${esc(B.bot)}. Guruh shu yerda paydo bo'ladi, siz ruxsat berasiz.</p></div>`)+
+    `<p class="rv-note">Botning o'zida ham boshqarish mumkin: @${esc(B.bot)} ga <b>/admin</b> deb yozing.</p>`;
+  b.querySelectorAll('[data-g]').forEach(x=>x.onclick=()=>openGroup(Number(x.dataset.g)));
+}
+async function renderGeneral(){
+  const b=document.getElementById('baBody');
+  const r=await api('bot_cfg'); if(!document.getElementById('baBody')) return;
+  if(r.__error){ b.innerHTML=`<div class="bk-busy"><b>${esc(r.msg||r.error)}</b></div>`; return; }
+  const c=r.cfg; B.can_read=r.can_read; B.bot=r.bot||B.bot;
+  b.innerHTML=privacyNote()+`
+    <h3 class="qx-h">Shaxsiy xabarlarga kim javob oladi</h3>
+    ${chips('baDm',[['all','Hammaga'],['linked','Ulanganlarga'],['none','Hech kimga']],c.dm)}
+    <p class="rv-note top">"Ulanganlarga" — faqat WordDrop hisobini botga ulaganlar Drop AI bilan suhbatlasha oladi. Kun so'zi va viktorina hammaga ishlaydi.</p>
+    <div class="xc xc-row"><div><b>Yangi guruhlarni men tasdiqlayman</b><span>Bot guruhga qo'shilsa, siz ruxsat bermaguncha jim turadi</span></div><button class="xc-tg ${c.approve_groups?'on':''}" id="baAp"><i></i></button></div>
+    <div class="xc xc-row"><div><b>Guruhlarga WordDrop e'lonlari</b><span>Faol guruhlarga foydali post: kun so'zi, viktorina yoki imkoniyat + ilova havolasi. 09:00–22:00 oralig'ida.</span></div><button class="xc-tg ${c.promo!==false?'on':''}" id="baPromo"><i></i></button></div>
+    <h3 class="qx-h">E'lon oralig'i</h3>
+    ${chips('baPh',[[3,'3 soat'],[5,'5 soat'],[8,'8 soat'],[12,'12 soat']],c.promo_hours||5)}
+    <p class="rv-note top">Guruh adminlari o'z guruhida <b>/reklama_off</b> deb e'lonlarni o'chira oladi. Juda tez-tez e'lon guruhdan chiqarib yuborilishga sabab bo'lishi mumkin.</p>
+    <div class="xc xc-row"><div><b>Ertalabki dayjest</b><span>Har kuni 8:00 da guruhlarga ob-havo, 3 ta yangilik va inglizcha so'zlar. Hududni har guruhning o'zida tanlaysiz.</span></div><button class="xc-tg ${c.digest!==false?'on':''}" id="baDig" aria-label="Ertalabki dayjest"><i></i></button></div>
+    <h3 class="qx-h">Yangi guruhlar uchun hazil darajasi</h3>
+    ${chips('baHu',HUMOR.map((n,i)=>[i,n]),c.humor)}
+    <h3 class="qx-h">Guruh a'zolari himoyasi</h3>
+    <p class="rv-note top">Drop tashqi ko'rinish, din, millat, oila, sog'liq va siyosat haqida hazillashmaydi. Yashirin eslatmalar guruhda hech qachon aytilmaydi. Har kim guruhda <b>/unut</b> deb yozib, Drop u haqida eslab qolganlarini o'chira oladi.</p>`;
+  bindChips(b,'baDm',v=>api('bot_cfg_set',{dm:v}));
+  bindChips(b,'baHu',v=>api('bot_cfg_set',{humor:Number(v)}));
+  bindChips(b,'baPh',v=>api('bot_cfg_set',{promo_hours:Number(v)}));
+  b.querySelector('#baPromo').onclick=e=>{ const on=!e.currentTarget.classList.contains('on'); e.currentTarget.classList.toggle('on',on); api('bot_cfg_set',{promo:on}); };
+  b.querySelector('#baDig').onclick=e=>{ const on=!e.currentTarget.classList.contains('on'); e.currentTarget.classList.toggle('on',on); api('bot_cfg_set',{digest:on}); };
+  b.querySelector('#baAp').onclick=e=>{ const on=!e.currentTarget.classList.contains('on'); e.currentTarget.classList.toggle('on',on); api('bot_cfg_set',{approve_groups:on}); };
+}
+
+/* ==================== Guruh ==================== */
+let G=null;
+async function openGroup(gid){
+  view('tgGroup');
+  const el=document.getElementById('tgGroup');
+  el.innerHTML=head('Guruh','bgBack')+`<div class="xm-scroll" id="bgBody"><div class="bk-busy"><b>Yuklanmoqda</b></div></div>`;
+  el.querySelector('#bgBack').onclick=()=>{ closeView('tgGroup'); if(document.getElementById('tgBot')) renderBot(); };
+  const r=await api('group_get',{chat_id:gid}); if(!document.getElementById('bgBody')) return;
+  if(r.__error){ el.querySelector('#bgBody').innerHTML=`<div class="bk-busy"><b>${esc(r.msg||r.error)}</b></div>`; return; }
+  G=r; renderGroup();
+  if(r.import&&r.import.state==='run') pollImport();
+}
+function renderGroup(){
+  const el=document.getElementById('tgGroup'); if(!el||!G) return;
+  const g=G.group; const set=p=>{ Object.assign(g,p); return api('group_set',{chat_id:g.chat_id,patch:p}); };
+  el.querySelector('.xm-ht b').textContent=g.title||'Guruh';
+  const muted=g.muted_until&&Date.parse(g.muted_until)>Date.now();
+  const hrs=[['','—']].concat(Array.from({length:24},(_,h)=>[h,String(h).padStart(2,'0')+':00']));
+  const sel=(id,v)=>`<select id="${id}" class="ba-sel">${hrs.map(([k,n])=>`<option value="${k}" ${String(v??'')===String(k)?'selected':''}>${n}</option>`).join('')}</select>`;
+  const imp=G.import;
+  el.querySelector('#bgBody').innerHTML=`
+    ${g.status==='pending'?`<div class="ba-warn"><b>Bu guruh ruxsat kutmoqda.</b> Yoqsangiz, Drop guruhda salomlashadi va ishlay boshlaydi.</div>`:''}
+    <div class="xc xc-row"><div><b>Drop shu guruhda gapiradi</b><span>${g.total_msgs} ta xabar ko'rdi</span></div><button class="xc-tg ${g.status==='on'?'on':''}" id="bgOn"><i></i></button></div>
+    ${g.inbox?`<p class="rv-note top">Bu guruh emas, kanalga yozilgan shaxsiy xabarlar bo'limi. Telegram bu yerga umumiy xabar yuborishga ruxsat bermaydi, shuning uchun dayjest va e'lonlar bormaydi.</p>`:`<div class="xc xc-row"><div><b>WordDrop e'lonlari</b><span>${g.last_promo_at?'Oxirgisi: '+new Date(g.last_promo_at).toLocaleString('uz-UZ',{day:'numeric',month:'numeric',hour:'2-digit',minute:'2-digit'}):'Hali yuborilmagan'}</span></div><button class="xc-tg ${g.promo!==false?'on':''}" id="bgPromo"><i></i></button></div>
+    <div class="xc xc-row"><div><b>Ertalabki dayjest</b><span>Har kuni 8:00 da ob-havo, yangiliklar va inglizcha so'zlar</span></div><button class="xc-tg ${g.digest!==false?'on':''}" id="bgDig" aria-label="Ertalabki dayjest"><i></i></button></div>
+    <div class="ba-row"><span>Ob-havo hududi</span><select id="bgReg" class="ba-sel" aria-label="Ob-havo hududi">${REGIONS.map(([k,n])=>`<option value="${k}" ${(g.region||'toshkent')===k?'selected':''}>${esc(n)}</option>`).join('')}</select></div>`}
+    <h3 class="qx-h">Qachon gapiradi</h3>
+    ${chips('bgMode',MODES.map(m=>[m[0],m[1]]),g.mode)}
+    <p class="rv-note top" id="bgModeN">${MODES.find(m=>m[0]===g.mode)?.[2]||''}</p>
+    <h3 class="qx-h">Hazil</h3>
+    ${chips('bgHu',HUMOR.map((n,i)=>[i,n]),g.humor)}
+    <h3 class="qx-h">Kuniga ko'pi bilan</h3>
+    ${chips('bgLim',[[20,'20'],[50,'50'],[100,'100'],[200,'200']],g.daily_limit)}
+    <div class="ba-row"><span>Jim soatlar</span>${sel('bgQf',g.quiet_from)}<i>—</i>${sel('bgQt',g.quiet_to)}</div>
+    <button class="xs-ghost" id="bgMute">${muted?'Yana gapirsin':'1 soat jim tursin'}</button>
+
+    <h3 class="qx-h">Drop guruhni qanday tushunadi</h3>
+    <textarea class="bk-ta" id="bgVibe" rows="5" placeholder="Drop hali o'rganmagan. Guruhda yozishmalar bo'lgach yoki tarixni yuklasangiz, shu yerda paydo bo'ladi.">${esc(g.vibe||'')}</textarea>
+    <div class="xs-row2"><button class="xs-ghost" id="bgLearn">Hozir o'rgansin</button><button class="xs-ghost" id="bgImp">Tarixni yuklash</button></div>
+    <input type="file" id="bgFile" accept=".json,application/json" hidden>
+    <div id="bgImpSt">${imp&&imp.state==='run'?impLine(imp):''}</div>
+    <p class="rv-note top">Telegram botlarga eski xabarlarni ko'rsatmaydi. Tarixni berish uchun Telegram Desktop'da: guruh → ⋮ → Export chat history → format <b>JSON</b>, faqat matn. Hosil bo'lgan result.json faylini shu yerga yuklang.</p>
+
+    <h3 class="qx-h">Drop uchun ko'rsatma</h3>
+    <textarea class="bk-ta" id="bgRules" rows="3" placeholder="Masalan: hammaga sen deb murojaat qil, futbol haqida ko'proq hazillash, har ertalab bitta ibora o'rgat">${esc(g.rules||'')}</textarea>
+    <h3 class="qx-h">Ichki hazillar</h3>
+    <textarea class="bk-ta" id="bgJokes" rows="3" placeholder="Guruhda hammaga ma'lum laqablar va voqealar — Drop hazilida ishlatadi">${esc(g.jokes||'')}</textarea>
+    <button class="xs-main" id="bgSave">Matnlarni saqlash</button>
+
+    <h3 class="qx-h">A'zolar <span class="ba-cnt">${G.members.length}</span></h3>
+    <div class="ba-list">${G.members.length?G.members.map(p=>`<button class="ba-p" data-p="${p.user_id}">
+        <span class="ba-av">${esc((p.first_name||p.username||'?').slice(0,1).toUpperCase())}</span>
+        <span class="ba-p-b"><b>${esc([p.first_name,p.last_name].filter(Boolean).join(' ')||'@'+(p.username||'—'))}</b><em>${p.username?'@'+esc(p.username)+' · ':''}${p.msg_count_group||0} xabar${p.ai_notes?' · kuzatilgan':''}</em></span>
+        <span class="ba-tags">${p.ignore?'<i class="t-ig">javob bermaydi</i>':''}${p.optout?'<i class="t-oo">/unut</i>':''}${p.secret_notes||p.public_notes?'<i class="t-nt">eslatma</i>':''}</span></button>`).join(''):`<div class="ba-empty"><p>A'zolar guruhda yozishgach shu yerda paydo bo'ladi.</p></div>`}</div>
+
+    <div class="ba-danger"><button class="rv-link" id="bgForget">Guruh xotirasini tozalash</button><button class="rv-link danger" id="bgLeave">Guruhdan chiqish</button></div>`;
+  const b=el.querySelector('#bgBody');
+  b.querySelector('#bgOn').onclick=e=>{ const on=!e.currentTarget.classList.contains('on'); e.currentTarget.classList.toggle('on',on); set({status:on?'on':'off'}).then(()=>showToast(on?"Drop guruhda yoqildi":"Drop guruhda o'chirildi",IC.info)); };
+  bindChips(b,'bgMode',v=>{ set({mode:v}); b.querySelector('#bgModeN').textContent=MODES.find(m=>m[0]===v)[2]; });
+  bindChips(b,'bgHu',v=>set({humor:Number(v)}));
+  if(!g.inbox){ b.querySelector('#bgPromo').onclick=e=>{ const on=!e.currentTarget.classList.contains('on'); e.currentTarget.classList.toggle('on',on); set({promo:on}); };
+  b.querySelector('#bgDig').onclick=e=>{ const on=!e.currentTarget.classList.contains('on'); e.currentTarget.classList.toggle('on',on); set({digest:on}); };
+  b.querySelector('#bgReg').onchange=e=>set({region:e.target.value}); }
+  bindChips(b,'bgLim',v=>set({daily_limit:Number(v)}));
+  b.querySelector('#bgQf').onchange=e=>set({quiet_from:e.target.value===''?null:Number(e.target.value)});
+  b.querySelector('#bgQt').onchange=e=>set({quiet_to:e.target.value===''?null:Number(e.target.value)});
+  b.querySelector('#bgMute').onclick=async()=>{ const m=g.muted_until&&Date.parse(g.muted_until)>Date.now(); await set({muted_until:m?null:new Date(Date.now()+3600e3).toISOString()}); renderGroup(); };
+  b.querySelector('#bgSave').onclick=async e=>{ e.currentTarget.disabled=true; const r=await set({vibe:b.querySelector('#bgVibe').value.trim(),rules:b.querySelector('#bgRules').value.trim(),jokes:b.querySelector('#bgJokes').value.trim()}); e.currentTarget.disabled=false; showToast(r.__error?r.msg:"Saqlandi",IC.info); };
+  b.querySelector('#bgLearn').onclick=async e=>{ const x=e.currentTarget; x.disabled=true; x.textContent="O'rganmoqda…"; const r=await api('group_learn',{chat_id:g.chat_id},90000); if(r.__error){ x.disabled=false; x.textContent="Hozir o'rgansin"; showToast(r.msg,IC.info); return; } openGroup(g.chat_id); showToast("Drop guruhni qayta o'rgandi",IC.info); };
+  b.querySelector('#bgImp').onclick=()=>b.querySelector('#bgFile').click();
+  b.querySelector('#bgFile').onchange=e=>{ const f=e.target.files&&e.target.files[0]; if(f) importFile(f); e.target.value=''; };
+  b.querySelector('#bgForget').onclick=async()=>{ if(!confirm("Drop bu guruh haqidagi umumiy xulosa va saqlangan xabarlarni unutadi. A'zolar haqidagi eslatmalar qoladi. Davom etaymi?")) return; await api('group_forget',{chat_id:g.chat_id}); openGroup(g.chat_id); };
+  b.querySelector('#bgLeave').onclick=async()=>{ if(!confirm("Drop guruhdan chiqadi. Qaytarish uchun uni guruhga qayta qo'shasiz. Chiqsinmi?")) return; await api('group_leave',{chat_id:g.chat_id}); closeView('tgGroup'); showToast("Drop guruhdan chiqdi",IC.info); if(document.getElementById('tgBot')) renderBot(); };
+  b.querySelectorAll('[data-p]').forEach(x=>x.onclick=()=>openPerson(Number(x.dataset.p)));
+}
+const impLine=s=>`<div class="ba-imp"><i style="width:${Math.round(100*(s.done||0)/Math.max(1,s.total||1))}%"></i></div><p class="rv-note">Drop tarixni o'qiyapti: ${s.done||0}/${s.total||'…'} qism</p>`;
+
+/* Telegram Desktop eksporti (result.json) → qisqa qatorlar */
+function parseExport(j){
+  const msgs=Array.isArray(j&&j.messages)?j.messages:[];
+  const flat=t=>Array.isArray(t)?t.map(x=>typeof x==='string'?x:(x&&x.text)||'').join(''):String(t||'');
+  const out=[];
+  for(const m of msgs){
+    if(m.type!=='message') continue;
+    const uid=Number(String(m.from_id||'').replace(/^user/,''))||0;
+    let text=flat(m.text).trim();
+    if(!text&&m.media_type==='voice_message') text='[ovozli xabar]';
+    if(!text||!uid) continue;
+    out.push({uid,name:String(m.from||'—').slice(0,64),text:text.slice(0,400)});
+  }
+  return {title:j&&j.name, lines:out.slice(-3000)};
+}
+async function importFile(f){
+  if(f.size>60e6){ showToast("Fayl juda katta (60 MB dan oshmasin)",IC.info); return; }
+  let j; try{ j=JSON.parse(await f.text()); }catch(e){ showToast("Bu JSON fayl emas. Eksportda JSON formatini tanlang",IC.info); return; }
+  const p=parseExport(j);
+  if(p.lines.length<5){ showToast("Faylda matnli xabarlar topilmadi",IC.info); return; }
+  if(p.title&&G.group.title&&p.title!==G.group.title&&!confirm(`Fayl "${p.title}" guruhiga tegishli. Baribir "${G.group.title}" uchun yuklaymi?`)) return;
+  const st=document.getElementById('bgImpSt'); if(st) st.innerHTML=impLine({done:0,total:0});
+  const r=await api('group_import',{chat_id:G.group.chat_id,lines:p.lines},60000);
+  if(r.__error){ showToast(r.msg,IC.info); if(st) st.innerHTML=''; return; }
+  showToast(`${r.lines} ta xabar yuborildi — Drop o'qiyapti`,IC.info);
+  pollImport();
+}
+function pollImport(){
+  const gid=G&&G.group.chat_id; let n=0;
+  const iv=setInterval(async()=>{
+    n++; const st=document.getElementById('bgImpSt');
+    if(!st||n>60){ clearInterval(iv); return; }
+    const r=await api('group_get',{chat_id:gid}); if(r.__error) return;
+    const s=r.import||{};
+    if(s.state==='done'){ clearInterval(iv); G=r; renderGroup(); showToast("Drop guruh tarixini o'rganib chiqdi",IC.info); return; }
+    st.innerHTML=impLine(s);
+  },5000);
+}
+
+/* ==================== A'zo ==================== */
+function openPerson(uid){
+  const p=G.members.find(x=>Number(x.user_id)===uid); if(!p) return;
+  const name=[p.first_name,p.last_name].filter(Boolean).join(' ')||'@'+(p.username||'—');
+  const l=openSheet(`<div class="ba-ps">
+    <h2>${esc(name)}</h2><p class="tgl-who">${p.username?'@'+esc(p.username)+' · ':''}${p.msg_count_group||0} xabar${p.optout?' · <b>/unut qilgan</b>':''}</p>
+    ${p.bio?`<p class="ba-bio">${esc(p.bio)}</p>`:''}
+    <div class="xc xc-row"><div><b>Drop bu odamga javob bermasin</b><span>Guruhda ham, shaxsiy chatda ham</span></div><button class="xc-tg ${p.ignore?'on':''}" id="bpIg"><i></i></button></div>
+    <label class="bk-lbl">Drop kuzatuvi</label>
+    <textarea class="bk-ta" id="bpAi" rows="3" placeholder="Drop hali bu odam haqida xulosa qilmagan">${esc(p.ai_notes||'')}</textarea>
+    <label class="bk-lbl">Yashirin eslatma <i style="font-weight:400;color:var(--i5)">— faqat Drop tushunishi uchun, guruhda aytilmaydi</i></label>
+    <textarea class="bk-ta" id="bpSec" rows="3" placeholder="Masalan: imtihondan yiqilgan, shu mavzuda hazil qilmasin">${esc(p.secret_notes||'')}</textarea>
+    <label class="bk-lbl">Ochiq hazil <i style="font-weight:400;color:var(--i5)">— guruhga ma'lum narsa, Drop ishlatishi mumkin</i></label>
+    <textarea class="bk-ta" id="bpPub" rows="2" placeholder="Masalan: laqabi 'Professor', doim kechikadi">${esc(p.public_notes||'')}</textarea>
+    <button class="rv-go" id="bpSave"><span>Saqlash</span></button></div>`);
+  if(p.optout){ ['bpAi','bpSec','bpPub'].forEach(id=>{ const t=l.querySelector('#'+id); t.disabled=true; }); l.querySelector('#bpSave').insertAdjacentHTML('beforebegin','<p class="rv-note">Bu odam /unut buyrug\'ini bergan — u haqida eslatma yozib bo\'lmaydi.</p>'); }
+  l.querySelector('#bpIg').onclick=async e=>{ const on=!e.currentTarget.classList.contains('on'); e.currentTarget.classList.toggle('on',on); p.ignore=on; await api('person_set',{user_id:uid,patch:{ignore:on}}); };
+  l.querySelector('#bpSave').onclick=async()=>{
+    if(p.optout){ closeSheet(); return; }
+    const patch={ai_notes:l.querySelector('#bpAi').value.trim(),secret_notes:l.querySelector('#bpSec').value.trim(),public_notes:l.querySelector('#bpPub').value.trim()};
+    const r=await api('person_set',{user_id:uid,patch}); if(r.__error){ showToast(r.msg,IC.info); return; }
+    Object.assign(p,patch); closeSheet(); showToast("Saqlandi",IC.info); renderGroup();
+  };
+}
+
+/* ==================== v106: PROMOKODLAR (admin) ====================
+   Promokod to'liq Pro beradi (wd_pro.until uzayadi). Cheklovlar: necha kun, nechta odam (standart 1),
+   amal qilish muddati, faqat yangi foydalanuvchilar. Yaratish: wd_promo_create (faqat admin). */
+const PM={days:7,max:1,n:1,custom:'',until:'',onlyNew:false,note:'',made:null};
+function openPromoAdmin(){ view('tgPromo'); renderPromoAdmin(); }
+window.__wdOpenPromoAdmin=openPromoAdmin;
+async function renderPromoAdmin(){
+  const el=document.getElementById('tgPromo'); if(!el) return;
+  el.innerHTML=head('Promokodlar','pmaBack')+`<div class="xm-scroll" id="pmaBody"></div>`;
+  el.querySelector('#pmaBack').onclick=()=>closeView('tgPromo');
+  const b=el.querySelector('#pmaBody');
+  const one=PM.max===1;
+  b.innerHTML=`
+    <h3 class="qx-h">Necha kun Pro beradi</h3>
+    ${chips('pmaD',[[3,'3 kun'],[7,'7 kun'],[14,'14 kun'],[30,'30 kun'],[90,'90 kun'],[365,'1 yil']],PM.days)}
+    <h3 class="qx-h">Nechta odam ishlata oladi</h3>
+    ${chips('pmaM',[[1,'Bir martalik'],[10,'10 kishi'],[50,'50 kishi'],[100,'100 kishi'],[1000,'1000 kishi']],PM.max)}
+    <p class="rv-note top">${one?"Bir martalik kod — eng xavfsiz: tarqalib ketsa ham faqat bir kishi ishlatadi. Bir nechta odamga bersangiz, har biriga alohida kod yarating.":"Bitta kodni shuncha odam ishlata oladi (har kim bir marta). Kanal yoki aksiya uchun qulay."}</p>
+    ${one?`<h3 class="qx-h">Nechta kod yaratish</h3>${chips('pmaN',[[1,'1 ta'],[5,'5 ta'],[10,'10 ta'],[25,'25 ta'],[50,'50 ta']],PM.n)}`:`
+    <h3 class="qx-h">O'z kodingiz <i style="font-weight:400;color:var(--i5)">— ixtiyoriy, masalan BAHOR2026</i></h3>
+    <input class="bk-in pma-in" id="pmaCode" maxlength="32" placeholder="Bo'sh qoldirsangiz — avtomatik" value="${esc(PM.custom)}" autocapitalize="characters" spellcheck="false">`}
+    <h3 class="qx-h">Amal qilish muddati <i style="font-weight:400;color:var(--i5)">— ixtiyoriy</i></h3>
+    <input class="bk-in pma-in" id="pmaUntil" type="date" value="${esc(PM.until)}">
+    <div class="xc xc-row"><div><b>Faqat yangi foydalanuvchilar</b><span>Ilgari hech qachon Pro bo'lmaganlar ishlata oladi</span></div><button class="xc-tg ${PM.onlyNew?'on':''}" id="pmaNew"><i></i></button></div>
+    <h3 class="qx-h">Izoh <i style="font-weight:400;color:var(--i5)">— kimga yoki nima uchun</i></h3>
+    <input class="bk-in pma-in" id="pmaNote" maxlength="120" placeholder="Masalan: Instagram aksiya, o'qituvchi Dilnoza" value="${esc(PM.note)}">
+    <button class="rv-go pma-go" id="pmaMake"><span>${one&&PM.n>1?`${PM.n} ta kod yaratish`:'Promokod yaratish'}</span></button>
+    <div id="pmaMade">${PM.made?madeHtml(PM.made):''}</div>
+    <h3 class="qx-h" style="margin-top:26px">Yaratilgan promokodlar</h3>
+    <div id="pmaList"><div class="bk-busy"><b>Yuklanmoqda</b></div></div>`;
+  bindChips(b,'pmaD',v=>{ PM.days=Number(v); });
+  bindChips(b,'pmaM',v=>{ PM.max=Number(v); if(PM.max!==1) PM.n=1; save(); renderPromoAdmin(); });
+  bindChips(b,'pmaN',v=>{ PM.n=Number(v); const g=b.querySelector('#pmaMake span'); if(g) g.textContent=PM.n>1?`${PM.n} ta kod yaratish`:'Promokod yaratish'; });
+  function save(){ const c=b.querySelector('#pmaCode'); if(c) PM.custom=c.value; PM.until=b.querySelector('#pmaUntil').value; PM.note=b.querySelector('#pmaNote').value; }
+  b.querySelector('#pmaNew').onclick=e=>{ PM.onlyNew=!PM.onlyNew; e.currentTarget.classList.toggle('on',PM.onlyNew); };
+  b.querySelector('#pmaMake').onclick=async e=>{
+    save(); const btn=e.currentTarget; const custom=PM.max===1?'':PM.custom.trim().toUpperCase().replace(/\s+/g,'');
+    if(custom&&!/^[A-Z0-9-]{4,32}$/.test(custom)){ showToast("Kod 4–32 belgi: lotin harflari, raqam va «-»",IC.info); return; }
+    btn.disabled=true;
+    const until=PM.until?new Date(PM.until+'T23:59:59+05:00').toISOString():null;
+    const {data,error}=await window.__sb.rpc('wd_promo_create',{p_days:PM.days,p_max:PM.max,p_n:PM.max===1?PM.n:1,p_code:custom||null,p_valid_until:until,p_only_new:PM.onlyNew,p_note:PM.note.trim()||null});
+    btn.disabled=false;
+    if(error){ showToast(/duplicate|unique/i.test(error.message)?"Bu kod allaqachon mavjud":("Yaratilmadi: "+error.message),IC.info); return; }
+    PM.made={codes:data.codes,days:PM.days,max:PM.max}; PM.custom='';
+    const m=b.querySelector('#pmaMade'); m.innerHTML=madeHtml(PM.made); bindMade(m); loadPromoList();
+  };
+  if(PM.made) bindMade(b.querySelector('#pmaMade'));
+  loadPromoList();
+}
+function madeHtml(x){
+  return `<div class="pma-made"><div class="pma-made-h"><b>${x.codes.length>1?x.codes.length+' ta kod tayyor':'Kod tayyor'}</b><span>${x.days} kun Pro · ${x.max===1?'bir martalik':x.max+' kishi'}</span></div>
+    <div class="pma-codes">${x.codes.map(c=>`<code>${esc(c)}</code>`).join('')}</div>
+    <div class="pma-made-a"><button class="btn-sec" data-pma-copy>Nusxa olish</button><button class="btn-sec" data-pma-share>Bot havolasi</button></div>
+    <p class="rv-note">Foydalanuvchi kodni ilovadagi Pro oynasida yoki botda kiritadi: <b>/promo ${esc(x.codes[0])}</b></p></div>`;
+}
+function bindMade(m){
+  const cp=m.querySelector('[data-pma-copy]'); if(cp) cp.onclick=async()=>{ try{ await navigator.clipboard.writeText(PM.made.codes.join('\n')); showToast('Nusxalandi',IC.check); }catch(e){ showToast("Nusxalab bo'lmadi",IC.info); } };
+  const sh=m.querySelector('[data-pma-share]'); if(sh) sh.onclick=async()=>{ const t=PM.made.codes.map(c=>`https://t.me/WordDropUzBot?start=promo_${c}`).join('\n'); try{ await navigator.clipboard.writeText(t); showToast('Havola nusxalandi',IC.check); }catch(e){} };
+}
+async function loadPromoList(){
+  const box=document.getElementById('pmaList'); if(!box) return;
+  const {data,error}=await window.__sb.from('wd_promo_codes').select('code,days,max_uses,used,valid_until,only_new,note,active,created_at').order('created_at',{ascending:false}).limit(150);
+  if(!document.getElementById('pmaList')) return;
+  if(error){ box.innerHTML=`<div class="bk-busy"><b>${esc(error.message)}</b></div>`; return; }
+  if(!data.length){ box.innerHTML='<p class="rv-note">Hali promokod yaratilmagan.</p>'; return; }
+  const now=Date.now();
+  box.innerHTML=`<div class="pma-list">${data.map(x=>{ const exp=x.valid_until&&Date.parse(x.valid_until)<now, full=x.used>=x.max_uses;
+    const st=!x.active?['O\'chirilgan','off']:exp?['Muddati o\'tgan','off']:full?['Ishlatilgan','done']:['Faol','on'];
+    return `<div class="pma-row"><div class="pma-r1"><code>${esc(x.code)}</code><span class="pma-st ${st[1]}">${st[0]}</span></div>
+      <div class="pma-r2">${x.days} kun · ${x.used}/${x.max_uses} ishlatildi${x.valid_until?' · '+new Date(x.valid_until).toLocaleDateString('uz-UZ')+' gacha':''}${x.only_new?' · faqat yangilar':''}${x.note?' · '+esc(x.note):''}</div>
+      <div class="pma-r3"><button data-pc="${esc(x.code)}">Nusxa</button>${!full&&!exp?`<button data-pt="${esc(x.code)}" data-on="${x.active?0:1}">${x.active?'O\'chirish':'Yoqish'}</button>`:''}</div></div>`; }).join('')}</div>`;
+  box.querySelectorAll('[data-pc]').forEach(x=>x.onclick=async()=>{ try{ await navigator.clipboard.writeText(x.dataset.pc); showToast('Nusxalandi',IC.check); }catch(e){} });
+  box.querySelectorAll('[data-pt]').forEach(x=>x.onclick=async()=>{ const {error}=await window.__sb.rpc('wd_promo_set_active',{p_code:x.dataset.pt,p_active:x.dataset.on==='1'}); if(error) showToast(error.message,IC.info); loadPromoList(); });
+}
+document.addEventListener('click',e=>{ if(e.target.closest&&e.target.closest('#rPromoAdm')) openPromoAdmin(); });
+document.addEventListener('click',e=>{ if(e.target.closest&&e.target.closest('#rBot')) openBot(); });
+document.addEventListener('click',e=>{ if(e.target.closest&&e.target.closest('#rStats')) window.__wdOpenStats&&window.__wdOpenStats(); });
+// Botdagi "Ilovada boshqarish" tugmasi: app.html#bot
+function autoOpen(){ try{ if(/(^#|[#&])bot(&|$)/.test(location.hash||'')){ let n=0; const iv=setInterval(()=>{ n++; if(window.__wdIsSignedIn&&window.__wdIsSignedIn()){ clearInterval(iv); openBot(); } else if(n>40) clearInterval(iv); },500); } }catch(e){} }
+if(document.readyState==='complete') autoOpen(); else window.addEventListener('load',autoOpen);
+})();
+
+</script>
+<script>
+/* ==================================================================
+   v97: WORDDROP PRO — Telegram Stars
+   ------------------------------------------------------------------
+   To'lov Telegram ichida (Mini App: WebApp.openInvoice) yoki
+   t.me invoice havolasi orqali. Pro holati serverda (wd_pro);
+   Drop AI limiti serverda ham tekshiriladi (wd_drop_bump).
+   ================================================================== */
+(function(){
+const esc = s => String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const api=(a,x,t)=>window.__wdTgApi(a,x,t);
+const MO=['yanvar','fevral','mart','aprel','may','iyun','iyul','avgust','sentabr','oktabr','noyabr','dekabr'];
+const fmtDay=s=>{ const d=new Date(s); return `${d.getDate()}-${MO[d.getMonth()]} ${d.getFullYear()}`; };
+// Hammaga bepul muddat (server: free=true). Kun doim Toshkent vaqtida yoziladi.
+const bepulKun=s=>{ const d=new Date(Date.parse(s)+18e6); return `${d.getUTCDate()}-${MO[d.getUTCMonth()]}`; };
+const STAR='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.8-4.9 4.6 1.3 6.6L12 17.2 6.1 20.5l1.3-6.6L2.5 9.3l6.6-.8z"/></svg>';
+const CHECK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+let P=null, pick='y1';
+
+function apply(){
+  const pro=!!(P&&P.pro);
+  window.__wdIsPro=pro;
+  // Seriya himoyasi: har oy 2 ta streak muzlatgich (jami 4 tadan oshmaydi)
+  try{ const R=window.__wdRoom; if(pro&&R){ R.inv=R.inv||{}; const m=new Date().toISOString().slice(0,7); if(R.proFreeze!==m){ R.inv.freeze=Math.min(4,(R.inv.freeze||0)+2); R.proFreeze=m; saveState(); showToast("Pro: bu oy uchun 2 ta streak muzlatgich qo'shildi",IC.info); } } }catch(e){}
+  try{ if(window.__wdSetDropMax) window.__wdSetDropMax(pro?100:20); }catch(e){}
+  document.documentElement.classList.toggle('is-pro',pro);
+}
+async function refresh(){
+  if(!(window.__wdIsSignedIn&&window.__wdIsSignedIn())) return null;
+  const r=await api('pro_status'); if(r.__error) return null;
+  P=r; window.__wdPro=r; apply(); return r;
+}
+window.__wdProRefresh=refresh;
+// Ishga tushganda (sessiya tayyor bo'lgach) holatni olamiz
+(async()=>{ try{ await window.__sbReady; }catch(e){} setTimeout(refresh,1500); })();
+
+/* Profil bloki */
+window.__wdProProfileBlock=function(){
+  const pro=P&&P.pro;
+  return `${window.__wdXatBlock?window.__wdXatBlock():''}<div class="card settings-block pro-row-card"><div class="srow" id="rPro"><div class="icw pro-ic">${STAR}</div><div class="slabel">WordDrop Pro</div><div class="sval">${pro?(P.free?bepulKun(P.until)+' oxirigacha bepul':fmtDay(P.until)+' gacha'):'Stars bilan'}</div><div class="schev">${IC.chevR}</div></div></div>`;
+};
+window.__wdProBadge=function(){ return P&&P.pro?'<span class="pro-badge">Pro</span>':''; };
+document.addEventListener('click',e=>{ if(e.target.closest&&e.target.closest('#rPro, [data-open-pro]')) openPro(); });
+
+/* ==================== Pro oynasi (v100: toza tariflar sahifasi) ====================
+   Andoza: Spotify Premium, Duolingo Super, Telegram Premium — tarif tepada, oyiga narx katta,
+   imkoniyatlar ro'yxati, qisqa taqqoslash va savol-javob. Bezak emas, aniq ma'lumot. */
+const MONTHS={m1:1,m3:3,y1:12};
+const ORDER=['y1','m3','m1'];
+const I={
+  ai:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.9A8 8 0 1 1 21 12z"/><path d="M8.5 11h7M8.5 14.5h4"/></svg>',
+  book:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5M9 8h6M9 11.5h4"/></svg>',
+  week:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18M8.5 15.5l2 2 4-4"/></svg>',
+  shield:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5.5c0 4.3-3 8-7 9.5-4-1.5-7-5.2-7-9.5V6z"/><path d="M9 12l2 2 4-4"/></svg>',
+  ring:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/></svg>',
+  chart:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>',
+  gift:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="5" rx="1.5"/><path d="M5 13v7h14v-7M12 8v12M12 8C10.5 5 7 4.5 7 6.5S10 8 12 8zM12 8c1.5-3 5-3.5 5-1.5S14 8 12 8z"/></svg>',
+  chevR:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>',
+  chev:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>'};
+const IBK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>';
+const PERKS=[
+  ['chart',"Multilevel imtihonlari va chuqur tahlil","Cheksiz sinov imtihonlari, har bir javob tahlili, Writing va Speaking bo'yicha to'liq AI baholash, zaif joylar, o'sish grafigi va shaxsiy reja. Bepul hisobda — bitta cheklangan urinish.",'deep'],
+  ['ai',"Drop AI — kuniga 100 ta savol","Grammatika, tarjima, Speaking mashqi va ovozli javoblar. Bepul hisobda 20 ta.",'meter'],
+  ['book',"Pro kitobchalar","Kuchliroq AI tuzadi, muharrir tarjima va javoblarni tekshiradi. Pro muqovalar va bosmaxona sifatidagi PDF."],
+  ['week',"Haftalik shaxsiy kitobcha","Drop eng ko'p adashgan so'zlaringizdan 7 kunlik takror kitobchasini tuzadi."],
+  ['shield',"Seriya himoyasi","Har oy 2 ta streak muzlatgich. Bir-ikki kun kira olmasangiz ham seriya saqlanadi."],
+  ['ring',"Pro ramka va ranglar","«Pro tomchi» ramkasi, barcha ramka va ism ranglari, profilda Pro belgisi."]];
+const CMP=[["Darslar, so'zlar, takrorlash","✓","✓"],["Multilevel imtihonlari","1 marta","Cheksiz"],["Multilevel natijasi","Ball va daraja","To'liq tahlil"],["Drop AI savollari","20 / kun","100 / kun"],["Kitobcha sifati","Oddiy","Pro"],["Haftalik kitobcha","—","✓"],["Streak muzlatgich","Do'kondan","2 ta / oy"],["Ramka va ranglar","Do'kondan","Hammasi"]];
+const FAQ=[
+  ["Telegram Stars nima?","Telegram ichidagi raqamli to'lov birligi. To'lov oynasida yetmasa, o'sha yerning o'zida sotib olasiz — karta raqamini WordDrop ko'rmaydi."],
+  ["Obunani qanday bekor qilaman?","Shu sahifada «Obunani bekor qilish» tugmasi yoki botda /pro. Pro to'langan muddat oxirigacha ishlaydi, keyin pul yechilmaydi."],
+  ["Pulni qaytarish mumkinmi?","Ha, xariddan keyin 7 kun ichida, Pro deyarli ishlatilmagan bo'lsa. Botda /paysupport ga yozing."],
+  ["Pro boshqa qurilmada ham ishlaydimi?","Ha. Pro WordDrop hisobingizga yoziladi: telefon, kompyuter va Telegram ichida bir xil."],
+  ["Bepul nima qoladi?","Barcha darslar, so'zlar, takrorlash, duel va liga — har doim bepul. Pro faqat qo'shimcha imkoniyatlar."]];
+function head(){ return `<header class="px-top"><button class="px-back" id="pvBack" aria-label="Orqaga">${IBK}</button><span class="px-brand"><i>${STAR}</i>WordDrop Pro</span></header>`; }
+async function openPro(){
+  window.__wdTgView('proView');
+  const el=document.getElementById('proView'); el.classList.add('px');
+  el.innerHTML=`${head()}<div class="xm-scroll px-scroll" id="pvBody"><div class="px-skel"><span></span><span></span><span></span></div></div>`;
+  el.querySelector('#pvBack').onclick=()=>window.__wdTgCloseView('proView');
+  if(!(window.__wdIsSignedIn&&window.__wdIsSignedIn())){ drawGuest(); return; }
+  await refresh(); draw();
+}
+function perksHtml(){
+  return `<ul class="px-perks">${PERKS.map(([i,t,d,meter])=>`<li><span class="px-ic">${I[i]}</span><div><b>${t}</b><p>${d}</p>${meter==='deep'?DEEP_PREV:''}${meter==='meter'?`
+    <div class="px-meter" aria-label="Kunlik Drop AI savollari: bepul 20, Pro 100"><div><span>Bepul</span><i style="--w:20%"></i><em>20</em></div><div class="pro"><span>Pro</span><i style="--w:100%"></i><em>100</em></div></div>`:''}</div></li>`).join('')}</ul>`;
+}
+const DEEP_PREV=`<div class="px-deep" aria-hidden="true"><div><span>Part 2 · Eslatma</span><i class="r" style="--w:38%"></i><em>3/6</em></div><div><span>Part 4 · Xarita</span><i class="y" style="--w:60%"></i><em>3/5</em></div><div><span>Part 6 · Ma'ruza</span><i class="g" style="--w:86%"></i><em>5/6</em></div><p>B2 gacha: Listening'da yana <b>3 ta</b> to'g'ri javob</p></div>`;
+/* v104: jonli «aurora» sarlavha */
+function heroHtml(title,sub){
+  return `<section class="px-hero px-aur"><i class="a1"></i><i class="a2"></i><i class="a3"></i>
+    <span class="px-tw t1">${STAR}</span><span class="px-tw t2">${STAR}</span><span class="px-tw t3">${STAR}</span>
+    <div class="px-hc"><span class="px-chip">${STAR}WordDrop Pro</span><h1>${title}</h1>${sub?`<p>${sub}</p>`:''}</div></section>`;
+}
+function invHtml(){ return `<button type="button" class="px-inv" id="pxInv"><span class="px-inv-ic">${I.gift}</span><span class="px-inv-t"><b>3 do'st = 7 kun Pro bepul</b><small>Do'stlaringizni taklif qiling — har 3 tasi uchun 7 kun</small></span><span class="px-inv-ch">${I.chevR}</span></button>`; }
+function faqHtml(){ return `<div class="px-faq">${FAQ.map(([q,a])=>`<details><summary>${esc(q)}${I.chev}</summary><p>${esc(a)}</p></details>`).join('')}</div>`; }
+function drawGuest(){
+  const b=document.getElementById('pvBody'); if(!b) return;
+  b.innerHTML=`${heroHtml("Ko'proq mashq, kamroq to'xtash","Pro WordDrop hisobingizga yoziladi. Avval kiring yoki ro'yxatdan o'ting — bir daqiqa.")}
+    <div class="px-pad"><button class="px-cta" id="pvIn"><span>Kirish yoki ro'yxatdan o'tish</span></button>
+    <h2 class="px-h">Pro'da nimalar bor</h2>${perksHtml()}<h2 class="px-h">Savollar</h2>${faqHtml()}</div>`;
+  b.querySelector('#pvIn').onclick=()=>{ window.__wdTgCloseView('proView'); try{ openAuthSheet('signup'); }catch(e){} };
+}
+function draw(){
+  const b=document.getElementById('pvBody'); if(!b) return;
+  if(!P){ b.innerHTML=`<section class="px-hero"><h1>Ma'lumot yuklanmadi</h1><p>Internetni tekshirib, sahifani qayta oching.</p></section>`; return; }
+  const plans=ORDER.map(id=>(P.plans||[]).find(p=>p.id===id)).filter(Boolean);
+  const base=(P.plans||[]).find(p=>p.id==='m1'); const baseM=base?base.stars:149;
+  if(!plans.find(p=>p.id===pick)) pick=(plans[0]||{}).id;
+  let status='';
+  if(P.pro&&P.free){
+    status=`<section class="px-status"><div class="px-st-h"><b>Pro hammaga bepul</b><span>${bepulKun(P.until)} oxirigacha</span></div>
+      <p>Muddat o'zi tugaydi, hech narsa yechilmaydi. Hozir Pro olsangiz, to'langan kunlaringiz undan keyin boshlanadi.</p></section>`;
+  } else if(P.pro){
+    const total=(MONTHS[P.plan]||1)*30, left=Math.max(0,Math.ceil((Date.parse(P.until)-Date.now())/864e5));
+    const pct=Math.max(3,Math.min(100,Math.round(left/Math.max(total,left)*100)));
+    status=`<section class="px-status"><div class="px-st-h"><b>Pro faol</b><span>${fmtDay(P.until)} gacha</span></div>
+      <div class="px-bar" role="progressbar" aria-valuenow="${left}" aria-valuemin="0" aria-valuemax="${Math.max(total,left)}"><i style="--w:${pct}%"></i></div>
+      <p>${left} kun qoldi${P.sub_active?' · obuna har 30 kunda o\'zi yangilanadi':''}</p></section>`;
+  }
+  b.innerHTML=`${P.pro?heroHtml('Pro faol — zo\'r!','Barcha imkoniyatlar ochiq. Multilevel chuqur tahlili va 100 ta AI savoli sizni kutmoqda.'):heroHtml("Ko'proq mashq, kamroq to'xtash","Asosiy darslar har doim bepul. Pro — Multilevel chuqur tahlili, kuniga 100 ta AI savoli, sifatli kitobchalar va seriya himoyasi.")}
+    <div class="px-pad">${status}${P.pro?'':invHtml()}
+      <h2 class="px-h">${P.pro?'Muddatni uzaytirish':'Tarifni tanlang'}</h2>
+      <div class="px-plans" role="radiogroup" aria-label="Tarif">${plans.map(p=>{ const m=MONTHS[p.id]||1, per=Math.round(p.stars/m), save=m>1?Math.round((1-p.stars/(baseM*m))*100):0;
+        const note=p.sub?"Obuna · har 30 kunda, istalgan vaqt bekor qilasiz":`${p.stars} ⭐ bir martalik · avtomatik yechilmaydi`;
+        return `<button type="button" role="radio" aria-checked="${p.id===pick}" class="px-plan${p.id===pick?' on':''}" data-p="${p.id}">
+          ${p.id==='y1'?'<span class="px-tag">Eng foydali</span>':''}
+          <span class="px-dot"></span>
+          <span class="px-pl"><b>${esc(p.label)}${save>0?`<em>${save}% tejaysiz</em>`:''}</b><small>${note}</small></span>
+          <span class="px-pp">${m>1?`<s>${baseM}</s>`:''}<b>${per}</b><small>⭐ / oy</small></span></button>`; }).join('')}</div>
+      <div class="px-promo" id="pxPromo"><button type="button" class="px-promo-t" id="pxPromoT">${I.gift}<span>Promokodingiz bormi?</span>${I.chev}</button>
+        <div class="px-promo-f"><input id="pxPromoIn" maxlength="32" placeholder="WD-XXXX-XXXX" autocomplete="off" autocapitalize="characters" spellcheck="false"><button type="button" id="pxPromoGo">Faollashtirish</button></div>
+        <p class="px-promo-e" id="pxPromoE"></p></div>
+      <h2 class="px-h">Pro'da nimalar bor</h2>${perksHtml()}
+      <h2 class="px-h">Bepul va Pro</h2>
+      <table class="px-cmp"><thead><tr><th scope="col"><span class="sr">Imkoniyat</span></th><th scope="col">Bepul</th><th scope="col" class="pro">Pro</th></tr></thead>
+        <tbody>${CMP.map(r=>`<tr><th scope="row">${esc(r[0])}</th><td>${esc(r[1])}</td><td class="pro">${esc(r[2])}</td></tr>`).join('')}</tbody></table>
+      <h2 class="px-h">Savollar</h2>${faqHtml()}
+      <p class="px-fine">To'lov Telegram ichida, Telegram Stars orqali qabul qilinadi. <a href="terms.html#pro" target="_blank" rel="noopener">Pro shartlari</a> · yordam: botda /paysupport</p>
+      ${P.pro&&P.sub_active?'<button type="button" class="px-cancel" id="proCancel">Obunani bekor qilish</button>':''}
+    </div>
+    <div class="px-dock"><button type="button" class="px-cta" id="proBuy"><span></span><b></b></button><small id="pxNote"></small></div>`;
+  const setCta=()=>{ const c=plans.find(p=>p.id===pick); if(!c) return; const cta=b.querySelector('#proBuy');
+    cta.querySelector('span').textContent=c.sub?(P.pro?"Obunani yangilash":"Obuna bo'lish"):(P.pro?`${c.label}ga uzaytirish`:`${c.label}ga olish`);
+    cta.querySelector('b').innerHTML=STAR+c.stars;
+    b.querySelector('#pxNote').textContent=c.sub?"Har 30 kunda yechiladi · istalgan vaqt bekor qilish mumkin":"Bir martalik to'lov · avtomatik yechilmaydi"; };
+  setCta();
+  b.querySelectorAll('[data-p]').forEach(x=>x.onclick=()=>{
+    pick=x.dataset.p;
+    b.querySelectorAll('[data-p]').forEach(y=>{ const on=y===x; y.classList.toggle('on',on); y.setAttribute('aria-checked',on); });
+    setCta();
+  });
+  b.querySelector('#proBuy').onclick=buy;
+  const iv=b.querySelector('#pxInv'); if(iv) iv.onclick=()=>{ if(window.__wdOpenInvite) window.__wdOpenInvite(); };
+  // v106: promokod
+  const pw=b.querySelector('#pxPromo'), pin=b.querySelector('#pxPromoIn'), pe=b.querySelector('#pxPromoE'), pg=b.querySelector('#pxPromoGo');
+  b.querySelector('#pxPromoT').onclick=()=>{ pw.classList.toggle('open'); if(pw.classList.contains('open')) setTimeout(()=>pin.focus(),60); };
+  const pgo=async()=>{ pg.disabled=true; pg.textContent='Tekshirilmoqda…'; pe.textContent='';
+    const r=window.__wdRedeemPromo?await window.__wdRedeemPromo(pin.value):{ok:false,msg:'Qayta urinib ko\'ring'};
+    pg.disabled=false; pg.textContent='Faollashtirish';
+    if(!r.ok){ pe.textContent=r.msg||'Promokod qabul qilinmadi'; return; }
+    await refresh(); draw(); if(window.__wdPromoProWin) window.__wdPromoProWin(r); };
+  pg.onclick=pgo; pin.addEventListener('keydown',e=>{ if(e.key==='Enter') pgo(); });
+  const c=b.querySelector('#proCancel'); if(c) c.onclick=async()=>{
+    if(!confirm(`Obuna bekor qilinsinmi? Pro ${fmtDay(P.until)} gacha ishlashda davom etadi.`)) return;
+    const r=await api('pro_cancel'); showToast(r.__error||r.ok===false?(r.msg||r.error||'Bekor qilinmadi'):'Obuna bekor qilindi',IC.info); await refresh(); draw();
+  };
+}
+async function buy(e){
+  const b=e.currentTarget; b.disabled=true; const old=b.innerHTML; b.innerHTML='<span>To\'lov oynasi ochilmoqda…</span>';
+  const r=await api('pro_invoice',{plan:pick},30000);
+  b.disabled=false; b.innerHTML=old;
+  if(r.__error||!r.link){ showToast(r.msg||r.error||"To'lov oynasi ochilmadi",IC.info); return; }
+  const W=window.Telegram&&window.Telegram.WebApp;
+  if(W&&W.openInvoice&&window.__wdInTelegram){
+    W.openInvoice(r.link,status=>{ if(status==='paid') waitPaid(); else if(status==='failed') showToast("To'lov o'tmadi",IC.info); });
+  } else {
+    window.open(r.link,'_blank','noopener');
+    showToast("Telegram'da to'lovni tasdiqlang — Pro shu yerda o'zi yoqiladi",IC.info);
+    waitPaid(180000);
+  }
+}
+async function waitPaid(limit){
+  const was=P&&P.until; const end=Date.now()+(limit||60000);
+  while(Date.now()<end){
+    await new Promise(r=>setTimeout(r,3500));
+    const r=await refresh();
+    if(r&&r.pro&&r.until!==was){ draw(); showToast("Pro yoqildi — rahmat! ⭐",IC.check||IC.info); try{ if(typeof renderProfile==='function'&&document.querySelector('#screen-profile.active, #screen-profile.on')) renderProfile(); }catch(e){} return; }
+  }
+}
+window.__wdOpenPro=openPro;
+})();
+
+</script>
+
+<script src="xat.v1.js?z=3a62da1e"></script>
+<script src="tosh.v13.js"></script>
+<script src="dars.v9.js"></script>
+<script src="app.1-boshi.75a69217.js"></script>
+
+<script src="app.2-shablonlar.6052af76.js"></script>
+<script src="fr-a1-u1.v2.js"></script>
+<script src="fr-a1-u2.v2.js"></script>
+<script src="fr-a1-u3.v2.js"></script>
+<script src="fr-a1-u4.v2.js"></script>
+<script src="fr-a1-u5.v2.js"></script>
+<script src="fr-a1-test.v1.js"></script>
+<script src="fr-a1.v3.js"></script>
+<script src="fr-tools.v2.js"></script>
+
+<script>
+/* ========== 3. SO'ZLAR ========== */
+const WORD_CATS_EN=[
+  {id:'work',title:"Ish va Karyera",words:[
+    {term:"deadline",pos:"noun",tr:"muddat",ipa:"/ˈdedlaɪn/",def:"Ish tugatilishi kerak bo'lgan aniq belgilangan vaqt.",ex:"We need to finish the report before the deadline."},
+    {term:"negotiate",pos:"verb",tr:"muzokara olib bormoq",ipa:"/nɪˈɡəʊʃieɪt/",def:"Kelisha olmagan masalada o'zaro murosaga kelish uchun gaplashish.",ex:"They negotiated a better salary before signing the contract."},
+    {term:"delegate",pos:"verb",tr:"topshirmoq",ipa:"/ˈdelɪɡeɪt/",def:"Vazifani boshqa birovga bajarish uchun topshirish.",ex:"A good manager knows how to delegate tasks effectively."},
+    {term:"proficient",pos:"adj",tr:"malakali",ipa:"/prəˈfɪʃənt/",def:"Muayyan sohada yuqori darajada mahoratli.",ex:"She is proficient in three languages."},
+    {term:"initiative",pos:"noun",tr:"tashabbus",ipa:"/ɪˈnɪʃətɪv/",def:"Biror ishni birinchi bo'lib, mustaqil ravishda boshlash qobiliyati.",ex:"He showed great initiative by fixing the problem himself."},
+  ]},
+  {id:'emotions',title:"His-tuyg'ular",words:[
+    {term:"overwhelmed",pos:"adj",tr:"bosib ketilgan",ipa:"/ˌəʊvəˈwelmd/",def:"Juda ko'p narsadan his-tuyg'u yoki vazifa yukidan charchagan holat.",ex:"She felt overwhelmed by the amount of homework."},
+    {term:"relieved",pos:"adj",tr:"yengil tortgan",ipa:"/rɪˈliːvd/",def:"Xavotir yoki og'irlikdan qutulgach paydo bo'ladigan yengillik hissi.",ex:"He was relieved when the exam results came out."},
+    {term:"anxious",pos:"adj",tr:"xavotirli",ipa:"/ˈæŋkʃəs/",def:"Kelajakdagi noaniqlik haqida tashvishlanish holati.",ex:"I'm anxious about the interview tomorrow."},
+    {term:"content",pos:"adj",tr:"qanoatlangan",ipa:"/kənˈtent/",def:"Hozirgi holatdan mamnun va tinch bo'lish.",ex:"She seems content with her simple lifestyle."},
+  ]},
+  {id:'thinking',title:"Fikrlash va Tahlil",words:[
+    {term:"assume",pos:"verb",tr:"taxmin qilmoq",ipa:"/əˈsjuːm/",def:"Dalilsiz biror narsani rost deb qabul qilish.",ex:"Don't assume he agrees just because he's silent."},
+    {term:"perspective",pos:"noun",tr:"nuqtai nazar",ipa:"/pəˈspektɪv/",def:"Voqealarga qarashning ma'lum bir usuli yoki tomoni.",ex:"Try to see the situation from her perspective."},
+    {term:"contradict",pos:"verb",tr:"qarama-qarshi kelmoq",ipa:"/ˌkɒntrəˈdɪkt/",def:"Aytilgan gapga zid bo'lgan fikrni bildirish.",ex:"His actions contradict what he said earlier."},
+    {term:"justify",pos:"verb",tr:"asoslamoq",ipa:"/ˈdʒʌstɪfaɪ/",def:"Biror qarorning to'g'riligini dalillar bilan ko'rsatish.",ex:"She justified her decision with solid data."},
+  ]},
+  {id:'academic',title:"Akademik yozuv",words:[
+    {term:"significant",pos:"adj",tr:"muhim, ahamiyatli",ipa:"/sɪɡˈnɪfɪkənt/",def:"E'tiborga molik darajada katta yoki ta'sirli.",ex:"The study found a significant improvement in results."},
+    {term:"consequently",pos:"adv",tr:"natijada",ipa:"/ˈkɒnsɪkwəntli/",def:"Oldingi gapdan kelib chiqadigan natijani bildiruvchi bog'lovchi.",ex:"The flight was delayed; consequently, we missed our connection."},
+    {term:"hypothesis",pos:"noun",tr:"gipoteza",ipa:"/haɪˈpɒθəsɪs/",def:"Tekshirilishi kerak bo'lgan ilmiy taxmin.",ex:"The scientists tested their hypothesis through experiments."},
+  ]},
+  {id:'comm',title:"Muloqot",words:[
+    {term:"articulate",pos:"adj",tr:"aniq ifodalaydigan",ipa:"/ɑːˈtɪkjʊlət/",def:"Fikrni aniq va tushunarli tarzda bayon eta oladigan.",ex:"She is very articulate when explaining complex ideas."},
+    {term:"persuade",pos:"verb",tr:"ishontirmoq",ipa:"/pəˈsweɪd/",def:"Birovni dalillar orqali fikrini o'zgartirishga undash.",ex:"He tried to persuade his team to accept the new plan."},
+    {term:"concise",pos:"adj",tr:"qisqa va lo'nda",ipa:"/kənˈsaɪs/",def:"Ortiqcha so'zlarsiz, aniq va qisqa ifodalangan.",ex:"Please keep your answers concise and clear."},
+  ]},
+];
+/* Fransuz tilida — fransuzcha tayyor to'plamlar (learnlang.v1.js) */
+const WORD_CATS=(window.__wdIsFr && Array.isArray(window.__WD_FR_CATS) && window.__WD_FR_CATS.length) ? window.__WD_FR_CATS : WORD_CATS_EN;
+
+/* ===== MENING SO'ZLARIM — qutidan chiqqan + devorga qo'yilgan so'zlar bir joyda ===== */
+function myWordsAll(){
+  const map=new Map();
+  // 1) SRS: bosqichlarda (qutidan) o'rganilgan so'zlar — ta'rif va misol bilan
+  try{
+    Object.values(window.__wdSrs||{}).forEach(it=>{
+      if(!it||!it.t) return;
+      const k=String(it.t).toLowerCase();
+      map.set(k,{term:it.t, tr:it.tr||'', ipa:it.ipa||'', ex:it.ex||'',
+                 ts:it.ts||0, reps:it.reps||0, ok:it.ok||0, src:'box'});
+    });
+  }catch(e){}
+  // 2) So'z devori: devorga yozilgan kartalar
+  try{
+    (window.__wdWallWords||[]).forEach(w=>{
+      if(!w||!w.en) return;
+      const k=String(w.en).toLowerCase();
+      const old=map.get(k);
+      if(old){ old.src='both'; if(!old.tr) old.tr=w.uz||''; if(!old.ts) old.ts=w.ts||0; }
+      else map.set(k,{term:w.en, tr:w.uz||'', ipa:'', ex:'', ts:w.ts||0, reps:0, ok:0, src:'wall'});
+    });
+  }catch(e){}
+  return [...map.values()].sort((a,b)=>(b.ts||0)-(a.ts||0)); // yangilari tepada
+}
+let __wdWordsView='mine', __wdWordsFilter='all', __wdWordsQuery='';
+function openSoonSheet(){
+  const done=completedLevels.size;
+  const left=Math.max(0,TOTAL_LEVELS-done);
+  openSheet(`
+    <div class="soon-hero">
+      <div class="soon-badge">
+        <svg viewBox="0 0 24 24"><path d="M12 3 L13.9 9.1 L20 11 L13.9 12.9 L12 19 L10.1 12.9 L4 11 L10.1 9.1 Z"/><circle cx="18.5" cy="5.5" r="1.6"/><circle cx="6" cy="17.5" r="1.2"/></svg>
+      </div>
+      <h2>2-mavsum · tez kunda</h2>
+      <p class="desc">Yo'l shu yerda tugamaydi. ${TOTAL_LEVELS} bosqichdan keyin yangi mavsum ochiladi —
+      yangi so'z to'plamlari, yangi duel rejimlari va kitob javoni uchun yangi asarlar bilan.</p>
+    </div>
+    <div class="soon-list">
+      <div class="soon-it"><i></i><div><b>Yangi bosqichlar</b><span>Keyingi daraja so'zlari va grammatika</span></div></div>
+      <div class="soon-it"><i></i><div><b>Yangi duel rejimlari</b><span>Talaffuz bo'yicha bellashuv ustida ishlanmoqda</span></div></div>
+      <div class="soon-it"><i></i><div><b>Kitob javoniga yangi asarlar</b><span>Orwell, Dostoyevskiy, Zamyatin va boshqalar</span></div></div>
+    </div>
+    <div class="soon-prog">
+      ${left>0
+        ? `<b>${done} / ${TOTAL_LEVELS}</b><span>Yangi mavsumgacha ${left} bosqich qoldi</span>`
+        : `<b>Barcha ${TOTAL_LEVELS} bosqich tugadi</b><span>Siz tayyorsiz — yangilikni birinchi bo'lib bilasiz</span>`}
+    </div>
+    <p class="soon-note">Aniq sana hali belgilanmagan. Tayyor bo'lganda ilovada e'lon qilamiz.</p>`);
+}
+function renderWords(activeCat){
+  if(__wdWordsView==='mine'){ renderMyWords(); return; }
+  renderWordSets(activeCat);
+}
+function renderMyWords(){
+  const sec=screens.words;
+  const all=myWordsAll();
+  const q=__wdWordsQuery.trim().toLowerCase();
+  let list=all.filter(w=>{
+    if(__wdWordsFilter==='box' && w.src==='wall') return false;
+    if(__wdWordsFilter==='wall' && w.src==='box') return false;
+    if(!q) return true;
+    return w.term.toLowerCase().includes(q) || (w.tr||'').toLowerCase().includes(q);
+  });
+  const nBox=all.filter(w=>w.src!=='wall').length;
+  const nWall=all.filter(w=>w.src!=='box').length;
+  let rows='';
+  list.forEach((w,i)=>{
+    const rid='mw-'+i;
+    const tag = w.src==='wall' ? '<span class="mw-tag wall">devor</span>'
+              : w.src==='both' ? '<span class="mw-tag both">quti + devor</span>'
+              : '<span class="mw-tag box">quti</span>';
+    const hasDetail = !!(w.ex || w.ipa);
+    rows+=`
+      <div class="wrow" data-row="${rid}">
+        <div class="wm">
+          <div class="wtop"><span class="wterm">${escapeHtml(w.term)}</span>${tag}</div>
+          <div class="wtr">${escapeHtml(w.tr||'—')} ${w.ipa?`<span style="color:var(--i3);font-size:11px">${escapeHtml(w.ipa)}</span>`:''}</div>
+        </div>
+        <button class="spk-btn" data-term="${escapeHtml(w.term)}" title="Eshitish">${IC.spk}</button>
+        ${hasDetail?`<div class="wchev">${IC.chevR}</div>`:''}
+      </div>
+      ${hasDetail?`<div class="wdetail" id="wd-${rid}"><div class="inner">
+        ${w.ex?`<div class="dex">"${escapeHtml(w.ex)}"</div>`:''}
+        ${w.reps?`<div class="dlbl" style="margin-top:8px">Takrorlangan: ${w.reps} marta</div>`:''}
+      </div></div>`:''}`;
+  });
+  const empty=`<div class="mw-empty">
+      <div class="mw-empty-ic">${IC.book||IC.about}</div>
+      <b>${q?'Topilmadi':'Lug\'atingiz hali bo\'sh'}</b>
+      <span>${q?'Boshqa so\'z bilan qidirib ko\'ring':'Bosqichlarni o\'ynang yoki xonangizdagi so\'z devoriga so\'z qo\'shing — barchasi shu yerda to\'planadi.'}</span>
+    </div>`;
+  sec.innerHTML=`
+    <div class="shd"><div><h1>So'zlar</h1><p>Sizning shaxsiy lug'atingiz</p></div>
+      <button class="ps-launch" id="psLaunch"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11 C5.5 14.6 8.4 17.5 12 17.5 C15.6 17.5 18.5 14.6 18.5 11 M12 17.5 V21 M8.5 21 H15.5"/></svg>Talaffuz</button>
+    </div>
+    <div class="mw-seg">
+      <button class="mw-sg on" data-view="mine">Mening so'zlarim</button>
+      <button class="mw-sg" data-view="sets">To'plamlar</button>
+    </div>
+    <div class="mw-bar">
+      <input class="mw-search" id="mwQ" type="search" placeholder="So'z yoki tarjima bo'yicha qidirish" value="${escapeHtml(__wdWordsQuery)}">
+    </div>
+    <div class="cat-chips">
+      <div class="cat-chip ${__wdWordsFilter==='all'?'active':''}" data-f="all">Hammasi ${all.length}</div>
+      <div class="cat-chip ${__wdWordsFilter==='box'?'active':''}" data-f="box">Qutidan ${nBox}</div>
+      <div class="cat-chip ${__wdWordsFilter==='wall'?'active':''}" data-f="wall">Devordan ${nWall}</div>
+    </div>
+    <div class="sscroll">
+      ${list.length?`<div class="wcb"><div class="card">${rows}</div></div>`:empty}
+    </div>`;
+  wireWordsCommon(sec);
+  const qi=sec.querySelector('#mwQ');
+  if(qi) qi.addEventListener('input',()=>{
+    __wdWordsQuery=qi.value;
+    const pos=qi.selectionStart; renderMyWords();
+    const nq=screens.words.querySelector('#mwQ');
+    if(nq){ nq.focus(); try{ nq.setSelectionRange(pos,pos); }catch(e){} }
+  });
+  sec.querySelectorAll('.cat-chip').forEach(c=>c.addEventListener('click',()=>{
+    __wdWordsFilter=c.dataset.f; renderMyWords();
+  }));
+  const psL=sec.querySelector('#psLaunch');
+  if(psL) psL.addEventListener('click',()=>{
+    const src=myWordsAll().filter(w=>w.tr).map(w=>({term:w.term,tr:w.tr,ipa:w.ipa,ex:w.ex,def:''}));
+    if(!window.__wdOpenStudio){ showToast("Studiya yuklanmoqda, bir oz kuting",IC.info); return; }
+    if(src.length){
+      window.__wdOpenStudio(src,"Mening so'zlarim");
+    } else {
+      const cat = (typeof WORD_CATS!=='undefined' && WORD_CATS[0]) ? WORD_CATS[0] : null;
+      if(cat && cat.words && cat.words.length){
+        showToast("Lug'atingiz bo'sh — tayyor to'plam bilan boshlaymiz",IC.info);
+        window.__wdOpenStudio(cat.words, cat.title);
+      } else {
+        showToast("Avval bir nechta so'z o'rganing",IC.info);
+      }
+    }
+  });
+}
+function wireWordsCommon(sec){
+  sec.querySelectorAll('.mw-sg').forEach(b=>b.addEventListener('click',()=>{
+    __wdWordsView=b.dataset.view; renderWords();
+  }));
+  sec.querySelectorAll('.wrow').forEach(row=>{
+    row.addEventListener('click',e=>{
+      if(e.target.closest('.spk-btn'))return;
+      const id=row.dataset.row;
+      const det=document.getElementById(`wd-${id}`);
+      if(!det) return;
+      const isOpen=row.classList.contains('open');
+      sec.querySelectorAll('.wrow.open').forEach(r=>{ r.classList.remove('open');
+        const d=document.getElementById(`wd-${r.dataset.row}`); if(d) d.style.maxHeight=null; });
+      if(!isOpen){ row.classList.add('open'); det.style.maxHeight=det.scrollHeight+'px'; }
+    });
+  });
+  sec.querySelectorAll('.spk-btn').forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();speak(b.dataset.term)}));
+}
+function renderWordSets(activeCat){
+  const sec=screens.words;
+  const activeId=activeCat||WORD_CATS[0].id;
+  const chips=WORD_CATS.map(c=>`<div class="cat-chip ${c.id===activeId?'active':''}" data-cat="${c.id}">${c.title}</div>`).join('');
+  const cats=WORD_CATS.filter(c=>c.id===activeId);
+  let blocks='';
+  cats.forEach(cat=>{
+    let rows='';
+    cat.words.forEach((w,i)=>{
+      const rid=`${cat.id}-${i}`;
+      rows+=`
+        <div class="wrow" data-row="${rid}">
+          <div class="wm">
+            <div class="wtop"><span class="wterm">${w.term}</span><span class="wpos">${w.pos}</span></div>
+            <div class="wtr">${w.tr} <span style="color:var(--i3);font-size:11px">${w.ipa||''}</span></div>
+          </div>
+          <button class="spk-btn" data-term="${w.term}" title="Eshitish">${IC.spk}</button>
+          <div class="wchev">${IC.chevR}</div>
+        </div>
+        <div class="wdetail" id="wd-${rid}">
+          <div class="inner">
+            <div class="dlbl">Ma'nosi</div>
+            <div>${w.def}</div>
+            <div class="dex">"${w.ex}"</div>
+          </div>
+        </div>`;
+    });
+    blocks+=`<div class="wcb"><h3>${cat.title}</h3><div class="card">${rows}</div></div>`;
+  });
+  sec.innerHTML=`<div class="shd"><div><h1>So'zlar</h1><p>Tayyor to'plamlar</p></div><button class="ps-launch" id="psLaunch"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11 C5.5 14.6 8.4 17.5 12 17.5 C15.6 17.5 18.5 14.6 18.5 11 M12 17.5 V21 M8.5 21 H15.5"/></svg>Talaffuz</button></div>
+    <div class="mw-seg">
+      <button class="mw-sg" data-view="mine">Mening so'zlarim</button>
+      <button class="mw-sg on" data-view="sets">To'plamlar</button>
+    </div>
+    <div class="cat-chips">${chips}</div><div class="sscroll">${blocks}</div>`;
+  const psL=sec.querySelector('#psLaunch');
+  if(psL) psL.addEventListener('click',()=>{
+    const cat=WORD_CATS.find(c=>c.id===activeId)||WORD_CATS[0];
+    if(window.__wdOpenStudio) window.__wdOpenStudio(cat.words, cat.title);
+    else showToast("Studiya yuklanmoqda, bir oz kuting",IC.info);
+  });
+  sec.querySelectorAll('.cat-chip').forEach(c=>c.addEventListener('click',()=>renderWordSets(c.dataset.cat)));
+  wireWordsCommon(sec);
+}
+renderWords();
+</script>
+
+<script>
+/* ========== 6. TALAFFUZ STUDIYASI — mikrofon orqali talaffuz mashqi ==========
+   To'liq qurilmada ishlaydi: SpeechRecognition (mikrofon → matn) + TTS (namuna ovoz).
+   Groq (AI) faqat ixtiyoriy "yangi gaplar" tugmasi uchun ishlatiladi. */
+(function(){
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  const OV = document.getElementById('ps-overlay');
+  let ST=null, rec=null, recActive=false;
+
+  /* ---- matn yordamchilari ---- */
+  function norm(s){ return String(s||'').toLowerCase().replace(/[^a-z0-9'\s]/g,' ').replace(/\s+/g,' ').trim(); }
+  function toks(s){ const n=norm(s); return n?n.split(' '):[]; }
+  function lev(a,b){
+    const m=a.length,n=b.length; if(!m)return n; if(!n)return m;
+    let prev=Array.from({length:n+1},(_,i)=>i), cur=new Array(n+1);
+    for(let i=1;i<=m;i++){ cur[0]=i;
+      for(let j=1;j<=n;j++) cur[j]=Math.min(prev[j]+1,cur[j-1]+1,prev[j-1]+(a[i-1]===b[j-1]?0:1));
+      [prev,cur]=[cur,prev];
+    }
+    return prev[n];
+  }
+  function ratio(a,b){ const L=Math.max(a.length,b.length); return L?1-lev(a,b)/L:1; }
+  /* LCS — nishon so'zlaridan qaysilari eshitilganini belgilaydi */
+  function markHits(tgt,heard){
+    const m=tgt.length,n=heard.length;
+    const dp=Array.from({length:m+1},()=>new Array(n+1).fill(0));
+    for(let i=1;i<=m;i++)for(let j=1;j<=n;j++)
+      dp[i][j]= tgt[i-1]===heard[j-1] ? dp[i-1][j-1]+1 : Math.max(dp[i-1][j],dp[i][j-1]);
+    const hit=new Array(m).fill(false); let i=m,j=n;
+    while(i>0&&j>0){
+      if(tgt[i-1]===heard[j-1]){ hit[i-1]=true;i--;j--; }
+      else if(dp[i-1][j]>=dp[i][j-1]) i--; else j--;
+    }
+    return { hit, matched:hit.filter(Boolean).length };
+  }
+  /* raw so'zlarga moslangan ball: punktuatsiya avtomatik "hit" */
+  function scoreWords(rawWords, heardTxt){
+    const heard=toks(heardTxt), idx=[], tgt=[];
+    rawWords.forEach((w,k)=>{ const t=norm(w); if(t){ idx.push(k); tgt.push(t); } });
+    const hitRaw=new Array(rawWords.length).fill(true);
+    if(!tgt.length) return { pct:0, hit:hitRaw };
+    if(tgt.length===1){
+      const best=Math.max(0,...(heard.length?heard:['']).map(w=>ratio(tgt[0],w)));
+      hitRaw[idx[0]]=best>=0.7;
+      return { pct:Math.round(best*100), hit:hitRaw };
+    }
+    const {hit,matched}=markHits(tgt,heard);
+    hit.forEach((h,k)=>{ hitRaw[idx[k]]=h; });
+    return { pct:Math.round(matched/tgt.length*100), hit:hitRaw };
+  }
+  function pct2col(p){ return p>=85?'#34D399':p>=60?'#FBBF24':'#F87171'; }
+
+  /* ---- ikonlar ---- */
+  const MIC=`<svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11 C5.5 14.6 8.4 17.5 12 17.5 C15.6 17.5 18.5 14.6 18.5 11 M12 17.5 V21 M8.5 21 H15.5"/></svg>`;
+  const NEXT=`<svg viewBox="0 0 24 24"><path d="M8 5 L15 12 L8 19"/></svg>`;
+  const SPK=`<svg viewBox="0 0 24 24"><path d="M4 9.5 H7.5 L12.5 5 V19 L7.5 14.5 H4 Z"/><path d="M16 8.5 C17.2 9.7 17.2 14.3 16 15.5 M18.5 6 C21 8.5 21 15.5 18.5 18"/></svg>`;
+  const BACK=`<svg viewBox="0 0 24 24"><path d="M15 5 L8 12 L15 19"/></svg>`;
+  const BOLT=`<svg viewBox="0 0 24 24"><path d="M13 3 L5 13 H11 L10 21 L18 10 H12 Z"/></svg>`;
+  const AIS=`<svg viewBox="0 0 24 24"><path d="M12 3 L13.6 8.4 L19 10 L13.6 11.6 L12 17 L10.4 11.6 L5 10 L10.4 8.4 Z"/></svg>`;
+
+  function micLbl(t){ const e=document.getElementById('psMicLbl'); if(e) e.textContent=t||''; }
+  function setRecUI(on){ recActive=on; const b=document.getElementById('psMic'); if(b) b.classList.toggle('rec',on); }
+
+  function buildQueue(words,mode){
+    const arr=[];
+    (words||[]).forEach(w=>{ if(!w) return;
+      if(mode==='sent'){ const ex=w.ex||w.example; if(ex) arr.push({text:String(ex),ipa:'',tr:w.tr||'',word:w}); }
+      else if(w.term){ arr.push({text:String(w.term),ipa:w.ipa||'',tr:w.tr||'',word:w}); }
+    });
+    return arr;
+  }
+
+  function shell(){
+    OV.innerHTML=`
+      <div class="ps-top">
+        <button class="ps-back" id="psBack">${BACK}</button>
+        <div class="ps-titles"><h3>Talaffuz studiyasi</h3><p id="psSub"></p></div>
+        <div class="ps-score">${BOLT}<span id="psScore">0</span></div>
+      </div>
+      <div class="ps-seg">
+        <button data-m="word" id="psMword">So'zlar</button>
+        <button data-m="sent" id="psMsent">Gaplar</button>
+      </div>
+      <div class="ps-body">
+        <div class="ps-card">
+          <div class="ps-ipa" id="psIpa"></div>
+          <div class="ps-target" id="psTarget"></div>
+          <div class="ps-tr" id="psTr"></div>
+          <button class="ps-listen" id="psListen">${SPK} Tinglash</button>
+        </div>
+        <div class="ps-heard" id="psHeard"></div>
+        <div class="ps-result" id="psResult"></div>
+      </div>
+      <div class="ps-controls">
+        <div class="ps-bar"><i id="psProg"></i></div>
+        <div class="ps-mic-row">
+          <button class="ps-side" id="psAI" title="AI yangi gaplar">${AIS}</button>
+          <button class="ps-mic" id="psMic">${MIC}</button>
+          <button class="ps-side" id="psNext" title="Keyingi">${NEXT}</button>
+        </div>
+        <div class="ps-mic-lbl" id="psMicLbl"></div>
+      </div>`;
+    document.getElementById('psBack').addEventListener('click',back);
+    document.getElementById('psListen').addEventListener('click',()=>{ if(ST&&ST.cur) speak(ST.cur.text); });
+    document.getElementById('psMic').addEventListener('click',toggleRec);
+    document.getElementById('psNext').addEventListener('click',()=>next());
+    document.getElementById('psMword').addEventListener('click',()=>setMode('word'));
+    document.getElementById('psMsent').addEventListener('click',()=>setMode('sent'));
+    document.getElementById('psAI').addEventListener('click',aiMore);
+  }
+
+  function setMode(m,force){
+    if(!ST) return;
+    if(!force && ST.mode===m) return;
+    ST.mode=m;
+    let q=buildQueue(ST.words,m);
+    if(!q.length && m==='sent'){ if(typeof showToast==='function') showToast("Bu to'plamda misol gaplar yo'q",IC.info); ST.mode='word'; q=buildQueue(ST.words,'word'); }
+    document.getElementById('psMword').classList.toggle('on',ST.mode==='word');
+    document.getElementById('psMsent').classList.toggle('on',ST.mode==='sent');
+    ST.queue=q; ST.i=0; render();
+  }
+
+  function render(){
+    if(!ST) return;
+    stopRec();
+    const q=ST.queue;
+    if(!q.length){ document.getElementById('psTarget').textContent='—'; return; }
+    if(ST.i>=q.length){ finish(); return; }
+    ST.cur=q[ST.i];
+    ST.cur.raw=ST.cur.text.split(/\s+/).filter(Boolean);
+    const big=document.getElementById('psTarget');
+    big.className='ps-target'+(ST.mode==='sent'?' small':'');
+    big.innerHTML=ST.cur.raw.map(w=>`<span class="w">${escapeHtml(w)}</span>`).join(' ');
+    document.getElementById('psIpa').textContent = ST.cur.ipa? ST.cur.ipa.replace(/^\/|\/$/g,'') : '';
+    document.getElementById('psTr').textContent = ST.cur.tr||'';
+    document.getElementById('psHeard').innerHTML='';
+    document.getElementById('psResult').innerHTML='';
+    document.getElementById('psSub').textContent = `${ST.i+1} / ${q.length} · ${ST.sub}`;
+    document.getElementById('psScore').textContent = ST.correct;
+    document.getElementById('psProg').style.width = (ST.i/q.length*100)+'%';
+    micLbl(SR?'Gapirish uchun mikrofonni bosing':"Bu qurilma mikrofonli tekshiruvni qo'llamaydi — namunani tinglab, takrorlang");
+    setTimeout(()=>{ if(ST&&ST.cur&&!OV.hidden) speak(ST.cur.text); },250);
+  }
+
+  /* ---- MIKROFON (tuzatilgan) ----
+     Ilgari har bosishda YANGI SpeechRecognition yaratilar, lekin eskisi
+     to'xtatilmas edi. Eski nusxalar hodisalari bilan "tirik" qolib, brauzerda
+     to'planardi — natijada bir necha marta mashq qilgandan keyin mikrofon
+     ochilmay qolardi ("limitdek narsa") va faqat ilovani qayta yuklash
+     yordam berardi. Endi:
+       • har bir seansga raqam (recSeq) beriladi — eski hodisalar e'tiborsiz,
+       • yangisini boshlashdan oldin eskisi abort qilinadi va hodisalari uziladi,
+       • InvalidStateError bo'lsa — bir marta kutib qayta urinadi,
+       • qotib qolishga qarshi qorovul (watchdog) taymer bor,
+       • recActive har qanday holatda ham tozalanadi. */
+  let recSeq=0, recWD=null, recBusy=false, recTxt='';
+
+  function killRec(){
+    if(recWD){ clearTimeout(recWD); recWD=null; }
+    if(rec){
+      const r=rec; rec=null;
+      try{ r.onresult=null; r.onerror=null; r.onend=null; r.onstart=null; }catch(e){}
+      try{ r.abort ? r.abort() : r.stop(); }catch(e){}
+    }
+  }
+  function stopRec(){ recSeq++; killRec(); recBusy=false; setRecUI(false); }
+
+  function toggleRec(){
+    if(!ST||!ST.cur) return;
+    if(!SR){ speak(ST.cur.text); micLbl("Namuna ijro etildi — takrorlab ayting, so'ng ▶ bilan keyingisiga o'ting"); return; }
+    if(recActive){
+      // Foydalanuvchi o'zi to'xtatdi — aytganini yo'qotmaymiz, baholaymiz
+      const said=recTxt;
+      stopRec();
+      if(said) evaluate(said); else micLbl("To'xtatildi — mikrofonni bosib qayta urining");
+      return;
+    }
+    if(recBusy) return;                       // ikki marta tez bosishdan himoya
+    startRec(0);
+  }
+
+  function startRec(retry){
+    recSeq++;
+    const my=recSeq;
+    killRec();
+    recBusy=true;
+    try{ speechSynthesis.cancel(); }catch(e){}
+    try{ if(window.__wdServerStop) window.__wdServerStop(); }catch(e){}
+
+    let r;
+    try{ r=new SR(); }
+    catch(e){ recBusy=false; setRecUI(false); micLbl("Mikrofon ochilmadi — brauzerni yangilang"); return; }
+    rec=r;
+    r.lang=(window.__wdLearnLang==='fr')?'fr-FR':'en-US'; r.interimResults=true; r.maxAlternatives=4; r.continuous=false;
+
+    let finals=[], interim='', gotAny=false;
+    recTxt='';
+    const alive=()=>my===recSeq && rec===r;
+    const curTxt=()=>(window.__wdSRJoin?window.__wdSRJoin(finals.filter(Boolean)):finals.filter(Boolean).join(' ')).trim();
+
+    r.onresult=(ev)=>{
+      if(!alive()||!ST||!ST.cur) return;
+      gotAny=true; interim='';
+      for(let k=ev.resultIndex;k<ev.results.length;k++){
+        const rr=ev.results[k];
+        if(rr.isFinal){
+          // eng mos alternativani tanlaymiz; INDEKS bo'yicha yozamiz (qo'shmaymiz)
+          let bAlt=rr[0].transcript,bSc=-1;
+          for(let a=0;a<rr.length;a++){ const s=scoreWords(ST.cur.raw,rr[a].transcript).pct; if(s>bSc){ bSc=s; bAlt=rr[a].transcript; } }
+          finals[k]=bAlt;
+        } else interim+=rr[0].transcript;
+      }
+      recTxt=curTxt();
+      showHeard((recTxt+' '+interim).trim());
+    };
+
+    r.onerror=(e)=>{
+      if(!alive()) return;
+      const code=(e&&e.error)||'';
+      recBusy=false; setRecUI(false);
+      if(code==='not-allowed'||code==='service-not-allowed'){
+        micLbl("Mikrofonga ruxsat berilmadi — brauzer sozlamalaridan yoqing");
+      }else if(code==='audio-capture'){
+        micLbl("Mikrofon topilmadi — qurilmani tekshiring");
+      }else if(code==='no-speech'){
+        micLbl("Ovoz eshitilmadi — mikrofonni bosib yana gapiring");
+      }else if(code==='network'){
+        micLbl("Internet uzildi — ulanib, qayta urining");
+      }else if(code==='aborted'){
+        micLbl("Mikrofonni bosib gapiring");
+      }else{
+        micLbl("Qayta urinib ko'ring");
+      }
+    };
+
+    r.onend=()=>{
+      if(!alive()) return;
+      if(recWD){ clearTimeout(recWD); recWD=null; }
+      rec=null; recBusy=false; setRecUI(false);
+      const txt=curTxt();
+      if(txt) evaluate(txt);
+      else if(gotAny) micLbl("Aniq eshitilmadi — sekinroq va balandroq aytib ko'ring");
+    };
+
+    try{
+      r.start();
+      setRecUI(true);
+      micLbl("Tinglayapman… gapiring");
+      showHeard('…');
+      try{ SFX.play('mic'); }catch(e){}
+      // Qorovul: 20s ichida hech narsa bo'lmasa — hammasini tozalaymiz,
+      // shunda mikrofon keyingi bosishda albatta ochiladi.
+      recWD=setTimeout(()=>{
+        if(!alive()) return;
+        const txt=curTxt();
+        stopRec();
+        if(txt) evaluate(txt); else micLbl("Mikrofon javob bermadi — qayta bosing");
+      },20000);
+    }catch(e){
+      // InvalidStateError — oldingi nusxa hali yopilmagan. Bir marta kutib qaytaramiz.
+      rec=null; recBusy=false; setRecUI(false);
+      if(!retry){ setTimeout(()=>{ if(ST&&!OV.hidden) startRec(1); },400); micLbl("Mikrofon tayyorlanmoqda…"); }
+      else micLbl("Mikrofon band — bir soniyadan keyin qayta bosing");
+    }
+  }
+
+  function showHeard(txt){
+    const e=document.getElementById('psHeard'); if(!e) return;
+    e.innerHTML = txt ? `<span class="lbl">Siz aytdingiz</span>${escapeHtml(txt)}` : '';
+  }
+
+  function evaluate(heardTxt){
+    if(!ST||!ST.cur) return;
+    const {pct,hit}=scoreWords(ST.cur.raw,heardTxt);
+    document.querySelectorAll('#psTarget .w').forEach((sp,k)=>{ sp.classList.toggle('hit',hit[k]); sp.classList.toggle('miss',!hit[k]); });
+    const col=pct2col(pct);
+    const pass = pct >= (ST.mode==='word'?75:70);
+    document.getElementById('psResult').innerHTML=
+      `<div class="ps-ring" style="background:conic-gradient(${col} ${pct*3.6}deg,rgba(255,255,255,.1) 0)"><div style="width:78px;height:78px;border-radius:50%;background:#06131C;display:flex;align-items:center;justify-content:center">${pct}%</div></div>
+       <div class="ps-verdict" style="color:${col}">${pct>=85?"A'lo talaffuz!":pct>=60?"Yaqin — yana bir bor urining":"Yana urinib ko'ring"}</div>`;
+    if(pass && !ST.cur._done){
+      ST.cur._done=true; ST.correct++;
+      const gain=pct>=85?8:5; ST.xp+=gain;
+      document.getElementById('psScore').textContent=ST.correct;
+      if(typeof addXP==='function') addXP(gain);
+      if(pct>=85 && typeof fireConfetti==='function') fireConfetti();
+      try{ if(window.__wdDailyProgress) window.__wdDailyProgress('speak'); }catch(e){}  // kunlik: talaffuz mashqi
+      micLbl("Zo'r! ▶ tugmasi bilan keyingisiga o'ting");
+    } else micLbl(pass?"Bajarildi ✓":"Mikrofonni bosib qayta urining");
+  }
+
+  function next(){ if(!ST) return; stopRec(); ST.i++; if(ST.i>=ST.queue.length) finish(); else render(); }
+
+  async function aiMore(){
+    if(!ST||!ST.cur) return;
+    const btn=document.getElementById('psAI'); if(!btn||btn.disabled) return;
+    const word=(ST.cur.word&&ST.cur.word.term)?ST.cur.word.term:(ST.mode==='word'?ST.cur.text:null);
+    if(!word){ if(typeof showToast==='function') showToast("AI gap tuzishi uchun so'z kerak",IC.info); return; }
+    btn.disabled=true; micLbl("AI yangi gaplar tuzmoqda…");
+    try{
+      const ex=(typeof getExamplesAI==='function')?await getExamplesAI(word):null;
+      if(ex&&ex.length){
+        const clean=ex.map(s=>String(s).replace(/<[^>]+>/g,'').trim()).filter(Boolean);
+        clean.forEach(s=>ST.queue.push({text:s,ipa:'',tr:ST.cur.tr||'',word:ST.cur.word}));
+        if(typeof showToast==='function') showToast(`AI ${clean.length} ta yangi gap qo'shdi`,IC.check);
+        document.getElementById('psSub').textContent=`${ST.i+1} / ${ST.queue.length} · ${ST.sub}`;
+        micLbl("Yangi gaplar qo'shildi — davom eting");
+      } else { if(typeof showToast==='function') showToast("AI hozir javob bermadi",IC.info); micLbl(""); }
+    }catch(e){ if(typeof showToast==='function') showToast("AI xatosi",IC.info); }
+    btn.disabled=false;
+  }
+
+  function finish(){
+    stopRec();
+    const total=ST.queue.length, correct=ST.correct, pctAll=total?Math.round(correct/total*100):0, col=pct2col(pctAll);
+    OV.innerHTML=`
+      <div class="ps-top"><button class="ps-back" id="psBack2">${BACK}</button><div class="ps-titles"><h3>Natija</h3></div></div>
+      <div class="ps-body">
+        <div class="ps-result" style="gap:16px">
+          <div class="ps-ring" style="width:120px;height:120px;background:conic-gradient(${col} ${pctAll*3.6}deg,rgba(255,255,255,.1) 0)"><div style="width:98px;height:98px;border-radius:50%;background:#06131C;display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:900">${pctAll}%</div></div>
+          <div style="font-size:24px;font-weight:900">${pctAll>=70?'Ajoyib mashq!':'Yaxshi urinish!'}</div>
+          <div style="display:flex;gap:12px">
+            <div style="background:rgba(255,255,255,.08);border-radius:16px;padding:15px 22px;text-align:center"><b style="display:block;font-size:24px;font-weight:900">${correct}/${total}</b><span style="font-size:11px;color:rgba(234,246,244,.6)">To'g'ri</span></div>
+            <div style="background:rgba(255,255,255,.08);border-radius:16px;padding:15px 22px;text-align:center"><b style="display:block;font-size:24px;font-weight:900;color:#FCD34D">+${ST.xp}</b><span style="font-size:11px;color:rgba(234,246,244,.6)">XP</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="ps-controls">
+        <button id="psAgain" style="width:100%;max-width:320px;padding:16px;border:none;border-radius:16px;background:#2DD4BF;color:#06131C;font-family:var(--font);font-size:16px;font-weight:800;cursor:pointer">Yana mashq</button>
+        <button id="psDone" style="background:none;border:none;color:rgba(234,246,244,.6);font-family:var(--font);font-size:14px;font-weight:600;cursor:pointer;padding:6px">Chiqish</button>
+      </div>`;
+    document.getElementById('psBack2').addEventListener('click',back);
+    document.getElementById('psDone').addEventListener('click',back);
+    document.getElementById('psAgain').addEventListener('click',()=>{ ST.i=0; ST.correct=0; ST.xp=0; shell(); setMode(ST.mode,true); });
+    if(pctAll>=70 && typeof fireConfetti==='function') fireConfetti();
+  }
+
+  function open(words, subtitle){
+    if(!Array.isArray(words) || !words.length){
+      words=[];
+      try{ (WORD_CATS||[]).forEach(c=>c.words.forEach(w=>words.push(w))); }catch(e){}
+    }
+    ST={ words, mode:'word', queue:[], i:0, correct:0, xp:0, cur:null, sub:subtitle||'Mikrofon mashqi' };
+    shell();
+    setMode('word',true);
+    OV.hidden=false;
+    try{ history.pushState({wdStudio:1},''); }catch(e){}
+  }
+  function close(){ stopRec(); try{ speechSynthesis.cancel(); }catch(e){} OV.hidden=true; OV.innerHTML=''; ST=null; }
+  function back(){ if(history.state && history.state.wdStudio){ try{ history.back(); }catch(e){ close(); } } else close(); }
+  window.addEventListener('popstate',()=>{ if(OV && !OV.hidden) close(); });
+
+  window.__wdOpenStudio=open;
+})();
+</script>
+
+<script type="module">
+/* ========== TABIIY OVOZ ==========
+   Kokoro (82M neyron TTS) OLIB TASHLANDI: ishonchli ishlamas edi va telefonda
+   ~80MB xotira band qilib, brauzer sahifani yopib qo'yardi ("Aw, Snap").
+   Ovoz zanjiri endi: uzun matn -> server TTS (Groq), qisqa so'z -> tizim ovozi. */
+
+/* ========== SERVER OVOZ — Groq TTS (Edge Function, mode:'tts') ==========
+   Eng sifatli variant: audio serverda tayyorlanadi, hech narsa yuklab olinmaydi.
+   Ishlamasa (limit, internet, eski server) — false qaytaradi va zanjir
+   speechSynthesis (tizim ovozi)ga o'tadi. Audio matn bo'yicha keshlanadi. */
+const __sCache=new Map(); let __sAudio=null, __sDiagShown=false, __sCoolUntil=0, __sToastAt=0;
+/* Sovutish davri qurilmada saqlanadi: ilova qayta yuklanganda ham behuda
+   so'rov yuborilmaydi (limit tezroq tiklanadi) va aksincha, limit tugagach
+   server ovozi O'ZI qayta yonadi — foydalanuvchi hech narsa qilmaydi. */
+try{
+  const _cu=+(localStorage.getItem('wd_tts_cool')||0);
+  if(_cu>Date.now()) __sCoolUntil=_cu;
+}catch(e){}
+function __sSetCool(ms){
+  __sCoolUntil=Date.now()+ms;
+  try{ localStorage.setItem('wd_tts_cool',String(__sCoolUntil)); }catch(e){}
+}
+/* Kesh cheklovi — ovoz URL'lari cheksiz to'planmasin (telefonda xotira tugashi sabab) */
+const __sCacheMax=24;
+function __sCachePut(text,url){
+  try{
+    if(__sCache.size>=__sCacheMax){
+      const k=__sCache.keys().next().value;
+      const u=__sCache.get(k);
+      __sCache.delete(k);
+      try{ URL.revokeObjectURL(u); }catch(e){}
+    }
+    __sCache.set(text,url);
+  }catch(e){}
+}
+function __sDiag(reason){
+  console.warn('[WordDrop] Server ovozi ishlamadi:', reason);
+  let det=''; try{ det=String((reason&&reason.detail)||reason||''); }catch(e){}
+  // Limit tugagan bo'lsa — sovutish davri: behuda so'rov yubormaymiz
+  if(/rate_limit|Rate limit|429|tokens per|TPD|TPM/i.test(det)){
+    let ms=15*60*1000;
+    const m=det.match(/try again in (?:(\d+)m)?(\d+(?:\.\d+)?)s/i);
+    if(m) ms=((+m[1]||0)*60+(+m[2]||0))*1000+3000;
+    __sSetCool(ms);
+    // Ogohlantirish har 10 daqiqada bir marta (ilgari bir marta ko'rinib,
+    // keyin jimgina ishlamay qo'yardi — foydalanuvchi sababini bilmasdi).
+    if(Date.now()-__sToastAt>10*60*1000){
+      __sToastAt=Date.now();
+      const mins=Math.max(1,Math.round(ms/60000));
+      try{ showToast('Studio ovozi limiti — '+mins+' daqiqa qurilma ovozi ishlaydi (mashq davom etadi)',IC.sound); }catch(e){}
+    }
+    return;
+  }
+  if(__sDiagShown) return; __sDiagShown=true;
+  let msg='Server ovozi ishlamadi';
+  try{
+    if(reason && reason.__error){
+      if(det.includes("Noma'lum rejim")) msg='Serverda TTS yo\'q — yangi check-sentence.ts deploy qilinmagan';
+      else if(reason.status===401||reason.status===403) msg='Server ovozi: kalit/ruxsat xatosi ('+reason.status+')';
+      else msg='Server ovozi xatosi: '+(det.slice(0,80)||('status '+reason.status));
+    }else if(typeof reason==='string'){ msg='Server ovozi: '+reason.slice(0,80); }
+  }catch(e){}
+  try{ if(typeof showToast==='function') showToast(msg, IC.sound); }catch(e){}
+}
+let __sRun=0; // har so'rov yoki to'xtatish raqamni oshiradi: kechikib kelgan eski ovoz yangramaydi
+function __wdServerStop(){ __sRun++; if(__sAudio){ const a=__sAudio; __sAudio=null; try{ a.pause(); }catch(e){} } }
+/* --- Doimiy audio kesh (IndexedDB): bir marta yaratilgan audio qurilmada
+   qoladi — qayta eshitish internetsiz, limitsiz va bepul. Kalit — matnning
+   o'zi: AI har safar yangi test tuzaveradi, kesh faqat takror matnlarga
+   ishlaydi. Eng ko'pi ~80 yozuv (eski, kam ishlatilganlari o'chiriladi). */
+let __sDb=null;
+function __sIdb(){
+  return new Promise(res=>{
+    if(__sDb){ res(__sDb); return; }
+    try{
+      const rq=indexedDB.open('wd_tts',1);
+      rq.onupgradeneeded=()=>{ try{ rq.result.createObjectStore('a'); }catch(e){} };
+      rq.onsuccess=()=>{ __sDb=rq.result; res(__sDb); };
+      rq.onerror=()=>res(null);
+    }catch(e){ res(null); }
+  });
+}
+function __sKey(t){ let h=5381; for(let i=0;i<t.length;i++) h=((h<<5)+h+t.charCodeAt(i))>>>0; return 'k'+h+'_'+t.length; }
+function __sIdbGet(key){
+  return __sIdb().then(db=>{
+    if(!db) return null;
+    return new Promise(res=>{ try{
+      const st=db.transaction('a','readwrite').objectStore('a');
+      const rq=st.get(key);
+      rq.onsuccess=()=>{
+        const v=rq.result;
+        if(v&&v.blob){ v.last=Date.now(); try{ st.put(v,key); }catch(e){} res(v); }
+        else res(null);
+      };
+      rq.onerror=()=>res(null);
+    }catch(e){ res(null); } });
+  });
+}
+function __sIdbPut(key,blob,mime){
+  __sIdb().then(db=>{
+    if(!db) return;
+    try{
+      const st=db.transaction('a','readwrite').objectStore('a');
+      st.put({blob:blob,mime:mime,last:Date.now()},key);
+      const cr=st.openCursor(); const all=[];
+      cr.onsuccess=()=>{
+        const c=cr.result;
+        if(c){ all.push({k:c.primaryKey,last:(c.value&&c.value.last)||0}); c.continue(); }
+        else if(all.length>80){
+          all.sort((a,b)=>a.last-b.last);
+          try{
+            const st2=db.transaction('a','readwrite').objectStore('a');
+            all.slice(0,all.length-70).forEach(x=>st2.delete(x.k));
+          }catch(e){}
+        }
+      };
+    }catch(e){}
+  });
+}
+async function __wdServerSpeak(text,opts={}){
+  if(window.__wdLearnLang==='fr') return false; // server ovozi faqat inglizcha — fransuzda qurilma ovozi
+  text=String(text||'').trim();
+  if(!text) return false;
+  try{
+    __wdServerStop(); const me=__sRun, t0=Date.now();
+    try{ if(typeof speechSynthesis!=='undefined') speechSynthesis.cancel(); }catch(e){}
+    let url=__sCache.get(text);
+    const key=__sKey(text);
+    if(!url){
+      try{
+        const hit=await __sIdbGet(key);
+        if(hit&&hit.blob){ url=URL.createObjectURL(hit.blob); __sCachePut(text,url); }
+      }catch(e){}
+    }
+    if(__sCoolUntil && Date.now()>=__sCoolUntil){    // sovutish tugadi — server ovozi qaytadi
+      __sCoolUntil=0; __sDiagShown=false;
+      try{ localStorage.removeItem('wd_tts_cool'); }catch(e){}
+    }
+    if(me!==__sRun) return true; // bu orada yangisi so'raldi
+    if(!url && Date.now()<__sCoolUntil) return false; // limit sovutish davrida — keshsiz urinmaymiz
+    if(!url){
+      if(typeof aiRequest!=='function' || !navigator.onLine){ __sDiag('internet yo\'q'); return false; }
+      const d=await aiRequest({ mode:'tts', text:text.slice(0,1500) });
+      if(!d || d.__error || typeof d.audio!=='string' || !d.audio){
+        __sDiag(d && (d.__error?d:{__error:true,detail:d.error||'audio kelmadi'}));
+        return false;
+      }
+      const bin=atob(d.audio), buf=new Uint8Array(bin.length);
+      for(let i=0;i<bin.length;i++) buf[i]=bin.charCodeAt(i);
+      const blob=new Blob([buf],{ type:d.mime||'audio/mpeg' });
+      url=URL.createObjectURL(blob);
+      __sCachePut(text,url);
+      __sIdbPut(key,blob,d.mime||'audio/mpeg'); // fonda doimiy keshga
+    }
+    if(me!==__sRun || Date.now()-t0>8000) return true; // kechikdi: keshda qoladi, keyingi bosishda darrov chiqadi
+    return await new Promise(res=>{
+      const a=new Audio(url); __sAudio=a; a.onpause=()=>{ if(__sAudio!==a) res(true); };
+      if(opts.rate) try{ a.playbackRate=opts.rate; }catch(e){}
+      a.onended=()=>{ if(__sAudio===a) __sAudio=null; res(true); };
+      a.onerror =()=>{ if(__sAudio===a) __sAudio=null; res(false); };
+      a.play().catch(()=>{ if(__sAudio===a) __sAudio=null; res(false); });
+    });
+  }catch(e){ return false; }
+}
+window.__wdServerSpeak=__wdServerSpeak;
+window.__wdServerStop=__wdServerStop;
+</script>
+
+<script>
+/* ========== 4. OMBORXONA ========== */
+function renderVault(){
+  const sec=screens.vault;
+  const allLevels=Object.keys(sentenceVault).filter(k=>sentenceVault[k]&&sentenceVault[k].length>0)
+    .sort((a,b)=>Number(a)-Number(b));
+  if(allLevels.length===0){
+    sec.innerHTML=`<div class="shd"><div><h1>Omborxona</h1><p>Saqlangan gaplar va AI tahlili</p></div></div><div class="sscroll"><div class="vault-empty"><svg viewBox="0 0 24 24" class="ic"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11 V7 C7 4.2 9.2 2 12 2 C14.8 2 17 4.2 17 7 V11"/></svg><p>Hali hech qanday gap saqlanmagan.<br>Bosqichlardan o'tib, gap tuzib boshlang!</p></div></div>`;
+    return;
+  }
+
+  // Statistika hisoblash
+  let nOk=0,nBad=0,nPend=0,total=0;
+  allLevels.forEach(lv=>(sentenceVault[lv]||[]).forEach(it=>{
+    total++;
+    if(it.aiStatus==='ok')nOk++; else if(it.aiStatus==='bad')nBad++; else nPend++;
+  }));
+
+  const okIcon='<svg viewBox="0 0 24 24" fill="none"><path d="M20 6 9 17l-5-5"/></svg>';
+  const badIcon='<svg viewBox="0 0 24 24" fill="none"><path d="M18 6 6 18M6 6l12 12"/></svg>';
+  const pendIcon='<svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>';
+  const iconOf=s=> s==='ok'?okIcon : s==='bad'?badIcon : pendIcon;
+
+  let blocks='';
+  allLevels.forEach(lvId=>{
+    const items=sentenceVault[lvId];
+    let rows='';
+    items.forEach((it)=>{
+      let corr='';
+      if(it.aiStatus==='bad' && it.aiNote){
+        corr=`<div class="scorr">${escapeHtml(it.aiNote.replace(/^→\s*/,''))}</div>`;
+      }
+      rows+=`<div class="sent-row">
+        <div class="sbadge ${it.aiStatus}">${iconOf(it.aiStatus)}</div>
+        <div class="sbody">
+          <div class="sterm-row"><span class="sterm">${escapeHtml(it.term)}</span></div>
+          <div class="stext">${escapeHtml(it.sentence)}</div>
+          ${corr}
+        </div>
+      </div>`;
+    });
+    blocks+=`<div class="vault-level-block"><h3>${lvId}-bosqich</h3><div class="card">${rows}</div></div>`;
+  });
+
+  const actionBtns = nPend>0
+    ? `<button class="btn btn-primary" id="vaultAiBtn">${IC.brain} ${nPend} ta gapni AI tekshirsin</button>
+       <button class="btn btn-ghost" id="vaultReBtn">${IC.brain} Hammasini qayta tekshirish</button>
+       <button class="btn btn-ghost" id="vaultDlBtn">${IC.dl} Yuklash</button>`
+    : `<button class="btn btn-ghost" id="vaultReBtn">${IC.brain} Hammasini qayta tekshirish</button>
+       <button class="btn btn-ghost" id="vaultDlBtn">${IC.dl} Gaplarni yuklash</button>`;
+
+  sec.innerHTML=`
+    <div class="shd"><div><h1>Omborxona</h1><p>${total} ta gap saqlangan</p></div></div>
+    <div class="sscroll">
+      <div class="vault-stats">
+        <div class="vstat ok"><div class="vn">${nOk}</div><div class="vl">To'g'ri</div></div>
+        <div class="vstat bad"><div class="vn">${nBad}</div><div class="vl">Xato</div></div>
+        <div class="vstat pend"><div class="vn">${nPend}</div><div class="vl">Kutilmoqda</div></div>
+      </div>
+      ${blocks}
+      <div class="vault-actions">${actionBtns}</div>
+    </div>`;
+  const aiBtn=document.getElementById('vaultAiBtn');
+  if(aiBtn) aiBtn.addEventListener('click', ()=>runVaultAI(false));
+  const reBtn=document.getElementById('vaultReBtn');
+  if(reBtn) reBtn.addEventListener('click', ()=>runVaultAI(true));
+  document.getElementById('vaultDlBtn').addEventListener('click', downloadVaultWord);
+}
+
+async function runVaultAI(recheckAll){
+  const btn=document.getElementById(recheckAll?'vaultReBtn':'vaultAiBtn');
+  if(!btn)return;
+  const origText=btn.innerHTML;
+  // Boshqa tugmani ham bloklaymiz
+  const other=document.getElementById(recheckAll?'vaultAiBtn':'vaultReBtn');
+  if(other)other.disabled=true;
+  btn.disabled=true;
+
+  // recheckAll=true → hamma gap; aks holda faqat "pend"
+  const jobs=[];
+  for(const lvId of Object.keys(sentenceVault)){
+    (sentenceVault[lvId]||[]).forEach((it,idx)=>{
+      if(recheckAll || it.aiStatus==='pend') jobs.push({lvId,idx,it});
+    });
+  }
+  if(jobs.length===0){ showToast("Tekshiriladigan gap yo'q",IC.info); btn.disabled=false; btn.innerHTML=origText; if(other)other.disabled=false; return; }
+
+  let done=0, failed=0, lastErr='', lastErrMsg='';
+  for(let i=0;i<jobs.length;i++){
+    const {lvId,idx,it}=jobs[i];
+    btn.innerHTML=`${IC.brain} Tekshirilmoqda ${i+1}/${jobs.length}...`;
+    const parsed = await checkSentenceAI(it.sentence, it.term);
+    if(!parsed || parsed.__error){
+      failed++;
+      if(parsed && parsed.__error){
+        lastErr=`status ${parsed.status}: ${parsed.detail||''}`;
+        lastErrMsg = (window.__wdAiErrMsg ? window.__wdAiErrMsg(parsed) : '');
+      }
+      // Ketma-ket bir necha marta muvaffaqiyatsiz bo'lsa, to'xtaymiz (limit yoki ulanish muammosi)
+      if(failed>=3 && done===0){ break; }
+    } else {
+      try{ dailyProgress('vault'); }catch(e){}   // kunlik topshiriq: omborxonadagi gap qayta tekshirildi
+      if(parsed.correct===true){
+        vaultSetAI(lvId,idx,'ok','');
+      } else if(parsed.correct===false){
+        vaultSetAI(lvId,idx,'bad', parsed.correction?('→ '+parsed.correction+(parsed.tip?'  ('+parsed.tip+')':'')):'→ (tuzatish yo\'q)');
+      }
+      done++;
+    }
+    // Gemini bepul limiti (~daqiqasiga 15 so'rov) ga urilmaslik uchun har so'rov orasida kichik pauza
+    if(i<jobs.length-1) await new Promise(res=>setTimeout(res,1100));
+  }
+  renderVault();
+  if(done>0 && failed===0) showToast(`${done} ta gap tekshirildi`,IC.brain);
+  else if(done>0 && failed>0) showToast(`${done} tekshirildi, ${failed} tasi ulanmadi`,IC.info);
+  else showToast(lastErrMsg || ("AI ulanmadi — "+(lastErr||'internetni tekshiring')),IC.info);
+}
+
+function downloadVaultWord(){
+  const allLvls=Object.keys(sentenceVault).filter(k=>sentenceVault[k]&&sentenceVault[k].length);
+  if(allLvls.length===0){showToast("Omborxona bo'sh",IC.info);return}
+  let txt='WordDrop – Saqlangan gaplar\n';
+  txt+='='.repeat(38)+'\n\n';
+  allLvls.forEach(lvId=>{
+    txt+=`[ ${lvId}-bosqich ]\n`;
+    (sentenceVault[lvId]||[]).forEach(it=>{
+      txt+=`  So'z: ${it.term}\n`;
+      txt+=`  Gap:  ${it.sentence}\n`;
+      if(it.aiNote) txt+=`  AI:   ${it.aiNote}\n`;
+      txt+='\n';
+    });
+  });
+  // RTF minimal
+  const rtf='{\\rtf1\\ansi\\deff0\n{\\fonttbl{\\f0 Arial;}}\n\\f0\\fs24\n'
+    + txt.split('\n').map(l=>l.replace(/\\/g,'\\\\').replace(/\{/g,'\\{').replace(/\}/g,'\\}')).join('\\par\n')
+    + '\n}';
+  const blob=new Blob([rtf],{type:'application/rtf'});
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);
+  a.download='WordDrop_gaplar.rtf';
+  a.click();
+  showToast("Fayl yuklab olindi",IC.dl);
+}
+</script>
+
+<script src="app.5-profil.aaa52941.js"></script>
+
+<script src="app.listening-tinglash.957a44a2.js"></script>
+
+<script type="module" src="app.3d-fizika-oyini.b454ff1f.js"></script>
+
+<script type="module" src="app.ielts-mock-test-markazi.14332fe7.js"></script>
+
+
+
+
+<script>
+/* ========== I18N: UZ/EN INTERFEYS TARJIMONI ==========
+   Ishlash tarzi: manba interfeys o'zbekcha qoladi; til 'en' bo'lsa,
+   DOM'dagi har bir matn tuguni lug'at (D) va naqshlar (P) orqali
+   inglizchaga o'giriladi. MutationObserver yangi chizilgan ekranlarni
+   ham avtomatik tarjima qiladi. Lug'atda yo'q matn o'zbekcha qoladi. */
+(function(){
+  const AP=/[\u2019\u2018\u02bb\u02bc`]/g;
+  const norm=s=>s.replace(AP,"'").replace(/\u00A0/g,' ');
+
+  const D={
+  /* --- Navigatsiya / sarlavhalar --- */
+  "Boshi":"Home","Shablonlar":"Patterns","So'zlar":"Words","Omborxona":"Vault","Liga":"League","Profil":"Profile",
+  "Xaritada bosqichma-bosqich yuring":"Walk the map stage by stage",
+  "Advanced so'z birikmalari":"Advanced collocations",
+  "Advanced leksika kategoriyalar bo'yicha":"Advanced vocabulary by category",
+  "Saqlangan gaplar va AI tahlili":"Saved sentences and AI analysis",
+  "Shaxsiy statistika":"Personal statistics",
+  "Ingliz tilini bosqichma-bosqich o'rganing":"Learn English step by step",
+  /* --- Umumiy tugma va so'zlar --- */
+  "Boshlash":"Start","Davom etish":"Continue","Davom etaman":"Keep going","Chiqish":"Exit","Saqlash":"Save",
+  "Tekshirish":"Check","Topshirish":"Submit","O'tkazib yuborish":"Skip","O'chirish":"Delete","Yana":"Again",
+  "Yana mashq":"Practice again","Keyingi ▶":"Next ▶","◀ Oldingi":"◀ Previous","Natija":"Result","Aniqlik":"Accuracy",
+  "Gaplar":"Sentences","To'g'ri":"Correct","Noto'g'ri":"Wrong","To'g'ri variant:":"Correct answer:",
+  "To'g'ri va noto'g'ri":"Correct and wrong","Mukammal":"Perfect","Mukammal — xatosiz!":"Perfect — no mistakes!",
+  "Ajoyib!":"Excellent!","Xato":"Error","Kutilmoqda":"Pending","Yuklanmoqda, bir oz kuting":"Loading, one moment",
+  "Xaritaga qaytish":"Back to the map","Bosqich yakunlandi!":"Stage complete!","YANGI DARAJA":"NEW LEVEL",
+  "Eng yaxshi":"Best","Fayl yuklab olindi":"File downloaded","Rasm yangilandi":"Photo updated","Gap saqlandi":"Sentence saved",
+  /* --- O'yin / gap tuzish --- */
+  "O'yin tartibi":"How to play","Boshlash uchun ▶ tugmasini bosing":"Press ▶ to start",
+  "Gap talablari":"Sentence requirements","Bosh harf + tinish belgisi":"Capital letter + punctuation",
+  "To'liq, grammatik to'g'ri gap":"A complete, grammatical sentence","AI grammatikani tekshiradi":"AI checks the grammar",
+  "AI Tekshiruvi":"AI check","AI Tekshiruvi ✓":"AI check ✓","AI Tuzatishi":"AI correction",
+  "AI hozir javob bermadi":"AI did not respond just now","AI vaqtincha ishlamadi":"AI is temporarily unavailable",
+  "AI xatosi":"AI error","AI javobi kechikdi. Omborxonada qayta tekshirsangiz bo'ladi.":"The AI reply was delayed. You can re-check it in the Vault.",
+  "Avval oldingi bosqichni yakunlang":"Finish the previous stage first","Avval oldingi shablonni oching":"Open the previous pattern first",
+  /* --- Omborxona --- */
+  "Hali hech qanday gap saqlanmagan.":"No sentences saved yet.",
+  "Bosqichlardan o'tib, gap tuzib boshlang!":"Play the stages and start building sentences!",
+  "Tekshiriladigan gap yo'q":"No sentences to check",
+  /* --- So'zlar / talaffuz --- */
+  "Talaffuz":"Pronunciation","Talaffuz studiyasi":"Pronunciation Studio","Misollar":"Examples",
+  "Ma'nosi":"Meaning","AI ma'nosi":"AI meaning","Suhbat misoli":"Dialogue example",
+  "Qachon ishlatiladi?":"When is it used?","Tuzilishi":"Structure",
+  "Misollarni yuklab bo'lmadi. Internetni tekshiring.":"Could not load examples. Check your internet.",
+  "Hikoyani yuklab bo'lmadi. Internetni tekshiring.":"Could not load the story. Check your internet.",
+  "Mikrofonni bosib gapiring":"Tap the mic and speak","Bajarildi ✓":"Done ✓",
+  "Mikrofonni bosib qayta urining":"Tap the mic and try again",
+  "Studiya yuklanmoqda, bir oz kuting":"Studio is loading, one moment",
+  "Tabiiy ovoz yuklanmoqda…":"Natural voice is loading…",
+  "Bu qurilma ovozli o'qishni qo'llamaydi":"This device does not support speech",
+  /* --- Liga / reyting --- */
+  "Ligalar yo'li":"League road","Sizning o'rningiz:":"Your place:","Keyingi liga:":"Next league:",
+  "Eng yuqori liga — tabriklaymiz!":"Top league — congratulations!","Reyting":"Rating","Siz":"You",
+  "Reytingda boshqalar sizni shu ism orqali taniydi.":"Others will know you by this name in the rankings.",
+  /* --- Profil / sozlamalar --- */
+  "Bosqichlar":"Stages","Streak":"Streak","Kunlik streak":"Daily streak","Jami XP":"Total XP",
+  "Sozlamalar":"Settings","Qorong'i rejim":"Dark mode","Bildirishnomalar":"Notifications",
+  "Ovoz effektlari":"Sound effects","Til":"Language","WordDrop haqida":"About WordDrop",
+  "Ismingizni kiriting":"Enter your name","Ismingiz":"Your name","Yutuqlar":"Achievements",
+  /* --- So'z devori xonasi --- */
+  "So'z devori":"Word Wall","So'z devori xonasi":"Word Wall Room","Xonaga kirish":"Enter the room",
+  "Zamonaviy sinfxonaga kirasiz. Ekranni surib atrofga qarang, tugmalar bilan oldinga-orqaga yuring. Yodingizda qolmayotgan so'zlarni devorlarga sariq bloklar qilib yopishtirasiz — 4 devor to'lguncha! Keyin bloklarga yaqinlashib, tarjimasini eslashga urinasiz: to'g'ri topsangiz XP olasiz, eslay olmasangiz AI o'zi ko'rsatadi.":"You enter a modern classroom. Swipe to look around and walk with the buttons. Stick the words you keep forgetting onto the walls as yellow blocks — until all four walls are full! Then walk up to a block and try to recall its translation: get it right and you earn XP; if you can't, the AI reveals it.",
+  "Devorga so'z qo'shish":"Add a word to the wall","So'z qo'shish":"Add word","Devorga yopishtirish":"Stick to the wall",
+  "Doska":"Board","Doska mavzusi":"Board topic","AI doskaga yozsin":"Let AI write the board",
+  "Doska yangi mavzu bilan yozildi":"The board has a new topic","Parta":"Desk","Deraza":"Window",
+  "Televizor":"TV","Divan":"Sofa","Televizor yoqildi":"TV turned on",
+  "Qutini bosib oching":"Tap a box to open it","Har bir quti — yangi so'zlar to'plami":"Each box is a new word set",
+  "Bu so'zning tarjimasini eslang":"Recall this word's translation","Eslay olmadim":"I couldn't recall",
+  "Yangi sahifa":"New page","Yangi sahifa":"New page ✍️","AI yozsin":"Let AI write ✍️",
+  "Qog'ozga yozish":"✍️ Write on paper","Ustoz yangi sahifaga yozmoqda":"The teacher is writing a new page ✍️",
+  "Marhamat, joylashib oling":"Make yourself comfortable 🍿","Mushuk divanga joylashdi":"The cat settled on the sofa 🐱",
+  "Ekranga qo'yish":"Put on screen","Video tayyor — play bosing":"Video ready — press play","Video yuklanmoqda...":"Video loading...",
+  "Model yuklanmoqda...":"Model loading...",
+  /* --- IELTS: bosh sahifa banneri --- */
+  "IELTS Mock Test markazi":"IELTS Mock Test Centre","Mock Test markazi":"Mock Test Centre",
+  "Exam simulator":"Exam simulator","Imtihon zaliga kirish":"Enter the exam hall",
+  "Haqiqiy imtihon markaziga kirasiz: 4 ta stansiya — ":"You enter a real exam centre with 4 stations — ",
+  " (audio + savollar), ":" (audio + questions), ",
+  " (matn + savollar), ":" (passage + questions), ",
+  " (Task 2 esse, AI 4 mezon bo'yicha baholaydi) va ":" (a Task 2 essay graded by AI on 4 criteria) and ",
+  " (AI examiner bilan mikrofon orqali suhbat). Har bir modul o'z taymeri bilan o'tadi, oxirida rasmiy qoidaga ko'ra umumiy ":" (a mic conversation with an AI examiner). Each module runs on its own timer; at the end your overall ",
+  " hisoblanadi va sertifikatingiz natijalar devoriga osiladi.":" is calculated by the official rule and your certificate is hung on the results wall.",
+  /* --- IELTS: zal va sessiya --- */
+  "Kandidat":"Candidate","Qolgan vaqt":"Time left","Yaqinroq keling":"Come closer",
+  "Ekranni surib qarang · tugmalar bilan yuring":"Swipe to look around · walk with the buttons",
+  "Mashq boshlash":"Start practice","To'liq Mock":"Full Mock","To'liq Mock Test":"Full Mock Test",
+  "To'liq Mock Test boshlash":"Start Full Mock Test","Full mock":"Full mock",
+  "4 modul ketma-ket o'tadi: ":"Four modules run back-to-back: ",
+  " (~10 daq) → ":" (~10 min) → "," (15 daq) → ":" (15 min) → "," (20 daq) → ":" (20 min) → ",
+  " (~10 daq). Har modul o'z taymeriga ega — vaqt tugasa javoblar avtomatik topshiriladi. Yakunda rasmiy qoidaga ko'ra umumiy Band Score chiqadi va sertifikat devorga osiladi. Tinch joy va quloqchin tavsiya etiladi.":" (~10 min). Each module has its own timer — when time runs out, answers are submitted automatically. At the end, your overall Band Score is calculated by the official rule and a certificate is hung on the wall. A quiet place and headphones are recommended.",
+  "Faqat ":"Only the ",
+  "Sessiya davom etmoqda":"A session is in progress","Avval joriy sessiyani yakunlang":"Finish the current session first",
+  "Imtihonni tark etasizmi?":"Leave the exam?","Ha, tark etaman":"Yes, leave",
+  "Joriy sessiya bekor qilinadi va jarayon ":"The current session will be cancelled and your progress ",
+  "saqlanmaydi":"will not be saved",
+  ". Haqiqiy imtihonda ham zalni tark etish — yakun degani.":". In a real exam, leaving the hall also means the end.",
+  "Tayyorlanmoqda":"Preparing","Keyingi modul:":"Next module:","Tayyorman — boshlash":"I'm ready — start",
+  /* --- IELTS: modullar --- */
+  "Form completion · javoblarni yozing (1-2 so'z)":"Form completion · write your answers (1–2 words)",
+  "Tugmani bosing — audio bir marta to'liq o'qiladi.":"Press the button — the audio plays once in full.",
+  "Eshitish davomida javob maydonlarini to'ldiring.":"Fill in the answers while you listen.",
+  "Eshitish imkoniyati tugadi":"No listens left",
+  "AI serveri ielts rejimini qo'llamadi — namunaviy test ishlatilmoqda.":"The AI server doesn't support the IELTS mode yet — using a sample test.",
+  "Topshiriq":"Task","So'zlar soni (min. 250)":"Word count (min. 250)",
+  "Esse juda qisqa — kamida bir necha gap yozing":"The essay is too short — write at least a few sentences",
+  "Baholashga yuborish":"Send for grading","Javobni yuborish":"Submit answer",
+  "Vaqt tugadi — javoblar topshirildi":"Time is up — answers submitted",
+  "Vaqt tugadi — esse baholashga yuborildi":"Time is up — the essay was sent for grading",
+  "Vaqt tugadi — javoblar baholashga yuborildi":"Time is up — answers were sent for grading",
+  "Examiner gapirmoqda…":"The examiner is speaking…","Examiner izohi":"Examiner feedback",
+  "Siz aytdingiz":"You said","Transkript":"Transcript","Tayyorgarlik":"Preparation",
+  "Writing mezonlari":"Writing criteria","Speaking mezonlari":"Speaking criteria","Zalga qaytish":"Back to the hall",
+  /* --- Toastlar --- */
+  "AI darsni tuza olmadi — internet va serverni tekshirib, qayta urining":"AI couldn't build the lesson — check your internet and server, then retry",
+  "Eng yuqori natija yangilandi":"New personal best",
+  /* --- Liga nomlari --- */
+  "Bronza":"Bronze","Kumush":"Silver","Oltin":"Gold","Zumrad":"Emerald",
+  "Sapfir":"Sapphire","Yoqut":"Ruby","Ametist":"Amethyst","Olmos":"Diamond",
+  "Bronza ligasi":"Bronze League","Kumush ligasi":"Silver League","Oltin ligasi":"Gold League",
+  "Zumrad ligasi":"Emerald League","Sapfir ligasi":"Sapphire League","Yoqut ligasi":"Ruby League",
+  "Ametist ligasi":"Amethyst League","Olmos ligasi":"Diamond League",
+  /* --- Daraja unvonlari --- */
+  "Yangi boshlovchi":"Newcomer","Izlanuvchi":"Explorer","O'quvchi":"Learner","Bilimdon":"Knowledgeable",
+  "Mohir":"Skilled","Ustoz":"Mentor","Bilimdon usta":"Master of knowledge","Til jangchisi":"Language warrior",
+  "Til ustasi":"Language master","Afsona":"Legend",
+  /* --- IELTS progress grafigi --- */
+  "O'sish grafigi":"Progress chart","Umumiy":"Overall","Oxirgi":"Last","O'sish":"Growth",
+  "Cho'qqi":"Peak","Mocklar":"Mocks",
+  "Hali to'liq mock topshirilmagan.":"No full mocks taken yet.",
+  "Birinchi to'liq mock'dan so'ng bu yerda o'sish chizig'i paydo bo'ladi.":"After your first full mock, your progress line will appear here.",
+  /* --- SRS takrorlash --- */
+  "Takrorlash vaqti":"Time to review","Hammasi takrorlangan":"All caught up",
+  "Javobni ko'rsatish":"Show answer","Esladim":"I remembered","Takrorlash yakunlandi!":"Review complete!",
+  "Esladingiz":"Remembered","Qiynaldingiz":"Struggled","Yopish":"Close",
+  /* --- Jonli duel --- */
+  "Jonli duel":"Live duel","Do'stingiz bilan real vaqtda bellashing":"Race a friend in real time",
+  "Bir xil 10 ta savol, jonli raqib, tezlik uchun bonus. Ikkalangiz ham onlayn bo'lishingiz kerak.":"The same 10 questions, a live opponent, a speed bonus. Both of you must be online.",
+  "Xona ochish":"Create a room","Qo'shilish":"Join","4 belgili kodni kiriting":"Enter the 4-character code",
+  "Xona kodi — do'stingizga ayting:":"Room code — tell your friend:",
+  "Raqib kutilmoqda…":"Waiting for your opponent…",
+  "Xonaga ulanmoqda…":"Connecting to the room…",
+  "Ulandi! O'yin boshlanishi kutilmoqda…":"Connected! Waiting for the game to start…",
+  "Xona topilmadi — kodni tekshiring":"Room not found — check the code",
+  "Xona to'la":"The room is full","Raqib":"Opponent",
+  "So'z zaxirasi yetarli emas — avval bir nechta bosqich o'ynang":"Not enough words yet — play a few stages first",
+  "Server ulanishi yo'q — internetni tekshiring":"No server connection — check your internet",
+  "Raqib tugatishi kutilmoqda…":"Waiting for your opponent to finish…",
+  "Raqib chiqib ketdi":"Your opponent left",
+  "Raqib chiqib ketdi — g'alaba!":"Your opponent left — you win!",
+  "G'alaba!":"Victory!","Durrang":"Draw","Mag'lubiyat":"Defeat",
+  "Duelni tark etasizmi?":"Leave the duel?","Raqibingiz g'olib deb hisoblanadi.":"Your opponent will be counted as the winner.",
+  "Ha, chiqaman":"Yes, leave",
+  "Tarjimasini toping":"Find the translation","Inglizchasini toping":"Find the English word",
+  "Ta'rifga mos so'z":"Match the definition","Bo'sh joyni to'ldiring":"Fill in the blank",
+  "So'nggi o'yinlar":"Recent games",
+  /* --- Do'kon va xona --- */
+  "Do'kon":"Store","Mening xonam · Do'kon":"My room · Store","Mening xonam":"My room",
+  "Oltin ligasida ochiladi":"Unlocks in Gold League","Shaxsiy xona":"Personal room",
+  "Bo'sh xona — uni o'zingiz jihozlaysiz":"An empty room — furnish it yourself",
+  "Xonamga kirish":"Enter my room","Xona sizniki! Endi uni jihozlang":"The room is yours! Now furnish it",
+  "Gilam":"Rug","O'simlik":"Plant","Yozuv stoli":"Desk","Stul":"Chair",
+  "Kitob javoni":"Bookshelf","Divan":"Sofa","Torsher":"Floor lamp","Televizor":"TV",
+  "Yostiq":"Cushion","Pufik":"Pouf","Gulli vaza":"Flower vase","Jurnal stoli":"Coffee table",
+  "Kreslo":"Armchair","Radio":"Radio","Globus":"Globe","Sandiq":"Chest","Akvarium":"Aquarium",
+  "Teleskop":"Telescope","Pianino":"Piano","Gaming PC":"Gaming PC","Kamin":"Fireplace",
+  "Streak alangasi":"Streak flame","Trofey javoni":"Trophy cabinet","Mushuk":"Cat",
+  "To'tiqush":"Parrot","Devor soati":"Wall clock","Neon lavha":"Neon sign",
+  "XP Booster (2x)":"XP Booster (2x)","Omad g'ildiragi":"Wheel of Fortune","Ism rangi":"Name color",
+  "XP Booster faol":"XP Booster active","XP Booster faol! 30 daqiqa 2x XP":"XP Booster active! 2x XP for 30 min",
+  "Aylantirish":"Spin","Bepul aylantirish ✨":"Free spin ✨",
+  "Bepul aylantirish":"Free spin 🎉","Aylantirishga tayyor":"Ready to spin","JACKPOT!":"JACKPOT!",
+  "Mehmonlar kitobi":"Guestbook","Imzo qoldirish":"Sign","Imzo qoldirildi":"Signed 🤍",
+  "Mehmondasiz — imzo qoldiring 🤍":"You're a guest — leave a note 🤍",
+  "Bir og'iz yozing":"Write a few words","Yuborilmoqda…":"Sending…",
+  "Ism rangi yangilandi":"Name color updated","Oddiy":"Default","Oltin":"Gold","Olov":"Fire","Neon":"Neon",
+  "Burish":"Rotate","Yig'ishtirish":"Pick up","Bu katak band":"That cell is taken",
+  "Endi poldagi bo'sh katakni bosing":"Now tap an empty floor cell",
+  "Inventar bo'sh — do'kondan jihoz oling":"Inventory is empty — buy items in the store",
+  "Avval do'kondan xona sotib oling":"Buy the room in the store first",
+  "Mehmonga borish":"Visit a friend","Xonamni ulashish":"Share my room",
+  "Do'stingiz xona kodini sizga aytadi — 6 belgili.":"Your friend tells you their 6-character room code.",
+  "Kirish":"Enter","6 belgili kodni kiriting":"Enter the 6-character code",
+  "Xona yuklanmoqda…":"Loading the room…","Xona topilmadi — kodni tekshiring":"Room not found — check the code",
+  "Kod tayyorlanmoqda…":"Preparing your code…","Nusxalash":"Copy","Nusxalandi":"Copied",
+  "Do'stingiz shu kodni kiritib, xonangizga mehmon bo'ladi. Xona har o'zgarganda avtomatik yangilanadi.":"Your friend enters this code to visit your room. It updates automatically whenever you change it.",
+  "Mehmondasiz — faqat tomosha":"You're a guest — view only",
+  "Xizmat vaqtincha mavjud emas. Birozdan keyin urinib ko\u2019ring":"Service temporarily unavailable. Please try again shortly",
+  "Ekranni surib aylantiring · jihozni tanlab, katakni bosing":"Swipe to orbit · pick an item, tap a cell",
+  "sotib olindi":"purchased",
+  /* --- Premium --- */
+  "Streak muzlatgich":"Streak freeze","Sirli quti":"Mystery box","Duel garovi":"Duel bet",
+  "Deraza: Shahar kechasi":"Window: City night","Deraza: Dengiz":"Window: Sea",
+  "Deraza: Tog'lar":"Window: Mountains","Deraza: Yomg'ir":"Window: Rain",
+  "Kunduz / Tun rejimi":"Day / Night mode","Profil ramkalari":"Profile frames",
+  "Duel kirish effekti":"Duel entrance effect","Sotib olingan ✓":"Purchased ✓",
+  "Premium":"Premium","Jihozlar":"Furniture","Quti ochilmoqda…":"Opening the box…","Zo'r!":"Awesome!",
+  "Profil ramkasi":"Profile frame","Oltin":"Gold","Olov":"Fire","Neon":"Neon","Yo'q":"None",
+  "Xona ko'rinishi":"Room appearance","Kunduz":"Daytime","Shahar kechasi":"City night",
+  "Dengiz":"Sea","Tog'lar":"Mountains","Yomg'ir":"Rain","Tun rejimi ◐":"Night mode ◐",
+  "xona kerak":"room required"
+  };
+
+  /* Dinamik matnlar uchun naqshlar */
+  const P=[
+    [/^Daraja (\d+)$/,"Level $1"],
+    [/^Keyingi darajagacha (\d+) XP$/,"$1 XP to the next level"],
+    [/^(\d+)-bosqich · (.+)$/,"Stage $1 · $2"],
+    [/^(\d+)-bosqich$/,"Stage $1"],
+    [/^(\d+) ta gap saqlangan$/,"$1 sentences saved"],
+    [/^Audio · (\d+) marta eshitish mumkin$/,"Audio · $1 play(s) left"],
+    [/^Yutuq: (.+)$/,"Achievement: $1"],
+    [/^Yangi titul: (.+)$/,"New title: $1"],
+    [/^(.+) ligasi$/,"$1 League"],
+    [/^Keyingi modul: (.+)$/,"Next module: $1"],
+    [/^Sertifikat natijalar devoriga osildi · \+(\d+) XP$/,"Certificate hung on the results wall · +$1 XP"],
+    [/^(.+) mashqi$/,"$1 practice"],
+    [/ moduli, (\d+) daqiqalik taymer bilan\. Yakunda shu modul uchun band ball chiqadi\. Sertifikat faqat to'liq mockda beriladi\.$/," module with a $1-minute timer. You'll get a band score for this module. Certificates come only from the full mock."],
+    [/ · MODUL (\d+)\/(\d+)$/," · MODULE $1/$2"],
+    [/ · MASHQ$/," · PRACTICE"],
+    [/^AI (.+) bo'limini tuzmoqda…$/,"AI is preparing the $1 section…"],
+    [/ baholanmoqda…$/," is being graded…"],
+    [/^(.+) so'zini ishlatib, to'liq gap yozing\.\.\.$/,'Write a full sentence using "$1"...'],
+    [/^Masalan: (.+)$/,"e.g., $1"],
+    [/^(\d+) ta so'z$/,"$1 words"],
+    [/^Bugun: (\d+) ta so'z$/,"Today: $1 words"],
+    [/^Keyingisi: (.+)$/,"Next: $1"],
+    [/^Balans: (\d+) WordCoin$/,"Balance: $1 WordCoin"],
+    [/^(\d+) ta bor$/,"you have $1"],
+    [/^(.+) sotib olindi$/,"$1 purchased"],
+    [/^(.+)ning xonasi$/,"$1's room"]
+  ];
+
+  function trPhrase(raw){
+    const m=raw.match(/^(\s*)([\s\S]*?)(\s*)$/);
+    const core=m[2];
+    if(!core) return null;
+    const key=norm(core);
+    if(Object.prototype.hasOwnProperty.call(D,key)) return m[1]+D[key]+m[3];
+    for(const pr of P){ if(pr[0].test(key)) return m[1]+key.replace(pr[0],pr[1])+m[3]; }
+    return null;
+  }
+
+  const SKIP={SCRIPT:1,STYLE:1,TEXTAREA:1,INPUT:1,NOSCRIPT:1};
+  function trAttrs(el){
+    if(!el.getAttribute) return;
+    for(const a of ['placeholder','title','aria-label']){
+      const v=el.getAttribute(a);
+      if(v){ const t=trPhrase(v); if(t!==null && t!==v) el.setAttribute(a,t); }
+    }
+  }
+  function trNode(n){
+    if(!n) return;
+    if(n.nodeType===3){
+      const p=n.parentNode;
+      if(p && SKIP[p.nodeName]) return;
+      const v=n.nodeValue;
+      if(!v || !/[A-Za-z\u02bb\u02bc\u2019\u2018]/.test(v)) return;
+      const t=trPhrase(v);
+      if(t!==null && t!==v) n.nodeValue=t;
+    }else if(n.nodeType===1){
+      trAttrs(n);
+      if(SKIP[n.nodeName]) return;
+      for(let c=n.firstChild;c;c=c.nextSibling) trNode(c);
+    }
+  }
+
+  let obs=null;
+  function enable(){
+    try{ trNode(document.body); }catch(e){}
+    if(obs) return;
+    obs=new MutationObserver(muts=>{
+      for(const mu of muts){
+        if(mu.type==='characterData') trNode(mu.target);
+        else if(mu.type==='childList') mu.addedNodes.forEach(trNode);
+      }
+    });
+    obs.observe(document.body,{childList:true,subtree:true,characterData:true});
+  }
+
+  window.__wdSetLang=function(l){
+    l=(l==='en')?'en':'uz';
+    if(l===window.__wdLang) return;
+    window.__wdLang=l;
+    try{ saveState(); }catch(e){}
+    if(l==='en') enable();
+    else location.reload(); // asl o'zbekcha matnlarni qaytarishning eng toza yo'li
+  };
+
+  if(window.__wdLang==='en') enable();
+})();
+</script>
+
+<script>
+/* ============================================================
+   PWA — O'RNATISH, OFFLINE VA BILDIRISHNOMA
+   Uchta vazifa:
+     1) Service Worker'ni ro'yxatga olish (offline ishlash)
+     2) "Ilovani o'rnatish" taklifi (Android/Chrome/Edge; iOS uchun qo'llanma)
+     3) Haqiqiy bildirishnoma: streak xavfda / so'zlar takrorlashga tayyor
+   MUHIM: Notification.requestPermission() faqat foydalanuvchi bosganda
+   chaqiriladi — aks holda brauzer so'rovni rad etadi.
+   ============================================================ */
+(function(){
+  const IS_HTTPS = location.protocol==='https:' || location.hostname==='localhost';
+  let swReg = null;
+
+  /* ---------- 1. SERVICE WORKER ---------- */
+  if('serviceWorker' in navigator && IS_HTTPS){
+    window.addEventListener('load', ()=>{
+      navigator.serviceWorker.register('/sw.js')
+        .then(reg=>{
+          swReg = reg;
+          window.__wdSW = reg;
+          // Yangi versiya topilsa — foydalanuvchiga taklif qilamiz
+          reg.addEventListener('updatefound', ()=>{
+            const nw = reg.installing;
+            if(!nw) return;
+            nw.addEventListener('statechange', ()=>{
+              if(nw.state==='installed' && navigator.serviceWorker.controller){
+                try{ showToast("Yangi versiya tayyor — ilovani qayta oching", IC.info); }catch(e){}
+              }
+            });
+          });
+          pushStateToSW();          // holatni SW'ga uzatamiz
+          scheduleReminderCheck();  // eslatma tekshiruvi
+        })
+        .catch(()=>{ /* SW ishlamasa ilova oddiy holda davom etadi */ });
+    });
+  }
+
+  /* Ilova holatini Service Worker'ga uzatadi (u localStorage'ni o'qiy olmaydi) */
+  function buildSnapshot(){
+    let due=0, tasksLeft=0, activeToday=false;
+    try{
+      const now=Date.now();
+      const srs=window.__wdSrs||{};
+      due=window.__wdSrsDueCount ? window.__wdSrsDueCount() : Object.values(srs).filter(it=>it && it.due<=now).length;
+    }catch(e){}
+    try{
+      const d=window.__wdDaily2;
+      if(d && typeof DAILY_TASKS!=='undefined'){
+        tasksLeft=DAILY_TASKS.filter(t=>(d.done[t.id]||0)<t.goal).length;
+        // Bugun biror harakat qilinganmi?
+        activeToday=Object.values(d.done||{}).some(v=>v>0);
+      }
+    }catch(e){}
+    return {
+      streak: window.__wdDaily||0,
+      due, tasksLeft, activeToday,
+      name: window.__wdName||''
+    };
+  }
+  function pushStateToSW(){
+    try{
+      const c=navigator.serviceWorker && navigator.serviceWorker.controller;
+      if(c) c.postMessage({ type:'wd-state', payload: buildSnapshot() });
+    }catch(e){}
+  }
+  window.__wdPushSW = pushStateToSW;
+  // Holat o'zgarishi ko'p bo'ladi — sahifa yashiringanda yuboramiz (arzon va yetarli)
+  document.addEventListener('visibilitychange', ()=>{ if(document.hidden) pushStateToSW(); });
+  window.addEventListener('pagehide', pushStateToSW);
+
+  /* ---------- 2. BILDIRISHNOMA ---------- */
+  const NOTIF_SUPPORTED = ('Notification' in window);
+
+  // Sozlamalar: qachon eslatish (soat) va oxirgi eslatilgan kun
+  window.__wdNotifCfg = (SAVED_STATE.notifCfg && typeof SAVED_STATE.notifCfg==='object')
+    ? SAVED_STATE.notifCfg : { hour:19, lastDay:'' };
+
+  /* Ruxsat so'rash — faqat tugma bosilganda chaqiriladi */
+  window.__wdNotifEnable = async function(){
+    if(!NOTIF_SUPPORTED){
+      try{ showToast("Bu qurilma bildirishnomani qo'llamaydi", IC.info); }catch(e){}
+      return false;
+    }
+    if(Notification.permission==='denied'){
+      try{ showToast("Bildirishnoma brauzer sozlamalarida bloklangan", IC.info); }catch(e){}
+      return false;
+    }
+    let perm = Notification.permission;
+    if(perm!=='granted'){
+      try{ perm = await Notification.requestPermission(); }catch(e){ perm='denied'; }
+    }
+    if(perm!=='granted'){
+      try{ showToast("Ruxsat berilmadi", IC.info); }catch(e){}
+      return false;
+    }
+    // Davriy sinxron (Chrome/Android, o'rnatilgan PWA) — ilova yopiq bo'lsa ham eslatadi
+    try{
+      if(swReg && 'periodicSync' in swReg){
+        const st = await navigator.permissions.query({ name:'periodic-background-sync' });
+        if(st.state==='granted'){
+          await swReg.periodicSync.register('wd-reminder', { minInterval: 12*60*60*1000 });
+        }
+      }
+    }catch(e){}
+    pushStateToSW();
+    try{ showToast("Bildirishnomalar yoqildi — eslatib turamiz", IC.bell); }catch(e){}
+    // Tasdiq uchun darhol bitta ko'rsatamiz
+    setTimeout(()=>notifyNow(true), 900);
+    return true;
+  };
+
+  window.__wdNotifDisable = function(){
+    try{
+      if(swReg && swReg.periodicSync) swReg.periodicSync.unregister('wd-reminder');
+    }catch(e){}
+  };
+
+  /* Bildirishnomani ko'rsatish. force=true bo'lsa kunlik chegara tekshirilmaydi */
+  async function notifyNow(force){
+    if(!NOTIF_SUPPORTED || Notification.permission!=='granted') return;
+    if(window.__wdNotifOn===false) return;
+    const today=new Date().toDateString();
+    const cfg=window.__wdNotifCfg||{};
+    if(!force && cfg.lastDay===today) return;   // kuniga bir marta
+
+    const s=buildSnapshot();
+    let title, body;
+    if(force){
+      title='Bildirishnomalar yoqildi ✓';
+      body='Streak xavfda bo\u2019lsa yoki so\u2019zlar takrorlashga tayyor bo\u2019lsa eslatamiz.';
+    } else if(s.streak>0 && !s.activeToday){
+      title=`${s.streak} kunlik streak xavfda!`;
+      body='Bugun hali mashq qilmadingiz. Bitta topshiriq yetarli.';
+    } else if(s.due>=5){
+      title=`${s.due} so\u2019z takrorlashga tayyor`;
+      body='Takrorlash \u2014 eslab qolishning eng kuchli usuli. 2 daqiqa yetadi.';
+    } else if(s.tasksLeft>0){
+      title='Bugungi topshiriqlar kutib turibdi';
+      body=`${s.tasksLeft} ta topshiriq qoldi. Bajarib WordCoin va XP oling.`;
+    } else if(s.due>0){
+      title=`${s.due} so\u2019zni takrorlash vaqti keldi`;
+      body='Qisqa mashq \u2014 uzoq xotira.';
+    } else return;   // sabab yo'q — bezovta qilmaymiz
+
+    const opts={
+      body, icon:'/icon-192.png?v=2', badge:'/icon-192.png?v=2',
+      tag:'wd-reminder', renotify:false, data:{ url:'/' }
+    };
+    try{
+      // Service Worker orqali ko'rsatish afzal (mobil brauzerlar shuni talab qiladi)
+      if(swReg && swReg.showNotification) await swReg.showNotification(title, opts);
+      else new Notification(title, opts);
+      if(!force){
+        window.__wdNotifCfg.lastDay=today;
+        try{ saveState(); }catch(e){}
+      }
+    }catch(e){}
+  }
+  window.__wdNotifyNow = notifyNow;
+
+  /* Eslatma tekshiruvi: belgilangan soatdan keyin, kuniga bir marta.
+     Ilova ochilganda va har 30 daqiqada tekshiriladi. */
+  function reminderTick(){
+    try{
+      if(window.__wdNotifOn===false) return;
+      if(!NOTIF_SUPPORTED || Notification.permission!=='granted') return;
+      const cfg=window.__wdNotifCfg||{};
+      const h=new Date().getHours();
+      const hour=(typeof cfg.hour==='number')?cfg.hour:19;
+      if(h>=hour) notifyNow(false);
+    }catch(e){}
+  }
+  function scheduleReminderCheck(){
+    setTimeout(reminderTick, 20000);              // ochilgandan 20s keyin
+    setInterval(reminderTick, 30*60*1000);        // keyin har 30 daqiqada
+  }
+  if(!('serviceWorker' in navigator) || !IS_HTTPS) scheduleReminderCheck();
+
+  /* ---------- 3. "ILOVANI O'RNATISH" ---------- */
+  let installEvt=null;
+  const isStandalone = ()=> window.matchMedia('(display-mode: standalone)').matches ||
+                            window.navigator.standalone===true;
+
+  window.addEventListener('beforeinstallprompt', (e)=>{
+    e.preventDefault();
+    installEvt=e;
+    window.__wdCanInstall=true;
+    maybeShowInstallBanner();
+  });
+  window.addEventListener('appinstalled', ()=>{
+    installEvt=null; window.__wdCanInstall=false;
+    hideInstallBanner();
+    try{ showToast("WordDrop qurilmangizga o'rnatildi ✓", IC.check); }catch(e){}
+    try{ localStorage.setItem('wd_installed','1'); }catch(e){}
+  });
+
+  /* O'rnatish oynasini ochadi (tugmadan chaqiriladi) */
+  window.__wdInstallApp = async function(){
+    if(installEvt){
+      installEvt.prompt();
+      try{
+        const r = await installEvt.userChoice;
+        if(r && r.outcome!=='accepted'){ try{ showToast("O'rnatish bekor qilindi", IC.info); }catch(e){} }
+      }catch(e){}
+      installEvt=null; window.__wdCanInstall=false;
+      hideInstallBanner();
+      return;
+    }
+    // iOS Safari beforeinstallprompt'ni qo'llamaydi — qo'lda qo'llanma ko'rsatamiz
+    const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
+    if(isIOS){
+      try{
+        openSheet(`
+          <div class="rules-icon" style="background:linear-gradient(135deg,#4C87FF,#1B4FCB)">
+            <svg viewBox="0 0 24 24" class="ic" style="stroke:#fff"><path d="M12 3 V15 M8 7 L12 3 L16 7 M5 14 V20 h14 V14"/></svg>
+          </div>
+          <h2>Telefonga o'rnatish</h2>
+          <p class="desc">Safari'da pastdagi <b>Ulashish</b> tugmasini bosing (kvadrat + strelka),
+          so'ng <b>"Asosiy ekranga qo'shish"</b> ni tanlang. WordDrop alohida ilova bo'lib ochiladi
+          va internetsiz ham ishlaydi.</p>
+          <button class="btn btn-primary btn-block" id="iosOk">Tushundim</button>`);
+        const b=document.getElementById('iosOk');
+        if(b) b.addEventListener('click', closeSheet);
+      }catch(e){}
+      return;
+    }
+    try{ showToast("Bu brauzer o'rnatishni qo'llamaydi", IC.info); }catch(e){}
+  };
+
+  /* Yumshoq banner — bir marta ko'rsatiladi, rad etilsa 7 kun tinch qo'yadi */
+  function bannerAllowed(){
+    if(isStandalone()) return false;
+    // O'rnatish imkoni bo'lmasa bannerni ko'rsatmaymiz (aks holda tugma foydasiz bo'ladi)
+    const isIOSb = /iphone|ipad|ipod/i.test(navigator.userAgent);
+    if(!installEvt && !isIOSb) return false;
+    try{
+      if(localStorage.getItem('wd_installed')==='1') return false;
+      const until=parseInt(localStorage.getItem('wd_install_snooze')||'0',10);
+      if(until && Date.now()<until) return false;
+    }catch(e){}
+    // Ilovada biroz ishlagan foydalanuvchiga ko'rsatamiz (bezovta qilmaslik uchun)
+    const xp=window.__wdXP||0, lv=(typeof completedLevels!=='undefined')?completedLevels.size:0;
+    return (xp>=30 || lv>=1);
+  }
+  function maybeShowInstallBanner(){
+    if(!bannerAllowed()) return;
+    if(document.getElementById('wdInstallBar')) return;
+    setTimeout(()=>{
+      if(!bannerAllowed()) return;
+      const bar=document.createElement('div');
+      bar.id='wdInstallBar';
+      bar.className='wd-install-bar';
+      bar.innerHTML=`
+        <div class="wib-ic"><img src="/icon-192.png?v=2" alt="WordDrop" width="40" height="40"></div>
+        <div class="wib-tx"><b>Ilovani o'rnatish</b><span>Tezroq ochiladi va internetsiz ishlaydi</span></div>
+        <button class="wib-go" id="wibGo">O'rnatish</button>
+        <button class="wib-x" id="wibX" aria-label="Yopish">
+          <svg viewBox="0 0 24 24"><path d="M6 6 L18 18 M18 6 L6 18"/></svg>
+        </button>`;
+      document.body.appendChild(bar);
+      requestAnimationFrame(()=>bar.classList.add('show'));
+      bar.querySelector('#wibGo').addEventListener('click', ()=>window.__wdInstallApp());
+      bar.querySelector('#wibX').addEventListener('click', ()=>{
+        try{ localStorage.setItem('wd_install_snooze', String(Date.now()+7*24*3600*1000)); }catch(e){}
+        hideInstallBanner();
+      });
+    }, 4000);
+  }
+  function hideInstallBanner(){
+    const b=document.getElementById('wdInstallBar');
+    if(b){ b.classList.remove('show'); setTimeout(()=>b.remove(), 300); }
+  }
+  window.__wdMaybeInstallBanner = maybeShowInstallBanner;
+
+  /* Sahifa yuklangach ham bir marta tekshiramiz:
+     - iOS'da beforeinstallprompt hodisasi umuman bo'lmaydi
+     - Chrome'da hodisa listener'dan oldin ishga tushib ketishi mumkin */
+  setTimeout(maybeShowInstallBanner, 6000);
+
+  // Ilova o'rnatilgan holda ochilsa — buni eslab qolamiz
+  if(isStandalone()){ try{ localStorage.setItem('wd_installed','1'); }catch(e){} }
+})();
+</script>
+
+<!-- WORDDROP CERTIFICATE MODULE -> cert.v2.js (alohida fayl; inline emas) -->
+
+
+<script>
+/* v101: Multilevel imtihoni alohida faylda — faqat ochilganda yuklanadi */
+(function(){
+  const SRC='ml.v117.js'; let p=null;
+  function load(){ if(window.WDML) return Promise.resolve(); if(p) return p;
+    p=new Promise((res,rej)=>{ const s=document.createElement('script'); s.src=SRC; s.async=true; s.onload=()=>res(); s.onerror=()=>{ p=null; rej(); }; document.head.appendChild(s); }); return p; }
+  window.__wdLoadML=load;
+  window.__wdOpenML=async function(){ try{ await load(); window.WDML.open(); }catch(e){ try{ showToast("Imtihon moduli yuklanmadi. Internetni tekshiring.",IC.info); }catch(_){} } };
+  window.addEventListener('load',()=>{ if(location.hash==='#ml') setTimeout(()=>window.__wdOpenML(),1200); });
+})();
+/* Multilevel Listening Part 4 — 10 ta xarita, 2D tinglash + 3D tushuntirish, darslik (mlmap.v7.js + mlguide.v3.js), faqat ochilganda yuklanadi */
+(function(){
+  let p=null;
+  function load(){ if(window.WDMLMap) return Promise.resolve(); if(p) return p;
+    p=new Promise((res,rej)=>{ const s=document.createElement('script'); s.src='mlmap.v7.js'; s.async=true; s.onload=()=>res(); s.onerror=()=>{ p=null; rej(); }; document.head.appendChild(s); }); return p; }
+  window.__wdOpenMLMap=async function(o){ try{ await load(); window.WDMLMap.open(o||{}); }catch(e){ try{ showToast("Xarita mashqi yuklanmadi. Internetni tekshiring.",IC.info); }catch(_){} } };
+  window.addEventListener('load',()=>{ if(location.hash==='#mlmap') setTimeout(()=>window.__wdOpenMLMap(),1200); });
+})();
+/* Multilevel Listening Part 3 — speakerlar: 5 to'plam, tushuntirish, darslik, tuzoq mashqlari (mlsp.v11.js — kurs bilan), faqat ochilganda yuklanadi */
+(function(){
+  let p=null;
+  function load(){ if(window.WDMLSp) return Promise.resolve(); if(p) return p;
+    p=new Promise((res,rej)=>{ const s=document.createElement('script'); s.src='mlsp.v11.js'; s.async=true; s.onload=()=>res(); s.onerror=()=>{ p=null; rej(); }; document.head.appendChild(s); }); return p; }
+  window.__wdOpenMLSp=async function(o){ try{ await load(); window.WDMLSp.open(o||{}); }catch(e){ try{ showToast("Part 3 mashqi yuklanmadi. Internetni tekshiring.",IC.info); }catch(_){} } };
+  window.addEventListener('load',()=>{ if(location.hash==='#mlsp') setTimeout(()=>window.__wdOpenMLSp(),1200); });
+})();
+/* Multilevel Writing — Task 1.1 / 1.2 / Part 2: tuzilma, namunalar, yozish stoli, to'liq mashq (mlwr.v12.js), faqat ochilganda yuklanadi */
+(function(){
+  let p=null;
+  function load(){ if(window.WDMLWr) return Promise.resolve(); if(p) return p;
+    p=new Promise((res,rej)=>{ const s=document.createElement('script'); s.src='mlwr.v12.js'; s.async=true; s.onload=()=>res(); s.onerror=()=>{ p=null; rej(); }; document.head.appendChild(s); }); return p; }
+  window.__wdOpenMLWr=async function(o){ try{ await load(); window.WDMLWr.open(o||{}); }catch(e){ try{ showToast("Writing moduli yuklanmadi. Internetni tekshiring.",IC.info); }catch(_){} } };
+  window.addEventListener('load',()=>{ if(location.hash==='#mlwr') setTimeout(()=>window.__wdOpenMLWr(),1200); });
+})();
+/* Writing pochtasi — o'yinli Writing mashqlari (mlpost.v1.js), faqat ochilganda yuklanadi */
+(function(){ let p=null;
+  function load(){ if(window.WDMLPost) return Promise.resolve(); if(p) return p;
+    p=new Promise((res,rej)=>{ const s=document.createElement('script'); s.src='mlpost.v1.js'; s.async=true; s.onload=()=>res(); s.onerror=()=>{ p=null; rej(); }; document.head.appendChild(s); }); return p; }
+  window.__wdOpenMLPost=async function(o){ try{ await load(); window.WDMLPost.open(o||{}); }catch(e){ try{ showToast("Yuklanmadi. Internetni tekshiring."); }catch(_){} } };
+  window.addEventListener('load',()=>{ if(location.hash==='#mlpost') setTimeout(()=>window.__wdOpenMLPost(),1200); });
+})();
+/* Multilevel Speaking — Part 1.1 (mlsk.v7.js), faqat ochilganda yuklanadi */
+(function(){ let p=null; function load(){ if(window.WDMLSk) return Promise.resolve(); if(p) return p;
+    p=new Promise((res,rej)=>{ const s=document.createElement('script'); s.src='mlsk.v7.js'; s.async=true; s.onload=()=>res(); s.onerror=()=>{ p=null; rej(); }; document.head.appendChild(s); }); return p; }
+  window.__wdOpenMLSk=async function(o){ try{ await load(); window.WDMLSk.open(o||{}); }catch(e){ try{ showToast("Speaking moduli yuklanmadi. Internetni tekshiring.",IC.info); }catch(_){} } };
+  window.addEventListener('load',()=>{ if(location.hash==='#mlsk') setTimeout(()=>window.__wdOpenMLSk(),1200); });
+})();
+/* Multilevel Listening Part 5 (mlp5.v3.js), faqat ochilganda yuklanadi */
+(function(){ let p=null; function load(){ if(window.WDMLP5) return Promise.resolve(); if(p) return p;
+    p=new Promise((res,rej)=>{ const s=document.createElement('script'); s.src='mlp5.v3.js'; s.async=true; s.onload=()=>res(); s.onerror=()=>{ p=null; rej(); }; document.head.appendChild(s); }); return p; }
+  window.__wdOpenMLP5=async function(){ try{ await load(); window.WDMLP5.open(); }catch(e){ try{ showToast("Part 5 moduli yuklanmadi. Internetni tekshiring.",IC.info); }catch(_){} } };
+  window.addEventListener('load',()=>{ if(location.hash==='#mlp5') setTimeout(()=>window.__wdOpenMLP5(),1200); });
+})();
+/* v116: SAT tayyorgarlik — alohida fayl, faqat ochilganda yuklanadi */
+(function(){
+  let p=null;
+  function load(){ if(window.WDSAT) return Promise.resolve(); if(p) return p;
+    p=new Promise((res,rej)=>{ const s=document.createElement('script'); s.src='sat.v10.js'; s.async=true; s.onload=()=>res(); s.onerror=()=>{ p=null; rej(); }; document.head.appendChild(s); }); return p; }
+  window.__wdOpenSAT=async function(o){ try{ await load(); window.WDSAT.open(o||{}); }catch(e){ try{ showToast("SAT bo'limi yuklanmadi. Internetni tekshiring.",IC.info); }catch(_){} } };
+  window.addEventListener('load',()=>{ if(location.hash==='#sat') setTimeout(()=>window.__wdOpenSAT(),1200); });
+})();
+/* v108: Adabiyot (kitob javoni) — alohida fayl, faqat ochilganda yuklanadi */
+(function(){
+  let p=null;
+  function load(){ if(window.WDLit) return Promise.resolve(); if(p) return p;
+    p=new Promise((res,rej)=>{ const s=document.createElement('script'); s.src='lit.v131.js'; s.async=true; s.onload=()=>res(); s.onerror=()=>{ p=null; rej(); }; document.head.appendChild(s); }); return p; }
+  window.__wdOpenLit=async function(o){ try{ await load(); window.WDLit.open(o||{}); }catch(e){ try{ showToast("Adabiyot bo'limi yuklanmadi. Internetni tekshiring.",IC.info); }catch(_){} } };
+  window.addEventListener('load',()=>{ if(location.hash==='#adabiyot') setTimeout(()=>window.__wdOpenLit(),1200); });
+})();
+/* v101: Admin statistika — alohida fayl, faqat ochilganda yuklanadi */
+(function(){
+  let p=null;
+  function load(){ if(window.WDStats) return Promise.resolve(); if(p) return p;
+    p=new Promise((res,rej)=>{ const s=document.createElement('script'); s.src='stats.v102.js'; s.async=true; s.onload=()=>res(); s.onerror=()=>{ p=null; rej(); }; document.head.appendChild(s); }); return p; }
+  window.__wdOpenStats=async function(){ try{ await load(); window.WDStats.open(); }catch(e){ try{ showToast("Statistika moduli yuklanmadi",IC.info); }catch(_){} } };
+  window.addEventListener('load',()=>{ if(location.hash==='#stats') setTimeout(()=>window.__wdOpenStats(),1500); });
+})();
+/* v101: Daraja (placement) testi — alohida fayl */
+(function(){
+  let p=null;
+  function load(){ if(window.WDPT) return Promise.resolve(); if(p) return p;
+    p=new Promise((res,rej)=>{ const s=document.createElement('script'); s.src='pt.v101.js'; s.async=true; s.onload=()=>res(); s.onerror=()=>{ p=null; rej(); }; document.head.appendChild(s); }); return p; }
+  window.__wdOpenPT=async function(o){ try{ await load(); window.WDPT.open(o||{}); }catch(e){ try{ showToast("Test yuklanmadi. Internetni tekshiring.",IC.info); }catch(_){} } };
+  window.addEventListener('load',()=>{
+    if(location.hash==='#placement'){ setTimeout(()=>window.__wdOpenPT(),1200); return; }
+    // Yangi foydalanuvchi: darajasi aniqlanmagan bo'lsa bir marta taklif qilamiz
+    setTimeout(()=>{ try{
+      if(window.__wdPlaced || localStorage.getItem('wd_pt_offered')) return;
+      if((window.__wdTotalLearned||0)>40) return;
+      localStorage.setItem('wd_pt_offered','1');
+      window.__wdOpenPT({skippable:true});
+    }catch(e){} },3500);
+  });
+})();
+</script>
+<script>
+/* v107: KOMPYUTER — sichqoncha g'ildiragi hamma joyda ishlasin.
+   Kontent markazdagi ustunda aylanadi; g'ildirak chetdagi bo'sh joyda yoki sarlavha ustida bo'lsa,
+   o'sha balandlikdagi markaziy kontent aylantiriladi. G'ildirakni o'zi ishlatadigan joylar
+   (3D o'yin, xarita, defaultPrevented) va Ctrl+g'ildirak (masshtab) tegilmaydi. */
+(function(){
+  if(!(window.matchMedia&&matchMedia('(hover: hover) and (pointer: fine)').matches)) return;
+  function scrollable(el,dy){
+    if(!el||el.nodeType!==1) return false;
+    const cs=getComputedStyle(el); if(!/(auto|scroll|overlay)/.test(cs.overflowY)) return false;
+    if(el.scrollHeight<=el.clientHeight+1) return false;
+    return dy>0 ? el.scrollTop+el.clientHeight<el.scrollHeight-1 : el.scrollTop>0;
+  }
+  function owner(el,dy){ while(el&&el!==document.body&&el!==document.documentElement){ if(scrollable(el,dy)) return el; el=el.parentElement; } return null; }
+  function anyScroller(el){ while(el&&el!==document.body){ const cs=getComputedStyle(el); if(/(auto|scroll|overlay)/.test(cs.overflowY)&&el.scrollHeight>el.clientHeight+1) return el; el=el.parentElement; } return null; }
+  document.addEventListener('wheel',function(e){
+    if(e.defaultPrevented||e.ctrlKey||Math.abs(e.deltaY)<Math.abs(e.deltaX)) return;
+    const t=e.target; if(t&&t.closest&&t.closest('canvas,input[type=range],select')) return;
+    if(owner(t,e.deltaY)) return;                         // brauzerning o'zi aylantiradi
+    if(t&&t.closest&&anyScroller(t)) return;                // ichki ro'yxat chetiga yetgan — tashqarini sudramaymiz
+    const y=Math.min(innerHeight-2,Math.max(2,e.clientY));
+    let box=null;
+    for(const x of [innerWidth/2, innerWidth*0.6, innerWidth*0.4]){
+      const stack=document.elementsFromPoint(x,y);
+      for(const el of stack){ const o=anyScroller(el); if(o){ box=o; break; } }
+      if(box) break;
+    }
+    if(!box) return;
+    const k=e.deltaMode===1?16:e.deltaMode===2?box.clientHeight:1;
+    box.scrollBy({top:e.deltaY*k,left:0,behavior:'auto'});
+  },{passive:true});
+})();
+</script>
+</body>
+</html>

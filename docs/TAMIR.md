@@ -39,9 +39,9 @@ Bookshelf'dagi «Parolni unutdim» hisobga ulangan Telegram'ga havola yuboradi. 
 
 ## Nima yopiq, nima ochiq
 
-- **Yopiq:** bosh sahifa, ilova, boshlash sahifasi, biz haqimizda, savollar, hamjamiyat, yozish mashqi va SATScholar'ning hamma sahifasi. Telegram ichidagi va telefonga o'rnatilgan ilova ham.
-- **Ochiq:** maxfiylik, shartlar va sertifikat tekshirish sahifalari. Qidiruv botlari sahifalarni odatdagidek o'qiydi.
-- **Bot:** faqat hisobga kirish, parol tiklash, `/paysupport`, `/terms` va admin buyruqlari. Boshqa xabarga qisqa javob va kutubxona tugmasi. Guruhlarda, kanalda va eslatmalarda jim. Yangi Pro sotilmaydi, to'langan pul qabul qilinadi.
+- **Yopiq:** bosh sahifa, ilova, boshlash sahifasi, hamjamiyat, yozish mashqi va SATScholar'ning hamma sahifasi. Telegram ichidagi va telefonga o'rnatilgan ilova ham.
+- **Ochiq:** maxfiylik, shartlar, savollar va aloqa (`faq.html`), biz haqimizda, sertifikat tekshirish. SATScholar'ning huquqiy havolalari ham shu sahifalarga olib boradi. Qidiruv botlari sahifalarni odatdagidek o'qiydi.
+- **Bot:** faqat hisobga kirish, parol tiklash, `/paysupport`, `/terms` va admin buyruqlari. Boshqa xabarga qisqa javob va kutubxona tugmasi. Guruhlarda, kanalda va eslatmalarda jim. Yangi Pro sotilmaydi, to'langan pul qabul qilinadi. Yangi foydalanuvchi va xat javobi haqidagi xabar adminga kelaveradi. Telegram ulash ham yopiq: Bookshelf yopiq paytda bu ikki tugmani ko'rsatmaydi.
 
 ## Odamlarda nima saqlanadi
 
@@ -53,7 +53,7 @@ Bookshelf'dagi «Parolni unutdim» hisobga ulangan Telegram'ga havola yuboradi. 
 
 | Fayl | Vazifasi |
 | --- | --- |
-| `fronted/tamir.v1.js` | Darvoza: har sahifada `domain.v1.js` dan keyingi skript |
+| `fronted/tamir.v1.js` | Darvoza: yopiladigan har sahifada `domain.v1.js` dan keyingi skript |
 | `fronted/tamir/index.html` | E'lon sahifasi, bitta faylda |
 | `satscholar/public/` dagi shu ikki fayl | Aynan nusxa. Birini o'zgartirsangiz, ikkinchisiga ko'chiring |
 | `backend/supabase/functions/tg-v101/tamir.ts` | Bot yopiq paytda nima qiladi |

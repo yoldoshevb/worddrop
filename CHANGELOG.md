@@ -4,11 +4,21 @@
 
 December entries group changes by date. The earlier version numbers below are preserved from the original release log.
 
+## 2026-12-31 · Free Pro through 14 January and personal letters (prepared, not released)
+
+- Every registered user gets Pro through 14 January. It ends by itself, charges nothing, and days paid for or earned meanwhile start after it.
+- When someone signs up with Google or email and has not linked Telegram after 30 minutes, the bot tells the admin once. The admin can then write to them inside the app, and they can answer, link Telegram or see the plans in the same window.
+
 ## 2026-12-30 · Temporary closure notice (prepared, switched off)
 
-- WordDrop, SATScholar and the landing page can be closed for a while with one switch. Visitors see a drawn notice with a button to the library, now called Bookshelf, and admins come in as usual.
+- WordDrop, SATScholar and the landing page can be closed for a while with one switch. Visitors see a drawn notice with a button to the library, now called Bookshelf, and admins come in as usual. Privacy, terms, FAQ and contact, about and certificate checks stay open.
 - Password reset links work while closed: the new password is set on the notice page.
 - While closed, the Telegram bot only helps people sign in. Pro time, streaks and weekly leagues are not affected by the closed days.
+
+## 2026-12-30 · WordDrop password reset
+
+- "Forgot password?" now sends the reset link through the WordDrop bot to the Telegram linked to the account, as on SATScholar. The old button asked for an email that never arrived.
+- The link opens the new password window with a working session. An expired link opens sign-in with a short explanation. The FAQ says what to do when no Telegram is linked.
 
 ## 2026-12-29 · Lessons section: Vera's comic shop
 

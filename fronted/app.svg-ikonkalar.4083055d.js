@@ -584,23 +584,22 @@ window.__wdSignOut=async function(){
   if(window.__wdRefreshStatus) window.__wdRefreshStatus();
 };
 
-/* Parolni tiklash havolasini yuboradi.
-   MUHIM: redirectTo — foydalanuvchi email'dagi havolani bosgach shu manzilga qaytadi,
-   URL'da ?type=recovery yoki #type=recovery bo'ladi. Ilova init'da buni ushlab olib
-   "Yangi parol o'rnatish" oynasini avtomatik ochadi. */
+/* Parolni tiklash havolasini so'raydi. Pochta xizmati (SMTP) yo'q: havolani WordDrop boti
+   hisobga ulangan Telegram'ga yuboradi (tg-bot, pw_reset_tg; SATScholar bilan bir xil).
+   Server javobi doim "sent": email bor-yo'qligi va Telegram ulangani oshkor qilinmaydi. */
 window.__wdResetPass=async function(email){
-  if(!window.__sb) return {ok:false,err:'Ulanish yo\'q'};
-  if(!email || email.indexOf('@')<0) return {ok:false, err:'Email manzil noto\'g\'ri.'};
+  email=String(email||'').trim();
+  if(email.indexOf('@')<0) return {ok:false, err:'Email manzil noto\'g\'ri.'};
   try{
-    const origin =
-      (location && location.origin && location.origin.indexOf('http')===0)
-        ? (location.origin + location.pathname + '#type=recovery')
-        : undefined;
-    const opts = origin ? { redirectTo: origin } : undefined;
-    const { error } = await window.__sb.auth.resetPasswordForEmail(email, opts);
-    if(error) return {ok:false,err:__wdAuthMsg(error.message)};
-    return {ok:true};
+    const r=await fetch('https://jgeycbyaoiybpudakgmk.supabase.co/functions/v1/tg-bot',{method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({action:'pw_reset_tg',email,origin:'https://worddrop.uz'})});
+    const j=await r.json().catch(()=>null);
+    if(j&&j.status==='sent') return {ok:true};
+    return {ok:false,err:"Havola yuborilmadi. Birozdan keyin urinib ko'ring."};
   }catch(e){ return {ok:false,err:__wdAuthMsg((e&&e.message)||String(e))}; }
+};
+window.__wdResetSentMsg=function(email){
+  return `<b>${escapeHtml(email)}</b> hisobiga Telegram ulangan bo'lsa, WordDrop boti sizga havola yubordi. Telegram'ni oching: havola 1 soat ishlaydi.<br>Havola kelmadimi? Shu email bilan Google orqali kiring yoki <a href="faq.html#aloqa" style="color:inherit;text-decoration:underline">bizga yozing</a>.`;
 };
 
 /* Supabase xato xabarlarini o'zbekchaga o'giradi */
@@ -1013,11 +1012,9 @@ function checkDailyStreak(){
   if(last===yest){ window.__wdDaily=(window.__wdDaily||0)+1; } // ketma-ket kun
   else if(last && (window.__wdDaily||0)>0){
     // Necha kun o'tkazib yuborilgan?
-    const yopiq=window.__wdTamirKun?window.__wdTamirKun(last,today):0;   // sayt ta'mirda bo'lgan kunlar streakni uzmaydi (tamir.v1.js)
-    const gap=Math.round((new Date(today)-new Date(last))/86400000)-1-yopiq;
+    const gap=Math.round((new Date(today)-new Date(last))/86400000)-1;
     const R=window.__wdRoom||{inv:{}}; const have=(R.inv&&R.inv.freeze)||0;
-    if(yopiq && gap<=0){ window.__wdDaily=(window.__wdDaily||0)+1; }
-    else if(gap>0 && have>=gap){
+    if(gap>0 && have>=gap){
       R.inv.freeze=have-gap;                       // muzlatgich(lar) ishlatildi
       window.__wdDaily=(window.__wdDaily||0)+1;    // streak saqlanib davom etadi
       try{ showToast('Streak muzlatgich ishlatildi. Streak saqlandi: '+window.__wdDaily+' kun',IC.star||IC.info); }catch(e){}
@@ -1582,6 +1579,7 @@ window.__wdHideSplash=function(){
 
 /* Xush kelibsiz ekrani — faqat hisobga kirmagan va ilk marta ochgan mehmonga */
 function maybeShowWelcome(){
+  if(window.__wdRecovery) return;   // parol tiklash havolasi bilan kelgan: o'z oynasi ochiladi
   try{
     if(localStorage.getItem('wd_welcomed')==='1') return;   // bir marta ko'rsatiladi
   }catch(e){}
@@ -1792,7 +1790,7 @@ function showWelcome(){
     forgot.disabled=true; forgot.textContent='Yuborilmoqda…';
     let r=null; try{ r=await window.__wdResetPass(e); }catch(_){ r={ok:false}; }
     forgot.disabled=false; forgot.textContent='Parolni unutdingizmi?';
-    if(r&&r.ok) setNote('ok',`Tiklash havolasi <b>${escapeHtml(e)}</b> manziliga yuborildi. Spam papkasini ham tekshiring.`);
+    if(r&&r.ok) setNote('ok',window.__wdResetSentMsg(e));
     else setNote('err',escapeHtml((r&&r.err)||"Havola yuborilmadi. Birozdan keyin urinib ko'ring."));
   });
 
@@ -1993,7 +1991,7 @@ const GOOGLE_LOGO_SVG=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 4
     mode: 'signup' | 'signin' | 'recovery'
   - 'recovery' — parolni yangilash oynasi (email link'i orqali qaytganda ochiladi)
 */
-function openAuthSheet(mode){
+function openAuthSheet(mode, note){   // note: oyna ochilganda tepada chiqadigan izoh
   mode=mode||'signup';
   const T={
     signup:{ic:'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/>',
@@ -2086,6 +2084,7 @@ function openAuthSheet(mode){
     banner.innerHTML=`<svg viewBox="0 0 24 24">${iconHtml||IC_WARN}</svg><div>${msg}</div>`;
   };
   const clearBanner=()=>{ banner.classList.remove('show'); };
+  if(note) setBanner('info', note, IC_INFO);
 
   const setFieldErr=(fieldEl, errEl, msg)=>{
     if(!errEl) return;
@@ -2151,7 +2150,7 @@ function openAuthSheet(mode){
   // Swap: signin ⇄ signup
   if(swap) swap.addEventListener('click',()=>{ closeSheet(); openAuthSheet(mode==='signup'?'signin':'signup'); });
 
-  // === Parolni tiklash (email yuborish) ===
+  // === Parolni tiklash (havola botdan keladi) ===
   if(reset) reset.addEventListener('click', async ()=>{
     const em=(emailInp.value||'').trim();
     if(!em || em.indexOf('@')<0){
@@ -2165,9 +2164,7 @@ function openAuthSheet(mode){
     reset.style.pointerEvents='';
     reset.textContent='Parolni unutdingizmi?';
     if(r.ok){
-      setBanner('ok',
-        `Tiklash havolasi <b>${em}</b> manziliga yuborildi. Pochtangizni tekshiring (spam papkasini ham).`,
-        IC_OK);
+      setBanner('ok', window.__wdResetSentMsg(em), IC_OK);
       reset.classList.remove('glow');
     }else{
       setBanner('err', r.err || "Havola yuborilmadi. Biroz kutib qayta urinib ko'ring.", IC_WARN);
@@ -2221,7 +2218,7 @@ function openAuthSheet(mode){
       // qo'shimcha yordamchi banner (agar server xatosi bo'lsa)
       if(!banner.classList.contains('show') || banner.classList.contains('err')){
         setBanner('info',
-          "Parolni eslay olmayapsizmi? Pastdan <b>Parolni unutdingizmi?</b> tugmasini bosing — pochtangizga tiklash havolasi keladi.",
+          "Parolni eslay olmayapsizmi? Pastdan <b>Parolni unutdingizmi?</b> tugmasini bosing: Telegram ulangan bo'lsa, tiklash havolasi botdan keladi.",
           IC_INFO);
       }
     }

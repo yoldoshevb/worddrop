@@ -1144,8 +1144,9 @@ Egasining talablari: hammasi 100% LaTeX bo'lsin, joy keng va tartibli bo'lsin, i
 - Holat `window.__wdDars` (saveState → `dars`): `p` video joyi, `s` ko'rildi, `e` mashq foizlari, `r` qoida takrori (quti va muddat, 1/3/7/16/35 kun).
 - Olashaqshaq: `bird()` art v11 ichida, tik turgani qatlam-qatlam keshlanadi (`spr`), uchishi `o.fly` bilan (qanot uch o'lchamda hisoblanadi). Egasi sun'iy qanot, oyoq va teskari mushtni rad etgan: `tools/dars/kit.js` dagi `fist`, `palm`, `cart`, `snail` tasdiqlangan namuna.
 - Sinov: `python3 scripts/qa/dars.py ph|sm|pc`. Bot bannerlaridagi (`tosh1/ban`) olashaqshaq hali eski.
-## 2026-12-30 — Vaqtinchalik yopilish e'loni (tamir.v1.js, tamir/, app.svg-ikonkalar.0d2c2b7f.js, sw.js, _headers, satscholar, tg-v101, tg-bot; tarmoq `tamir-yopilish`) (egasi: «ikki haftaga admindan boshqa WordDrop'ga ta'mirlash tufayli kirish cheklanishi kerak», «Qisman, login uchun ishlasin»)
-- Holat: sinov manzilida tayyor, main'da emas va yoqilmagan. Yoqish egasining alohida so'zi bilan. Tartibi, nima yopiq va nima ochiqligi: `docs/TAMIR.md`.
+## 2026-12-30 — Vaqtinchalik yopilish e'loni (tamir.v1.js, tamir/, app.svg-ikonkalar.f65f8f1f.js, sw.js, _headers, satscholar, tg-v101, tg-bot; tarmoq `tamir-yopilish`) (egasi: «ikki haftaga admindan boshqa WordDrop'ga ta'mirlash tufayli kirish cheklanishi kerak», «Qisman, login uchun ishlasin»)
+- Holat: 2026-12-31 da egasi yopishni aytdi: «hozir hamma chiqarilmagan qismni chiqaring, mendan tashqari hammaga yoping sat/worddropni landing page'i bilan, privacy & terms qolsin va hakozolar qolsin». Tartibi, nima yopiq va nima ochiqligi: `docs/TAMIR.md`.
+- Ochiq qoladi: maxfiylik, shartlar, savollar va aloqa, biz haqimizda, sertifikat tekshirish.
 - Kalit bazada (`wd_tamir_set`), kod chiqarilgach yoqish va o'chirish uchun qayta chiqarish kerak emas.
 - E'lon rasmi: kutubxona mushuki gazeta qalpoqda, yarim bo'yalgan eshik, «Ta'mirda» taxtachasi. Dum va qovoq SVG ichida (SMIL), nafas, bosh, quloq va taxtacha CSS da.
 - Pro, streak va liga yopiq kunlardan zarar ko'rmaydi. Parol tiklash va email tasdiqlash havolalari e'lon sahifasida ishlaydi.
@@ -1220,3 +1221,17 @@ Egasining talablari: hammasi 100% LaTeX bo'lsin, joy keng va tartibli bo'lsin, i
 - `dars.v2.js`: darsning o'z mashqlari JSON dagi `ex` da (`m` — xarita), artikl tanlovlari `op` da. 1-dars fayllari o'zgarmadi. Xarita — tayyor webp, CSS bilan siljiydi.
 - Sinov: `python3 scripts/qa/dars.py ph 2` (nuqta ko'rinishi va ustini boshqasi yopmagani ham tekshiriladi).
 - Egasi «Zo'r, faqat…» degach qayta chizildi: hamma mashhur joylar, xarita, qayiq (eshkakchi orqasi bilan yuradi, eshkak tutqichi ikki musht orasida), gitara va ikki qo'l, amfora, to'lqin (ko'pikli suv), shilliqurt (qayiq tagida, keyin bargli yelkanda o'zib ketadi). Yakunda WordDrop tarjima o'chgandan keyin yolg'iz chiqadi.
+
+## 2026-12-30 — WordDrop'da parol tiklash tuzatildi (app.svg-ikonkalar.4083055d.js, app.html, faq.html) (egasi: «Hozir chiqaring»)
+- Sabab: tugma pochtaga xat so'rardi, pochta xizmati (SMTP) esa yo'q. Bot havolasi ham ishlamasdi: Supabase tokenni `#type=recovery` ortidan ikkinchi `#` bilan qo'shadi, supabase-js buni o'qiy olmaydi.
+- Endi `__wdResetPass` SATScholar kabi `tg-bot` ga `pw_reset_tg` yuboradi: havola hisobga ulangan Telegram'ga boradi. Telegram ulanmagan bo'lsa hech narsa kelmaydi, server buni aytmaydi. Shuning uchun matn doim ikkala holatni aytsin (`__wdResetSentMsg`).
+- `app.html` boshidagi birinchi skript ortiqcha `#type=recovery` ni oladi, `window.__wdRecovery` (`ok`/`eski`) ni qo'yadi va bo'sh brauzerda `domain.v1.js` ni to'xtatadi (u tokenni eski domenga olib ketardi). U `domain.v1.js` dan oldin tursin.
+- Eskirgan havola: kirish oynasi izoh bilan ochiladi. Bot o'zgarmadi. Haqiqiy havola va telefonda sinalmagan.
+
+## 2026-12-31 — Pro 14-yanvar oxirigacha bepul, Telegram ulamaganlarga shaxsiy xat (`pro-bepul-asosiy` tarmog'i, HALI CHIQMAGAN) (egasi: «Pro ta'rifni 14 yanvargacha hammaga bepul qilish kerak, faqat ro'yxatdan o'tgan foydalanuvchilar uchun»)
+- `20261231120000_wd_pro_free.sql`: `wd_pro_free` da bitta muddat (2027-01-14 23:59:59 Toshkent). `wd_is_pro` uni o'zi hisobga oladi, shuning uchun Pro tekshiradigan hamma joy o'zgarishsiz ishlaydi. Mehmonga ochilmaydi, muddat o'zi tugaydi. Shu davrda olingan, promokod yoki taklif bilan kelgan kunlar bepul muddatdan keyin boshlanadi (`wd_pro_from`). Fayl `wd_promo_redeem` va `wd_ref_claim` ni matn almashtirib yangilaydi, ta'rif boshqacha bo'lsa xato berib to'xtaydi.
+- `20261231121000_wd_xat.sql`: xatlar jadvali yopiq, hammasi funksiyalar orqali. Foydalanuvchi faqat o'z suhbatini o'qiydi, birinchi bo'lib yoza olmaydi, kuniga 20 ta javob. Yozish faqat adminga.
+- Bot (`tg-bot`, `xatTick`): Google yoki email bilan kirib 30 daqiqada Telegram ulamagan yangi odam haqida adminga bir marta yozadi, javob kelsa ham aytadi. Migratsiyadan oldin ro'yxatdan o'tganlar haqida xabar ketmaydi, ular Bookshelf'dagi admin sahifasida ko'rinadi. `tamir-yopilish` bilan birlashtirganda `xatTick` cron'dagi erta `return` dan oldin tursin.
+- `fronted/xat.v1.js`: WordDrop'dagi xat oynasi. Faqat bosh ekranlarda, ustida boshqa oyna bo'lmaganda ochiladi. `.modal-layer` doim sahifada turadi, ochiqligini `.show` dan biling. Profil qatori `__wdXatBlock`.
+- Chiqarish tartibi: avval baza va ikkala sayt, keyin bot. `main` ga push botni ham joylaydi, shuning uchun bot qismi alohida ruxsatgacha qo'shilmasin. «Preview only» commitlari va `fronted/xat-namuna.html` `main` ga kirmasin.
+- Sinov: `backend/supabase/tests/pro_bepul_xat.test.sh` (47), `xat_bot.test.mjs` (11), brauzerda telefon va kompyuter o'lchami, kunduz va tun. Jonli baza, haqiqiy Telegram, haqiqiy telefon va SATScholar sahifasida sinalmagan.

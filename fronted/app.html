@@ -1,6 +1,14 @@
 <!DOCTYPE html>
 <html data-src-ver="f2ec8610" data-src-ver="61ec2d97" data-src-ver="47f8d038" data-src-ver="64134ea1" lang="uz">
-<head><script src="/domain.v1.js"></script><script src="/tamir.v1.js"></script><script>(function(w,i,g){w[g]=w[g]||[];if(typeof w[g].push=='function')w[g].push(i)})
+<head><script>
+/* Parol tiklash havolasi "#type=recovery#access_token=…" bo'lib qaytadi: supabase-js ikki # ni o'qiy olmaydi, ortiqchasini olamiz.
+   Kutubxona keyin hash'ni tozalaydi, shuning uchun belgi shu yerda eslab qolinadi. Eng birinchi turishi shart:
+   domain.v1.js bo'sh brauzerda sahifani (token bilan birga) eski domenga olib ketardi. */
+try{ if(/type=recovery/i.test(location.hash+location.search)){
+  window.__wdRecovery=/[#&]access_token=/.test(location.hash)?'ok':'eski';
+  if(/^#type=recovery#/.test(location.hash)) history.replaceState(null,'',location.pathname+location.search+'#'+location.hash.slice(15));
+  if(!localStorage.length) localStorage.setItem('wd_pull_done','1');
+} }catch(e){}</script><script src="/domain.v1.js"></script><script src="/tamir.v1.js"></script><script>(function(w,i,g){w[g]=w[g]||[];if(typeof w[g].push=='function')w[g].push(i)})
 (window,'GTM-K3QN3TWK','google_tags_first_party');</script><script>(function(w,d,s,l){w[l]=w[l]||[];(function(){w[l].push(arguments);})('set', 'developer_id.dY2E1Nz', true);
 		var f=d.getElementsByTagName(s)[0],
 		j=d.createElement(s);j.async=true;j.src='/gk7x/';
@@ -599,7 +607,7 @@
 <script src="fr-audio.v2.js"></script>
 <script src="tglogin.v2.js"></script>
 <script src="voice.v2.js"></script>
-<script src="app.svg-ikonkalar.0d2c2b7f.js"></script>
+<script src="app.svg-ikonkalar.f65f8f1f.js"></script>
 <link rel="stylesheet" href="access-control.v3.css">
 <script src="access-control.v4.js"></script>
 <script src="app.kitobcha-studiyasi-v95.f71bc924.js"></script>
@@ -916,6 +924,8 @@ const esc = s => String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&
 const api=(a,x,t)=>window.__wdTgApi(a,x,t);
 const MO=['yanvar','fevral','mart','aprel','may','iyun','iyul','avgust','sentabr','oktabr','noyabr','dekabr'];
 const fmtDay=s=>{ const d=new Date(s); return `${d.getDate()}-${MO[d.getMonth()]} ${d.getFullYear()}`; };
+// Hammaga bepul muddat (server: free=true). Kun doim Toshkent vaqtida yoziladi.
+const bepulKun=s=>{ const d=new Date(Date.parse(s)+18e6); return `${d.getUTCDate()}-${MO[d.getUTCMonth()]}`; };
 const STAR='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.8-4.9 4.6 1.3 6.6L12 17.2 6.1 20.5l1.3-6.6L2.5 9.3l6.6-.8z"/></svg>';
 const CHECK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
 let P=null, pick='y1';
@@ -940,7 +950,7 @@ window.__wdProRefresh=refresh;
 /* Profil bloki */
 window.__wdProProfileBlock=function(){
   const pro=P&&P.pro;
-  return `<div class="card settings-block pro-row-card"><div class="srow" id="rPro"><div class="icw pro-ic">${STAR}</div><div class="slabel">WordDrop Pro</div><div class="sval">${pro?fmtDay(P.until)+' gacha':'Stars bilan'}</div><div class="schev">${IC.chevR}</div></div></div>`;
+  return `${window.__wdXatBlock?window.__wdXatBlock():''}<div class="card settings-block pro-row-card"><div class="srow" id="rPro"><div class="icw pro-ic">${STAR}</div><div class="slabel">WordDrop Pro</div><div class="sval">${pro?(P.free?bepulKun(P.until)+' oxirigacha bepul':fmtDay(P.until)+' gacha'):'Stars bilan'}</div><div class="schev">${IC.chevR}</div></div></div>`;
 };
 window.__wdProBadge=function(){ return P&&P.pro?'<span class="pro-badge">Pro</span>':''; };
 document.addEventListener('click',e=>{ if(e.target.closest&&e.target.closest('#rPro, [data-open-pro]')) openPro(); });
@@ -1011,7 +1021,10 @@ function draw(){
   const base=(P.plans||[]).find(p=>p.id==='m1'); const baseM=base?base.stars:149;
   if(!plans.find(p=>p.id===pick)) pick=(plans[0]||{}).id;
   let status='';
-  if(P.pro){
+  if(P.pro&&P.free){
+    status=`<section class="px-status"><div class="px-st-h"><b>Pro hammaga bepul</b><span>${bepulKun(P.until)} oxirigacha</span></div>
+      <p>Muddat o'zi tugaydi, hech narsa yechilmaydi. Hozir Pro olsangiz, to'langan kunlaringiz undan keyin boshlanadi.</p></section>`;
+  } else if(P.pro){
     const total=(MONTHS[P.plan]||1)*30, left=Math.max(0,Math.ceil((Date.parse(P.until)-Date.now())/864e5));
     const pct=Math.max(3,Math.min(100,Math.round(left/Math.max(total,left)*100)));
     status=`<section class="px-status"><div class="px-st-h"><b>Pro faol</b><span>${fmtDay(P.until)} gacha</span></div>
@@ -1093,6 +1106,7 @@ window.__wdOpenPro=openPro;
 
 </script>
 
+<script src="xat.v1.js"></script>
 <script src="tosh.v13.js"></script>
 <script src="dars.v9.js"></script>
 <script src="app.1-boshi.75a69217.js"></script>
@@ -2096,30 +2110,23 @@ try{
     if(window.__wdRefreshBoard) window.__wdRefreshBoard();      // reytingni o'qish
     // ONBOARDING GATE: agar foydalanuvchi hali onboarding qilmagan bo'lsa,
     // index.html'ga yo'naltiramiz. Anonim mehmon uchun ham ishlaydi.
-    if(window.__wdOnbGate){ window.__wdOnbGate(); }
+    if(window.__wdOnbGate && !window.__wdRecovery){ window.__wdOnbGate(); }   // parol tiklashda: saqlangach sahifa yangilanadi, o'shanda
   }
 
   /* ================================================================
      URL RECOVERY GATE
-     Foydalanuvchi email'dagi "Parolni tiklash" havolasini bosgach shu
-     sahifaga ?type=recovery yoki #type=recovery bilan qaytadi.
-     Supabase URL'dagi tokenni avtomat sessiyaga yozib qo'yadi
-     (detectSessionInUrl:true), bizga esa "Yangi parol" oynasini ochish qoladi.
+     Foydalanuvchi bot yuborgan "Yangi parol o'rnatish" havolasidan qaytdi
+     (belgi sahifa boshidagi birinchi skriptda olingan). Sessiya chiqqan bo'lsa
+     "Yangi parol" oynasi, havola eskirgan bo'lsa kirish oynasi izoh bilan ochiladi.
      ================================================================ */
   try{
-    const hash   = (location.hash   || '').toLowerCase();
-    const search = (location.search || '').toLowerCase();
-    const isRecovery =
-      hash.indexOf('type=recovery')   >= 0 ||
-      search.indexOf('type=recovery') >= 0;
-    if(isRecovery){
-      // Modal DOM tayyor bo'lgunicha bir oz kutamiz
+    if(window.__wdRecovery){
+      const ok = window.__wdRecovery==='ok' && !!session && !session.user.is_anonymous;
+      try{ history.replaceState(null,'',location.pathname); }catch(_){}
       const openR = ()=>{
-        if(typeof openAuthSheet === 'function'){
-          openAuthSheet('recovery');
-        }else{
-          setTimeout(openR, 300);
-        }
+        if(typeof openAuthSheet !== 'function'){ setTimeout(openR, 300); return; }
+        if(ok) openAuthSheet('recovery');
+        else openAuthSheet('signin', "Havola eskirgan yoki ishlatib bo'lingan. Emailingizni yozib, <b>Parolni unutdingizmi?</b> tugmasini qaytadan bosing.");
       };
       // Ilova UI qurilgach ochamiz
       setTimeout(openR, 400);
@@ -2161,8 +2168,8 @@ try{
       }
 
       if(event === 'PASSWORD_RECOVERY'){
-        // Supabase o'zi bu voqeani chiqarganda ham modalni ochib qo'yamiz
-        if(typeof openAuthSheet === 'function') openAuthSheet('recovery');
+        // Supabase o'zi bu voqeani chiqarganda ham modalni ochib qo'yamiz (yuqoridagi gate ochmagan bo'lsa)
+        if(!window.__wdRecovery && typeof openAuthSheet === 'function') openAuthSheet('recovery');
       }
     });
   }catch(_){}
