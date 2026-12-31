@@ -3,11 +3,11 @@ function rt1(h){var x=/^o-([a-z0-9-]+)\/(\d+)$/.exec(h);return x&&by[x[1]]&&+x[2
 function draw(n){var h=(location.hash||'#xona').slice(1),t='xona',o,r=rt1(h);
  if(h.indexOf('j-')===0&&S[h.slice(2)]&&S[h.slice(2)][2].length){o=shelf(h.slice(2));t='katalog'}
  else if(h.indexOf('k-')===0&&by[h.slice(2)]){o=book(h.slice(2),n);t='katalog'}else if(r){o=RD.html(r.id,r.i);t='katalog'}
- else if(h==='katalog'){o=katalog();t='katalog'}else if(h==='meniki'){o=mine();t='meniki'}else if(h==='mushuk'){o=cat()}else if(h==='hisob'){o=HB.html();t='hisob'}else if(h==='liga'){o=LP.html();t='hisob'}else if(h==='qoidalar'){o=QD.html();t='hisob'}else if(h==='boshqaruv'){o=BP.html();t='hisob'}else if(/^xat(lar|-[0-9a-z-]{4,40})$/.test(h)){o=XT.html(h);t='hisob'}else{h='xona';o=home()}
- RD.close();RS.reset();m.innerHTML=o;cur=h;document.title=title(h,r);if(r)RD.open(r.id,r.i);if(h==='katalog')find();else lay(),bind(h==='mushuk'?mind():'idle');if(h.indexOf('k-')===0)more(h.slice(2));if(h==='hisob'){HB.go();OY.qara()}if(h==='liga')LP.go();if(h==='boshqaruv')BP.go();if(h==='qoidalar'){var y0=!!K.sov().yoq;K.sovrin().then(function(s){if(cur==='qoidalar'&&!!s.yoq!==y0)calm()})}if(/^xat/.test(h))XT.go();XT.yur();
+ else if(h==='katalog'){o=katalog();t='katalog'}else if(h==='meniki'){o=mine();t='meniki'}else if(h==='mushuk'){o=cat()}else if(h==='hisob'){o=HB.html();t='hisob'}else if(h==='liga'){o=LP.html();t='hisob'}else if(h==='qoidalar'){o=QD.html();t='hisob'}else if(h==='sorov'){o=KSR.html();t='katalog'}else if(h==='boshqaruv'){o=BP.html();t='hisob'}else if(/^xat(lar|-[0-9a-z-]{4,40})$/.test(h)){o=XT.html(h);t='hisob'}else{h='xona';o=home()}
+ RD.close();RS.reset();m.innerHTML=o;cur=h;document.title=title(h,r);if(r)RD.open(r.id,r.i);if(h==='katalog')find();else lay(),bind(h==='mushuk'?mind():'idle');if(h.indexOf('k-')===0)more(h.slice(2));if(h==='hisob'){HB.go();OY.qara()}if(h==='liga')LP.go();if(h==='sorov')KSR.go();if(h==='xona')KSR.ol();if(h==='boshqaruv')BP.go();if(h==='qoidalar'){var y0=!!K.sov().yoq;K.sovrin().then(function(s){if(cur==='qoidalar'&&!!s.yoq!==y0)calm()})}if(/^xat/.test(h))XT.go();XT.yur();
  [].forEach.call(document.querySelectorAll('[data-n]'),function(a){if(a.getAttribute('data-n')===t)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')})}
 var NOM='/*NOM*/';
-function title(h,r){var b=r?by[r.id]:h.indexOf('k-')===0?by[h.slice(2)]:null;return(b?short(b)+(r?', '+(r.i+1)+'-bob':''):h==='katalog'?'Katalog':h==='meniki'?'Mening tokcham':h==='mushuk'?'Mushuk maslahati':h==='hisob'?'Hisob':h==='liga'?'Kitobxonlar ligasi':h==='qoidalar'?'Qoidalar':h==='boshqaruv'?'Haftalik sovrinlar':/^xat/.test(h)?'Xatlar':h.indexOf('j-')===0&&S[h.slice(2)]?S[h.slice(2)][0]:'')+(h==='xona'?NOM:' | '+NOM)}
+function title(h,r){var b=r?by[r.id]:h.indexOf('k-')===0?by[h.slice(2)]:null;return(b?short(b)+(r?', '+(r.i+1)+'-bob':''):h==='katalog'?'Katalog':h==='meniki'?'Mening tokcham':h==='mushuk'?'Mushuk maslahati':h==='hisob'?'Hisob':h==='liga'?'Kitobxonlar ligasi':h==='qoidalar'?'Qoidalar':h==='sorov'?'Kitob so\'rash':h==='boshqaruv'?'Haftalik sovrinlar':/^xat/.test(h)?'Xatlar':h.indexOf('j-')===0&&S[h.slice(2)]?S[h.slice(2)][0]:'')+(h==='xona'?NOM:' | '+NOM)}
 var tt;function toast(s){var e=document.getElementById('toast');e.textContent=s;e.hidden=false;clearTimeout(tt);tt=setTimeout(function(){e.hidden=true},4200)}
 var seen=0,pos={},wantQ=0;
 var sq=0;document.addEventListener('scroll',function(e){var t=e.target;if(sq||!t.closest||!t.closest('.fur'))return;sq=1;requestAnimationFrame(function(){sq=0;var f=t.closest('.fv');if(!f)return;var d=f.querySelectorAll('.pg i'),n=Math.min(d.length-1,Math.ceil(t.scrollLeft/t.clientWidth-.17));for(var i=0;i<d.length;i++)d[i].className=i===n?'on':''})},{capture:true,passive:true});
@@ -17,7 +17,7 @@ window.addEventListener('hashchange',function(){pos[cur]=window.pageYOffset;var 
 document.getElementById('srch').addEventListener('click',function(e){if(cur==='katalog'){e.preventDefault();document.getElementById('q').focus()}else wantQ=1});
 /* bosilgan narsaning o'z tovushi: kitob javondan chiqadi, varaq ochiladi, tortma suriladi */
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="#"],[data-next],[data-save]');if(!a)return;if(a.hasAttribute('data-save')){TV.p('kitob');return}var h=a.getAttribute('href')||'#o-';TV.p(h.indexOf('#o-')===0?'varaq':h.indexOf('#k-')===0?'olish':'tortma')},true);
-m.addEventListener('input',function(e){if(e.target.hasAttribute('data-bq-min')){BP.kir(e.target);return}if(e.target.id==='q'){qv=e.target.value;find()}});
+m.addEventListener('input',function(e){if(e.target.hasAttribute('data-bq-min')){BP.kir(e.target);return}if(e.target.id==='ksq'){KSR.kir(e.target.value);return}if(e.target.id==='q'){qv=e.target.value;find()}});
 m.addEventListener('submit',function(e){var f=e.target.closest('[data-form]');if(f){e.preventDefault();form(f)}});
 m.addEventListener('error',function(e){var t=e.target;if(t.tagName==='IMG'&&t.src.indexOf('/c/')<0)t.style.visibility='hidden'},true);
 m.addEventListener('click',function(e){if(e.target.closest('[data-cat]')){poke();return}if(e.target.closest('[data-uy]')){LP.uy();return}var tg=e.target.closest('[data-tg-h]');if(tg){TGH(e,tg);return}var b=e.target.closest('button');if(!b||cur.indexOf('o-')===0)return;
@@ -33,6 +33,7 @@ m.addEventListener('click',function(e){if(e.target.closest('[data-cat]')){poke()
  else if(H('data-snd')){st.v=!st.v;save();b.setAttribute('aria-pressed',st.v);b.innerHTML=(st.v?ON:OFF)+'<span>'+(st.v?'Ovozini o\'chirish':'Ovozini yoqish')+'</span>';if(vis){if(!st.v)hush()}else if(st.v)speak(A.line,A.pre);else hush()}
  else if(H('data-allch')){document.getElementById('btoc').innerHTML=toc(BK,1)}
  else if(cur==='boshqaruv'&&BP.bos(b));
+ else if(KSR.bos(b));
  else if(H('data-sg'))SG.oyna(b.querySelector('.sg'));
  else if(H('data-tgu'))LP.ulash(b);
  else if(H('data-again'))draw();
@@ -50,9 +51,9 @@ m.addEventListener('click',function(e){if(e.target.closest('[data-cat]')){poke()
 var slot=document.getElementById('navtop');function place(){if(mq.matches)slot.appendChild(nav);else document.body.insertBefore(nav,document.getElementById('toast'));if(cur){lay();bind(rest)}}
 place();if(mq.addEventListener)mq.addEventListener('change',place);else mq.addListener(place);
 /* hisob ochilsa yoki boshqa qurilmadan progress kelsa, ochiq sahifa jimgina yangilanadi */
-function calm(){if(!cur||cur==='mushuk'||cur.indexOf('o-')===0||cur==='katalog'||/^xat/.test(cur)||L0.s!=='choose'||RS.on())return;var y=window.pageYOffset;draw();window.scrollTo(0,y)}
+function calm(){if(!cur||cur==='mushuk'||cur.indexOf('o-')===0||cur==='katalog'||cur==='sorov'||/^xat/.test(cur)||L0.s!=='choose'||RS.on())return;var y=window.pageYOffset;draw();window.scrollTo(0,y)}
 RS.bind();
-K.on(function(w,x){if(w==='kirdi'){OY.qara(1);return}if(w==='ball'){LG.ser(K.user()&&K.user().id,K.ball());RD.ball(x);if(x.yangi&&(cur==='hisob'||cur==='liga'))calm();return}if(w==='prog')RD.prog();if(w==='ses'){XT.qara(1);if(/^xat/.test(cur))draw()}if(w==='ses'){LP.fresh();BP.fresh();RD.ses&&RD.ses();calm()}else{if(w==='tamir'||w==='bepul')RD.tamir();calm()}});K.tamir();K.bepulQ();
+K.on(function(w,x){if(w==='kirdi'){OY.qara(1);return}if(w==='ball'){LG.ser(K.user()&&K.user().id,K.ball());RD.ball(x);if(x.yangi&&(cur==='hisob'||cur==='liga'))calm();return}if(w==='prog')RD.prog();if(w==='ses'){XT.qara(1);if(/^xat/.test(cur))draw()}if(w==='ses'){KSR.ses();LP.fresh();BP.fresh();RD.ses&&RD.ses();calm()}else{if(w==='tamir'||w==='bepul')RD.tamir();calm()}});K.tamir();K.bepulQ();
 window.__X={SG:SG,BP:BP,K:K,OY:OY,CQ:CQ,XT:XT,LG:LG,RD:RD,by:function(){return by},S:function(){return S},st:st,YH:function(){return YH}};
 (function(){var tg0=/tgWebAppData=|access_token=|error_description=/.test(location.hash),xt=/[?&]xat=([0-9a-f-]*)/.exec(location.search),p=K.boot();if(xt)try{/* botdagi «Xat yozish» tugmasi: manzil Telegram ma'lumoti o'qilgandan keyin sahifaga aylanadi */history.replaceState(null,'',location.pathname+(xt[1].length===36?'#xat-'+xt[1]:'#xatlar'))}catch(e){}try{if(!history.state)history.replaceState({v:1},'')}catch(e){}
  draw();if(cur==='mushuk'){enter(mq.matches?0:C.off)}
