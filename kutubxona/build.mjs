@@ -20,7 +20,7 @@ const h=crypto.createHash('sha256');for(const f of ls('public/v','.mp3'))h.updat
 {const T={},J=JSON.parse(rd('src/tovush.json'));for(const k of Object.keys(J)){const f=path.join(root,'public/t',k+'.mp3');if(fs.existsSync(f))T[k]=[J[k],h8(fs.readFileSync(f))]}js=js.replace('/*TOVUSH*/{}',()=>JSON.stringify(T))}
 js='(function(){\n'+js+'\n})();\n';
 const css=ls('src/css','.css').map(f=>rd('src/css/'+f)).join('\n');
-const J='ilova.'+h8(js)+'.js',C='ilova.'+h8(css)+'.css';fs.writeFileSync(path.join(out,J),js);fs.writeFileSync(path.join(out,C),css);
+const J='ilova.'+h8(js+'/*2*/')+'.js',C='ilova.'+h8(css)+'.css';fs.writeFileSync(path.join(out,J),js);fs.writeFileSync(path.join(out,C),css);
 const esc=s=>s.replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
 fs.writeFileSync(path.join(out,'index.html'),rd('src/index.html').replace('"ilova.js"','"'+J+'"').replace('"ilova.css"','"'+C+'"').replace(/\/\*NOM\*\//g,()=>esc(NOM)).replace('<!--ROBOTS-->',demo?'<meta name="robots" content="noindex,nofollow">':'<link rel="canonical" href="./">'));
 /* sinov nusxasida sahnalar ko'rigi: korik?k=kitob-id/bob/nechta */
