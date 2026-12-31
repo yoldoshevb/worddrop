@@ -226,8 +226,8 @@ async function userSummary(uid: string) {
 const utcDay = () => new Date().toISOString().slice(0, 10);   // wd_drop_bump bilan bir xil (current_date, UTC)
 async function isPro(uid: string | null | undefined) {
   if (!uid) return false;
-  const { data } = await db.from("wd_pro").select("until").eq("user_id", uid).maybeSingle();
-  return !!data && Date.parse(data.until) > Date.now();
+  const { data } = await db.rpc("wd_is_pro", { uid });   // to'langan, promokod yoki hammaga bepul muddat
+  return data === true;
 }
 async function askMax(chat: any) { return chat.user_id ? ((await isPro(chat.user_id)) ? 100 : 20) : 3; }
 async function askAllowed(chat: any): Promise<{ ok: boolean; left: number }> {
@@ -1521,6 +1521,8 @@ const TERMS_TEXT = `📄 <b>WordDrop Pro shartlari</b>
 • Bot orqali qilingan xaridlar bo'yicha Telegram yordam xizmati yordam bera olmaydi — barcha savollar /paysupport ga.
 • To'lov qilish orqali siz shu shartlarga rozilik bildirasiz.`;
 
+/* Hammaga bepul Pro muddati (wd_pro_free): shu hisobga tegishli bo'lsa oxiri, bo'lmasa null */
+async function freeUntil(uid: string): Promise<number | null> { const { data } = await db.rpc("wd_pro_free_until", { uid }); return data ? Date.parse(String(data)) : null; }
 async function proRow(uid: string) { const { data } = await db.from("wd_pro").select("*").eq("user_id", uid).maybeSingle(); return data; }
 const fmtDay = (ms: number) => { const d = new Date(ms + 5 * 3600_000); const MO = ["yanvar", "fevral", "mart", "aprel", "may", "iyun", "iyul", "avgust", "sentabr", "oktabr", "noyabr", "dekabr"]; return `${d.getUTCDate()}-${MO[d.getUTCMonth()]} ${d.getUTCFullYear()}`; };
 
@@ -1539,7 +1541,8 @@ async function limitMsg(chat: any) {
 async function proOffer(chat: any) {
   if (!chat?.user_id) return show(chat.chat_id, "⭐ <b>WordDrop Pro</b> hisobingizga yoziladi. Avval WordDrop'ni shu yerda oching — hisobingiz Telegram orqali o'zi ulanadi, keyin /pro ni qayta bosing.", { reply_markup: { inline_keyboard: [[{ text: "📱 WordDrop'ni ochish", web_app: { url: APP_URL } }]] } });
   const row = await proRow(chat.user_id); const active = row && Date.parse(row.until) > Date.now();
-  const head = active ? `⭐ <b>Siz Pro'dasiz</b> — ${fmtDay(Date.parse(row.until))} gacha${row.sub_active ? " (oylik obuna yoqilgan)" : ""}.\nMuddatni uzaytirish mumkin:` : "⭐ <b>WordDrop Pro</b>";
+  const free = await freeUntil(chat.user_id); const onlyFree = free && !(row && Date.parse(row.until) >= free);
+  const head = onlyFree ? `⭐ <b>Pro ${fmtDay(free)} gacha hammaga bepul</b>, sizda ham yoqilgan.\nHozir olsangiz, to'langan kunlar shu sanadan keyin boshlanadi:` : active ? `⭐ <b>Siz Pro'dasiz</b> — ${fmtDay(Date.parse(row.until))} gacha${row.sub_active ? " (oylik obuna yoqilgan)" : ""}.\nMuddatni uzaytirish mumkin:` : "⭐ <b>WordDrop Pro</b>";
   const links = await Promise.all(Object.keys(PLANS).map((k) => proInvoiceLink(k, chat.user_id)));
   const rows: any[][] = Object.keys(PLANS).map((k, i) => links[i] ? [{ text: `${PLANS[k].label} — ${PLANS[k].stars} ⭐${k === "y1" ? "  (−28%)" : k === "m3" ? "  (−11%)" : ""}`, url: links[i] }] : []).filter((r) => r.length);
   if (active && row.sub_active) rows.push([{ text: "Obunani bekor qilish", callback_data: "Pc" }]);
@@ -1562,7 +1565,8 @@ async function onPaid(m: any) {
     recurring: !!sp.is_recurring, first_recurring: !!sp.is_first_recurring });
   if (ins.error) { if (String(ins.error.code) === "23505") return; console.error("[pay]", ins.error); }
   const cur = await proRow(uid); const now = Date.now();
-  const curUntil = cur ? Date.parse(cur.until) : 0;
+  // Bepul muddat ichida to'lansa, to'langan kunlar bepul muddat tugagach boshlanadi
+  const curUntil = Math.max(cur ? Date.parse(cur.until) : 0, await freeUntil(uid) ?? 0);
   let until: number;
   if (P.sub && sp.subscription_expiration_date) until = curUntil > now + DAY_MS ? curUntil + P.days * DAY_MS : Math.max(sp.subscription_expiration_date * 1000, now + P.days * DAY_MS - DAY_MS);
   else until = Math.max(now, curUntil) + P.days * DAY_MS;
@@ -1624,8 +1628,9 @@ async function supportReply(chat: any, m: any): Promise<boolean> {
 /* Ilova va admin uchun API */
 async function proUserApi(action: string, body: any, user: any): Promise<Response | null> {
   if (action === "pro_status") {
-    const row = await proRow(user.id);
-    return json({ pro: !!row && Date.parse(row.until) > Date.now(), until: row?.until ?? null, plan: row?.plan ?? null, sub_active: !!row?.sub_active,
+    const row = await proRow(user.id), free = await freeUntil(user.id), paid = row ? Date.parse(row.until) : 0;
+    // until: Pro haqiqatda qachongacha ochiq; free: hozir ochiq turgani to'lov emas, hammaga bepul muddat
+    return json({ pro: Math.max(paid, free ?? 0) > Date.now(), until: free && free > paid ? new Date(free).toISOString() : row?.until ?? null, free: !!free && free > paid, plan: row?.plan ?? null, sub_active: !!row?.sub_active,
       plans: Object.entries(PLANS).map(([id, p]) => ({ id, label: p.label, stars: p.stars, days: p.days, sub: !!p.sub })), perks: PRO_PERKS });
   }
   if (action === "pro_invoice") { const link = await proInvoiceLink(String(body.plan), user.id); return link ? json({ link }) : json({ error: "To'lov oynasi ochilmadi, birozdan keyin urining" }, 502); }
@@ -1797,11 +1802,39 @@ async function quizWord(day: string): Promise<Word | null> {
   return w;
 }
 
+/* ───────── Yangi foydalanuvchi va xat javobi haqida adminga ─────────
+   Google yoki email bilan kirib, yarim soatda ham Telegramini ulamagan odam haqida bir marta (wd_xat_new_claim),
+   ilova ichidagi xatga javob kelganda bir marta (wd_xat_reply_claim). Foydalanuvchining o'ziga hech narsa yuborilmaydi. */
+const XAT_URL = "https://bookshelf.worddrop.uz/?xat=";
+async function xatTick(): Promise<Record<string, number>> {
+  const log: Record<string, number> = {};
+  const admins = await adminChatIds(); if (!admins.length) return log;
+  const tell = async (text: string, uid: string) => {
+    let ok = false;
+    for (const a of admins) { const r = await send(a, text, { reply_markup: { inline_keyboard: [[{ text: "Xat yozish", web_app: { url: XAT_URL + uid } }]] } }); if (r?.ok) ok = true; else console.error("[xat]", r?.description); }
+    return ok;
+  };
+  const { data: fresh } = await db.rpc("wd_xat_new_claim");
+  for (const u of fresh ?? []) {
+    const at = new Date(Date.parse(u.joined) + 5 * 3600_000).toISOString();
+    if (await tell(`<b>Yangi foydalanuvchi, Telegrami ulanmagan</b>\n\n${esc(u.name)}\n${u.google ? "Google" : "Email"} orqali, ${fmtDay(Date.parse(u.joined)).replace(/ \d{4}$/, "")} ${at.slice(11, 16)} da ro'yxatdan o'tdi.`, u.user_id)) log.xat_new = (log.xat_new ?? 0) + 1;
+    else await db.rpc("wd_xat_release", { p_user: u.user_id });
+  }
+  const { data: replies } = await db.rpc("wd_xat_reply_claim");
+  for (const u of replies ?? []) {
+    if (await tell(`<b>${esc(u.name)}</b> xatingizga javob yozdi:\n\n${esc(clip(u.body, 900))}`, u.user_id)) log.xat_reply = (log.xat_reply ?? 0) + 1;
+    else await db.rpc("wd_xat_release", { p_user: u.user_id, p_ids: u.ids });
+  }
+  return log;
+}
+
 /* ───────── Cron (har 5 daqiqa) ───────── */
 async function cron() {
   const t = tz(); const log: Record<string, unknown> = { token: !!BOT_TOKEN };
   // 0) Bot kaliti qo'shilgach — webhook'ni bir marta avtomatik sozlaymiz
   if (BOT_TOKEN && !(await kv("webhook_ok"))) { const r = await setupBot(); log.setup = r.ok ? "ok" : String(r.description || "xato"); }
+  // Xatlar: sayt vaqtincha yopiq bo'lsa ham ishlayveradi, shuning uchun hammasidan oldin
+  try { Object.assign(log, await xatTick()); } catch (e) { console.error("[xat]", e); log.xat = "xato"; }
   if (BOT_TOKEN && (await kv("group_cmds")) !== GROUP_CMDS_V) await setGroupCommands();
   // 1) Rejalashtirilgan kanal postlari
   const { data: due } = await db.from("wd_tg_posts").select("*").eq("status", "scheduled").lte("scheduled_at", new Date().toISOString()).order("scheduled_at").limit(5);
