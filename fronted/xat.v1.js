@@ -44,7 +44,7 @@ async function qara(f){
   try{ const r=await rpc('wd_xat_mine'); if(uid()===i&&r&&Array.isArray(r.list)) D=r; }catch(e){} yuk=false;
 }
 /* Faqat ustida hech narsa turmagan bosh ekranda ochiladi */
-function bosh(){ if(document.hidden||document.querySelector('.modal-layer')) return false; const e=document.elementFromPoint(innerWidth/2,innerHeight/2); return !!(e&&e.closest('#screens')); }
+function bosh(){ if(document.hidden||document.querySelector('.modal-layer.show')) return false; const e=document.elementFromPoint(innerWidth/2,innerHeight/2); return !!(e&&e.closest('#screens')); }
 function yur(){ if(D&&D.unread&&bosh()) och(); }
 
 const xatlar=()=>D.list.map(x=>`<li class="${x.me?'men':''}"><p>${esc(x.body)}</p><small>${vaqt(x.at)}</small></li>`).join('');
@@ -75,6 +75,6 @@ function och(){
 window.__wdXatBlock=()=>D&&D.list.length?`<div class="card settings-block"><div class="srow" id="rXat"><div class="icw"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M4 7.5l8 6 8-6"/></svg></div><div class="slabel">Bexruzdan xat</div><div class="sval"></div><div class="schev">${IC.chevR}</div></div></div>`:'';
 document.addEventListener('click',e=>{ if(e.target.closest&&e.target.closest('#rXat')) och(); });
 document.addEventListener('visibilitychange',()=>{ if(!document.hidden) qara(); });
-(async()=>{ try{ await window.__sbReady; }catch(e){} setTimeout(()=>{ qara(true); setInterval(()=>{ if(!D&&uid()&&!document.hidden) qara(); yur(); },3000); },2500); })();
+(async()=>{ try{ await window.__sbReady; }catch(e){} setTimeout(()=>{ qara(true); setInterval(()=>{ if(!D&&uid()&&!document.hidden) qara(); yur(); },3000); },4000); })(); // yangi odamga daraja testi (3,5 s) avval taklif qilinadi
 window.__wdXat={qara,och};
 })();
