@@ -4,6 +4,11 @@
 
 December entries group changes by date. The earlier version numbers below are preserved from the original release log.
 
+## 2026-12-31 · Bookshelf letters and free Pro (prepared, not released)
+
+- Readers can get a personal letter from Bexruz inside Bookshelf, answer it there, link Telegram or see the Pro plans. Only the admin account can write to others.
+- Pro is shown as free for registered readers through 14 January. The texts disappear when the period ends.
+
 ## 2026-12-30 · Bookshelf, the standalone library
 
 - The account page gets a second look: an open travel trunk with a map, a compass portrait, cockpit gauges, a typewriter and a model biplane. After sign-up a small card asks for the reader's name and then which look to use; the answer stays private to the account.
