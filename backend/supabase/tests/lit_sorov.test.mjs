@@ -52,7 +52,7 @@ try {
   AI = J([W({ orig: "Bexabar Kitob", uz: null, author: "Falonchi", author_en: "Falonchi", known: false })]); a = await S(1, "falonchining bexabar kitobi"); ok("AI tanimagan nom ro'yxatga chiqmaydi, adminga boradi", a.r[0].k === "tekshir" && R().list.length === 1 && R(9).yopiq.some((w) => w.y === "tekshir"), a);
   AI = J(["Crime and Punishment", "The Idiot", "Demons"].map((t) => W({ orig: t, uz: null, author: "Fyodor Dostoyevskiy", author_en: "Fyodor Dostoevsky", sure: false }))); a = await S(5, "dostoyevskiydan biror narsa");
   ok("noaniq so'rovda hech narsa qo'shilmay, variantlar so'raladi", a.r.length === 0 && a.tanla.length === 3 && R().list.length === 1, a);
-  ok("tanlangani qo'shiladi", kim(5, `select public.wd_lit_wish_pick(${a.ask}, 1)`).t === "The Idiot" && R().list.length === 2);
+  ok("tanlangani qo'shiladi", kim(5, `select public.wd_lit_wish_pick(${a.ask}, 1)`).t === "Telba" && R().list.length === 2);
   ok("birovning variantini tanlab bo'lmaydi", /yoq/.test(xatoli(() => kim(6, `select public.wd_lit_wish_pick(${a.ask}, 0)`))));
   AI = J([W({ orig: "The Three Musketeers", uz: "Uch mushketyor", author: "Aleksandr Dyuma", author_en: "Alexandre Dumas" }), W({ orig: "Robinson Crusoe", uz: "Robinzon Kruzo", author: "Daniel Defo", author_en: "Daniel Defoe" })]); a = await S(6, "uch mushketyor va robinzon kruzo"); ok("bir so'rovda ikki asar", a.r.length === 2 && R().list.length === 4, a);
   AI = J([]); a = await S(6, "asdfgh sen ahmoqsan"); ok("bema'ni matn: hech narsa qo'shilmaydi", a.r.length === 0 && !a.tanla && R().list.length === 4, a);

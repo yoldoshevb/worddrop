@@ -10,6 +10,7 @@ const cors = { "Access-Control-Allow-Origin": "*", "Access-Control-Allow-Headers
 const J = (o: unknown, s = 200) => new Response(JSON.stringify(o), { status: s, headers: { ...cors, "Content-Type": "application/json" } });
 async function rpc(fn: string, args: Record<string, unknown>) { const { data, error } = await sb.rpc(fn, args); if (error) throw new Error(fn + ": " + error.message); return data; }
 
+const KUCHLI = "openai/gpt-oss-120b";
 const D = {
   oxirgi: "",
   gate: (uid: string, q: string) => rpc("wd_lit_wish_gate", { p_uid: uid, p_q: q }),
@@ -22,12 +23,13 @@ const D = {
     return { lib: l.data as any[], wish: (w?.list ?? []).slice(0, 120).map((x: any) => ({ id: x.id, title: x.t, orig: x.o, author: x.a })) };
   },
   ai: async (messages: unknown[], ok: (raw: string) => boolean) => {
-    for (const model of ["openai/gpt-oss-120b", "qwen/qwen3.8-27b"]) {
-      const r = await llmFetch({ method: "POST", body: JSON.stringify({ model, temperature: 0.1, max_completion_tokens: 2500, reasoning_effort: "medium", response_format: { type: "json_object" }, messages }) }, { timeoutMs: 15000 });
+    // Birinchisi Groq'ning kuchli modeli (bepul). U band bo'lsa Gemini. Zayif zaxira model "topilmadi" desa, bunga ishonilmaydi: kitobxon keyinroq urinadi.
+    for (const geminiFirst of [false, true]) {
+      const r = await llmFetch({ method: "POST", body: JSON.stringify({ model: KUCHLI, temperature: 0.1, max_completion_tokens: 2500, reasoning_effort: "medium", response_format: { type: "json_object" }, messages }) }, { timeoutMs: 15000, geminiFirst });
       if (!r.ok) continue;
-      const j = await r.json().catch(() => null); D.oxirgi = String(j?.model ?? "");
-      const raw = String(j?.choices?.[0]?.message?.content ?? "");
-      if (ok(raw)) return raw;
+      const j = await r.json().catch(() => null), m = String(j?.model ?? ""), raw = String(j?.choices?.[0]?.message?.content ?? "");
+      D.oxirgi = m;
+      if (ok(raw) && (oqi(raw)?.works?.length || m === KUCHLI || m.includes("gemini"))) return raw;
     }
     return null;
   },
