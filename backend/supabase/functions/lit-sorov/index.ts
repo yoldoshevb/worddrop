@@ -3,7 +3,7 @@
 // Sirlar: GROQ_API_KEY, GEMINI_API_KEY (boshqa funksiyalarniki bilan bir xil). JWT'siz joylanadi, tekshiruv shu yerda.
 import { llmFetch } from "../_shared/llm.ts";
 import { createClient } from "npm:@supabase/supabase-js@2";
-import { buyruq, oqi, sorov, tahlil, tozala } from "./asos.ts";
+import { oqi, sorov } from "./asos.ts";
 
 const sb = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!, { auth: { persistSession: false } });
 const cors = { "Access-Control-Allow-Origin": "*", "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type", "Access-Control-Allow-Methods": "POST, OPTIONS" };
@@ -12,7 +12,6 @@ async function rpc(fn: string, args: Record<string, unknown>) { const { data, er
 
 const KUCHLI = "openai/gpt-oss-120b";
 const D = {
-  oxirgi: "",
   gate: (uid: string, q: string) => rpc("wd_lit_wish_gate", { p_uid: uid, p_q: q }),
   off: (ask: number) => rpc("wd_lit_wish_ask_off", { p_ask: ask }),
   set: (ask: number, res: unknown) => rpc("wd_lit_wish_ask_set", { p_ask: ask, p_res: res }),
@@ -28,7 +27,6 @@ const D = {
       const r = await llmFetch({ method: "POST", body: JSON.stringify({ model: KUCHLI, temperature: 0.1, max_completion_tokens: 2500, reasoning_effort: "medium", response_format: { type: "json_object" }, messages }) }, { timeoutMs: 15000, geminiFirst });
       if (!r.ok) continue;
       const j = await r.json().catch(() => null), m = String(j?.model ?? ""), raw = String(j?.choices?.[0]?.message?.content ?? "");
-      D.oxirgi = m;
       if (ok(raw) && (oqi(raw)?.works?.length || m === KUCHLI || m.includes("gemini"))) return raw;
     }
     return null;
@@ -38,14 +36,6 @@ const D = {
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: cors });
   if (req.method !== "POST") return J({ error: "POST" }, 405);
-  const sk = req.headers.get("x-sinov") || "";   // vaqtincha: chiqarish oldidan AI'ni bazaga yozmasdan sinash
-  if (/^[0-9a-f-]{36}$/.test(sk)) {
-    const { data } = await sb.from("wd_lit_wish_sinov").select("k").eq("k", sk).gt("until", new Date().toISOString()).maybeSingle();
-    if (!data) return J({ error: "login" }, 401);
-    const q = tozala((await req.json().catch(() => ({})))?.q), t0 = Date.now(), { lib, wish } = await D.royxat();
-    const raw = await D.ai(buyruq(q, lib, wish), (x) => !!tahlil(oqi(x), lib, wish));
-    return J({ ms: Date.now() - t0, model: D.oxirgi, raw, natija: raw && tahlil(oqi(raw), lib, wish) });
-  }
   const tok = (req.headers.get("authorization") || "").replace(/^Bearer\s+/i, "");
   let u: any = null;
   if (tok.split(".").length === 3) { try { u = (await sb.auth.getUser(tok)).data?.user; } catch { /* */ } }
