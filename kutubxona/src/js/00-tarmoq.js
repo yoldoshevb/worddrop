@@ -8,7 +8,7 @@ var ses=null,pro=null,subs=[];
 function ls(k,d){try{var v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}}
 function lsSet(k,v){try{if(v==null)localStorage.removeItem(k);else localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
 function on(f){subs.push(f)}
-function emit(w){if(w==='ses'&&ses)kim();subs.forEach(function(f){try{f(w)}catch(e){setTimeout(function(){throw e})}})}
+function emit(w){if(w==='ses'){tol=false;if(ses){kim();holat()}}subs.forEach(function(f){try{f(w)}catch(e){setTimeout(function(){throw e})}})}
 function err(m,s){var e=new Error(m||'network');e.status=s||0;return e}
 function raw(path,o){o=o||{};var h={apikey:KEY0,Authorization:'Bearer '+(o.token||KEY0)},k;if(o.body!==undefined)h['Content-Type']='application/json';for(k in o.headers||{})h[k]=o.headers[k];
  var c=typeof AbortController!=='undefined'?new AbortController():null,t=c&&setTimeout(function(){c.abort()},o.wait||20000);
@@ -60,7 +60,14 @@ var LSY='kutubxona-tamir',yo=ls(LSY,null);
 function yopiq(){return yo&&yo.on?yo:null}
 function tamir(){if(yo&&Date.now()-yo.at<3e5)return;function q(r){var o=yo;yo={on:!!(r&&r.on===true),until:r&&r.on===true&&typeof r.until==='string'?r.until:null,at:Date.now()};lsSet(LSY,yo);if(!!(o&&o.on)!==yo.on||yo.on&&o.until!==yo.until)emit('tamir')}
  raw('/rest/v1/rpc/wd_tamir',{body:{}}).then(q,function(e){if(e.status===404)q(null)})}
-document.addEventListener('visibilitychange',function(){if(!document.hidden)tamir()});
+/* Bepul Pro muddati (wd_pro_free): kirmagan odamga ham aytiladi. Funksiya hali bazada bo'lmasa yoki muddat o'tgan bo'lsa, hech narsa ko'rinmaydi */
+var LSB='kutubxona-bepul',bp=ls(LSB,null),tol=false;
+function bepul(){return bp&&bp.until&&new Date(bp.until)>Date.now()?bp.until:null}
+function bepulQ(){if(bp&&Date.now()-bp.at<36e5)return;function q(r){var o=bepul();bp={until:r&&typeof r.until==='string'?r.until:null,at:Date.now()};lsSet(LSB,bp);if(o!==bepul()){emit('bepul');if(ses)holat()}}
+ raw('/rest/v1/rpc/wd_pro_free_info',{body:{}}).then(q,function(e){if(e.status===404)q(null)})}
+/* o'zi to'lagan Pro bormi: bepul muddatda ham «Pro yoniq» yozuvi to'g'ri chiqishi uchun */
+function holat(){var i=uid();if(!i||!bepul())return;rpc('wd_pro_status').then(function(r){if(uid()!==i||!r)return;var t=!!(r.pro&&!r.free);if(t!==tol){tol=t;emit('bepul')}},function(){})}
+document.addEventListener('visibilitychange',function(){if(!document.hidden){tamir();bepulQ()}});
 function msg(m){m=String(m&&m.message||m||'');
  if(/not.*confirm/i.test(m))return'Email hali tasdiqlanmagan. Pochtangizdagi havolani bosing.';
  if(/invalid login|invalid.*(credentials|password)/i.test(m))return'Email yoki parol noto\'g\'ri.';
@@ -135,4 +142,4 @@ function pull(){if(!ses)return Promise.resolve();return api('/rest/v1/wd_lit_pro
 function done(id,i){var p=prog(id);if(p.done.indexOf(i)<0)p.done.push(i);keep(id)}
 document.addEventListener('visibilitychange',function(){if(document.hidden)flushAll()});window.addEventListener('pagehide',flushAll);
 window.addEventListener('online',function(){Object.keys(dirty).forEach(function(i){flush(i)})});
-return{on:on,boot:boot,yopiq:yopiq,tamir:tamir,user:user,name:name,jins:jins,men:men,tanish:tanish,face:face,own:own,rasm:rasm,liga:liga,out:out,msg:msg,tg:tg,pass:pass,google:google,reset:reset,works:works,work:work,chapter:chapter,canRead:canRead,isPro:isPro,tr:tr,lex:lex,prog:prog,peek:peek,all:all,ch:ch,keep:keep,shelf:shelf,done:done,ls:ls,lsSet:lsSet,merge:merge}})();
+return{on:on,boot:boot,rpc:rpc,fn:fn,bepul:bepul,bepulQ:bepulQ,tolagan:function(){return tol},yopiq:yopiq,tamir:tamir,user:user,name:name,jins:jins,men:men,tanish:tanish,face:face,own:own,rasm:rasm,liga:liga,out:out,msg:msg,tg:tg,pass:pass,google:google,reset:reset,works:works,work:work,chapter:chapter,canRead:canRead,isPro:isPro,tr:tr,lex:lex,prog:prog,peek:peek,all:all,ch:ch,keep:keep,shelf:shelf,done:done,ls:ls,lsSet:lsSet,merge:merge}})();
