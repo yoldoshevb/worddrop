@@ -15,6 +15,7 @@ let D=null, ega='', at=0, yuk=false, matn='';
 const css=document.createElement('style');
 css.textContent=`.xat{padding-top:6px;max-height:calc(88vh - 70px);overflow-y:auto}
 .xat h2:focus{outline:none}
+.sheet:has(>.xat) .sh-close{margin-left:-24px}
 .xat ol{list-style:none;display:flex;flex-direction:column;gap:10px;margin:10px 0 18px}
 .xat li{max-width:88%;align-self:flex-start}
 .xat li.men{align-self:flex-end}
@@ -48,7 +49,7 @@ async function qara(f){
 function bosh(){ if(document.hidden||document.querySelector('.modal-layer.show')) return false; const e=document.elementFromPoint(innerWidth/2,innerHeight/2); return !!(e&&e.closest('#screens')); }
 function yur(){ if(D&&D.unread&&bosh()) och(); }
 
-const xatlar=()=>D.list.map(x=>`<li class="${x.me?'men':''}"><p>${esc(x.body).replace(/\d+-[a-z]+/g,'<span>$&</span>')}</p><small>${vaqt(x.at)}</small></li>`).join('');
+const xatlar=()=>D.list.map(x=>`<li class="${x.me?'men':''}"><p>${esc(x.body).replace(/\d+-[a-z]+/g,'<span>$&</span>')}</p><small>${vaqt(x.at)}${x.me?', yuborildi':''}</small></li>`).join('');
 function och(){
   if(!D||!D.list.length||typeof openSheet!=='function') return;
   const l=openSheet(`<div class="xat"><h2 tabindex="-1">Bexruzdan xat</h2><ol>${xatlar()}</ol>
@@ -61,7 +62,7 @@ function och(){
   t.oninput=()=>{ matn=t.value; t.style.height='auto'; t.style.height=Math.min(200,t.scrollHeight+4)+'px'; };
   b.querySelector('form').onsubmit=async e=>{ e.preventDefault(); const m=t.value.trim(); if(!m||go.disabled) return;
     go.disabled=true; er.textContent='';
-    try{ D=await rpc('wd_xat_reply',{p_body:m}); matn=''; t.value=''; t.style.height=''; b.querySelector('ol').innerHTML=xatlar(); b.querySelector('li:last-child').scrollIntoView({block:'nearest'}); showToast("Javobingiz Bexruzga yuborildi",IC.check||IC.info); }
+    try{ D=await rpc('wd_xat_reply',{p_body:m}); matn=''; t.value=''; t.style.height=''; b.querySelector('ol').innerHTML=xatlar(); b.querySelector('li:last-child').scrollIntoView({block:'nearest'}); }
     catch(x){ const k=String(x&&x.message||''); er.textContent=k==='limit'?"Bugun ko'p yozdingiz, ertaga davom eting.":k==='length'?'Matn juda uzun.':k==='login'?'Hisobingizga qaytadan kiring.':'Yuborilmadi. Internetni tekshirib, yana bosing.'; }
     go.disabled=false; };
   // Pro oynasini [data-open-pro] ochadi (Pro qismi), bu varaq yopiladi
