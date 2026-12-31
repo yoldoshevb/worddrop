@@ -399,11 +399,11 @@ function zina(i,n){var o='',r=i*37+11,la=-1,y=FL(i),w=13.4,b=6.6,k,j,x,h,c,d,yy;
   if(j<h)o+='<path d="M'+(x+.8).toFixed(1)+' '+(y-h*b).toFixed(1)+'h'+(w-1.6)+'v'+((h-j)*b-1).toFixed(1)+'h-'+(w-1.6)+'z" fill="#fff" fill-opacity=".3" stroke="'+(i%2||i>3?'#fff':'#9A4F2A')+'" stroke-width="1.500" stroke-dasharray="3 2.600"/>'}
  return o}
 /* qavat ostidagi yotgan kitob: umurtqasida xona nomi va ma'nosi, o'ngida kutubxona yorlig'i: necha balldan necha ballgacha */
-function umurtqa(i,b){var l=L[i],y=FL(i),c=b?['#FFCF5A','#2B1B3D','#C62F55']:[l[3],l[4],l[5]],a=24+l[6],q=a+182;
+function umurtqa(i,b){var l=L[i],y=FL(i),c=b?['#FFCF5A','#2B1B3D','#C62F55']:[l[3],l[4],l[5]],a=24+l[6],q=a+177;
  return hp('M'+(a+5)+' '+(y+36)+'h332v3h-332z','#1E0A28',0,' opacity=".16"')+'<rect x="'+a+'" y="'+y+'" width="342" height="36" rx="5" fill="'+c[0]+'" stroke-width="2.300"/>'+hp('M'+(a+2)+' '+(y+30.5)+'h338v4h-338z','#1E0A28',0,' opacity=".15"')+hp('M'+(a+8)+' '+(y+1.3)+'h3.500v33.400h-3.500zM'+(a+330.5)+' '+(y+1.3)+'h3.500v33.400h-3.500z',c[2])+
   '<text class="ux" x="'+(a+19)+'" y="'+(y+16.6)+'" fill="'+c[1]+'">'+l[0]+'</text><text class="ui" x="'+(a+19)+'" y="'+(y+29.4)+'" fill="'+c[1]+'">'+l[2]+'</text>'+
-  '<rect x="'+q+'" y="'+(y+4.5)+'" width="142" height="27" rx="3.500" fill="#FFF8E6" stroke-width="1.900"/><rect x="'+(q+3)+'" y="'+(y+7.5)+'" width="136" height="21" rx="1.800" fill="none" style="stroke:'+(b?'#C62F55':l[3])+'" stroke-width="1.100"/>'+
-  '<text class="ur" x="'+(q+71)+'" y="'+(y+24.300)+'" fill="#2B1B3D">'+ora(i)+'<tspan class="ub" dx="4.500">ball</tspan></text>'}
+  '<rect x="'+q+'" y="'+(y+4.5)+'" width="147" height="27" rx="3.500" fill="#FFF8E6" stroke-width="1.900"/><rect x="'+(q+3)+'" y="'+(y+7.5)+'" width="141" height="21" rx="1.800" fill="none" style="stroke:'+(b?'#C62F55':l[3])+'" stroke-width="1.100"/>'+
+  '<text class="ur" x="'+(q+73.500)+'" y="'+(y+24.300)+'" fill="#2B1B3D">'+ora(i).replace('–','<tspan dx="2.200">–</tspan><tspan dx="2.200">')+(i<5?'</tspan>':'')+'<tspan class="ub" dx="4.500">ball</tspan></text>'}
 /* butun uy: D xonadagi kitobxon, p balli */
 function uy(p){var D=dar(p),o='',i,y,z;
  for(i=0;i<6;i++){y=FL(i);o+='<g transform="translate(0 '+y+')">'+UYX[i]+'</g>';

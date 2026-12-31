@@ -6,6 +6,7 @@ December entries group changes by date. The earlier version numbers below are pr
 
 ## 2026-12-30 · Bookshelf, the standalone library
 
+- Room ranges in the league house (preview, not live). Each book spine under a room now carries a library label with the points it lasts for: 0–39, 40–199, 200–799, 800–2 499, 2 500–6 999, and 7 000+.
 - Weekly gifts (preview, not live). The league page shows three original animated Telegram gifts in a display case with three gilded arches, worth 50, 25 and 15 Stars, for the week's top three readers who passed a minimum of reading points. The owner has a panel to choose the gifts and the minimum, see the bot's Stars balance and confirm each gift by hand. The server checks who the owner is, sends each gift once, and never repeats a send whose answer was lost.
 - Reading points are now earned only by reading (preview, not live). The page measures how long each part of a chapter is actually on screen and compares it with the chapter's estimated reading time; skipped parts, a hidden tab or an idle page add nothing. The server makes the decision with its own clock, once per chapter and with a daily cap, so a direct request without reading earns nothing. The end of each chapter says calmly whether it counted and offers the way back to the part that was skipped.
 - A new rules page explains in plain Uzbek how points are earned and how to use the library: one account per person, what others can see, what is stored.
