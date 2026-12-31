@@ -15,3 +15,10 @@
   Service-Worker-Allowed: /
 /export/*
   Cache-Control: no-cache
+# Vaqtinchalik yopilish e'loni: har doim yangi, Telegram ichida ham ochiladi (docs/TAMIR.md)
+/tamir/*
+  ! X-Frame-Options
+  Content-Security-Policy: frame-ancestors 'self' https://web.telegram.org https://*.telegram.org
+  Cache-Control: no-cache, no-store, must-revalidate
+/tamir.v1.js
+  Cache-Control: public, max-age=31536000, immutable

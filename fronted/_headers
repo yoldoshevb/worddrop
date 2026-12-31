@@ -27,6 +27,12 @@
 /
   Cache-Control: no-cache, no-store, must-revalidate
 
+# Vaqtinchalik yopilish e'loni: har doim yangi, Telegram ichida ham ochiladi (docs/TAMIR.md)
+/tamir/*
+  ! X-Frame-Options
+  Content-Security-Policy: frame-ancestors 'self' https://web.telegram.org https://*.telegram.org
+  Cache-Control: no-cache, no-store, must-revalidate
+
 # ============================================================================
 # PWA (Service Worker va Manifest)
 # ============================================================================

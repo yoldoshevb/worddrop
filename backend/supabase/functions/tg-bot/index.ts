@@ -611,9 +611,11 @@ async function onUpdate(u: any) {
         await db.from("wd_tg_chats").update({ user_id: null }).eq("user_id", c.user_id);
         await db.from("wd_tg_chats").update({ user_id: c.user_id }).eq("chat_id", chat.chat_id);
         await db.from("wd_tg_codes").update({ used_at: new Date().toISOString() }).eq("code", code);
+        if ((await kv("tamir"))?.on) return send(chat.chat_id, "✅ <b>Telegram hisobingizga ulandi.</b>\n\nWordDrop hozir ta'mirda, eslatmalar u ochilganda kela boshlaydi. Ungacha Bookshelf'da kitob o'qib turing.", { reply_markup: KB_TAMIR });
         const s = await userSummary(c.user_id);
         return send(chat.chat_id, `✅ <b>WordDrop hisobingiz ulandi${s.name ? ", " + esc(s.name) : ""}!</b>\n\nEndi har kuni ertalab Kun so'zini, kechqurun esa takror eslatmasini yuboraman. Savollaringizni shu yerga yozsangiz, Drop AI javob beradi.\n\n🔥 Seriya: <b>${s.streak} kun</b>  ·  ⭐ XP: <b>${s.xp}</b>  ·  🧠 Bugun takror: <b>${s.due}</b>`, { reply_markup: KB_MAIN });
       }
+      if ((await kv("tamir"))?.on) return send(chat.chat_id, "Bu ulash havolasi eskirgan. Bookshelf'da «Telegram'ni ulash» tugmasini yana bosing.", { reply_markup: KB_TAMIR });
       await send(chat.chat_id, "Bu ulash havolasi eskirgan. Ilovada Profil → Telegram bo'limidan yangisini oling.");
     }
     return send(chat.chat_id, `Salom${m.from?.first_name ? ", " + esc(m.from.first_name) : ""}! 💧 Men <b>Drop</b> — WordDrop yordamchisiman.\n\n• Har kuni ertalab yangi so'z yuboraman\n• Viktorina bilan bilimingizni sinaymiz\n• Inglizcha savolingizga javob beraman — shunchaki yozing\n\nIlovadagi progress bilan bog'lash uchun WordDrop'da Profil → Telegram tugmasini bosing.`, { reply_markup: KB_MAIN });
@@ -645,6 +647,8 @@ ${s ? `O'quvchi: ${s.name || "—"}, XP ${s.xp}, seriya ${s.streak} kun, zaif so
   else await send(chat.chat_id,"Hozir javob bera olmadim. Birozdan keyin qayta yozing.");
 }
 
+/* Yopiq paytda Telegram ulaganga oddiy menyu o'rniga shu tugma (docs/TAMIR.md) */
+const KB_TAMIR = { inline_keyboard: [[{ text: "Bookshelf'da kitob o'qish", web_app: { url: "https://bookshelf.worddrop.uz" } }]] };
 async function onCallback(cq: any) {
   const chatId = cq.message?.chat?.id; const data = String(cq.data || "");
   if (data.startsWith("A")) return adminCb(cq);
@@ -1829,6 +1833,12 @@ async function xatTick(): Promise<Record<string, number>> {
 }
 
 /* ───────── Cron (har 5 daqiqa) ───────── */
+/* Eski ulash kodlari va guruh xabarlari (21 kundan eski) */
+async function cronTozala() {
+  await db.from("wd_tg_codes").delete().lt("created_at", new Date(Date.now() - 86400_000).toISOString());
+  await db.from("wd_tg_msgs").delete().lt("created_at", new Date(Date.now() - 21 * 86400_000).toISOString());
+  await db.from("wd_tg_kv").delete().or('key.like."digest-sent:%",key.like."digest:text:%",key.like."digest:tries:%"').lt("updated_at", new Date(Date.now() - 7 * 86400_000).toISOString());
+}
 async function cron() {
   const t = tz(); const log: Record<string, unknown> = { token: !!BOT_TOKEN };
   // 0) Bot kaliti qo'shilgach — webhook'ni bir marta avtomatik sozlaymiz
@@ -1836,6 +1846,8 @@ async function cron() {
   // Xatlar: sayt vaqtincha yopiq bo'lsa ham ishlayveradi, shuning uchun hammasidan oldin
   try { Object.assign(log, await xatTick()); } catch (e) { console.error("[xat]", e); log.xat = "xato"; }
   if (BOT_TOKEN && (await kv("group_cmds")) !== GROUP_CMDS_V) await setGroupCommands();
+  // Vaqtinchalik yopilish: kanal, guruh va eslatmalar jim turadi, faqat tozalash ishlaydi (docs/TAMIR.md)
+  if ((await kv("tamir"))?.on) { await cronTozala(); log.tamir = 1; return log; }
   // 1) Rejalashtirilgan kanal postlari
   const { data: due } = await db.from("wd_tg_posts").select("*").eq("status", "scheduled").lte("scheduled_at", new Date().toISOString()).order("scheduled_at").limit(5);
   for (const p of due ?? []) { await sendPostRow(p); log.posts = Number(log.posts || 0) + 1; }
@@ -1901,10 +1913,8 @@ async function cron() {
     await sleep(40);
   }
   log.evening = sent;
-  // 5) Eski ulash kodlari va guruh xabarlari (21 kundan eski) — tozalash
-  await db.from("wd_tg_codes").delete().lt("created_at", new Date(Date.now() - 86400_000).toISOString());
-  await db.from("wd_tg_msgs").delete().lt("created_at", new Date(Date.now() - 21 * 86400_000).toISOString());
-  await db.from("wd_tg_kv").delete().or('key.like."digest-sent:%",key.like."digest:text:%",key.like."digest:tries:%"').lt("updated_at", new Date(Date.now() - 7 * 86400_000).toISOString());
+  // 5) Tozalash
+  await cronTozala();
   // 6) Guruhlarga muntazam e'lon
   await promoTick(log);
   // 7) O'rganish navbati qolib ketgan guruhlar (bittadan)
@@ -1973,7 +1983,7 @@ async function pwResetTg(body: any) {
   const origin = PWR_ORIGINS.includes(String(body.origin || "")) ? String(body.origin) : PWR_ORIGINS[0];
   const done = json({ status: "sent" });
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || /@tg\.worddrop-app\.uz$/.test(email)) return done;
-  const redirectTo = origin === PWR_ORIGINS[0] ? `${origin}/login?reset=1` : `${origin}/app.html#type=recovery`;
+  const redirectTo = origin === PWR_ORIGINS[0] ? `${origin}/login?reset=1` : `${origin}/app.html?type=recovery`;
   const { data, error } = await db.auth.admin.generateLink({ type: "recovery", email, options: { redirectTo } });
   const uid = data?.user?.id;
   if (error || !uid || !data?.properties?.action_link) return done;

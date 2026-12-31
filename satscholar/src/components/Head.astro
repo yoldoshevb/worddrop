@@ -6,6 +6,7 @@ const canonical = new URL(path, Astro.site).href;
 const noindex = path === '/s' || path === '/404' || path.startsWith('/login');
 ---
 <meta charset="utf-8" />
+<script is:inline src="/tamir.v1.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <title>{title}</title>
 <meta name="description" content={description} />

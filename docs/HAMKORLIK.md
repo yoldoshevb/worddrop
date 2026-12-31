@@ -1144,6 +1144,16 @@ Egasining talablari: hammasi 100% LaTeX bo'lsin, joy keng va tartibli bo'lsin, i
 - Holat `window.__wdDars` (saveState → `dars`): `p` video joyi, `s` ko'rildi, `e` mashq foizlari, `r` qoida takrori (quti va muddat, 1/3/7/16/35 kun).
 - Olashaqshaq: `bird()` art v11 ichida, tik turgani qatlam-qatlam keshlanadi (`spr`), uchishi `o.fly` bilan (qanot uch o'lchamda hisoblanadi). Egasi sun'iy qanot, oyoq va teskari mushtni rad etgan: `tools/dars/kit.js` dagi `fist`, `palm`, `cart`, `snail` tasdiqlangan namuna.
 - Sinov: `python3 scripts/qa/dars.py ph|sm|pc`. Bot bannerlaridagi (`tosh1/ban`) olashaqshaq hali eski.
+## 2026-12-30 — Vaqtinchalik yopilish e'loni (tamir.v1.js, tamir/, app.svg-ikonkalar.f65f8f1f.js, sw.js, _headers, satscholar, tg-v101, tg-bot; tarmoq `tamir-yopilish`) (egasi: «ikki haftaga admindan boshqa WordDrop'ga ta'mirlash tufayli kirish cheklanishi kerak», «Qisman, login uchun ishlasin»)
+- Holat: 2026-12-31 da egasi yopishni aytdi: «hozir hamma chiqarilmagan qismni chiqaring, mendan tashqari hammaga yoping sat/worddropni landing page'i bilan, privacy & terms qolsin va hakozolar qolsin». Tartibi, nima yopiq va nima ochiqligi: `docs/TAMIR.md`.
+- Ochiq qoladi: maxfiylik, shartlar, savollar va aloqa, biz haqimizda, sertifikat tekshirish.
+- Kalit bazada (`wd_tamir_set`), kod chiqarilgach yoqish va o'chirish uchun qayta chiqarish kerak emas.
+- E'lon rasmi: kutubxona mushuki gazeta qalpoqda, yarim bo'yalgan eshik, «Ta'mirda» taxtachasi. Dum va qovoq SVG ichida (SMIL), nafas, bosh, quloq va taxtacha CSS da.
+- Pro, streak va liga yopiq kunlardan zarar ko'rmaydi. Parol tiklash va email tasdiqlash havolalari e'lon sahifasida ishlaydi.
+- 18:40, egasi: «kutubxona o'rniga bookshelf», «Ichidagi nom ham». E'lon tugmasi, bot javobi va bazadagi standart manzil endi Bookshelf, <https://bookshelf.worddrop.uz>.
+- Parol tiklash havolasida Supabase manzildagi `#` ustiga yana `#` qo'shadi, shu sabab belgi o'qilmay qolardi. Bot endi `?type=recovery` bilan yuboradi, e'lon sahifasi ikkala ko'rinishni o'qiydi. Admin ham parolini yozib bo'lgunicha sahifadan ketib qolmaydi.
+- Sinov: `node scripts/qa/tamir_test.mjs`.
+
 ## 2026-12-29 — «Darslar» bo'limi qayta tuzildi: Veraning komiks do'koni (dars.v9.js) (egasi: «darsliklar joylashuvi, tizimi dizayni juda och, sifatli va tartibli qilib joylang»)
 - Ro'yxat: tepada navbatdagi dars va bitta tugma (to'g'ridan-to'g'ri keyingi qismga olib boradi), ostida takrorlash vaqti kelgan qoidalar, pastda javon. Tokcha = bob: 1. Kichik so'zlar (1–3), 2. Hozirgi zamon (4–6), 3. O'tgan zamon (7–9). Har bobning rangi bor, dars sahifasi ham shu rangda.
 - Yangi dars qo'shilganda: `LS` ga yozuv, `CH` da bobiga raqami, `tools/dars/kroyxat.sh` da muqova (`dars/c<n>`) va yangi mashq turi bo'lsa `TILE` harfi hamda `mt` rasmiga katak (rasm nomiga yangi versiya).

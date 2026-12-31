@@ -29,6 +29,7 @@ const PRECACHE_URLS = [
   '/',
   '/index.html',
   '/app.html',
+  '/tamir/',
   '/manifest.json',
   '/favicon.png?v=2',
   '/cert.v2.js',
@@ -121,6 +122,8 @@ self.addEventListener('fetch', (event) => {
     event.respondWith(
       fetch(request)
         .then((response) => {
+          // Yopilish e'loni (/tamir/?d=…) har manzil uchun alohida saqlanmasin: bitta nusxasi oldindan keshda
+          if (url.pathname.startsWith('/tamir')) return response;
           // Muvaffaqiyatli bo'lsa — keshga yangilab qo'yamiz
           const clone = response.clone();
           caches.open(DYNAMIC_CACHE).then(cache => cache.put(request, clone));
@@ -128,7 +131,7 @@ self.addEventListener('fetch', (event) => {
         })
         .catch(() => {
           // Tarmoq ishlamayapti — keshdan qaytaramiz
-          return caches.match(request).then(cached => {
+          return caches.match(request, { ignoreSearch: url.pathname.startsWith('/tamir') }).then(cached => {
             return cached || caches.match('/app.html');
           });
         })
@@ -237,11 +240,21 @@ self.addEventListener('periodicsync', (event) => {
   }
 });
 
+/* Vaqtinchalik yopilish yoqilganmi? Javob kelmasa — yo'q deb hisoblaymiz */
+async function tamirda() {
+  const K = 'sb_publishable_b_6vafUIGzOO9xJmFv2t9g_sQD3kQ1J';
+  try {
+    const r = await fetch('https://jgeycbyaoiybpudakgmk.supabase.co/rest/v1/rpc/wd_tamir', { method: 'POST', headers: { 'Content-Type': 'application/json', apikey: K, Authorization: 'Bearer ' + K }, body: '{}' });
+    return r.ok && (await r.json())?.on === true;
+  } catch (e) { return false; }
+}
+
 /* ---------- 9. ESLATMA TEKSHIRUVI ----------
    Holatga qarab bildirishnoma ko'rsatadi. */
 async function checkAndNotify() {
   const state = self.__wdState;
   if (!state) return; // Holat noma'lum — jim turamiz
+  if (await tamirda()) return; // Sayt vaqtincha yopiq — "streak xavfda" demaymiz (docs/TAMIR.md)
 
   const { streak = 0, due = 0, tasksLeft = 0, activeToday = false } = state;
   let title, body;
