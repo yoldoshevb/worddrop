@@ -37,3 +37,4 @@
 .xt-f .btn{margin-top:12px;width:100%}
 @media(min-width:760px){.xt-f .btn{width:auto;min-width:200px}}
 .hb-bp{position:relative;margin:-2px 0 12px;font-size:16.500px;line-height:1.35;font-weight:700;text-wrap:balance}
+.xt-n{white-space:nowrap}

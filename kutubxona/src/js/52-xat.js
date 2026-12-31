@@ -12,7 +12,7 @@ function vaqt(s){var t=tosh(s);return kunO(s)+', '+('0'+t.getUTCHours()).slice(-
 function muddat(){var b=K.bepul();return b?kunO(b):''}
 function ism1(n){n=String(n||'').trim();return /@|\*/.test(n)?'':n.split(/\s+/)[0]}
 /* xat pufagi: chapda boshqa odamniki, o'ngda o'zimizniki */
-function pufak(x,adm){var b=esc(x.body);if(adm&&!x.me)b=b.replace(/(^|\s)@([A-Za-z]\w{4,31})/g,'$1<a href="https://t.me/$2" target="_blank" rel="noopener">@$2</a>');
+function pufak(x,adm){var b=esc(x.body).replace(/\d+-[a-z]+/g,'<span class="xt-n">$&</span>');if(adm&&!x.me)b=b.replace(/(^|\s)@([A-Za-z]\w{4,31})/g,'$1<a href="https://t.me/$2" target="_blank" rel="noopener">@$2</a>');
  return '<li class="xt-p'+(x.me?' men':'')+'"><p>'+b+'</p><small>'+vaqt(x.at)+(!x.me?'':!adm?', yuborildi':x.seen?', o\'qildi':', hali o\'qilmadi')+'</small></li>'}
 function xatlar(l,adm){return '<ol class="xt-l">'+l.map(function(x){return pufak(x,adm)}).join('')+'</ol>'}
 function nima(x){var m=String(x&&x.message||'');return m==='length'?'Matn juda uzun.':m==='limit'?'Bugun ko\'p yozdingiz, ertaga davom eting.':x&&x.status===401||m==='login'?'Hisobingizga qaytadan kiring.':'Yuborilmadi. Internetni tekshirib, yana bosing.'}
