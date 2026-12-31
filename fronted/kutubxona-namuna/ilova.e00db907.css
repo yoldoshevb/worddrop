@@ -895,9 +895,9 @@ html.oy-on body>:not(.oy) .kb{visibility:hidden}
 .sg-j{position:absolute;padding:0;border:0;background:none;-webkit-user-select:none;user-select:none;transform-origin:50% 100%}
 .sg-j .sg{transform-origin:50% 95%;transition:scale .16s cubic-bezier(.3,1.700,.5,1)}
 .sg-j:active .sg{scale:1.05 .94}
-.sg-j.j1{left:31.3%;width:37.4%;bottom:31.4%}
-.sg-j.j2{left:3.1%;width:28.7%;bottom:30.1%}
-.sg-j.j3{left:68.2%;width:28.7%;bottom:30.1%}
+.sg-j.j1{left:32.8%;width:34.4%;bottom:30.8%}
+.sg-j.j2{left:4.1%;width:26.7%;bottom:29.6%}
+.sg-j.j3{left:69.2%;width:26.7%;bottom:29.6%}
 .kl .sg-j:focus-visible{outline:0}.kl .sg-j:focus-visible .sg{filter:drop-shadow(0 0 3px var(--violet)) drop-shadow(0 0 2px var(--violet))}
 .lp-so:empty{display:none}.lp-so{margin-bottom:26px}
 .lp-so h2,.bq h2{font-size:24px;line-height:1.12;margin:0}

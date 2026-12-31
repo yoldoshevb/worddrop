@@ -45,3 +45,6 @@ if(!/^#(hisob|liga|qoidalar|boshqaruv|xona|[ok]-.+)$/.test(location.hash))locati
 /* sekin=10: mushuk harakatini o'n barobar sekin ko'rish */
 (function(){var k=+(new URLSearchParams(location.search).get('sekin')||0);if(!k)return;var r=window.requestAnimationFrame.bind(window);window.requestAnimationFrame=function(f){return r(function(t){f(t/k)})}})();
 }
+/* fps=1: sovg'a animatsiyasining silliqligi, besh soniyalik o'lchov */
+(function(){if(!/[?&]fps=1/.test(location.search))return;var d=document.createElement('div'),o=0,n=0,m=0,t=0,s=0;d.style.cssText='position:fixed;left:6px;top:6px;z-index:9;background:#fff;color:#000;font:14px monospace;padding:4px 6px';document.body.appendChild(d);
+(function f(h){if(o){var g=h-o;n++;m=Math.max(m,g);if(g>34)s++}o=h;if(!t)t=h;if(h-t>5000){d.textContent=Math.round(n*1000/(h-t))+' kadr/s, eng uzuni '+Math.round(m)+' ms, kechikkani '+s+'/'+n;n=m=s=0;t=h}requestAnimationFrame(f)})(performance.now())})();
