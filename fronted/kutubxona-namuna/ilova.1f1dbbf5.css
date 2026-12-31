@@ -950,6 +950,20 @@ html.oy-on body>:not(.oy) .kb{visibility:hidden}
 @media(prefers-reduced-motion:reduce){.sg-j .sg,.bq-gg .sg{transition:none}}
 @media(min-width:900px){.qd-v>.c{order:3;grid-column:1/3}.qd-v>.c dl{display:grid;grid-template-columns:1fr 1fr;column-gap:46px}.qd-v>.c dl>div:nth-child(2){border-top:0}.bq .wrap{max-width:1000px;padding-top:14px}.bq-w{display:grid;grid-template-columns:1fr 430px;column-gap:56px;align-items:start}.bq-l,.bq-x{grid-column:1/3}.bq-l{max-width:38em}.bq-1,.bq-2{display:block}.bq-x{max-width:520px}.lp-so .sg-t,.bq-s .sg-t{max-width:430px;margin-left:0;margin-right:0}}
 
+/* Kirmagan kitobxon: hammaga bir xil yong'oq javon (src/js/35u-umumiy.js). O'lchamlar xisob.css dan, bu yerda faqat farqi */
+.hb.ku{--lq:#8A4F2E;--lq2:#1F5F50;--lq3:#AE6D3F;--ich:#EAD3A4;--ich2:#BE9258;--hb-g1:#F3E2B8;--hb-g2:#EAD5A3;--ku-sh:#2F9470;--ku-ic:#FFF6DC;--ku-nur:0}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .hb.ku{--lq:#5C3420;--lq2:#17453B;--lq3:#7F4C2C;--ich:#A98455;--ich2:#7A5A36;--hb-g1:#4A3A33;--hb-g2:#544239;--ku-sh:#2B8A68;--ku-ic:#FFE79A;--ku-nur:.3}}
+:root[data-theme=dark] .hb.ku{--lq:#5C3420;--lq2:#17453B;--lq3:#7F4C2C;--ich:#A98455;--ich2:#7A5A36;--hb-g1:#4A3A33;--hb-g2:#544239;--ku-sh:#2B8A68;--ku-ic:#FFE79A;--ku-nur:.3}
+.ku-nur{fill:#FFE08A;opacity:var(--ku-nur)}
+/* karniz: lavhaning ikki yonida mis hoshiyali tekis taxta */
+.ku .hb-t2::before,.ku .hb-t2::after{content:"";position:absolute;top:10px;bottom:8px;left:9px;right:calc(50% + 82px);border:1.600px solid var(--brass);border-radius:3px;opacity:.85}
+.ku .hb-t2::after{left:calc(50% + 82px);right:9px}
+.ku .hb-dv{background:repeating-linear-gradient(90deg,var(--hb-g1) 0 16px,var(--hb-g2) 16px 32px)}
+.ku .hb-dv.kir{padding-top:48px}
+.ku .hb-ka{padding-top:36px}
+.ku .hb-gb{top:-42px;margin-left:-48px}
+.ku .hb-tq2{width:124px}
+
 
 /* ---- Bexruz bilan yozishuv (src/js/52-xat.js): komiks pufaklari ---- */
 .xt-l{list-style:none;margin:14px 0 0;padding:0;display:flex;flex-direction:column;gap:13px;text-align:left}
