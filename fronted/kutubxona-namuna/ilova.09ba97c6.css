@@ -728,11 +728,13 @@ a img{-webkit-user-drag:none}
 /* uy: yig'iq holatda oynadan bitta xona ko'rinadi */
 .uy{position:relative;z-index:1;margin:6px -16px 0;aspect-ratio:390/var(--oh);overflow:hidden;cursor:pointer;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
 .uy:not(.och):not(.eng){-webkit-mask:linear-gradient(transparent,#000 30px);mask:linear-gradient(transparent,#000 30px)}
-.uy.och{aspect-ratio:390/612}
+.uy.och{aspect-ratio:390/684}
 .uy-i{position:relative;transform:translateY(var(--ot))}
 .uy.och .uy-i{transform:none}
 .uy-s{display:block;width:100%;height:auto;stroke:var(--line)}
-.uy text{stroke:none;font:700 13.4px "Atkinson Hyperlegible Next",sans-serif}.uy .ux{font:800 16.5px Grandstander,sans-serif}.uy .ui{text-anchor:end}
+.uy text{stroke:none;font:700 13.4px "Atkinson Hyperlegible Next",sans-serif}.uy .ux{font:800 16.5px Grandstander,sans-serif}.uy .ui{font-size:12.8px}
+.uy .ur{text-anchor:middle;font:800 17.6px Grandstander,sans-serif;word-spacing:-1.5px}
+.uy .ub{font-size:13px}
 .lp-m{position:absolute}.lp-m .kb{position:relative;display:block;width:100%;left:auto;bottom:auto}.lp-m .ks{display:block;width:100%;height:auto}
 @media(prefers-reduced-motion:no-preference){.uy.yur{transition:height .52s cubic-bezier(.35,.9,.35,1)}.uy.yur .uy-i{transition:transform .52s cubic-bezier(.35,.9,.35,1)}}
 /* pol uyning tagidan boshlanadi, daftar polda yotadi */
@@ -767,7 +769,7 @@ a img{-webkit-user-drag:none}
 @media(min-width:900px){
  .lp-w{max-width:1000px;display:grid;grid-template-columns:430px 1fr;grid-template-rows:auto 1fr;column-gap:52px;padding-top:14px}
  .lp-h{grid-column:2}.lp .lp-k{display:none}
- .uy,.uy:not(.och):not(.eng){grid-column:1;grid-row:1/3;align-self:start;position:sticky;top:12px;margin:0;aspect-ratio:390/612;cursor:default;-webkit-mask:none;mask:none}.uy .uy-i{transform:none}
+ .uy,.uy:not(.och):not(.eng){grid-column:1;grid-row:1/3;align-self:start;position:sticky;top:12px;margin:0;aspect-ratio:390/684;cursor:default;-webkit-mask:none;mask:none}.uy .uy-i{transform:none}
  .uy,.uy:not(.och):not(.eng){overflow:visible}
  /* uy devordagi tokchada turadi */
  .uy::after{content:"";position:absolute;z-index:-1;left:-2px;right:-2px;top:98.900%;height:17px;border:3px solid var(--line);border-radius:5px;background:linear-gradient(var(--wood) 6px,var(--line) 6px 8px,var(--floor) 8px);box-shadow:3px 5px 0 var(--line)}

@@ -11,7 +11,7 @@ function re(){var e=m.querySelector('.uy');if(!e||cur!=='liga')return;if(+e.getA
 function royxat(){return d&&d[tab]||[]}
 function holat(){var p=LG.jami(),D=LG.dar(p),k=LG.kerak(p),n=LG.L[D][0];return 'Siz '+n+'dasiz'+(k?'. Yana '+LG.son(k[1])+' ball bo\'lsa, zina bitadi va '+k[0]+' ochiladi. ':', bu eng yuqori xona. Jami '+LG.son(p)+' ball. ')+'<button class="lp-k" data-uy aria-expanded="'+!!och+'">'+yoz()+'</button>'}
 function yoz(){return och?'Uyni yig\'ish':'Butun uyni ko\'rish'}
-/* uy: rasm 390x612, mushuk uning ichida o'z xonasining polida */
+/* uy: rasm 390x684, mushuk uning ichida o'z xonasining polida */
 function uy(){var p=LG.jami(),D=LG.dar(p),w=LG.oyna(D),x=LG.L[D][7],k=.3,f=function(n){return Math.round(n*1e3)/1e3+'%'};
  return '<div class="uy'+(och?' och':'')+(D===5?' eng':'')+'" data-uy data-p="'+p+'" style="--ot:'+f(-w[0]/LG.BA*100)+';--oh:'+w[1]+'"><div class="uy-i">'+LG.uy(p)+
   '<div class="lp-m" style="left:'+f((x-98*k)/3.9)+';top:'+f((LG.FL(D)-2-199*k)/LG.BA*100)+';width:'+f(194*k/3.9)+'"><button class="kb" data-cat aria-label="Mushukka tegish">'+kat()+'</button></div></div></div>'}
@@ -50,6 +50,6 @@ function reyting(c){var u=K.user(),la={};
  return daftar('<ol class="lp-l">'+o+'</ol>',c)+(d.jami?'<p class="lp-q">'+LG.son(d.jami)+' ta ro\'yxatdan o\'tgan kitobxon, '+LG.son(d.qatnash||0)+' tasi ball to\'plagan.</p>':'')+QO}
 /* faqat reyting almashadi, uy va mushuk joyida qoladi */
 function korsat(c){var e=m.querySelector('.lp-bd'),t=m.querySelector('.lp-t');if(e)e.innerHTML=reyting(c);if(t)t.hidden=!(d&&K.user())}
-function html(){if(cur!=='liga')och=0;sv0=sovrin();return '<div class="lp"><div class="wrap lp-w"><div class="lp-h"><button class="link back" data-back>'+IC.back+'Orqaga</button><h1>Kitobxonlar ligasi</h1><p class="lead">'+holat()+'</p></div>'+uy()+'<ol class="lp-v">'+LG.L.map(function(l,i){return '<li'+(i===LG.dar(LG.jami())?' aria-current="true"':'')+'>'+l[0]+': '+l[2]+', '+LG.son(l[1])+' balldan</li>'}).join('')+'</ol><div class="lp-u"><div class="lp-so">'+sv0+'</div>'+davr()+'<div class="lp-bd">'+reyting()+'</div></div></div></div>'}
+function html(){if(cur!=='liga')och=0;sv0=sovrin();return '<div class="lp"><div class="wrap lp-w"><div class="lp-h"><button class="link back" data-back>'+IC.back+'Orqaga</button><h1>Kitobxonlar ligasi</h1><p class="lead">'+holat()+'</p></div>'+uy()+'<ol class="lp-v">'+LG.L.map(function(l,i){return '<li'+(i===LG.dar(LG.jami())?' aria-current="true"':'')+'>'+l[0]+': '+l[2]+', '+LG.son(l[1])+' balldan'+(i<5?' '+LG.son(LG.L[i+1][1]-1)+' ballgacha':' yuqori')+'</li>'}).join('')+'</ol><div class="lp-u"><div class="lp-so">'+sv0+'</div>'+davr()+'<div class="lp-bd">'+reyting()+'</div></div></div></div>'}
 return{html:html,go:function(){get();sovY();SG.boq(m)},uy:uyBos,ulash:ulash,
  tab:function(t){if(t===tab)return;tab=t;[].forEach.call(m.querySelectorAll('.lp-t button'),function(b){b.setAttribute('aria-pressed',b.getAttribute('data-lt')===t)});korsat(' al')},fresh:function(){at=0;tgu=''}}})();
