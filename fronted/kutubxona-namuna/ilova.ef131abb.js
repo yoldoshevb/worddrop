@@ -838,7 +838,7 @@ function sh(d,o){return '<path d="'+d+'" fill="#1E0A28" stroke="none" opacity="'
 function hi(d,o,w){return Q(d,'#fff',w,o||.5)}
 function O(x,y,r,f,w){return '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" style="fill:'+f+'" stroke-width="'+(w||2)+'"/>'}
 /* ikki kitob ustidagi yashil shishali stol chirog'i. Tunda yonadi */
-function chiroq(){var s='<path class="ku-nur" d="M21 79H111L131 172H1Z" stroke="none"/><ellipse cx="67" cy="211" rx="54" ry="4.500" fill="#1E0A28" stroke="none" opacity=".25"/>';
+function chiroq(){var s='<path class="ku-nur" d="M24 79H108L121 211H13Z" stroke="none"/><ellipse cx="67" cy="211" rx="54" ry="4.500" fill="#1E0A28" stroke="none" opacity=".25"/>';
  /* pastki kitob: umurtqasi bizga qaragan */
  s+=P('M24 190H110C114 190 116 193 116 200S114 210 110 210H24C20 210 18 207 18 200S20 190 24 190Z','#B4473A',2.8)+sh('M19 203H115C114.500 207 113 208.700 110 208.700H24C21 208.700 19.500 207 19 203Z',.24)+
   Q('M31 191V209M37 191V209M97 191V209M103 191V209','#F2C14E',2)+Q('M52 197.500H82M58 202.500H76','#F2C14E',1.800)+hi('M24 193.500H28M41 193.500H70',.45,1.800);
