@@ -1364,7 +1364,8 @@ Bexruz so'radi: har hafta eng kam balldan o'tgan birinchi uch kitobxonga 50, 25 
 - Funksiya: `backend/supabase/functions/lit-sovga` (joylanmagan): balans, sovg'alar ro'yxati, saqlash, yuborish, tekshirish, to'ldirish havolasi. Adminlikni har so'rovda bazadan tekshiradi. Narx doim Telegramdan olinadi, sahifadan emas.
 - Bir g'olibga bir sovg'a: yuborishdan oldin qator bazada band qilinadi. Telegram javobi kelmasa holat «noaniq» bo'ladi va hech qachon o'zi takrorlanmaydi; «Tekshirish» botning Stars tarixiga qaraydi.
 - `tg-bot`: `sovga:` to'lovi faqat admindan qabul qilinadi (joylanmagan).
-- Sahifa: `src/js/36s-sovga.js` (sovg'alar o'zimiz chizgan; Telegram animatsiyasi bazada bo'lsa, o'sha ko'rinadi), `37b-boshqaruv.js` (`#boshqaruv`), `src/css/xsovrin.css`. `public/l/` dagi lottie-web 5.12.2 MIT litsenziyasida, faqat animatsiya kerak bo'lganda yuklanadi.
+- Sovg'a rasmlari: Bexruz o'zimiz chizganini rad etdi ("Nega sifati juda past va kutganimdek emas?"). Endi Telegramning asl animatsiyalari, `public/l/tg/<raqam>.json` va `.webp` (manbasi `MANBA.md` da). O'xshatib chizilmaydi. Bir vaqtda bittasi jonlanadi, telefon ulgurmasa kadr siyraklashadi; to'rttadan ortig'i xotirada turmaydi. Ro'yxatda yo'q yangi sovg'a bazadan olinadi, bo'lmasa xira quti ko'rinadi, boshqa sovg'a emas
+- Sahifa: `src/js/36s-sovga.js` (sovg'alar, uch ravoqli vitrina, banka), `37b-boshqaruv.js` (`#boshqaruv`), `src/css/xsovrin.css`. `public/l/` dagi lottie-web 5.12.2 MIT litsenziyasida, faqat animatsiya kerak bo'lganda yuklanadi.
 - Taklif qilingan eng kam ball: 100 (taxminan 10 000 so'z, haftasiga 50 daqiqa).
 - Ko'rish: `/kutubxona-namuna/profil?h=admin#boshqaruv`, kitobxon uchun `?h=kop#liga`; `yutdi=1|2`, `tg=0`, `sov=0`, `bal=N`, `noaniq=1`, `tgx=1`.
 - Haqiqiy sovg'a, Stars to'lovi va haqiqiy sovg'alar ro'yxati sinalmagan: buning uchun jonli bot kerak. Yangi tushgan Starsni bot darhol ishlata olishi Telegram qoidasida yozilmagan, 15 Stars bilan sinash kerak.

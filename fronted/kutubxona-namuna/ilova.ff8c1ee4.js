@@ -850,92 +850,99 @@ function bindP(){m.addEventListener('pointerdown',function(e){if(!im||busy||!e.t
  m.addEventListener('keydown',function(e){if(!im||!e.target.closest('.hb-pt'))return;var q={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];if(q){e.preventDefault();x+=q[0]*.03;y+=q[1]*.03;show()}})}
 return{press:press,act:act,on:on,reset:function(){im=null;menu=0;busy=0},bind:bindP,_:{load:load,pack:pack,im:function(i){im=i;edit()}}}})();
 
-/* Haftalik sovg'alar: o'zimiz chizgan besh sovg'a, tokcha va yulduzli banka.
-   Haqiqiy sovg'aning Telegramdagi animatsiyasi bazadan olinadi (wd_lit_gift). U yuklanmaguncha yoki yuklanmasa, shu chizmalar turadi.
-   Hammasi bosilganda yoki birinchi ko'ringanda bir marta jonlanadi, keyin tinch turadi: telefon qizimaydi */
+/* Haftalik sovg'alar: Telegramning asl animatsiyalari (l/tg, manbasi o'sha yerda), ular turadigan vitrina va yulduzli banka.
+   Ro'yxatda yo'q yangi sovg'aning animatsiyasi bazadan olinadi (wd_lit_gift).
+   Ko'rinib turgan sovg'alar navbat bilan, bittadan jonlanadi; telefon ulgurmasa kadrlar siyraklashadi, ekranda bo'lmasa hech narsa ishlamaydi */
 var SG=(function(){
+/* raqami: nomi, narxi. Raqamlar 2^53 dan katta, shuning uchun doim matn */
+var TG={'5170145012310081615':['Yurak',15],'5170233102089322756':['Ayiqcha',15],'5170250947678437525':['Sovg\'a qutisi',25],'5168103777563050263':['Atirgul',25],'5170564780938756245':['Raketa',50],'5170144170496491616':['Tort',50],'5170314324215857265':['Guldasta',50],'6028601630662853006':['Shampan',50],'5868290979907241513':['Farishta ayiqcha',50],'5884084605446784134':['Qorbobo ayiqcha',50],'5168043875654172773':['Kubok',100],'5170690322832818290':['Uzuk',100],'5170521118301225164':['Olmos',100]};
 function p(d,f,w,x){return '<path d="'+d+'" fill="'+(f||'none')+'"'+(w===0?' stroke="none"':w?' stroke-width="'+w+'"':'')+(x?' '+x:'')+'/>'}
 function so(d,o){return p(d,'#1E0A28',0,'opacity="'+(o||.18)+'"')}
 function nu(d,o,w){return '<path d="'+d+'" fill="none" stroke="#fff" stroke-width="'+(w||3)+'" opacity="'+(o||.6)+'"/>'}
 function yu(x,y,r,f,w){var o='',i,a,q;for(i=0;i<10;i++){a=(i*36-90)*Math.PI/180;q=i%2?r*.5:r;o+=(i?'L':'M')+(x+q*Math.cos(a)).toFixed(1)+' '+(y+q*Math.sin(a)).toFixed(1)}return p(o+'Z',f||'#FFC94A',w||2.4)}
-var YR='M60 105C38 88 18 71 18 47C18 31 29 21 42 21C50 21 56 25 60 32C64 25 70 21 78 21C91 21 102 31 102 47C102 71 82 88 60 105Z';
-var R={
-/* to'r hoshiyali yurak quti, tilla lentasi bilan */
-yurak:function(){return p('M43 113C43 108 48 105 52 99H68C72 105 77 108 77 113Z','#D9962F',2.8)+so('M66 101C70 107 74 109 75.500 111.600H60C65 109 66 105 66 101Z')+
- '<g class="yk"><path d="'+YR+'" fill="none" stroke-width="17.500" stroke-dasharray="0 11.300"/><path d="'+YR+'" fill="none" stroke="#FFF3DC" stroke-width="12.500" stroke-dasharray="0 11.300"/>'+p(YR,'#E23B4E')+
- so('M60 103C82 86 100.500 70 100.500 47C100.500 38 97 31 91.500 27C97 52 84 74 48.500 94.500C52 97.500 56 100 60 103Z',.17)+
- p('M26.500 43.500C27 35.500 32 30 39 29.500C42 29.400 42.500 33.500 39.500 34.200C35 35.300 32.600 38.500 31.800 43.800C31.300 46.800 26.400 46.600 26.500 43.500Z','#fff',0,'opacity=".85"')+p('M28.300 53.500a2.700 2.700 0 1 1 .1 0Z','#fff',0,'opacity=".8"')+
- p('M54 34C54 56 53 78 49 95.500L60 104.500L71 95.500C67 78 66 56 66 34Z','#FFC94A',2.6)+so('M62 34C62 58 63 80 66 99.500L70 96C66.500 78 65 56 65 34Z',.14)+
- p('M57 33C46 21 30 20 28 27C26 35 42 41 57 37Z','#FFC94A',2.8)+p('M63 33C74 21 90 20 92 27C94 35 78 41 63 37Z','#FFC94A',2.8)+so('M54 34.500C44 32 36 29 33 26.500C33 33 43 37.500 55 36.500ZM66 34.500C76 32 84 29 87 26.500C87 33 77 37.500 65 36.500Z',.2)+p('M53.500 29.500C57 27.500 63 27.500 66.500 29.500C68 33 68 37 66.500 40.500C63 42.500 57 42.500 53.500 40.500C52 37 52 33 53.500 29.500Z','#FFD873',2.6)+'</g>'},
-/* o'tirgan ayiqcha: qo'l siltaydi */
-ayiq:function(){var c='#CB8A4C',l='#F6D7A8';return '<g class="ay">'+
- p('M31 72C31 54 44 49 60 49C76 49 89 54 89 72C89 96 80 110 60 110C40 110 31 96 31 72Z',c)+p('M43 78C43 66 50 61 60 61C70 61 77 66 77 78C77 94 71 103 60 103C49 103 43 94 43 78Z',l,2.4)+so('M78 55C86 60 87.500 66 87.500 72C87.500 95 79 108.500 60 108.500C75 102 82 80 78 55Z')+
- p('M36 63C26 65 19 74 19 83C19 90 27 93 32 87C36 82 39 77 41 72Z',c)+
- p('M34 114C24 114 17 107 18 99C19 91 27 88 34 91C42 94 47 101 46 107C45 112 40 114 34 114Z',c)+p('M31.500 108C26 108 22.500 104 23.500 99.500C24.500 95 29 94 32.500 96C36.500 98.500 38 102 37 105C36 107.500 34 108 31.500 108Z',l,2)+
- p('M86 114C96 114 103 107 102 99C101 91 93 88 86 91C78 94 73 101 74 107C75 112 80 114 86 114Z',c)+p('M88.500 108C94 108 97.500 104 96.500 99.500C95.500 95 91 94 87.500 96C83.500 98.500 82 102 83 105C84 107.500 86 108 88.500 108Z',l,2)+
- '<g class="ay-q">'+p('M80 70C82 62 87 55 92 47C96 40 105 42 105 50C105 60 97 71 88 78Z',c)+p('M95.500 47.500C97.500 44.800 101.500 46 101 50C100.500 53 97 55 95 53.500C93.500 52 94 49.500 95.500 47.500Z',l,0)+'</g>'+
- '<g class="ay-b">'+p('M30 28C22 25 21 12 31 10C39 8.500 44 14 43 21Z',c)+p('M32 23C28 21 28 15.500 32.500 15C36.500 14.700 38 18 37 21Z',l,0)+p('M90 28C98 25 99 12 89 10C81 8.500 76 14 77 21Z',c)+p('M88 23C92 21 92 15.500 87.500 15C83.500 14.700 82 18 83 21Z',l,0)+
- p('M60 11C80 11 93 21 93 36C93 51 79 59 60 59C41 59 27 51 27 36C27 21 40 11 60 11Z',c)+so('M84 19C90 24 91.500 30 91.500 36C91.500 50 78 57.500 60 57.500C76 53 88 40 84 19Z')+nu('M37 24C41 19.500 47 17 53 16.400',.45)+
- p('M60 34C69 34 75 38.500 75 45C75 52 68 55.500 60 55.500C52 55.500 45 52 45 45C45 38.500 51 34 60 34Z',l,2.2)+p('M53.500 39.500C54 36.800 66 36.800 66.500 39.500C67 42.500 63 45.500 60 45.500C57 45.500 53 42.500 53.500 39.500Z','#2B1B3D',0)+'<path d="M60 45V48.500M53.500 48C55.500 51.500 59 51 60 48.500C61 51 64.500 51.500 66.500 48" fill="none" stroke-width="2.300"/>'+
- '<g class="ay-k">'+p('M44.500 27C47.500 27 49 29.500 49 32.500C49 35.500 47.500 38 44.500 38C41.500 38 40 35.500 40 32.500C40 29.500 41.500 27 44.500 27ZM75.500 27C78.500 27 80 29.500 80 32.500C80 35.500 78.500 38 75.500 38C72.500 38 71 35.500 71 32.500C71 29.500 72.500 27 75.500 27Z','#2B1B3D',0)+p('M46.500 29.500a1.700 1.700 0 1 1 -.1 0ZM77.500 29.500a1.700 1.700 0 1 1 -.1 0Z','#fff',0)+'</g></g>'+
- p('M57 60C48 53 38 54 38 61C38 69 49 69 57 65Z','#2F5FD0',2.6)+p('M63 60C72 53 82 54 82 61C82 69 71 69 63 65Z','#2F5FD0',2.6)+p('M60 57C64 57 66 59.500 66 62.500C66 65.500 64 68 60 68C56 68 54 65.500 54 62.500C54 59.500 56 57 60 57Z','#5583E3',2.4)+'</g>'},
-/* sovg'a qutisi: qopqog'i ko'tarilib, ichidan yulduz chiqadi */
-quti:function(){return p('M28 57H92V66H28Z','#3D2470',2.6)+'<g class="qt-i">'+yu(42,74,9,'#F07F96')+yu(80,76,8,'#8FD0EE')+yu(60,72,14,'#FFC94A',2.8)+'</g>'+
- p('M25 60H95V108C95 111 93 113 90 113H30C27 113 25 111 25 108Z','#6F45C9')+so('M81 61.500H93.500V108C93.500 110.500 92.500 111.500 90 111.500H74C79 109 81 104 81 98ZM26.500 61.500H93.500V66.500H26.500Z',.2)+p('M50 60H70V113H50Z','#FFC94A',2.6)+so('M64.500 61.500H68.700V111.700H64.500Z',.14)+nu('M31 72V94',.45)+
- '<g class="qt-q">'+p('M59 28C50 11 32 9 30 18C28 28 44 33 59 32Z','#FFC94A',2.8)+p('M61 28C70 11 88 9 90 18C92 28 76 33 61 32Z','#FFC94A',2.8)+so('M56 29C47 26 40 21 37 15.500C35 23 44 29 57 30.500ZM64 29C73 26 80 21 83 15.500C85 23 76 29 63 30.500Z',.2)+
- p('M22 38C20 38 19 39.500 19 41V57C19 59 20 60 22 60H98C100 60 101 59 101 57V41C101 39.500 100 38 98 38Z','#8A63DE')+so('M20.500 52.500H99.500V57C99.500 58 99 58.500 98 58.500H22C21 58.500 20.500 58 20.500 57Z',.2)+p('M49 38H71V60H49Z','#FFD873',2.6)+so('M65 39.500H69.700V58.500H65Z',.14)+nu('M25 44H42',.5)+
- p('M53 27C56 24.500 64 24.500 67 27C68.500 30.500 68.500 35 67 38.500H53C51.500 35 51.500 30.500 53 27Z','#FFD873',2.6)+'</g>'},
-/* o'yinchoq raketa: ko'tariladi, bir oz turib, joyiga qo'nadi */
-raketa:function(){return '<g class="rk-t">'+p('M24 113C17 113 15 104 22 102C22 95 33 94 36 100C42 97 47 103 44 108C44 112 40 113 38 113ZM96 113C103 113 105 104 98 102C98 95 87 94 84 100C78 97 73 103 76 108C76 112 80 113 82 113Z','#FFF5DC',2.6)+'</g><g class="rk">'+
- '<g class="rk-o">'+p('M48 95C43 106 52 112 60 130C68 112 77 106 72 95Z','#F2762E',2.8)+p('M53.500 95C51 103 56 107 60 118C64 107 69 103 66.500 95Z','#FFD25A',0)+'</g>'+
- p('M42 62C26 70 18 86 21 109C28 101 35 97 44 96Z','#E23B4E')+so('M28 100C29 86 34 76 43 70V95C37 96 32 97.500 28 100Z')+p('M78 62C94 70 102 86 99 109C92 101 85 97 76 96Z','#E23B4E')+so('M84 97C84 86 82 76 78 66C92 74 98.500 88 97.500 105.500C93.500 101 89 98.500 84 97Z')+
- p('M47 90H73L70 99H50Z','#8D84A3',2.8)+p('M60 7C80 25 85 58 76 91H44C35 58 40 25 60 7Z','#FFF3DC')+so('M65 14C77 32 79 62 67 89.500H75C83 59 79 31 65 14Z',.15)+
- p('M60 7C70 16 76 28 78.800 41C67 46.500 53 46.500 41.200 41C44 28 50 16 60 7Z','#E23B4E')+so('M65 13.500C71.500 23 74 33 74 42.200L77.300 40.200C74.500 28.500 70.500 20.500 65 13.500Z',.2)+nu('M50 33C51.500 27 54 21.500 57.500 17.500',.6)+
- p('M41.500 78C53 82.500 67 82.500 78.500 78L76 91H44Z','#FFC94A',2.8)+so('M67 81.300C71 80.600 75 79.700 77 78.900L75 89.600H65.500Z',.14)+
- p('M60 48A12.500 12.500 0 1 1 60 73A12.500 12.500 0 1 1 60 48Z','#FFC94A',2.8)+p('M60 52.500A8 8 0 1 1 60 68.500A8 8 0 1 1 60 52.500Z','#59B6E8',2.4)+nu('M55.700 60C55.900 57.900 57.300 56.500 59.300 56.200',.95,2.6)+nu('M46.500 50C46 57 46 65 47.500 73',.8)+
- p('M60 88C63 88 64.500 90 64.500 93V108H55.500V93C55.500 90 57 88 60 88Z','#E23B4E',2.8)+'</g>'},
-/* ikki qavatli tort: sham o'chib, qayta yonadi */
-tort:function(){return p('M12 104H108C108 110 102 113 94 113H26C18 113 12 110 12 104Z','#8FD0EE',2.8)+so('M13.500 108H106.500C104.500 110.500 100 111.600 94 111.600H26C20 111.600 15.500 110.500 13.500 108Z',.2)+
- p('M22 74C22 71 24 69 27 69H93C96 69 98 71 98 74V104H22Z','#F4A3B5')+so('M84 70H93C95.500 70 96.500 71.500 96.500 74V102.500H76C83 99 85 84 84 70Z',.15)+
- p('M22 74C22 71 24 69 27 69H93C96 69 98 71 98 74V80C98 87 89 87 89 81C89 90 79 90 79 82C79 88 69 88 69 81C69 92 58 92 58 82C58 88 48 88 48 81C48 90 38 90 38 82C38 87 30 87 30 81C30 86 22 86 22 80Z','#FFF5DC',2.6)+
- p('M36 47C36 44 38 42 41 42H79C82 42 84 44 84 47V69H36Z','#F4A3B5')+so('M72 43H79C81.500 43 82.500 44.500 82.500 47V67.500H64C70.500 64 73 55 72 43Z',.15)+
- p('M36 47C36 44 38 42 41 42H79C82 42 84 44 84 47V52C84 58 76 58 76 53C76 61 67 61 67 54C67 59 59 59 59 53C59 62 49 62 49 54C49 59 43 59 43 53C43 57 36 57 36 52Z','#FFF5DC',2.6)+
- p('M43 98a4 4 0 1 1 .1 0ZM60 98a4 4 0 1 1 .1 0ZM77 98a4 4 0 1 1 .1 0Z','#E23B4E',2)+
- [[46,'C'],[74,'C']].map(function(q){var x=q[0];return '<path d="M'+x+' 34C'+(x+1)+' 28 '+(x+5)+' 25 '+(x+8)+' 24" fill="none" stroke="#2F7D46" stroke-width="2.600"/>'+p('M'+x+' 32C'+(x+6)+' 30 '+(x+8)+' 35 '+(x+7)+' 39C'+(x+6)+' 44 '+(x-6)+' 44 '+(x-7)+' 39C'+(x-8)+' 35 '+(x-6)+' 30 '+x+' 32Z','#E23B4E',2.6)+nu('M'+(x-3.5)+' 37.500V35.800',.9,2.4)}).join('')+
- p('M56 23H64V42H56Z','#fff',2.6)+p('M56.500 30L63.500 26V30.500L56.500 34.500ZM56.500 38.500L63.500 34.500V39L59 41H56.500Z','#2F5FD0',0)+'<path d="M56 23H64V42H56Z" fill="none" stroke-width="2.600"/><path d="M60 23V18" stroke-width="2.300"/>'+
- '<g class="tr-t">'+p('M60 14C56 10 60 7 58 3M65 13C62 9 66 6 64 2','none',2.4,'opacity=".75"')+'</g><g class="tr-o">'+p('M60 3C66 9 67 13 66 16C65 19.500 62.500 21 60 21C57.500 21 55 19.500 54 16C53 13 56 9 60 3Z','#F2762E',2.6)+p('M60 11C63 14 63 17 62.500 18.200C61.500 20 58.500 20 57.500 18.200C57 17 57 14 60 11Z','#FFE27A',0)+'</g>'}};
-/* narxiga qarab: 15 yurak, 25 quti, 50 raketa. Namunada nomi bilan ham chaqiriladi */
-function tur(g,s){return R[g]?g:s<20?'yurak':s<40?'quti':s<75?'raketa':'tort'}
-function chiz(g,s){return '<svg class="sg-c" viewBox="0 0 120 120" aria-hidden="true" stroke="var(--line)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">'+R[tur(g,s)]()+'</svg>'}
-/* sovg'aning joyi. g: Telegramdagi raqami yoki chizma nomi */
-function html(g,s,c){return '<span class="sg'+(c?' '+c:'')+'" data-g="'+esc(g||'')+'" data-s="'+(+s||0)+'">'+chiz(g,s)+'</span>'}
+function nom(g){return TG[g]?TG[g][0]:''}
+/* sovg'aning joyi. Animatsiya yuklanguncha asl qimirlamas rasmi turadi; noma'lum sovg'a o'rniga boshqasi ko'rsatilmaydi */
+function html(g,s,c){g=''+(g||'');return '<span class="sg'+(c?' '+c:'')+(TG[g]?'':' yoq')+'" data-g="'+esc(g)+'" data-s="'+(+s||0)+'">'+(TG[g]?'<img class="sg-c" src="l/tg/'+g+'.webp" alt="" width="256" height="256" decoding="async">':'<svg class="sg-c" viewBox="0 0 120 120" aria-hidden="true"><path d="M24 56H96V100C96 104 94 106 90 106H30C26 106 24 104 24 100ZM19 38H101V52H19ZM58 34C48 14 28 14 30 25C31 33 46 35 58 34ZM62 34C72 14 92 14 90 25C89 33 74 35 62 34Z" fill="currentColor"/></svg>')+'</span>'}
 
-/* ---- jonlantirish ---- */
+/* ---- animatsiya ---- */
 var AN={},LP0=null,DR=/^data:(video\/webm|image\/webp);base64,[A-Za-z0-9+\/=]+$/;
 function tinch(){return matchMedia('(prefers-reduced-motion:reduce)').matches}
-function oyna(e){if(!e)return;if(e._l){if(!tinch()){e._l.stop();e._l.play()}return}var v=e.querySelector('video');if(v){if(!tinch()){v.currentTime=0;v.play().catch(function(){})}return}if(e.classList.contains('jo')||tinch())return;e.classList.add('jo');setTimeout(function(){e.classList.remove('jo')},2700)}
 function lottie(){return LP0||(LP0=new Promise(function(f,g){if(window.lottie)return f(window.lottie);var s=document.createElement('script');s.src='l/lottie_light.5.12.2.js';s.onload=function(){f(window.lottie)};s.onerror=function(){LP0=null;g()};document.head.appendChild(s)}))}
-/* haqiqiy sovg'aning animatsiyasi: bir marta olinadi, xotirada turadi */
-function ol(g){return AN[g]||(AN[g]=SG.manba(g).then(function(r){return r&&(r.anim&&Array.isArray(r.anim.layers)||DR.test(r.fayl||''))?r:null},function(){delete AN[g];return null}))}
-function jon(e,kech){var g=e.getAttribute('data-g');if(e._j)return;e._j=1;setTimeout(function(){if(e.isConnected&&(!g||R[g]))oyna(e)},kech||0);if(!g||R[g]){e.classList.remove('kut');return}
- ol(g).then(function(r){if(!r||!e.isConnected){e.classList.remove('kut');oyna(e);return}
-  if(r.anim)return lottie().then(function(L){if(!e.isConnected)return;var b=document.createElement('span');b.className='sg-l';e.appendChild(b);var a=e._l=L.loadAnimation({container:b,renderer:'svg',loop:false,autoplay:false,animationData:JSON.parse(JSON.stringify(r.anim)),rendererSettings:{progressiveLoad:true}});e.classList.add('hq');if(tinch())a.goToAndStop(0,true);else setTimeout(function(){a.play()},kech||0)});
-  var v=document.createElement(/^data:video/.test(r.fayl)?'video':'img');v.className='sg-l';v.src=r.fayl;v.alt='';if(v.tagName==='VIDEO'){v.muted=true;v.playsInline=true;v.setAttribute('playsinline','')}e.appendChild(v);e.classList.add('hq');oyna(e)}).catch(function(){e.classList.remove('kut');oyna(e)})}
-/* ko'ringanda jonlanadi, sahifadan ketganda animatsiya o'chiriladi */
-var kz=null,TI=[];
-function boq(q){TI=TI.filter(function(e){if(e.isConnected)return 1;if(e._l){e._l.destroy();e._l=null}});var l=[].slice.call((q||document).querySelectorAll('.sg'));if(!l.length)return;
- if(!window.IntersectionObserver){l.forEach(function(e){TI.push(e);jon(e)});return}
- if(!kz)kz=new IntersectionObserver(function(x){var n=0;x.forEach(function(y){if(y.isIntersecting){kz.unobserve(y.target);jon(y.target,220+320*n++)}})},{threshold:.6});l.forEach(function(e){if(TI.indexOf(e)<0){TI.push(e);kz.observe(e)}})}
+/* bir marta olinadi, xotirada turadi */
+function ol(g){return AN[g]||(AN[g]=(TG[g]?fetch('l/tg/'+g+'.json').then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){return {anim:j}}):SG.manba(g)).then(function(r){return r&&(r.anim&&Array.isArray(r.anim.layers)||DR.test(r.fayl||''))?r:null}).catch(function(){delete AN[g];return null}))}
+/* e ichiga animatsiyani qo'yadi: birinchi kadr tayyor bo'lgach qimirlamas rasm yashirinadi */
+function qoy(e){if(e._l||e._v)return Promise.resolve(1);if(e._q)return e._q;var g=e.getAttribute('data-g');if(!g)return Promise.resolve(0);
+ return e._q=Promise.all([ol(g),lottie()]).then(function(z){var r=z[0],L=z[1];e._q=null;if(!r||!e.isConnected)return 0;var b;
+  if(r.anim){b=document.createElement('span');b.className='sg-l';e.appendChild(b);var a=e._l=L.loadAnimation({container:b,renderer:'svg',loop:false,autoplay:false,animationData:JSON.parse(JSON.stringify(r.anim)),rendererSettings:{preserveAspectRatio:'xMidYMid meet'}});a.setSubframe(false);a.goToAndStop(0,true)}
+  else{b=e._v=document.createElement(/^data:video/.test(r.fayl)?'video':'img');b.className='sg-l';b.src=r.fayl;b.alt='';if(b.tagName==='VIDEO'){b.muted=true;b.playsInline=true;b.setAttribute('playsinline','')}e.appendChild(b)}
+  e.classList.add('hq');return 1}).catch(function(){e._q=null;return 0})}
+function och(e){if(e._l){e._l.destroy();e._l=null}else if(e._v)e._v=null;else return;var b=e.querySelector('.sg-l');b&&b.remove();e.classList.remove('hq')}
+/* navbat: bir vaqtda faqat bitta sovg'a. qad: necha millisekundda bir kadr */
+var TI=[],hoz=null,kut=0,raf=0,qad=0,TIR=[];
+function to(e){return e.isConnected&&e._k}
+function saf(){TI=TI.filter(function(e){if(e.isConnected)return 1;och(e);kz&&kz.unobserve(e)});TIR=TIR.filter(function(e){return e.isConnected});var l=TI.filter(to),d=[].slice.call(document.querySelectorAll('dialog[open]')).pop();return d?l.filter(function(e){return d.contains(e)}):l}
+function kadr(h){raf=0;var e=hoz;if(!e)return;if(!to(e)||!e._l||document.hidden){tuga(200);return}var a=e._l,n=a.totalFrames,f=Math.floor((h-e._b)*a.frameRate/1000);
+ if(f>=n){a.goToAndStop(0,true);tuga();return}
+ if(f>=0&&h-e._h>=qad-3){var v=performance.now();a.goToAndStop(f,true);v=performance.now()-v;e._o=e._o*.85+(v+Math.max(0,h-e._h-Math.max(qad,17))*.6)*.15;e._h=h;
+  if(++e._n>12){if(e._o>13&&qad<49){qad=qad?50:33;e._n=0;e._o=5}else if(qad&&e._o<3.500&&e._n>50){qad=qad>40?33:0;e._n=0;e._o=5}}}
+ raf=requestAnimationFrame(kadr)}
+function tuga(k){hoz=null;clearTimeout(kut);kut=setTimeout(nav,k||650)}
+function boshla(e){clearTimeout(kut);if(hoz&&hoz!==e){if(hoz._l)hoz._l.goToAndStop(0,true);hoz=null}
+ return qoy(e).then(function(k){if(!k||!to(e)){if(!hoz)tuga(400);return}if(hoz&&hoz!==e)return;TIR=TIR.filter(function(x){return x!==e});TIR.push(e);while(TIR.length>4)och(TIR.shift());
+  if(e._v){hoz=null;if(e._v.play){e._v.currentTime=0;e._v.play().catch(function(){})}tuga(3200);return}
+  hoz=e;e._b=performance.now()+30;e._h=0;e._n=0;e._o=5;if(!raf)raf=requestAnimationFrame(kadr)})}
+/* keyingisi: shu davrada hali jonlanmagani. Hammasi bir martadan jonlangach, biroz tin oladi */
+function nav(k){clearTimeout(kut);kut=0;if(hoz)return;var l=saf();if(!l.length||document.hidden)return;
+ if(tinch()){l.forEach(function(e){if(!e._t){e._t=1;qoy(e)}});return}
+ var e=l[0],M=0;l.forEach(function(x){if((x._t||0)<(e._t||0))e=x;M=Math.max(M,x._t||0)});
+ if(M&&e._t===M&&!k){kut=setTimeout(function(){nav(1)},2600);return}
+ e._t=e._t===M?M+1:M;boshla(e).then(function(){var y=l.filter(function(x){return !x._l&&x!==e})[0];if(y&&TG[y.getAttribute('data-g')])ol(y.getAttribute('data-g'))})}
+function oyna(e){if(!e||tinch())return;boshla(e)}
+document.addEventListener('visibilitychange',function(){if(!document.hidden&&!hoz)tuga(300)});
+var kz=null;
+function boq(q){saf();var l=[].slice.call((q||document).querySelectorAll('.sg'));if(!l.length)return;
+ if(!window.IntersectionObserver){l.forEach(function(e){if(TI.indexOf(e)<0){e._k=1;TI.push(e)}});if(!hoz)tuga(250);return}
+ if(!kz)kz=new IntersectionObserver(function(x){x.forEach(function(y){y.target._k=y.isIntersecting});if(!hoz&&!kut)tuga(250)},{threshold:.6});
+ l.forEach(function(e){if(TI.indexOf(e)<0){TI.push(e);kz.observe(e)}})}
 
-/* ---- tokcha: uch sovrin kitob ustida turadi, birinchi o'rin eng balandda ---- */
-var JO=[[195,3,'#2F5FD0','#fff'],[75,2,'#2F8F86','#fff'],[315,1,'#C62F55','#fff']],KR=['#FFC94A','#F08A4B','#E8718C','#6F45C9'];
-function kt(x,y,f,t,c,w,k){var a=x-w/2;return '<rect x="'+a+'" y="'+y+'" width="'+w+'" height="22" rx="4.500" fill="'+f+'" stroke-width="2.700"/>'+so('M'+(a+2)+' '+(y+16)+'h'+(w-4)+'v4.600h-'+(w-4)+'z',.17)+p('M'+(a+9)+' '+(y+1.4)+'h4v19.200h-4zM'+(a+w-13)+' '+(y+1.4)+'h4v19.200h-4z',k||'#FFE7A8',0)+(t?'<text x="'+x+'" y="'+(y+17)+'" text-anchor="middle" fill="'+c+'" class="sg-o">'+t+'</text>':'')}
-function tokcha(S,o){o=o||{};var s=so('M22 218H368C376 223 372 226 362 226H28C18 226 14 223 22 218Z',.2),b='';
- s+=p('M34 188H54L50 220H40ZM336 188H356L350 220H340Z','#9A5A32',2.8);
- JO.forEach(function(j,i){var x=j[0],n=j[1],y=166,q;for(q=0;q<n-1;q++){y-=22;s+=kt(x+(q?-3:4),y,KR[(i+q*2)%4],'','',q?112:116,'#FFF5DC')}y-=22;s+=kt(x,y,j[2],(i+1)+'-o\'rin',j[3],106);b+=o.tugma?'<button class="sg-j j'+(i+1)+'" data-bq="'+i+'" aria-label="'+(i+1)+'-o\'rin sovg\'asini almashtirish, hozir '+S[i].stars+' Stars">'+html(S[i].g,S[i].stars)+'</button>':'<button class="sg-j j'+(i+1)+'" data-sg aria-label="'+(i+1)+'-o\'rin, '+S[i].stars+' Stars sovg\'a">'+html(S[i].g,S[i].stars)+'</button>'});
- s+='<rect x="8" y="166" width="374" height="31" rx="6" fill="#D98A45"/>'+so('M10 189H380V191C380 194 378 195.500 376 195.500H14C12 195.500 10 194 10 191Z',.2)+nu('M16 170.500H372',.4,2.4);
- S.forEach(function(q,i){var x=JO[i][0];s+='<rect x="'+(x-46)+'" y="171" width="92" height="21" rx="4" fill="#FFF3DC" stroke-width="2.300"/><text x="'+x+'" y="187.300" text-anchor="middle" fill="#2B1B3D" class="sg-n">'+q.stars+' Stars</text>'});
- return '<div class="sg-t"><svg viewBox="0 0 390 228" aria-hidden="true" stroke="var(--line)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">'+s+'</svg>'+b+'</div>'}
+/* ---- vitrina: uch ravoqli yog'och javon. Ravoq ichi chig'anoq bo'lib taralgan baxmal, ustidan iliq yorug' tushadi. O'rta ravoq balandroq ---- */
+var RV=[[195,84,65,'1'],[68,122,50,'2'],[322,122,50,'3']],KO='#3B1630';
+function rv(x,y,r,b){return 'M'+(x-r)+' '+b+'V'+y+'A'+r+' '+r+' 0 0 1 '+(x+r)+' '+y+'V'+b+'Z'}
+function gr(i,c,h){return '<linearGradient id="'+i+'" x2="'+(h?1:0)+'" y2="'+(h?0:1)+'">'+c.map(function(q){return '<stop offset="'+q[0]+'" stop-color="'+q[1]+'"/>'}).join('')+'</linearGradient>'}
+function yulduz(x,y,r){var o='',i,a,q;for(i=0;i<10;i++){a=(i*36-90)*Math.PI/180;q=i%2?r*.54:r;o+=(i?'L':'M')+(x+q*Math.cos(a)).toFixed(1)+' '+(y+q*Math.sin(a)).toFixed(1)}
+ return '<path d="'+o+'Z" fill="url(#vzt)" stroke="#8A4A12" stroke-width="'+(r*.17).toFixed(1)+'" stroke-linejoin="round"/><path d="M'+(x-r*.42).toFixed(1)+' '+(y-r*.08).toFixed(1)+'L'+(x-r*.1).toFixed(1)+' '+(y-r*.16).toFixed(1)+'L'+(x+.2)+' '+(y-r*.5).toFixed(1)+'" fill="none" stroke="#FFF6CF" stroke-width="'+(r*.15).toFixed(1)+'" stroke-linecap="round" stroke-linejoin="round" opacity=".9"/>'}
+/* bitta ravoq ichi: devor, chig'anoq qirralari, yorug'lik, taglik */
+function ravoq(q){var x=q[0],y=q[1],r=q[2],k=q[3],b=224,n=7,i,s='<radialGradient id="vzq'+k+'" gradientUnits="userSpaceOnUse" cx="'+x+'" cy="'+(y+4)+'" r="'+r*1.1+'"><stop offset=".2" stop-color="#4A2890"/><stop offset=".75" stop-color="#7D4FCB"/><stop offset="1" stop-color="#9A6CE4"/></radialGradient><clipPath id="vzk'+k+'"><path d="'+rv(x,y,r,b)+'"/></clipPath><g clip-path="url(#vzk'+k+')"><path d="M'+(x-r)+' '+(y-r)+'h'+2*r+'V'+b+'h-'+2*r+'z" fill="url(#vzd)"/>',cy=y+4,R=r*.9;function P(t,u){return (x+u*Math.cos(t)).toFixed(1)+' '+(cy+u*Math.sin(t)).toFixed(1)}
+ for(i=0;i<n;i++){var a=Math.PI*(1+i/n),c=Math.PI*(1+(i+1)/n),m=(a+c)/2,h=(R*Math.sin((c-a)/2)).toFixed(1);
+  s+='<path d="M'+x+' '+cy+'L'+P(a,R)+'A'+h+' '+h+' 0 0 1 '+P(c,R)+'Z" fill="url(#vzq'+k+')" stroke="#3A1A74" stroke-width="1.5" stroke-linejoin="round"/><path d="M'+P(m+.05,R*.5)+'L'+P(m+.05,R*1.02)+'" stroke="#D9BEFF" stroke-width="'+(r*.075).toFixed(1)+'" stroke-linecap="round" opacity=".34"/>'}
+ s+='<path d="M'+(x-r)+' '+(cy-3)+'h'+2*r+'v7h-'+2*r+'z" fill="#6B3FBE" stroke="#2C1260" stroke-width="1.4"/><path d="M'+(x-r)+' '+(cy-1.2)+'h'+2*r+'" stroke="#C9A6FF" stroke-width="1.3" opacity=".7"/>';
+ s+='<path d="M'+(x-r)+' '+(y-r)+'h'+2*r+'V'+b+'h-'+2*r+'z" fill="url(#vzs)"/><ellipse cx="'+x+'" cy="'+(y+r*(k==='1'?1.05:.85))+'" rx="'+r*1.02+'" ry="'+r*1.02+'" fill="url(#vzn)"/>'+
+ '<path d="M'+(x-r)+' '+b+'V'+(b-10)+'Q'+x+' '+(b-25)+' '+(x+r)+' '+(b-10)+'V'+b+'Z" fill="url(#vzp)"/><path d="M'+(x-r)+' '+(b-10)+'Q'+x+' '+(b-25)+' '+(x+r)+' '+(b-10)+'" fill="none" stroke="#FFE9B8" stroke-width="1.3" opacity=".75"/><ellipse cx="'+x+'" cy="'+(b-8)+'" rx="'+r*.62+'" ry="5" fill="#3B1630" opacity=".4"/>'+
+ '<path d="'+rv(x,y,r,b)+'" fill="none" stroke="#1B0833" stroke-width="13" opacity=".28"/><path d="'+rv(x,y,r,b)+'" fill="none" stroke="#1B0833" stroke-width="6" opacity=".34"/></g>';
+ /* tilla hoshiya */
+ return s+'<path d="'+rv(x,y,r+3,b)+'" fill="none" stroke="'+KO+'" stroke-width="8.6"/><path d="'+rv(x,y,r+3,b)+'" fill="none" stroke="url(#vzg)" stroke-width="5"/><path d="M'+(x-r-4.3)+' '+(b-3)+'V'+y+'A'+(r+4.3)+' '+(r+4.3)+' 0 0 1 '+(x+r*.5).toFixed(1)+' '+(y-r*.93).toFixed(1)+'" fill="none" stroke="#FFF4C9" stroke-width="1.2" opacity=".9"/>'}
+function joy(q,j,o){var n=nom(q.g),b=(j+1)+'-o\'rin';return '<button type="button" class="sg-j j'+(j+1)+'" '+(o.tugma?'data-bq="'+j+'" aria-label="'+b+' sovg\'asini almashtirish, hozir '+(n?n+', ':'')+q.stars+' Stars"':'data-sg aria-label="'+b+', '+(n?n+', ':'')+q.stars+' Stars sovg\'a"')+'>'+html(q.g,q.stars)+'</button>'}
+function tokcha(S,o){o=o||{};var i,s='<defs>'+gr('vzd',[[0,'#7A48C8'],[.55,'#55309C'],[1,'#35196B']])+gr('vzg',[[0,'#FFE394'],[.35,'#F0B53C'],[.7,'#C97F1E'],[1,'#F2BE4C']])+gr('vzt',[[0,'#FFE27A'],[.5,'#FFC02E'],[1,'#F08A1C']])+gr('vzw',[[0,'#A85A34'],[.45,'#84402A'],[1,'#5F2822']])+gr('vzb',[[0,'#B4653A'],[.18,'#8D4630'],[1,'#642A25']])+gr('vzp',[[0,'#FFDFA0'],[1,'#C47A35']])+gr('vzl',[[0,'#FFFBEA'],[.5,'#FFEBC0'],[1,'#EFC98A']])+
+  '<linearGradient id="vzs" x2="1" y2="0"><stop offset="0" stop-color="#1B0833" stop-opacity=".5"/><stop offset=".22" stop-color="#1B0833" stop-opacity="0"/><stop offset=".78" stop-color="#1B0833" stop-opacity="0"/><stop offset="1" stop-color="#1B0833" stop-opacity=".42"/></linearGradient>'+
+  '<radialGradient id="vzn"><stop offset="0" stop-color="#FFE3B0" stop-opacity=".62"/><stop offset=".45" stop-color="#FFC48A" stop-opacity=".3"/><stop offset="1" stop-color="#FFB27A" stop-opacity="0"/></radialGradient></defs>',b='';
+ s+='<ellipse cx="195" cy="303" rx="186" ry="7" fill="#1E0A28" opacity=".2"/>';
+ /* oyoqlar */
+ s+=[38,195,352].map(function(x){return '<path d="M'+(x-17)+' 286H'+(x+17)+'C'+(x+17)+' 294 '+(x+12)+' 302 '+x+' 302C'+(x-12)+' 302 '+(x-17)+' 294 '+(x-17)+' 286Z" fill="url(#vzw)" stroke="'+KO+'" stroke-width="2.4"/>'}).join('');
+ /* tana: uch ravoqning umumiy tashqi chizig'i */
+ var T='M8 232V122A60 60 0 0 1 120 92.1V84A75 75 0 0 1 270 84V92.1A60 60 0 0 1 382 122V232Z';
+ s+='<path d="'+T+'" fill="url(#vzw)" stroke="'+KO+'" stroke-width="2.8" stroke-linejoin="round"/><path d="M11.5 226V122A56.5 56.5 0 0 1 108 81.7M123.5 90V84A71.5 71.5 0 0 1 246 34" fill="none" stroke="#E09A62" stroke-width="2" stroke-linecap="round" opacity=".75"/>'+
+  '<path d="M382 122V232H376V122C376 100 362 80 340 72C366 76 382 96 382 122ZM270 84V88L264 90V84C264 58 250 36 226 26C254 34 270 56 270 84Z" fill="#2E0F1E" opacity=".28"/>';
+ s+=RV.map(ravoq).join('');
+ /* o'rta ravoq tepasidagi yulduz */
+ s+='<path d="M181 8H209L205 28C203 31 187 31 185 28Z" fill="url(#vzg)" stroke="'+KO+'" stroke-width="2.2" stroke-linejoin="round"/>'+yulduz(195,13,14);
+ s+='<g transform="translate(0 -20)">';
+ /* tagkursi */
+ s+='<path d="M6 252H384V304C384 307 382 309 379 309H11C8 309 6 307 6 304Z" fill="url(#vzb)" stroke="'+KO+'" stroke-width="2.8"/><path d="M8 300H382V304C382 306 381 307.5 379 307.5H11C9 307.5 8 306 8 304Z" fill="#2E0F1E" opacity=".3"/><rect x="1.5" y="243" width="387" height="12.5" rx="5" fill="url(#vzg)" stroke="'+KO+'" stroke-width="2.4"/><path d="M8 246.3H372" stroke="#FFF7D8" stroke-width="1.7" stroke-linecap="round" opacity=".95"/>';
+ RV.forEach(function(q,j){var x=q[0],w=j?50:60,z=S[j].stars,l=String(z).length*9.4+62,f=x-l/2;
+  s+='<path d="M'+(x-w+7)+' 262H'+(x+w-7)+'C'+(x+w-7)+' 266 '+(x+w-4)+' 269 '+(x+w)+' 269V296C'+(x+w-4)+' 296 '+(x+w-7)+' 299 '+(x+w-7)+' 303H'+(x-w+7)+'C'+(x-w+7)+' 299 '+(x-w+4)+' 296 '+(x-w)+' 296V269C'+(x-w+4)+' 269 '+(x-w+7)+' 266 '+(x-w+7)+' 262Z" fill="url(#vzl)" stroke="'+KO+'" stroke-width="2"/>'+
+  '<text x="'+x+'" y="280" text-anchor="middle" fill="#5B2A1E" class="sg-o">'+(j+1)+'-o\'rin</text>'+yulduz(f+7,291.5,8)+'<text x="'+(f+19)+'" y="297" fill="#3B1630" class="sg-n">'+z+' Stars</text>';
+  b+=joy(S[j],j,o)});s+='</g>';
+ return '<div class="sg-t"><svg viewBox="0 0 390 312" aria-hidden="true">'+s+'</svg>'+b+'</div>'}
 
 /* ---- banka: ichidagi yulduzlar botning Stars balansi. Chiziq bir haftaga keragini ko'rsatadi ---- */
 function banka(b,k){var n=b===null?0:Math.min(22,Math.ceil(22*Math.min(1,b/(k*2||1)))),o='',i,r,q,c=['#FFC94A','#FFD873','#F7B733'];
@@ -943,7 +950,7 @@ function banka(b,k){var n=b===null?0:Math.min(22,Math.ceil(22*Math.min(1,b/(k*2|
  var g='M29 28C29 36 17 40 17 54V104C17 111 21 114 28 114H92C99 114 103 111 103 104V54C103 40 91 36 91 28Z';
  return '<svg class="sg-b" viewBox="0 0 120 120" aria-hidden="true" stroke="var(--line)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">'+p(g,'#DDF0F2')+'<clipPath id="sgbk"><path d="'+g+'"/></clipPath><g clip-path="url(#sgbk)">'+o+'</g>'+so('M92 44C97 48 101.500 50 101.500 56V104C101.500 110 98 112.500 92 112.500H84C93 108 95 98 95 88V60Z',.12)+
  '<path d="'+g+'" fill="none"/>'+(k?'<path d="M17 71H31M89 71H103" fill="none" stroke="#C62F55" stroke-width="3.400"/>':'')+nu('M26 60C26 54 28 50 32 46',.95,4)+nu('M26 70V84',.8,4)+p('M27 13C27 10 29 9 32 9H88C91 9 93 10 93 13V25C93 28 91 29 88 29H32C29 29 27 28 27 25Z','#C62F55')+so('M28.500 22H91.500V25C91.500 27 90.500 27.600 88 27.600H32C29.500 27.600 28.500 27 28.500 25Z',.22)+nu('M34 14.500H66',.55)+'</svg>'}
-return{manba:function(g){return K.sovga(g)},html:html,oyna:oyna,boq:boq,tokcha:tokcha,banka:banka,ol:ol,tur:function(){return Object.keys(R)}}})();
+return{manba:function(g){return K.sovga(g)},html:html,oyna:oyna,boq:boq,tokcha:tokcha,banka:banka,ol:ol,nom:nom,bor:TG}})();
 
 /* Kitobxonlar ligasi. Tepada kitobxonning uyi: avval faqat o'z xonasi va keyingisining bir chekkasi ko'rinadi, bosilsa uy to'liq ochiladi.
    Pastda reyting: ochiq daftar, har qatorda bitta kitobxon. Mushuk doim o'sha xonada o'tiradi, hech qayerdan tushmaydi */
@@ -1077,7 +1084,7 @@ function tekshir(i,b){b.disabled=true;b.textContent='Tekshirilyapti';K.sovFn({ac
 function otkaz(i,q){K.sovOt(i,q).then(function(){if(q)toast('O\'tkazib yuborildi. Istasangiz, qaytarasiz.');go(1)},function(){toast('Bajarilmadi. Internetni tekshiring.')})}
 /* sovg'a tanlash: Telegram hozir sotayotganlarining hammasi, narxi bo'yicha */
 function tanla(i,id){var l=H.gifts;if(!l||!l.length){toast('Sovg\'alar ro\'yxati Telegramdan kelmadi. Birozdan keyin qayta oching.');return}
- var c=id?'':D.S[i].g;och({l:1,t:id?'Boshqa sovg\'a tanlang':(i+1)+'-o\'ringa qaysi sovg\'a?',y:'Yopish',x:'<div class="bq-gg">'+l.map(function(g){return '<button type="button" data-gg="'+esc(g.g)+'" data-ss="'+g.stars+'"'+(g.g===c?' aria-current="true"':'')+'>'+SG.html(g.g,g.stars,'kut')+'<b>'+g.stars+' Stars</b>'+(g.qoldi?'<small>'+p2(g.qoldi)+' ta qoldi</small>':'')+'</button>'}).join('')+'</div>',
+ var c=id?'':D.S[i].g;och({l:1,t:id?'Boshqa sovg\'a tanlang':(i+1)+'-o\'ringa qaysi sovg\'a?',y:'Yopish',x:'<div class="bq-gg">'+l.map(function(g){return '<button type="button" data-gg="'+esc(g.g)+'" data-ss="'+g.stars+'"'+(g.g===c?' aria-current="true"':'')+'>'+SG.html(g.g,g.stars)+'<b>'+(SG.nom(g.g)||'Yangi sovg\'a')+'</b><small>'+g.stars+' Stars</small>'+(g.qoldi?'<small>'+p2(g.qoldi)+' ta qoldi</small>':'')+'</button>'}).join('')+'</div>',
   tan:function(g,s){if(id){ish({action:'almash',id:id,g:g},'...',function(r){if(r.ok){yop();go(1)}else{O.er=javob(r);chiz()}});return}D.S[i]={g:g,stars:s};TV.p('kitob');yop();re()}})}
 function saqla(){if(band)return;if(!D.min||D.S.some(function(q){return !q.g})){toast(javob({h:'sozlama'}));return}var y=A.yoq;
  function b(f){band=1;if(!o)re();return K.sovFn({action:'saqla',yoq:true,min:D.min,g:D.S.map(function(q){return q.g})},60000).catch(function(){return{h:'net'}}).then(function(r){band=0;if(r.ok){A.yoq=true;K.sovrin(1)}f(r)})}
@@ -1087,7 +1094,7 @@ function ochir(){och({t:'O\'chirib qo\'yilsinmi?',m:'Kitobxonlar sovrinlarni ko\
 function toldir(){var k=jami(D.S),b=H.balans||0,n=Math.max(15,b<k?k-b:k);och({t:'Balansni to\'ldirish',m:'Stars Telegram hisobingizdan Drop AI botiga o\'tadi. Birinchi safar ozroq, masalan 15 Stars bilan sinab ko\'ring: yangi tushgan Starsni bot darhol ishlata olishi Telegram qoidasida aniq yozilmagan.',x:'<label class="bq-m"><input inputmode="numeric" maxlength="5" name="n" value="'+n+'" aria-label="Necha Stars"><span>Stars</span></label>',b:'Davom etish',ha:function(){if(O.w)return;var v=+o.querySelector('[name=n]').value.replace(/\D/g,'');if(!(v>=1&&v<=10000)){O.er='1 dan 10 000 gacha son yozing.';chiz();return}O.x='';
  ish({action:'toldir',stars:v},'Tayyorlanyapti',function(r){if(r.ok&&/^https:\/\/t\.me\//.test(r.url||'')){O={t:p2(v)+' Stars',m:'To\'lovni Telegramda o\'zingiz tasdiqlaysiz. Qaytganingizda balans yangilanadi.',u:r.url,b:'Telegramda to\'lash',y:'Yopish'};at=0}else{O.er=javob(r);O.b='';O.ha=null;O.y='Yopish'}chiz()})}})}
 document.addEventListener('visibilitychange',function(){if(!document.hidden&&cur==='boshqaruv'&&A&&at===0)go(1)});
-/* chizilmagan sovg'a animatsiyasi Telegramdan bittalab olib kelinadi */
+/* saytda yo'q sovg'a animatsiyasi Telegramdan bittalab olib kelinadi */
 var nav0=Promise.resolve();SG.manba=function(g){return K.sovga(g).then(function(r){if(r||cur!=='boshqaruv')return r;return nav0=nav0.catch(function(){}).then(function(){return K.sovFn({action:'rasm',g:g},45000)}).then(function(x){return x&&x.ok?K.sovga(g):null})})};
 return{html:html,go:function(){go()},fresh:function(){A=H=D=null;er='';at=0;if(o){O.w='';yop()}},
  kir:function(e){D.min=+e.value.replace(/\D/g,'')||0;if(D.min>20000)D.min=0;var p=document.getElementById('bqm');p.textContent=oq(D.min);m.querySelector('.bq-s .bq-t').innerHTML=saqT()},
