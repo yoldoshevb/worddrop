@@ -13,19 +13,20 @@ function kitob(w,x){var r=(w.id*7919)%97;return '<li'+(yon===w.id?' class="nk-y"
 function ustun(l){return '<ol class="nk-l">'+l.map(function(w){return kitob(w)}).join('')+'</ol>'}
 function royxat(){var l=D&&D.list;if(!l)return '<p class="nk-b0">'+(xt?'Ro\'yxat hozir ochilmadi. <button class="link" data-ksq>Qayta ochish</button>':'Ro\'yxat ochilyapti…')+'</p>';
  var n=kop?200:12;return '<div class="nk-m"><button class="kb" data-cat aria-label="Mushuk">'+kat()+'</button></div>'+(l.length?ustun(l.slice(0,n)):'')}
-function ost(){var l=D&&D.list||[];return (l.length>12&&!kop?'<button class="btn two" data-ksk>Yana '+(l.length-12)+' ta kitob</button>':'')+(D&&!l.length?'<p>Hali hech kim so\'ramagan. Birinchi kitobni siz yozing.</p>':'')+
+function izoh(){return D&&!(D.list||[]).length?'Hali hech kim so\'ramagan. Birinchi kitobni siz yozing.':'Sizga ham kerak bo\'lsa, kitobni bosing.'}
+function ost(){var l=D&&D.list||[];return (l.length>12&&!kop?'<button class="btn two" data-ksk>Yana '+(l.length-12)+' ta kitob</button>':'')+
  '<p>Eng ko\'p so\'ralganini birinchi ko\'rib chiqamiz. Mualliflik huquqi yopiq kitoblarni qo\'sha olmasligimiz mumkin.</p>'+admin()}
 /* faqat adminga: hamma yozuv, sababi va bitta amal */
 var SB={din:'diniy, hech kimga ko\'rinmaydi',tekshir:'AI tanimagan nom',admin:'siz olib tashlagansiz'};
 function admin(){if(!D||!D.admin)return'';var y=D.yopiq||[];return '<details class="nk-a"'+(olingan?' open':'')+'><summary>Boshqarish: faqat sizga ko\'rinadi'+(y.length?', yashirin '+y.length+' ta':'')+'</summary>'+y.concat(D.list).map(function(w){return '<div><span><b>'+esc(w.t)+'</b>'+[esc(w.a),w.n+' kishi',w.y?SB[w.y]:''].filter(Boolean).join(', ')+'</span>'+(w.y==='din'?'':'<button class="link" data-ksa="'+w.id+'" data-on="'+(w.y?0:1)+'">'+(w.y?'Ro\'yxatga chiqarish':'Olib tashlash')+'</button>')+'</div>'}).join('')+'</details>'}
 function html(){return '<div class="lp nk"><div class="wrap nk-w"><div class="nk-c"><button class="link back" data-back>'+IC.back+'Orqaga</button><h1>Qaysi kitobni qo\'shaylik?</h1><p class="lead">Nomini yozing. Esingizda bo\'lmasa, nima haqida ekanini ayting.</p>'+
  '<form class="nk-f" data-ksf><textarea id="ksq" rows="2" maxlength="300" enterkeyhint="send" autocomplete="off" aria-label="Qaysi kitobni qo\'shaylik" placeholder="Masalan: tulki bilan do\'stlashgan kichkina bola haqidagi kitob">'+esc(q)+'</textarea><button class="btn">So\'rash</button></form><div id="ksr" aria-live="polite">'+H+'</div></div>'+
- '<div class="nk-u"><h2>Eng ko\'p so\'ralganlar</h2><p class="nk-i">Sizga ham kerak bo\'lsa, kitobni bosing.</p><div id="ksl">'+royxat()+'</div></div><div class="nk-p" id="kso">'+ost()+'</div></div></div>'}
+ '<div class="nk-u"><h2>Eng ko\'p so\'ralganlar</h2><p class="nk-i" id="ksi">'+izoh()+'</p><div id="ksl">'+royxat()+'</div></div><div class="nk-p" id="kso">'+ost()+'</div></div></div>'}
 /* bosh sahifadagi javon: eng ko'p so'ralgan uchta kitob */
 function uy(){return '<section class="nk nk-uy"><div class="head"><h2><a href="#sorov" style="text-decoration:none">Qaysi kitobni qo\'shaylik?</a></h2></div><div id="ksu">'+uyi()+'</div><a class="btn two" href="#sorov">Kitob so\'rash</a></section>'}
 function uyi(){var l=D&&D.list||[];return (l.length?ustun(l.slice(0,3)):'<p>Kutubxonada yo\'q kitobni so\'rang. Eng ko\'p so\'ralganini birinchi ko\'rib chiqamiz.</p>')+'<div class="nk-t">'+KRON+KRON+'</div>'}
 function $(i){return document.getElementById(i)}
-function chiz(){if($('ksl')){$('ksl').innerHTML=royxat();$('kso').innerHTML=ost();bind('idle')}if($('ksu'))$('ksu').innerHTML=uyi()}
+function chiz(){if($('ksl')){$('ksl').innerHTML=royxat();$('kso').innerHTML=ost();$('ksi').innerHTML=izoh();bind('idle')}if($('ksu'))$('ksu').innerHTML=uyi()}
 function ol(){return K.rpc('wd_lit_wish_list').then(function(r){if(!r||!Array.isArray(r.list))throw 0;xt=0;D=r;K.lsSet(LS,{list:r.list.slice(0,40)});chiz()}).catch(function(){xt=1;if(!D)chiz()})}
 function javob(h){H=h;var e=$('ksr');if(e)e.innerHTML=h}
 var MT={din:'Diniy kitoblar bu ro\'yxatda ko\'rsatilmaydi. So\'rovingizni faqat biz ko\'ramiz.',tekshir:'Bu kitobni hali taniy olmadik. Tekshirib ko\'ramiz, topilsa ro\'yxatga chiqadi.',admin:'Bu kitobni ro\'yxatga qo\'sha olmaymiz.',yoq:'Yozganingizdan kitobni topa olmadik. Muallifini yoki voqeasini ham qo\'shib ko\'ring.',
