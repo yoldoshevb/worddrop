@@ -14,7 +14,7 @@ var X=XMLHttpRequest.prototype.open;XMLHttpRequest.prototype.open=function(m,u){
 navigator.sendBeacon=function(){return true};
 var W=window.WebSocket;window.WebSocket=function(u,p){if(yopiq.test(String(u)))throw new Error('namuna');return p?new W(u,p):new W(u)};
 try{Object.defineProperty(navigator,'serviceWorker',{value:{register:function(){return Promise.reject(new Error('namuna'))},addEventListener:function(){},ready:new Promise(function(){}),getRegistrations:function(){return Promise.resolve([])}}})}catch(e){}
-try{localStorage.clear();sessionStorage.clear();localStorage.setItem('worddrop_state_v1',JSON.stringify({darkMode:q.get('tun')==='1',sound:false}))}catch(e){}
+try{localStorage.clear();sessionStorage.clear();localStorage.setItem('worddrop_state_v1',JSON.stringify({darkMode:q.get('tun')==='1',sound:false}));localStorage.setItem('wd_pt_offered','1')}catch(e){}
 })();
 </script><script>
 /* SINOV NUSXASI: soxta baza. Odam ham, xatlar ham o'ylab topilgan */
