@@ -13,7 +13,7 @@ function muddat(){var b=K.bepul();return b?kunO(b):''}
 function ism1(n){n=String(n||'').trim();return /@|\*/.test(n)?'':n.split(/\s+/)[0]}
 /* xat pufagi: chapda boshqa odamniki, o'ngda o'zimizniki */
 function pufak(x,adm){var b=esc(x.body);if(adm&&!x.me)b=b.replace(/(^|\s)@([A-Za-z]\w{4,31})/g,'$1<a href="https://t.me/$2" target="_blank" rel="noopener">@$2</a>');
- return '<li class="xt-p'+(x.me?' men':'')+'"><p>'+b+'</p><small>'+vaqt(x.at)+(adm&&x.me?(x.seen?', o\'qildi':', hali o\'qilmadi'):'')+'</small></li>'}
+ return '<li class="xt-p'+(x.me?' men':'')+'"><p>'+b+'</p><small>'+vaqt(x.at)+(!x.me?'':!adm?', yuborildi':x.seen?', o\'qildi':', hali o\'qilmadi')+'</small></li>'}
 function xatlar(l,adm){return '<ol class="xt-l">'+l.map(function(x){return pufak(x,adm)}).join('')+'</ol>'}
 function nima(x){var m=String(x&&x.message||'');return m==='length'?'Matn juda uzun.':m==='limit'?'Bugun ko\'p yozdingiz, ertaga davom eting.':x&&x.status===401||m==='login'?'Hisobingizga qaytadan kiring.':'Yuborilmadi. Internetni tekshirib, yana bosing.'}
 
@@ -39,7 +39,7 @@ function chiz(){var k=e.querySelector('.oy-k'),y=K.yopiq(),s=xato?'<p class="er1
  else h='<h2 id="xth" tabindex="-1">Bexruzdan xat</h2>'+xatlar(d.list)+'<form><label class="xt-j">Javobingiz<textarea name="xt" rows="1" maxlength="1000" placeholder="Masalan: @username" autocapitalize="off" enterkeyhint="enter">'+esc(matn)+'</textarea></label>'+s+'<button class="btn"'+(band?' disabled':'')+'>'+(band?'Yuborilmoqda':'Javob yuborish')+'</button></form>'+
   (y?'<p class="xt-y">Telegram ulash va to\'lov '+(HB.muddat()?HB.muddat()+'dan keyin':'ta\'mirdan keyin')+' ochiladi. Javobingiz hozir ham yetib boradi.</p>':'<div class="xt-i">'+(d.linked?'':'<button type="button" class="btn two" data-xb>Telegram\'ni ulash</button>')+'<button type="button" class="btn two" data-xo="pro">Pro olish</button></div>')+'<div class="oy-o"><button type="button" class="link" data-xq>Yopish</button></div>';
  k.innerHTML='<svg class="oy-h" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="var(--line)" stroke-width="6"/><circle cx="12" cy="12" r="9" fill="none" stroke-width="2.600" style="stroke:var(--brass)"/></svg>'+h;var t=k.querySelector('textarea');if(t&&matn)osi(t)}
-function javob(){var t=matn.trim(),o=e;if(!t||band)return;band=1;xato='';chiz();K.rpc('wd_xat_reply',{p_body:t}).then(function(r){band=0;matn='';ol(r);TV.p('muhr');if(e!==o)return;chiz();oxir();toast('Javobingiz Bexruzga yuborildi.')},function(x){band=0;xato=nima(x);if(e===o)chiz()})}
+function javob(){var t=matn.trim(),o=e;if(!t||band)return;band=1;xato='';chiz();K.rpc('wd_xat_reply',{p_body:t}).then(function(r){band=0;matn='';ol(r);TV.p('muhr');if(e!==o)return;chiz();oxir()},function(x){band=0;xato=nima(x);if(e===o)chiz()})}
 function bos(x){if(x.target.closest('[data-cat]')){x.stopPropagation();poke();return}var b=x.target.closest('button');if(!b||!e)return;
  if(b.hasAttribute('data-xq'))yop();
  else if(b.hasAttribute('data-xo')){pan=b.getAttribute('data-xo');xato='';chiz();e.scrollTop=0;e.querySelector('h2').focus({preventScroll:true});TV.p('varaq');if(pan&&!taklif)narx();if(!pan)oxir()}
@@ -47,8 +47,8 @@ function bos(x){if(x.target.closest('[data-cat]')){x.stopPropagation();poke();re
  else if(b.hasAttribute('data-xp'))tashqi(K.fn('tg-bot',{action:'pro_invoice',plan:b.getAttribute('data-xp')},{need:1,wait:30000}),b,'To\'lov oynasi ochilmadi. Yana bosib ko\'ring.')}
 function narx(){K.fn('tg-bot',{action:'pro_status'},{need:1}).then(function(r){if(!r||!Array.isArray(r.plans)||!r.plans.length)throw new Error('x');taklif=r.plans;if(e&&pan)chiz()}).catch(function(){if(e&&pan){xato='Narxlar ochilmadi. Internetni tekshirib, qaytadan oching.';chiz()}})}
 /* havola javobi kelguncha brauzer yangi oynani to'sib qo'ymasin: oyna bosilgan zahoti ochiladi. Faqat t.me manziliga boriladi */
-function tashqi(p,b,m1){var W=window.Telegram&&window.Telegram.WebApp,tg=document.documentElement.classList.contains('in-tg')&&W&&W.openTelegramLink,w=null;b.disabled=true;if(!tg)try{w=window.open('','_blank');if(w)w.opener=null}catch(x){}
- p.then(function(r){b.disabled=false;var u=String(r&&(r.link||r.url)||'');if(!/^https:\/\/t\.me\//.test(u))throw new Error('x');if(tg){if(r.link&&W.openInvoice)W.openInvoice(u,function(){at=0;K.canRead(1)});else W.openTelegramLink(u)}else if(w)w.location.href=u;else location.href=u;at=0}).catch(function(){b.disabled=false;if(w)try{w.close()}catch(x){}toast(m1)})}
+function tashqi(p,b,m1){var E=e,W=window.Telegram&&window.Telegram.WebApp,tg=document.documentElement.classList.contains('in-tg')&&W&&W.openTelegramLink,w=null;b.disabled=true;if(!tg)try{w=window.open('','_blank');if(w)w.opener=null}catch(x){}
+ p.then(function(r){b.disabled=false;var u=String(r&&(r.link||r.url)||'');if(!/^https:\/\/t\.me\//.test(u))throw new Error('x');if(tg){if(r.link&&W.openInvoice)W.openInvoice(u,function(){at=0;K.canRead(1)});else W.openTelegramLink(u)}else if(w)w.location.href=u;else location.href=u;at=0}).catch(function(){b.disabled=false;if(w)try{w.close()}catch(x){}/* oyna ochiq turganda pastdagi yozuv uning ostida qoladi, shuning uchun xato oynaning o'zida aytiladi */if(e&&e===E){xato=m1;chiz()}else toast(m1)})}
 function yop(){if(!e||band)return;var o=e;e=null;hush();try{o.close&&o.open&&o.close()}catch(x){}o.remove();document.documentElement.classList.remove('oy-on');bind('idle');if(qayt&&qayt.isConnected)qayt.focus({preventScroll:true});qayt=null}
 
 /* ---- admin ---- */

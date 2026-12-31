@@ -24,7 +24,7 @@ const Y=Date.parse('2027-01-02T10:00:00+05:00');
  Fm('.xt-o form');await s.wait(20);ok('bo\'sh javob ketmaydi',!net('wd_xat_reply').length);
  xt='limit';yoz('.xt-o textarea','@lola_misol');Fm('.xt-o form');await s.wait(30);ok('chegara aytildi, matn qoldi',/ertaga/.test(s.q('.xt-o .er1').textContent)&&s.q('.xt-o textarea').value==='@lola_misol');
  xt=0;Fm('.xt-o form');Fm('.xt-o form');await s.wait(30);ok('javob ketdi, bir marta',net('wd_xat_reply').length===2&&s.qa('.xt-o .men').length===1&&s.q('.xt-o textarea').value==='');
- B('.xt-o [data-xo=pro]');await s.wait(30);ok('narxlar ochilmasa aytadi',/Narxlar ochilmadi/.test(D().textContent));B('.xt-o [data-xo]');B('.xt-o [data-xq]');ok('yopildi',!D()&&!s.d.documentElement.classList.contains('oy-on'));
+ B('.xt-o [data-xo=pro]');await s.wait(30);ok('narxlar ochilmasa aytadi',/Narxlar ochilmadi/.test(D().textContent));B('.xt-o [data-xo]');ok('yuborilgani pufakda yozilgan',/yuborildi/.test(s.q('.xt-o .men small').textContent));B('.xt-o [data-xb]');await s.wait(40);ok('Telegram ochilmasa oynaning o\'zida aytadi',/Telegram ochilmadi/.test(s.q('.xt-o .er1').textContent));B('.xt-o [data-xq]');ok('yopildi',!D()&&!s.d.documentElement.classList.contains('oy-on'));
  ok('g\'aladon qoldi',s.q('[data-xt]'));s.ck('[data-xt]');ok('qayta ochildi, o\'qilgan',D()&&oq===1);B('.xt-o [data-xq]');s.w.close();
  /* to'lagan odam */
  s=start(dist,'#hisob',{pro:1,rpc:{...R,wd_xat_mine:()=>({...M,list:[],unread:0}),wd_pro_status:()=>({pro:true,free:false})},pre:kir(vaqt(Y),ses)});await s.wait(120);ok('to\'lagan Pro o\'z nomi bilan',/Pro yoniq/.test(s.q('.hb-sn').textContent)&&!s.q('[data-xt]')&&!D());s.w.close();
