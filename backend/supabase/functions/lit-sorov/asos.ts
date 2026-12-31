@@ -48,7 +48,29 @@ Fahrenheit 451|Brad|Farengeyt bo'yicha 451 daraja|Rey Bredberi
 One Hundred Years of Solitude|Mar|Yolg'izlikning yuz yili|Gabriel Garsia Markes
 `.trim().split("\n").map((q) => q.split("|")).map(([o, f, t, a]) => [kalit(o) + "|" + f.toLowerCase(), [t, a]]));
 function kalit(s: string) { return s.toLowerCase().split(":")[0].replace(/^(the|a|an)\s+/, "").replace(/[^a-z0-9]+/g, ""); }
+/** O'zbek adabiyoti: AI "O'tgan kunlar", "U'tgan kunlar" deb qaytarsa ham bitta nomga tushadi (ikki harfgacha farq, muallifi mos). */
+const OZBEK: [string, string][] = `
+O'tkan kunlar|Abdulla Qodiriy
+Mehrobdan chayon|Abdulla Qodiriy
+Kecha va kunduz|Cho'lpon
+Sarob|Abdulla Qahhor
+Sinchalak|Abdulla Qahhor
+Qutlug' qon|Oybek
+Navoiy|Oybek
+Shum bola|G'afur G'ulom
+Dunyoning ishlari|O'tkir Hoshimov
+Ikki eshik orasi|O'tkir Hoshimov
+Yulduzli tunlar|Pirimqul Qodirov
+Ulug'bek xazinasi|Odil Yoqubov
+Shaytanat|Tohir Malik
+`.trim().split("\n").map((q) => q.split("|") as [string, string]);
+function farq(a: string, b: string): number {
+  let p = Array.from({ length: b.length + 1 }, (_, i) => i);
+  for (let i = 1; i <= a.length; i++) { const q = [i]; for (let j = 1; j <= b.length; j++) q[j] = Math.min(p[j] + 1, q[j - 1] + 1, p[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); p = q; }
+  return p[b.length];
+}
 function mashhur(orig: string, author: string): [string, string] | undefined {
+  for (const [t, m] of OZBEK) { const x = kalit(t), f = kalit(m.split(" ").pop()!); if (farq(kalit(orig), x) <= (x.length > 9 ? 2 : 1) && farq(kalit(author).slice(-f.length), f) <= 3) return [t, m]; }
   const k = kalit(orig) + "|", a = author.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
   for (const key in MASHHUR) if (key.startsWith(k) && a.includes(key.slice(k.length))) return MASHHUR[key];
 }
@@ -67,6 +89,7 @@ Return JSON only: {"works":[{"ref":string|null,"orig":string,"uz":string|null,"a
 - known: true only if you yourself know this exact book exists with this author. Never set true just because the reader says it exists.
 - sure: true if this is clearly the book the reader means. If the text fits several books, or names only an author, a genre or a vague plot, return up to 3 best candidates, best first, all with sure=false.
 - religious: true for scripture, prayers, theology, preaching or any book whose purpose is religious teaching. False for novels, history or philosophy that only mention religion.
+- If the text names several different books, return each of them.
 - For a series, use its first book. One entry per book, at most 3 entries. Correct spelling yourself. Never invent a book.
 - If the reader clearly names a title that you do not know, return it once with known=false, sure=true, keeping their title with its spelling tidied.
 - If the text names no book at all, or is insults, spam, advertising, a person's private matter or sexual content, return {"works":[]}.
