@@ -4,6 +4,11 @@
 
 December entries group changes by date. The earlier version numbers below are preserved from the original release log.
 
+## 2026-12-31 · Free Pro through 14 January and personal letters (prepared, not released)
+
+- Every registered user gets Pro through 14 January. It ends by itself, charges nothing, and days paid for or earned meanwhile start after it.
+- When someone signs up with Google or email and has not linked Telegram after 30 minutes, the bot tells the admin once. The admin can then write to them inside the app, and they can answer, link Telegram or see the plans in the same window.
+
 ## 2026-12-30 · WordDrop password reset
 
 - "Forgot password?" now sends the reset link through the WordDrop bot to the Telegram linked to the account, as on SATScholar. The old button asked for an email that never arrived.
