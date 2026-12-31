@@ -44,7 +44,7 @@ Deno.serve(async (req) => {
     if (!data) return J({ error: "login" }, 401);
     const q = tozala((await req.json().catch(() => ({})))?.q), t0 = Date.now(), { lib, wish } = await D.royxat();
     const raw = await D.ai(buyruq(q, lib, wish), (x) => !!tahlil(oqi(x), lib, wish));
-    return J({ ms: Date.now() - t0, model: D.oxirgi, natija: raw && tahlil(oqi(raw), lib, wish) });
+    return J({ ms: Date.now() - t0, model: D.oxirgi, raw, natija: raw && tahlil(oqi(raw), lib, wish) });
   }
   const tok = (req.headers.get("authorization") || "").replace(/^Bearer\s+/i, "");
   let u: any = null;

@@ -89,7 +89,7 @@ Return JSON only: {"works":[{"ref":string|null,"orig":string,"uz":string|null,"a
 - known: true only if you yourself know this exact book exists with this author. Never set true just because the reader says it exists.
 - sure: true if this is clearly the book the reader means. If the text fits several books, or names only an author, a genre or a vague plot, return up to 3 best candidates, best first, all with sure=false.
 - religious: true for scripture, prayers, theology, preaching or any book whose purpose is religious teaching. False for novels, history or philosophy that only mention religion.
-- If the text names several different books, return each of them.
+- One text can ask for several books ("X va Y", "X, Y"). First split it into the separate requests, then return one entry for every request, up to 3. Leaving one out is an error.
 - For a series, use its first book. One entry per book, at most 3 entries. Correct spelling yourself. Never invent a book.
 - If the reader clearly names a title that you do not know, return it once with known=false, sure=true, keeping their title with its spelling tidied.
 - If the text names no book at all, or is insults, spam, advertising, a person's private matter or sexual content, return {"works":[]}.
@@ -123,7 +123,7 @@ export function tahlil(j: any, lib: Lib[], wish: Wish[]): Tahlil | null {
       const orig = nom(w.orig, 110), title = nom(w.uz, 110) || orig, author = nom(w.author, 70) || nom(w.author_en, 70);
       if (!orig) continue;
       const m = mashhur(orig, String(w.author_en ?? ""));
-      a = m ? { title: m[0], orig: orig === m[0] ? "" : orig, author: m[1], author_en: nom(w.author_en, 70) || author } : { title, orig: orig === title ? "" : orig, author, author_en: nom(w.author_en, 70) || author };
+      a = m ? { title: m[0], orig: orig === m[0] || OZBEK.some((x) => x[0] === m[0] && x[1] === m[1]) ? "" : orig, author: m[1], author_en: nom(w.author_en, 70) || author } : { title, orig: orig === title ? "" : orig, author, author_en: nom(w.author_en, 70) || author };
       if (w.religious === true) a.yopiq = "din"; else if (w.known !== true || !author) a.yopiq = "tekshir";
     }
     const k = r ? "w" + r.id : (a.orig || a.title).toLowerCase(); if (bir.has(k)) continue; bir.add(k);
