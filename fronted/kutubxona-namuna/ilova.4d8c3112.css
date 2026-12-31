@@ -919,7 +919,7 @@ html.oy-on body>:not(.oy) .kb{visibility:hidden}
 .nk-t svg{position:absolute;top:14px;left:13%;width:28px;height:33px;overflow:visible}.nk-t svg+svg{left:auto;right:13%;scale:-1 1}.nk-t path{fill:var(--wood);stroke:var(--line);stroke-width:3.6;stroke-linejoin:round}.nk-t .nk-o{fill:none;stroke:rgba(255,255,255,.4);stroke-width:3;stroke-linecap:round}
 .nk-uy .btn{margin-top:48px}.nk-uy .head{min-height:44px;align-items:center}.nk-uy .nk-l{padding:4px 5px 0}.nk-uy #ksu>p{margin:4px 0 22px}.nk-uy .nk-k{padding-left:33px;padding-right:9px;gap:7px}.nk-uy .nk-n b{font-size:17px;text-wrap:initial}.nk-uy .nk-k>svg{width:30px;height:30px}
 .sk-x{margin-top:24px}
-@media(max-width:374px){.nk-k{padding-left:31px;gap:8px;padding-right:9px}.nk-n b{font-size:17px}.nk h1{font-size:28px}}
+@media(max-width:374px){.nk-k{padding-left:31px;gap:8px;padding-right:9px}.nk-n b{font-size:17px}.nk h1{font-size:26px}}
 @media(min-width:900px){
  .nk-w{max-width:1040px;display:grid;grid-template-columns:400px 1fr;grid-template-rows:auto 1fr;column-gap:64px;padding-top:14px}
  .nk-c{grid-row:1;padding-bottom:30px;align-self:start;position:sticky;top:14px}.nk-u{margin-top:0;padding-top:44px}.nk-p{grid-column:1/3}.nk-p>*{margin-left:464px}
