@@ -323,7 +323,6 @@ function more(id){K.work(id,by[id].v).then(function(w){var e=document.getElement
   H+='<h2>Boblar</h2><div id="btoc">'+toc(w,0)+'</div>';
   if(m1.characters&&m1.characters.length)H+='<h2>Qahramonlar</h2><ul class="who1">'+m1.characters.map(function(c){var u=clean(c.uz),k=String(c.uz).indexOf(' — '),a=k>0?String(c.uz).slice(0,k):c.name,t=k>0?clean(String(c.uz).slice(k+3)):u;return '<li><b>'+esc(clean(a))+'</b> '+esc(low1(t))+'</li>'}).join('')+'</ul>';
   if(m1.author_uz)H+='<h2>Muallif haqida</h2><p>'+esc(clean(m1.author_uz))+'</p>';
-  if(m1.edition_uz)H+='<h2>Bu nashr haqida</h2><p class="sm">'+esc(clean(m1.edition_uz))+'</p>';
   e.innerHTML=H},function(){var e=document.getElementById('bmore');if(e&&cur==='k-'+id)e.innerHTML='<h2>Boblar</h2><p class="note">Ro\'yxat ochilmadi, internetni tekshiring.</p><button class="btn two" data-again>Qayta urinish</button>'})}
 /* ---- Tokcham ---- */
 function mine(){var L=myL().map(function(i){return by[i]}),R=reading().filter(function(i){return !my(i)}).map(function(i){return by[i]}),n=L.length,r=3-n%3,h='';
