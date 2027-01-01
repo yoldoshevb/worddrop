@@ -1,5 +1,6 @@
 /* Eskiroq brauzerlar (Chrome 104 gacha, Telegram ichidagi oyna ham) alohida translate va scale ni bilmaydi: joylashuvi shunga bog'liq narsalar transform bilan qo'yiladi. Yangi brauzerda bu bo'lak ishlamaydi */
 @supports not (translate:0){
+.ib:active svg{transform:scale(.82)}
 .hb-yk{transform:translate(0,calc(-100% - 4px))}
 .hb-su canvas,.hb-bs{transform:translate(-50%,0)}
 .tu .hb-rl.p{transform:translate(0,-108px)}
