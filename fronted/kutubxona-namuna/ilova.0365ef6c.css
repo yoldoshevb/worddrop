@@ -379,7 +379,9 @@ img{display:block;height:auto}
 .kb{border:0;background:none;padding:0;display:block;flex:none;-webkit-user-select:none;user-select:none;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 .ks{display:block;width:154px;height:164px;overflow:visible}
 /* mushukning xonasi: devor, pol, javon, gilam */
-.room{display:flex;flex-direction:column;padding-top:8px;margin-bottom:-9px;min-height:calc(100vh - 127px);min-height:calc(100dvh - 127px - env(safe-area-inset-bottom))}
+.room{display:flex;flex-direction:column;padding-top:8px;margin-bottom:-9px;min-height:calc(100vh - 127px)}
+/* env() qo'shilgani uchun dvh bilmaydigan brauzer yuqoridagi 100vh ni ham tashlab yuborardi, shuning uchun alohida */
+@supports(height:100dvh){.room{min-height:calc(100dvh - 127px - env(safe-area-inset-bottom))}}
 .room .ask{width:100%;padding:0 16px;position:relative;z-index:1}
 .room .say .tail{right:auto;left:50%;margin-left:32px;width:38px;height:33px;bottom:-31px}
 .stage{position:relative;flex:1 0 226px;overflow:hidden}
@@ -536,7 +538,9 @@ a img{-webkit-user-drag:none}
 :root{--lq:#B8385A;--lq2:#8C2445;--lq3:#D55F7C;--ich:#F5D3A2;--ich2:#D9A76D;--hb-ol:#F2C14E;--hb-fz:#5FC2B5;--hb-g1:#F7DDB2;--hb-g2:#EBC48B;--hb-k2:#F0DDB4;--hb-k3:#CFAE7C}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]){--lq:#80304C;--lq2:#5A1D36;--lq3:#9E4865;--ich:#B78A5C;--ich2:#8A6140;--hb-ol:#D9A440;--hb-fz:#4C9E94;--hb-g1:#4C3352;--hb-g2:#614468;--hb-k2:#CDB588;--hb-k3:#A5855A}}
 :root[data-theme=dark]{--lq:#80304C;--lq2:#5A1D36;--lq3:#9E4865;--ich:#B78A5C;--ich2:#8A6140;--hb-ol:#D9A440;--hb-fz:#4C9E94;--hb-g1:#4C3352;--hb-g2:#614468;--hb-k2:#CDB588;--hb-k3:#A5855A}
-.hb{--u1:20px;display:flex;flex-direction:column;margin-bottom:-9px;min-height:calc(100vh - 127px);min-height:calc(100dvh - 127px - env(safe-area-inset-bottom));overflow:hidden;padding-top:6px}
+.hb{--u1:20px;display:flex;flex-direction:column;margin-bottom:-9px;min-height:calc(100vh - 127px);overflow:hidden;padding-top:6px}
+/* env() qo'shilgani uchun dvh bilmaydigan brauzer yuqoridagi 100vh ni ham tashlab yuborardi, shuning uchun alohida */
+@supports(height:100dvh){.hb{min-height:calc(100dvh - 127px - env(safe-area-inset-bottom))}}
 .hb svg{display:block;overflow:visible}
 .hb-xo{position:relative;z-index:1;width:min(100% - 14px,520px);margin:0 auto}
 .hb-us0{position:relative;z-index:2;display:flex;align-items:flex-end;justify-content:space-between;padding:0 12px 0 14px;margin-bottom:-7px}
@@ -739,7 +743,7 @@ a img{-webkit-user-drag:none}
 @media(prefers-reduced-motion:no-preference){.uy.yur{transition:height .52s cubic-bezier(.35,.9,.35,1)}.uy.yur .uy-i{transition:transform .52s cubic-bezier(.35,.9,.35,1)}}
 /* pol uyning tagidan boshlanadi, daftar polda yotadi */
 .lp-u{position:relative;padding:20px 0 30px}
-.lp-u::before{content:"";position:absolute;z-index:-1;left:50%;width:100vw;translate:-50% 0;top:-17px;bottom:0;background:var(--floor);border-top:3px solid var(--line);box-shadow:0 20vh 0 var(--floor),0 40vh 0 var(--floor),0 60vh 0 var(--floor)}
+.lp-u::before{content:"";position:absolute;z-index:-1;left:calc(50% - 50vw);width:100vw;top:-17px;bottom:0;background:var(--floor);border-top:3px solid var(--line);box-shadow:0 20vh 0 var(--floor),0 40vh 0 var(--floor),0 60vh 0 var(--floor)}
 .lp-t{display:flex;gap:11px;margin-bottom:15px}.lp-t[hidden]{display:none}
 .lp-t button{min-height:46px;padding:5px 20px 2px;border:3px solid var(--line);border-radius:12px;background:var(--ganch);color:var(--text);font:800 18.5px/1 Grandstander,sans-serif;box-shadow:3px 4px 0 var(--line);transition:background .18s,color .18s}
 .lp-t button[aria-pressed=true]{background:var(--violet);color:#fff}
@@ -913,7 +917,7 @@ html.oy-on body>:not(.oy) .kb{visibility:hidden}
 .nk-k:disabled{cursor:default}
 @media(prefers-reduced-motion:no-preference){.nk-k{transition:translate .14s ease-out}.nk-k:active{translate:9px 0}.nk-y .nk-k{animation:nky .7s .1s ease-out 2 both}@keyframes nky{0%,100%{translate:0}35%{translate:14px 0}65%{translate:-5px 0}}}
 .nk-p{position:relative;flex:1;padding:18px 0 34px;color:var(--onf);line-height:1.45}.nk-p .btn{margin-bottom:14px}
-.nk-p::before{content:"";position:absolute;z-index:-1;left:50%;width:100vw;translate:-50% 0;top:-3px;bottom:0;background:var(--floor);border-top:3px solid var(--line);box-shadow:0 80px 0 var(--floor),0 160px 0 var(--floor),0 240px 0 var(--floor),0 320px 0 var(--floor),0 400px 0 var(--floor),0 480px 0 var(--floor),0 560px 0 var(--floor),0 640px 0 var(--floor)}
+.nk-p::before{content:"";position:absolute;z-index:-1;left:calc(50% - 50vw);width:100vw;top:-3px;bottom:0;background:var(--floor);border-top:3px solid var(--line);box-shadow:0 80px 0 var(--floor),0 160px 0 var(--floor),0 240px 0 var(--floor),0 320px 0 var(--floor),0 400px 0 var(--floor),0 480px 0 var(--floor),0 560px 0 var(--floor),0 640px 0 var(--floor)}
 .nk-a{margin-top:20px}.nk-a summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}.nk-a>div{display:flex;gap:12px;align-items:center;justify-content:space-between;border-top:2px solid rgba(43,27,61,.25);padding:6px 0;line-height:1.25;font-size:15.5px}.nk-a b{display:block}.nk-a .link{flex:none;text-align:right}
 .nk-t{height:19px;margin:-3px -3px 0;background:var(--wood);border:3px solid var(--line);border-radius:4px;box-shadow:inset 0 4px 0 rgba(255,255,255,.28);position:relative}
 .nk-t svg{position:absolute;top:14px;left:13%;width:28px;height:33px;overflow:visible}.nk-t svg+svg{left:auto;right:13%;scale:-1 1}.nk-t path{fill:var(--wood);stroke:var(--line);stroke-width:3.6;stroke-linejoin:round}.nk-t .nk-o{fill:none;stroke:rgba(255,255,255,.4);stroke-width:3;stroke-linecap:round}
@@ -1067,11 +1071,11 @@ html.oy-on body>:not(.oy) .kb{visibility:hidden}
 .xt{max-width:680px}
 .xt h1{overflow-wrap:anywhere}
 .xt-r{list-style:none;margin:16px 0 0;padding:0}
-.xt-r a{display:flex;align-items:center;gap:13px;min-height:72px;padding:11px 0;border-bottom:2px solid color-mix(in srgb,var(--text) 16%,transparent);color:inherit;text-decoration:none}
+.xt-r a{display:flex;align-items:center;gap:13px;min-height:72px;padding:11px 0;border-bottom:2px solid var(--rule);color:inherit;text-decoration:none}
 .xt-r i{flex:none;display:grid;place-items:center;width:46px;height:46px;box-sizing:border-box;border:2.500px solid var(--line);border-radius:50%;color:#2B1B3D;font:800 21px/1 Grandstander,sans-serif;padding-top:3px;transition:scale .13s}
 .xt-r span{flex:1;min-width:0}.xt-r span b{display:block;font-size:17.500px;line-height:1.25;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .xt-r small{display:block;margin-top:1px;font-size:15.500px;line-height:1.3;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.xt-r em{flex:none;align-self:flex-start;padding-top:3px;font-style:normal;font-size:14.500px;line-height:1.25;color:var(--muted);text-align:right}.xt-r em b{display:block;margin-top:3px;color:color-mix(in srgb,var(--red) 70%,var(--text))}
+.xt-r em{flex:none;align-self:flex-start;padding-top:3px;font-style:normal;font-size:14.500px;line-height:1.25;color:var(--muted);text-align:right}.xt-r em b{display:block;margin-top:3px;color:var(--red)}
 .xt-r a.y small{color:var(--text);font-weight:700}
 .xt-r a:active i{scale:.88}
 .xt .xt-j textarea{min-height:96px;resize:vertical;field-sizing:content}
@@ -1086,3 +1090,16 @@ html.oy-on body>:not(.oy) .kb{visibility:hidden}
 .cq .oy-k .btn{color:#fff}.cq .oy-k .btn+.btn{margin-top:12px}
 .cq .oy-k .btn.two{background:#fff;color:#2B1B3D}
 .cq .btn:disabled{filter:saturate(.4);opacity:.75}
+
+/* Eskiroq brauzerlar (Chrome 104 gacha, Telegram ichidagi oyna ham) alohida translate va scale ni bilmaydi: joylashuvi shunga bog'liq narsalar transform bilan qo'yiladi. Yangi brauzerda bu bo'lak ishlamaydi */
+@supports not (translate:0){
+.hb-yk{transform:translate(0,calc(-100% - 4px))}
+.hb-su canvas,.hb-bs{transform:translate(-50%,0)}
+.tu .hb-rl.p{transform:translate(0,-108px)}
+.og .hb-kr .lg-n{transform:translate(-50%,-50%)}
+.og .tu .hb-sz{transform:translate(0,100%)}
+.oy-t button.ol>span{transform:translate(0,-9px) scale(1.05)}
+.nk-t svg+svg{transform:scaleX(-1)}
+}
+@media(min-width:760px){@supports not (translate:0){.hb-ic:not(.bir) .tu .hb-rl.p{transform:translate(0,-146px)}}}
+@supports(color:color-mix(in srgb,red,blue)){.xt-r a{border-bottom-color:color-mix(in srgb,var(--text) 16%,transparent)}.xt-r em b{color:color-mix(in srgb,var(--red) 70%,var(--text))}}

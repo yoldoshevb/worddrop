@@ -11,7 +11,10 @@ function title(h,r){var b=r?by[r.id]:h.indexOf('k-')===0?by[h.slice(2)]:null;ret
 var tt;function toast(s){var e=document.getElementById('toast');e.textContent=s;e.hidden=false;clearTimeout(tt);tt=setTimeout(function(){e.hidden=true},4200)}
 var seen=0,pos={},wantQ=0;
 var sq=0;document.addEventListener('scroll',function(e){var t=e.target;if(sq||!t.closest||!t.closest('.fur'))return;sq=1;requestAnimationFrame(function(){sq=0;var f=t.closest('.fv');if(!f)return;var d=f.querySelectorAll('.pg i'),n=Math.min(d.length-1,Math.ceil(t.scrollLeft/t.clientWidth-.17));for(var i=0;i<d.length;i++)d[i].className=i===n?'on':''})},{capture:true,passive:true});
-window.addEventListener('hashchange',function(){pos[cur]=window.pageYOffset;var was=cur;hush();clearTimeout(petT);clearTimeout(plT);var fresh=location.hash==='#mushuk'&&was!=='mushuk'&&was.indexOf('k-')!==0;if(fresh)A={};if(was==='xona'||was==='meniki')qv='';seen++;draw();var bk0=0;try{bk0=history.state&&history.state.v;if(!bk0)history.replaceState({v:1},'')}catch(e){}if(cur.indexOf('o-'))window.scrollTo(0,bk0&&pos[cur]||0);if(wantQ){wantQ=0;var q=document.getElementById('q');if(q)q.focus()}if(fresh){st.n=(st.n||0)+1;save();enter(mq.matches?0:C.off);speak(A.line)}});
+/* Orqaga: har sahifa qayerdan ochilganini eslab qoladi (state.p). h berilsa, tugma aynan o'sha sahifaga qaytaradi. Yangi yozuv qo'shilmaydi, aks holda keyingi Orqaga yana shu sahifani ochib berardi */
+function orqa(h){var p='';try{p=history.state&&history.state.p||''}catch(e){}if(p&&(!h||p===h)){history.back();return}
+ h='#'+(h||'xona');try{history.replaceState({v:1,p:p},'',h);window.dispatchEvent(new Event('hashchange'))}catch(e){location.hash=h}}
+window.addEventListener('hashchange',function(){pos[cur]=window.pageYOffset;var was=cur;hush();clearTimeout(petT);clearTimeout(plT);var fresh=location.hash==='#mushuk'&&was!=='mushuk'&&was.indexOf('k-')!==0;if(fresh)A={};if(was==='xona'||was==='meniki')qv='';seen++;draw();var bk0=0;try{bk0=history.state&&history.state.v;if(!bk0)history.replaceState({v:1,p:was||'xona'},'')}catch(e){}if(cur.indexOf('o-'))window.scrollTo(0,bk0&&pos[cur]||0);if(wantQ){wantQ=0;var q=document.getElementById('q');if(q)q.focus()}if(fresh){st.n=(st.n||0)+1;save();enter(mq.matches?0:C.off);speak(A.line)}});
 /* html.kl: tanlash belgisi faqat klaviatura bilan yurganda ko'rinadi, barmoq yoki sichqoncha tekkanda yo'qoladi */
 (function(){var h=document.documentElement.classList;document.addEventListener('keydown',function(e){if(e.key==='Tab'||/^Arrow/.test(e.key)&&!/^(INPUT|TEXTAREA)$/.test(e.target.tagName))h.add('kl')},true);['pointerdown','touchstart','mousedown'].forEach(function(n){document.addEventListener(n,function(){h.remove('kl')},{capture:true,passive:true})})})();
 document.getElementById('srch').addEventListener('click',function(e){if(cur==='katalog'){e.preventDefault();document.getElementById('q').focus()}else wantQ=1});
@@ -24,7 +27,7 @@ m.addEventListener('click',function(e){if(e.target.closest('[data-cat]')){poke()
  var H=function(k){return b.hasAttribute(k)},V=function(k){return b.getAttribute(k)};
  if(H('data-go')){var r=b.closest('section').querySelector('.row');r.scrollBy({left:+V('data-go')*r.clientWidth*(r.closest('.fur')?1:.8),behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
  else if(H('data-save')){var i=V('data-save'),on=!my(i);put(i,on);draw(on);var s=m.querySelector('[data-save]');if(s)s.focus({preventScroll:true})}
- else if(H('data-back')){if(seen)history.back();else location.hash='#xona'}
+ else if(H('data-back')){orqa(V('data-back'))}
  else if(H('data-a'))answer(V('data-a'),V('data-v'));
  else if(H('data-no'))nope();
  else if(H('data-keepit')){A.kept=1;to('pick',deal('t','p1 p2'))}

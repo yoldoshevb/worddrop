@@ -63,7 +63,7 @@ function yoq(){return '<p class="lead">Bu sahifa bu hisob uchun yopiq.</p><a cla
 function xol(x){return ax==='yopiq'?yoq():ax?'<p class="lead">Ochilmadi. Internetni tekshiring.</p><button class="btn two" data-again>Qayta urinish</button>':'<p class="lead" role="status">'+x+'</p>'}
 var RN=['#F2A65A','#8CC7B5','#E78FA0','#8FB2E3','#C9A6E4','#E9C75B'];
 function yuz(p){return '<i style="background:'+RN[HB.hs(p.id)%6]+'">'+esc((String(p.name||'').trim().charAt(0)||'?').toUpperCase())+'</i>'}
-function html(h){var i=h==='xatlar'?'':h.slice(4);return '<div class="wrap page xt">'+(i?'<a class="link back" href="#xatlar">'+IC.back+'Xatlar</a>':'<button class="link back" data-back>'+IC.back+'Orqaga</button>')+'<div id="xt-u">'+ich(i,h)+'</div></div>'}
+function html(h){var i=h==='xatlar'?'':h.slice(4);return '<div class="wrap page xt">'+(i?'<button class="link back" data-back="xatlar">'+IC.back+'Xatlar</button>':'<button class="link back" data-back>'+IC.back+'Orqaga</button>')+'<div id="xt-u">'+ich(i,h)+'</div></div>'}
 function ich(i,h){if(!uid())return '<h1>Xatlar</h1>'+kir(h);if(!i)return '<h1>Xatlar</h1>'+royxat();
  if(!T||T.id!==i)return '<h1>Xat</h1>'+xol('Ochilmoqda.');
  return '<h1>'+esc(T.name)+'</h1><p class="lead">'+(T.google?'Google':'Email')+' orqali '+vaqt(T.joined)+' da ro\'yxatdan o\'tgan. '+(T.tg?'Telegrami: <a href="https://t.me/'+esc(T.tg)+'" target="_blank" rel="noopener">@'+esc(T.tg)+'</a>.':T.linked?'Telegram ulangan.':'Telegram ulanmagan.')+'</p>'+(T.list.length?xatlar(T.list,1):'')+

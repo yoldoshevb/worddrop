@@ -296,7 +296,7 @@ function find(){var n=norm(qv.trim()),L=LEAD,h;if(!n)h=drawers()+'<p class="sk-x
  KSR.yoz(f.length?'':qv.trim());h=f.length?list(f):'<div class="list"><div class="none"><div><p>Bu kitob hali tokchada yo\'q. Uni so\'rab qo\'ying: ko\'p so\'ralganini birinchi ko\'rib chiqamiz.</p><a class="btn" href="#sorov">Shu kitobni so\'rash</a></div>'+kat()+'</div></div>'}
  document.getElementById('res').innerHTML=h;lay();bind('near');document.getElementById('ld').textContent=L;document.getElementById('qx').hidden=!qv}
 function shelf(k){var s=S[k],o=OB[k]?[OB[k],k==='iliq'||k==='kulgi'||k==='sevgi'?88:70]:TOP[k]?[TOP[k],TOP[k][3]]:/^[vd]\d/.test(k)?[TOP[k[0]],TOP[k[0]][3]]:[TOP.x,116];
- return '<div class="wrap page"><a class="link back" href="#katalog">'+IC.back+'Katalogga qaytish</a><div class="dh"><div><h1>'+s[0]+'</h1><p class="lead">'+(s[1]?s[1]+' ':'')+s[2].length+' ta kitob.</p></div>'+art(o[0],o[1])+'</div>'+list(s[2])+'</div>'}
+ return '<div class="wrap page"><button class="link back" data-back="katalog">'+IC.back+'Katalogga qaytish</button><div class="dh"><div><h1>'+s[0]+'</h1><p class="lead">'+(s[1]?s[1]+' ':'')+s[2].length+' ta kitob.</p></div>'+art(o[0],o[1])+'</div>'+list(s[2])+'</div>'}
 /* ---- Kitob ---- */
 function stamp(d,n){return '<span class="stamp'+(n?' new':'')+'">Tokchamda<br>'+d+'</span>'}
 function book(id,n){var b=by[id],d=my(id),i=nowCh(id),g=going(id),f=fin(id);
@@ -2475,7 +2475,7 @@ function yoq(){return '<p class="lead">Bu sahifa bu hisob uchun yopiq.</p><a cla
 function xol(x){return ax==='yopiq'?yoq():ax?'<p class="lead">Ochilmadi. Internetni tekshiring.</p><button class="btn two" data-again>Qayta urinish</button>':'<p class="lead" role="status">'+x+'</p>'}
 var RN=['#F2A65A','#8CC7B5','#E78FA0','#8FB2E3','#C9A6E4','#E9C75B'];
 function yuz(p){return '<i style="background:'+RN[HB.hs(p.id)%6]+'">'+esc((String(p.name||'').trim().charAt(0)||'?').toUpperCase())+'</i>'}
-function html(h){var i=h==='xatlar'?'':h.slice(4);return '<div class="wrap page xt">'+(i?'<a class="link back" href="#xatlar">'+IC.back+'Xatlar</a>':'<button class="link back" data-back>'+IC.back+'Orqaga</button>')+'<div id="xt-u">'+ich(i,h)+'</div></div>'}
+function html(h){var i=h==='xatlar'?'':h.slice(4);return '<div class="wrap page xt">'+(i?'<button class="link back" data-back="xatlar">'+IC.back+'Xatlar</button>':'<button class="link back" data-back>'+IC.back+'Orqaga</button>')+'<div id="xt-u">'+ich(i,h)+'</div></div>'}
 function ich(i,h){if(!uid())return '<h1>Xatlar</h1>'+kir(h);if(!i)return '<h1>Xatlar</h1>'+royxat();
  if(!T||T.id!==i)return '<h1>Xat</h1>'+xol('Ochilmoqda.');
  return '<h1>'+esc(T.name)+'</h1><p class="lead">'+(T.google?'Google':'Email')+' orqali '+vaqt(T.joined)+' da ro\'yxatdan o\'tgan. '+(T.tg?'Telegrami: <a href="https://t.me/'+esc(T.tg)+'" target="_blank" rel="noopener">@'+esc(T.tg)+'</a>.':T.linked?'Telegram ulangan.':'Telegram ulanmagan.')+'</p>'+(T.list.length?xatlar(T.list,1):'')+
@@ -2634,7 +2634,10 @@ function title(h,r){var b=r?by[r.id]:h.indexOf('k-')===0?by[h.slice(2)]:null;ret
 var tt;function toast(s){var e=document.getElementById('toast');e.textContent=s;e.hidden=false;clearTimeout(tt);tt=setTimeout(function(){e.hidden=true},4200)}
 var seen=0,pos={},wantQ=0;
 var sq=0;document.addEventListener('scroll',function(e){var t=e.target;if(sq||!t.closest||!t.closest('.fur'))return;sq=1;requestAnimationFrame(function(){sq=0;var f=t.closest('.fv');if(!f)return;var d=f.querySelectorAll('.pg i'),n=Math.min(d.length-1,Math.ceil(t.scrollLeft/t.clientWidth-.17));for(var i=0;i<d.length;i++)d[i].className=i===n?'on':''})},{capture:true,passive:true});
-window.addEventListener('hashchange',function(){pos[cur]=window.pageYOffset;var was=cur;hush();clearTimeout(petT);clearTimeout(plT);var fresh=location.hash==='#mushuk'&&was!=='mushuk'&&was.indexOf('k-')!==0;if(fresh)A={};if(was==='xona'||was==='meniki')qv='';seen++;draw();var bk0=0;try{bk0=history.state&&history.state.v;if(!bk0)history.replaceState({v:1},'')}catch(e){}if(cur.indexOf('o-'))window.scrollTo(0,bk0&&pos[cur]||0);if(wantQ){wantQ=0;var q=document.getElementById('q');if(q)q.focus()}if(fresh){st.n=(st.n||0)+1;save();enter(mq.matches?0:C.off);speak(A.line)}});
+/* Orqaga: har sahifa qayerdan ochilganini eslab qoladi (state.p). h berilsa, tugma aynan o'sha sahifaga qaytaradi. Yangi yozuv qo'shilmaydi, aks holda keyingi Orqaga yana shu sahifani ochib berardi */
+function orqa(h){var p='';try{p=history.state&&history.state.p||''}catch(e){}if(p&&(!h||p===h)){history.back();return}
+ h='#'+(h||'xona');try{history.replaceState({v:1,p:p},'',h);window.dispatchEvent(new Event('hashchange'))}catch(e){location.hash=h}}
+window.addEventListener('hashchange',function(){pos[cur]=window.pageYOffset;var was=cur;hush();clearTimeout(petT);clearTimeout(plT);var fresh=location.hash==='#mushuk'&&was!=='mushuk'&&was.indexOf('k-')!==0;if(fresh)A={};if(was==='xona'||was==='meniki')qv='';seen++;draw();var bk0=0;try{bk0=history.state&&history.state.v;if(!bk0)history.replaceState({v:1,p:was||'xona'},'')}catch(e){}if(cur.indexOf('o-'))window.scrollTo(0,bk0&&pos[cur]||0);if(wantQ){wantQ=0;var q=document.getElementById('q');if(q)q.focus()}if(fresh){st.n=(st.n||0)+1;save();enter(mq.matches?0:C.off);speak(A.line)}});
 /* html.kl: tanlash belgisi faqat klaviatura bilan yurganda ko'rinadi, barmoq yoki sichqoncha tekkanda yo'qoladi */
 (function(){var h=document.documentElement.classList;document.addEventListener('keydown',function(e){if(e.key==='Tab'||/^Arrow/.test(e.key)&&!/^(INPUT|TEXTAREA)$/.test(e.target.tagName))h.add('kl')},true);['pointerdown','touchstart','mousedown'].forEach(function(n){document.addEventListener(n,function(){h.remove('kl')},{capture:true,passive:true})})})();
 document.getElementById('srch').addEventListener('click',function(e){if(cur==='katalog'){e.preventDefault();document.getElementById('q').focus()}else wantQ=1});
@@ -2647,7 +2650,7 @@ m.addEventListener('click',function(e){if(e.target.closest('[data-cat]')){poke()
  var H=function(k){return b.hasAttribute(k)},V=function(k){return b.getAttribute(k)};
  if(H('data-go')){var r=b.closest('section').querySelector('.row');r.scrollBy({left:+V('data-go')*r.clientWidth*(r.closest('.fur')?1:.8),behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
  else if(H('data-save')){var i=V('data-save'),on=!my(i);put(i,on);draw(on);var s=m.querySelector('[data-save]');if(s)s.focus({preventScroll:true})}
- else if(H('data-back')){if(seen)history.back();else location.hash='#xona'}
+ else if(H('data-back')){orqa(V('data-back'))}
  else if(H('data-a'))answer(V('data-a'),V('data-v'));
  else if(H('data-no'))nope();
  else if(H('data-keepit')){A.kept=1;to('pick',deal('t','p1 p2'))}

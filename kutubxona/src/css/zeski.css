@@ -1,0 +1,12 @@
+/* Eskiroq brauzerlar (Chrome 104 gacha, Telegram ichidagi oyna ham) alohida translate va scale ni bilmaydi: joylashuvi shunga bog'liq narsalar transform bilan qo'yiladi. Yangi brauzerda bu bo'lak ishlamaydi */
+@supports not (translate:0){
+.hb-yk{transform:translate(0,calc(-100% - 4px))}
+.hb-su canvas,.hb-bs{transform:translate(-50%,0)}
+.tu .hb-rl.p{transform:translate(0,-108px)}
+.og .hb-kr .lg-n{transform:translate(-50%,-50%)}
+.og .tu .hb-sz{transform:translate(0,100%)}
+.oy-t button.ol>span{transform:translate(0,-9px) scale(1.05)}
+.nk-t svg+svg{transform:scaleX(-1)}
+}
+@media(min-width:760px){@supports not (translate:0){.hb-ic:not(.bir) .tu .hb-rl.p{transform:translate(0,-146px)}}}
+@supports(color:color-mix(in srgb,red,blue)){.xt-r a{border-bottom-color:color-mix(in srgb,var(--text) 16%,transparent)}.xt-r em b{color:color-mix(in srgb,var(--red) 70%,var(--text))}}

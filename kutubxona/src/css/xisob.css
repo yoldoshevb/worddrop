@@ -2,7 +2,9 @@
 :root{--lq:#B8385A;--lq2:#8C2445;--lq3:#D55F7C;--ich:#F5D3A2;--ich2:#D9A76D;--hb-ol:#F2C14E;--hb-fz:#5FC2B5;--hb-g1:#F7DDB2;--hb-g2:#EBC48B;--hb-k2:#F0DDB4;--hb-k3:#CFAE7C}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]){--lq:#80304C;--lq2:#5A1D36;--lq3:#9E4865;--ich:#B78A5C;--ich2:#8A6140;--hb-ol:#D9A440;--hb-fz:#4C9E94;--hb-g1:#4C3352;--hb-g2:#614468;--hb-k2:#CDB588;--hb-k3:#A5855A}}
 :root[data-theme=dark]{--lq:#80304C;--lq2:#5A1D36;--lq3:#9E4865;--ich:#B78A5C;--ich2:#8A6140;--hb-ol:#D9A440;--hb-fz:#4C9E94;--hb-g1:#4C3352;--hb-g2:#614468;--hb-k2:#CDB588;--hb-k3:#A5855A}
-.hb{--u1:20px;display:flex;flex-direction:column;margin-bottom:-9px;min-height:calc(100vh - 127px);min-height:calc(100dvh - 127px - env(safe-area-inset-bottom));overflow:hidden;padding-top:6px}
+.hb{--u1:20px;display:flex;flex-direction:column;margin-bottom:-9px;min-height:calc(100vh - 127px);overflow:hidden;padding-top:6px}
+/* env() qo'shilgani uchun dvh bilmaydigan brauzer yuqoridagi 100vh ni ham tashlab yuborardi, shuning uchun alohida */
+@supports(height:100dvh){.hb{min-height:calc(100dvh - 127px - env(safe-area-inset-bottom))}}
 .hb svg{display:block;overflow:visible}
 .hb-xo{position:relative;z-index:1;width:min(100% - 14px,520px);margin:0 auto}
 .hb-us0{position:relative;z-index:2;display:flex;align-items:flex-end;justify-content:space-between;padding:0 12px 0 14px;margin-bottom:-7px}
@@ -205,7 +207,7 @@
 @media(prefers-reduced-motion:no-preference){.uy.yur{transition:height .52s cubic-bezier(.35,.9,.35,1)}.uy.yur .uy-i{transition:transform .52s cubic-bezier(.35,.9,.35,1)}}
 /* pol uyning tagidan boshlanadi, daftar polda yotadi */
 .lp-u{position:relative;padding:20px 0 30px}
-.lp-u::before{content:"";position:absolute;z-index:-1;left:50%;width:100vw;translate:-50% 0;top:-17px;bottom:0;background:var(--floor);border-top:3px solid var(--line);box-shadow:0 20vh 0 var(--floor),0 40vh 0 var(--floor),0 60vh 0 var(--floor)}
+.lp-u::before{content:"";position:absolute;z-index:-1;left:calc(50% - 50vw);width:100vw;top:-17px;bottom:0;background:var(--floor);border-top:3px solid var(--line);box-shadow:0 20vh 0 var(--floor),0 40vh 0 var(--floor),0 60vh 0 var(--floor)}
 .lp-t{display:flex;gap:11px;margin-bottom:15px}.lp-t[hidden]{display:none}
 .lp-t button{min-height:46px;padding:5px 20px 2px;border:3px solid var(--line);border-radius:12px;background:var(--ganch);color:var(--text);font:800 18.5px/1 Grandstander,sans-serif;box-shadow:3px 4px 0 var(--line);transition:background .18s,color .18s}
 .lp-t button[aria-pressed=true]{background:var(--violet);color:#fff}

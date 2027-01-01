@@ -26,11 +26,11 @@
 .xt{max-width:680px}
 .xt h1{overflow-wrap:anywhere}
 .xt-r{list-style:none;margin:16px 0 0;padding:0}
-.xt-r a{display:flex;align-items:center;gap:13px;min-height:72px;padding:11px 0;border-bottom:2px solid color-mix(in srgb,var(--text) 16%,transparent);color:inherit;text-decoration:none}
+.xt-r a{display:flex;align-items:center;gap:13px;min-height:72px;padding:11px 0;border-bottom:2px solid var(--rule);color:inherit;text-decoration:none}
 .xt-r i{flex:none;display:grid;place-items:center;width:46px;height:46px;box-sizing:border-box;border:2.500px solid var(--line);border-radius:50%;color:#2B1B3D;font:800 21px/1 Grandstander,sans-serif;padding-top:3px;transition:scale .13s}
 .xt-r span{flex:1;min-width:0}.xt-r span b{display:block;font-size:17.500px;line-height:1.25;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .xt-r small{display:block;margin-top:1px;font-size:15.500px;line-height:1.3;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.xt-r em{flex:none;align-self:flex-start;padding-top:3px;font-style:normal;font-size:14.500px;line-height:1.25;color:var(--muted);text-align:right}.xt-r em b{display:block;margin-top:3px;color:color-mix(in srgb,var(--red) 70%,var(--text))}
+.xt-r em{flex:none;align-self:flex-start;padding-top:3px;font-style:normal;font-size:14.500px;line-height:1.25;color:var(--muted);text-align:right}.xt-r em b{display:block;margin-top:3px;color:var(--red)}
 .xt-r a.y small{color:var(--text);font-weight:700}
 .xt-r a:active i{scale:.88}
 .xt .xt-j textarea{min-height:96px;resize:vertical;field-sizing:content}

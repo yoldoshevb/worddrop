@@ -19,7 +19,7 @@ function find(){var n=norm(qv.trim()),L=LEAD,h;if(!n)h=drawers()+'<p class="sk-x
  KSR.yoz(f.length?'':qv.trim());h=f.length?list(f):'<div class="list"><div class="none"><div><p>Bu kitob hali tokchada yo\'q. Uni so\'rab qo\'ying: ko\'p so\'ralganini birinchi ko\'rib chiqamiz.</p><a class="btn" href="#sorov">Shu kitobni so\'rash</a></div>'+kat()+'</div></div>'}
  document.getElementById('res').innerHTML=h;lay();bind('near');document.getElementById('ld').textContent=L;document.getElementById('qx').hidden=!qv}
 function shelf(k){var s=S[k],o=OB[k]?[OB[k],k==='iliq'||k==='kulgi'||k==='sevgi'?88:70]:TOP[k]?[TOP[k],TOP[k][3]]:/^[vd]\d/.test(k)?[TOP[k[0]],TOP[k[0]][3]]:[TOP.x,116];
- return '<div class="wrap page"><a class="link back" href="#katalog">'+IC.back+'Katalogga qaytish</a><div class="dh"><div><h1>'+s[0]+'</h1><p class="lead">'+(s[1]?s[1]+' ':'')+s[2].length+' ta kitob.</p></div>'+art(o[0],o[1])+'</div>'+list(s[2])+'</div>'}
+ return '<div class="wrap page"><button class="link back" data-back="katalog">'+IC.back+'Katalogga qaytish</button><div class="dh"><div><h1>'+s[0]+'</h1><p class="lead">'+(s[1]?s[1]+' ':'')+s[2].length+' ta kitob.</p></div>'+art(o[0],o[1])+'</div>'+list(s[2])+'</div>'}
 /* ---- Kitob ---- */
 function stamp(d,n){return '<span class="stamp'+(n?' new':'')+'">Tokchamda<br>'+d+'</span>'}
 function book(id,n){var b=by[id],d=my(id),i=nowCh(id),g=going(id),f=fin(id);

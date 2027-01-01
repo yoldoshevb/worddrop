@@ -45,4 +45,9 @@ const Y=Date.parse('2027-01-02T10:00:00+05:00');
  s=start(dist,'#xatlar',{pro:1,rpc:{...bep,wd_xat_people:()=>({xato:'forbidden',kod:403})},pre:kir(ses)});await s.wait(120);ok('oddiy odamga yopiq',/bu hisob uchun yopiq/.test(s.q('#xt-u').textContent));s.w.close();
  s=start(dist,'?xat='+ID,{pro:1,rpc:A,pre:kir(vaqt(Y),ses)});await s.wait(120);ok('botdagi havola suhbatni ochadi',s.w.location.hash==='#xat-'+ID&&!s.w.location.search&&/Lola/.test(s.q('h1').textContent),s.w.location.href);s.w.close();
  s=start(dist,'#xatlar',{rpc:bep});await s.wait(60);ok('kirmaganga kirish tugmasi',s.q('[data-xk]')&&!net('wd_xat').length);s.w.close();
+ /* Orqaga: yozish sahifasiga qaytarib qo'ymaydi, telefonning o'z tugmasi ham */
+ {const H=()=>s.w.location.hash,bos=async()=>{B('[data-back]');await s.wait(90)};
+ s=start(dist,'#xona',{pro:1,rpc:A,pre:kir(vaqt(Y),ses)});await s.wait(80);await s.go('#xatlar');await s.go('#xat-'+ID);await bos();ok('xatdan ro\'yxatga',H()==='#xatlar',H());await bos();ok('ro\'yxatdan nariga, xatga emas',H()==='#xona',H());
+ await s.go('#xatlar');await s.go('#xat-'+ID);s.w.history.back();await s.wait(90);ok('telefon tugmasi: ro\'yxat',H()==='#xatlar',H());s.w.history.back();await s.wait(90);ok('telefon tugmasi: xona',H()==='#xona',H());s.w.close();
+ s=start(dist,'?xat='+ID,{pro:1,rpc:A,pre:kir(vaqt(Y),ses)});await s.wait(120);const n=s.w.history.length;await bos();ok('botdan kirganda ham ro\'yxat',H()==='#xatlar'&&s.q('.xt-r'),H());await bos();ok('undan keyin xona, yangi yozuvsiz',H()==='#xona'&&s.w.history.length===n,H());s.w.close()}
  console.log(bad?bad+' ta xato':'hammasi joyida');process.exit(bad?1:0)})();

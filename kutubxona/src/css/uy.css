@@ -210,7 +210,9 @@ img{display:block;height:auto}
 .kb{border:0;background:none;padding:0;display:block;flex:none;-webkit-user-select:none;user-select:none;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 .ks{display:block;width:154px;height:164px;overflow:visible}
 /* mushukning xonasi: devor, pol, javon, gilam */
-.room{display:flex;flex-direction:column;padding-top:8px;margin-bottom:-9px;min-height:calc(100vh - 127px);min-height:calc(100dvh - 127px - env(safe-area-inset-bottom))}
+.room{display:flex;flex-direction:column;padding-top:8px;margin-bottom:-9px;min-height:calc(100vh - 127px)}
+/* env() qo'shilgani uchun dvh bilmaydigan brauzer yuqoridagi 100vh ni ham tashlab yuborardi, shuning uchun alohida */
+@supports(height:100dvh){.room{min-height:calc(100dvh - 127px - env(safe-area-inset-bottom))}}
 .room .ask{width:100%;padding:0 16px;position:relative;z-index:1}
 .room .say .tail{right:auto;left:50%;margin-left:32px;width:38px;height:33px;bottom:-31px}
 .stage{position:relative;flex:1 0 226px;overflow:hidden}
