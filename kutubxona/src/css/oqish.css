@@ -89,6 +89,9 @@ body.rding>.top,body.rding>.nav{display:none}
 .qz h2+.btn{margin-top:18px}
 .qz h2{overflow-wrap:break-word}
 .nx8{margin:9px 0 0;color:var(--mu)}
+.mg8{margin:6px 0 18px}
+.mg8 p{margin:0;line-height:1.4}
+.mg8 .en{margin-top:2px;font-size:15px;color:var(--mu)}
 .rc8{text-align:left;margin:30px 0 0}
 .rc8 h3{font-size:19px;margin:18px 0 4px}
 .rc8 p{margin:0}

@@ -31,7 +31,7 @@ function ol(){var i=id,u=K.user();return K.rpc('wd_lit_fikr_list',{p_work:i,p_da
 function go(i){var d=D[i],u=K.user();if(kel===i)requestAnimationFrame(function(){var e=$('#kf');if(e&&e.scrollIntoView)e.scrollIntoView({block:'start'})});
  if(d&&!d.x&&d.u===(u?u.id:'')&&Date.now()-d.t<6e4&&(d.mumkin||!u)&&kel!==i)return;if(d&&d.u!==(u?u.id:'')){delete D[i];chiz()}(u?K.yubor():Promise.resolve()).then(ol,ol)}
 function osi(t){t.style.height='auto';if(t.scrollHeight)t.style.height=Math.min(340,t.scrollHeight+6)+'px'}
-function ochish(){yoz=1;sil=0;xato='';chiz();var t=$('#kft');if(t){osi(t);t.focus({preventScroll:kel!==''});t.setSelectionRange(t.value.length,t.value.length)}}
+function ochish(){TV.p('qalam');yoz=1;sil=0;xato='';chiz();var t=$('#kft');if(t){osi(t);t.focus({preventScroll:kel!==''});t.setSelectionRange(t.value.length,t.value.length)}}
 function yubor(){var i=id,t=($('#kft')||{value:''}).value.trim(),b=function(x){xato=x;chiz();var e=$('#kft');if(e){osi(e);e.focus()}};if(band)return;if(t.length<2){$('#kft').focus();return}
  qora(t);xato='';band=1;var k=$('.kf-f .btn');k.disabled=true;k.textContent='Saqlanyapti…';
  K.yubor().then(null,function(){}).then(function(){return K.rpc('wd_lit_fikr_yoz',{p_work:i,p_matn:t})}).then(function(r){band=0;var q=id;id=i;qora('');id=q;if(D[i])D[i].men=r;TV.p('muhr');if(id===i){yoz=0;chiz()}},

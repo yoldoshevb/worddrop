@@ -16,7 +16,7 @@ function uy(){var p=LG.jami(),D=LG.dar(p),w=LG.oyna(D),x=LG.L[D][7],k=.3,f=funct
  return '<div class="uy'+(och?' och':'')+(D===5?' eng':'')+'" data-uy data-p="'+p+'" style="--ot:'+f(-w[0]/LG.BA*100)+';--oh:'+w[1]+'"><div class="uy-i">'+LG.uy(p)+
   '<div class="lp-m" style="left:'+f((x-98*k)/3.9)+';top:'+f((LG.FL(D)-2-199*k)/LG.BA*100)+';width:'+f(194*k/3.9)+'"><button class="kb" data-cat aria-label="Mushukka tegish">'+kat()+'</button></div></div></div>'}
 /* ochish va yig'ish: balandlik va siljish birga yuradi */
-function uyBos(){var e=m.querySelector('.uy'),b=m.querySelector('.lp-k'),h=e.offsetHeight,H;och=och?0:1;e.style.height='';e.classList.toggle('och',!!och);H=e.offsetHeight;if(b){b.textContent=yoz();b.setAttribute('aria-expanded',!!och)}TV.p('kitob');
+function uyBos(){var e=m.querySelector('.uy'),b=m.querySelector('.lp-k'),h=e.offsetHeight,H;och=och?0:1;e.style.height='';e.classList.toggle('och',!!och);H=e.offsetHeight;if(b){b.textContent=yoz();b.setAttribute('aria-expanded',!!och)}TV.p('eshik',.8);
  if(RM||h===H)return;e.style.height=h+'px';void e.offsetHeight;e.classList.add('yur');e.style.height=H+'px';clearTimeout(hT);hT=setTimeout(function(){e.classList.remove('yur');e.style.height=''},560)}
 /* daftarning bitta qatori */
 function qat(r,i,la){var n=(r.n||'Kitobxon').trim(),c=HB.hs(n)%7,L=n.length;if(c===la.c)c=(c+3)%7;la.c=c;c=RG[c];

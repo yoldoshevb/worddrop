@@ -26,13 +26,13 @@ function hamroh(el,o,x0,put){
   ula:function(){toshU();els=[].map.call(el.querySelectorAll('.kat'),function(g){var r={g:g};[].forEach.call(g.querySelectorAll('[data-p]'),function(e){r[e.getAttribute('data-p')]=e});return r});if(io)io.disconnect();io=null;seenK=1;KI.kitob=o.libos||{};CL.kitob=KI.kitob.L||14;dress('kitob');if(KI.kitob.yeng)els.forEach(function(e){if(e.y3)e.y3.setAttribute('fill',KI.kitob.yeng);['y1','y1c'].forEach(function(k){e[k]=e.g.querySelector('[data-p='+k+']')})});doz=0;lastIn=performance.now();
    if(window.IntersectionObserver){io=new IntersectionObserver(function(r){seenK=r[r.length-1].isIntersecting;if(seenK)go()});io.observe(el.querySelector('svg'))}face('idle',1);go()},
   /* darhol joyiga qo'yish: ochilganda, ekran o'lchami o'zgarganda */
-  qoy:function(x){var d=W.d;sit0();C.kb=null;W.x=x/K0;W.d=YH&&YH.bor?d:1;Y.bor=1;Y.tx=W.x;tn=-1;W.H=Q;uy();sy=window.pageYOffset;scr=performance.now();joy(-1);paint()},
+  qoy:function(x){var d=W.d;sit0();C.kb=null;W.x=x/K0;W.d=YH&&YH.bor?d:1;Y.bor=1;Y.es=Y.es||performance.now()+18e4;Y.tx=W.x;tn=-1;W.H=Q;uy();sy=window.pageYOffset;scr=performance.now();joy(-1);paint()},
   /* o'quvchi surdi */
   bor2:function(x){var y=window.pageYOffset;Y.tx=x/K0;if(y===sy)return;sy=y;if(RM||!seenK){Y.qoy(x);return}scr=performance.now();wake()},
   kadr:function(dt,now){Q.q=1-Math.exp(-dt/.045);
    if(ac||act.length){var was=ac&&ac.k;W.H=Q;move(dt*.74);if(!ac&&was==='up')uy();if(!ac&&was==='sit'){face('idle');blink(1)}joy(dt);return}
    var g=Y.tx-W.x,d=W.d,rem;
-   if(!W.on){if(TS)joy(dt);if(now-scr<4800&&Math.abs(g)>5){uy();act=[{k:'up',d:d}];face('idle');tg.gx=d*4}return}
+   if(!W.on){if(TS)joy(dt);if(now>Y.es&&now-scr>7000&&!doz&&!talk){Y.es=now+rnd(36e4,54e4);esna()}if(now-scr<4800&&Math.abs(g)>5){uy();act=[{k:'up',d:d}];face('idle');tg.gx=d*4}return}
    if(tn>=0){tn+=dt/.42;if(tn>=.5&&W.d===Y.d0){W.d=-W.d;uy();face('idle');tg.gx=W.d*4}W.q=Math.abs(Math.cos(Math.PI*Math.min(1,tn)));if(tn>=1){tn=-1;W.q=null}Q.m+=(0-Q.m)*Math.min(1,dt*8);joy(dt);return}
    rem=(g-d*12)*d;
    if(rem<-22&&sp<20&&!(TS&&now-scr>4800)){tn=0;Y.d0=d;return}

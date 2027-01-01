@@ -19,11 +19,11 @@ window.addEventListener('hashchange',function(){pos[cur]=window.pageYOffset;var 
 (function(){var h=document.documentElement.classList;document.addEventListener('keydown',function(e){if(e.key==='Tab'||/^Arrow/.test(e.key)&&!/^(INPUT|TEXTAREA)$/.test(e.target.tagName))h.add('kl')},true);['pointerdown','touchstart','mousedown'].forEach(function(n){document.addEventListener(n,function(){h.remove('kl')},{capture:true,passive:true})})})();
 document.getElementById('srch').addEventListener('click',function(e){if(cur==='katalog'){e.preventDefault();document.getElementById('q').focus()}else wantQ=1});
 /* bosilgan narsaning o'z tovushi: kitob javondan chiqadi, varaq ochiladi, tortma suriladi */
-document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="#"],[data-next],[data-save]');if(!a)return;if(a.hasAttribute('data-save')){TV.p('kitob');return}var h=a.getAttribute('href')||'#o-';TV.p(h.indexOf('#o-')===0?'varaq':h.indexOf('#k-')===0?'olish':'tortma')},true);
+document.addEventListener('click',function(e){if(e.target.closest)tovla(e.target)},true);
 m.addEventListener('input',function(e){if(e.target.hasAttribute('data-bq-min')){BP.kir(e.target);return}if(e.target.id==='ksq'){KSR.kir(e.target.value);return}if(e.target.id==='q'){qv=e.target.value;find()}});
 m.addEventListener('submit',function(e){var f=e.target.closest('[data-form]');if(f){e.preventDefault();form(f)}});
 m.addEventListener('error',function(e){var t=e.target;if(t.tagName==='IMG'&&t.src.indexOf('/c/')<0)t.style.visibility='hidden'},true);
-m.addEventListener('click',function(e){if(e.target.closest('[data-cat]')){poke();return}if(e.target.closest('[data-uy]')){LP.uy();return}var tg=e.target.closest('[data-tg-h]');if(tg){TGH(e,tg);return}var b=e.target.closest('button');if(!b||cur.indexOf('o-')===0)return;
+m.addEventListener('click',function(e){if(e.target.closest('[data-cat]')){poke(e);return}if(e.target.closest('[data-uy]')){LP.uy();return}var tg=e.target.closest('[data-tg-h]');if(tg){TGH(e,tg);return}var b=e.target.closest('button');if(!b||cur.indexOf('o-')===0)return;
  var H=function(k){return b.hasAttribute(k)},V=function(k){return b.getAttribute(k)};
  if(H('data-go')){var r=b.closest('section').querySelector('.row');r.scrollBy({left:+V('data-go')*r.clientWidth*(r.closest('.fur')?1:.8),behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
  else if(H('data-save')){var i=V('data-save'),on=!my(i);put(i,on);draw(on);var s=m.querySelector('[data-save]');if(s)s.focus({preventScroll:true})}
@@ -45,7 +45,7 @@ m.addEventListener('click',function(e){if(e.target.closest('[data-cat]')){poke()
  else if(H('data-oy'))OY.och(1);
  else if(H('data-rasm'))RS.press();
  else if(H('data-rs'))RS.act(V('data-rs'));
- else if(H('data-lt')){LP.tab(V('data-lt'));TV.p('kitob')}
+ else if(H('data-lt')){LP.tab(V('data-lt'))}
  else if(H('data-tv')){TV.set(!TV.on());b.setAttribute('aria-pressed',TV.on());b.innerHTML=HB.tvm()}
  else if(H('data-l'))lgo(V('data-l'));
  else if(H('data-exit'))CQ.och()
@@ -57,7 +57,7 @@ place();if(mq.addEventListener)mq.addEventListener('change',place);else mq.addLi
 /* hisob ochilsa yoki boshqa qurilmadan progress kelsa, ochiq sahifa jimgina yangilanadi */
 function calm(){if(!cur||cur==='mushuk'||cur.indexOf('o-')===0||cur==='katalog'||cur==='sorov'||KF.ochiq()||/^xat/.test(cur)||L0.s!=='choose'||RS.on())return;var y=window.pageYOffset;draw();window.scrollTo(0,y)}
 RS.bind();
-K.on(function(w,x){if(w==='kirdi'){OY.qara(1);return}if(w==='ball'){LG.ser(K.user()&&K.user().id,K.ball());RD.ball(x);if(x.yangi&&(cur==='hisob'||cur==='liga'))calm();return}if(w==='prog')RD.prog();if(w==='ses'){XT.qara(1);if(/^xat/.test(cur))draw()}if(w==='ses'){KSR.ses();LP.fresh();BP.fresh();RD.ses&&RD.ses();calm()}else{if(w==='tamir'||w==='bepul')RD.tamir();calm()}});K.tamir();K.bepulQ();
+K.on(function(w,x){if(w==='kirdi'){TV.p('kalit');OY.qara(1);return}if(w==='ball'){LG.ser(K.user()&&K.user().id,K.ball());RD.ball(x);if(x.yangi&&(cur==='hisob'||cur==='liga'))calm();return}if(w==='prog')RD.prog();if(w==='ses'){XT.qara(1);if(/^xat/.test(cur))draw()}if(w==='ses'){KSR.ses();LP.fresh();BP.fresh();RD.ses&&RD.ses();calm()}else{if(w==='tamir'||w==='bepul')RD.tamir();calm()}});K.tamir();K.bepulQ();
 window.__X={SG:SG,BP:BP,K:K,OY:OY,CQ:CQ,XT:XT,LG:LG,RD:RD,by:function(){return by},S:function(){return S},st:st,YH:function(){return YH}};
 (function(){var tg0=/tgWebAppData=|access_token=|error_description=/.test(location.hash),xt=/[?&]xat=([0-9a-f-]*)/.exec(location.search),p=K.boot();if(xt)try{/* botdagi «Xat yozish» tugmasi: manzil Telegram ma'lumoti o'qilgandan keyin sahifaga aylanadi */history.replaceState(null,'',location.pathname+(xt[1].length===36?'#xat-'+xt[1]:'#xatlar'))}catch(e){}try{if(!history.state)history.replaceState({v:1},'')}catch(e){}
  draw();if(cur==='mushuk'){enter(mq.matches?0:C.off)}

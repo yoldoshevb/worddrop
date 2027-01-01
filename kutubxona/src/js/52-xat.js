@@ -40,7 +40,7 @@ function chiz(){var k=e.querySelector('.oy-k'),y=K.yopiq(),s=xato?'<p class="er1
   (y?'<p class="xt-y">Pro uchun to\'lov '+qachon()+' ochiladi.</p>':'')+(y&&d.linked?'':'<div class="xt-i">'+(d.linked?'':'<button type="button" class="btn two" data-xb>Telegram\'ni ulash</button>')+(y?'':'<button type="button" class="btn two" data-xo="pro">Pro olish</button>')+'</div>')+'<div class="oy-o"><button type="button" class="link" data-xq>Yopish</button></div>';
  k.innerHTML='<svg class="oy-h" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="var(--line)" stroke-width="6"/><circle cx="12" cy="12" r="9" fill="none" stroke-width="2.600" style="stroke:var(--brass)"/></svg>'+h;var t=k.querySelector('textarea');if(t&&matn)osi(t)}
 function javob(){var t=matn.trim(),o=e;if(!t||band)return;band=1;xato='';chiz();K.rpc('wd_xat_reply',{p_body:t}).then(function(r){band=0;matn='';ol(r);TV.p('muhr');if(e!==o)return;chiz();oxir()},function(x){band=0;xato=nima(x);if(e===o)chiz()})}
-function bos(x){if(x.target.closest('[data-cat]')){x.stopPropagation();poke();return}var b=x.target.closest('button');if(!b||!e)return;
+function bos(x){if(x.target.closest('[data-cat]')){x.stopPropagation();poke(x);return}var b=x.target.closest('button');if(!b||!e)return;
  if(b.hasAttribute('data-xq'))yop();
  else if(b.hasAttribute('data-xo')){pan=b.getAttribute('data-xo');xato='';chiz();e.scrollTop=0;e.querySelector('h2').focus({preventScroll:true});TV.p('varaq');if(pan&&!taklif)narx();if(!pan)oxir()}
  else if(b.hasAttribute('data-xb'))tashqi(K.fn('tg-bot',{action:'link_code'},{need:1}),b,'Telegram ochilmadi. Yana bosib ko\'ring.');
