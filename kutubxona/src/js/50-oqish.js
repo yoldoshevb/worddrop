@@ -235,7 +235,7 @@ function click(e){if(!on)return;var t=e.target,k=t.closest('button'),v=t.closest
   if(h('data-out')){keep();if(seen>0)history.back();else location.hash='#k-'+id}
   else if(h('data-aa'))aa($('.as').hidden?1:0);
   else if(h('data-toc'))toc8(1);
-  else if(h('data-pet')){if(H.pet){H.pet();TV.p('mirov',.8)}else if(YH)poke(e)}
+  else if(h('data-pet')){if(H.pet){H.pet();TV.p('mirov')}else if(YH)poke(e)}
   else if(h('data-say'))utter(g('data-say'));
   else if(h('data-t'))tr(+g('data-t'));
   else if(h('data-f')){var i=+g('data-f');if(cv===i){card();return}if(C.w.indexOf(i)<0){learn(i,null)}else if(H.tap)H.tap(k);card(term(i),G[i].uz,i)}
