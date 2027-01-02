@@ -377,3 +377,8 @@ a img{-webkit-user-drag:none}
 .link:active{translate:0 2px;text-decoration-thickness:3px}
 .kl .kb:focus-visible{outline:0}.kl .kb:focus-visible .ks{filter:drop-shadow(2.5px 0 0 var(--violet)) drop-shadow(-2.5px 0 0 var(--violet)) drop-shadow(0 -2.5px 0 var(--violet))}
 @media (prefers-reduced-motion:reduce){.nv-t,.nv-y,.nv-p,.kb .ks,.ib svg,.nav svg,.snd svg,.brand svg,.cr,.it .c,.chp>i,.chp>span,.find .x svg{transition:none}}
+
+/* Choynak bug'i: harakat yoqilmagan bo'lsa ham jim turib ko'rinadi */
+.potbg use{opacity:.8}
+@media (prefers-reduced-motion:no-preference){.potbg use{animation:potbug 3.6s ease-in-out infinite}.potbg use+use{animation-delay:-1.500s}}
+@keyframes potbug{0%{opacity:0;transform:translate(0,4px)}35%{opacity:.85}65%{opacity:.7}100%{opacity:0;transform:translate(0,-4px)}}

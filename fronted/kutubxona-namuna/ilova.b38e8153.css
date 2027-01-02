@@ -550,6 +550,11 @@ a img{-webkit-user-drag:none}
 .kl .kb:focus-visible{outline:0}.kl .kb:focus-visible .ks{filter:drop-shadow(2.5px 0 0 var(--violet)) drop-shadow(-2.5px 0 0 var(--violet)) drop-shadow(0 -2.5px 0 var(--violet))}
 @media (prefers-reduced-motion:reduce){.nv-t,.nv-y,.nv-p,.kb .ks,.ib svg,.nav svg,.snd svg,.brand svg,.cr,.it .c,.chp>i,.chp>span,.find .x svg{transition:none}}
 
+/* Choynak bug'i: harakat yoqilmagan bo'lsa ham jim turib ko'rinadi */
+.potbg use{opacity:.8}
+@media (prefers-reduced-motion:no-preference){.potbg use{animation:potbug 3.6s ease-in-out infinite}.potbg use+use{animation-delay:-1.500s}}
+@keyframes potbug{0%{opacity:0;transform:translate(0,4px)}35%{opacity:.85}65%{opacity:.7}100%{opacity:0;transform:translate(0,-4px)}}
+
 /* Hisob: kitobxonning yozuv shkafi (src/js/35-hisob.js) */
 :root{--lq:#B8385A;--lq2:#8C2445;--lq3:#D55F7C;--ich:#F5D3A2;--ich2:#D9A76D;--hb-ol:#F2C14E;--hb-fz:#5FC2B5;--hb-g1:#F7DDB2;--hb-g2:#EBC48B;--hb-k2:#F0DDB4;--hb-k3:#CFAE7C}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]){--lq:#80304C;--lq2:#5A1D36;--lq3:#9E4865;--ich:#B78A5C;--ich2:#8A6140;--hb-ol:#D9A440;--hb-fz:#4C9E94;--hb-g1:#4C3352;--hb-g2:#614468;--hb-k2:#CDB588;--hb-k3:#A5855A}}
