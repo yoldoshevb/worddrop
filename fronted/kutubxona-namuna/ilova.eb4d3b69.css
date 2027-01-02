@@ -387,6 +387,8 @@ img{display:block;height:auto}
 .sp .en{margin:5px 0 0;text-wrap:balance;font-size:15.5px;line-height:1.35;color:var(--text)}
 .en i{font-style:normal;opacity:.6}
 .en i.on{opacity:.86}
+.sp .re i,.sp h1 i,.mg8 i{font-style:normal}
+.sp .re i:not(.on),.sp h1 i:not(.on){opacity:.5}
 .kb{border:0;background:none;padding:0;display:block;flex:none;-webkit-user-select:none;user-select:none;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 .ks{display:block;width:154px;height:164px;overflow:visible}
 /* mushukning xonasi: devor, pol, javon, gilam */

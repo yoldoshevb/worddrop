@@ -207,7 +207,7 @@ function panel(f){var k=$('.gk');if(!C.d){k.innerHTML=(H.act?'<button class="btn
 function mk(i,o){return '<svg class="'+(o?'on oc':'')+'" viewBox="-20 -22 40 40" stroke="#2B1B3D" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">'+(H.mark?H.mark(i):H.tok?H.tok(i):'<circle r="11" style="fill:var(--ac)"/>')+'</svg>'}
 var yng=0;
 /* bob hozir tugagan bo'lsa, hamroh mushuk bir gap aytadi */
-function gap8(q){if(yng!==id+ix||!YH||O.h)return'';yng=0;var g=deal('bb','bob1 bob2 bob3 bob4');setTimeout(function(){if(on&&$('.mg8')&&!document.hidden){face(g);say(g,function(){face(rest)})}},q?450:2400);return '<div class="mg8"><p>'+UZ[g].join(' ')+'</p><p class="en" lang="en">'+enl(g,0)+'</p></div>'}
+function gap8(q){if(yng!==id+ix||!YH||O.h)return'';yng=0;var g=deal('bb','bob1 bob2 bob3 bob4');setTimeout(function(){if(on&&$('.mg8')&&!document.hidden){face(g);say(g,function(){face(rest)})}},q?450:2400);return '<div class="mg8"><p>'+uzl(g,0).join(' ')+'</p>'+(st.uz?'':'<p class="en" lang="en">'+enl(g,0)+'</p>')+'</div>'}
 function quiz(f){var z=$('.qz'),n=C.q,q=Q[n],R=Q.length?'<div class="r3" aria-hidden="true">'+Q.map(function(_,i){return mk(i,i<n)}).join('')+'</div>':'';
  if(q)z.innerHTML=R+'<h2 lang="en" tabindex="-1">'+esc(q.q)+'</h2><div class="qs" lang="en">'+q.o.map(function(t,i){return '<button data-q="'+i+'">'+esc(t)+'</button>'}).join('')+'</div><div class="qw" role="status">'+(n||!H.ask?'':H.ask)+'</div>';
  else{var nx=wk.toc[ix+1],lk=nx&&!nx.free&&!K.isPro();

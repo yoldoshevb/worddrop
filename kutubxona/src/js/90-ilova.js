@@ -34,6 +34,7 @@ m.addEventListener('click',function(e){if(e.target.closest('[data-cat]')){poke(e
  else if(H('data-more')){A.w=A.m=A.l=null;next(0)}
  else if(H('data-keep')){put(A.b.i,1);A.fresh=1;A.line=deal('s','save save2');A.pre='';var dn=vis&&W.y&&!W.J&&!W.on;draw();A.fresh=0;enter(0);if(dn)resume();blink(1);speak(A.line);var kk=m.querySelector('[data-more]');if(kk)kk.focus({preventScroll:true})}
  else if(H('data-snd')){st.v=!st.v;save();b.setAttribute('aria-pressed',st.v);b.innerHTML=(st.v?ON:OFF)+'<span>'+(st.v?'Ovozini o\'chirish':'Ovozini yoqish')+'</span>';if(vis){if(!st.v)hush()}else if(st.v)speak(A.line,A.pre);else hush()}
+ else if(H('data-til'))tilq(b);
  else if(H('data-allch')){document.getElementById('btoc').innerHTML=toc(BK,1)}
  else if(cur==='boshqaruv'&&BP.bos(b));
  else if(KSR.bos(b));

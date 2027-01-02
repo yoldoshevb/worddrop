@@ -15,6 +15,7 @@ let js=ls('src/js','.js').map(f=>rd('src/js/'+f)).join('\n');
 js=js.replace('/*KATALOG*/[]',()=>rd('src/katalog.json').trim().replace(/\n/g,'')).replace('/*MAVZU*/{}',()=>JSON.stringify(MV)).replace(/\/\*NOM\*\//g,()=>NOM.replace(/'/g,"\\'"));
 /* mushuk ovozlari: har gapning fayli borligi tekshiriladi, manzilga nusxa belgisi qo'shiladi */
 {const m=js.match(/^var VO=(\{.*\});?$/m)||js.match(/^var VO=(\{.*?\]\});/ms);if(!m)throw new Error('VO topilmadi');const q=Object.keys(JSON.parse(m[1])).filter(k=>!fs.existsSync(path.join(root,'public/v',k+'.mp3')));if(q.length)throw new Error('Ovoz fayli yo\'q: '+q.join(', '));
+const u=Object.keys(JSON.parse(js.match(/^var VU=(\{.*\});$/m)[1])).map(k=>'uz-'+k+'.mp3').sort(),w=ls('public/v','.mp3').filter(f=>f.startsWith('uz-'));if(u.join()!==w.join())throw new Error('O\'zbekcha ovozlar fayllarga mos emas: '+u.filter(x=>!w.includes(x)).concat(w.filter(x=>!u.includes(x))));
 const h=crypto.createHash('sha256');for(const f of ls('public/v','.mp3'))h.update(f).update(fs.readFileSync(path.join(root,'public/v',f)));js=js.replace('/*OVOZ*/',()=>h.digest('hex').slice(0,8))}
 /* kutubxona tovushlari: public/t/<nom>.mp3, src/tovush.json da [balandligi, "nusxalari", 1 = kuy, balandligi buzilmaydi] */
 {const T={},J=JSON.parse(rd('src/tovush.json'));for(const k of Object.keys(J)){const[v,n,z]=J[k],q=n.split(' ').map(x=>{const f=path.join(root,'public/t',x+'.mp3');if(!fs.existsSync(f))throw new Error('Tovush fayli yo\'q: '+x);return[x,h8(fs.readFileSync(f))]});T[k]=z?[v,q,z]:[v,q]}js=js.replace('/*TOVUSH*/{}',()=>JSON.stringify(T))}
@@ -32,7 +33,7 @@ if(demo)fs.writeFileSync(path.join(out,'profil.html'),fs.readFileSync(path.join(
 if(demo)fs.writeFileSync(path.join(out,'ovoz.html'),fs.readFileSync(path.join(out,'index.html'),'utf8').replace('</body>',()=>'<script>'+rd('test/ovoz.js').replace('/*OV*/[]',()=>JSON.stringify(ls('public/v','.mp3')))+'</script></body>'));
 /* sinov nusxasida hamma tovushni bir-bir eshitish sahifasi */
 if(demo){const q=rd('src/js/40-mushuk.js'),[,V3,U3]=/var V3=(\{.*?\}),U3=(\{.*?\]\})/.exec(q).map((x,i)=>i?JSON.parse(x):0);
- fs.writeFileSync(path.join(out,'tovush.html'),rd('test/tovush.html').replace('/*T*/{}',()=>JSON.stringify(JSON.parse(rd('src/tovush.json')))).replace('/*M*/[]',()=>JSON.stringify(Object.keys(V3).map(k=>[k,U3[k].join(' ').trim(),V3[k][0]]))))}
+ fs.writeFileSync(path.join(out,'tovush.html'),rd('test/tovush.html').replace('/*T*/{}',()=>JSON.stringify(JSON.parse(rd('src/tovush.json')))).replace('/*U*/[]',()=>JSON.stringify(Object.entries(JSON.parse(rd('src/js/39-ozbekcha.js').match(/^var VU=(\{.*\});$/m)[1])).map(([k,x])=>['uz-'+k,x[0]]))).replace('/*M*/[]',()=>JSON.stringify(Object.keys(V3).map(k=>[k,U3[k].join(' ').trim(),V3[k][0]]))))}
 if(!demo){fs.writeFileSync(path.join(out,'_headers'),`/ilova.*
   Cache-Control: public, max-age=31536000, immutable
 /m/*
